@@ -7,6 +7,7 @@
 
 pub mod block_deletion;
 pub mod block_insertion;
+pub mod block_moves;
 pub mod block_schema;
 pub mod block_split;
 pub mod block_store;

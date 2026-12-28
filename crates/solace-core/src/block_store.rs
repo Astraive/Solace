@@ -2,11 +2,15 @@
 //!
 //! This construction store uses an exact typed ID-to-slot index and separate
 //! ordered child lists. Its public construction API attaches a new detached
-//! record once. The private checked structural-stage owner can remove a
+//! record once. The private checked structural-stage owner can remove or move a
 //! complete subtree; no public unrestricted removal, move, history,
 //! revision, resource admission or durable state API is exposed here.
 
-use crate::model::{Block, BlockId, BlockType, ModelError};
+use crate::{
+    block_moves::{MoveError, MovePlacement},
+    model::{Block, BlockId, BlockType, ModelError},
+    tree_validation::{MAX_BLOCK_COUNT, MAX_TREE_DEPTH},
+};
 use std::collections::{HashMap, HashSet};
 
 /// The virtual root is typed separately from all opaque block IDs.
@@ -258,6 +262,150 @@ impl BlockStore {
         Ok(())
     }
 
+    /// Move one admitted subtree without relocating its records or
+    /// recreating identities. Check exact source/destination child lists,
+    /// post-detach index, ancestry and candidate depth before mutating
+    /// either list or the moved root's indexed parent.
+    pub(crate) fn move_subtree_checked(
+        &mut self,
+        id: &BlockId,
+        destination_parent: Parent,
+        destination_index: usize,
+    ) -> Result<MovePlacement, MoveError> {
+        let source_parent = self
+            .live_entry(id)?
+            .parent
+            .as_ref()
+            .ok_or(StoreError::InconsistentIndex)?
+            .clone();
+        let source_children = self.ordered_children(&source_parent)?;
+        let source_index = move_source_position(source_children, id)?;
+        let source_slot = self.validated_parent_slot(&source_parent, source_index)?;
+        let (destination_slot, destination_count) =
+            self.parent_slot_and_count(&destination_parent)?;
+
+        let same_parent = source_parent == destination_parent;
+        if !same_parent && self.ordered_children(&destination_parent)?.contains(id) {
+            // This cannot occur in a correctly admitted tree.
+            return Err(StoreError::InconsistentIndex.into());
+        }
+
+        // CORE-003 orders valid target/topology before position and
+        // projected quotas. A known candidate cycle must not be concealed
+        // by a simultaneous bad destination index.
+        let destination_depth = self.move_destination_depth(id, &destination_parent)?;
+        let post_detach_len = if same_parent {
+            // A pre-removal end index is not automatically clamped.
+            destination_count
+                .checked_sub(1)
+                .ok_or(StoreError::InconsistentIndex)?
+        } else {
+            destination_count
+        };
+        if destination_index > post_detach_len {
+            return Err(StoreError::InvalidChildIndex.into());
+        }
+        if !same_parent {
+            let subtree_height = self.move_subtree_height(id)?;
+            destination_depth
+                .checked_add(subtree_height)
+                .filter(|&depth| depth <= MAX_TREE_DEPTH)
+                .ok_or(ModelError::TreeDepthExceeded)?;
+        }
+        let placement = MovePlacement {
+            source_parent: source_parent.clone(),
+            source_index,
+            destination_parent: destination_parent.clone(),
+            destination_index,
+            changed: !same_parent || source_index != destination_index,
+        };
+        if !placement.changed {
+            return Ok(placement);
+        }
+
+        if same_parent {
+            // The same list is acquired once and reordered using the
+            // already checked post-removal position. The parent index
+            // entry doesn't change.
+            let children = children_mut(source_slot, &mut self.root_child_ids, &mut self.blocks)?;
+            let moved = children.remove(source_index);
+            children.insert(destination_index, moved);
+        } else {
+            let entry = self
+                .by_id
+                .get_mut(id)
+                .ok_or(StoreError::InconsistentIndex)?;
+            if entry.parent.as_ref() != Some(&source_parent) {
+                return Err(StoreError::InconsistentIndex.into());
+            }
+            // Acquire both distinct mutable lists before either is changed.
+            // Source and destination are validated, so no fallible ordinary
+            // validation step is needed after we remove a child.
+            let (source, destination) = move_children_pair_mut(
+                source_slot,
+                destination_slot,
+                &mut self.root_child_ids,
+                &mut self.blocks,
+            )?;
+            let moved = source.remove(source_index);
+            destination.insert(destination_index, moved);
+            entry.parent = Some(destination_parent);
+        }
+        Ok(placement)
+    }
+
+    // Follow the current destination ancestry, detecting a move into self
+    // or an existing descendant before checking the candidate depth.
+    // Stage topology is already valid; cap even a broken internal path.
+    fn move_destination_depth(
+        &self,
+        moved: &BlockId,
+        destination: &Parent,
+    ) -> Result<usize, MoveError> {
+        let mut depth = 0usize; // virtual root depth zero
+        let mut cursor = destination;
+        while let Parent::Block(id) = cursor {
+            if id == moved {
+                return Err(ModelError::Cycle.into());
+            }
+            depth = depth
+                .checked_add(1)
+                .filter(|&value| value <= MAX_TREE_DEPTH)
+                .ok_or(StoreError::InconsistentIndex)?;
+            cursor = self.parent_of(id)?;
+        }
+        Ok(depth)
+    }
+
+    // The deepest descendant matters, not merely the moved root. Traverse
+    // only that subtree with an explicit bounded stack and exact index
+    // relationships. A same-parent reorder does not need this traversal.
+    fn move_subtree_height(&self, id: &BlockId) -> Result<usize, MoveError> {
+        let mut pending = vec![(self.lookup(id)?, 1usize)];
+        let mut scheduled = 1usize;
+        let mut seen = HashSet::new();
+        let mut height = 0;
+        while let Some((block, depth)) = pending.pop() {
+            if !seen.insert(block.id()) || depth > MAX_TREE_DEPTH {
+                return Err(StoreError::InconsistentIndex.into());
+            }
+            height = height.max(depth);
+            scheduled = scheduled
+                .checked_add(block.child_ids().len())
+                .filter(|&count| count <= MAX_BLOCK_COUNT)
+                .ok_or(StoreError::InconsistentIndex)?;
+            let child_depth = depth.checked_add(1).ok_or(StoreError::InconsistentIndex)?;
+            for child in block.child_ids().iter().rev() {
+                if !matches!(self.parent_of(child)?, Parent::Block(parent) if parent == block.id())
+                {
+                    return Err(StoreError::InconsistentIndex.into());
+                }
+                pending.push((self.lookup(child)?, child_depth));
+            }
+        }
+        Ok(height)
+    }
+
     /// Attach a previously staged single detached block exactly once. This
     /// cannot move an already attached block or use a detached parent. A
     /// failed attachment keeps the detached record unadmitted.
@@ -492,22 +640,29 @@ impl BlockStore {
         Ok(())
     }
 
-    fn validated_parent_slot(
-        &self,
-        parent: &Parent,
-        child_index: usize,
-    ) -> Result<ParentSlot, StoreError> {
-        let (slot, child_count) = match parent {
-            Parent::Root => (ParentSlot::Root, self.root_child_ids.len()),
+    // Parent target/type validation without interpretation of a supplied
+    // position. A staged move can check its candidate ancestry first;
+    // construction insertion/attachment retain the same position check.
+    fn parent_slot_and_count(&self, parent: &Parent) -> Result<(ParentSlot, usize), StoreError> {
+        match parent {
+            Parent::Root => Ok((ParentSlot::Root, self.root_child_ids.len())),
             Parent::Block(id) => {
                 let entry = self.live_entry(id).map_err(StoreError::Lookup)?;
                 let block = &self.blocks[entry.slot];
                 if block.block_type() != BlockType::Group {
                     return Err(StoreError::NonGroupParent);
                 }
-                (ParentSlot::Group(entry.slot), block.child_ids().len())
+                Ok((ParentSlot::Group(entry.slot), block.child_ids().len()))
             }
-        };
+        }
+    }
+
+    fn validated_parent_slot(
+        &self,
+        parent: &Parent,
+        child_index: usize,
+    ) -> Result<ParentSlot, StoreError> {
+        let (slot, child_count) = self.parent_slot_and_count(parent)?;
         if child_index > child_count {
             return Err(StoreError::InvalidChildIndex);
         }
@@ -576,10 +731,64 @@ fn children_mut<'a>(
 ) -> Result<&'a mut Vec<BlockId>, StoreError> {
     match slot {
         ParentSlot::Root => Ok(roots),
-        ParentSlot::Group(index) => blocks
-            .get_mut(index)
-            .and_then(Block::group_child_ids_mut)
-            .ok_or(StoreError::InconsistentIndex),
+        ParentSlot::Group(index) => move_group_children_mut(blocks, index),
+    }
+}
+
+// Only the exact indexed source ID may be moved; no neighboring fallback
+// or ambiguous source occurrence even if an internal list were inconsistent.
+fn move_source_position(children: &[BlockId], id: &BlockId) -> Result<usize, StoreError> {
+    let mut matches = children
+        .iter()
+        .enumerate()
+        .filter_map(|(index, child)| (child == id).then_some(index));
+    let index = matches.next().ok_or(StoreError::InconsistentIndex)?;
+    if matches.next().is_some() {
+        return Err(StoreError::InconsistentIndex);
+    }
+    Ok(index)
+}
+
+fn move_group_children_mut(
+    blocks: &mut [Block],
+    index: usize,
+) -> Result<&mut Vec<BlockId>, StoreError> {
+    blocks
+        .get_mut(index)
+        .and_then(Block::group_child_ids_mut)
+        .ok_or(StoreError::InconsistentIndex)
+}
+
+// Borrow distinct lists simultaneously without unsafe or copying the store.
+// Same-parent movement is handled separately as one list.
+fn move_children_pair_mut<'a>(
+    source: ParentSlot,
+    destination: ParentSlot,
+    roots: &'a mut Vec<BlockId>,
+    blocks: &'a mut [Block],
+) -> Result<(&'a mut Vec<BlockId>, &'a mut Vec<BlockId>), StoreError> {
+    match (source, destination) {
+        (ParentSlot::Root, ParentSlot::Group(to)) => {
+            Ok((roots, move_group_children_mut(blocks, to)?))
+        }
+        (ParentSlot::Group(from), ParentSlot::Root) => {
+            Ok((move_group_children_mut(blocks, from)?, roots))
+        }
+        (ParentSlot::Group(from), ParentSlot::Group(to)) if from < to && to < blocks.len() => {
+            let (left, right) = blocks.split_at_mut(to);
+            Ok((
+                move_group_children_mut(left, from)?,
+                move_group_children_mut(right, 0)?,
+            ))
+        }
+        (ParentSlot::Group(from), ParentSlot::Group(to)) if to < from && from < blocks.len() => {
+            let (left, right) = blocks.split_at_mut(from);
+            Ok((
+                move_group_children_mut(right, 0)?,
+                move_group_children_mut(left, to)?,
+            ))
+        }
+        _ => Err(StoreError::InconsistentIndex),
     }
 }
 

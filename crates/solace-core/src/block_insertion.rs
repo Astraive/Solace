@@ -1,4 +1,4 @@
-//! Checked insertion and deletion in a provisional schema-bound structural stage.
+//! Checked insertion, deletion and movement in a provisional schema-bound structural stage.
 //!
 //! The immutable admitted base retains its exact rules, document identity
 //! and revision. This stage owns an indexed draft, with no access from the
@@ -6,15 +6,19 @@
 //! host authority or persistence operation. Initialize the draft once from
 //! the admitted model. Insertion preflights only its candidate, exact parent,
 //! position, bounded parent chain and budgets. Deletion preflights its exact
-//! subtree/attachment, slot repairs and checked accounting. Neither edit
-//! copies the whole document or publishes; the later transaction engine
-//! owns the final staging strategy. IDs removed within this draft cannot
+//! subtree/attachment, slot repairs and checked accounting. Splitting
+//! checks both text parts and their paired structural change; movement
+//! checks current ancestry, post-detach position and prospective subtree
+//! depth. Staged edits neither copy the whole document per operation nor
+//! publish; the later transaction engine owns the final staging strategy.
+//! IDs removed within this draft cannot
 //! be recycled by ordinary insertion or splitting. Persisted lineage history/identity
 //! allocation, including intentional restore, remains a separate concern.
 
 use crate::{
     Revision,
     block_deletion::{DeletionError, DeletionReceipt, DeletionTarget},
+    block_moves::{MoveError, MoveReceipt, MoveTarget},
     block_schema::{PropertyLimit, SchemaBoundSnapshot, SchemaError},
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, StoreError},
@@ -93,10 +97,10 @@ impl Totals {
 
 /// A provisional structural stage, initialized only from an admitted bound
 /// snapshot. It keeps the original snapshot alive and exposes read-only
-/// observations of the draft; there is no unrestricted mutable store or
-/// schema rebind, unrestricted existing-ID replacement, move or commit API.
-/// Insertion, deletion and splitting remain staged operations, not history
-/// publication.
+/// observations of the draft; there is no unrestricted mutable store,
+/// schema rebind, unrestricted existing-ID replacement or commit API.
+/// Insertion, deletion, splitting and movement remain staged operations,
+/// not history publication.
 pub struct StructuralStage {
     base: Arc<SchemaBoundSnapshot>,
     store: BlockStore,
@@ -172,7 +176,7 @@ impl StructuralStage {
         self.store.ordered_walk()
     }
 
-    // The stage starts from a valid tree and only admits new single records.
+    // Each insertion adds a single record to a valid staged tree.
     // Its indexed ancestor walk is bounded by the structural depth profile,
     // not a full preorder scan; no unbounded walk on a broken parent index.
     fn check_insert_depth(&self, parent: &Parent) -> Result<(), InsertionError> {
@@ -387,5 +391,49 @@ impl StructuralStage {
             .replace_leaf_and_insert_sibling(target, parent, second_index, first, second)?;
         self.totals = totals;
         Ok(outcome)
+    }
+
+    /// Move one existing live subtree within this exact schema-bound stage.
+    /// Root and group placement use the accepted known-schema grammar;
+    /// source and destination properties retain their exact bound rules.
+    /// No changed text, IDs, logical resource totals or admitted base revision.
+    pub fn move_block(
+        &mut self,
+        target: MoveTarget,
+        destination: Parent,
+        index: usize,
+    ) -> Result<MoveReceipt, MoveError> {
+        let id = match target {
+            MoveTarget::Root => return Err(MoveError::RootTarget),
+            MoveTarget::Block(id) => id,
+        };
+        if self.is_retired_id(&id) {
+            return Err(MoveError::DeletedBlock);
+        }
+        let block = self.store.lookup(&id)?;
+        self.base.bound_schema().validate_known_block(block)?;
+        if let Parent::Block(destination_id) = &destination {
+            if self.is_retired_id(destination_id) {
+                return Err(MoveError::DeletedBlock);
+            }
+            let destination_block = self.store.lookup(destination_id)?;
+            self.base
+                .bound_schema()
+                .validate_known_block(destination_block)?;
+        }
+
+        let placement = self.store.move_subtree_checked(&id, destination, index)?;
+        // The subtree records and all per-record resource charges are
+        // unchanged; do not remove/recount descendants or change totals.
+        Ok(MoveReceipt {
+            document_id: self.document_id().clone(),
+            base_revision: self.base_revision(),
+            block_id: id,
+            source_parent: placement.source_parent,
+            source_index: placement.source_index,
+            destination_parent: placement.destination_parent,
+            destination_index: placement.destination_index,
+            changed: placement.changed,
+        })
     }
 }
