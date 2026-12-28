@@ -299,14 +299,19 @@ fn moving_into_self_or_descendant_refuses_before_changing_ancestor_index() {
     let old = projection(&stage);
     let old_counts = counts(&stage);
     for (moved, destination) in [("G3", "G3"), ("G1", "G3")] {
-        assert_eq!(
-            stage.move_block(target(moved), parent(destination), 0),
-            Err(MoveError::Model(ModelError::Cycle))
-        );
-        assert_eq!(projection(&stage), old);
-        assert_eq!(counts(&stage), old_counts);
-        assert_eq!(stage.parent_of(&bid("G3")).unwrap(), &parent("G1"));
-        assert_eq!(stage.parent_of(&bid("P3")).unwrap(), &parent("G3"));
+        // CORE-003 orders permitted topology before staged position.
+        // A simultaneously invalid destination index cannot conceal the
+        // candidate cycle, even on a known group parent.
+        for index in [0, usize::MAX] {
+            assert_eq!(
+                stage.move_block(target(moved), parent(destination), index),
+                Err(MoveError::Model(ModelError::Cycle))
+            );
+            assert_eq!(projection(&stage), old);
+            assert_eq!(counts(&stage), old_counts);
+            assert_eq!(stage.parent_of(&bid("G3")).unwrap(), &parent("G1"));
+            assert_eq!(stage.parent_of(&bid("P3")).unwrap(), &parent("G3"));
+        }
     }
 }
 

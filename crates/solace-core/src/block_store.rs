@@ -281,26 +281,30 @@ impl BlockStore {
         let source_children = self.ordered_children(&source_parent)?;
         let source_index = move_source_position(source_children, id)?;
         let source_slot = self.validated_parent_slot(&source_parent, source_index)?;
-        let destination_slot =
-            self.validated_parent_slot(&destination_parent, destination_index)?;
+        let (destination_slot, destination_count) =
+            self.parent_slot_and_count(&destination_parent)?;
 
         let same_parent = source_parent == destination_parent;
-        if same_parent {
-            // Same-parent indexes address the list after removing the block.
-            // A pre-removal end index is not automatically clamped.
-            let post_detach_len = source_children
-                .len()
-                .checked_sub(1)
-                .ok_or(StoreError::InconsistentIndex)?;
-            if destination_index > post_detach_len {
-                return Err(StoreError::InvalidChildIndex.into());
-            }
-        } else if self.ordered_children(&destination_parent)?.contains(id) {
+        if !same_parent && self.ordered_children(&destination_parent)?.contains(id) {
             // This cannot occur in a correctly admitted tree.
             return Err(StoreError::InconsistentIndex.into());
         }
 
+        // CORE-003 orders valid target/topology before position and
+        // projected quotas. A known candidate cycle must not be concealed
+        // by a simultaneous bad destination index.
         let destination_depth = self.move_destination_depth(id, &destination_parent)?;
+        let post_detach_len = if same_parent {
+            // A pre-removal end index is not automatically clamped.
+            destination_count
+                .checked_sub(1)
+                .ok_or(StoreError::InconsistentIndex)?
+        } else {
+            destination_count
+        };
+        if destination_index > post_detach_len {
+            return Err(StoreError::InvalidChildIndex.into());
+        }
         if !same_parent {
             let subtree_height = self.move_subtree_height(id)?;
             destination_depth
@@ -636,22 +640,29 @@ impl BlockStore {
         Ok(())
     }
 
-    fn validated_parent_slot(
-        &self,
-        parent: &Parent,
-        child_index: usize,
-    ) -> Result<ParentSlot, StoreError> {
-        let (slot, child_count) = match parent {
-            Parent::Root => (ParentSlot::Root, self.root_child_ids.len()),
+    // Parent target/type validation without interpretation of a supplied
+    // position. A staged move can check its candidate ancestry first;
+    // construction insertion/attachment retain the same position check.
+    fn parent_slot_and_count(&self, parent: &Parent) -> Result<(ParentSlot, usize), StoreError> {
+        match parent {
+            Parent::Root => Ok((ParentSlot::Root, self.root_child_ids.len())),
             Parent::Block(id) => {
                 let entry = self.live_entry(id).map_err(StoreError::Lookup)?;
                 let block = &self.blocks[entry.slot];
                 if block.block_type() != BlockType::Group {
                     return Err(StoreError::NonGroupParent);
                 }
-                (ParentSlot::Group(entry.slot), block.child_ids().len())
+                Ok((ParentSlot::Group(entry.slot), block.child_ids().len()))
             }
-        };
+        }
+    }
+
+    fn validated_parent_slot(
+        &self,
+        parent: &Parent,
+        child_index: usize,
+    ) -> Result<ParentSlot, StoreError> {
+        let (slot, child_count) = self.parent_slot_and_count(parent)?;
         if child_index > child_count {
             return Err(StoreError::InvalidChildIndex);
         }
