@@ -346,13 +346,32 @@ observations separately. All rows are **Not run / unqualified**.
 | OpenAI Responses API / Claude API connectors | [OpenAI remote MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), [Claude API connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) distinct surfaces and auth/approval. No model key or provider required by Solace; exact API/client version and supported capabilities unknown. |
 | Solace's model-free TS client/server fixtures and other hosts | Explicit approved process/endpoint + pinned SDK and target runtime first; nothing inferred about third-party hosts from a fixture. |
 
-Before claiming any support, [MCP-002–006](https://github.com/Astraive/Solace/issues/415)
-must independently qualify artifacts, modern lifecycle and approved
-transports, exact legacy route where justified;
-[MCP-007–009](https://github.com/Astraive/Solace/issues/672) typed
-descriptors/catalog; [MCP-010–014](https://github.com/Astraive/Solace/issues/750)
-secure transport and domain credential/grant controls; [MCP-015–018](https://github.com/Astraive/Solace/issues/752)
-state, outcome and optional event/task behaviors. [MCP-021](https://github.com/Astraive/Solace/issues/756)
+Before claiming support, independently qualify the exact downstream
+capability families rather than treating a passing protocol fixture
+as sufficient:
+- Package, modern wire and approved transports:
+  [MCP-002](https://github.com/Astraive/Solace/issues/415),
+  [MCP-003](https://github.com/Astraive/Solace/issues/416),
+  [MCP-004](https://github.com/Astraive/Solace/issues/417),
+  [MCP-005](https://github.com/Astraive/Solace/issues/418),
+  [MCP-006](https://github.com/Astraive/Solace/issues/419).
+- Typed descriptors, resources and catalog/cache behavior:
+  [MCP-007](https://github.com/Astraive/Solace/issues/672),
+  [MCP-008](https://github.com/Astraive/Solace/issues/420),
+  [MCP-009](https://github.com/Astraive/Solace/issues/673).
+- Secure credential, issuer, authority and endpoint scope:
+  [MCP-010](https://github.com/Astraive/Solace/issues/750),
+  [MCP-011](https://github.com/Astraive/Solace/issues/778),
+  [MCP-012](https://github.com/Astraive/Solace/issues/779),
+  [MCP-013](https://github.com/Astraive/Solace/issues/751),
+  [MCP-014](https://github.com/Astraive/Solace/issues/780).
+- Explicit continuation, receipt/outcome and optional events/Tasks:
+  [MCP-015](https://github.com/Astraive/Solace/issues/752),
+  [MCP-016](https://github.com/Astraive/Solace/issues/753),
+  [MCP-017](https://github.com/Astraive/Solace/issues/754),
+  [MCP-018](https://github.com/Astraive/Solace/issues/755).
+
+ [MCP-021](https://github.com/Astraive/Solace/issues/756)
 handles optional Apps/WebMCP only in separate reviewed [AGENT-001](https://github.com/Astraive/Solace/issues/413)
 UI/action/security boundary; no web/remote capability inferred from it.
 Pin official [conformance harness](https://github.com/modelcontextprotocol/conformance)
