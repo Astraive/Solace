@@ -43,7 +43,7 @@ flowchart TD
     Ephemeral["Bounded queue/connection/fanout: signal only"]
     Recovery["Protected scoped backup + current policy reconciliation"]
     H --> SDK --> Core
-    SDK --> Local
+    H --> Local
     H -. explicit configured scope .-> Service
     Service --> Core
     Service --> Writer
