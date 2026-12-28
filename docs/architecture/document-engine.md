@@ -2,6 +2,9 @@
 
 **Status: proposed contract.** Data representations, type names, and algorithms are examples until an implementation and compatibility decision exist.
 
+See the [portable document and transaction contract](contracts/document-semantics.md)
+for the invariant table, reference edit trace, and atomic rejection examples.
+
 ## Model
 
 Represent a document as a versioned tree of blocks. A block has stable identity, an ordered position within a parent, a type, and validated properties. Text content holds inline marks independently of its visual layout. Keep structural and content indexes separate so an edit can touch the affected blocks rather than traverse or clone the entire tree.
