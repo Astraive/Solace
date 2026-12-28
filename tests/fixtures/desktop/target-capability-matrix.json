@@ -1,0 +1,456 @@
+{
+  "candidateTargets": [
+    {
+      "actualTargetIdentity": null,
+      "actualWebViewIdentityRequired": "actual loaded WebView2 runtime product/channel and full build, OS build; standalone Edge is not receipt",
+      "buildPrerequisitesToPin": [
+        "MSVC build tools",
+        "Rust MSVC target/toolchain",
+        "WebView2 installed runtime/build",
+        "Tauri native packaging inputs"
+      ],
+      "candidateTargetId": "desktop-windows11-x86_64-webview2",
+      "cpuArchitecture": "x86_64",
+      "executionStatus": "Not run",
+      "expectedArtifactEvidence": [
+        "source commit; Bun, Rust/Cargo, Tauri crate+CLI, workspace/desktop configs and lock digests",
+        "exact approved packaged frontend entrypoint and JS/WASM glue/manifest/resources digests; desktop binary/package digest",
+        "actual OS/build and WebView runtime/build; launch path and actual local origin",
+        "actual SQLite/driver/config/readback; app-local filesystem and permission policy",
+        "receipt of scoped local journey and denied controls; independent reviewer, actual observed target conditions"
+      ],
+      "osClass": "Windows 11 (exact OS build/floor to review)",
+      "priority": "first candidate if an approved disposable target is available",
+      "supportState": "candidate-not-supported",
+      "webViewFamily": "Microsoft Edge WebView2 Runtime"
+    },
+    {
+      "actualTargetIdentity": null,
+      "actualWebViewIdentityRequired": "actual system WKWebView/WebKit identity and exact OS build, not a standalone Safari version",
+      "buildPrerequisitesToPin": [
+        "Xcode/Command Line Tools and macOS SDK",
+        "Rust Apple desktop target/toolchain",
+        "actual WKWebView/WebKit and OS build",
+        "Tauri native packaging inputs"
+      ],
+      "candidateTargetId": "desktop-macos-arm64-wkwebview",
+      "cpuArchitecture": "arm64",
+      "executionStatus": "Not run",
+      "expectedArtifactEvidence": [
+        "source commit; Bun, Rust/Cargo, Tauri crate+CLI, workspace/desktop configs and lock digests",
+        "exact approved packaged frontend entrypoint and JS/WASM glue/manifest/resources digests; desktop binary/package digest",
+        "actual OS/build and WebView runtime/build; launch path and actual local origin",
+        "actual SQLite/driver/config/readback; app-local filesystem and permission policy",
+        "receipt of scoped local journey and denied controls; independent reviewer, actual observed target conditions"
+      ],
+      "osClass": "macOS (exact OS build/floor to review)",
+      "priority": "separate candidate; not implied by Windows or browser",
+      "supportState": "candidate-not-supported",
+      "webViewFamily": "system WKWebView"
+    },
+    {
+      "actualTargetIdentity": null,
+      "actualWebViewIdentityRequired": "actual loaded WebKitGTK engine/runtime package and OS/distro build, not a Chromium or browser result",
+      "buildPrerequisitesToPin": [
+        "native distro build/link requirements and pkg-config metadata",
+        "WebKitGTK/JavaScriptCoreGTK/GTK/runtime libraries and development headers",
+        "Rust host target/toolchain",
+        "Tauri native packaging inputs"
+      ],
+      "candidateTargetId": "desktop-linux-debian13-x86_64-webkitgtk",
+      "cpuArchitecture": "x86_64",
+      "executionStatus": "Not run",
+      "expectedArtifactEvidence": [
+        "source commit; Bun, Rust/Cargo, Tauri crate+CLI, workspace/desktop configs and lock digests",
+        "exact approved packaged frontend entrypoint and JS/WASM glue/manifest/resources digests; desktop binary/package digest",
+        "actual OS/build and WebView runtime/build; launch path and actual local origin",
+        "actual SQLite/driver/config/readback; app-local filesystem and permission policy",
+        "receipt of scoped local journey and denied controls; independent reviewer, actual observed target conditions"
+      ],
+      "osClass": "Debian 13 x86-64 (specific distro/build review still required)",
+      "priority": "separate candidate; runtime libraries alone insufficient",
+      "supportState": "candidate-not-supported",
+      "webViewFamily": "WebKitGTK 4.1 family"
+    }
+  ],
+  "capabilityMatrix": [
+    {
+      "authority": "native host + trusted packaged WebView",
+      "decision": "allow-narrowly",
+      "deny": [
+        "remote or arbitrary local HTML",
+        "network/dev-URL fallback",
+        "missing or mismatched artifact",
+        "unregistered IPC origin"
+      ],
+      "id": "packaged-entry",
+      "limit": "verify exact packaged entrypoint and matching WASM wrapper/module manifest before editable open",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "launch",
+        "resolve required approved packaged resources"
+      ],
+      "scope": "one explicitly identified local main workspace WebView and approved packaged assets only"
+    },
+    {
+      "authority": "host-owned SDK session and browser WASM binding",
+      "decision": "allow-narrowly",
+      "deny": [
+        "second editing authority",
+        "private transitive source import",
+        "hosted account/service dependency"
+      ],
+      "id": "editor-local",
+      "limit": "same CORE/SDK/EDT and WASM-001/002, no raw native privileges from editor",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "session open/capture",
+        "checked edit/selection",
+        "attach or optional chrome configuration",
+        "explicit dispose"
+      ],
+      "scope": "admitted same local editor/portable document; no additional filesystem or shell permission"
+    },
+    {
+      "authority": "Tauri Rust-side native persistence owner",
+      "decision": "allow-narrowly",
+      "deny": [
+        "raw frontend filesystem path",
+        "home/document root or recursively accessible filesystem",
+        "network filesystem or unrelated shared writer",
+        "WebView storage as second authority",
+        "unknown/failed commit treated as saved"
+      ],
+      "id": "native-local-store",
+      "limit": "SQLite 3.55.0 candidate; selected filesystem and WAL/FULL/foreign-key/readback, bounded transaction and expected generation/fence; review FND host-only storage dependency before implementation",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "initialize qualified writer/fence",
+        "load validated current committed pointer",
+        "commit complete scoped snapshot/asset/pointer closure",
+        "reopen same profile and verified state"
+      ],
+      "scope": "one OS-resolved app-private local workspace profile root; logical authorized page/snapshot handles and only managed database, SQLite journal/WAL/SHM/staging resources"
+    },
+    {
+      "authority": "native picker + dedicated trusted broker; host codec/open workflow",
+      "decision": "allow-narrowly",
+      "deny": [
+        "arbitrary frontend pathname",
+        "folder/recursive grant",
+        "unselected file or write through read grant",
+        "reuse after completion/cancel/close",
+        "persistent scope",
+        "implicit overwrite by portable ID"
+      ],
+      "id": "picker-import-once",
+      "limit": "direct trusted picker result, verify actual authorized target object/scope; portable bounds and current host authorization, no grant-to-core transfer",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "select import file",
+        "bounded read of consented bytes",
+        "codec validation then authorized new page/open"
+      ],
+      "scope": "one regular file explicitly selected by user; read-only nonpersistent grant bound to this local window, action, target and operation"
+    },
+    {
+      "authority": "native picker + dedicated trusted broker; host explicit export intent",
+      "decision": "allow-narrowly",
+      "deny": [
+        "arbitrary write path or read grant escalation",
+        "implicit overwrite without explicit consent",
+        "silent success after failed or unknown write",
+        "broad folder or persisted grant"
+      ],
+      "id": "picker-export-once",
+      "limit": "confirm overwrite separately; verified local write/replace behavior before success, preserve prior data on failure where supported; export is not workspace backup",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "request exact accepted portable snapshot",
+        "select destination",
+        "bounded safe complete write"
+      ],
+      "scope": "one explicitly chosen destination file; write-only nonpersistent grant for one export operation"
+    },
+    {
+      "authority": "host and native persistence owner",
+      "decision": "allow-narrowly",
+      "deny": [
+        "implicit save on close",
+        "process launch/shell execution",
+        "revive stale session/authorization",
+        "corrupt/missing pointer treated as new empty workspace"
+      ],
+      "id": "explicit-lifecycle",
+      "limit": "scope local state and release resources; reopen independent session only from verified durable bytes",
+      "mode": "localOnly",
+      "operationFamilies": [
+        "warn about unsaved/unknown state",
+        "unmount owned attachment and explicitly dispose session",
+        "end file grant",
+        "restart and verify committed pointer"
+      ],
+      "scope": "own trusted window/session/profile/owned grants only"
+    },
+    {
+      "authority": "native capability and broker boundary",
+      "decision": "deny",
+      "deny": [
+        "shell execute/spawn or unrestricted external URI open",
+        "general filesystem read/write/list/watch/delete",
+        "directory and recursive picker scope",
+        "arbitrary window creation/navigation with inherited privileges",
+        "wildcard local or remote origin command access",
+        "background cloud/account operation"
+      ],
+      "id": "general-local-privileges",
+      "limit": "default deny and review combined effective capability set; no private plugin/command fallback",
+      "mode": "all",
+      "operationFamilies": [],
+      "scope": "no permission for arbitrary shell/paths/origins"
+    },
+    {
+      "authority": "future explicit workspace host + authorized service boundary",
+      "decision": "deferred-separate-scope",
+      "deny": [
+        "generic proxy or shell",
+        "remote content gaining IPC",
+        "automatic data transfer/shared-to-local disclosure",
+        "implied sync/auth permission from file grant"
+      ],
+      "id": "configured-service",
+      "limit": "separate authorized profile/storage/credentials; SERVER/SEC/STORE/SYNC/INF decisions, no endpoint/provider or service install selected",
+      "mode": "configuredService",
+      "operationFamilies": [],
+      "scope": "none enabled for localOnly; later approved configured endpoint/operation list, packaged UI remains local"
+    }
+  ],
+  "dependencies": {
+    "fndIssue": 4,
+    "sourceJourney": {
+      "fixtureId": "workspace-local-journey",
+      "fixtureRevision": 1,
+      "note": "Refer exact logical snapshots/checkpoints, no duplicate bytes; WORK fixture is browser-first and does not qualify desktop.",
+      "path": "tests/fixtures/workspace/local-journey.json",
+      "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a",
+      "sizeBytes": 20785,
+      "snapshotReferences": {
+        "edited": {
+          "canonicalBytes": 626,
+          "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06"
+        },
+        "empty": {
+          "canonicalBytes": 310,
+          "canonicalSha256": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a"
+        },
+        "formatted": {
+          "canonicalBytes": 625,
+          "canonicalSha256": "423e98e494172653f3b5a59ad26338103d7d0d63a3514c84d0c09afd93babeb4"
+        },
+        "nested": {
+          "canonicalBytes": 581,
+          "canonicalSha256": "95eec575bbd3bf82f4dda233c5587562e14f521fc2cdd869104869ec4a20898f"
+        },
+        "unsupportedVersion": {
+          "canonicalBytes": 626,
+          "canonicalSha256": "555c7b5f447d227c25c3f458663f8a0c14ddaf3ae9ea833f5e8caaf61d05432e"
+        }
+      },
+      "sourceDecisionPath": "docs/architecture/decisions/workspace-product-scope.md"
+    },
+    "storageIssue": 53,
+    "wasmIssues": [
+      57,
+      63
+    ],
+    "workIssue": 64
+  },
+  "explicitExclusions": [
+    "No currently supported desktop OS or WebView, no runtime floor or release approval.",
+    "No signing/notarization, auto-updater, cloud/managed access, mobile or other unreviewed OS/architectures.",
+    "No general shell/filesystem/path/window/origin privilege, remote privileged UI or background network.",
+    "No WebView IndexedDB as authoritative desktop store, network filesystem SQLite, unrelated writer or implicit duplicate storage.",
+    "No browser-only, mock, simulator or toolchain build result as actual desktop packaged WebView support."
+  ],
+  "fixtureId": "desktop-target-capability-matrix",
+  "fixtureRevision": 1,
+  "localJourney": [
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "packaged-entry",
+        "native-local-store"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Verify actual packaged origin/resources and qualified desktop local authority/fence; no backend account/service, generation 0, no-pages affordance.",
+      "workStepId": "local-start"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "native-local-store",
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Host allocates independent page and portable document; open/capture SDK once; commit complete empty snapshot under its own authority; illustrative generation1 only after barrier.",
+      "workStepId": "create"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Attach composed editor to existing session, no second open or implicit save.",
+      "workStepId": "attach"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Single accepted SDK/core batch with exact WORK nested snapshot; working state, no additional native path permission.",
+      "workStepId": "insert-nested"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Checked named bold action yields WORK formatted snapshot and one accepted revision; no implicit persistence.",
+      "workStepId": "bold"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Host removes optional chrome from same session; no core transition, focus handled under reviewed UI rules.",
+      "workStepId": "disable-chrome"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Qualified native-window WebView text path dispatches exact WORK insertion; edited snapshot, still Working.",
+      "workStepId": "type-without-chrome"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "editor-local",
+        "native-local-store"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Explicit bounded portable export of accepted revision; SQLite owner commits complete page/snapshot/asset closure and pointer under fence; generation2 only after actual qualified barrier.",
+      "workStepId": "save-local"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "explicit-lifecycle",
+        "native-local-store",
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Explicit dispose after saved state; reopen same app-private profile and verify committed pointer/digest/closure; fresh compatible session/lineage and exact stable portable IDs/marks, no prior live history restore.",
+      "workStepId": "restart"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "picker-export-once",
+        "editor-local"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Host explicit write intent, correct accepted edited bytes to consented destination only; require complete write result, no backup or hidden cloud.",
+      "workStepId": "export"
+    },
+    {
+      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "capabilityIds": [
+        "picker-import-once",
+        "editor-local",
+        "native-local-store"
+      ],
+      "executionStatus": "Not run",
+      "expected": "Read consented exported bytes, validate before fresh authorized independent page/copy/session; original unchanged, no implicit overwrite by portable ID.",
+      "workStepId": "reimport"
+    }
+  ],
+  "negativeControls": [
+    {
+      "executionStatus": "Not run",
+      "expected": "Reject design and actual future unauthorized request; no access or side effect outside approved object/root.",
+      "id": "blanket-local-path-scope",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Replace the copied policy's app-private/picker scope with unrestricted filesystem paths."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Reject; no shell capability/action/child process.",
+      "id": "blanket-shell-command",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Substitute general shell/process execution permission for the narrow host command families."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Reject design/effective capability; actual isolated denied request has no filesystem/command side effect.",
+      "id": "remote-origin-privilege",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Give the desktop capability to an unreviewed remote WebView/origin or wildcard window."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Reject desktop qualification; explicitly retain desktop Not run/Hold for candidate scope.",
+      "id": "browser-only-substitution",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Use an otherwise matching standalone browser receipt instead of actual packaged Tauri WebView."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Build/start visibly fails; no dev-server, network or remote HTML fallback; no editable session.",
+      "id": "missing-packaged-asset",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Delete one required local packaged fixture resource from a controlled build input."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Refuse at native authority; no new grant/read/write/document state.",
+      "id": "unapproved-file-grant",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Attempt a subsequent/unselected file operation, method outside grant, or canceled picker."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Do not write/replace; original file unchanged; show refusal/choose new destination.",
+      "id": "unapproved-overwrite",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Existing destination selected but overwrite consent not given."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "No saved/durable claim; retain prior verified pointer and permitted draft, inspect authority/readback before retry.",
+      "id": "unqualified-local-authority",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Omit writer fence/readback/locking/durability qualification or lose commit acknowledgement."
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": "Reject; local-only remains independent; configured endpoint/profile separately reviewed, no automatic cross-scope disclosure.",
+      "id": "service-mode-scope-creep",
+      "observationKind": "design-expected-outcome",
+      "procedure": "Require configured login/service or broad remote access for local launch/edit/save."
+    }
+  ],
+  "provenance": {
+    "origin": "Original synthetic scenario IDs and expected boundary cases adapted from reviewed Solace design decisions; no private files, actual paths, credentials, external binaries or personal content.",
+    "permittedScope": "Original synthetic matrix authored for Solace repository design review. Actual runtime fixture admission or redistribution of run evidence requires QA-004 provenance and target-specific review; no release authorization."
+  },
+  "status": "Synthetic design review fixture only. Product execution Not run for every target/control; this is not Tauri configuration, actual permission grant or support claim."
+}
