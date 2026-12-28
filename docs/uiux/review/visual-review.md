@@ -58,8 +58,9 @@ microscopic styling. Preserve existing good decisions in a refinement.
 - [ ] Exercise the main user action and contrasting failure/control;
   inspect focus, selection, labels, results and state recovery as relevant.
   For editor surfaces, validate actual document/caret behavior as well as
-  chrome. Keep runtime observations tied to the actual artifact and
-  fixture; a static view is not proof of interaction.
+  chrome. Apply the [neutral editor accessibility smoke](editor-accessibility-smoke.md)
+  for relevant editor changes. Keep runtime observations tied to the actual
+  artifact and fixture; a static view is not proof of interaction.
 - [ ] Check component/token reuse, original asset provenance, truthful
   data, visual hierarchy and stable layout. Inspect accessibility,
   motion/reduced-motion and appropriate performance behavior separately.

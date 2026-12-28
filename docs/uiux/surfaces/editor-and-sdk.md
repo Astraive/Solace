@@ -30,6 +30,9 @@ Follow [SDK and adapter boundaries](../../architecture/sdk-and-adapters.md),
   replace DOM identity unnecessarily or block editing to animate chrome.
   Follow the actual adapter's accepted IME, keyboard, focus and input
   contract rather than simulating selection or guessing geometry.
+- Follow the [neutral editor accessibility smoke](../review/editor-accessibility-smoke.md).
+  Where reordering is supported, provide both a keyboard action and a
+  click/tap-only non-drag Move path with the same validated semantics.
 
 ## States that matter for editing
 

@@ -45,7 +45,7 @@ brand kit, actual shipped UI, supported platform or release authorization.
 | Controls, progress and UX states | [Component interactions](components/interaction-and-states.md) |
 | Responsive, keyboard, touch and assistive behavior | [Responsive and accessibility](components/responsive-and-accessibility.md) |
 | Transitions, gestures and visual performance | [Motion and performance](components/motion-and-performance.md) |
-| Self-audit, independent review and proof | [Visual review](review/visual-review.md), [evidence record](review/evidence-template.md) |
+| Self-audit, independent review and proof | [Visual review](review/visual-review.md), [neutral editor accessibility smoke](review/editor-accessibility-smoke.md), [evidence record](review/evidence-template.md) |
 | Reference rationale and applicability | [Pinned upstream sources](references/upstream-index.md) |
 
 Pure backend, Rust engine and non-visual SDK tasks do not require a
