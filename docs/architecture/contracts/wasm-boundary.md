@@ -45,7 +45,7 @@ through an unsafe JavaScript number, use a pointer or memory offset as a
 handle, substitute same-looking identifiers from another module instance,
 or silently retarget a stale base. The exact serialized discriminators,
 counter representation and compatibility negotiation belong to WASM-002
-and the binding implementation; record the selected version in receipts.
+and the binding implementation; see the [ABI and artifact compatibility decision](wasm-versioning.md). Record the selected version in receipts.
 
 ## Proposed bridge transfer profile
 
