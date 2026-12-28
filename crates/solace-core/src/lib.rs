@@ -17,6 +17,7 @@ pub mod mark_edits;
 pub mod model;
 pub mod property_edits;
 pub mod public_errors;
+pub mod redo;
 pub mod rich_text;
 pub mod selection_mapping;
 pub mod text_edits;

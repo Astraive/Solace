@@ -519,9 +519,9 @@ impl TransactionSession {
         self.replay_history(context, HistoryDirection::Undo)
     }
 
-    // Shared authority for the later redo owner. Only undo is public in
-    // this slice. No public operation replay, original revision reuse or
-    // caller-specified arbitrary historic row restore.
+    // Shared local undo/redo authority. Public wrappers select direction;
+    // no public operation replay, original revision reuse or caller-specified
+    // arbitrary historic row restore.
     pub(crate) fn replay_history(
         &mut self,
         context: TransactionContext,
