@@ -1,0 +1,53 @@
+name: Research decision
+description: Compare options against a testable decision and record evidence.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
+        Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+        Contributors submitting changes should follow the [PR workflow](https://github.com/Astraive/Solace/blob/main/docs/project/management/delivery/pull-request-workflow.md): commit subjects use `type(scope): msg` or `type(scope): msg [TICKET-ID]` for a real ticket. Use truthful primary authorship; AI agents may appear only as optional, truthful co-authors.
+  - type: textarea
+    id: tracking
+    attributes:
+      label: Planning references
+      description: 'If known: stable ID, parent, milestone, priority, size, owner and targets. Triage can supply missing
+        values.'
+    validations:
+      required: false
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision to make
+      description: State which concrete design choice the investigation will resolve.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options and constraints
+      description: Name credible alternatives, compatibility limits, and explicit exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Comparable method and fixture
+      description: Pin versions, workloads, correctness checks, platform, metrics and decision threshold.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected decision record
+      description: Describe evidence, tradeoffs, unknowns and review requirements; differentiate plans from observations.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related work
+      description: List hard prerequisites, what this unblocks, and related context with verified links; use none where
+        appropriate.
+    validations:
+      required: true

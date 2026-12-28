@@ -1,0 +1,51 @@
+name: Milestone acceptance
+description: Review named phase criteria independently without implying release approval.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
+        Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+        Contributors submitting changes should follow the [PR workflow](https://github.com/Astraive/Solace/blob/main/docs/project/management/delivery/pull-request-workflow.md): commit subjects use `type(scope): msg` or `type(scope): msg [TICKET-ID]` for a real ticket. Use truthful primary authorship; AI agents may appear only as optional, truthful co-authors.
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Milestone to review
+      description: Find the canonical gate if it exists. A milestone name is not evidence of a live project.
+      options:
+        - S0 — Foundation decisions
+        - S1 — Portable engine and WASM
+        - S2 — TypeScript SDK and web editor
+        - S3 — Native mobile adapters
+        - S4 — Self-hosted workspace and sync
+        - S5 — Integration and release readiness
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and prerequisites
+      description: State gate ID, requirement sources, prerequisite issues, tested revision/artifact and exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: matrix
+    attributes:
+      label: Evidence by criterion and target
+      description: Include expected, observed, verdict and receipt link per row; use Not run for unavailable proof.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Open risks and blockers
+      description: State failures, missing proof, accountable follow-up, and recheck trigger.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Independent review and owner decision
+      description: Record reviewer, final sign-off role and decision, or leave Pending. Do not infer approval.
+    validations:
+      required: true

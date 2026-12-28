@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "mode": "desired-state",
+  "project": {
+    "owner": "Astraive",
+    "desired_title": "Solace — Master Development Roadmap",
+    "repositories": [
+      "Astraive/Solace"
+    ],
+    "note": "Resolve and verify the actual project before applying authorized changes. This is not a live inventory."
+  },
+  "fields": [
+    {
+      "name": "Status",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "Backlog",
+        "Ready",
+        "In Progress",
+        "In Review",
+        "Blocked",
+        "Done"
+      ]
+    },
+    {
+      "name": "Priority",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "name": "Size",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "name": "Work type",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "Epic",
+        "Feature",
+        "Task",
+        "Bug",
+        "Enhancement",
+        "Chore",
+        "Documentation",
+        "Test",
+        "Research",
+        "Security",
+        "Refactor",
+        "Performance",
+        "Maintenance",
+        "Duplicate"
+      ]
+    },
+    {
+      "name": "Kind",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "roadmap",
+        "epic",
+        "task",
+        "gate"
+      ]
+    },
+    {
+      "name": "Area",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "foundation",
+        "engine",
+        "wasm",
+        "sdk",
+        "web",
+        "native",
+        "workspace",
+        "sync",
+        "integration",
+        "documentation",
+        "quality",
+        "release-engineering"
+      ]
+    },
+    {
+      "name": "Platform",
+      "kind": "MULTI_SELECT",
+      "options": [
+        "all",
+        "browser",
+        "ios",
+        "android",
+        "desktop",
+        "server",
+        "node"
+      ]
+    },
+    {
+      "name": "Phase",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "name": "Blocked",
+      "kind": "SINGLE_SELECT",
+      "options": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "name": "Effort",
+      "kind": "NUMBER"
+    },
+    {
+      "name": "Target release",
+      "kind": "TEXT"
+    },
+    {
+      "name": "Start",
+      "kind": "DATE"
+    },
+    {
+      "name": "Target",
+      "kind": "DATE"
+    },
+    {
+      "name": "Title",
+      "kind": "NATIVE_TITLE"
+    },
+    {
+      "name": "Repository",
+      "kind": "NATIVE_REPOSITORY"
+    },
+    {
+      "name": "Milestone",
+      "kind": "NATIVE_MILESTONE"
+    },
+    {
+      "name": "Labels",
+      "kind": "NATIVE_LABELS"
+    },
+    {
+      "name": "Assignees",
+      "kind": "NATIVE_ASSIGNEES"
+    },
+    {
+      "name": "Parent issue",
+      "kind": "NATIVE_PARENT_ISSUE"
+    },
+    {
+      "name": "Sub-issues progress",
+      "kind": "NATIVE_SUB_ISSUES_PROGRESS"
+    }
+  ],
+  "views": [
+    {
+      "name": "Master Roadmap",
+      "layout": "BOARD_LAYOUT",
+      "filter": "label:\"kind:roadmap\",\"kind:epic\",\"kind:gate\"",
+      "group_by": "Phase",
+      "purpose": "Show major outcomes and gates."
+    },
+    {
+      "name": "Development Board",
+      "layout": "BOARD_LAYOUT",
+      "filter": "label:\"kind:task\"",
+      "group_by": "Status",
+      "purpose": "Track independently verifiable work."
+    },
+    {
+      "name": "Backlog",
+      "layout": "TABLE_LAYOUT",
+      "filter": "status:Backlog",
+      "group_by": "Area",
+      "purpose": "Triage gaps in scope and evidence."
+    },
+    {
+      "name": "Epics",
+      "layout": "TABLE_LAYOUT",
+      "filter": "label:\"kind:epic\"",
+      "group_by": "Phase",
+      "purpose": "Review child outcomes."
+    },
+    {
+      "name": "Milestones",
+      "layout": "ROADMAP_LAYOUT",
+      "filter": "label:\"kind:gate\"",
+      "group_by": "Milestone",
+      "purpose": "See windows with approved dates."
+    },
+    {
+      "name": "Critical Path",
+      "layout": "TABLE_LAYOUT",
+      "filter": "label:\"path:critical\" -status:Done",
+      "group_by": "Phase",
+      "purpose": "Review unfinished longest-path tasks."
+    },
+    {
+      "name": "Blocked",
+      "layout": "TABLE_LAYOUT",
+      "filter": "status:Blocked",
+      "group_by": "Area",
+      "purpose": "Find blockers and resume conditions."
+    },
+    {
+      "name": "Quality Gates",
+      "layout": "TABLE_LAYOUT",
+      "filter": "label:\"kind:gate\"",
+      "group_by": "Phase",
+      "purpose": "Retain visibility of undated gates and evidence gaps."
+    },
+    {
+      "name": "Repository Work",
+      "layout": "TABLE_LAYOUT",
+      "filter": "repo:Astraive/Solace",
+      "group_by": "Milestone",
+      "purpose": "Reconcile membership with repository issues."
+    }
+  ]
+}
