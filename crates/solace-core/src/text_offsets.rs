@@ -91,6 +91,74 @@ pub enum OffsetError {
     OffsetOverflow,
     NotScalarBoundary,
     NotGraphemeBoundary,
+    ConflictingAffinity,
+}
+
+/// The logical affinity of an endpoint. This is not a direction, traversal
+/// choice, or a policy to round invalid positions toward adjacent clusters.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Affinity {
+    Before,
+    After,
+}
+
+/// Logical anchor/focus ordering in one admitted text, independent of bidi
+/// rendering, screen coordinates and endpoint affinity.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum LogicalDirection {
+    Forward,
+    Backward,
+    Collapsed,
+}
+
+/// A checked same-text endpoint with its deliberately separate affinity.
+/// Not a stable document/block anchor or a mutable host selection.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct ResolvedEndpoint {
+    boundary: Boundary,
+    affinity: Affinity,
+}
+
+impl ResolvedEndpoint {
+    pub const fn boundary(self) -> Boundary {
+        self.boundary
+    }
+    pub const fn affinity(self) -> Affinity {
+        self.affinity
+    }
+}
+
+/// Normalized same-block half-open logical interval without swapping the
+/// original anchor/focus roles. No cross-block traversal or stale mapping.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct ResolvedTextRange {
+    anchor: ResolvedEndpoint,
+    focus: ResolvedEndpoint,
+    direction: LogicalDirection,
+}
+
+impl ResolvedTextRange {
+    pub const fn anchor(self) -> ResolvedEndpoint {
+        self.anchor
+    }
+    pub const fn focus(self) -> ResolvedEndpoint {
+        self.focus
+    }
+    pub const fn direction(self) -> LogicalDirection {
+        self.direction
+    }
+    pub fn start_byte(self) -> u32 {
+        self.anchor
+            .boundary
+            .utf8_byte
+            .min(self.focus.boundary.utf8_byte)
+    }
+    pub fn end_byte(self) -> u32 {
+        self.anchor
+            .boundary
+            .utf8_byte
+            .max(self.focus.boundary.utf8_byte)
+    }
 }
 
 /// Read-only coordinate table for one exact scalar string. The borrowed
@@ -216,5 +284,40 @@ impl<'a> TextOffsets<'a> {
     /// validity. No nearest valid boundary or affinity-based adjustment.
     pub fn convert(&self, input: TextOffset, target: OffsetUnit) -> Result<u32, OffsetError> {
         self.resolve(input).map(|boundary| boundary.in_unit(target))
+    }
+
+    /// Validate two same-text coordinates and preserve their roles and
+    /// independent affinity. A collapsed interval must agree on affinity.
+    /// This is local arithmetic only, not an admitted document selection.
+    pub fn resolve_range(
+        &self,
+        anchor: TextOffset,
+        anchor_affinity: Affinity,
+        focus: TextOffset,
+        focus_affinity: Affinity,
+    ) -> Result<ResolvedTextRange, OffsetError> {
+        let anchor = ResolvedEndpoint {
+            boundary: self.resolve(anchor)?,
+            affinity: anchor_affinity,
+        };
+        let focus = ResolvedEndpoint {
+            boundary: self.resolve(focus)?,
+            affinity: focus_affinity,
+        };
+        let direction = match anchor.boundary.utf8_byte.cmp(&focus.boundary.utf8_byte) {
+            std::cmp::Ordering::Less => LogicalDirection::Forward,
+            std::cmp::Ordering::Greater => LogicalDirection::Backward,
+            std::cmp::Ordering::Equal => {
+                if anchor.affinity != focus.affinity {
+                    return Err(OffsetError::ConflictingAffinity);
+                }
+                LogicalDirection::Collapsed
+            }
+        };
+        Ok(ResolvedTextRange {
+            anchor,
+            focus,
+            direction,
+        })
     }
 }

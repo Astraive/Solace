@@ -1,7 +1,9 @@
 use OffsetUnit::{GraphemeOrdinal, Utf8Byte, Utf16CodeUnit};
 use solace_core::{
     rich_text::{Mark, MarkSpan, RichText},
-    text_offsets::{Boundary, OffsetError, OffsetUnit, TextOffset, TextOffsets},
+    text_offsets::{
+        Affinity, Boundary, LogicalDirection, OffsetError, OffsetUnit, TextOffset, TextOffsets,
+    },
 };
 
 const UNITS: [OffsetUnit; 3] = [Utf8Byte, Utf16CodeUnit, GraphemeOrdinal];
@@ -156,6 +158,73 @@ fn negative_and_platform_independently_overflowing_values_are_refused() {
             );
         }
     }
+}
+
+#[test]
+fn same_block_logical_direction_keeps_original_roles_and_affinities() {
+    let table = TextOffsets::try_new("Ae\u{0301}👩\u{200d}💻אבZ").unwrap();
+    let backward = table
+        .resolve_range(
+            input(Utf16CodeUnit, 10),
+            Affinity::After,
+            input(GraphemeOrdinal, 2),
+            Affinity::Before,
+        )
+        .unwrap();
+    assert_eq!(backward.direction(), LogicalDirection::Backward);
+    assert_eq!((backward.start_byte(), backward.end_byte()), (4, 19));
+    assert_eq!(triple(backward.anchor().boundary()), [19, 10, 5]);
+    assert_eq!(backward.anchor().affinity(), Affinity::After);
+    assert_eq!(triple(backward.focus().boundary()), [4, 3, 2]);
+    assert_eq!(backward.focus().affinity(), Affinity::Before);
+    let forward = table
+        .resolve_range(
+            input(Utf8Byte, 4),
+            Affinity::Before,
+            input(Utf8Byte, 19),
+            Affinity::After,
+        )
+        .unwrap();
+    assert_eq!(forward.direction(), LogicalDirection::Forward);
+    assert_eq!((forward.start_byte(), forward.end_byte()), (4, 19));
+    assert_eq!(forward.anchor(), backward.focus());
+    assert_eq!(forward.focus(), backward.anchor());
+}
+
+#[test]
+fn collapsed_nonvisual_affinity_must_agree_and_invalid_endpoint_never_snaps() {
+    let table = TextOffsets::try_new("e\u{0301}x").unwrap();
+    for affinity in [Affinity::Before, Affinity::After] {
+        let caret = table
+            .resolve_range(
+                input(Utf8Byte, 3),
+                affinity,
+                input(Utf16CodeUnit, 2),
+                affinity,
+            )
+            .unwrap();
+        assert_eq!(caret.direction(), LogicalDirection::Collapsed);
+        assert_eq!((caret.start_byte(), caret.end_byte()), (3, 3));
+        assert_eq!(caret.anchor(), caret.focus());
+        assert_eq!(
+            table.resolve_range(
+                input(Utf8Byte, 1),
+                affinity,
+                input(Utf16CodeUnit, 2),
+                affinity
+            ),
+            Err(OffsetError::NotGraphemeBoundary)
+        );
+    }
+    assert_eq!(
+        table.resolve_range(
+            input(Utf8Byte, 3),
+            Affinity::Before,
+            input(GraphemeOrdinal, 1),
+            Affinity::After
+        ),
+        Err(OffsetError::ConflictingAffinity)
+    );
 }
 
 #[test]
