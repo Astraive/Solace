@@ -114,10 +114,21 @@ reason across native and WASM paths.
 | --- | --- |
 | `stale-revision` | `base-revision-mismatch`: transaction or anchor addresses an incompatible revision. Do not retry automatically against the latest revision. |
 | `malformed-data` | `invalid-scalar-encoding`, `invalid-field-shape`, `duplicate-property-key`: data cannot be decoded into the declared structural input grammar. Reject invalid Unicode, do not repair it. |
-| `schema-mismatch` | `unsupported-schema`, `unsupported-validation-profile`, `unknown-block-type`, `invalid-property`, `unknown-mark`: valid structural input is incompatible with the bound semantic schema/profile. |
-| `invalid-target` | `wrong-document`, `missing-block`, `deleted-block`, `duplicate-block-id`, `root-misuse`, `invalid-parent`, `cycle`, `non-text-target`: identities or target relationships violate model invariants. |
+| `schema-mismatch` | `unsupported-schema`, `unsupported-validation-profile`, `unknown-block-type`, `invalid-property`, `unknown-mark`, `incompatible-block-type`, `incompatible-block-properties`: valid structural input is incompatible with the bound semantic schema/profile. |
+| `invalid-target` | `wrong-document`, `missing-block`, `deleted-block`, `duplicate-block-id`, `root-misuse`, `invalid-parent`, `cycle`, `non-text-target`, `same-block`, `invalid-survivor`, `different-parent`, `nonadjacent-blocks`: identities or target relationships violate model invariants. |
 | `invalid-range` | `invalid-index`, `invalid-offset-unit`, `offset-outside-text`, `offset-not-integer`, `offset-overflow`, `not-scalar-boundary`, `not-grapheme-boundary`, `invalid-interval`, `conflicting-affinity`: positions/intervals are invalid. A well-formed coordinate with an unknown/missing unit tag receives the explicit unit failure; a field not structurally readable is malformed. |
 | `quota-rejected` | `limit-exceeded`: exact applicable limit ID and numeric maximum identify the quota; optionally provide a safe observed count or a lower bound known to exceed it. |
+
+For a checked split or join, `incompatible-block-type` identifies known
+but incompatible text-block types (the requested split sibling type or
+the two join operands); `incompatible-block-properties` identifies known
+types whose exact typed properties cannot be joined. Neither means an
+unknown schema type. Join target constraints use `same-block` for a
+repeated operand, `invalid-survivor` when the survivor is neither
+operand, `different-parent` when the operands do not share an immediate
+parent, and `nonadjacent-blocks` when they are not in forward adjacent
+sibling order. Retain the actual failing operation index and do not
+infer identities, conversion or flattening from these failures.
 
 For known input failures do not return a catch-all internal error,
 ambiguous success status, or a shortened successful transaction.
