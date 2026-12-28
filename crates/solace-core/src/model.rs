@@ -1,4 +1,4 @@
-//! Typed identifiers and known block shapes for the initial model.
+//! Typed plain-text document model and immutable snapshot admission.
 //!
 //! This first model slice represents the known group, paragraph and heading
 //! shapes. It deliberately does not define a public serialization format,
@@ -6,12 +6,19 @@
 //! extension schemas. Hosts must not treat an admitted model as persistence,
 //! permission, or a compatible imported live session.
 
+use crate::Revision;
+use std::{collections::HashMap, sync::Arc};
+
 // Match the admitted portable/bridge candidate identifier byte bound without
 // choosing an external Rust representation or ID generation strategy.
 const MAX_IDENTIFIER_BYTES: usize = 256;
+const MAX_BLOCK_COUNT: usize = 100_000;
+const MAX_TREE_DEPTH: usize = 128;
+const MAX_BLOCK_TEXT_BYTES: usize = 1_048_576;
+const MAX_DOCUMENT_TEXT_BYTES: usize = 67_108_864;
 
-/// A bounded typed-construction refusal; never carries caller-supplied text
-/// or identifiers.
+/// A bounded model-construction refusal; never carries caller-supplied text,
+/// identifiers or a partially initialized document.
 ///
 /// These are Rust-side reasons, not the encoded public diagnostic schema.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -19,6 +26,15 @@ pub enum ModelError {
     EmptyIdentifier,
     IdentifierTooLong,
     InvalidHeadingLevel,
+    DuplicateBlockId,
+    MissingBlock,
+    InvalidParent,
+    Cycle,
+    UnreachableBlock,
+    TreeDepthExceeded,
+    BlockCountExceeded,
+    BlockTextBytesExceeded,
+    DocumentTextBytesExceeded,
 }
 
 fn checked_identity(value: &str) -> Result<String, ModelError> {
@@ -170,4 +186,189 @@ impl Block {
             BlockData::Group { .. } => None,
         }
     }
+}
+
+/// A complete immutable model view, independent of Rust memory or wire layout.
+/// The virtual root is represented only by its child list, never a live block.
+pub struct DocumentSnapshot {
+    document_id: DocumentId,
+    revision: Revision,
+    root_child_ids: Vec<BlockId>,
+    blocks: Vec<Block>,
+}
+
+impl DocumentSnapshot {
+    pub fn document_id(&self) -> &DocumentId {
+        &self.document_id
+    }
+
+    pub fn revision(&self) -> Revision {
+        self.revision
+    }
+
+    pub fn root_child_ids(&self) -> &[BlockId] {
+        &self.root_child_ids
+    }
+
+    /// Semantic depth-first preorder, independent of the input table order.
+    pub fn blocks(&self) -> &[Block] {
+        &self.blocks
+    }
+}
+
+/// An admitted document at a starting revision within its own lineage.
+///
+/// The caller explicitly provides the logical ID and starting revision for the
+/// constructor. This does not import a live revision or define how a session
+/// allocates lineage identities. There is no editing API in this slice.
+pub struct Document {
+    snapshot: Arc<DocumentSnapshot>,
+}
+
+impl Document {
+    /// Admit a complete typed tree atomically, independent of record order.
+    ///
+    /// No half-built document is observable. Input block records are consumed
+    /// only into an immutable model after uniqueness, reachability, parentage
+    /// and initial resource guards succeed. Full tree/schema/rich-text
+    /// validation, persistent lookup and transaction staging remain separate
+    /// planned slices.
+    pub fn try_new(
+        document_id: DocumentId,
+        revision: Revision,
+        root_child_ids: Vec<BlockId>,
+        blocks: Vec<Block>,
+    ) -> Result<Self, ModelError> {
+        let order = validated_order(&root_child_ids, &blocks)?;
+        validate_text_budget(&blocks)?;
+
+        // Move each validated record exactly once into semantic order; no
+        // second mutable copy of text or partially observable live state.
+        let mut records: Vec<_> = blocks.into_iter().map(Some).collect();
+        let mut ordered = Vec::with_capacity(records.len());
+        for index in order {
+            let block = records
+                .get_mut(index)
+                .and_then(Option::take)
+                .ok_or(ModelError::InvalidParent)?;
+            ordered.push(block);
+        }
+        Ok(Self {
+            snapshot: Arc::new(DocumentSnapshot {
+                document_id,
+                revision,
+                root_child_ids,
+                blocks: ordered,
+            }),
+        })
+    }
+
+    /// Capture the current immutable view. The returned owned view remains
+    /// valid even after this document is dropped.
+    pub fn snapshot(&self) -> Arc<DocumentSnapshot> {
+        Arc::clone(&self.snapshot)
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Visit {
+    Enter { index: usize, depth: usize },
+    Exit { index: usize },
+}
+
+#[derive(Clone, Copy)]
+enum VisitState {
+    Unseen,
+    Visiting,
+    Complete,
+}
+
+// Minimal construction guard: bounded, iterative and independent of input
+// record order. An approved later tree-validator slice can centralize these
+// checks and provide complete profile/error-path evidence. No recursion or
+// reliance on hash-map iteration supplies the document order.
+fn validated_order(roots: &[BlockId], blocks: &[Block]) -> Result<Vec<usize>, ModelError> {
+    if blocks.len() > MAX_BLOCK_COUNT {
+        return Err(ModelError::BlockCountExceeded);
+    }
+    let mut by_id = HashMap::with_capacity(blocks.len());
+    for (index, block) in blocks.iter().enumerate() {
+        if by_id.insert(block.id(), index).is_some() {
+            return Err(ModelError::DuplicateBlockId);
+        }
+    }
+
+    // A valid tree has one incoming parent/root reference per live block.
+    // Bound even hostile reference lists before allocating traversal work.
+    let mut references = roots.len();
+    if references > MAX_BLOCK_COUNT {
+        return Err(ModelError::InvalidParent);
+    }
+    for block in blocks {
+        references = references
+            .checked_add(block.child_ids().len())
+            .ok_or(ModelError::InvalidParent)?;
+        if references > MAX_BLOCK_COUNT {
+            return Err(ModelError::InvalidParent);
+        }
+    }
+
+    let mut marks = vec![VisitState::Unseen; blocks.len()];
+    let mut order = Vec::with_capacity(blocks.len());
+    let mut stack = Vec::with_capacity(roots.len());
+    let mut deepest = 0;
+    for id in roots.iter().rev() {
+        let index = *by_id.get(id).ok_or(ModelError::MissingBlock)?;
+        stack.push(Visit::Enter { index, depth: 1 });
+    }
+    while let Some(visit) = stack.pop() {
+        match visit {
+            Visit::Enter { index, depth } => {
+                match marks[index] {
+                    VisitState::Visiting => return Err(ModelError::Cycle),
+                    VisitState::Complete => return Err(ModelError::InvalidParent),
+                    VisitState::Unseen => marks[index] = VisitState::Visiting,
+                }
+                deepest = deepest.max(depth);
+                order.push(index);
+                stack.push(Visit::Exit { index });
+                for id in blocks[index].child_ids().iter().rev() {
+                    let index = *by_id.get(id).ok_or(ModelError::MissingBlock)?;
+                    stack.push(Visit::Enter {
+                        index,
+                        depth: depth + 1,
+                    });
+                }
+            }
+            Visit::Exit { index } => marks[index] = VisitState::Complete,
+        }
+    }
+    if order.len() != blocks.len() {
+        return Err(ModelError::UnreachableBlock);
+    }
+    // Determine topology before depth so a reachable cycle is not presented
+    // as a depth overflow. Work was already bounded by block/reference count.
+    if deepest > MAX_TREE_DEPTH {
+        return Err(ModelError::TreeDepthExceeded);
+    }
+    Ok(order)
+}
+
+fn validate_text_budget(blocks: &[Block]) -> Result<(), ModelError> {
+    let mut total = 0usize;
+    for block in blocks {
+        if let Some(text) = block.text() {
+            let len = text.len();
+            if len > MAX_BLOCK_TEXT_BYTES {
+                return Err(ModelError::BlockTextBytesExceeded);
+            }
+            total = total
+                .checked_add(len)
+                .ok_or(ModelError::DocumentTextBytesExceeded)?;
+            if total > MAX_DOCUMENT_TEXT_BYTES {
+                return Err(ModelError::DocumentTextBytesExceeded);
+            }
+        }
+    }
+    Ok(())
 }

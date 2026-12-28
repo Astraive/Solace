@@ -1,4 +1,4 @@
-//! Native core revision and typed block primitives.
+//! Native core revision primitives and typed document model.
 //!
 //! The model is not a full editor, transaction engine, rich-text codec,
 //! persistence service, or platform binding.
