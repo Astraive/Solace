@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "trace-observation-canonical-calibration",
+      "revision": 1,
+      "class": "synthetic-trace",
+      "issue": "QA-007",
+      "criterion": "trace-observation-comparison",
+      "purpose": "trace-comparator-calibration",
+      "targets": [
+        "bun",
+        "node"
+      ],
+      "inputs": [
+        {
+          "label": "trace",
+          "path": "tests/editor/traces/trace-v1.json",
+          "byteLength": 26942,
+          "sha256": "9ddb97359a21140a20a38c2610c91965d95f14ea25b4380adad478b23d2516ca"
+        },
+        {
+          "label": "observation",
+          "path": "tests/editor/traces/observation-v1.json",
+          "byteLength": 26942,
+          "sha256": "d93672a6aee31f1c88a6c67f285f956e2ee3326160180f11741b90b41fe2184a"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Original authored literal semantic checkpoints from reviewed CORE-001/002/003/004/005 design contrasts; no editor executed and no actual user data. Independent calibration observation has nonsemantic property and mark-set ordering variation. New canonical-calibration identity replaces the unaccepted scratch-only explicit plain intervals with CORE-010/CODEC-001 sparse canonical mark runs; no actual engine run.",
+        "creator": "Solace QA-007 authorized contributor",
+        "originRef": "https://github.com/Astraive/Solace/issues/124",
+        "permissionRef": "Authorized Solace synthetic trace comparator calibration and repository contribution; no external asset or broader license claim.",
+        "permittedPurpose": "trace-comparator-calibration",
+        "permittedTargets": [
+          "bun",
+          "node"
+        ],
+        "redistributionPermitted": true,
+        "generation": {
+          "method": "authored-literal",
+          "encoding": "utf-8",
+          "lineEndings": "LF"
+        },
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "Exact ordered operation and semantic before/result/after observations including document tree, marks, selection direction and local history; object and mark-set order alone may normalize.",
+        "contrast": "Reject success without expected effect, partial refusal mutation, dropped selection, reordered semantic arrays or mismatched typed refusal at first stable field. Refuse noncanonical captured runs and lossy decoded numeric values before equality.",
+        "limitation": "Comparator calibration only; not a real editor, Core/WASM/native product trace, browser support or performance evidence."
+      }
+    }
+  ]
+}
