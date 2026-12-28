@@ -425,3 +425,33 @@ export function validateRunReceipt(raw: unknown, approved: ReceiptContext): Chec
   capture(v,approved);
   return Object.freeze({record: v as unknown as RunReceiptV1,qualification:"not-established"});
 }
+
+/** Small in-memory append-only record collection. It is not a persistent
+ * evidence service, independent review, or newest-result-wins gate.
+ * Exact re-submissions are idempotent. Corrections preserve the old
+ * immutable result and use a new record ID and explicit supersedes link. */
+export class ReceiptLedger {
+  #entries = new Map<string, CheckedRunReceipt>();
+  add(raw: unknown, approved: ReceiptContext): CheckedRunReceipt {
+    const checked = validateRunReceipt(raw,approved);
+    const id = checked.record.recordId;
+    const previous = this.#entries.get(id);
+    if (previous) {
+      if (JSON.stringify(previous.record) !== JSON.stringify(checked.record)) refuse("history-changed","recordId");
+      return previous;
+    }
+    if (checked.record.supersedes !== null) {
+      const old = this.#entries.get(checked.record.supersedes);
+      if (!old) refuse("unknown-superseded-record","supersedes");
+      // A correction can pin a different source/build or procedure, but
+      // must not imply replacing another criterion or target's result.
+      if (old.record.issue !== checked.record.issue || old.record.criterion !== checked.record.criterion ||
+          old.record.target.id !== checked.record.target.id ||
+          old.record.target.modality !== checked.record.target.modality) refuse("history-changed","supersedes");
+    }
+    this.#entries.set(id,checked);
+    return checked;
+  }
+  get(id: string): CheckedRunReceipt | undefined { return this.#entries.get(id); }
+  records(): readonly CheckedRunReceipt[] { return Object.freeze([...this.#entries.values()]); }
+}

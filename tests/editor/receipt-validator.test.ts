@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { FixtureRegistry } from "../../packages/test-kit/src/fixture-registry.ts";
 import {
   ReceiptValidationError,
+  ReceiptLedger,
   validateRunReceipt,
   type ReceiptContext,
   type ReceiptErrorCode,
@@ -219,6 +220,31 @@ test("pinned decision review receipt is distinct from runtime artifact receipt",
   rejects({ ...raw, decisionSource: { ...decision, sha256: "b".repeat(64) } }, "decision-identity-mismatch", "decisionSource", decisionContext);
   const forgedContext: ReceiptContext = { ...decisionContext, target: context.target };
   rejects({ ...raw, target: context.target }, "target-modality-mismatch", "target.modality", forgedContext);
+});
+
+test("immutable ledger stores Fail; altered same ID cannot turn into Pass", () => {
+  const ledger = new ReceiptLedger();
+  const raw = receipt({
+    status: "Fail", captureOutcome: "failed", observed: { text: "AX", documentRevision: 1 },
+  });
+  const historical = ledger.add(raw, context);
+  assert.equal(historical.record.status, "Fail");
+  assert.equal(ledger.get("synthetic-receipt-a")?.record.status, "Fail");
+  // The exact re-submission is idempotent; altering caller objects is not.
+  assert.equal(ledger.add(raw, context), historical);
+  (raw.observed as {text: string}).text = "changed later";
+  assert.deepEqual(historical.record.observed, { text: "AX", documentRevision: 1 });
+  assert.throws(() => ledger.add(receipt(), context), (e: unknown) =>
+    e instanceof ReceiptValidationError && e.code === "history-changed" && e.field === "recordId");
+  const rerun = ledger.add(receipt({
+    recordId: "synthetic-rerun-b", supersedes: "synthetic-receipt-a",
+  }), context);
+  assert.equal(rerun.record.status, "Pass");
+  assert.equal(rerun.qualification, "not-established");
+  assert.deepEqual(ledger.records().map(r=>r.record.status), ["Fail","Pass"]);
+  assert.ok(Object.isFrozen(ledger.records()) && Object.isFrozen(ledger.get("synthetic-receipt-a")!.record));
+  assert.throws(() => ledger.add(receipt({ recordId: "synthetic-unknown-rerun", supersedes: "unknown" }), context), (e: unknown) =>
+    e instanceof ReceiptValidationError && e.code === "unknown-superseded-record" && e.field === "supersedes");
 });
 
 test("malformed JSON shape is refused without invoking getters or exposing input content", () => {
