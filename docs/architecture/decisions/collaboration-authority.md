@@ -96,25 +96,34 @@ require review and actual independent qualification before admission.
 
 ## Checked acceptance, delivery and failure ordering
 
-1. Require admitted compatible mode and actual server-owned typed route,
-   verified current credential/actor/client, tenant/workspace scope and
-   object/action/field policy using SEC's deny precedence and approved
-   grant intersection. Compare exact profile/schema/core/segmentation/
-   codec, current authority/fence and bound provider mapping. Treat all
-   actor/peer IDs, route selectors and update bytes as untrusted. Bound
-   allocation, parsing, depth, lengths, causal pending and queues before
-   expensive staging. No generic map execution, ACL/property escalation,
-   arbitrary URL fetch or hidden-field disclosure through raw provider
-   data. A complete authorized editable projection is required; where
-   unavailable, deny or separately qualified redacted read-only scope,
-   never unsafe partial editable/portable export (SEC-003 prerequisite).
+1. Require admitted compatible envelope and actual server-owned typed
+   route, verified current credential/actor/client, tenant/workspace scope
+   and appropriate object/action/field policy using SEC's deny precedence
+   and approved grant intersection. Establish current verified authority,
+   placement and page binding from trusted state, not request selectors.
+   Bound envelope parse, lengths and identity/digest extraction before
+   any lookup; do not expand untrusted content or provider state yet.
+   The result-read route and novel-write route have distinct checks.
 2. Resolve an exact committed scoped request identity and input while
-   current actor/result-read authorization holds **before** applying
-   novel-write generation/fence checks. A prior commit may already have
-   advanced generation. Changed input/key binding conflicts, unavailable
-   result authority is unknown, not a negative receipt. A novel write
-   needs current write grant, admitted causal source and exact checked
-   target; provider-origin metadata is not an authorization decision.
+   current actor/result-read authorization and safe result projection/
+   disclosure hold **before** applying novel-write generation/fence
+   checks. A prior commit may already have advanced generation or its
+   submitted writer grant/fence may have been superseded; neither alone
+   prevents returning the exact prior result when its separate current
+   result-read permission still holds. Full editable projection is a
+   novel-write/subscription requirement, not an extra prerequisite on a
+   currently authorized safe result-read. Changed input/key binding
+   conflicts, unavailable result authority is unknown, not a negative
+   receipt. Only a novel write needs current applicable writer grant/
+   fence, admitted causal source and exact checked target. Provider-origin
+   metadata is not an authorization decision.
+   Before new collaborative subscription or mutation, require compatible
+   schema/core/segmentation/codec and provider mapping, actual current
+   grant and complete authorized editable projection; otherwise deny or
+   separately qualified redacted read-only scope (SEC-003 prerequisite).
+   Bound allocation, parsing, depth, lengths, causal pending and queues
+   before staging. No generic map execution, ACL/property escalation,
+   arbitrary URL fetch or hidden-field disclosure from provider data.
 3. Stage novel frozen update on isolated bounded provider candidate
    state. Validate complete causal prerequisites or explicit bounded
    dependency-pending state; no acknowledgement of unapplied update.
