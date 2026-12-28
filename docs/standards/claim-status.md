@@ -34,11 +34,13 @@ visible.
 `packages/sdk` and `packages/editor`. For the documentation baseline,
 the check below verifies that the SDK design document is tracked and that
 no entries for the planned product roots or manifests appear in that tree.
+The tree ID identifies the exact contents, independent of commit metadata.
+Fetch the history containing that foundation snapshot before rerunning.
 
 ```sh
-base=41c68111029b598ad34943accd72d905d8828687
-git cat-file -e "$base:docs/architecture/sdk-and-adapters.md"
-git ls-tree --name-only "$base" -- crates packages apps Cargo.toml package.json bun.lock
+tree=e99a3880cff8b83f6ee6794c832359adbe570c9a
+git cat-file -e "$tree:docs/architecture/sdk-and-adapters.md"
+git ls-tree --name-only "$tree" -- crates packages apps Cargo.toml package.json bun.lock
 ```
 
 Reviewed wording for that scope: “The baseline includes the SDK design.
