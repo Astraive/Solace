@@ -179,6 +179,15 @@ impl Block {
         }
     }
 
+    // Only construction-store internals may modify a group child list.
+    // Immutable snapshots expose no mutable block or store access.
+    pub(crate) fn group_child_ids_mut(&mut self) -> Option<&mut Vec<BlockId>> {
+        match &mut self.data {
+            BlockData::Group { child_ids } => Some(child_ids),
+            BlockData::Paragraph { .. } | BlockData::Heading { .. } => None,
+        }
+    }
+
     /// Exact scalar text for a text block; containers have no text payload.
     pub fn text(&self) -> Option<&str> {
         match &self.data {
