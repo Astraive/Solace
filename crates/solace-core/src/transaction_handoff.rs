@@ -134,11 +134,12 @@ impl PendingOutboundTransitions {
 
 /// Internal logical handoff representation v2 (not wire size):
 /// v1 metadata plus one supplement tag per actual effect, retained new
-/// block body/authoritative mark runs or specialized payload, and root flag
-/// + ordered affected ID list. Account every actually owned supplemental
+/// block body/authoritative mark runs or specialized payload, plus the root
+/// flag and ordered affected ID list. Account every actually owned supplemental
 /// field. Borrowing ordinary effect text/IDs into the view is not a second
 /// copy. Caller-specific selection projection is not retained here.
-/// one version tag; scoped lineage marker; document/schema/profile text as
+///
+/// One version tag; scoped lineage marker; document/schema/profile text as
 /// 4-byte length + exact UTF-8; schema version; two 8-byte opaque revision
 /// accounting terms; optional charge metadata tag+8; 4-byte effect count.
 /// Per effect one tag + operation index and three counts (8 bytes each).
