@@ -92,8 +92,11 @@ Expose documented, versioned extension points for block schemas, commands,
 renderers, and import/export. Extensions cannot bypass engine invariants.
 Presentation plugins should not implicitly gain file, network, or storage
 access. Load heavier blocks, syntax highlighting, or embeds only when
-needed. See the [document engine](document-engine.md) for transaction and
-serialization constraints.
+needed. The [extension contract](adr/extension-contract.md) defines
+host-selected compatible schema, command, presentation and codec
+responsibilities, including preservation on unavailable rendering or
+incompatible import. See the [document engine](document-engine.md)
+for transaction and serialization constraints.
 
 ## Browser and native behavior
 

@@ -115,7 +115,9 @@ resolve embedded references, or expose unknown opaque bags to renderer
 plugins. No broader session or storage object is passed for convenience.
 
 For visual behavior follow the
-[Solace design-system rules](../../standards/design-system.md) and the
+[Solace design-system rules](../../standards/design-system.md),
+the repository's UI/UX handbook (the [accepted review revision](https://github.com/Astraive/Solace/blob/8275a9e8dbac68c65ffe9a69e1405529fafb358b/docs/uiux/surfaces/editor-and-sdk.md)
+establishes the editor/SDK surface and evidence policy), and the
 approved host's input/accessibility obligations. Describe block purpose
 with real text and accessible state. Preserve authored content rather
 than substituting unsupported color, markup, media or icon assets.
