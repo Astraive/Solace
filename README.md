@@ -6,7 +6,7 @@ Solace is a planned block editor SDK and self-hostable workspace, with a Rust do
 
 ## Two ways to use Solace
 
-- **Embed the editor.** Use a framework-independent TypeScript SDK for document editing, then choose a renderer or supply your own UI. The SDK should not require a Solace account or server.
+- **Embed the editor.** Use the headless TypeScript SDK with your own UI, or use the planned ready-to-embed editor with its built-in controls. Neither should require a Solace account or server.
 - **Host the workspace.** Run a notes and documents application built on the same editing engine and documented SDK. Storage, accounts, collaboration, and hosting belong to the workspace, not the editor.
 
 TONY Spaces is the intended first downstream consumer, not a dependency or an existing integration. TONY and other hosts should use public interfaces rather than a private fork.

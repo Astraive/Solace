@@ -8,7 +8,7 @@ Solace is in planning. Design documents describe intended capabilities and evide
 | [Architecture overview](architecture/overview.md) | Component boundaries, technology choices, and the proposed delivery sequence. |
 | [Monorepo layout](architecture/monorepo-layout.md) | Planned crates, packages, apps, and Bun-first tooling. |
 | [Document engine](architecture/document-engine.md) | Transactions, history, change sets, and the portable document contract. |
-| [SDK and adapters](architecture/sdk-and-adapters.md) | Framework-independent APIs and browser/native rendering responsibilities. |
+| [SDK and adapters](architecture/sdk-and-adapters.md) | Headless APIs, ready-to-embed editor, package dependencies, and browser/native edit flow. |
 | [Workspace and sync](architecture/workspace-and-sync.md) | Local persistence, self-hosting, and optional collaboration. |
 | [Contributor preflight](guides/contributor-preflight.md) | Scope, verification, and evidence before opening a change. |
 | [Benchmarking](guides/benchmarking.md) | Matched workloads, measurement boundaries, and performance acceptance. |

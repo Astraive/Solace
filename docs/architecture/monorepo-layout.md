@@ -7,7 +7,7 @@ published packages.
 
 ## Target structure
 
-The initial design calls for **seven Rust crates, eight TypeScript packages,
+The initial design calls for **seven Rust crates, nine TypeScript packages,
 and four apps**. Create each workspace member when its first real use case
 lands, not as an empty placeholder.
 
@@ -25,6 +25,7 @@ Solace/
 │   ├── sdk/               # Framework-independent TypeScript editor API
 │   ├── dom/               # DOM rendering, selection, and input
 │   ├── react/             # React adapter
+│   ├── editor/            # Ready-to-embed web editor
 │   ├── extensions/        # Standard blocks and plugins
 │   ├── mobile/            # React Native integration
 │   ├── test-kit/          # Shared test fixtures and helpers
@@ -54,7 +55,9 @@ Solace/
   depend on it; it does not depend on UI, networking, storage, or app code.
 - The SDK exposes the editing contract to consumers. DOM, React, and mobile
   adapters integrate that contract with platform input and rendering. The
-  headless SDK does not depend on the visual packages or app services.
+  headless SDK does not depend on visual packages or app services. The
+  ready-to-embed editor composes the React adapter and visual packages
+  without depending on the workspace or server.
 - The [UI and icon packages](../standards/design-system.md) support the app shells and optional consumer UI.
   Workspace storage and access policy stay above the editor. The server is
   a Rust binary crate, not a fifth application in this count.
@@ -77,6 +80,12 @@ development toolchain, not the runtime for browser, Tauri WebView, or
 native Expo code. Platform-specific toolchain requirements and any
 compatibility exceptions need evidence from a real build.
 
-Start with the core, codec, WASM boundary, SDK, DOM, and React adapter.
-Add the rest when their integration and acceptance gates are in scope.
-See the [delivery sequence](overview.md#delivery-sequence).
+Build the Rust core and codec before the WASM and native bindings. Build
+Bun workspace packages in dependency order: SDK before DOM and extensions;
+DOM before React; React, UI, icons, and extensions before the composed
+editor; editor before web, desktop, and playground consumers. UI and icons
+can be developed independently of the engine. The SDK and native bridge
+are prerequisites for the mobile adapter and then the mobile app. Run
+only the gates relevant to each slice; the browser and mobile release
+paths are independent. See the [package graph](sdk-and-adapters.md#dependency-map)
+and [delivery sequence](overview.md#delivery-sequence).

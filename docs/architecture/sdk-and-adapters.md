@@ -1,31 +1,118 @@
-# SDK and adapters
+# SDK, adapters, and ready-to-embed editor
 
-**Status: proposed.** Names and signatures are illustrative; no package names or APIs are shipped.
+**Status: proposed.** No packages, API signatures, binaries, or registry
+names are shipped. The [monorepo layout](monorepo-layout.md) reserves these
+boundaries, and their contracts still need implementation and verification.
 
-## TypeScript boundary
+## Package responsibilities
 
-Provide the same typed command and document contracts to framework wrappers and standalone hosts. The core adapter receives an engine handle, exposes explicit operations and transactions, and subscribes to ordered changes. Hosts own the editor container and optional persistence; selecting a framework does not change the file format or operation semantics.
+| TypeScript package | Owns | Intended exposure |
+| --- | --- | --- |
+| `sdk` | Framework-independent editing sessions, commands and transactions, snapshots, subscriptions, and extension contracts. Receives an engine binding. | Public headless SDK candidate. |
+| `dom` | Browser rendering, selection and input translation, block reconciliation, composition, and clipboard integration. | Public vanilla browser adapter candidate. |
+| `react` | React lifecycle, bindings, and hooks for the DOM adapter. No workspace state or full editor chrome. | Public React adapter candidate. |
+| `editor` | A ready-to-embed web editor composed for React: editing surface, standard extensions, command menus, toolbar, and optional UI controls. | Public drop-in component candidate. |
+| `extensions` | Opt-in standard blocks, formatting commands, and import/export extensions over validated SDK contracts. No app logic. | Public extension bundle candidate. |
+| `mobile` | React Native integration with a platform-native editable surface and shared Rust semantics. Does not import the web editor. | Public mobile adapter candidate after device validation. |
+| `ui` | Grayscale semantic tokens and accessible visual primitives; no document logic. | Shared implementation package; independent publication undecided. |
+| `icons` | Original framework-independent SVG geometry and individual glyph exports. | Shared implementation package; independent publication undecided. |
+| `test-kit` | Reusable synthetic fixtures, assertions, and host harness helpers. | Repo-internal dev dependency; never a production dependency. |
 
-Expose documented, versioned extension points for block schemas, commands, renderers, and import/export. Schema validation and engine invariants remain in force when an extension is installed. Presentation plugins should not implicitly grant file, network, or storage access. Make extension loading opt-in; do not require heavy blocks, syntax highlighting, or embeds on the initial editor path.
+Publishing internal packages as transitive build artifacts, if needed, does
+not make their APIs supported for third-party use. Decide stable exports,
+versioning, targets, and registry availability before claiming compatibility.
 
-## Web rendering and input
+## Dependency map
 
-- Keep the DOM adapter in TypeScript, with the browser responsible for text rendering, accessibility and platform input. React is an adapter for lifecycle, components, and host integration, not a dependency of the model.
-- Reconcile changes at block granularity. Preserve stable DOM identity for focused or composing content; do not remount or rebuild the whole page on ordinary edits.
-- Evaluate variable-height virtualization for long documents. Keep active composition and selection endpoints mounted, and design cross-block selection, scrolling, focus, clipboard, and accessible navigation before shipping the optimized path. Provide a supported alternative if virtualization breaks any required behavior.
-- Keep synchronous work on the edit path bounded. Move expensive indexing, import and export, and deferred media work off that path; do not put a worker round-trip between a keystroke and its visible result without measuring the impact.
-- Translate OS or browser composition state, clipboard formats, keyboard shortcuts, pointer interactions, and selection anchors explicitly. Test Unicode, right-to-left, screen-reader, native selection, and undo behavior instead of only simulating keyboard events.
+Arrows point **from a consumer to a dependency**, not in the direction of
+edit events. These are intended boundaries, not existing imports.
 
-The [monochrome design system and original icons](../standards/design-system.md)
-are optional visual layers. They do not belong in the headless SDK or in
-the edit path.
+```text
+Web workspace / Tauri web surface / TONY / other React hosts
+  → packages/editor
+      → packages/react → packages/dom → packages/sdk
+      → packages/extensions → packages/sdk
+      → packages/ui
+      → packages/icons
 
-## Native mobile path
+Custom DOM host  → packages/dom → packages/sdk
+Custom host      → packages/sdk
+Mobile app       → packages/mobile → packages/sdk
 
-The initial proposal is React Native and Expo for navigation and surrounding UI, with a native editor surface using platform text primitives on iOS and Android. Rust native bindings reuse the document contract; typed, small edit operations cross the platform boundary. Avoid a controlled text input per rendered block or full-document message per edit. Exact Swift/Kotlin, renderer and bridge choices are contingent on prototype measurements.
+Browser host provides WASM implementation of the SDK engine boundary:
+  solace-wasm → solace-core + solace-codec
+Native host provides native implementation of the same boundary:
+  solace-native → solace-core + solace-codec
 
-Native support needs release builds on actual devices. Desktop viewport emulation can check layout, not native input, dropped frames, memory limits, screen-reader behavior, or keyboard and selection semantics.
+solace-codec   → solace-core
+solace-storage → solace-core + solace-codec
+solace-sync    → solace-core + solace-codec
+solace-server  → solace-storage + solace-sync (if enabled)
+```
+
+The playground exercises the public headless, DOM, React, and composed
+editor paths as separate scenarios. Tests and benchmarks may import
+`test-kit`; production code must not. The UI primitives accept icons as
+inputs where practical; the composed editor selects them, without relying
+on a React component inside the core icon assets. Keep cross-platform
+token usage independent of the DOM.
+
+The embedding paths are choices, not mandatory layers. A host can use
+`editor` for defaults, use `react` or `dom` to build its own presentation,
+or use `sdk` with a custom renderer. Hosts provide a document, persistence
+and permissions as needed. The composed editor does not import a Solace
+workspace app or require a server, account, or network connection for edits.
+TONY uses the same supported APIs as any other host.
+
+## Engine and edit flow
+
+1. A host creates or opens a document using the SDK. The SDK takes an
+   engine binding: `solace-wasm` in the browser or `solace-native` on a
+   native surface. The Rust document core owns the state, validation,
+   revisions, transactions, and undo/redo.
+2. The DOM adapter turns input and selection into an explicit edit
+   command. React binds the adapter to application lifecycle. A native
+   adapter maps platform input and selection instead.
+3. The SDK sends a bounded operation against the current revision through
+   the engine handle. Rust applies it atomically or returns an error. It
+   returns the new revision and a compact change set, not the entire
+   document per keystroke.
+4. The renderer reconciles affected blocks and selection anchors. React
+   chrome responds only to relevant updates such as formatting or
+   undo availability. Optional autosave and sync run separately from the
+   synchronous edit path; misses in the ordered change stream require a
+   deliberate resnapshot.
+
+Expose documented, versioned extension points for block schemas, commands,
+renderers, and import/export. Extensions cannot bypass engine invariants.
+Presentation plugins should not implicitly gain file, network, or storage
+access. Load heavier blocks, syntax highlighting, or embeds only when
+needed. See the [document engine](document-engine.md) for transaction and
+serialization constraints.
+
+## Browser and native behavior
+
+Preserve stable DOM identity for focused or composing content. Evaluate
+variable-height virtualization for long documents, keeping active
+composition and selection endpoints mounted. Cover cross-block selection,
+scrolling, clipboard, and accessible navigation before adopting the
+optimization. Keep expensive indexing, bulk I/O, and media work off the
+synchronous edit path. Verify Unicode, right-to-left, screen-reader,
+keyboard, composition, and undo behavior.
+
+The mobile plan uses React Native and Expo for app chrome, plus a native
+editor surface using platform text primitives on iOS and Android. Native
+bindings reuse the core rather than loading the DOM or WebAssembly stack.
+Avoid a controlled JavaScript text input per block or a full-document
+message per edit. Swift/Kotlin bridging and native distribution still need
+release-build evidence on real devices; desktop emulation cannot verify
+mobile input latency, memory, keyboard, or screen-reader behavior.
 
 ## Consumer gates
 
-A standalone TypeScript consumer must run without workspace infrastructure. The first React app proves the adapter independently; the workspace and TONY must use documented interfaces. Additional adapters need their own integration and accessibility tests. Check production bundle initialization, copy/paste and focus, edit stability under large documents, and extension compatibility before widening the support matrix.
+Run standalone SDK, DOM, React, and editor consumers without workspace
+infrastructure. Verify extension compatibility, keyboard and clipboard
+behavior, initial bundle size, and responsiveness using the
+[benchmark guide](../guides/benchmarking.md). The ready-to-embed editor
+adds [monochrome UI and stock icon](../standards/design-system.md) coverage.
+Additional adapters need independent integration and accessibility evidence.
