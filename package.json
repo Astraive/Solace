@@ -1,0 +1,18 @@
+{
+  "name": "solace-workspace",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "check": "bun --check scripts/check-bun-workspace.ts",
+    "test:bootstrap": "bun test --check --timeout 60000 tests/workspace/bun-bootstrap.test.ts",
+    "check:hooks": "sh .githooks/run-python scripts/test-git-hooks.py -v"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  },
+  "trustedDependencies": []
+}
