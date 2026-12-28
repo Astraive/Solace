@@ -62,6 +62,100 @@ fn chain(depth: usize, cycle: bool) -> Vec<Block> {
 }
 
 #[test]
+fn combined_maximum_depth_and_count_are_inclusive_and_canonical() {
+    let mut blocks = chain(TREE_DEPTH, false);
+    let mut roots = vec![bid("D0")];
+    for index in 0..BLOCK_COUNT - TREE_DEPTH {
+        let id = bid(&format!("W{index}"));
+        roots.push(id.clone());
+        blocks.push(Block::paragraph(id, String::new()));
+    }
+    blocks.reverse(); // input table order is deliberately not semantic order
+    let document = build(roots.clone(), blocks).unwrap();
+    let snapshot = document.snapshot();
+    assert_eq!(snapshot.blocks().len(), BLOCK_COUNT);
+    assert_eq!(snapshot.root_child_ids(), roots);
+    for (index, block) in snapshot.blocks().iter().enumerate() {
+        let expected = if index < TREE_DEPTH {
+            format!("D{index}")
+        } else {
+            format!("W{}", index - TREE_DEPTH)
+        };
+        assert_eq!(block.id().as_str(), expected);
+    }
+    let deepest = bid("D127");
+    assert_eq!(snapshot.lookup(&deepest).unwrap().text(), Some(""));
+    assert_eq!(
+        snapshot.parent_of(&deepest).unwrap(),
+        &Parent::Block(bid("D126"))
+    );
+    assert_eq!(snapshot.parent_of(&bid("W99871")).unwrap(), &Parent::Root);
+}
+
+#[test]
+fn empty_virtual_root_is_a_legal_empty_document() {
+    let accepted = build(vec![], vec![]).unwrap();
+    let snapshot = accepted.snapshot();
+    assert!(snapshot.root_child_ids().is_empty());
+    assert!(snapshot.blocks().is_empty());
+    assert!(snapshot.ordered_children(&Parent::Root).unwrap().is_empty());
+}
+
+#[test]
+fn count_and_depth_one_above_maximum_are_refused() {
+    rejected(
+        vec![bid("D0")],
+        chain(TREE_DEPTH + 1, false),
+        ModelError::TreeDepthExceeded,
+    );
+    // All unique, nonempty and structurally legal IDs, with exactly one
+    // independently oversized logical limit, not a duplicate-ID shortcut.
+    let roots: Vec<_> = (0..=BLOCK_COUNT)
+        .map(|index| bid(&format!("B{index}")))
+        .collect();
+    let blocks = roots
+        .iter()
+        .cloned()
+        .map(|id| Block::paragraph(id, String::new()))
+        .collect();
+    rejected(roots, blocks, ModelError::BlockCountExceeded);
+}
+
+#[test]
+fn duplicate_record_and_repeated_root_or_child_membership_are_refused() {
+    rejected(
+        vec![bid("P")],
+        vec![paragraph("P"), paragraph("P")],
+        ModelError::DuplicateBlockId,
+    );
+    rejected(
+        vec![bid("P"), bid("P")],
+        vec![paragraph("P")],
+        ModelError::InvalidParent,
+    );
+    rejected(
+        vec![bid("G")],
+        vec![group("G", &["P", "P"]), paragraph("P")],
+        ModelError::InvalidParent,
+    );
+    rejected(
+        vec![bid("G"), bid("P")],
+        vec![group("G", &["P"]), paragraph("P")],
+        ModelError::InvalidParent,
+    );
+}
+
+#[test]
+fn unreachable_acyclic_records_are_refused_without_hidden_detachment() {
+    rejected(
+        vec![bid("P")],
+        vec![paragraph("P"), group("G", &["Q"]), paragraph("Q")],
+        ModelError::UnreachableBlock,
+    );
+    rejected(vec![], vec![paragraph("P")], ModelError::UnreachableBlock);
+}
+
+#[test]
 fn rooted_and_disconnected_cycles_are_identified_before_depth() {
     rejected(
         vec![bid("D0")],
@@ -96,6 +190,23 @@ fn conflicting_parentage_is_detected_in_disconnected_records_too() {
             group("G", &["Q"]),
             paragraph("P"),
             group("H", &["Q"]),
+        ],
+        ModelError::InvalidParent,
+    );
+}
+
+#[test]
+fn malformed_reference_fanout_is_bounded_before_tree_work() {
+    rejected(
+        vec![bid("P"); BLOCK_COUNT + 1],
+        vec![paragraph("P")],
+        ModelError::InvalidParent,
+    );
+    rejected(
+        vec![bid("G")],
+        vec![
+            Block::group(bid("G"), vec![bid("P"); BLOCK_COUNT]),
+            paragraph("P"),
         ],
         ModelError::InvalidParent,
     );
