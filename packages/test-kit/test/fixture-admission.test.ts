@@ -164,3 +164,125 @@ test("empty pinned bytes are valid; unknown or oversized lengths refuse", async 
   assert.equal(admitted.inputs[0]?.bytes.length, 0);
   await assert.rejects(() => Promise.resolve(source.read(payloadV1, 65_537)), fails("budget-exceeded"));
 });
+
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+import { createNodeFixtureSource } from "../src/fixture-registry-node.ts";
+
+async function withSyntheticRoot<T>(run: (root: string, outside: string) => Promise<T>): Promise<T> {
+  const temp = await mkdtemp(join(tmpdir(), "solace-qa005-"));
+  const root = join(temp, "trusted");
+  const outside = join(temp, "outside");
+  try {
+    await mkdir(join(root, "tests/editor/inputs"), { recursive: true });
+    await mkdir(outside);
+    return await run(root, outside);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}
+function singleRevisionAt(path: string): FixtureRegistry {
+  const manifest: any = readManifest();
+  manifest.fixtures = [manifest.fixtures[0]];
+  manifest.fixtures[0].inputs[0].path = path;
+  return FixtureRegistry.fromManifest(manifest);
+}
+
+test("Node/Bun trusted-root loader reads both exact committed calibration revisions", async () => {
+  const registry = FixtureRegistry.fromManifest(readManifest());
+  const source = await createNodeFixtureSource(fileURLToPath(rootURL));
+  const v1 = await resolveFixture(registry, request(1, "node"), source);
+  const v2 = await resolveFixture(registry, request(2, "node"), source);
+  assert.equal(new TextDecoder().decode(v1.inputs[0]?.bytes), "hello\n");
+  assert.deepEqual(v2.inputs.map((input) => new TextDecoder().decode(input.bytes)), ["hello Solace\n", "second-input\n"]);
+});
+
+test("Node/Bun loader rejects lexical escapes, unapproved root and relative trusted path before any runner", async () => {
+  await withSyntheticRoot(async (root, outside) => {
+    await writeFile(join(outside, "outside.txt"), "hello\n");
+    await assert.rejects(() => createNodeFixtureSource("relative-root"), fails("path-refused"));
+    const source = await createNodeFixtureSource(root);
+    for (const path of [
+      "../outside/outside.txt", join(outside, "outside.txt"),
+      "tests/editor/inputs/../../../outside/outside.txt", "tests/editor/inputs-evil/outside.txt",
+      "tests/editor/inputs/%2e%2e/outside.txt", "tests/editor/inputs/..\\outside.txt",
+      "tests/editor/inputs/nul.txt", "tests/editor/inputs//outside.txt",
+    ]) {
+      await assert.rejects(async () => source.read(path, 6), fails("path-refused"));
+    }
+  });
+});
+
+test("Node/Bun loader refuses both final link and ancestor link to synthetic matching bytes", async () => {
+  await withSyntheticRoot(async (root, outside) => {
+    const outsideFile = join(outside, "outside.txt");
+    await writeFile(outsideFile, "hello\n");
+    const finalLocator = "tests/editor/inputs/final-link.txt";
+    await symlink(outsideFile, join(root, finalLocator), "file");
+    const nestedLocator = "tests/editor/inputs/ancestor-link/outside.txt";
+    await symlink(outside, join(root, "tests/editor/inputs/ancestor-link"), "dir");
+    const insideTarget = join(root, "tests/editor/inputs/inside.txt");
+    await writeFile(insideTarget, "hello\n");
+    const insideLink = "tests/editor/inputs/inside-link.txt";
+    await symlink(insideTarget, join(root, insideLink), "file");
+    const source = await createNodeFixtureSource(root);
+    let runs = 0;
+    for (const locator of [finalLocator, nestedLocator, insideLink]) {
+      const registry = singleRevisionAt(locator);
+      // External and linked file bytes *match* the identity, so a loose find/
+      // realpath implementation that follows links would incorrectly run.
+      await assert.rejects(
+        () => withAdmittedFixture(registry, request(1), source, () => { runs++; }),
+        fails("path-refused"),
+      );
+    }
+    assert.equal(runs, 0);
+  });
+});
+
+test("Node/Bun loader denies missing, wrong-case, directory, and length-altered files", async () => {
+  await withSyntheticRoot(async (root) => {
+    const missing = "tests/editor/inputs/missing.txt";
+    const wrongCase = "tests/editor/inputs/wrong-case.txt";
+    await writeFile(join(root, "tests/editor/inputs/Wrong-case.txt"), "hello\n");
+    const directory = "tests/editor/inputs/directoried.txt";
+    await mkdir(join(root, directory));
+    const truncated = "tests/editor/inputs/truncated.txt";
+    await writeFile(join(root, truncated), "hello");
+    const oversized = "tests/editor/inputs/oversized.txt";
+    await writeFile(join(root, oversized), Buffer.alloc(131_072, 0x61));
+    const changed = "tests/editor/inputs/changed.txt";
+    await writeFile(join(root, changed), "jello\n");
+    const source = await createNodeFixtureSource(root);
+    let runs = 0;
+    for (const [locator, code] of [
+      [missing, "input-unavailable"], [wrongCase, "path-refused"], [directory, "path-refused"],
+      [truncated, "length-mismatch"], [oversized, "length-mismatch"], [changed, "digest-mismatch"],
+    ] as const) {
+      await assert.rejects(
+        () => withAdmittedFixture(singleRevisionAt(locator), request(1), source, () => { runs++; }),
+        fails(code),
+        locator,
+      );
+    }
+    assert.equal(runs, 0);
+  });
+});
+
+test("Node/Bun loader handles exact nested regular file and zero bytes without reading elsewhere", async () => {
+  await withSyntheticRoot(async (root) => {
+    const nested = "tests/editor/inputs/nested/regular.txt";
+    await mkdir(dirname(join(root, nested)), { recursive: true });
+    await writeFile(join(root, nested), "hello\n");
+    const source = await createNodeFixtureSource(root);
+    const registry = singleRevisionAt(nested);
+    const observed = await withAdmittedFixture(registry, request(1), source, (fixture) => new TextDecoder().decode(fixture.inputs[0]?.bytes));
+    assert.equal(observed, "hello\n");
+    const empty = "tests/editor/inputs/empty.txt";
+    await writeFile(join(root, empty), "");
+    assert.equal((await source.read(empty, 0)).length, 0);
+    await assert.rejects(async () => source.read(empty, 65_537), fails("budget-exceeded"));
+  });
+});
