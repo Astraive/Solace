@@ -1,14 +1,15 @@
-//! Typed plain-text document model and immutable snapshot admission.
+//! Typed document model and immutable snapshot admission.
 //!
 //! This first model slice represents the known group, paragraph and heading
 //! shapes. It deliberately does not define a public serialization format,
-//! live session identity, ID allocation, editing transactions, rich text or
-//! extension schemas. Hosts must not treat an admitted model as persistence,
+//! live session identity, ID allocation, editing transactions, host offset
+//! conversions or extension schemas. Hosts must not treat an admitted model as persistence,
 //! permission, or a compatible imported live session.
 
 use crate::{
     Revision,
     block_store::{BlockStore, LookupError, Parent},
+    rich_text::RichText,
 };
 use std::{collections::HashMap, sync::Arc};
 
@@ -121,8 +122,8 @@ pub enum BlockProperties {
 #[derive(Clone)]
 enum BlockData {
     Group { child_ids: Vec<BlockId> },
-    Paragraph { text: String },
-    Heading { level: HeadingLevel, text: String },
+    Paragraph { text: RichText },
+    Heading { level: HeadingLevel, text: RichText },
 }
 
 /// A complete typed block record. A record is not a live document until all
@@ -142,6 +143,11 @@ impl Block {
     }
 
     pub fn paragraph(id: BlockId, text: String) -> Self {
+        Self::paragraph_with_marks(id, RichText::plain_for_model(text))
+    }
+
+    /// Store admitted canonical rich text in a paragraph.
+    pub fn paragraph_with_marks(id: BlockId, text: RichText) -> Self {
         Self {
             id,
             data: BlockData::Paragraph { text },
@@ -149,6 +155,11 @@ impl Block {
     }
 
     pub fn heading(id: BlockId, level: HeadingLevel, text: String) -> Self {
+        Self::heading_with_marks(id, level, RichText::plain_for_model(text))
+    }
+
+    /// Store admitted canonical rich text with a heading's typed level.
+    pub fn heading_with_marks(id: BlockId, level: HeadingLevel, text: RichText) -> Self {
         Self {
             id,
             data: BlockData::Heading { level, text },
@@ -193,6 +204,12 @@ impl Block {
 
     /// Exact scalar text for a text block; containers have no text payload.
     pub fn text(&self) -> Option<&str> {
+        self.rich_text().map(RichText::text)
+    }
+
+    /// Immutable scalar text and canonical mark runs. A group has no rich
+    /// text payload, whereas an unformatted or empty text block has one.
+    pub fn rich_text(&self) -> Option<&RichText> {
         match &self.data {
             BlockData::Paragraph { text } | BlockData::Heading { text, .. } => Some(text),
             BlockData::Group { .. } => None,

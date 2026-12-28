@@ -1,5 +1,11 @@
 use Mark::{Bold, Emphasis};
-use solace_core::rich_text::{Mark, MarkSpan, RichText, RichTextError};
+use solace_core::{
+    Revision,
+    model::{
+        Block, BlockId, BlockProperties, BlockType, Document, DocumentId, HeadingLevel, ModelError,
+    },
+    rich_text::{Mark, MarkSpan, RichText, RichTextError},
+};
 
 fn span(start: usize, end: usize, mark: Mark) -> MarkSpan {
     MarkSpan::new(start, end, mark)
@@ -225,4 +231,65 @@ fn exact_block_text_byte_limit_is_inclusive_without_normalizing() {
         RichText::try_new(oversized, vec![]),
         Err(RichTextError::BlockTextBytesExceeded)
     );
+}
+
+fn bid(s: &str) -> BlockId {
+    BlockId::new(s).unwrap()
+}
+
+#[test]
+fn typed_block_snapshot_stores_marks_for_text_blocks_only() {
+    let p = Block::paragraph_with_marks(bid("P"), rich("abc", vec![span(0, 3, Bold)]));
+    let h = Block::heading_with_marks(
+        bid("H"),
+        HeadingLevel::new(2).unwrap(),
+        rich("Head", vec![span(0, 2, Emphasis)]),
+    );
+    let plain = Block::paragraph(bid("plain"), "plain".into());
+    let g = Block::group(bid("G"), vec![bid("P"), bid("H"), bid("plain")]);
+    let snapshot = Document::try_new(
+        DocumentId::new("doc-mark").unwrap(),
+        Revision::initial(),
+        vec![bid("G")],
+        vec![h, plain, g, p],
+    )
+    .unwrap()
+    .snapshot();
+    let blocks = snapshot.blocks();
+    assert_eq!(
+        blocks.iter().map(|b| b.id().as_str()).collect::<Vec<_>>(),
+        vec!["G", "P", "H", "plain"]
+    );
+    assert_eq!(blocks[0].text(), None);
+    assert!(blocks[0].rich_text().is_none());
+    assert_eq!(blocks[1].text(), Some("abc"));
+    assert_eq!(
+        runs(blocks[1].rich_text().unwrap()),
+        vec![(0, 3, vec![Bold])]
+    );
+    assert_eq!(blocks[2].block_type(), BlockType::Heading);
+    assert_eq!(
+        blocks[2].properties(),
+        BlockProperties::Heading {
+            level: HeadingLevel::new(2).unwrap()
+        }
+    );
+    assert_eq!(
+        runs(blocks[2].rich_text().unwrap()),
+        vec![(0, 2, vec![Emphasis])]
+    );
+    assert_eq!(blocks[3].text(), Some("plain"));
+    assert!(blocks[3].rich_text().unwrap().runs().is_empty());
+    assert_eq!(snapshot.revision(), Revision::initial());
+}
+
+#[test]
+fn legacy_plain_model_constructor_keeps_document_budget_refusal() {
+    let result = Document::try_new(
+        DocumentId::new("oversized").unwrap(),
+        Revision::initial(),
+        vec![bid("P")],
+        vec![Block::paragraph(bid("P"), "x".repeat(1_048_577))],
+    );
+    assert!(matches!(result, Err(ModelError::BlockTextBytesExceeded)));
 }
