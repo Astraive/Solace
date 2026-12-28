@@ -1,0 +1,3038 @@
+{
+  "authorizationCases": [
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "same-id-tenant-a",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "expectedPortableSha256": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Exact tenant/workspace/page lookup, source content digest matches.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "bob",
+      "caseId": "same-id-tenant-b",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "expectedPortableSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "B receives only B snapshot.",
+      "source": [
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "same-account-other-workspace",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "expectedPortableSha256": "423e98e494172653f3b5a59ad26338103d7d0d63a3514c84d0c09afd93babeb4",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Explicit second membership and page scope, no ambiguity.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "wrong-tenant-same-id",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Actor never admitted tenant B.",
+      "source": [
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "bob",
+      "caseId": "wrong-workspace-same-id",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "B cannot infer workspace 2 or equal document ID.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "wrong-authority-same-id",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Do not use caller-selected logical authority.",
+      "source": [
+        "svc-b",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "portable-id-only-route",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "portableDocumentId": "doc-work-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Missing admitted host page ID; never global portable ID lookup.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "wrong-document-binding",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "portableDocumentId": "doc-other-001",
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Page current binding must match required logical document identity; no retarget.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "revoked",
+      "caseId": "revoked-context",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Previously known scope and matching IDs not current authority.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "caseId": "spoofed-placement",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Caller-supplied backend/placement directive ignored or rejected; never forwarded.",
+      "requestedPhysicalPlacement": "partition-b",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "relationship",
+      "actor": "alice",
+      "caseId": "same-workspace-relationship",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Only separately admitted relationship family; both exact endpoints checked under current policy.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "target": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-2"
+      ]
+    },
+    {
+      "action": "relationship",
+      "actor": "both-tenants",
+      "caseId": "cross-tenant-relationship",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Even authority in both tenants cannot create ordinary cross-tenant relationship; explicit separate export/import is not a relationship.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "target": [
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "relationship",
+      "actor": "alice",
+      "caseId": "cross-workspace-relationship",
+      "executionStatus": "Not run",
+      "expectedDecision": "hold",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Cross-workspace relationship profile not approved; no implicit same-tenant access.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "target": [
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1"
+      ]
+    },
+    {
+      "action": "relationship",
+      "actor": "alice",
+      "caseId": "cross-authority-relationship",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "No cross-authority dereference.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "target": [
+        "svc-b",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-asset",
+      "actor": "alice",
+      "assetId": "asset-1",
+      "assetScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "caseId": "asset-authorized-reference",
+      "digest": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Exact approved page/generation reference and authorized workspace asset.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-asset",
+      "actor": "alice",
+      "assetId": "asset-1",
+      "assetScope": [
+        "svc-a",
+        "tenant-b",
+        "workspace-1"
+      ],
+      "caseId": "asset-same-digest-cross-tenant",
+      "digest": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Equal digest/assetId in B does not grant read or even existence.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-asset",
+      "actor": "alice",
+      "assetId": "asset-1",
+      "assetScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "caseId": "asset-same-workspace-unreferenced",
+      "digest": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Workspace admission alone does not allow bare asset lookup.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-2"
+      ]
+    },
+    {
+      "action": "read-cache",
+      "actor": "alice",
+      "cacheActor": "alice",
+      "cachePolicy": 31,
+      "cacheScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "caseId": "search-cache-policy-stale",
+      "currentPolicy": 32,
+      "executionStatus": "Not run",
+      "expectedDecision": "hold",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Current policy generation 32; cached 31 cannot answer; refresh only via current authorized source.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-cache",
+      "actor": "alice",
+      "cacheActor": "bob",
+      "cachePolicy": 31,
+      "cacheScope": [
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1"
+      ],
+      "caseId": "search-cache-cross-tenant",
+      "currentPolicy": 31,
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "No cross-tenant query/cache hit or count.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-cache",
+      "actor": "alice",
+      "cacheActor": "alice",
+      "cachePolicy": 31,
+      "cacheScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "caseId": "search-cache-exact",
+      "currentPolicy": 31,
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Exact scoped authorized projection/generation/context current; no independent access grant.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "integration",
+      "actor": "alice",
+      "caseId": "integration-wrong-workspace",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "grantCurrent": true,
+      "grantScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-2"
+      ],
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Configured connection scope must match exact approved target.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "integration",
+      "actor": "alice",
+      "caseId": "integration-revoked",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "grantCurrent": false,
+      "grantScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Stale grant or bearer client context not permission.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "integration",
+      "actor": "alice",
+      "caseId": "integration-approved-synthetic",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "grantCurrent": true,
+      "grantScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Separately qualified optional integration, exact current actor/client/grant and workspace.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-result",
+      "actor": "alice",
+      "caseId": "sync-result-cross-actor",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Prior result actor mismatch; no lookup by operation ID/digest alone.",
+      "receiptActor": "bob",
+      "receiptScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-result",
+      "actor": "alice",
+      "caseId": "sync-result-cross-scope",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Receipt in different workspace cannot be returned.",
+      "receiptActor": "alice",
+      "receiptScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1"
+      ],
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-result",
+      "actor": "alice",
+      "caseId": "sync-result-exact",
+      "executionStatus": "Not run",
+      "expectedDecision": "qualified-authorized-route",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Authorized matching prior result, not evidence for novel commit.",
+      "receiptActor": "alice",
+      "receiptScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "integration",
+      "actor": "alice",
+      "caseId": "shared-profile-unadmitted",
+      "executionStatus": "Not run",
+      "expectedDecision": "hold",
+      "grantCurrent": true,
+      "grantScope": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "profileAdmitted": false,
+      "reason": "Even exact grant cannot expose unqualified optional endpoint.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    },
+    {
+      "action": "read-page",
+      "actor": "alice",
+      "authorityAvailable": false,
+      "caseId": "authority-unavailable",
+      "executionStatus": "Not run",
+      "expectedDecision": "unknown",
+      "observed": null,
+      "preserve": "No unauthorized existence, content, derived metadata, asset bytes, receipt or authority mutation; preserve prior scoped state on denial/Hold.",
+      "reason": "Authoritative state unavailable; do not resolve via cache or negative receipt.",
+      "source": [
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ]
+    }
+  ],
+  "fixtureId": "scoped-resource-routing",
+  "fixtureRevision": 1,
+  "keyCases": [
+    {
+      "caseId": "tenant-across-authorities",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "tenant",
+        "svc-a",
+        "tenant-a"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "tenant",
+        "svc-b",
+        "tenant-a"
+      ],
+      "family": "tenant",
+      "left": {
+        "authorityId": "svc-a",
+        "tenantId": "tenant-a"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-b",
+        "tenantId": "tenant-a"
+      },
+      "why": "Same tenant label on a separate logical authority is unrelated."
+    },
+    {
+      "caseId": "workspace-same-id-cross-tenants",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "workspace",
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "workspace",
+        "svc-a",
+        "tenant-b",
+        "workspace-1"
+      ],
+      "family": "workspace",
+      "left": {
+        "authorityId": "svc-a",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same workspace label in distinct tenants."
+    },
+    {
+      "caseId": "one-principal-multiple-workspaces",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "workspace",
+        "svc-a",
+        "tenant-a",
+        "workspace-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "workspace",
+        "svc-a",
+        "tenant-a",
+        "workspace-2"
+      ],
+      "family": "workspace",
+      "left": {
+        "authorityId": "svc-a",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-2"
+      },
+      "why": "One tenant and principal do not collapse its workspaces."
+    },
+    {
+      "caseId": "page-portable-id-collision-tenants",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1"
+      ],
+      "family": "page",
+      "left": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same host page ID and portable documentId never alias."
+    },
+    {
+      "caseId": "page-collision-workspaces",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1"
+      ],
+      "family": "page",
+      "left": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-2"
+      },
+      "why": "Same host page ID across workspaces."
+    },
+    {
+      "caseId": "page-other-authority",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "page",
+        "svc-b",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "family": "page",
+      "left": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-b",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "No cross-instance namespace alias."
+    },
+    {
+      "caseId": "snapshot-generation-collision",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "snapshot",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        9
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "snapshot",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        9
+      ],
+      "family": "snapshot",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Equal numeric generation is scoped, not authority."
+    },
+    {
+      "caseId": "snapshot-generation-advance",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "snapshot",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        9
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "snapshot",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        10
+      ],
+      "family": "snapshot",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 10,
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same page route, different immutable accepted checkpoint."
+    },
+    {
+      "caseId": "block-id-collision",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "block-projection",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        9,
+        "P1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "block-projection",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        9,
+        "P1"
+      ],
+      "family": "block-projection",
+      "left": {
+        "authorityId": "svc-a",
+        "blockId": "P1",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "blockId": "P1",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Block ID belongs to its document snapshot."
+    },
+    {
+      "caseId": "asset-id-and-digest-collision",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "asset",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "asset-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "asset",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "asset-1"
+      ],
+      "family": "asset",
+      "left": {
+        "assetId": "asset-1",
+        "authorityId": "svc-a",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "assetId": "asset-1",
+        "authorityId": "svc-a",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Equal asset ID/digest never grants cross-tenant dedup or access."
+    },
+    {
+      "caseId": "asset-binding-distinct-page",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "asset-reference",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        9,
+        "asset-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "asset-reference",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-2",
+        9,
+        "asset-1"
+      ],
+      "family": "asset-reference",
+      "left": {
+        "assetId": "asset-1",
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "assetId": "asset-1",
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "pageId": "page-2",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Asset reference is page/generation-specific."
+    },
+    {
+      "caseId": "upload-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "upload-stage",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "upload-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "upload-stage",
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1",
+        "alice",
+        "client-1",
+        "upload-1"
+      ],
+      "family": "upload-stage",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "uploadId": "upload-1",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "uploadId": "upload-1",
+        "workspaceId": "workspace-2"
+      },
+      "why": "Staging is scoped to exact approved target."
+    },
+    {
+      "caseId": "search-entry-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "search-entry",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        9,
+        "title-only",
+        "entry-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "search-entry",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        9,
+        "title-only",
+        "entry-1"
+      ],
+      "family": "search-entry",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "entryId": "entry-1",
+        "pageId": "page-1",
+        "projectionProfile": "title-only",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "entryId": "entry-1",
+        "pageId": "page-1",
+        "projectionProfile": "title-only",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Search index cannot resolve cross-tenant metadata."
+    },
+    {
+      "caseId": "search-cache-tenant",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "search-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "alice",
+        "ctx-1",
+        31,
+        "title-only",
+        "cp-1",
+        "q-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "search-cache",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "alice",
+        "ctx-1",
+        31,
+        "title-only",
+        "cp-1",
+        "q-1"
+      ],
+      "family": "search-cache",
+      "left": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "queryId": "q-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1",
+        "workspaceProjectionCheckpoint": "cp-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "queryId": "q-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1",
+        "workspaceProjectionCheckpoint": "cp-1"
+      },
+      "why": "Same query/context labels do not expose another tenant."
+    },
+    {
+      "caseId": "search-cache-policy",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "search-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "alice",
+        "ctx-1",
+        31,
+        "title-only",
+        "cp-1",
+        "q-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "search-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "alice",
+        "ctx-1",
+        32,
+        "title-only",
+        "cp-1",
+        "q-1"
+      ],
+      "family": "search-cache",
+      "left": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "queryId": "q-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1",
+        "workspaceProjectionCheckpoint": "cp-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "policyGeneration": 32,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "queryId": "q-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1",
+        "workspaceProjectionCheckpoint": "cp-1"
+      },
+      "why": "Policy change invalidates reuse."
+    },
+    {
+      "caseId": "page-cache-projection",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "page-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "ctx-1",
+        31,
+        "title-only",
+        9
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "page-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "ctx-1",
+        31,
+        "full",
+        9
+      ],
+      "family": "page-cache",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "contextId": "ctx-1",
+        "pageId": "page-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "contextId": "ctx-1",
+        "pageId": "page-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "full",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Restricted projection cannot alias full editable snapshot."
+    },
+    {
+      "caseId": "page-cache-actor",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "page-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "ctx-1",
+        31,
+        "title-only",
+        9
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "page-cache",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "bob",
+        "ctx-1",
+        31,
+        "title-only",
+        9
+      ],
+      "family": "page-cache",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "contextId": "ctx-1",
+        "pageId": "page-1",
+        "policyGeneration": 31,
+        "principalId": "alice",
+        "projectionProfile": "title-only",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 9,
+        "contextId": "ctx-1",
+        "pageId": "page-1",
+        "policyGeneration": 31,
+        "principalId": "bob",
+        "projectionProfile": "title-only",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "No actor-independent private projection cache."
+    },
+    {
+      "caseId": "principal-authority",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "principal",
+        "svc-a",
+        "alice"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "principal",
+        "svc-b",
+        "alice"
+      ],
+      "family": "principal",
+      "left": {
+        "authorityId": "svc-a",
+        "principalId": "alice"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-b",
+        "principalId": "alice"
+      },
+      "why": "Identity labels do not cross logical authorities."
+    },
+    {
+      "caseId": "session-record-authority",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "session",
+        "svc-a",
+        "alice",
+        "session-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "session",
+        "svc-b",
+        "alice",
+        "session-1"
+      ],
+      "family": "session",
+      "left": {
+        "authorityId": "svc-a",
+        "principalId": "alice",
+        "sessionRecordId": "session-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-b",
+        "principalId": "alice",
+        "sessionRecordId": "session-1"
+      },
+      "why": "Credential/session record bound to configured authority."
+    },
+    {
+      "caseId": "session-context-tenant-switch",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "session-context",
+        "svc-a",
+        "tenant-a",
+        "alice",
+        "session-1",
+        "ctx-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "session-context",
+        "svc-a",
+        "tenant-b",
+        "alice",
+        "session-1",
+        "ctx-1"
+      ],
+      "family": "session-context",
+      "left": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "principalId": "alice",
+        "sessionRecordId": "session-1",
+        "tenantId": "tenant-a"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contextId": "ctx-1",
+        "principalId": "alice",
+        "sessionRecordId": "session-1",
+        "tenantId": "tenant-b"
+      },
+      "why": "Authentication alone does not authorize tenant switch."
+    },
+    {
+      "caseId": "integration-collision",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "integration",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "conn-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "integration",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "conn-1"
+      ],
+      "family": "integration",
+      "left": {
+        "authorityId": "svc-a",
+        "connectionId": "conn-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "connectionId": "conn-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same connection name/token metadata is separately scoped."
+    },
+    {
+      "caseId": "integration-grant-client",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "integration-grant",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "conn-1",
+        "alice",
+        "app-1",
+        "grant-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "integration-grant",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "conn-1",
+        "alice",
+        "app-2",
+        "grant-1"
+      ],
+      "family": "integration-grant",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "app-1",
+        "connectionId": "conn-1",
+        "grantId": "grant-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "app-2",
+        "connectionId": "conn-1",
+        "grantId": "grant-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Grant binds exact client and actor."
+    },
+    {
+      "caseId": "operation-collision-tenants",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "family": "operation-result",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same operation/digest is not cross-scope duplicate."
+    },
+    {
+      "caseId": "operation-collision-documents",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-2",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "family": "operation-result",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-2",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Same token in separate document routes is independent."
+    },
+    {
+      "caseId": "operation-collision-actor",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "bob",
+        "client-1",
+        "op-1"
+      ],
+      "family": "operation-result",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "bob",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Result read must match originating actor."
+    },
+    {
+      "caseId": "operation-retry-stable",
+      "executionStatus": "Not run",
+      "expectedEqual": true,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "family": "operation-result",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Exact scoped idempotency identity survives retry/session change; digest is verified value, not alternate key."
+    },
+    {
+      "caseId": "workspace-operation-distinct-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "workspace-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "workspace-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "family": "workspace-result",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-2"
+      },
+      "why": "Workspace operation cannot resolve another workspace."
+    },
+    {
+      "caseId": "journal-order-scoped",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "journal",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        10,
+        "evt-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "journal",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        10,
+        "evt-1"
+      ],
+      "family": "journal",
+      "left": {
+        "authorityId": "svc-a",
+        "contentGeneration": 10,
+        "eventId": "evt-1",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "contentGeneration": 10,
+        "eventId": "evt-1",
+        "pageId": "page-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Generation/event identity is not cross-document total order."
+    },
+    {
+      "caseId": "workspace-journal-order-scoped",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "workspace-journal",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        4,
+        "evt-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "workspace-journal",
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        4,
+        "evt-1"
+      ],
+      "family": "workspace-journal",
+      "left": {
+        "authorityId": "svc-a",
+        "eventId": "evt-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1",
+        "workspaceMetadataGeneration": 4
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "eventId": "evt-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-2",
+        "workspaceMetadataGeneration": 4
+      },
+      "why": "Workspace metadata sequence is distinct from other scope."
+    },
+    {
+      "caseId": "outbox-operation-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "sync-outbox",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "sync-outbox",
+        "svc-a",
+        "tenant-a",
+        "workspace-2",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "family": "sync-outbox",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "operationId": "op-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-2"
+      },
+      "why": "Queue must replay same scoped frozen input."
+    },
+    {
+      "caseId": "cursor-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "sync-cursor",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "stream-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "sync-cursor",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "stream-1"
+      ],
+      "family": "sync-cursor",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "streamId": "stream-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "principalId": "alice",
+        "streamId": "stream-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "No resume on another logical document."
+    },
+    {
+      "caseId": "presence-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "presence",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "presence-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "presence",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "presence-1"
+      ],
+      "family": "presence",
+      "left": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "presenceId": "presence-1",
+        "principalId": "alice",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "clientId": "client-1",
+        "pageId": "page-1",
+        "presenceId": "presence-1",
+        "principalId": "alice",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Ephemeral peer identity does not widen audience."
+    },
+    {
+      "caseId": "relationship-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "relationship",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "rel-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "relationship",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "page-1",
+        "rel-1"
+      ],
+      "family": "relationship",
+      "left": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "relationshipId": "rel-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "relationshipId": "rel-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Relation source identity is scoped; target must be validated separately."
+    },
+    {
+      "caseId": "placement-change-stable-key",
+      "executionStatus": "Not run",
+      "expectedEqual": true,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "placement-map",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "placement-map",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "family": "placement-map",
+      "left": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "pageId": "page-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "why": "Physical owner and placement epoch change only record value."
+    },
+    {
+      "caseId": "backup-scope",
+      "executionStatus": "Not run",
+      "expectedEqual": false,
+      "expectedLeftTuple": [
+        "logical-key-v1",
+        "backup-manifest",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "checkpoint-1"
+      ],
+      "expectedRightTuple": [
+        "logical-key-v1",
+        "backup-manifest",
+        "svc-a",
+        "tenant-b",
+        "workspace-1",
+        "checkpoint-1"
+      ],
+      "family": "backup-manifest",
+      "left": {
+        "authorityId": "svc-a",
+        "checkpointId": "checkpoint-1",
+        "tenantId": "tenant-a",
+        "workspaceId": "workspace-1"
+      },
+      "observed": null,
+      "right": {
+        "authorityId": "svc-a",
+        "checkpointId": "checkpoint-1",
+        "tenantId": "tenant-b",
+        "workspaceId": "workspace-1"
+      },
+      "why": "No cross-tenant recovery through matching checkpoint labels."
+    }
+  ],
+  "keyProfile": {
+    "comparison": "Typed ordered tuples; exact case-sensitive opaque IDs; no concatenation/trimming/normalization/percent-decode alias; review JSON arrays only, no wire/persisted key encoding selected. Integers below are synthetic checkpoint values. Family tag and segment types mandatory.",
+    "schemas": {
+      "asset": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "assetId"
+      ],
+      "asset-reference": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "contentGeneration",
+        "assetId"
+      ],
+      "backup-manifest": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "checkpointId"
+      ],
+      "block-projection": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "contentGeneration",
+        "blockId"
+      ],
+      "integration": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "connectionId"
+      ],
+      "integration-grant": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "connectionId",
+        "principalId",
+        "clientId",
+        "grantId"
+      ],
+      "journal": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "contentGeneration",
+        "eventId"
+      ],
+      "operation-result": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "clientId",
+        "operationId"
+      ],
+      "page": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId"
+      ],
+      "page-cache": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "contextId",
+        "policyGeneration",
+        "projectionProfile",
+        "contentGeneration"
+      ],
+      "placement-map": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId"
+      ],
+      "presence": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "clientId",
+        "presenceId"
+      ],
+      "principal": [
+        "authorityId",
+        "principalId"
+      ],
+      "relationship": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "relationshipId"
+      ],
+      "search-cache": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "principalId",
+        "contextId",
+        "policyGeneration",
+        "projectionProfile",
+        "workspaceProjectionCheckpoint",
+        "queryId"
+      ],
+      "search-entry": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "contentGeneration",
+        "projectionProfile",
+        "entryId"
+      ],
+      "session": [
+        "authorityId",
+        "principalId",
+        "sessionRecordId"
+      ],
+      "session-context": [
+        "authorityId",
+        "tenantId",
+        "principalId",
+        "sessionRecordId",
+        "contextId"
+      ],
+      "snapshot": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "contentGeneration"
+      ],
+      "sync-cursor": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "clientId",
+        "streamId"
+      ],
+      "sync-outbox": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "clientId",
+        "operationId"
+      ],
+      "tenant": [
+        "authorityId",
+        "tenantId"
+      ],
+      "upload-stage": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "pageId",
+        "principalId",
+        "clientId",
+        "uploadId"
+      ],
+      "workspace": [
+        "authorityId",
+        "tenantId",
+        "workspaceId"
+      ],
+      "workspace-journal": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "workspaceMetadataGeneration",
+        "eventId"
+      ],
+      "workspace-result": [
+        "authorityId",
+        "tenantId",
+        "workspaceId",
+        "principalId",
+        "clientId",
+        "operationId"
+      ]
+    },
+    "version": "logical-key-v1"
+  },
+  "orderingCases": [
+    {
+      "caseId": "novel-document-commit",
+      "executionStatus": "Not run",
+      "expected": {
+        "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "disposition": "durable-commit-if-qualified",
+        "generation": 10,
+        "journalGeneration": 10,
+        "otherScopeGeneration": 9,
+        "receipt": true
+      },
+      "observed": null,
+      "request": {
+        "acceptedBaseDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+        "actor": "alice",
+        "client": "client-1",
+        "expectedGeneration": 9,
+        "inputDigest": "sha256:synthetic-input-1",
+        "operation": "op-1",
+        "policyGeneration": 31,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "writerFence": 31
+      },
+      "why": "One exact document transaction and other tenant untouched."
+    },
+    {
+      "caseId": "idempotent-before-generation-check",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "return-original-receipt-only",
+        "generation": 10,
+        "journalAppend": false,
+        "newTransition": false
+      },
+      "observed": null,
+      "request": {
+        "actor": "alice",
+        "client": "client-1",
+        "currentGeneration": 10,
+        "currentReceiptReadAuthorized": true,
+        "currentWriterFence": 32,
+        "expectedGeneration": 9,
+        "inputDigest": "sha256:synthetic-input-1",
+        "operation": "op-1",
+        "priorCommittedReceipt": true,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "submittedWriterFence": 31
+      },
+      "why": "Exactly matching committed result read before novel fence/base checks; no new write."
+    },
+    {
+      "caseId": "same-operation-different-input",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "conflict",
+        "generation": 10,
+        "newTransition": false,
+        "receiptReused": false
+      },
+      "observed": null,
+      "request": {
+        "actor": "alice",
+        "client": "client-1",
+        "currentReceiptReadAuthorized": true,
+        "inputDigest": "sha256:synthetic-other-input",
+        "operation": "op-1",
+        "priorInputDigest": "sha256:synthetic-input-1",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Digest is value guard, not part of idempotency key."
+    },
+    {
+      "caseId": "novel-stale-generation",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "reject-stale",
+        "generation": 10,
+        "newReceipt": false,
+        "newTransition": false
+      },
+      "observed": null,
+      "request": {
+        "currentGeneration": 10,
+        "currentGrant": true,
+        "expectedGeneration": 9,
+        "operation": "op-2",
+        "priorCommittedReceipt": false,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Do not silently rebase or choose newer base."
+    },
+    {
+      "caseId": "no-change",
+      "executionStatus": "Not run",
+      "expected": {
+        "contentJournalAppend": false,
+        "disposition": "same-generation-result-if-qualified",
+        "generation": 10,
+        "newTransition": false,
+        "resultRecordAllowed": true
+      },
+      "observed": null,
+      "request": {
+        "currentGeneration": 10,
+        "currentGrant": true,
+        "expectedGeneration": 10,
+        "operation": "op-3",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "validatedNoChange": true
+      },
+      "why": "NoChange may have durable operation result; no fake content transition."
+    },
+    {
+      "caseId": "revocation-wins-before-commit",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "deny",
+        "generation": 10,
+        "newReceipt": false,
+        "newTransition": false
+      },
+      "observed": null,
+      "request": {
+        "currentGeneration": 10,
+        "currentGrant": false,
+        "currentPolicyGeneration": 32,
+        "expectedGeneration": 10,
+        "operation": "op-4",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "submittedPolicyGeneration": 31
+      },
+      "why": "Current policy and fence check serialized with publish."
+    },
+    {
+      "caseId": "commit-wins-then-revoke",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "deny-disclosure",
+        "generation": 10,
+        "internalReceiptPreserved": true,
+        "newAcknowledgement": false
+      },
+      "observed": null,
+      "request": {
+        "committedGeneration": 10,
+        "currentPolicyGeneration": 32,
+        "currentReceiptReadAuthorized": false,
+        "priorCommittedReceipt": true,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Do not roll back prior authorized commit or reveal receipt to revoked actor."
+    },
+    {
+      "caseId": "unavailable-is-not-no-commit",
+      "executionStatus": "Not run",
+      "expected": {
+        "actualGeneration": "unknown-to-client",
+        "authoritativeNoCommit": false,
+        "blindRetry": false,
+        "disposition": "unknown"
+      },
+      "observed": null,
+      "request": {
+        "authorityAvailable": false,
+        "lastKnownGeneration": 10,
+        "operation": "op-5",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Cannot infer absence, route elsewhere, or send false ack."
+    },
+    {
+      "caseId": "authoritative-no-commit-retry",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "eligible-revalidated-same-operation",
+        "newCommitNotProven": true
+      },
+      "observed": null,
+      "request": {
+        "authoritativeNoCommit": true,
+        "currentGeneration": 10,
+        "currentGrant": true,
+        "currentWriterFence": 32,
+        "expectedGeneration": 10,
+        "frozenInputSame": true,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "submittedWriterFence": 32
+      },
+      "why": "Only current authority true negative plus unchanged base/grant permits same frozen request retry."
+    },
+    {
+      "caseId": "unrelated-doc-orders",
+      "executionStatus": "Not run",
+      "expected": {
+        "afterGenerations": [
+          10,
+          9
+        ],
+        "disposition": "independent-orders",
+        "globalRevision": false
+      },
+      "observed": null,
+      "request": {
+        "acceptedChanges": [
+          1,
+          0
+        ],
+        "beforeGenerations": [
+          9,
+          9
+        ],
+        "scopes": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1",
+            "page-1"
+          ],
+          [
+            "svc-a",
+            "tenant-b",
+            "workspace-1",
+            "page-1"
+          ]
+        ]
+      },
+      "why": "Equal generation numbers across page routes provide no total order."
+    },
+    {
+      "caseId": "create-page-in-workspace",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "atomic-workspace-metadata-and-initial-page",
+        "existingPageGeneration": 9,
+        "newPageGeneration": 1,
+        "separateExistingPageMutation": false,
+        "workspaceMetadataGeneration": 4
+      },
+      "observed": null,
+      "request": {
+        "authorizedCreate": true,
+        "completeInitialClosure": true,
+        "newPage": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-new"
+        ],
+        "workspace": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1"
+        ],
+        "workspaceMetadataGeneration": 3
+      },
+      "why": "One qualified same-authority creation transaction; no blanket multi-document mutation permission."
+    },
+    {
+      "caseId": "cross-document-mutation",
+      "executionStatus": "Not run",
+      "expected": {
+        "allPriorGenerationsPreserved": true,
+        "disposition": "hold",
+        "distributedCommitAssumed": false
+      },
+      "observed": null,
+      "request": {
+        "requestedAtomicMultiplePageEdits": true,
+        "sameDatabase": true,
+        "source": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "target": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-2"
+        ]
+      },
+      "why": "Physical colocation does not approve cross-document semantics or transactional API."
+    },
+    {
+      "caseId": "cross-tenant-mutation",
+      "executionStatus": "Not run",
+      "expected": {
+        "allPriorGenerationsPreserved": true,
+        "disposition": "deny",
+        "distributedCommitAssumed": false
+      },
+      "observed": null,
+      "request": {
+        "requestedAtomicMultiplePageEdits": true,
+        "sameDatabase": true,
+        "source": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ],
+        "target": [
+          "svc-a",
+          "tenant-b",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Ordinary cross-tenant commit forbidden even with one database."
+    },
+    {
+      "caseId": "stale-projection-after-ack",
+      "executionStatus": "Not run",
+      "expected": {
+        "disposition": "authoritative-read-or-hold",
+        "minimumAcceptedGeneration": 10,
+        "returnStaleAsCurrent": false
+      },
+      "observed": null,
+      "request": {
+        "authorityAvailable": true,
+        "knownAcknowledgedGeneration": 10,
+        "projectionGeneration": 9,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Match scope/lineage and actual authoritative accepted succession; no stale projection as current."
+    },
+    {
+      "caseId": "stream-gap",
+      "executionStatus": "Not run",
+      "expected": {
+        "applyAsContiguous": false,
+        "disposition": "resnapshot-or-hold"
+      },
+      "observed": null,
+      "request": {
+        "lastAcceptedGeneration": 9,
+        "nextAvailableGeneration": 11,
+        "projectionCheckpointKnown": false,
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      "why": "Never fill missing scoped journal transition with another document or global sequence."
+    }
+  ],
+  "placementTrace": {
+    "holdMissingAcknowledgedReceipt": {
+      "candidateOwner": "slot-new",
+      "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+      "executionStatus": "Not run",
+      "expectedAcknowledgedOperationIds": [
+        "op-0",
+        "op-1"
+      ],
+      "generation": 10,
+      "novelWrite": false,
+      "observed": null,
+      "observedCandidateReceiptIds": [
+        "op-1"
+      ],
+      "preserveSourceAndReceipts": true,
+      "ready": false
+    },
+    "holdWithoutCurrentPolicy": {
+      "candidateOwner": "slot-new",
+      "executionStatus": "Not run",
+      "freshLogin": false,
+      "independentlyVerifiedCurrentPolicy": "unavailable",
+      "novelWrite": false,
+      "observed": null,
+      "preserveSourceAndReceipts": true,
+      "ready": false,
+      "sourcePolicyGeneration": 31
+    },
+    "observed": null,
+    "source": {
+      "acknowledgedOperationIds": [
+        "op-0",
+        "op-1"
+      ],
+      "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+      "currentPolicyGeneration": 31,
+      "generation": 10,
+      "key": [
+        "logical-key-v1",
+        "placement-map",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "physicalOwner": "slot-old",
+      "placementEpoch": 8,
+      "priorReceiptKey": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "writerAuthorized": true
+    },
+    "status": "Not run",
+    "verifiedCutover": {
+      "acknowledgedOperationIds": [
+        "op-0",
+        "op-1"
+      ],
+      "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+      "currentAuthorityReconciled": true,
+      "currentPolicyGeneration": 32,
+      "executionStatus": "Not run",
+      "generation": 10,
+      "key": [
+        "logical-key-v1",
+        "placement-map",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1"
+      ],
+      "newWriterRequiresCurrentGrantAndFence": true,
+      "observed": null,
+      "oldWriterAuthorized": false,
+      "physicalOwner": "slot-new",
+      "placementEpoch": 9,
+      "priorReceiptKey": [
+        "logical-key-v1",
+        "operation-result",
+        "svc-a",
+        "tenant-a",
+        "workspace-1",
+        "page-1",
+        "alice",
+        "client-1",
+        "op-1"
+      ],
+      "sourceAndTargetCoWriters": false,
+      "stalePlacementHintMayNotAuthorize": true
+    }
+  },
+  "provenance": "Original synthetic Solace design data only; labels are not actual identities, credentials, placement or routes. WORK snapshot digest references are exact existing synthetic fixture checkpoints; page-2 has no supplied portable bytes and is only a relationship scope marker. Asset bytes below are authored ASCII synthetic reference identity.",
+  "purpose": "Review logical typed key families, exact tenant/workspace/document isolation, current authorization and monotonic ordering. No runtime, schema, service or physical partition selected.",
+  "sourceFixtures": {
+    "SCALE-001": {
+      "bytes": 40828,
+      "path": "benchmarks/service/workloads.json",
+      "sha256": "34b8b914ebaaa3bb68febc8d760facd8fb9a4a36d474775f22af3a0aa7ed7c18"
+    },
+    "SERVER-001": {
+      "bytes": 54160,
+      "path": "tests/fixtures/workspace/authorization-matrix.json",
+      "sha256": "869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35"
+    },
+    "STORE-001": {
+      "bytes": 40949,
+      "path": "tests/fixtures/workspace/storage-failure-matrix.json",
+      "sha256": "33af8c599620ab519cc2837b2ba4c2b19995937cdd444e4d0fe1733d987d1402"
+    },
+    "SYNC-001": {
+      "bytes": 39548,
+      "path": "tests/fixtures/sync/candidate-traces.json",
+      "sha256": "90e3f7e6839f5ce89b58d9b694afa69cab7da367ea17867ecc54e644f4ada5de"
+    },
+    "WORK-001": {
+      "bytes": 20785,
+      "path": "tests/fixtures/workspace/local-journey.json",
+      "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a"
+    }
+  },
+  "status": "Not run",
+  "syntheticAuthority": {
+    "actors": {
+      "alice": {
+        "admittedPages": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1",
+            "page-1"
+          ],
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-2",
+            "page-1"
+          ],
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1",
+            "page-2"
+          ]
+        ],
+        "authorityId": "svc-a",
+        "current": true,
+        "memberships": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1"
+          ],
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-2"
+          ]
+        ]
+      },
+      "bob": {
+        "admittedPages": [
+          [
+            "svc-a",
+            "tenant-b",
+            "workspace-1",
+            "page-1"
+          ]
+        ],
+        "authorityId": "svc-a",
+        "current": true,
+        "memberships": [
+          [
+            "svc-a",
+            "tenant-b",
+            "workspace-1"
+          ]
+        ]
+      },
+      "both-tenants": {
+        "admittedPages": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1",
+            "page-1"
+          ],
+          [
+            "svc-a",
+            "tenant-b",
+            "workspace-1",
+            "page-1"
+          ]
+        ],
+        "authorityId": "svc-a",
+        "current": true,
+        "memberships": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1"
+          ],
+          [
+            "svc-a",
+            "tenant-b",
+            "workspace-1"
+          ]
+        ]
+      },
+      "independent": {
+        "admittedPages": [
+          [
+            "svc-b",
+            "tenant-a",
+            "workspace-1",
+            "page-1"
+          ]
+        ],
+        "authorityId": "svc-b",
+        "current": true,
+        "memberships": [
+          [
+            "svc-b",
+            "tenant-a",
+            "workspace-1"
+          ]
+        ]
+      },
+      "revoked": {
+        "admittedPages": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1",
+            "page-1"
+          ]
+        ],
+        "authorityId": "svc-a",
+        "current": false,
+        "memberships": [
+          [
+            "svc-a",
+            "tenant-a",
+            "workspace-1"
+          ]
+        ]
+      }
+    },
+    "assetSha256": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f",
+    "assetSyntheticUtf8": "synthetic route contrast asset",
+    "assets": [
+      {
+        "assetId": "asset-1",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1"
+        ],
+        "sha256": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f"
+      },
+      {
+        "assetId": "asset-1",
+        "scope": [
+          "svc-a",
+          "tenant-b",
+          "workspace-1"
+        ],
+        "sha256": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f"
+      },
+      {
+        "assetId": "asset-1",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-2"
+        ],
+        "sha256": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f"
+      },
+      {
+        "assetId": "asset-1",
+        "scope": [
+          "svc-b",
+          "tenant-a",
+          "workspace-1"
+        ],
+        "sha256": "cdc906c39f543dc1b11532f3c97c95783e702349e8e25165107f7bf75ee8766f"
+      }
+    ],
+    "pages": [
+      {
+        "assetRefs": [
+          "asset-1"
+        ],
+        "canonicalSha256": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+        "generation": 9,
+        "portableDocumentId": "doc-work-001",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      {
+        "assetRefs": [
+          "asset-1"
+        ],
+        "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "generation": 9,
+        "portableDocumentId": "doc-work-001",
+        "scope": [
+          "svc-a",
+          "tenant-b",
+          "workspace-1",
+          "page-1"
+        ]
+      },
+      {
+        "assetRefs": [
+          "asset-1"
+        ],
+        "canonicalSha256": "423e98e494172653f3b5a59ad26338103d7d0d63a3514c84d0c09afd93babeb4",
+        "generation": 9,
+        "portableDocumentId": "doc-work-001",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-2",
+          "page-1"
+        ]
+      },
+      {
+        "assetRefs": [],
+        "canonicalSha256": null,
+        "generation": 9,
+        "portableDocumentId": "doc-other-001",
+        "scope": [
+          "svc-a",
+          "tenant-a",
+          "workspace-1",
+          "page-2"
+        ]
+      },
+      {
+        "assetRefs": [
+          "asset-1"
+        ],
+        "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "generation": 9,
+        "portableDocumentId": "doc-work-001",
+        "scope": [
+          "svc-b",
+          "tenant-a",
+          "workspace-1",
+          "page-1"
+        ]
+      }
+    ],
+    "profile": "offline expanded scope oracle, not admitted multi-tenant deployment; baseline one private tenant only"
+  }
+}
