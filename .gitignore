@@ -1,0 +1,28 @@
+# Rust, TypeScript and bundler outputs (lockfiles remain tracked).
+target/
+node_modules/
+dist/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local Python check artifacts.
+__pycache__/
+*.py[cod]
+
+# Private/local work. Keep documented example environment files tracked.
+.env
+.env.*
+!.env.example
+!.env.sample
+.issues/
+.local/
+
+# Local OS metadata.
+.DS_Store
+Thumbs.db
