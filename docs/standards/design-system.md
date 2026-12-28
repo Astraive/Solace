@@ -6,6 +6,10 @@ theme, component library, or set of icons yet.
 
 ## UI package
 
+See the [semantic token contract](../design/monochrome-token-contract.md)
+and [interaction state matrix](../design/interaction-state-matrix.md) for
+reviewed design obligations and an isolated version-matched UI SDK probe.
+
 `packages/ui` owns grayscale design tokens and reusable visual and
 interaction primitives. Map semantic roles such as canvas, surface, text,
 border, focus, and selection to distinct luminance values in light and dark
