@@ -1,0 +1,1375 @@
+{
+  "candidateBudget": {
+    "budgetMeaning": "Bounded future trial policy (not production quotas); resource/timeout failure is non-passing; missing build/target Not run",
+    "deliverySchedules": [
+      "A then B",
+      "B then A",
+      "A then B then duplicate A/B",
+      "B then A then duplicate B/A"
+    ],
+    "maxCandidateBytesPerUpdate": 1048576,
+    "maxDeliveredUpdatesPerSchedule": 96,
+    "maxLogicalOperationsPerCase": 32,
+    "maxSecondsPerSchedule": 30,
+    "replicas": 2
+  },
+  "candidateVersions": {
+    "disposition": "proposed comparator pins only; no installation, selected dependency or runtime claims",
+    "loro": "1.21.3",
+    "yrs": "0.28.2"
+  },
+  "cases": [
+    {
+      "base": "base",
+      "delivery": [
+        "apply both as one validated batch",
+        "commit local snapshot and outbox when enabled",
+        "send while current writer grant and expected server generation hold",
+        "observe server commit acknowledgment"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "accept-local-batch",
+          "localGeneration": 4,
+          "newCoreRevision": 8,
+          "projection": "serialMoveEdit",
+          "serverAck": "not-applicable"
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-reference-parity-required",
+          "ignoreProviderInternalIds": true,
+          "projection": "serialMoveEdit",
+          "serverAck": "not-established"
+        },
+        "revisionedWriter": {
+          "executionStatus": "Not run",
+          "expectedDecision": "accept-once-after-durable-server-commit",
+          "localGeneration": 4,
+          "newCoreRevision": 8,
+          "projection": "serialMoveEdit",
+          "serverAck": "op-a-serial",
+          "serverGeneration": 10
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-reference-parity-required",
+          "ignoreProviderInternalIds": true,
+          "projection": "serialMoveEdit",
+          "serverAck": "not-established"
+        }
+      },
+      "id": "serial-move-unicode",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P1",
+          "fromParent": "G1",
+          "id": "a-move",
+          "indexAfterDetach": 0,
+          "kind": "move",
+          "syntheticOperationSha256": "a0e9d70b6a7d72be45c447dcea8a65ec7dbf47eae4e1158a9580784d6791a9bd",
+          "toParent": "G2"
+        },
+        {
+          "actor": "A",
+          "blockId": "P1",
+          "end": 20,
+          "id": "a-append",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 20,
+          "syntheticOperationSha256": "57750c3d3c7c42ba5ee04864553766dfc9c5eda2901f5434bd055b20aebfc86c",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "disconnect A",
+        "accept local edit, commit snapshot and outbox op-a-offline",
+        "reconnect with grant still current and server generation 9",
+        "server commits operation at generation 10; response lost",
+        "authenticated lookup same operation identity/digest",
+        "deliver same operation again"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "accept-local-with-network-steps-excluded",
+          "localGeneration": 4,
+          "projection": "offlineEdit",
+          "serverAck": "not-applicable"
+        },
+        "loroTrial": {
+          "duplicateEffect": "no-extra-content",
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-duplicate-convergence-reference",
+          "projection": "offlineEdit",
+          "serverAck": "not-established"
+        },
+        "revisionedWriter": {
+          "afterCommitServerGeneration": 10,
+          "afterLookupClientDelivery": "acknowledged",
+          "beforeLookupClientDelivery": "unknown",
+          "beforeReconnectServerGeneration": 9,
+          "duplicateEffect": "same-receipt-no-extra-generation",
+          "executionStatus": "Not run",
+          "expectedDecision": "one-server-commit-original-receipt",
+          "localGeneration": 4,
+          "projection": "offlineEdit"
+        },
+        "yrsTrial": {
+          "duplicateEffect": "no-extra-content",
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-duplicate-convergence-reference",
+          "projection": "offlineEdit",
+          "serverAck": "not-established"
+        }
+      },
+      "id": "offline-reconnect-duplicate-response",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-offline-edit",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "275facaa01c93021610bb656550368255bad4a1e8735f11665362bca70134859",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "first authenticated op commits",
+        "same identity with different canonical input digest arrives"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "exclude-network-idempotency",
+          "reason": "no remote operation IDs or receipts"
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "external-authority-reject-before-provider",
+          "projection": "offlineEdit",
+          "secondAck": "none",
+          "serverAck": "not-established"
+        },
+        "revisionedWriter": {
+          "executionStatus": "Not run",
+          "expectedDecision": "conflicting-operation-identity",
+          "projection": "offlineEdit",
+          "retainDraft": true,
+          "secondAck": "none",
+          "serverGeneration": 10
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "external-authority-reject-before-provider",
+          "projection": "offlineEdit",
+          "secondAck": "none",
+          "serverAck": "not-established"
+        }
+      },
+      "id": "reused-operation-id-different-payload",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-operation-1",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "e4cc46b6a1a248d7339dc2f9ff872fce43f5587e8cb6ae53bf36614a9b1368ba",
+          "text": "!",
+          "unit": "utf8-bytes"
+        },
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-operation-1",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "55330027f5035450bd3c95f992cfc670b570eaa4b23dc66208a29520ca92b5c1",
+          "text": "?",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "A offline fork at generation 9",
+        "B now owns a new authorized writer fence and commits deletion from generation 9",
+        "A tries original move with stale fence/base",
+        "for comparative trials deliver both valid isolated intents in both permutations and repeat each update"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "exclude-automatic-merge",
+          "privateAProjection": "moveP2",
+          "privateBProjection": "deleteG2",
+          "retainBoth": true
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-unresolved-simultaneous-move-delete",
+          "privateAProjection": "moveP2",
+          "privateBProjection": "deleteG2",
+          "recordCandidateProjectionBySchedule": true,
+          "requireValidTreeAndRepeatableProjection": true,
+          "sharedAcceptance": "not-granted"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "deleteG2",
+          "executionStatus": "Not run",
+          "expectedDecision": "preserve-and-escalate-stale-fence-or-generation",
+          "newAAck": "none",
+          "privateAProjection": "moveP2",
+          "retainDraft": true,
+          "serverGeneration": 10
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-unresolved-simultaneous-move-delete",
+          "privateAProjection": "moveP2",
+          "privateBProjection": "deleteG2",
+          "recordCandidateProjectionBySchedule": true,
+          "requireValidTreeAndRepeatableProjection": true,
+          "sharedAcceptance": "not-granted"
+        }
+      },
+      "id": "concurrent-move-delete",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "fromParent": "G2",
+          "id": "a-move-p2",
+          "indexAfterDetach": 1,
+          "kind": "move",
+          "syntheticOperationSha256": "d7c82912a0a1d16b4904d9a9c976957dd7816282bdfa06d0b3f1fc34a06a2de0",
+          "toParent": "G1"
+        },
+        {
+          "actor": "B",
+          "blockId": "G2",
+          "id": "b-delete-g2",
+          "kind": "deleteSubtree",
+          "syntheticOperationSha256": "6fcda2a5c6b49963e98cb414bcac333ee5acb68e7186709622f32f0e8d221b65"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "independent valid operations against same baseline",
+        "deliver both orders in isolated trials",
+        "inspect reachability/acyclicity, ID and sidecar preservation; do not silently choose a losing operation"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "exclude-automatic-merge",
+          "privateAProjection": "moveG1UnderG2",
+          "privateBProjection": "moveG2UnderG1",
+          "retainBoth": true
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-unresolved-concurrent-move",
+          "privateAProjection": "moveG1UnderG2",
+          "privateBProjection": "moveG2UnderG1",
+          "recordCandidateProjectionBySchedule": true,
+          "requireValidTreeAndRepeatableProjection": true,
+          "sharedAcceptance": "not-granted"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "moveG1UnderG2",
+          "executionStatus": "Not run",
+          "expectedDecision": "accept-only-current-owner-then-reject-stale",
+          "privateBProjection": "moveG2UnderG1",
+          "retainDraft": true,
+          "secondAck": "none",
+          "serverGeneration": 10
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-unresolved-concurrent-move",
+          "privateAProjection": "moveG1UnderG2",
+          "privateBProjection": "moveG2UnderG1",
+          "recordCandidateProjectionBySchedule": true,
+          "requireValidTreeAndRepeatableProjection": true,
+          "sharedAcceptance": "not-granted"
+        }
+      },
+      "id": "simultaneous-parent-cycle",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "G1",
+          "fromParent": "root",
+          "id": "a-move-g1",
+          "indexAfterDetach": 1,
+          "kind": "move",
+          "syntheticOperationSha256": "0147aa55b9366e262325ea2775f8da016cad0840dbfc950a55320da637d9c047",
+          "toParent": "G2"
+        },
+        {
+          "actor": "B",
+          "blockId": "G2",
+          "fromParent": "root",
+          "id": "b-move-g2",
+          "indexAfterDetach": 1,
+          "kind": "move",
+          "syntheticOperationSha256": "ab5a904843256124b53b8b90b1c25cd66138733d85beeea7f8d0a81eda7025de",
+          "toParent": "G1"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "fork both at the same base; operations touch independent spans",
+        "deliver A then B and B then A, with repeated updates in each trial",
+        "check merged ordered/coalesced mark sets and logical range (19 before, 4 after)"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "exclude-automatic-merge",
+          "privateAProjection": "formatA",
+          "privateBProjection": "appendB"
+        },
+        "loroTrial": {
+          "cursorAnchor": 19,
+          "cursorFocus": 4,
+          "direction": "backward",
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-parity-required-for-independent-effects",
+          "projection": "unicodeCombined",
+          "serverAck": "not-established"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "formatA",
+          "executionStatus": "Not run",
+          "expectedDecision": "preserve-other-stale-draft",
+          "noAutoRebase": true,
+          "privateBProjection": "appendB"
+        },
+        "yrsTrial": {
+          "cursorAnchor": 19,
+          "cursorFocus": 4,
+          "direction": "backward",
+          "executionStatus": "Not run",
+          "expectedDecision": "candidate-parity-required-for-independent-effects",
+          "projection": "unicodeCombined",
+          "serverAck": "not-established"
+        }
+      },
+      "id": "simultaneous-unicode-format-and-text",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P1",
+          "end": 15,
+          "id": "a-mark",
+          "kind": "addMark",
+          "mark": "emphasis",
+          "start": 4,
+          "syntheticOperationSha256": "6573e124618fe9abe58a424663a32cb17b11558d4c5a9204e6388f5a04c4613b",
+          "unit": "utf8-bytes"
+        },
+        {
+          "actor": "B",
+          "blockId": "P1",
+          "end": 20,
+          "id": "b-append",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 20,
+          "syntheticOperationSha256": "ce9150760f415e2badcbe21fea0e056fe124dabec3fa01b2becfc97dcd595c37",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "submit to canonical validator before candidate publication"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-invalid-range-not-scalar-boundary",
+          "newRevision": false,
+          "projection": "base",
+          "serverAck": "none"
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-invalid-range-not-scalar-boundary",
+          "newRevision": false,
+          "projection": "base",
+          "serverAck": "none"
+        },
+        "revisionedWriter": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-invalid-range-not-scalar-boundary",
+          "newRevision": false,
+          "projection": "base",
+          "serverAck": "none"
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-invalid-range-not-scalar-boundary",
+          "newRevision": false,
+          "projection": "base",
+          "serverAck": "none"
+        }
+      },
+      "id": "invalid-surrogate-coordinate",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P1",
+          "end": 4,
+          "id": "a-invalid",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "b1c19c36081e04b377fdc5972954d7c58700423b72bce8d57e273124e1a62c74",
+          "text": "!",
+          "unit": "utf16-units"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "A accepts local typing at core revision 8",
+        "undo immediately as separate comparison: revision 9, projection base",
+        "independently reset to A typing state, no unresolved local pending draft",
+        "adopt an authorized accepted external snapshot containing A typing and B mark as new core transition",
+        "attempt undo with no retained new local group"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "local-undo-only-exclude-remote-branch",
+          "remoteBranch": "not-applicable",
+          "typedProjection": "offlineEdit",
+          "typingRevision": 8,
+          "undoProjection": "base",
+          "undoRevision": 9
+        },
+        "loroTrial": {
+          "collaborativeIntentUndo": "deferred",
+          "executionStatus": "Not run",
+          "expectedDecision": "retain-core-history-barrier",
+          "remoteProjection": "remoteAfterLocal",
+          "typedProjection": "offlineEdit",
+          "undoAfterRemote": "no-remote-undo",
+          "undoProjection": "base"
+        },
+        "revisionedWriter": {
+          "executionStatus": "Not run",
+          "expectedDecision": "local-undo-then-independent-external-history-barrier",
+          "remoteProjection": "remoteAfterLocal",
+          "typedProjection": "offlineEdit",
+          "undoAfterRemote": "empty-history-no-transition",
+          "undoProjection": "base"
+        },
+        "yrsTrial": {
+          "collaborativeIntentUndo": "deferred",
+          "executionStatus": "Not run",
+          "expectedDecision": "retain-core-history-barrier",
+          "remoteProjection": "remoteAfterLocal",
+          "typedProjection": "offlineEdit",
+          "undoAfterRemote": "no-remote-undo",
+          "undoProjection": "base"
+        }
+      },
+      "id": "history-undo-and-out-of-band-barrier",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-local-typing",
+          "insertedMarks": [],
+          "intent": "ordinary typing",
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "55c1878d32d0de8baebe08b6532ff1f88e05559c88d4063544f7584c8ead0aaa",
+          "text": "!",
+          "unit": "utf8-bytes"
+        },
+        {
+          "actor": "A",
+          "id": "a-undo",
+          "kind": "undo",
+          "syntheticOperationSha256": "2791d416cc278c61a0901a6c34a9cb49eb5a2a02a02d3e1060c9d704c0d0a2ce"
+        },
+        {
+          "actor": "B",
+          "blockId": "P1",
+          "end": 15,
+          "id": "b-out-of-band",
+          "kind": "addMark",
+          "mark": "emphasis",
+          "start": 4,
+          "syntheticOperationSha256": "5a32d56a9b170dc5708311341c4295eedef0cd3ce4f21f989184dd8e02d6af1a",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "remove server workspace permission decision or revoke grant after preparing the draft",
+        "request shared publication, lookup or cursor dissemination"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "local-draft-only-no-service",
+          "projection": "offlineEdit",
+          "serverAck": "not-applicable"
+        },
+        "loroTrial": {
+          "discloseSharedState": false,
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-shared-deployment-even-if-candidate-converges",
+          "privateProjection": "offlineEdit",
+          "sharedAcceptance": "not-granted"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "base",
+          "discloseSharedState": false,
+          "executionStatus": "Not run",
+          "expectedDecision": "deny-shared-authority",
+          "privateProjection": "offlineEdit",
+          "retainDraft": true,
+          "serverAck": "none",
+          "serverGeneration": 9
+        },
+        "yrsTrial": {
+          "discloseSharedState": false,
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-shared-deployment-even-if-candidate-converges",
+          "privateProjection": "offlineEdit",
+          "sharedAcceptance": "not-granted"
+        }
+      },
+      "id": "missing-current-permission",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-edit",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "43829235b44db68ac8b7510875b99b2adbb70fa14186adfda4ab8e4766664ed9",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "assetReference": {
+        "expectedBytes": 12,
+        "expectedSha256": "235e038991789e2eae934ad370c87ea2edf1255811ac9cc5353e4ef1865c679c",
+        "id": "asset-fixture",
+        "receivedBytes": "absent"
+      },
+      "base": "base",
+      "delivery": [
+        "locally accepted edit accompanies an explicitly requested asset reference",
+        "server does not have all required asset bytes/digest; validate complete closure before commit"
+      ],
+      "expect": {
+        "localOnly": {
+          "durablePointer": "prior",
+          "executionStatus": "Not run",
+          "expectedDecision": "working-only-when-local-closure-missing",
+          "projection": "offlineEdit",
+          "serverAck": "not-applicable"
+        },
+        "loroTrial": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-no-durable-acceptance",
+          "serverAck": "none"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-incomplete-remote-closure",
+          "privateProjection": "offlineEdit",
+          "retainDraft": true,
+          "serverAck": "none",
+          "serverGeneration": 9
+        },
+        "yrsTrial": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "hold-no-durable-acceptance",
+          "serverAck": "none"
+        }
+      },
+      "id": "missing-asset-closure",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-asset",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "619bff4c52f829807a3f6e70a2185b1baf575a0535c1d1abaac64b3f9c9f6735",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "construct otherwise valid known edit but deliberately remove P1 optional bag from transmitted/staged snapshot",
+        "require preservation of canonical value, token and association"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-schema-mismatch-opaque-extension-preservation-required",
+          "noCommit": true,
+          "projection": "base",
+          "retainOriginalSidecar": true,
+          "serverAck": "none"
+        },
+        "loroTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-schema-mismatch-opaque-extension-preservation-required",
+          "noCommit": true,
+          "projection": "base",
+          "retainOriginalSidecar": true,
+          "serverAck": "none"
+        },
+        "revisionedWriter": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-schema-mismatch-opaque-extension-preservation-required",
+          "noCommit": true,
+          "projection": "base",
+          "retainOriginalSidecar": true,
+          "serverAck": "none"
+        },
+        "yrsTrial": {
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-schema-mismatch-opaque-extension-preservation-required",
+          "noCommit": true,
+          "projection": "base",
+          "retainOriginalSidecar": true,
+          "serverAck": "none"
+        }
+      },
+      "id": "opaque-sidecar-loss",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P1",
+          "end": 20,
+          "id": "a-known-edit",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 20,
+          "syntheticOperationSha256": "665a366e38526c5eee393b424bda57da3b2e48208e91f84ecd3038b93fe1329e",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    },
+    {
+      "base": "base",
+      "delivery": [
+        "independent contrast: unknown required sync protocol revision",
+        "independent contrast: missing causal dependency or wrong expected authority generation",
+        "quarantine bounded candidate input, obtain authorized status/snapshot"
+      ],
+      "expect": {
+        "localOnly": {
+          "executionStatus": "Not run",
+          "expectedDecision": "exclude-remote-protocol",
+          "projection": "base",
+          "reason": "no network"
+        },
+        "loroTrial": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "no-acceptance-before-version-and-dependency-validation",
+          "serverAck": "none",
+          "sharedAcceptance": "not-granted"
+        },
+        "revisionedWriter": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "reject-unknown-protocol-or-reconcile-generation-gap",
+          "retainDraft": true,
+          "serverAck": "none",
+          "serverGeneration": 9
+        },
+        "yrsTrial": {
+          "acceptedProjection": "base",
+          "executionStatus": "Not run",
+          "expectedDecision": "no-acceptance-before-version-and-dependency-validation",
+          "serverAck": "none",
+          "sharedAcceptance": "not-granted"
+        }
+      },
+      "id": "unsupported-protocol-or-out-of-order",
+      "operations": [
+        {
+          "actor": "A",
+          "blockId": "P2",
+          "end": 4,
+          "id": "a-offline",
+          "insertedMarks": [],
+          "kind": "replaceText",
+          "start": 4,
+          "syntheticOperationSha256": "665b54d6a6d40d772478163d4b0a1d6e2e53fb1115e75f58de343d74bac547bb",
+          "text": "!",
+          "unit": "utf8-bytes"
+        }
+      ]
+    }
+  ],
+  "cursor": {
+    "acceptedGeneration": 9,
+    "actorContext": "A",
+    "anchor": {
+      "affinity": "before",
+      "blockId": "P1",
+      "byteOffset": 19
+    },
+    "documentId": "doc-sync",
+    "expectedBrowserUtf16Units": [
+      10,
+      3
+    ],
+    "expectedDirection": "backward",
+    "focus": {
+      "affinity": "after",
+      "blockId": "P1",
+      "byteOffset": 4
+    },
+    "sequence": 1,
+    "sharedScope": "fixture-workspace/fixture-page"
+  },
+  "executionStatus": "Not run",
+  "fixtureId": "sync-candidate-traces",
+  "fixtureRevision": 1,
+  "input": {
+    "canonicalProjection": "base",
+    "initialEngineRevision": 7,
+    "initialLocalGeneration": 3,
+    "initialServerGeneration": 9,
+    "portableDocument": {
+      "blocks": [
+        {
+          "blockId": "G1",
+          "childIds": [
+            "P1"
+          ],
+          "properties": {},
+          "type": "group"
+        },
+        {
+          "blockId": "P1",
+          "childIds": [],
+          "extensionData": {
+            "example.fixture-note@1": {
+              "note": "synthetic sync fixture",
+              "values": [
+                1,
+                true,
+                null
+              ]
+            }
+          },
+          "markRuns": [
+            {
+              "endByte": 15,
+              "marks": [
+                "bold"
+              ],
+              "startByte": 4
+            },
+            {
+              "endByte": 19,
+              "marks": [
+                "bold",
+                "emphasis"
+              ],
+              "startByte": 15
+            }
+          ],
+          "properties": {},
+          "text": "Aé👩‍💻אבZ",
+          "type": "paragraph"
+        },
+        {
+          "blockId": "G2",
+          "childIds": [
+            "P2"
+          ],
+          "properties": {},
+          "type": "group"
+        },
+        {
+          "blockId": "P2",
+          "childIds": [],
+          "markRuns": [],
+          "properties": {},
+          "text": "keep",
+          "type": "paragraph"
+        }
+      ],
+      "documentId": "doc-sync",
+      "encoding": "utf8-json",
+      "format": "solace.document",
+      "formatVersion": 1,
+      "optionalFeatures": [
+        "example.fixture-note@1"
+      ],
+      "requiredFeatures": [],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1
+      },
+      "segmentationProfile": "uax29-17.0.0-default-egc",
+      "validationProfile": "core-validation-v1"
+    },
+    "sharedScope": "fixture-workspace/fixture-page",
+    "syncProtocolCandidate": "solace-sync-proposal-v1",
+    "syntheticActorContexts": [
+      "A",
+      "B"
+    ],
+    "writerFence": "fixture-fence-a1"
+  },
+  "projectionCheckpoints": {
+    "appendB": {
+      "canonicalBytes": 878,
+      "canonicalSha256": "7a4a597f907bd3a8a466d1b0a417ce8352a38892e2fe867a546f362dfef2492b",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ!",
+        "P2": "keep"
+      }
+    },
+    "base": {
+      "canonicalBytes": 877,
+      "canonicalSha256": "8a52e940444161cd1679daa2018ff3b6d2d6b44bd70813ec5e487e1f9445165c",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep"
+      }
+    },
+    "deleteG2": {
+      "canonicalBytes": 712,
+      "canonicalSha256": "c8c39c271f54a320bbce005555757a3ba82513b2674ff53de88b90e92b5e4981",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ]
+      },
+      "preorder": [
+        "G1",
+        "P1"
+      ],
+      "rootChildIds": [
+        "G1"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ"
+      }
+    },
+    "formatA": {
+      "canonicalBytes": 830,
+      "canonicalSha256": "e06841f69d93b612f4f0dd8ca8aa8d9e6e60a06fe85c5f3d9712631496779ff1",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 4
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep"
+      }
+    },
+    "moveG1UnderG2": {
+      "canonicalBytes": 877,
+      "canonicalSha256": "aab3404533e9a5b4def80effabbe7ce4a066b755b63ab08b2252fd00661ccc68",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2",
+          "G1"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G2",
+        "P2",
+        "G1",
+        "P1"
+      ],
+      "rootChildIds": [
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep"
+      }
+    },
+    "moveG2UnderG1": {
+      "canonicalBytes": 877,
+      "canonicalSha256": "16da71e2ec413876a880a0744a59de69913d0013801dd87ab71a023a247c2eef",
+      "groupChildIds": {
+        "G1": [
+          "P1",
+          "G2"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep"
+      }
+    },
+    "moveP2": {
+      "canonicalBytes": 878,
+      "canonicalSha256": "f967329c0e44cf72f8b5344a199e9f73bf969b25b23aff8065d33991ce81cf27",
+      "groupChildIds": {
+        "G1": [
+          "P1",
+          "P2"
+        ],
+        "G2": []
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "P2",
+        "G2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep"
+      }
+    },
+    "offlineEdit": {
+      "canonicalBytes": 878,
+      "canonicalSha256": "f5ebcd477b4b189148c391faece5b196b5dce252a966bcb1d7362c515546db86",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep!"
+      }
+    },
+    "remoteAfterLocal": {
+      "canonicalBytes": 831,
+      "canonicalSha256": "8bd4df7ad424ed909996776e85592e12117318b1257ace0f127ce1309a2a53d4",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 4
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ",
+        "P2": "keep!"
+      }
+    },
+    "serialMoveEdit": {
+      "canonicalBytes": 879,
+      "canonicalSha256": "8334fadd7e4cd397fddea2eb86d106e7e3effe14011865fe469b38bb5eba52f5",
+      "groupChildIds": {
+        "G1": [],
+        "G2": [
+          "P1",
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 15,
+            "marks": [
+              "bold"
+            ],
+            "startByte": 4
+          },
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 15
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ!",
+        "P2": "keep"
+      }
+    },
+    "unicodeCombined": {
+      "canonicalBytes": 831,
+      "canonicalSha256": "2cb3b222a3856801d6a3bd5f6b8a4ab8475a51953964ff1bc2a1502bf5fb2647",
+      "groupChildIds": {
+        "G1": [
+          "P1"
+        ],
+        "G2": [
+          "P2"
+        ]
+      },
+      "markRuns": {
+        "P1": [
+          {
+            "endByte": 19,
+            "marks": [
+              "bold",
+              "emphasis"
+            ],
+            "startByte": 4
+          }
+        ],
+        "P2": []
+      },
+      "preorder": [
+        "G1",
+        "P1",
+        "G2",
+        "P2"
+      ],
+      "rootChildIds": [
+        "G1",
+        "G2"
+      ],
+      "sidecarP1CanonicalSha256": "b01938ac856c1830daf206eca51e8f37ab2d596e61abd3d9efcaf5ef0df133ca",
+      "texts": {
+        "P1": "Aé👩‍💻אבZ!",
+        "P2": "keep"
+      }
+    }
+  },
+  "provenance": {
+    "permittedUse": "Solace public design review and later authorized synthetic qualification; no package/third-party license claim",
+    "source": "Original synthetic data based on reviewed CORE-001/002/003 and CODEC-001 reference semantics; no real documents or credentials"
+  },
+  "scope": "S0 design references for SYNC-001; no product feature, performance, architecture deployment or comparator verdict observed"
+}
