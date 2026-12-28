@@ -97,6 +97,10 @@ serialization constraints.
 
 ## Browser and native behavior
 
+See the [browser DOM input contract](adr/dom-input-contract.md) for
+root-scoped input interception, provisional IME and authoritative
+projection recovery, and explicitly unqualified browser paths.
+
 Preserve stable DOM identity for focused or composing content. Evaluate
 variable-height virtualization for long documents, keeping active
 composition and selection endpoints mounted. Cover cross-block selection,
