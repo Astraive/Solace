@@ -1,4 +1,4 @@
-//! Checked insertion, deletion and movement in a provisional schema-bound structural stage.
+//! Checked edits in a provisional schema-bound structural stage.
 //!
 //! The immutable admitted base retains its exact rules, document identity
 //! and revision. This stage owns an indexed draft, with no access from the
@@ -9,7 +9,9 @@
 //! subtree/attachment, slot repairs and checked accounting. Splitting
 //! checks both text parts and their paired structural change; movement
 //! checks current ancestry, post-detach position and prospective subtree
-//! depth. Staged edits neither copy the whole document per operation nor
+//! depth. Joining checks ordered compatible leaves, exact seam marks and
+//! paired removal before mutation. Staged edits neither copy the whole
+//! document per operation nor
 //! publish; the later transaction engine owns the final staging strategy.
 //! IDs removed within this draft cannot
 //! be recycled by ordinary insertion or splitting. Persisted lineage history/identity
@@ -18,10 +20,14 @@
 use crate::{
     Revision,
     block_deletion::{DeletionError, DeletionReceipt, DeletionTarget},
+    block_join::{JoinError, JoinFacts, JoinOutcome, checked_join_len, join_rich_text},
     block_moves::{MoveError, MoveReceipt, MoveTarget},
-    block_schema::{PropertyLimit, SchemaBoundSnapshot, SchemaError},
+    block_schema::{
+        PropertyLimit, SchemaBlockInput, SchemaBoundSnapshot, SchemaError, construct_block,
+        known_block_properties,
+    },
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
-    block_store::{BlockStore, LookupError, Parent, StoreError},
+    block_store::{BlockStore, LookupError, Parent, RemovedSubtree, StoreError},
     model::{
         Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
         ModelError,
@@ -99,8 +105,8 @@ impl Totals {
 /// snapshot. It keeps the original snapshot alive and exposes read-only
 /// observations of the draft; there is no unrestricted mutable store,
 /// schema rebind, unrestricted existing-ID replacement or commit API.
-/// Insertion, deletion, splitting and movement remain staged operations,
-/// not history publication.
+/// Insertion, deletion, splitting, movement and joining remain staged
+/// operations, not history publication.
 pub struct StructuralStage {
     base: Arc<SchemaBoundSnapshot>,
     store: BlockStore,
@@ -190,6 +196,16 @@ impl StructuralStage {
             current = self.store.parent_of(id).map_err(StoreError::Lookup)?;
         }
         Ok(())
+    }
+
+    /// Common post-success retirement of the actual removed records, whether
+    /// a subtree deletion or the removed leaf of a paired join. Preflight
+    /// proved each is live and not already retired in this draft.
+    fn retire_removed_records(&mut self, removed: &RemovedSubtree) {
+        for block in &removed.blocks {
+            let fresh = self.retired_ids.insert(block.id().clone());
+            debug_assert!(fresh);
+        }
     }
 
     /// True only for an ID removed in this same stage. Historic lineage
@@ -290,9 +306,7 @@ impl StructuralStage {
         // The store has already completed its exact indexed removal. These
         // staged identity and accounting updates do not authorize ordinary
         // reuse or actual history restoration of any deleted ID.
-        for block in &removed.blocks {
-            self.retired_ids.insert(block.id().clone());
-        }
+        self.retire_removed_records(&removed);
         self.totals = remaining;
         Ok(DeletionReceipt::from_removed(
             self.base.model().document_id().clone(),
@@ -435,5 +449,152 @@ impl StructuralStage {
             destination_index: placement.destination_index,
             changed: placement.changed,
         })
+    }
+
+    /// Join exact adjacent compatible known text siblings in their current
+    /// left/right order, retaining the explicitly selected survivor ID at
+    /// the old left sibling position. Preflight both operands, rich seam,
+    /// schema, resource totals and original attachment before a paired
+    /// replacement/removal. No implicit type conversion, child flattening,
+    /// opaque sidecar loss or identity restoration. Future codec/session
+    /// admission must hold edits with unsupported opaque associations.
+    pub fn join_text_blocks(
+        &mut self,
+        left: &BlockId,
+        right: &BlockId,
+        survivor: &BlockId,
+    ) -> Result<JoinOutcome, JoinError> {
+        if left == right {
+            return Err(JoinError::SameBlock);
+        }
+        if survivor != left && survivor != right {
+            return Err(JoinError::InvalidSurvivor);
+        }
+        if self.is_retired_id(left) || self.is_retired_id(right) {
+            return Err(JoinError::DeletedBlock);
+        }
+        let left_block = self.store.lookup(left).map_err(StoreError::Lookup)?;
+        let right_block = self.store.lookup(right).map_err(StoreError::Lookup)?;
+        let left_text = left_block.rich_text().ok_or(JoinError::NonTextTarget)?;
+        let right_text = right_block.rich_text().ok_or(JoinError::NonTextTarget)?;
+        if !left_block.child_ids().is_empty() || !right_block.child_ids().is_empty() {
+            return Err(JoinError::NonTextTarget);
+        }
+        if left_block.block_type() != right_block.block_type() {
+            return Err(JoinError::IncompatibleType);
+        }
+        if left_block.properties() != right_block.properties() {
+            return Err(JoinError::IncompatibleProperties);
+        }
+        let parent = self
+            .store
+            .parent_of(left)
+            .map_err(StoreError::Lookup)?
+            .clone();
+        if self.store.parent_of(right).map_err(StoreError::Lookup)? != &parent {
+            return Err(JoinError::DifferentParent);
+        }
+        let siblings = self
+            .store
+            .ordered_children(&parent)
+            .map_err(StoreError::Lookup)?;
+        let mut positions = siblings.iter().enumerate().filter(|(_, id)| *id == left);
+        let (left_index, _) = positions.next().ok_or(StoreError::InconsistentIndex)?;
+        if positions.next().is_some() {
+            return Err(StoreError::InconsistentIndex.into());
+        }
+        let right_index = left_index
+            .checked_add(1)
+            .ok_or(StoreError::InvalidChildIndex)?;
+        if siblings.get(right_index) != Some(right) {
+            return Err(JoinError::NonAdjacent);
+        }
+        if siblings.iter().filter(|id| *id == right).count() != 1 {
+            return Err(StoreError::InconsistentIndex.into());
+        }
+
+        let schema = self.base.bound_schema();
+        let left_properties = schema.validate_known_block(left_block)?;
+        let right_properties = schema.validate_known_block(right_block)?;
+        let (survivor_block, removed_properties, survivor_properties) = if survivor == left {
+            (left_block, right_properties, left_properties)
+        } else {
+            (right_block, left_properties, right_properties)
+        };
+        // Establish exact result extent and all incremental staged budgets
+        // before allocating a concatenation. Deletion of one record cannot
+        // increase live count, property total or tree depth; text is net
+        // unchanged and checked against the existing admitted totals.
+        let result_bytes = checked_join_len(left_text, right_text)?;
+        let old_left_byte_extent =
+            u32::try_from(left_text.text().len()).map_err(|_| JoinError::CounterInconsistent)?;
+        let updated_text_bytes = self
+            .totals
+            .text_bytes
+            .checked_sub(result_bytes)
+            .and_then(|remaining| remaining.checked_add(result_bytes))
+            .filter(|&value| value <= MAX_DOCUMENT_TEXT_BYTES)
+            .ok_or(JoinError::CounterInconsistent)?;
+        if updated_text_bytes != self.totals.text_bytes {
+            return Err(JoinError::CounterInconsistent);
+        }
+        let totals = Totals {
+            live_blocks: self
+                .totals
+                .live_blocks
+                .checked_sub(1)
+                .ok_or(JoinError::CounterInconsistent)?,
+            text_bytes: updated_text_bytes,
+            property_bytes: self
+                .totals
+                .property_bytes
+                .checked_sub(removed_properties)
+                .ok_or(JoinError::CounterInconsistent)?,
+        };
+        let joined = join_rich_text(left_text, right_text)?;
+        if joined.text().len() != result_bytes {
+            return Err(JoinError::CounterInconsistent);
+        }
+        let (kind, properties) = known_block_properties(survivor_block)?;
+        // Reuse CORE-009/019's exact projection and checked constructor.
+        if schema
+            .validate_properties(kind, &properties)?
+            .accounted_bytes()
+            != survivor_properties
+        {
+            return Err(SchemaError::InvalidProperty.into());
+        }
+        let candidate = construct_block(SchemaBlockInput {
+            id: survivor.clone(),
+            block_type: kind.into(),
+            properties,
+            child_ids: vec![],
+            text: Some(joined),
+        })?;
+        if schema.validate_known_block(&candidate)? != survivor_properties {
+            return Err(SchemaError::InvalidProperty.into());
+        }
+        let facts = JoinFacts {
+            left: left.clone(),
+            right: right.clone(),
+            survivor: survivor.clone(),
+            parent,
+            survivor_index: left_index,
+            old_left_byte_extent,
+        };
+        let document_id = self.base.model().document_id().clone();
+        let revision = self.base.revision();
+        let (prior_survivor, removed) = self
+            .store
+            .replace_leaf_and_remove_sibling(left, right, survivor, candidate)?;
+        // One paired checked operation completed; only the non-survivor is
+        // retired within this draft, not an implicit reusable identity.
+        self.retire_removed_records(&removed);
+        self.totals = totals;
+        Ok(JoinOutcome::new(
+            facts,
+            prior_survivor,
+            DeletionReceipt::from_removed(document_id, revision, removed),
+        ))
     }
 }

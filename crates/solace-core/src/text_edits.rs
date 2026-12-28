@@ -182,7 +182,10 @@ fn project_marks(
     Ok(projected)
 }
 
-fn align_to_resulting_graphemes(
+// Internal result-span alignment shared with checked sibling join: both
+// owners first bound exact resulting UTF-8 and project existing scalar
+// mark coverage, then align only to actual intersecting Unicode-17 clusters.
+pub(crate) fn align_to_resulting_graphemes(
     text: &str,
     projected: Vec<MarkSpan>,
 ) -> Result<Vec<MarkSpan>, TextEditError> {
