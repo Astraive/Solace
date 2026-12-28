@@ -29,7 +29,7 @@ floating image tags. Candidate identities as checked 2026-12-28:
 | Host | Debian 13.8 amd64, a single maintained Linux host with a reproducible package/image identity. Exact kernel, hardware, mount and package manifest pending. | [Debian 13 release](https://www.debian.org/releases/trixie/index) |
 | Runtime and orchestration | Docker Engine/CLI 29.10.2 and Compose plugin 5.8.1. Bounded single-host process/volume/network orchestration, low operational complexity compared with a clustered orchestrator. Record actual `containerd`, `runc`, engine daemon configuration and package build too. | [Engine release](https://docs.docker.com/engine/release-notes/29/#29102), [Compose release](https://github.com/docker/compose/releases/tag/v5.8.1), [Debian runtime constraints](https://docs.docker.com/engine/install/debian/) |
 | Database | PostgreSQL 18.7, official image on the Debian trixie line, with the selected STORE-001 transaction/durability model. Preserve one authority instead of joining an independently committed object store. | [PostgreSQL 18.7](https://www.postgresql.org/docs/18/release-18-7.html), [official image volume guidance](https://github.com/docker-library/docs/blob/master/postgres/content.md) |
-| Reverse proxy | Caddy 2.11.9, official image, one configured site, operator-supplied test certificate/key and trusted private CA. Straightforward HTTPS and forwarding controls without adding a hosted routing product. | [Caddy release](https://github.com/caddyserver/caddy/releases/tag/v2.11.9), [TLS directive](https://caddyserver.com/docs/caddyfile/directives/tls), [reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) |
+| Reverse proxy | Caddy 2.11.9, official Alpine image, one configured site, operator-supplied test certificate/key and trusted private CA. Straightforward HTTPS and forwarding controls without adding a hosted routing product. | [Caddy release](https://github.com/caddyserver/caddy/releases/tag/v2.11.9), [TLS directive](https://caddyserver.com/docs/caddyfile/directives/tls), [reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), [image state directory guidance](https://github.com/docker-library/docs/blob/master/caddy/README.md) |
 | Application | One Axum/Tokio service built from an approved Solace source revision using FND-001's exact root Cargo/Rust toolchain and Bun workspace lock. One matching built web bundle and WASM wrapper/module manifest, served by that same service behind the proxy. Exact server/auth component, Cargo/Bun, artifact and migration identities are not yet built or selected beyond accepted contracts. | [FND-001](workspace-boundaries.md), [SERVER-001](self-host-service-authority.md), [WASM-002](https://github.com/Astraive/Solace/issues/63) |
 
 These are named candidates, **not installed versions or supported
@@ -71,13 +71,14 @@ If operator TLS/host admission evidence is missing, the candidate holds.
 
 | Service | Network and exposure | Trust and state |
 | --- | --- | --- |
-| Caddy | Front network only, single explicit private HTTPS bind; no published database interface, admin API (disabled), or generic forwarding. | Operator-approved site config/certificate/key, read-only scoped material. No identity or content authority. Disable automatic public certificate enrollment and unnecessary HTTP redirects/listeners; operator changes reviewed configuration through local control. |
+| Caddy | Front network only, single explicit private TCP HTTPS bind, no UDP/HTTP3 listener; no published database interface, admin API (disabled), or generic forwarding. | Operator-approved read-only site config/certificate/key, separate scoped writable proxy-state volumes. No identity or content authority. Disable automatic public certificate enrollment and unnecessary HTTP redirects/listeners; operator changes reviewed configuration through local control. |
 | Solace service | Front and isolated database network; no host-published port or external service bypass. Matching static browser bundle and endpoint classes under one trusted origin. | One server process and one storage/scope authority path. No independent app-local durable database, access-grant cache or file/blob authority. No arbitrary upstream URL fetch, site-controlled resource elevation or proxy header grant. |
 | PostgreSQL | Database network only with app access under approved roles; not public, not reachable through the proxy; no host-published database port. | One independent durable named local volume; app role least privilege needed for reviewed operations. Separate local migration/admin role and credentials; no elevated DB role available to ordinary HTTP callers. |
 | Local operator | Trusted host-local control path for installation, migrations, bootstrap, policy reconciliation, backup and verified restore; not an HTTP administrative shortcut. | Protected runtime, database and recovery control plane. Infrastructure access is trusted per SERVER-001, not a web document-reader assignment. |
 
-Verify actual effective runtime port publications, network reachability
-and egress, host firewall, IPv4/IPv6, and direct app/DB reachability
+Verify actual effective TCP/UDP runtime port publications (no UDP/HTTP3
+in this candidate), network reachability and egress, host firewall,
+IPv4/IPv6, and direct app/DB reachability
 from intended client and forbidden segments. Docker's networking can
 interact with the host firewall; a Compose network name or firewall GUI
 setting is not isolation evidence. No unnecessary runtime egress;
@@ -122,20 +123,35 @@ the trusted host operator or evidence of managed tenant isolation.
   HTTP download. A local candidate backup is not independent disaster
   recovery; separate media, failure domains and off-site retention
   await explicit evidence/policy.
-- `operator-config`: scoped read-only configuration and protected
-  certificate/key, role and credential references stored outside
+- `proxy-data` (`/data`) and `proxy-runtime-config` (`/config`):
+  two explicitly named distinct protected writable persistent mounts
+  for the selected Caddy image, separate from the DB and operator
+  inputs. Protect proxy state under local operator control (it may
+  contain TLS material); do not assume state is empty or disposable
+  because automated certificate issuance is disabled. Verify actual
+  scoped mount identities, contents/permissions as appropriate,
+  certificate chain identity and private readiness after proxy restart
+  or recreation. Use the exact reviewed explicit site configuration
+  at startup, not an automatically resumed stale runtime configuration.
+  Record any required proxy recovery state/references separately as
+  protected operator recovery inputs; never regenerate unexpected
+  certs, open public ACME, or make proxy state a content/identity
+  authority. No broad or shared writable mount.
+- `operator-config`: scoped read-only configuration (proxy `/etc/caddy`)
+  and protected certificate/key, role and credential references stored outside
   tracked fixture/image/logs. Only the reviewed consuming service
   reads its scoped material. Protect separate current authorization
   policy recovery records from rollback with content backups. No
   shipped password, literal secret, private key, usable token or real
-  backup in public artifacts. Caddy has no automatic ACME state in
-  the initial manual-certificate profile; if later config uses durable
-  proxy state, a changed volume/controller boundary requires review.
+  backup in public artifacts. Manual cert/key and reviewed config remain
+  read-only inputs even though the image needs its separate writable
+  runtime state directories. No automatic public ACME.
 
 The deployment configuration revision includes a site identity and
 private origin/listener/trusted proxy policy, resolved Compose/image and
-mount identities, proxy certificate/config checksum, DB configuration
-and role identity, schema/migration manifest, authentication/current
+mount identities, proxy certificate/config checksum and both scoped
+state mount identities, DB configuration and role identity,
+schema/migration manifest, authentication/current
 policy checkpoint and recovery metadata, backup destination/scope and
 resource limits. The fixture groups these as symbolic `*-r1-fixture`
 references in `self-host-site-config-v1`; this is a checklist, not an
@@ -289,8 +305,8 @@ boundary or unreconciled current auth holds rather than reopening access.
 ## Review inputs and qualification fixture
 
 [Self-host target fixture](../../../tests/fixtures/deployment/self-host-target.json),
-`self-host-deployment-scope@1`, contains 21,570 bytes, SHA-256
-`d96ce438fc9795135b5218270d88f17db8511900282732736da63e03eb6dd1c1`.
+`self-host-deployment-scope@1`, contains 23,103 bytes, SHA-256
+`6c7de4c08bf7aa593d49ba2e77701c24408ec8b52aa204a109512348b66d4054`.
 All 16 cases and the separate unsupported-topology contrast are
 **Not run**; every actual target/configuration identity and observation
 is null. The packet pins exact STORE closure bytes, WORK and SERVER
@@ -308,7 +324,7 @@ portable ID as the authorization contrast, not storage/router names.
 | --- | --- |
 | Setup and repeatability | Fixed source/build/config/target identities and one private topology; clean preflight, DB transaction/settings, exclusive migration, explicit bootstrap, actual readiness. Record exact commands, revision/checksums and runtime environment when eventually run. |
 | Failure and restart | Wrong image/mount/config, unavailable/unqualified DB, migration interruption or bootstrap failure refuses readiness/ack; no fresh empty reset or memory fallback. Restart before commit recovers g9, after commit before reply g10 and prior result only under current scoped authority; corrupt closure holds. |
-| Network and scope | Actual TLS/private-bind/admin/DB isolation, incorrect Host/Origin/forged forwarding, unauthorized scope are refused. Same-origin browser and approved operator-local control planes stay distinct. |
+| Network and scope | Actual TLS/private-bind/admin/DB isolation, scoped Caddy state mount/restart and matching explicit config/cert (no automatic resume/issuance), incorrect Host/Origin/forged forwarding, unauthorized scope are refused. Same-origin browser and approved operator-local control planes stay distinct. |
 | Backup and recovery | Matched versioned consistent archive, protected roles/config/policy identity and checksum/restore readback; exact g10 content/asset/sidecar closure, scoped durable receipts, new epoch and current policy before explicit promotion. Corrupt archive and stale/unknown authorization policy hold. |
 | Upgrade/rollback | Reviewed input identities and recovery checkpoint, exclusive migration, readiness/closure/current policy qualification; no automatic rollback or silent loss of post-upgrade work. |
 | Unsupported topology | Review proposed two load-balanced service replicas on one DB without distributed durable-grant, deduplication, migration and recovery proof: **Hold / unsupported**. Do not deploy or expand guarantees. |

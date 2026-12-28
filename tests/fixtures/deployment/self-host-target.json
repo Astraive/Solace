@@ -89,13 +89,16 @@
         "invalidTlsAccepted": false,
         "proxyAdminExposed": false,
         "proxyHeaderGrantsAuthority": false,
+        "proxyScopedRuntimeMountsPreservedAndVerified": true,
         "publicBinding": false,
+        "staleProxyConfigResumeOrUnexpectedCertificateIssuance": false,
+        "udpHttp3Published": false,
         "wrongOriginOrHostAccepted": false
       },
       "initial": "Initialized isolated target with explicit trusted test TLS chain and site origin",
       "observed": null,
       "plannedProcedure": [
-        "Probe app and database direct transport from client and disallowed segments; verify not reachable; inspect effective published addresses, IPv4/IPv6, proxy admin, egress and certificate identity.",
+        "Probe app and database direct transport from client and disallowed segments; verify not reachable; inspect effective TCP/UDP published addresses (no UDP/HTTP3), IPv4/IPv6, proxy admin, egress and certificate identity. Verify exact restricted writable named /data and /config mounts and read-only trusted configuration/cert references; recreate proxy with same protected mounts and reviewed explicit config; confirm expected private TLS identity and no stale config or issuance.",
         "Use wrong Host/Origin, forged forwarded host/proto/client identity, unauthenticated and unauthorized requests."
       ],
       "status": "Not run"
@@ -331,6 +334,7 @@
     "hostKernelBuild": null,
     "migrationLedgerAndSchemaVersion": null,
     "networkReachabilityAndProxyOriginReadback": null,
+    "proxyDataConfigMountAndRestartReadback": null,
     "repositoryRevision": null,
     "resolvedComposeConfigurationSha256": null,
     "reviewedDeploymentConfigurationSha256": null,
@@ -363,7 +367,7 @@
       },
       {
         "actualSha256": null,
-        "fields": "one exact host, certificate chain identity, allowed listener, forwarding and admin boundaries",
+        "fields": "one exact host, certificate chain identity, explicit read-only config and scoped /data and /config mount identities, allowed listener, forwarding and admin boundaries",
         "id": "proxy-r1-fixture"
       },
       {
@@ -474,12 +478,18 @@
       },
       "proxy": {
         "adminApi": "Disabled in first candidate; operator changes reviewed config via local control, not an HTTP admin endpoint",
-        "candidate": "Caddy 2.11.9 official image",
+        "candidate": "Caddy 2.11.9 official Alpine image",
+        "mounts": {
+          "config": "/config (named proxy-runtime-config restricted writable and persistent)",
+          "data": "/data (named proxy-data restricted writable and persistent)",
+          "reviewedConfig": "/etc/caddy explicit read-only config plus scoped read-only supplied cert/key references"
+        },
         "networks": [
           "front"
         ],
-        "publishedBoundary": "One explicit isolated private HTTPS host bind, no public listener",
-        "replicas": 1
+        "publishedBoundary": "One explicit isolated private TCP HTTPS host bind, neither public listener nor UDP/HTTP3",
+        "replicas": 1,
+        "startupConfig": "Use exact reviewed configuration, not automatic resume from writable state"
       }
     },
     "volumes": [
@@ -492,8 +502,18 @@
         "purpose": "Separate protected operator-only backup destination; not an app writable volume; separately verify durability, retention and restore."
       },
       {
+        "id": "proxy-data",
+        "mount": "/data",
+        "purpose": "Named distinct protected writable persistent proxy state; never assume disposable, no app/content/identity authority or unreviewed cert issuance."
+      },
+      {
+        "id": "proxy-runtime-config",
+        "mount": "/config",
+        "purpose": "Named distinct protected writable persistent proxy runtime/autosave state; explicit reviewed config on startup, no stale config resume."
+      },
+      {
         "id": "operator-config",
-        "purpose": "Read-only scoped configuration and protected credential/SSL material mounts outside public fixture; no echo or image secret."
+        "purpose": "Read-only scoped configuration (proxy /etc/caddy) and protected credential/SSL material mounts outside public fixture; no echo or image secret."
       }
     ]
   }
