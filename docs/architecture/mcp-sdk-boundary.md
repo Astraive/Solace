@@ -132,8 +132,10 @@ Configure explicit `versionNegotiation: { mode: { pin: '2026-07-28' } }`
 for modern target: SDK connect may probe `server/discover`; it is not a
 domain login/handshake or permission gate. Only an explicitly approved
 dual-era endpoint may negotiate fallback from a classified actual
-legacy response, with allowed exact revision and same auth/security
-policy. HTTP silence or authorization error isn't legacy evidence.
+legacy discovery response, with allowed exact revision and same auth/
+security policy. Probe only harmless discovery; do not send a novel
+write while era or authorization is ambiguous. HTTP silence or
+authorization error isn't legacy evidence.
 Stdio auto-probe may launch a disposable sibling process; never auto
 spawn a process outside explicit approved launch scope. Bound probe
 timeout/retries and stale discovery verdicts; no weaker security mode
@@ -257,9 +259,12 @@ requires actual admitted approval policy, exact action/target/actor/
 client/argument digest/current revision and scoped consent;
 model-supplied `approved:true`, transport handle, client UI annotation
 or token possession cannot replace that approval or domain permission.
-Denied/canceled actions do not produce a new accepted effect. If
-a host cannot express approved confirmation, hold the write rather
-than infer it. No unrestricted database/filesystem/shell/network tool;
+Denied requests and cancellation that linearizes before the
+authoritative effect produce no new accepted mutation. Cancellation or
+disconnection after durable acceptance cannot roll it back; preserve
+the authoritative receipt and permit only currently authorized outcome
+recovery. If a host cannot express approved confirmation, hold the
+write rather than infer it. No unrestricted database/filesystem/shell/network tool;
 product-specific catalog/scopes belong to [MCPDOM-001](https://github.com/Astraive/Solace/issues/757),
 [SERVER-033](https://github.com/Astraive/Solace/issues/566) and
 [SERVER-039](https://github.com/Astraive/Solace/issues/570).
@@ -291,9 +296,14 @@ Keep distinct:
   sampling/roots or legacy shim feature.
 - Modern complete discovery/list/applicable resource read results
   have required [cache hints](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching);
-  default private and zero TTL for grant-sensitive content, partition by
-  exact configured endpoint/issuer/audience/auth context, no MRTR
-  cache, no shared private or stale-grant reuse. Explicitly disable
+  default private and zero TTL for grant-sensitive content. Cache key
+  includes exact method and every result-affecting parameter (including
+  resource URI and page cursor), partitioned by exact protocol version,
+  configured endpoint, issuer, audience and current authorization context;
+  same cacheScope across pages of the same traversal. No MRTR caching,
+  shared private responses, stale-grant fallback or reuse upon unknown
+  authority; refetch/re-authorize and restart invalidated traversal from
+  initial page. Explicitly disable
   SDK default list-changed/extension behavior not supported; callbacks,
   optional subscriptions and Tasks require independently checked
   scoped event/state handles. External tool output, descriptions or
