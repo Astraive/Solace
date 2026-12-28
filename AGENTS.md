@@ -7,6 +7,10 @@ Solace. Read [CONTRIBUTING.md](CONTRIBUTING.md) for commit and review rules.
 
 - Keep each change focused. Preserve the boundary between the Rust document
   engine, the TypeScript SDK, platform adapters, and the workspace app.
+- Use the responsible human's verified identity for the primary Git author
+  (NeerajCodz for work on that account's behalf). AI assistants may appear
+  only as optional, truthful co-authors through the documented trailer
+  format; never as primary authors.
 - Separate design intent, implemented behavior, and verified results. Report
   the commands, revision, and platforms actually checked; name what was not
   verified.
