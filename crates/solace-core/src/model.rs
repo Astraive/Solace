@@ -10,14 +10,13 @@ use crate::{
     Revision,
     block_store::{BlockStore, LookupError, Parent},
     rich_text::RichText,
+    tree_validation::validated_order,
 };
-use std::{collections::HashMap, sync::Arc};
+use std::sync::Arc;
 
 // Match the admitted portable/bridge candidate identifier byte bound without
 // choosing an external Rust representation or ID generation strategy.
 const MAX_IDENTIFIER_BYTES: usize = 256;
-const MAX_BLOCK_COUNT: usize = 100_000;
-const MAX_TREE_DEPTH: usize = 128;
 pub(crate) const MAX_BLOCK_TEXT_BYTES: usize = 1_048_576;
 const MAX_DOCUMENT_TEXT_BYTES: usize = 67_108_864;
 
@@ -273,9 +272,8 @@ impl Document {
     ///
     /// No half-built document is observable. Input block records are consumed
     /// only into an immutable model after uniqueness, reachability, parentage
-    /// and initial resource guards succeed. Full tree/schema/rich-text
-    /// validation and transaction staging remain separate
-    /// planned slices.
+    /// and structural/text resource guards succeed. General schema rules
+    /// and transaction staging remain separate planned slices.
     pub fn try_new(
         document_id: DocumentId,
         revision: Revision,
@@ -311,90 +309,6 @@ impl Document {
     pub fn snapshot(&self) -> Arc<DocumentSnapshot> {
         Arc::clone(&self.snapshot)
     }
-}
-
-#[derive(Clone, Copy)]
-enum Visit {
-    Enter { index: usize, depth: usize },
-    Exit { index: usize },
-}
-
-#[derive(Clone, Copy)]
-enum VisitState {
-    Unseen,
-    Visiting,
-    Complete,
-}
-
-// Minimal construction guard: bounded, iterative and independent of input
-// record order. An approved later tree-validator slice can centralize these
-// checks and provide complete profile/error-path evidence. No recursion or
-// reliance on hash-map iteration supplies the document order.
-fn validated_order(roots: &[BlockId], blocks: &[Block]) -> Result<Vec<usize>, ModelError> {
-    if blocks.len() > MAX_BLOCK_COUNT {
-        return Err(ModelError::BlockCountExceeded);
-    }
-    let mut by_id = HashMap::with_capacity(blocks.len());
-    for (index, block) in blocks.iter().enumerate() {
-        if by_id.insert(block.id(), index).is_some() {
-            return Err(ModelError::DuplicateBlockId);
-        }
-    }
-
-    // A valid tree has one incoming parent/root reference per live block.
-    // Bound even hostile reference lists before allocating traversal work.
-    let mut references = roots.len();
-    if references > MAX_BLOCK_COUNT {
-        return Err(ModelError::InvalidParent);
-    }
-    for block in blocks {
-        references = references
-            .checked_add(block.child_ids().len())
-            .ok_or(ModelError::InvalidParent)?;
-        if references > MAX_BLOCK_COUNT {
-            return Err(ModelError::InvalidParent);
-        }
-    }
-
-    let mut marks = vec![VisitState::Unseen; blocks.len()];
-    let mut order = Vec::with_capacity(blocks.len());
-    let mut stack = Vec::with_capacity(roots.len());
-    let mut deepest = 0;
-    for id in roots.iter().rev() {
-        let index = *by_id.get(id).ok_or(ModelError::MissingBlock)?;
-        stack.push(Visit::Enter { index, depth: 1 });
-    }
-    while let Some(visit) = stack.pop() {
-        match visit {
-            Visit::Enter { index, depth } => {
-                match marks[index] {
-                    VisitState::Visiting => return Err(ModelError::Cycle),
-                    VisitState::Complete => return Err(ModelError::InvalidParent),
-                    VisitState::Unseen => marks[index] = VisitState::Visiting,
-                }
-                deepest = deepest.max(depth);
-                order.push(index);
-                stack.push(Visit::Exit { index });
-                for id in blocks[index].child_ids().iter().rev() {
-                    let index = *by_id.get(id).ok_or(ModelError::MissingBlock)?;
-                    stack.push(Visit::Enter {
-                        index,
-                        depth: depth + 1,
-                    });
-                }
-            }
-            Visit::Exit { index } => marks[index] = VisitState::Complete,
-        }
-    }
-    if order.len() != blocks.len() {
-        return Err(ModelError::UnreachableBlock);
-    }
-    // Determine topology before depth so a reachable cycle is not presented
-    // as a depth overflow. Work was already bounded by block/reference count.
-    if deepest > MAX_TREE_DEPTH {
-        return Err(ModelError::TreeDepthExceeded);
-    }
-    Ok(order)
 }
 
 fn validate_text_budget(blocks: &[Block]) -> Result<(), ModelError> {

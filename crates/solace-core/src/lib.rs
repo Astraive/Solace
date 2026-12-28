@@ -8,6 +8,7 @@
 pub mod block_store;
 pub mod model;
 pub mod rich_text;
+mod tree_validation;
 
 /// An opaque in-memory revision for one document lineage.
 ///
