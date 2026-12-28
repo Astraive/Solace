@@ -1,0 +1,3659 @@
+{
+  "criterionTargetMatrix": [
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Bun root workspace exact lock and version; no concrete tool installed by S0",
+      "decisionIssueNumbers": [
+        4,
+        45,
+        47
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual Bun, root package.json and bun.lock, CI OS and toolchain"
+      ],
+      "explicitExclusions": [
+        "no browser/runtime claim"
+      ],
+      "fixturePlanIds": [
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger"
+      ],
+      "followupIssueNumbers": [
+        120
+      ],
+      "futureFollowupOwnerRole": "Workspace build/toolchain maintainer",
+      "laterQualificationRows": [
+        "FND-004 #120 local and CI separately"
+      ],
+      "modality": "local/CI build smoke, separate receipts",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "maintainer-bun-local-ci"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Cargo root workspace and pinned Rust exact source and feature profile",
+      "decisionIssueNumbers": [
+        4,
+        5,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        47
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual Rust/Cargo, lock, target, OS/build/toolchain, fixture and artifact"
+      ],
+      "explicitExclusions": [
+        "no browser WASM/native device claim"
+      ],
+      "fixturePlanIds": [
+        "s0-core-tree-transaction",
+        "s0-core-unicode-offsets",
+        "s0-core-validation-bounds",
+        "s0-core-history",
+        "s0-core-deltas",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-native-abi-lifecycle",
+        "s0-sdk-common-call",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        85,
+        160
+      ],
+      "futureFollowupOwnerRole": "Core engine and Cargo maintainer; independent engine parity reviewer",
+      "laterQualificationRows": [
+        "S1.1",
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "FND-003 #85"
+      ],
+      "modality": "native compiled Rust, separate local/CI targets",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "native-rust-local-ci"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Browser WASM wrapper/module/manifest exact compatible pair",
+      "decisionIssueNumbers": [
+        45,
+        47,
+        57,
+        63
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual wasm target/generator/bundler versions, build artifact and manifest digest"
+      ],
+      "explicitExclusions": [
+        "compile != browser run"
+      ],
+      "fixturePlanIds": [
+        "s0-wasm-bridge-lifecycle",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger"
+      ],
+      "followupIssueNumbers": [
+        126
+      ],
+      "futureFollowupOwnerRole": "WASM packaging/ABI maintainer",
+      "laterQualificationRows": [
+        "WASM-003 #126 compile and metadata mismatch"
+      ],
+      "modality": "WASM build/ABI pair inspection only",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "wasm-compile"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Named browser+OS build; Chrome/Linux first storage candidate where applicable",
+      "decisionIssueNumbers": [
+        5,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        47,
+        57,
+        58,
+        63
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual browser/version/OS, verified exact wrapper/module, Rust/Bun source/tools, same parity fixture, actual execution"
+      ],
+      "explicitExclusions": [
+        "not native/desktop/emulator evidence"
+      ],
+      "fixturePlanIds": [
+        "s0-core-tree-transaction",
+        "s0-core-unicode-offsets",
+        "s0-core-validation-bounds",
+        "s0-core-history",
+        "s0-core-deltas",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        126,
+        160
+      ],
+      "futureFollowupOwnerRole": "WASM bridge and browser parity maintainers; independent engine parity reviewer",
+      "laterQualificationRows": [
+        "S1.1",
+        "S1.2",
+        "S1.3",
+        "S1.4",
+        "WASM-001 lifetime",
+        "WASM-002 compatibility"
+      ],
+      "modality": "real browser production WASM",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "real-browser-wasm"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Production consumer/local page, actual DOM/IME, selection/render/accessibility",
+      "decisionIssueNumbers": [
+        47,
+        50,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual artifact package lock, browser OS keyboard/assistive setup, UI/benchmark fixtures, matched Tiptap arms if claimed"
+      ],
+      "explicitExclusions": [
+        "source import/types/jsdom != real browser/AT; no speed claim"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-core-deltas",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-dom-input-ime",
+        "s0-extension-eligibility",
+        "s0-editor-composition",
+        "s0-ui-icon-visual-design",
+        "s0-workspace-local-and-configured",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-benchmark-semantic-inputs",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        439
+      ],
+      "futureFollowupOwnerRole": "SDK/DOM external consumer maintainer, browser input/accessibility and measurement reviewers",
+      "laterQualificationRows": [
+        "S2.1",
+        "S2.2",
+        "S2.3",
+        "S2.4",
+        "S2.5"
+      ],
+      "modality": "external packed SDK/build + real browser input separate",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "web-editor-packed-consumer"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Chrome 159.0.8154.107 Linux x86-64 first candidate, strict scoped commit and persistence grant; no account/service",
+      "decisionIssueNumbers": [
+        47,
+        53,
+        54,
+        61,
+        64
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "exact browser build/profile, IndexedDB durability/persistence/eviction, scope/fence, ready editor/WASM package, restart/export/isolated import"
+      ],
+      "explicitExclusions": [
+        "no remote acknowledgement or TONY access; best effort if not qualified"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-core-deltas",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-dom-input-ime",
+        "s0-extension-eligibility",
+        "s0-editor-composition",
+        "s0-ui-icon-visual-design",
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-sync-candidate-traces",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-benchmark-semantic-inputs",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        64,
+        53,
+        810
+      ],
+      "futureFollowupOwnerRole": "Workspace host and storage authority maintainer, local recovery reviewer",
+      "laterQualificationRows": [
+        "S2/S4 relevant local workflow and STORE-001 failures"
+      ],
+      "modality": "actual real browser local-only IndexedDB",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "workspace-local-browser"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Windows11 exact build and Edge WebView2 Runtime; SQLite 3.55.0 WAL/FULL/FK",
+      "decisionIssueNumbers": [
+        4,
+        53,
+        63,
+        64,
+        65
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual OS/WebView/Tauri/toolchains, artifact, scoped permission tests, SQLite local file/authority readback"
+      ],
+      "explicitExclusions": [
+        "standalone Edge not WebView2 receipt"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-dom-input-ime",
+        "s0-extension-eligibility",
+        "s0-editor-composition",
+        "s0-ui-icon-visual-design",
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-desktop-host-privilege",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        497,
+        498
+      ],
+      "futureFollowupOwnerRole": "Desktop Windows host and selected-resource privilege maintainer",
+      "laterQualificationRows": [
+        "DESK-002 #497 packaged launch",
+        "DESK-003 #498 selected-file denial",
+        "STORE native SQLite restart"
+      ],
+      "modality": "packaged Tauri Windows x86-64 actual WebView2",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "desktop-windows11-x86_64-webview2"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "macOS exact build/system WKWebView; SQLite 3.55.0 WAL/FULL/FK",
+      "decisionIssueNumbers": [
+        4,
+        53,
+        63,
+        64,
+        65
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual OS/WebKit/Tauri/toolchains, artifact, permission and local recovery checks"
+      ],
+      "explicitExclusions": [
+        "standalone Safari not packaged runtime proof"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-dom-input-ime",
+        "s0-extension-eligibility",
+        "s0-editor-composition",
+        "s0-ui-icon-visual-design",
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-desktop-host-privilege",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        497,
+        498
+      ],
+      "futureFollowupOwnerRole": "Desktop macOS host and selected-resource privilege maintainer",
+      "laterQualificationRows": [
+        "DESK-002 #497",
+        "DESK-003 #498",
+        "STORE desktop recovery"
+      ],
+      "modality": "packaged Tauri macOS arm64 actual WKWebView",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "desktop-macos-arm64-wkwebview"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Exact Debian13 build/WebKitGTK package and local SQLite 3.55.0 authority",
+      "decisionIssueNumbers": [
+        4,
+        53,
+        63,
+        64,
+        65
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual OS/runtime/Tauri/tool versions and artifact, permission and readback"
+      ],
+      "explicitExclusions": [
+        "Chromium/desktop viewport not target evidence"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-wasm-bridge-lifecycle",
+        "s0-sdk-common-call",
+        "s0-dom-input-ime",
+        "s0-extension-eligibility",
+        "s0-editor-composition",
+        "s0-ui-icon-visual-design",
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-desktop-host-privilege",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        497,
+        498
+      ],
+      "futureFollowupOwnerRole": "Desktop Linux host and selected-resource privilege maintainer",
+      "laterQualificationRows": [
+        "DESK-002 #497",
+        "DESK-003 #498",
+        "STORE desktop recovery"
+      ],
+      "modality": "packaged Tauri Debian13 x86-64 WebKitGTK4.1",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "desktop-linux-debian13-x86_64-webkitgtk"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Native maintained Swift surface and Rust ABI exact artifact; Expo RN shell only",
+      "decisionIssueNumbers": [
+        48,
+        47,
+        55,
+        58,
+        62
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual hardware/OS, release app, native ABI artifact/checksum and Xcode/Swift/Rust toolchain, real keyboard/AT"
+      ],
+      "explicitExclusions": [
+        "simulator/desktop viewport not physical"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-native-abi-lifecycle",
+        "s0-sdk-common-call",
+        "s0-ui-icon-visual-design",
+        "s0-mobile-host-lifecycle",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        269,
+        807
+      ],
+      "futureFollowupOwnerRole": "iOS release/native surface/ABI maintainers and physical input/accessibility reviewer",
+      "laterQualificationRows": [
+        "S3.1",
+        "MOB-P1..P10 conditional by documented scope"
+      ],
+      "modality": "physical iOS/iPadOS release aarch64-apple-ios",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "ios-physical-arm64"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Native Kotlin surface + Rust ABI candidate",
+      "decisionIssueNumbers": [
+        48,
+        47,
+        55,
+        58,
+        62
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual hardware/OS/API/NDK/JDK/Gradle/Rust toolchains, release artifact, real input/AT"
+      ],
+      "explicitExclusions": [
+        "x86_64 emulator and viewport not physical"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-native-abi-lifecycle",
+        "s0-sdk-common-call",
+        "s0-ui-icon-visual-design",
+        "s0-mobile-host-lifecycle",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        272,
+        807
+      ],
+      "futureFollowupOwnerRole": "Android release/native surface/ABI maintainers and physical input/accessibility reviewer",
+      "laterQualificationRows": [
+        "S3.2",
+        "MOB-P1..P10 conditional by documented scope"
+      ],
+      "modality": "physical Android release aarch64-linux-android arm64-v8a",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "android-physical-arm64"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Separate build/simulator smoke",
+      "decisionIssueNumbers": [
+        48,
+        47,
+        62
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual simulator OS image, toolchain, loaded ABI variant"
+      ],
+      "explicitExclusions": [
+        "not S3.1 physical row"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-native-abi-lifecycle",
+        "s0-sdk-common-call",
+        "s0-ui-icon-visual-design",
+        "s0-mobile-host-lifecycle",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger"
+      ],
+      "followupIssueNumbers": [
+        269,
+        807
+      ],
+      "futureFollowupOwnerRole": "Native iOS simulator build reviewer, supplemental only",
+      "laterQualificationRows": [
+        "S3.S1"
+      ],
+      "modality": "Apple Silicon iOS simulator aarch64-apple-ios-sim",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "supplemental",
+      "targetClassId": "ios-simulator-arm64"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Separate emulator slice smoke",
+      "decisionIssueNumbers": [
+        48,
+        47,
+        62
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual emulator runtime/API image, toolchain and ABI"
+      ],
+      "explicitExclusions": [
+        "not S3.2 physical row"
+      ],
+      "fixturePlanIds": [
+        "s0-core-unicode-offsets",
+        "s0-core-history",
+        "s0-codec-canonical",
+        "s0-codec-compatibility",
+        "s0-native-abi-lifecycle",
+        "s0-sdk-common-call",
+        "s0-ui-icon-visual-design",
+        "s0-mobile-host-lifecycle",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger"
+      ],
+      "followupIssueNumbers": [
+        272,
+        807
+      ],
+      "futureFollowupOwnerRole": "Native Android emulator build reviewer, supplemental only",
+      "laterQualificationRows": [
+        "S3.S1"
+      ],
+      "modality": "Android x86_64 emulator",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "supplemental",
+      "targetClassId": "android-emulator-x86_64"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Debian13.8 amd64/ext4 Engine29.10.2 Compose5.8.1, Caddy2.11.9 Alpine protected /data+/config and explicit read-only config/cert, one app+PG18.7; no external routing",
+      "decisionIssueNumbers": [
+        47,
+        53,
+        64,
+        66,
+        67,
+        70
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual OCI/platform/config/source/host images, network/TLS, PG durability and mounted volume, reviewed auth, startup/backup/migration/restore and current policy, exact readiness/authority checks"
+      ],
+      "explicitExclusions": [
+        "no HA/public/managed tenancy or external object authority, not mock"
+      ],
+      "fixturePlanIds": [
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-server-authorization",
+        "s0-infra-private-target",
+        "s0-domain-identity-policy",
+        "s0-scale-service-workload",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-routing-key-contract",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        66,
+        67,
+        70,
+        810
+      ],
+      "futureFollowupOwnerRole": "Infrastructure operator, storage/service authorization and recovery/security reviewers",
+      "laterQualificationRows": [
+        "S4.1",
+        "S4.2",
+        "S4.3",
+        "S4.4",
+        "INF and SERVER/SEC fixtures"
+      ],
+      "modality": "actual private single-host disposable service + client",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "candidate-required-in-agreed-scope",
+      "targetClassId": "private-single-server-disposable"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Authority current fence/base/result, no speculative multiwriter and no remote ack from local save",
+      "decisionIssueNumbers": [
+        53,
+        54,
+        66,
+        67,
+        70
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "qualified private service and scope, exact delivery/fault instrumentation, receipts/fence/revocation/restore"
+      ],
+      "explicitExclusions": [
+        "unknown response != no-commit; local vs remote claim distinct"
+      ],
+      "fixturePlanIds": [
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-sync-candidate-traces",
+        "s0-server-authorization",
+        "s0-domain-identity-policy",
+        "s0-scale-service-workload",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-routing-key-contract",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        54,
+        66,
+        70,
+        810
+      ],
+      "futureFollowupOwnerRole": "Workspace sync authority and server security/recovery maintainers",
+      "laterQualificationRows": [
+        "S4 authorized optional reconnect"
+      ],
+      "modality": "optional configured single writer sync real service",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "conditional; owner-approved scope required",
+      "targetClassId": "private-single-writer-reconnect"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Modern 2026 per-request mode requires exact Bun/Node + SDK artifact and explicit local process launch; legacy 2025 held separate, no local core/SDK dependency or provider requirement",
+      "decisionIssueNumbers": [
+        4,
+        58,
+        68,
+        70,
+        72
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual runtime/Bun/Node, audited package/export/provenance, approved local process/transport/host, current local scope/action authority and exact protocol/version; Claude Code/CLI and Desktop local, Codex CLI/IDE/desktop stdio and model-free TS host each require independent actual observation"
+      ],
+      "explicitExclusions": [
+        "no claim that app runtime needs MCP/model provider, no remote host or legacy support inferred"
+      ],
+      "fixturePlanIds": [
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-mcp-boundary"
+      ],
+      "followupIssueNumbers": [
+        415,
+        416,
+        417,
+        418,
+        419,
+        787,
+        788
+      ],
+      "futureFollowupOwnerRole": "MCP package/transport and local host integration maintainer; protocol/domain parity reviewer",
+      "laterQualificationRows": [
+        "MCP-002..006 package and transport",
+        "MCP-022 conformance separate from domain fixtures",
+        "MCP-023 clean consumer"
+      ],
+      "modality": "opt-in local stdio and model-free TS fixture; actual runtime and host separate",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "conditional; optional local MCP scope, actual runtime unqualified",
+      "targetClassId": "mcp-model-free-local-stdio"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "Future qualified issuer/service/resource and protocol, account/audience/scope authority; existing local-only and private browser mode unchanged",
+      "decisionIssueNumbers": [
+        66,
+        67,
+        68,
+        70,
+        72
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "approved exact issuer/runtime and proof, audience/session/current scope, remote protocol qualification; exact distinct ChatGPT remote/tunnel, Claude remote, Claude Code HTTP, Codex HTTP, OpenAI Responses and Claude API connector receipts; no host cross-qualification"
+      ],
+      "explicitExclusions": [
+        "no public provider account/SSO, no remote production profile from decision"
+      ],
+      "fixturePlanIds": [
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-server-authorization",
+        "s0-domain-identity-policy",
+        "s0-scale-service-workload",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-routing-key-contract",
+        "s0-collaboration-authority",
+        "s0-mcp-boundary"
+      ],
+      "followupIssueNumbers": [
+        70,
+        72,
+        810
+      ],
+      "futureFollowupOwnerRole": "Domain security/issuer and MCP protocol integration maintainers; independent security reviewer",
+      "laterQualificationRows": [
+        "SEC/MCP/SCALE and later release/authorization requirements"
+      ],
+      "modality": "separate future configured remote identity/MCP profile",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "Hold for runtime; future decision candidate",
+      "targetClassId": "shared-developer-identity-and-mcp"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "No load-balanced replica, managed cloud, cross-authority sharing or multiwriter authority inferred from INF/STORE; required collaboration separate",
+      "collaborationRequiredTargetPlanSubrows": [
+        {
+          "actualIdentity": null,
+          "id": "local-standalone-substrate",
+          "mappedTargets": [
+            "native-rust-local-ci",
+            "real-browser-wasm",
+            "web-editor-packed-consumer",
+            "workspace-local-browser"
+          ],
+          "mode": "Independent packed SDK/browser and each applicable native binding; canonical parity/codec/history without provider/network",
+          "productRuntimeStatus": "Not run"
+        },
+        {
+          "actualIdentity": null,
+          "id": "browser-live-collaboration",
+          "mappedTargets": [
+            "web-editor-packed-consumer",
+            "real-browser-wasm"
+          ],
+          "mode": "Actual browser/OS with matching packed SDK/WASM/provider and distinct current co-editing actors + real service",
+          "productRuntimeStatus": "Not run"
+        },
+        {
+          "actualIdentity": null,
+          "id": "packaged-desktop-collaboration",
+          "mappedTargets": [
+            "desktop-windows11-x86_64-webview2",
+            "desktop-macos-arm64-wkwebview",
+            "desktop-linux-debian13-x86_64-webkitgtk"
+          ],
+          "mode": "Each actual packaged OS/WebView target, separate coeditor service journey and scoped durable offline",
+          "productRuntimeStatus": "Not run"
+        },
+        {
+          "actualIdentity": null,
+          "id": "physical-native-collaboration",
+          "mappedTargets": [
+            "ios-physical-arm64",
+            "android-physical-arm64"
+          ],
+          "mode": "Each actual physical iOS/iPadOS and Android arm64 release artifact, native editing surface/lifecycle and service coediting; split physical receipts",
+          "productRuntimeStatus": "Not run"
+        },
+        {
+          "actualIdentity": null,
+          "id": "real-scoped-collaboration-service-store",
+          "mappedTargets": [
+            "private-single-server-disposable",
+            "widened-topology-and-collaboration"
+          ],
+          "mode": "Actual selected/qualified provider, real concurrent eligible writers, scoped service/DB/commit/fanout/fault/recovery; not private single-writer",
+          "productRuntimeStatus": "Not run"
+        }
+      ],
+      "decisionIssueNumbers": [
+        53,
+        54,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "selected and independently qualified collaboration provider/wire/profile, exact actual scoped multi-actor authority, routing/epoch, durable commit/fanout, network/reconnect and recovery evidence on each required target; COLLAB-001 S0 design decision is accepted"
+      ],
+      "explicitExclusions": [
+        "no two-server guarantee or production collaboration"
+      ],
+      "fixturePlanIds": [
+        "s0-workspace-local-and-configured",
+        "s0-store-durable-authority",
+        "s0-sync-candidate-traces",
+        "s0-server-authorization",
+        "s0-infra-private-target",
+        "s0-domain-identity-policy",
+        "s0-scale-service-workload",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-routing-key-contract",
+        "s0-collaboration-authority"
+      ],
+      "followupIssueNumbers": [
+        68,
+        69,
+        71,
+        810
+      ],
+      "futureFollowupOwnerRole": "Scale/routing, collaboration authority and distributed recovery maintainers; independent scope/security reviewer",
+      "laterQualificationRows": [
+        "SCALE/COLLAB later qualification"
+      ],
+      "modality": "proposed later scale/multiwriter profiles separate from single-server baseline",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "Hold for runtime; future mandatory profile separately qualified",
+      "scopeNote": "COLLAB-001 required later production profile is not optional merely because comparator/target/predecessor is held; independently qualify all mandatory actual rows at future SQA-S9, no S0 product support.",
+      "targetClassId": "widened-topology-and-collaboration"
+    },
+    {
+      "actualTargetIdentity": null,
+      "candidateScope": "REL-001 11 candidate/internal rows; TONY optionally external if owner approves",
+      "decisionIssueNumbers": [
+        46,
+        47,
+        51,
+        52,
+        58,
+        61,
+        63
+      ],
+      "designGateCriterionVerdicts": {
+        "S0.1": "Pass",
+        "S0.2": "Pass",
+        "S0.3": "Pass"
+      },
+      "designReviewInterpretation": "Independent design-only plan/ownership/exclusion Pass and explicit owner S0 design disposition accepted; no product runtime, support, deployment or release qualification.",
+      "exactMissingRuntimeInputs": [
+        "actual registry/version/license/provenance/packed artifacts and clean external install/build/runtime results; explicit release approval"
+      ],
+      "explicitExclusions": [
+        "no release, publication, support or TONY proof from planning"
+      ],
+      "fixturePlanIds": [
+        "s0-tenant-external-sdk-and-release",
+        "s0-toolchain-ownership-and-claim",
+        "s0-quality-negative-ledger",
+        "s0-mcp-boundary"
+      ],
+      "followupIssueNumbers": [
+        52,
+        817
+      ],
+      "futureFollowupOwnerRole": "Release artifact/provenance and independent consumer reviewer; owner decides publication separately",
+      "laterQualificationRows": [
+        "S5.1",
+        "S5.2",
+        "S5.3",
+        "S5.C1 if approved"
+      ],
+      "modality": "independent exact packed artifact and declared runtime targets",
+      "namedFutureAssignment": null,
+      "productExecutionStatus": "Not run",
+      "runtimeArtifactSha256": null,
+      "scopeDispositionAtDraft": "future release review, TONY conditional",
+      "targetClassId": "release-consumer"
+    }
+  ],
+  "gateRoles": [
+    {
+      "assignedReviewerIdentifier": "sol-gate-engine-sdk-reviewer-20261228",
+      "designScopeObservation": "Pass (design scope only): 37 live/normal merges, 82 file pins and 19 changed-path reviews; all 19 target-plan authority and exclusion rows individually, canonical Unicode and 973-byte codec/opaque controls, structural ten Holds.",
+      "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
+      "productRuntimeStatus": "Not run",
+      "reviewEvidenceUrl": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147822023",
+      "reviewedCheckerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+      "reviewedDateUtc": "2026-12-28T10:51:37Z",
+      "reviewedEvidenceSha256": "b8e58f624ce7f23f7c759fea4ddb709fea0f454c1546c4e99e3c00e77e4eaee9",
+      "reviewedFixturePlanSha256": "44f6b96edd03e8c3914008065929f93b8aef7c93d20b4807388a8abeee15f126",
+      "reviewedRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+      "roleDescription": "Engine/SDK and codec transaction/ownership",
+      "roleId": "engine-sdk",
+      "verdict": "Pass"
+    },
+    {
+      "assignedReviewerIdentifier": "sol-gate-architecture-reviewer-20261228",
+      "designScopeObservation": "Pass (design scope only): 37 live/merge and 82 exact source+integration byte pins, 19 changed paths, 19 target classes/30 plan records/198 reciprocal links; COLLAB five independent actual subtarget plans, FND 21 planned members/37 unchanged original edges, explicit MCP split and actual unknowns/exclusions.",
+      "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
+      "productRuntimeStatus": "Not run",
+      "reviewEvidenceUrl": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147786988",
+      "reviewedCheckerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+      "reviewedDateUtc": "2026-12-28T10:50:09Z",
+      "reviewedEvidenceSha256": "b8e58f624ce7f23f7c759fea4ddb709fea0f454c1546c4e99e3c00e77e4eaee9",
+      "reviewedFixturePlanSha256": "44f6b96edd03e8c3914008065929f93b8aef7c93d20b4807388a8abeee15f126",
+      "reviewedRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+      "roleDescription": "Toolchain/target/authority/topology and explicit scope exclusions",
+      "roleId": "architecture",
+      "verdict": "Pass"
+    },
+    {
+      "assignedReviewerIdentifier": "sol-gate-quality-reviewer-20261228",
+      "designScopeObservation": "Pass (design scope only): distinct integrated quality reviewer, exact 37 source/merge receipts, 146 unique blob identities and 198 mapped references, six generated workload identities and independent 122,000-node semantic check, ten negative Holds incl explicit owner omission. Runtime artifact admission separate.",
+      "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
+      "productRuntimeStatus": "Not run",
+      "reviewEvidenceUrl": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147755017",
+      "reviewedCheckerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+      "reviewedDateUtc": "2026-12-28T10:50:28Z",
+      "reviewedEvidenceSha256": "b8e58f624ce7f23f7c759fea4ddb709fea0f454c1546c4e99e3c00e77e4eaee9",
+      "reviewedFixturePlanSha256": "44f6b96edd03e8c3914008065929f93b8aef7c93d20b4807388a8abeee15f126",
+      "reviewedRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+      "roleDescription": "Fixture/provenance/contrast and criterion×target evidence",
+      "roleId": "quality",
+      "verdict": "Pass"
+    }
+  ],
+  "issueNumber": 84,
+  "issueUrl": "https://github.com/Astraive/Solace/issues/84",
+  "laterSourceChangeReview": {
+    "disposition": "Independent engine/SDK and architecture roles reviewed exact integrated changed-path scope; later accepted changes corroborated source/semantic boundaries. Supplemental UI/UX handbook process was separately reviewed, not a gate predecessor substitute.",
+    "reviewReceiptUrls": [
+      "https://github.com/Astraive/Solace/issues/84#issuecomment-8147822023",
+      "https://github.com/Astraive/Solace/issues/84#issuecomment-8147786988"
+    ],
+    "reviewedChangedPinEntries": 19,
+    "supplementalScope": "Separate UI/UX handbook and AGENTS process; docs/README adds handbook link, no Rust/SDK ownership, product support, original provenance, release or runtime claim changes.",
+    "supplementalUiuxMergeSha": "1809ca507fe4991f0220c4a57391608a1f610fc9",
+    "supplementalUiuxProcessCommit": "bebf4149f3437c3f90c2abe69b90188152823051"
+  },
+  "negativeGateControls": [
+    {
+      "caseId": "duplicate-independent-reviewer-identity",
+      "expected": "Hold; distinct role labels alone do not prove independent reviewers",
+      "observed": "Hold (placeholder or duplicate independent reviewer identity)",
+      "procedure": "Assign the same reviewer identifier to two distinct roles in isolated record copy; attempt independence validation.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "missing-required-predecessor",
+      "expected": "Hold",
+      "observed": "Hold (missing/duplicate required predecessor)",
+      "procedure": "Remove a required accepted predecessor row in an isolated copy; attempt validator/design sign-off.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "stale-file-or-combined-revision",
+      "expected": "Hold; recheck affected inputs and reviewer scope",
+      "observed": "Hold (stale combined source pin)",
+      "procedure": "Replace one accepted source/topic or combined revision/hash with an unrelated or older value; attempt same check.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "missing-required-target",
+      "expected": "Hold required design matrix; no product Pass, no missing-to-N/A conversion",
+      "observed": "Hold (missing or duplicate mandatory target-plan class)",
+      "procedure": "Remove required real browser plan row from matrix in isolated copy, leaving native engine rows. Or swap physical mobile with simulator as required.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "unsupported-scope-as-pass",
+      "expected": "Hold incorrect claim; record Not run/unsupported",
+      "observed": "Hold (runtime result falsely credited at S0)",
+      "procedure": "Mark future public deployment/HA or unrun target Pass using candidate version/desk check.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "missing-independent-review-or-owner-disposition",
+      "expected": "Hold; no gate acceptance or release",
+      "observed": "Current design gate Hold (missing distinct independent gate review); separate explicit-owner-scope-approval-missing contrast confirms owner decision is independent.",
+      "procedure": "Use all issue closures but omit distinct required reviewer/dated owner disposition.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "tampered-benchmark-input",
+      "expected": "Hold: benchmark generated byte identity/checkpoint mismatch",
+      "observed": "Hold (benchmark generated byte identity/checkpoint mismatch)",
+      "procedure": "Alter one benchmark input expected digest on isolated copy; regenerate exact independent recipe bytes.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "duplicate-benchmark-input-id",
+      "expected": "Hold: benchmark representatives incomplete or duplicate ID",
+      "observed": "Hold (benchmark representatives incomplete or duplicate ID)",
+      "procedure": "Duplicate one expected generated input ID in isolated six-input plan.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "historical-merged-but-reopened-is-not-accepted",
+      "expected": "Hold: historical/open predecessor falsely accepted",
+      "observed": "Hold (historical/open predecessor falsely accepted)",
+      "procedure": "Mark previously merged predecessor reopened but retain accepted designation in isolated copy.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "explicit-owner-scope-approval-missing",
+      "expected": "Hold; required explicit scoped owner decision absent",
+      "observed": "Hold (required explicit scoped owner decision not recorded)",
+      "procedure": "In isolated structural control only, set synthetic reviewer disposition fields to satisfy prerequisites, retain missing explicit owner scope approval. Never transfer synthetic fields to actual evidence.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "missing-independent-review-role",
+      "expected": "Hold: missing independent reviewer role",
+      "observed": "Hold (missing independent reviewer role)",
+      "procedure": "Remove one distinct required role from isolated copy; validate structural coverage.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    }
+  ],
+  "ownerDecision": {
+    "approvedExclusions": [
+      "Runtime remains unverified.",
+      "Benchmarks and performance remain unverified.",
+      "Platform support remains unverified.",
+      "Production collaboration remains unverified; later mandatory product qualification is not waived.",
+      "Release remains unverified; no deployment, registry publication or security/performance/support claim is authorized."
+    ],
+    "authorizedScope": "User delegated work on Solace issues, commits/PRs and issue closure; delegated S0 design disposition, if explicitly recorded, must not masquerade as direct human sign-off or release authority. Independent review required.",
+    "evidenceRecordedDateUtc": "2026-12-28T10:53:09Z",
+    "evidenceUrl": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147858489",
+    "recordedDecision": {
+      "approvalScope": "Reviewed engine, SDK, portable format and ownership contracts, candidate target/fixture plan, and design-only exclusions; official S1 work may begin only after the exact S0 gate record is independently verified and merged/closed. No product runtime, release or deployment approval.",
+      "combinedPredecessorRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+      "ownerDecisionDateLocal": "2026-12-28 16:21:41 IST",
+      "ownerDecisionDateUtc": "2026-12-28T10:51:41Z",
+      "recordingMethod": "Authorized delegated operational receipt of actual project-owner selection; not a human-authored GitHub signature.",
+      "reviewedDesignPacketCandidate": "00b2a492c3ecf440752563441d8ced253d0ad449",
+      "selection": "Approve S0 and continue"
+    },
+    "scopeApprovalExplicit": true,
+    "scopeForApproval": {
+      "designOnly": "S0 reviewed document engine/codec/transaction, SDK/adapter and host ownership, storage/authority/security/synchronization/private and future service boundaries, candidate target plan matrix, exact reference/negative/benchmark input plan and documented follow-ups at the pinned combined predecessor revision.",
+      "explicitExclusionsForApproval": [
+        "No functioning editor/SDK/runtime, platform-support, actual browser/native/device/service, deployment, security assurance, benchmark or performance qualification.",
+        "No publication, package release, license/namespace/support decision, TONY or external integration qualification.",
+        "No public cloud/HA/replicated service guarantee or selected production collaboration provider; required future production collaboration profile remains mandatory independent qualification, not optional removal.",
+        "No unsupported target substitution: actual browser vs compile, native physical vs simulator/emulator, actual desktop OS/WebView vs browser, local/one-writer vs production multi-user, local MCP vs remote host/profile.",
+        "Unapproved schema/list/media and optional profile/runtime claims remain held until separate reviewed target/fixture/admission decisions."
+      ]
+    },
+    "state": "Accepted for named S0 design scope"
+  },
+  "policySourcePins": [
+    {
+      "path": "docs/project/management/delivery/acceptance-gates.md",
+      "sha256": "fb2718420e8a1462121b31be1702d3c454d4f955d7f99e9311c978ed0acea339",
+      "sizeBytes": 3204
+    },
+    {
+      "path": "docs/project/management/delivery/verification-receipts.md",
+      "sha256": "63a80054c5ec591d0e92d78ee93258ccedc55f83fdcb21328d9e92a0f615d399",
+      "sizeBytes": 4028
+    },
+    {
+      "path": "docs/project/management/delivery/editor-fixtures.md",
+      "sha256": "82ed0339d80c99242852d3272e59968558e58525404c941912d70dc60c297cf3",
+      "sizeBytes": 6016
+    },
+    {
+      "path": "docs/quality/target-matrix.md",
+      "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe",
+      "sizeBytes": 15051
+    },
+    {
+      "path": "docs/uiux/README.md",
+      "sha256": "337c756185ccafa982cc762876d03b73bf76c3f57d5d9b46632cc8ace171c748",
+      "sizeBytes": 5688
+    }
+  ],
+  "predecessors": [
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/4#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "887183fdbba19a4fd341d796960e5ecaac111de9",
+        "number": 823,
+        "reviewedGitHubTopicHead": "80b5feee1f3469a2bae05dce9ff55e4550683302",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "097d76d3ffd7ca0d9dc22c9d99064038f4cbc411",
+        "url": "https://github.com/Astraive/Solace/pull/823"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [],
+      "historicalMergedPr": null,
+      "issueNumber": 4,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/4",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/823"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/4#issuecomment-8143866375"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8",
+          "integrationSizeBytes": 12459,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/decisions/workspace-boundaries.md",
+          "reviewedTopicSha256": "651ddee72cc4318f19ee0b6cfd79172cde2a1afdc0eb5e41abef995786673db9",
+          "reviewedTopicSizeBytes": 11025
+        },
+        {
+          "integrationSha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85",
+          "integrationSizeBytes": 5481,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/monorepo-layout.md",
+          "reviewedTopicSha256": "ef15e71a3447bfd1852b81dd9a3dfa45c5d70affb60d35079d674ef1b9b83f5d",
+          "reviewedTopicSizeBytes": 4741
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:39:47Z",
+      "ticketId": "FND-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/5#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "07df0dc0b5f6f3c82eef4f65f7ee52ba8b5542a0",
+        "number": 828,
+        "reviewedGitHubTopicHead": "bfb9863c362badf3861f21a4b4d68a32527fd571",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "7e895e3acc5f21195469e3248f97c7a2fb7cd543",
+        "url": "https://github.com/Astraive/Solace/pull/828"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 5,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/5",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/828"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d",
+          "integrationSizeBytes": 9729,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/document-semantics.md",
+          "reviewedTopicSha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d",
+          "reviewedTopicSizeBytes": 9729
+        },
+        {
+          "integrationSha256": "46104fae879e13427e7ea277bacf73b6a26690d8857492988275f9d2fbb5dda1",
+          "integrationSizeBytes": 4038,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/document-engine.md",
+          "reviewedTopicSha256": "c19606b425733292e1bc3108791a800c17b7d46360c604e463eb9b645994e875",
+          "reviewedTopicSizeBytes": 3605
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:06Z",
+      "ticketId": "CORE-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/38#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "9aafda27da095106421b3812acda9f2b5b49600d",
+        "number": 824,
+        "reviewedGitHubTopicHead": "3883e64ca52f97c39784925f8857878abb31ce25",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "a4fe6299d8a52a7c4703d5757cfad15a5de34504",
+        "url": "https://github.com/Astraive/Solace/pull/824"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [],
+      "historicalMergedPr": null,
+      "issueNumber": 38,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/38",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/824"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/38#issuecomment-8143881198"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "c8c4c2eb3598d199b2f1b0240801c5fc949115a88f8b4454b4ffd6d4824dbb3d",
+          "integrationSizeBytes": 1732,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "README.md",
+          "reviewedTopicSha256": "c8c4c2eb3598d199b2f1b0240801c5fc949115a88f8b4454b4ffd6d4824dbb3d",
+          "reviewedTopicSizeBytes": 1732
+        },
+        {
+          "integrationSha256": "5f432ef5e9af862a8dd28d9f17acd6c0587a10de8e04147e8743f0ae13a1e06a",
+          "integrationSizeBytes": 2174,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/README.md",
+          "reviewedTopicSha256": "3d75739fa10ea54f8c5cf7e3b488126644e2827bf8355bd3a45d9bedc6422411",
+          "reviewedTopicSizeBytes": 1819
+        },
+        {
+          "integrationSha256": "9d69fc225e4857c7c4c8ca1d1c0cc3c4c51434ae2ed66bd69a15dd8480cc5c03",
+          "integrationSizeBytes": 1197,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/README.md",
+          "reviewedTopicSha256": "9d69fc225e4857c7c4c8ca1d1c0cc3c4c51434ae2ed66bd69a15dd8480cc5c03",
+          "reviewedTopicSizeBytes": 1197
+        },
+        {
+          "integrationSha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85",
+          "integrationSizeBytes": 5481,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/monorepo-layout.md",
+          "reviewedTopicSha256": "f03e6aa0518744fc8cc9eee9f1762409172805bace5fdae8f459ee0a34a4eff1",
+          "reviewedTopicSizeBytes": 4733
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "f792ad0ac214c84dda5b463681ad71e21abbeed38a4f2b2f9ed6f244ed7e9f51",
+          "reviewedTopicSizeBytes": 6980
+        },
+        {
+          "integrationSha256": "119fac26fb4f1a7507726fc41cb8f432a04ccf94a627f531d6836a92d33985df",
+          "integrationSizeBytes": 4503,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/standards/claim-status.md",
+          "reviewedTopicSha256": "119fac26fb4f1a7507726fc41cb8f432a04ccf94a627f531d6836a92d33985df",
+          "reviewedTopicSizeBytes": 4503
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:39:55Z",
+      "ticketId": "DOC-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/39#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "eaf829c09054f346c6a7381bec3080c7c50402a1",
+        "number": 834,
+        "reviewedGitHubTopicHead": "bdfcb4546a45583ea6ee5d880df1588366911856",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "6ed72ed860c9a4b813b89e22351e0d5c4ebcd7f8",
+        "url": "https://github.com/Astraive/Solace/pull/834"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 39,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/39",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/834"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/39#issuecomment-8144218333"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17",
+          "integrationSizeBytes": 13676,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/selection-offsets.md",
+          "reviewedTopicSha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17",
+          "reviewedTopicSizeBytes": 13676
+        },
+        {
+          "integrationSha256": "46104fae879e13427e7ea277bacf73b6a26690d8857492988275f9d2fbb5dda1",
+          "integrationSizeBytes": 4038,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/document-engine.md",
+          "reviewedTopicSha256": "176804b9aed48558b32732d89af7c4f629d02f747a4ddb0a1e35e21ef6d9950e",
+          "reviewedTopicSizeBytes": 3659
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:30Z",
+      "ticketId": "CORE-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/40#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "37e3fa04140505f462840d544e764c197aee32e3",
+        "number": 836,
+        "reviewedGitHubTopicHead": "6e9a48d5b704bfc16d69da46479046501237bf00",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "8a5d5acf21bccf55358f0e3ffb4d0b3ac81be31a",
+        "url": "https://github.com/Astraive/Solace/pull/836"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        39
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 40,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/40",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/836"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/40#issuecomment-8144288123"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "e710643cb448108607fe12d7bf9da5f087f676dc7e0666e2f160f03212ffcf71",
+          "integrationSizeBytes": 16018,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/validation-contract.md",
+          "reviewedTopicSha256": "e710643cb448108607fe12d7bf9da5f087f676dc7e0666e2f160f03212ffcf71",
+          "reviewedTopicSizeBytes": 16018
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:38Z",
+      "ticketId": "CORE-003"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/41#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "d937799f6cd3a3b5a3948610d5ab08f262f24fd0",
+        "number": 839,
+        "reviewedGitHubTopicHead": "0a774023047d38aa9596614f330dc0eb9cdb03c8",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "e5f1533d2cdeb26033682f277fe2845ef1439f60",
+        "url": "https://github.com/Astraive/Solace/pull/839"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        40
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 41,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/41",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/839"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/41#issuecomment-8144542355"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d",
+          "integrationSizeBytes": 20417,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/contracts/portable-format.md",
+          "reviewedTopicSha256": "1b66ac76e4acba684e1c804befc289956a726f88fb8c6aaaf4c4e46e5b8aaa11",
+          "reviewedTopicSizeBytes": 20344
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:51Z",
+      "ticketId": "CODEC-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/42#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "d700f58711b774e549d8cb227c1d8fd40f20ff40",
+        "number": 840,
+        "reviewedGitHubTopicHead": "f66d00b44dc0fee1ab32ab9c7d1632dd037f8123",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "95d6762172a0c45503e6525cff255cb02618970b",
+        "url": "https://github.com/Astraive/Solace/pull/840"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        41
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 42,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/42",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/840"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/42#issuecomment-8144818957"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc",
+          "integrationSizeBytes": 24264,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/codec-compatibility.md",
+          "reviewedTopicSha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc",
+          "reviewedTopicSizeBytes": 24264
+        },
+        {
+          "integrationSha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d",
+          "integrationSizeBytes": 20417,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/portable-format.md",
+          "reviewedTopicSha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d",
+          "reviewedTopicSizeBytes": 20417
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:55Z",
+      "ticketId": "CODEC-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/43#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "5f2d4989bacf0ddb766843a9ce6868c96696bdfc",
+        "number": 837,
+        "reviewedGitHubTopicHead": "81f11ddb27cceca2319791c881e4ba6e5869d074",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "36756d68beb563b64ea32522026d5d64a0a94830",
+        "url": "https://github.com/Astraive/Solace/pull/837"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        39
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 43,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/43",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/837"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/43#issuecomment-8144391179"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "a6808e3b07b2b632e6b03303db0b80c027b10b1b9897e5e71d75945013cfe9ea",
+          "integrationSizeBytes": 15626,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/history-contract.md",
+          "reviewedTopicSha256": "a6808e3b07b2b632e6b03303db0b80c027b10b1b9897e5e71d75945013cfe9ea",
+          "reviewedTopicSizeBytes": 15626
+        },
+        {
+          "integrationSha256": "46104fae879e13427e7ea277bacf73b6a26690d8857492988275f9d2fbb5dda1",
+          "integrationSizeBytes": 4038,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/document-engine.md",
+          "reviewedTopicSha256": "21c744b07a0b5517fe34b28c540343b01e8908ae045f157c64a9bfaed3ab1f18",
+          "reviewedTopicSizeBytes": 3825
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:41Z",
+      "ticketId": "CORE-004"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/44#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "e67173b297eabc386e96fb255a6be0792f77b460",
+        "number": 838,
+        "reviewedGitHubTopicHead": "09319297832b3296e077d471e475f7ffc5e4afc7",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "abbdbcfef47c21070bcddb153194ae0a17c2f1e7",
+        "url": "https://github.com/Astraive/Solace/pull/838"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        39,
+        40
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 44,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/44",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/838"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/44#issuecomment-8144358801"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6",
+          "integrationSizeBytes": 19976,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/change-sets.md",
+          "reviewedTopicSha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6",
+          "reviewedTopicSizeBytes": 19976
+        },
+        {
+          "integrationSha256": "46104fae879e13427e7ea277bacf73b6a26690d8857492988275f9d2fbb5dda1",
+          "integrationSizeBytes": 4038,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/document-engine.md",
+          "reviewedTopicSha256": "8ceb0ef8d0b1ff386a5ccdc29992b8e62a5520f31120168c2f0d8b1e6e2cee96",
+          "reviewedTopicSizeBytes": 3872
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:46Z",
+      "ticketId": "CORE-005"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/45#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "e70027df0786a7c1d85229cc6413c0ff65e335ce",
+        "number": 831,
+        "reviewedGitHubTopicHead": "fc855f1ad6743c9336288d940070019d62b1b99f",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "0c7aaca64ca50aca872ca83ffdb7e7533e814c1e",
+        "url": "https://github.com/Astraive/Solace/pull/831"
+      },
+      "criterionIds": [
+        "S0.2"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 45,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/45",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/831"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/45#issuecomment-8144126983"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "f5117ce18e531b101ee3f79ec6fb2ece653097e63b536e82ec7b1c258eb2906b",
+          "integrationSizeBytes": 2394,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/guides/contributor-preflight.md",
+          "reviewedTopicSha256": "f5117ce18e531b101ee3f79ec6fb2ece653097e63b536e82ec7b1c258eb2906b",
+          "reviewedTopicSizeBytes": 2394
+        },
+        {
+          "integrationSha256": "af4b92bbb7506e7b513a83f239e9006af19b6a36e3d76b3dff5c5aa4a0747124",
+          "integrationSizeBytes": 12154,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/guides/toolchain-matrix.md",
+          "reviewedTopicSha256": "af4b92bbb7506e7b513a83f239e9006af19b6a36e3d76b3dff5c5aa4a0747124",
+          "reviewedTopicSizeBytes": 12154
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:12Z",
+      "ticketId": "FND-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/46#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "f9929297d16bd6a98ac3a5ff9f5184910e686140",
+        "number": 826,
+        "reviewedGitHubTopicHead": "f1c2e000dcee9d77e430ed5baca97d1aa3050871",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "90afc22d5bbabc20a037ef71d6a6484072811715",
+        "url": "https://github.com/Astraive/Solace/pull/826"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [],
+      "historicalMergedPr": null,
+      "issueNumber": 46,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/46",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/826"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/46#issuecomment-8143885248"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "1ad3fbbff140fbaf375533e115e2a8aa8fc128ea413f6fa42cc1379a14af1848",
+          "integrationSizeBytes": 7007,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/integrations/tony-boundary.md",
+          "reviewedTopicSha256": "1ad3fbbff140fbaf375533e115e2a8aa8fc128ea413f6fa42cc1379a14af1848",
+          "reviewedTopicSizeBytes": 7007
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:00Z",
+      "ticketId": "INT-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/47#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "96a09cbcece917b24e8c00713e777196428806e9",
+        "number": 827,
+        "reviewedGitHubTopicHead": "e46bedf53cbe52f81876d3efbd4ea7228ddca276",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "f27013b45a234665ecbd3f7f7b1bfdb1f4b6b572",
+        "url": "https://github.com/Astraive/Solace/pull/827"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [],
+      "historicalMergedPr": null,
+      "issueNumber": 47,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/47",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/827"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "e9992c1ef5998d3aff70eb9fa7b6e845f0219755d3ad63500cbc049b67a0d5ef",
+          "integrationSizeBytes": 6333,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/quality/fixture-conventions.md",
+          "reviewedTopicSha256": "89b553fc4a0396c24b8e53f0e54ee55b67540aa74eccb8b26837356af8fe9968",
+          "reviewedTopicSizeBytes": 6088
+        },
+        {
+          "integrationSha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe",
+          "integrationSizeBytes": 15051,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/quality/target-matrix.md",
+          "reviewedTopicSha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe",
+          "reviewedTopicSizeBytes": 15051
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:03Z",
+      "ticketId": "QA-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/48#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "cdd61adcc0cb3248609e059b113de18af023472a",
+        "number": 841,
+        "reviewedGitHubTopicHead": "d1953d8179d3aefab16223346b8f2797fe953b55",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "0c5eaa38511870c2d823e5540ce6cb1680f6dfcd",
+        "url": "https://github.com/Astraive/Solace/pull/841"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        41,
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 48,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/48",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/841"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/48#issuecomment-8144829758"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "196c17bcd3b89c399907b8d57f462c20be65375a5069d4e65816660c4dd971df",
+          "integrationSizeBytes": 21516,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/native-abi.md",
+          "reviewedTopicSha256": "196c17bcd3b89c399907b8d57f462c20be65375a5069d4e65816660c4dd971df",
+          "reviewedTopicSizeBytes": 21516
+        },
+        {
+          "integrationSha256": "a6ce6cb9a2abaf39133dddf3de4dc787064a704e520a3fe01030d74115bbbaa3",
+          "integrationSizeBytes": 8445,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/native-target-matrix.md",
+          "reviewedTopicSha256": "a6ce6cb9a2abaf39133dddf3de4dc787064a704e520a3fe01030d74115bbbaa3",
+          "reviewedTopicSizeBytes": 8445
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:00Z",
+      "ticketId": "NAT-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/49#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "ea126c6d07bc77f5e0bb31284fbd948e51ae1d17",
+        "number": 830,
+        "reviewedGitHubTopicHead": "c5d64a7097e333282b696d4a1e024491df0cfa2c",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "6778897125cdf0d93d6cbd363d89692408b3c2fb",
+        "url": "https://github.com/Astraive/Solace/pull/830"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 49,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/49",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/830"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/49#issuecomment-8144040077"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "78de6f00dfd02ad010f354285ba7a5491da93bf20d8004722af8c62b8cde6b67",
+          "integrationSizeBytes": 12975,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/quality/evidence-schema.md",
+          "reviewedTopicSha256": "78de6f00dfd02ad010f354285ba7a5491da93bf20d8004722af8c62b8cde6b67",
+          "reviewedTopicSizeBytes": 12975
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:22Z",
+      "ticketId": "QA-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/50#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "05fae961a8c75af02b04e332146eac634791d481",
+        "number": 829,
+        "reviewedGitHubTopicHead": "17e8e1e00db070c1652a8fd950528b8d59351976",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "a152bbebf265e5c752faaf33ed30b7db7f147c79",
+        "url": "https://github.com/Astraive/Solace/pull/829"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 50,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/50",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/829"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "736093d0c68d372ed1e7efd364a0fe367bce13594e310e555dd6e0da4e006b85",
+          "integrationSizeBytes": 14112,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/quality/performance-protocol.md",
+          "reviewedTopicSha256": "736093d0c68d372ed1e7efd364a0fe367bce13594e310e555dd6e0da4e006b85",
+          "reviewedTopicSizeBytes": 14112
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:08Z",
+      "ticketId": "QA-003"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/51#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "aeb22366f95e1f1cac3bd2cc836b619971c401b1",
+        "number": 832,
+        "reviewedGitHubTopicHead": "325c41540236967036ba762c38eed6e9999d0f4f",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "9587474854d6cb85b0d7faeddf0c78fa011b5f84",
+        "url": "https://github.com/Astraive/Solace/pull/832"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 51,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/51",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/832"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "e9992c1ef5998d3aff70eb9fa7b6e845f0219755d3ad63500cbc049b67a0d5ef",
+          "integrationSizeBytes": 6333,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/quality/fixture-conventions.md",
+          "reviewedTopicSha256": "e9992c1ef5998d3aff70eb9fa7b6e845f0219755d3ad63500cbc049b67a0d5ef",
+          "reviewedTopicSizeBytes": 6333
+        },
+        {
+          "integrationSha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416",
+          "integrationSizeBytes": 8795,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/quality/fixture-provenance.md",
+          "reviewedTopicSha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416",
+          "reviewedTopicSizeBytes": 8795
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:17Z",
+      "ticketId": "QA-004"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/52#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "3a0cb05c4beb659556db3e14787bea83f194f41c",
+        "number": 825,
+        "reviewedGitHubTopicHead": "85ba3033fd2962269acb80cd14ba0df846c885ec",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "201ed77f7d2530ac830a804cf0f6cae07d63007c",
+        "url": "https://github.com/Astraive/Solace/pull/825"
+      },
+      "criterionIds": [
+        "S0.2"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [],
+      "historicalMergedPr": null,
+      "issueNumber": 52,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/52",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/825"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/52#issuecomment-8143886677"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "269beecb40387382a00bf490c7b660dff8c6297d98596a0768c5d4ac4be0d021",
+          "integrationSizeBytes": 3796,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/release/package-naming.md",
+          "reviewedTopicSha256": "269beecb40387382a00bf490c7b660dff8c6297d98596a0768c5d4ac4be0d021",
+          "reviewedTopicSizeBytes": 3796
+        },
+        {
+          "integrationSha256": "3822ab26fa6007186c5be163f21781f9ae6a5ebbcf0ff10abc5c295e7627e1d1",
+          "integrationSizeBytes": 10419,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/release/public-surface.md",
+          "reviewedTopicSha256": "3822ab26fa6007186c5be163f21781f9ae6a5ebbcf0ff10abc5c295e7627e1d1",
+          "reviewedTopicSizeBytes": 10419
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:39:52Z",
+      "ticketId": "REL-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/53#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "7d07b8a5298e556a95c86be477b3bc020ff54f64",
+        "number": 842,
+        "reviewedGitHubTopicHead": "4bcb2ece86a89cb6f5d50906d19ee83de8834419",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "4ccba74beed4defa75bdecf4f780a741885876fb",
+        "url": "https://github.com/Astraive/Solace/pull/842"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        41,
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 53,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/53",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/842"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/53#issuecomment-8144629933"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "1188cae2011bcdfc2e5cdfb08fbd657635c940af05ba3a66579396598fff7edc",
+          "integrationSizeBytes": 19546,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/storage-authority.md",
+          "reviewedTopicSha256": "1188cae2011bcdfc2e5cdfb08fbd657635c940af05ba3a66579396598fff7edc",
+          "reviewedTopicSizeBytes": 19546
+        },
+        {
+          "integrationSha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d",
+          "integrationSizeBytes": 3355,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/workspace-and-sync.md",
+          "reviewedTopicSha256": "2e8a4ad381b073e46b1fa94cc9ae87764c6930d4f03c2244f053b80beef2a328",
+          "reviewedTopicSizeBytes": 3139
+        },
+        {
+          "integrationSha256": "33af8c599620ab519cc2837b2ba4c2b19995937cdd444e4d0fe1733d987d1402",
+          "integrationSizeBytes": 40949,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/workspace/storage-failure-matrix.json",
+          "reviewedTopicSha256": "33af8c599620ab519cc2837b2ba4c2b19995937cdd444e4d0fe1733d987d1402",
+          "reviewedTopicSizeBytes": 40949
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:05Z",
+      "ticketId": "STORE-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/54#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "8f68db38da3c37f85489c03c2cc1a7c9f3b2b093",
+        "number": 844,
+        "reviewedGitHubTopicHead": "3aa26330f6be79477a7fa18502a90381126be0de",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "7f52479c3ddebfa0a5fc5f979deeaa89f11a8f8a",
+        "url": "https://github.com/Astraive/Solace/pull/844"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        41,
+        53
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 54,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/54",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/844"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/54#issuecomment-8144960940"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "bce3d90af47a6cce615f0f9700321a5143d741be014c9502507018a49f72ae58",
+          "integrationSizeBytes": 19982,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/synchronization-scope.md",
+          "reviewedTopicSha256": "bce3d90af47a6cce615f0f9700321a5143d741be014c9502507018a49f72ae58",
+          "reviewedTopicSizeBytes": 19982
+        },
+        {
+          "integrationSha256": "90e3f7e6839f5ce89b58d9b694afa69cab7da367ea17867ecc54e644f4ada5de",
+          "integrationSizeBytes": 39548,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/sync/candidate-traces.json",
+          "reviewedTopicSha256": "90e3f7e6839f5ce89b58d9b694afa69cab7da367ea17867ecc54e644f4ada5de",
+          "reviewedTopicSizeBytes": 39548
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:17Z",
+      "ticketId": "SYNC-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/55#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "3d6de9aac0ef09142930c3df141b73f4682e4b39",
+        "number": 833,
+        "reviewedGitHubTopicHead": "0623fa491eda0c505d1205600323d719ea61bde1",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "59436960f191ac449e38d0e35277eb86097e69a5",
+        "url": "https://github.com/Astraive/Solace/pull/833"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 55,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/55",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/833"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/55#issuecomment-8144206694"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601",
+          "integrationSizeBytes": 13621,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/design/interaction-state-matrix.md",
+          "reviewedTopicSha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601",
+          "reviewedTopicSizeBytes": 13621
+        },
+        {
+          "integrationSha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542",
+          "integrationSizeBytes": 7980,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/design/monochrome-token-contract.md",
+          "reviewedTopicSha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542",
+          "reviewedTopicSizeBytes": 7980
+        },
+        {
+          "integrationSha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f",
+          "integrationSizeBytes": 3839,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/standards/design-system.md",
+          "reviewedTopicSha256": "562d1fba395017fb4a74c061cb2bcbfa43c36e326dd4b52cffa47cb67eaaa1ee",
+          "reviewedTopicSizeBytes": 3640
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:27Z",
+      "ticketId": "UI-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/56#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "201acb9563fd9aad76c0fc84e37e37c7e259ef29",
+        "number": 835,
+        "reviewedGitHubTopicHead": "c8cb828c9e120e56b640cc8a6940a49ead84ec89",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "1c53003149d143e238a25674f3d7b323d8186e5b",
+        "url": "https://github.com/Astraive/Solace/pull/835"
+      },
+      "criterionIds": [
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4,
+        55
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 56,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/56",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "quality",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/835"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/56#issuecomment-8144317300"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "84d86785a318788c6d7b2c08a7ed7f3d6e84517f34fbba41ac2be17ddce86bb2",
+          "integrationSizeBytes": 10530,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/design/icon-grammar.md",
+          "reviewedTopicSha256": "84d86785a318788c6d7b2c08a7ed7f3d6e84517f34fbba41ac2be17ddce86bb2",
+          "reviewedTopicSizeBytes": 10530
+        },
+        {
+          "integrationSha256": "146aab70e2005fef41174f332efbad349f3e5a6b82ea1f5b65d8bad9910abaf6",
+          "integrationSizeBytes": 6717,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/design/icon-provenance.md",
+          "reviewedTopicSha256": "146aab70e2005fef41174f332efbad349f3e5a6b82ea1f5b65d8bad9910abaf6",
+          "reviewedTopicSizeBytes": 6717
+        },
+        {
+          "integrationSha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f",
+          "integrationSizeBytes": 3839,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/standards/design-system.md",
+          "reviewedTopicSha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f",
+          "reviewedTopicSizeBytes": 3839
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:40:33Z",
+      "ticketId": "ICON-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/57#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "b3effb1b99e3f9819e7f8285c190013e9a7ea19c",
+        "number": 843,
+        "reviewedGitHubTopicHead": "688a96086b890726e8de702ea9012ee63951d011",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "43104751c08a4b9349bb3b698cfc8bc5853fe4a6",
+        "url": "https://github.com/Astraive/Solace/pull/843"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        39,
+        40,
+        41,
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 57,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/57",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/843"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/57#issuecomment-8144622558"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84",
+          "integrationSizeBytes": 23051,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/contracts/wasm-boundary.md",
+          "reviewedTopicSha256": "ba80db18e937642522099d13f97fc16df83fc68ab8cd751a444e499c627598d1",
+          "reviewedTopicSizeBytes": 22980
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "0f45888a31ace62205c2aca69435f3574becef1f6869cbad3cdbe28a5f32f82b",
+          "reviewedTopicSizeBytes": 6958
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:12Z",
+      "ticketId": "WASM-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/58#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "101867d9cdd7d1ee4fc399d1da6c0519103b31fe",
+        "number": 846,
+        "reviewedGitHubTopicHead": "234da54d64308d96c5e6dda05a3fca5f9c49a4fb",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "ce40f9ccf63ef0db6d47e21b913d2639c1fea79e",
+        "url": "https://github.com/Astraive/Solace/pull/846"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        57
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 58,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/58",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/846"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/58#issuecomment-8144981332"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "27e32dc745c88fd3e891ebf3208629dd189446310e52c07e042e0046922cb8b4",
+          "integrationSizeBytes": 23533,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/adr/sdk-engine-boundary.md",
+          "reviewedTopicSha256": "27e32dc745c88fd3e891ebf3208629dd189446310e52c07e042e0046922cb8b4",
+          "reviewedTopicSizeBytes": 23533
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "86011338e1a5d4bd2f00816e97497f278a578ac8b759739db4fe42d9af5ab065",
+          "reviewedTopicSizeBytes": 7113
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:21Z",
+      "ticketId": "SDK-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/59#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "9fc3c2a882367905e096e6d94def2eec90372881",
+        "number": 847,
+        "reviewedGitHubTopicHead": "80d7eff00dd42aeca014d3fe86aa17d07a487a5e",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "3e6daeeed7b434e1a8e7e7f0adf7d1ec630e8b04",
+        "url": "https://github.com/Astraive/Solace/pull/847"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        58
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 59,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/59",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/847"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb",
+          "integrationSizeBytes": 26617,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/adr/dom-input-contract.md",
+          "reviewedTopicSha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb",
+          "reviewedTopicSizeBytes": 26617
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "e3cf6b5df552a738f249002dcd43a052060eacfdc0506b18104ced9ada0c2d74",
+          "reviewedTopicSizeBytes": 7311
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:23Z",
+      "ticketId": "DOM-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/60#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "dbec5ca39558b564f28008e9df0d59c556e37dde",
+        "number": 850,
+        "reviewedGitHubTopicHead": "550b7d3e9706353b92a05fa25857065bfff64ba8",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "484aaae89cfe21b0e4246fbbdb709e69ade00160",
+        "url": "https://github.com/Astraive/Solace/pull/850"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        58,
+        41
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 60,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/60",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/850"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/60#issuecomment-8145144290"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "a7e2b0b4c31410ad04447583d03707ed8fc78632ec7bd2978c6adfc6bb9f771a",
+          "integrationSizeBytes": 18230,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/adr/extension-contract.md",
+          "reviewedTopicSha256": "a7e2b0b4c31410ad04447583d03707ed8fc78632ec7bd2978c6adfc6bb9f771a",
+          "reviewedTopicSizeBytes": 18230
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "2a320fc829b428df93d636d710b19458acf33a392f3daf6e8cc113de863bad4e",
+          "reviewedTopicSizeBytes": 7328
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:36Z",
+      "ticketId": "EXT-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/61#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "6d98f414f68fbde4c120f62ad29a2dbbaa53af48",
+        "number": 851,
+        "reviewedGitHubTopicHead": "d32e360f25b323b55c6e634b15a34b389bbff698",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "ea06f872913d3f3d9c24bbf5109eb7a0cb37112c",
+        "url": "https://github.com/Astraive/Solace/pull/851"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        59,
+        60,
+        55,
+        56
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 61,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/61",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/851"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/61#issuecomment-8145329766"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "734251ea8b4f2f2b5ad53958b07269b4cbdceb6c79b21b176439c62168a53af7",
+          "integrationSizeBytes": 23262,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/adr/composed-editor-boundary.md",
+          "reviewedTopicSha256": "734251ea8b4f2f2b5ad53958b07269b4cbdceb6c79b21b176439c62168a53af7",
+          "reviewedTopicSizeBytes": 23262
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": true,
+          "matchesReviewedTopicBytes": false,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "fa571473768e80abcc24824e1da93505ee6158a3472299a1dc396715b8f9a4ec",
+          "reviewedTopicSizeBytes": 7873
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:40Z",
+      "ticketId": "EDT-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/62#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "e0a7a90c199d85515dc67357fdcac2445610f59c",
+        "number": 849,
+        "reviewedGitHubTopicHead": "95568f43cc6fb26459e45c7c19dd350cbbbcc2a6",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "d6bf12c96b53118a9fdbacebde1c0e8725c26934",
+        "url": "https://github.com/Astraive/Solace/pull/849"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4,
+        48,
+        58,
+        55
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 62,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/62",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/849"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/62#issuecomment-8145176564"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "d45a6ed9f991881d95ad8613119c1acde77bc4109c18e974b4ac82f730a2ad1a",
+          "integrationSizeBytes": 19948,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/mobile-host-contract.md",
+          "reviewedTopicSha256": "d45a6ed9f991881d95ad8613119c1acde77bc4109c18e974b4ac82f730a2ad1a",
+          "reviewedTopicSizeBytes": 19948
+        },
+        {
+          "integrationSha256": "66087c8f443fa80b04c54ca2abc22e3e5a9196c49200fb8caa3304f4090294a9",
+          "integrationSizeBytes": 10047,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/mobile-target-matrix.md",
+          "reviewedTopicSha256": "66087c8f443fa80b04c54ca2abc22e3e5a9196c49200fb8caa3304f4090294a9",
+          "reviewedTopicSizeBytes": 10047
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:31Z",
+      "ticketId": "MOBILE-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/63#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "0ed68e6360a59146802df75633684ec9dcfd1b95",
+        "number": 848,
+        "reviewedGitHubTopicHead": "c2c4a2e0141c2963c2189e9150b233d465642ab3",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "8a60b5b7b158f57d2cccef42e5a801b8f4504f21",
+        "url": "https://github.com/Astraive/Solace/pull/848"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        57
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 63,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/63",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "engine-sdk",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/848"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/63#issuecomment-8145104709"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84",
+          "integrationSizeBytes": 23051,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/wasm-boundary.md",
+          "reviewedTopicSha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84",
+          "reviewedTopicSizeBytes": 23051
+        },
+        {
+          "integrationSha256": "17ee53faae9dd51aae9f7153b0e9cb9615e9d3d6c1ed898cad34c2d14411c7df",
+          "integrationSizeBytes": 18741,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/contracts/wasm-versioning.md",
+          "reviewedTopicSha256": "17ee53faae9dd51aae9f7153b0e9cb9615e9d3d6c1ed898cad34c2d14411c7df",
+          "reviewedTopicSizeBytes": 18741
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:28Z",
+      "ticketId": "WASM-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/64#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "208610aee06f6476b51a9fa47127fd843de302b9",
+        "number": 852,
+        "reviewedGitHubTopicHead": "03ca6b4a145e54fe23701785887d3aa954e08ddc",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "9d5d66100be5aa43057d33ad54d5cb7783bcb44a",
+        "url": "https://github.com/Astraive/Solace/pull/852"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        58,
+        61,
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 64,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/64",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/852"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/64#issuecomment-8145580372"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "dc32c024969e95f1cf1da49d95edf99804479794caa9aa0d27ca3830bc6fedd1",
+          "integrationSizeBytes": 16460,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/workspace-product-scope.md",
+          "reviewedTopicSha256": "dc32c024969e95f1cf1da49d95edf99804479794caa9aa0d27ca3830bc6fedd1",
+          "reviewedTopicSizeBytes": 16460
+        },
+        {
+          "integrationSha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a",
+          "integrationSizeBytes": 20785,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/workspace/local-journey.json",
+          "reviewedTopicSha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a",
+          "reviewedTopicSizeBytes": 20785
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:45Z",
+      "ticketId": "WORK-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/65#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "52486552cf42a01e3f484018d44a0f85b7eb7d1f",
+        "number": 853,
+        "reviewedGitHubTopicHead": "06b6c7cd7c9dcd1234fc37f72bca09e13cfa027a",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "8f20b6bc8cb55cb489d121345ed0727d11a98a6a",
+        "url": "https://github.com/Astraive/Solace/pull/853"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        64,
+        4
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 65,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/65",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/853"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/65#issuecomment-8145680961"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "13c179f26e8254c57c746ea9694ec1d522fdbbc606d853a3cf8650b85a435f2e",
+          "integrationSizeBytes": 18005,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/desktop-host-boundary.md",
+          "reviewedTopicSha256": "13c179f26e8254c57c746ea9694ec1d522fdbbc606d853a3cf8650b85a435f2e",
+          "reviewedTopicSizeBytes": 18005
+        },
+        {
+          "integrationSha256": "9b358cab5c82c166ebe5cd7f50c690d4bea5cb257b1d2f76a931f430931c25f1",
+          "integrationSizeBytes": 22237,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/desktop/target-capability-matrix.json",
+          "reviewedTopicSha256": "9b358cab5c82c166ebe5cd7f50c690d4bea5cb257b1d2f76a931f430931c25f1",
+          "reviewedTopicSizeBytes": 22237
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:49Z",
+      "ticketId": "DESK-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/66#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "06057507789f87d7040148b4aa4f9ede8d882fcb",
+        "number": 854,
+        "reviewedGitHubTopicHead": "163071db98b9795c6e3166d67043efb9728f726b",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "52c03f68c43b6132e4acc30127ced4c2abdeabf0",
+        "url": "https://github.com/Astraive/Solace/pull/854"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        64,
+        53
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 66,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/66",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/854"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/66#issuecomment-8145697551"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "eb8ac46c8c5908780d65d61e1bf42073c5b7d7d64011619d502bec6ed94baca2",
+          "integrationSizeBytes": 28359,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/self-host-service-authority.md",
+          "reviewedTopicSha256": "eb8ac46c8c5908780d65d61e1bf42073c5b7d7d64011619d502bec6ed94baca2",
+          "reviewedTopicSizeBytes": 28359
+        },
+        {
+          "integrationSha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d",
+          "integrationSizeBytes": 3355,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/workspace-and-sync.md",
+          "reviewedTopicSha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d",
+          "reviewedTopicSizeBytes": 3355
+        },
+        {
+          "integrationSha256": "869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35",
+          "integrationSizeBytes": 54160,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/workspace/authorization-matrix.json",
+          "reviewedTopicSha256": "869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35",
+          "reviewedTopicSizeBytes": 54160
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:53Z",
+      "ticketId": "SERVER-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/67#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "7d31fa02cc38b84f1ae9f88fd2cfd9803efdb348",
+        "number": 856,
+        "reviewedGitHubTopicHead": "5705fde88801dfbe191f4e5981b058180cc94699",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "cc818fdd635e1f189a1029c6d559f892258d9b89",
+        "url": "https://github.com/Astraive/Solace/pull/856"
+      },
+      "criterionIds": [
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        66,
+        53
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 67,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/67",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/856"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/67#issuecomment-8145936887"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "73d42bc131a3e1c4ecfad9a28518f53d50e0322736bebfe3bad4b5cc4669e628",
+          "integrationSizeBytes": 25760,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/self-host-deployment-scope.md",
+          "reviewedTopicSha256": "73d42bc131a3e1c4ecfad9a28518f53d50e0322736bebfe3bad4b5cc4669e628",
+          "reviewedTopicSizeBytes": 25760
+        },
+        {
+          "integrationSha256": "6c7de4c08bf7aa593d49ba2e77701c24408ec8b52aa204a109512348b66d4054",
+          "integrationSizeBytes": 23103,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/deployment/self-host-target.json",
+          "reviewedTopicSha256": "6c7de4c08bf7aa593d49ba2e77701c24408ec8b52aa204a109512348b66d4054",
+          "reviewedTopicSizeBytes": 23103
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:59Z",
+      "ticketId": "INF-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/68#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "9a0b4cc06c415f9ce3e3db8c1e465380bcd87d4c",
+        "number": 857,
+        "reviewedGitHubTopicHead": "86bb4439ee4bbcfff0aeb70b8ed062e6c223227a",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "8529d065395545b0a5a5f2b47f86f8c9ea5108b2",
+        "url": "https://github.com/Astraive/Solace/pull/857"
+      },
+      "criterionIds": [
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4,
+        53,
+        66,
+        54,
+        67,
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 68,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/68",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/857"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/68#issuecomment-8145973132"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "34b8b914ebaaa3bb68febc8d760facd8fb9a4a36d474775f22af3a0aa7ed7c18",
+          "integrationSizeBytes": 40828,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "benchmarks/service/workloads.json",
+          "reviewedTopicSha256": "34b8b914ebaaa3bb68febc8d760facd8fb9a4a36d474775f22af3a0aa7ed7c18",
+          "reviewedTopicSizeBytes": 40828
+        },
+        {
+          "integrationSha256": "225db04eddf8e6542dc988596db4e8f36fa77b788ae25ed5084f00585e569147",
+          "integrationSizeBytes": 14665,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/adr/scale-profiles.md",
+          "reviewedTopicSha256": "225db04eddf8e6542dc988596db4e8f36fa77b788ae25ed5084f00585e569147",
+          "reviewedTopicSizeBytes": 14665
+        },
+        {
+          "integrationSha256": "c557746d4bdfe42fe8dcf06974d18bbd4faefe116a945d2146061c94f05cd25b",
+          "integrationSizeBytes": 15618,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/scaling.md",
+          "reviewedTopicSha256": "c557746d4bdfe42fe8dcf06974d18bbd4faefe116a945d2146061c94f05cd25b",
+          "reviewedTopicSizeBytes": 15618
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:42:02Z",
+      "ticketId": "SCALE-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/69#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "15336c8525e23e63aba200e3fec3d1b1c76ad319",
+        "number": 858,
+        "reviewedGitHubTopicHead": "cdc9c018172e8563f4d047ba20ae453096caad4d",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "2827e890e75fc80a4f5d407c510d89c348e1f230",
+        "url": "https://github.com/Astraive/Solace/pull/858"
+      },
+      "criterionIds": [
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        68,
+        53,
+        5
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 69,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/69",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/858"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/69#issuecomment-8146156011"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "f8be967965d019094f34ed90801c330aded2aba299fd929d0036365ec80cef23",
+          "integrationSizeBytes": 26826,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/adr/resource-routing.md",
+          "reviewedTopicSha256": "f8be967965d019094f34ed90801c330aded2aba299fd929d0036365ec80cef23",
+          "reviewedTopicSizeBytes": 26826
+        },
+        {
+          "integrationSha256": "18bb25b105be0066723117ddc99c1ea3faf7553c7c1d86bb6f667bdbb6d91f68",
+          "integrationSizeBytes": 80433,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/fixtures/workspace/scoped-resource-routing.json",
+          "reviewedTopicSha256": "18bb25b105be0066723117ddc99c1ea3faf7553c7c1d86bb6f667bdbb6d91f68",
+          "reviewedTopicSizeBytes": 80433
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:42:05Z",
+      "ticketId": "SCALE-002"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/70#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "cd706e46dbcd92ad841a43b52ab4f0882007cf99",
+        "number": 855,
+        "reviewedGitHubTopicHead": "02f0f61e57693773069c262d3ccf511081dc37f2",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "ca02cdee1532682c5c6e2df8d6c0338fd2a6ed78",
+        "url": "https://github.com/Astraive/Solace/pull/855"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        4,
+        66,
+        53,
+        64,
+        54,
+        47
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 70,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/70",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/855"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/70#issuecomment-8145965797"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "e227aede3628ec4f0bb867e1aafa7731341cb2e7702b15759b694080c4915b69",
+          "integrationSizeBytes": 52806,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/domain-identity-authorization.md",
+          "reviewedTopicSha256": "e227aede3628ec4f0bb867e1aafa7731341cb2e7702b15759b694080c4915b69",
+          "reviewedTopicSizeBytes": 52806
+        },
+        {
+          "integrationSha256": "7ac8859c341b1622719d4d02cfe5ba0feb11cf4240ea02e352b2c370e8d41084",
+          "integrationSizeBytes": 47001,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "tests/security/sec-001-fixtures.json",
+          "reviewedTopicSha256": "7ac8859c341b1622719d4d02cfe5ba0feb11cf4240ea02e352b2c370e8d41084",
+          "reviewedTopicSizeBytes": 47001
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:41:57Z",
+      "ticketId": "SEC-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/71#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+        "number": 860,
+        "reviewedGitHubTopicHead": "8756bd515b2df60fc098c41d967fed0df03b0ac2",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "71985403b2765897a55371261d2ef28d47b7976f",
+        "url": "https://github.com/Astraive/Solace/pull/860"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        41,
+        5,
+        69,
+        58,
+        70,
+        66,
+        53,
+        54
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 71,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/71",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/860"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/71#issuecomment-8146323372"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "cf371e91af4f002a753780e2751d20ab29f63d7cf0aab553b2d7d431145fe7d7",
+          "integrationSizeBytes": 17718,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/collaboration-profile.md",
+          "reviewedTopicSha256": "cf371e91af4f002a753780e2751d20ab29f63d7cf0aab553b2d7d431145fe7d7",
+          "reviewedTopicSizeBytes": 17718
+        },
+        {
+          "integrationSha256": "cd472124380fd9747bf01171561018886238c3a430707bfe37ecb23663b91052",
+          "integrationSizeBytes": 24062,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/collaboration-authority.md",
+          "reviewedTopicSha256": "cd472124380fd9747bf01171561018886238c3a430707bfe37ecb23663b91052",
+          "reviewedTopicSizeBytes": 24062
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T10:42:24Z",
+      "ticketId": "COLLAB-001"
+    },
+    {
+      "acceptanceCriteriaRef": "https://github.com/Astraive/Solace/issues/72#acceptance-criteria",
+      "acceptedPr": {
+        "mergedInto": "main",
+        "normalMergeSha": "b82f27866154d9eefcabb13b72522f9be1c0c5ff",
+        "number": 859,
+        "reviewedGitHubTopicHead": "784c276c17618930be54abab0ff547e400643a1f",
+        "topicAndMergeAncestors": true,
+        "topicTreeSha": "9eff27a05efaf85910c4c089823614fb1b58377d",
+        "url": "https://github.com/Astraive/Solace/pull/859"
+      },
+      "criterionIds": [
+        "S0.1",
+        "S0.2",
+        "S0.3"
+      ],
+      "gateRoleVerdict": "Pass",
+      "hardDependencies": [
+        5,
+        4,
+        68,
+        58,
+        70,
+        66
+      ],
+      "historicalMergedPr": null,
+      "issueNumber": 72,
+      "issueUrl": "https://github.com/Astraive/Solace/issues/72",
+      "predecessorDisposition": "Closed completed; accepted ticket design and exact merge ancestry verified; distinct gate review pending",
+      "productRuntimeStatus": "Not run",
+      "requestedIndependentGateRole": "architecture",
+      "reviewEvidence": [
+        {
+          "type": "accepted exact-head PR description/integration evidence",
+          "url": "https://github.com/Astraive/Solace/pull/859"
+        },
+        {
+          "type": "independent ticket design review or exact integration verification, not phase decision",
+          "url": "https://github.com/Astraive/Solace/issues/72#issuecomment-8146147345"
+        }
+      ],
+      "sourcePins": [
+        {
+          "integrationSha256": "5f432ef5e9af862a8dd28d9f17acd6c0587a10de8e04147e8743f0ae13a1e06a",
+          "integrationSizeBytes": 2174,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/README.md",
+          "reviewedTopicSha256": "5f432ef5e9af862a8dd28d9f17acd6c0587a10de8e04147e8743f0ae13a1e06a",
+          "reviewedTopicSizeBytes": 2174
+        },
+        {
+          "integrationSha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8",
+          "integrationSizeBytes": 12459,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/decisions/workspace-boundaries.md",
+          "reviewedTopicSha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8",
+          "reviewedTopicSizeBytes": 12459
+        },
+        {
+          "integrationSha256": "6f79069cb02a8ff6044a4c21e76ee9401f4bbe584c4a29753032378268383bdb",
+          "integrationSizeBytes": 30412,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/mcp-sdk-boundary.md",
+          "reviewedTopicSha256": "6f79069cb02a8ff6044a4c21e76ee9401f4bbe584c4a29753032378268383bdb",
+          "reviewedTopicSizeBytes": 30412
+        },
+        {
+          "integrationSha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85",
+          "integrationSizeBytes": 5481,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/monorepo-layout.md",
+          "reviewedTopicSha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85",
+          "reviewedTopicSizeBytes": 5481
+        },
+        {
+          "integrationSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "integrationSizeBytes": 8673,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "docs/architecture/sdk-and-adapters.md",
+          "reviewedTopicSha256": "65266b07f0086e19da96814c012cd8eb1a908a764e0adf438e0d0e71ec012214",
+          "reviewedTopicSizeBytes": 8673
+        },
+        {
+          "integrationSha256": "57a0c783dd31008823f76ee3f60b93c6f63264881854b6b44a8b930e5614482a",
+          "integrationSizeBytes": 1360,
+          "laterChangeReviewRequired": false,
+          "matchesReviewedTopicBytes": true,
+          "path": "packages/mcp/README.md",
+          "reviewedTopicSha256": "57a0c783dd31008823f76ee3f60b93c6f63264881854b6b44a8b930e5614482a",
+          "reviewedTopicSizeBytes": 1360
+        }
+      ],
+      "stateAtSnapshot": "closed",
+      "stateReasonAtSnapshot": "completed",
+      "stateUpdatedAtSnapshot": "2026-12-28T09:48:05Z",
+      "ticketId": "MCP-001"
+    }
+  ],
+  "recordId": "sqa-s0-evidence-v1",
+  "reviewedGateCandidate": {
+    "checkerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+    "combinedPredecessorRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+    "disposition": "All three distinct delegated roles independently pass the corrected pre-disposition design packet. Final record-only edit records those actual outcomes; source/target/fixture content and checker unchanged except disposition state.",
+    "evidenceSha256": "b8e58f624ce7f23f7c759fea4ddb709fea0f454c1546c4e99e3c00e77e4eaee9",
+    "fixturePlanSha256": "44f6b96edd03e8c3914008065929f93b8aef7c93d20b4807388a8abeee15f126",
+    "generatorSha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+    "localCommit": "00b2a492c3ecf440752563441d8ced253d0ad449",
+    "reviewRecordSha256": "68f0b46e1cbe177f1e74d0e8deaa58dd7e955a0169371a636018c1441852eac6",
+    "treeSha": "acf2cd205a146bbc8099607f91369cfd3acce361"
+  },
+  "revision": 1,
+  "scope": "S0 design-only reviewed contract, target inventory and representative pinned reference/negative/benchmark input plans. No product, release, deployment, performance or support acceptance.",
+  "snapshot": {
+    "historicalMergedButReopenedCount": 0,
+    "mainRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+    "mainTree": "71985403b2765897a55371261d2ef28d47b7976f",
+    "nativeDependencyLinkObservation": {
+      "bodyNativeExactSetMatched": true,
+      "observedDateUtc": "2026-12-28 10:21 UTC",
+      "observedNativeIssueNumbers": [
+        4,
+        5,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "publicReadOnlyApi": "https://api.github.com/repos/Astraive/Solace/issues/84/dependencies/blocked_by?per_page=100",
+      "scope": "Observed #84 exact links; live accepted states refreshed separately; no global convergence inferred"
+    },
+    "requiredPredecessorCount": 37,
+    "sourceUrl": "https://github.com/Astraive/Solace/tree/269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+    "verifiedAcceptedPredecessorCount": 37
+  },
+  "sourcePinInterpretation": "Reviewed file bytes resolve to https://github.com/Astraive/Solace/blob/<acceptedPr or historicalMergedPr reviewedGitHubTopicHead>/<path>; integrated bytes resolve at snapshot.mainRevision. Historical merged/reopened input is not currently accepted. Changed file bytes require review of later accepted PR and recheck at combined revision; same bytes do not substitute independent gate review.",
+  "status": "Accepted for named S0 design-only scope: all three independent design evidence roles Pass and explicit scoped project-owner approval recorded; operational gate acceptance/closure requires exact record independently verified and merged to main.",
+  "structuralDeskCheck": {
+    "checkerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+    "command": "python3 scripts/verify-s0-evidence.py --repo .",
+    "generatorSha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+    "observed": "37/37 accepted exact topic+merge ancestry and source identities; 19 target plan classes; 30 fixture families; ten deliberate negative controls Hold, gate itself held pending distinct independent review and explicit owner decision.",
+    "productRuntimeStatus": "Not run",
+    "sourceRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed"
+  }
+}
