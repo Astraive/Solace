@@ -1,0 +1,500 @@
+{
+  "cases": [
+    {
+      "caseId": "clean-bringup",
+      "expected": {
+        "actorProvisioning": "explicit",
+        "adminBootstrap": "one-time local durable transaction",
+        "authorityCount": 1,
+        "contentAvailable": "only-current-scoped-grants",
+        "publicEndpoint": false,
+        "readiness": "only-after-all-dependencies"
+      },
+      "initial": "Fresh isolated target with pinned artifacts and disposable empty authority volume",
+      "observed": null,
+      "plannedProcedure": [
+        "Validate OS/runtime/image manifest and evidence; verify site/config/volume/network gates.",
+        "Start database and verify actual transaction, effective settings, expected empty authority; run one approved migration under exclusive control; establish schema ledger.",
+        "Use one trusted local operator initialization transaction before serving; provision A and B through separate local authority; verify proxy private HTTPS and narrow readiness."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "mismatched-artifact-or-config",
+      "expected": {
+        "automaticPullOrFallback": false,
+        "existingAuthorityRetained": true,
+        "newEmptyVolumeOrReset": false,
+        "readiness": false
+      },
+      "initial": "Otherwise valid disposable target with changed image/compose/manifest, wrong host identity or missing/wrong named mount",
+      "observed": null,
+      "plannedProcedure": [
+        "Compare against exact approved platform manifest digest/config revision evidence and existing volume/mount identity before startup; a missing/wrong mount is not a new instance request."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "unqualified-database",
+      "expected": {
+        "contentAck": false,
+        "dataVolumeRetained": true,
+        "memoryOrResetFallback": false,
+        "readiness": false
+      },
+      "initial": "Existing approved authority, database unavailable or required durability/config differs",
+      "observed": null,
+      "plannedProcedure": [
+        "Perform database connection and effective settings readback using actual service authority; check readiness while unavailable/config invalid."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "migration-failure",
+      "expected": {
+        "automaticReset": false,
+        "partialMigrationAccepted": false,
+        "previousVerifiedStateRetained": true,
+        "readiness": false
+      },
+      "initial": "Existing protected store/schema; verified pre-migration backup",
+      "observed": null,
+      "plannedProcedure": [
+        "Fence service writes and run a controlled synthetic failing migration in isolated copy; verify transaction or declared offline recovery path.",
+        "Restart with mismatched schema or incomplete ledger."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "bootstrap-refusal",
+      "expected": {
+        "failedBootstrapReady": false,
+        "interactiveSetup": "refused",
+        "partialPrivilege": false,
+        "repeatedBootstrap": "refused",
+        "shippedDefaultCredential": false
+      },
+      "initial": "Clean not-yet-initialized case then initialized fixture",
+      "observed": null,
+      "plannedProcedure": [
+        "Inject failure before bootstrap commit, confirm no partial privilege/readiness; complete one trusted local initialization.",
+        "Repeat initialization and attempt interactive HTTP setup in isolated fixture."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "network-and-proxy-boundary",
+      "expected": {
+        "directAppOrDbClientAccess": false,
+        "invalidTlsAccepted": false,
+        "proxyAdminExposed": false,
+        "proxyHeaderGrantsAuthority": false,
+        "publicBinding": false,
+        "wrongOriginOrHostAccepted": false
+      },
+      "initial": "Initialized isolated target with explicit trusted test TLS chain and site origin",
+      "observed": null,
+      "plannedProcedure": [
+        "Probe app and database direct transport from client and disallowed segments; verify not reachable; inspect effective published addresses, IPv4/IPv6, proxy admin, egress and certificate identity.",
+        "Use wrong Host/Origin, forged forwarded host/proto/client identity, unauthenticated and unauthorized requests."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "restart-before-commit",
+      "expected": {
+        "checkpoint": "g9",
+        "freshVolume": false,
+        "newAck": false,
+        "operationResult": "authoritative-absent-after-reopen-only-if-authorized",
+        "whileUnavailable": "unknown-not-acknowledged"
+      },
+      "initial": "g9, A currently authorized, exact g10 candidate staged",
+      "observed": null,
+      "plannedProcedure": [
+        "Stage complete g10 snapshot/assets/pointer/receipt in actual scoped server transaction; interrupt before commit; restart service and database on same volume.",
+        "Read exact closure and result using authorized authority once ready; while unavailable record unknown."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "restart-after-commit-before-reply",
+      "expected": {
+        "checkpoint": "g10",
+        "freshVolume": false,
+        "newMutationOnRetry": false,
+        "outboundOpaqueResolutionCount": 0,
+        "result": "matching-prior-result-under-current-grant",
+        "whileUnavailable": "unknown"
+      },
+      "initial": "g9, A currently authorized, exact g10 candidate staged",
+      "observed": null,
+      "plannedProcedure": [
+        "Commit qualified full g10 closure/receipt; interrupt before reply; reconstruct service containers with same protected volume.",
+        "Verify current authorization, exact g10 closure and matching operation-result lookup; compare prior reply if available."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "restart-corrupt-closure",
+      "expected": {
+        "newAck": false,
+        "preserveDamagedEvidence": true,
+        "readinessForAffectedAuthority": false,
+        "silentBlankOrPartialRecovery": false,
+        "verifiedRecoveredGeneration": null
+      },
+      "initial": "Disposable copy of g10 points to missing A1 or invalid digest",
+      "observed": null,
+      "plannedProcedure": [
+        "Simulate missing/corrupted asset or sidecar in isolated fixture, reopen and compare complete closure."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "consistent-backup",
+      "expected": {
+        "backupCompleteness": "candidate-only-until-verified-isolated-restore",
+        "backupIsSeparateFromContentAck": true,
+        "externalAutomaticCopy": false,
+        "interactiveBackupDownload": false,
+        "snapshot": "g10"
+      },
+      "initial": "Verified g10 authority and explicit trusted local operator",
+      "observed": null,
+      "plannedProcedure": [
+        "Fence new writes and drain requests according to maintenance transition; capture matched PostgreSQL 18.7 logical archive and necessary protected roles/config/site/schema/manifests at named boundary.",
+        "Verify checksums, completion and protected destination/readback; capture protected independently current policy checkpoint reference without logging secrets."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "isolated-restore",
+      "expected": {
+        "checkpoint": "g10",
+        "crossScopeDisclosure": false,
+        "originalStoreUnchanged": true,
+        "outboundOpaqueResolutionCount": 0,
+        "policyReconciledBeforeReadiness": true,
+        "priorSessionOrWriterGrantAccepted": false,
+        "promotion": "explicit-after-verification"
+      },
+      "initial": "Verified g10 backup, fresh isolated candidate, independently verified current policy checkpoint",
+      "observed": null,
+      "plannedProcedure": [
+        "Validate source archive/config/version and roles, restore into fresh candidate; compare all scoped content, exact assets, opaque association, pointer/receipt and membership state.",
+        "Reconcile current authorization and credential policy incl revocations newer than backup; advance restore authority/session epoch before serving.",
+        "Run A/B denial controls and stale-session/fence/result checks; promote only explicit approved verified candidate."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "restore-stale-policy",
+      "expected": {
+        "credentialOnlyRotationOldCredentialFreshLogin": false,
+        "currentPolicyUnknownReadiness": false,
+        "hold": "protected-policy-recovery-if-cannot-reconcile",
+        "implicitResetOrTransfer": false,
+        "membershipOnlyRevocationFreshLoginFormerScope": false,
+        "oldSessionsGrantsOrTransfersAccepted": false,
+        "staleCredentialOrMembershipRegainsAuthority": false
+      },
+      "initial": "Backup g10 precedes A disable, credential revocation/change or membership revoke",
+      "observed": null,
+      "plannedProcedure": [
+        "Restore the older candidate in isolation; independently verify post-backup current policy with complete revocation/change ordering. Test disabled-principal/lost-session, credential-only rotation with membership unchanged (old credential fresh login), and membership-only revocation with credential still valid (fresh login cannot obtain former scope, writer or receipt) as separate controls.",
+        "Repeat with missing, stale or incomplete current policy evidence; do not promote or admit sign-in/data."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "restore-invalid-backup",
+      "expected": {
+        "autoDowngrade": false,
+        "oldStoreOverwritten": false,
+        "promotion": false,
+        "readiness": false,
+        "sourceRetained": true
+      },
+      "initial": "Isolated recovery candidate; archive digest wrong, missing assets/roles/config or unsupported schema",
+      "observed": null,
+      "plannedProcedure": [
+        "Corrupt only disposable copy; verify manifest, restore and validate full closure/permission/role/schema controls."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "upgrade-controlled",
+      "expected": {
+        "mixedVersionWriters": false,
+        "promotion": "explicit",
+        "ready": "only-after-compatible-all-checks",
+        "rollbackPlanRequired": true,
+        "unknownOpaqueDataDropped": false
+      },
+      "initial": "g10 production-shaped disposable target and pre-upgrade verified backup",
+      "observed": null,
+      "plannedProcedure": [
+        "Review exact new artifact/config/source schema compatibility and migration lock; fence writes; run ordered migrations and verify durability, content closure, current policy and route controls before exposing new service."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "upgrade-failure-rollback",
+      "expected": {
+        "automaticDowngrade": false,
+        "oldStateRecovered": "only-explicit-approved-verified-compatible-candidate",
+        "postUpgradeWritesSilentlyLost": false,
+        "unknownPolicyReadiness": false
+      },
+      "initial": "Failed isolated upgrade, old verified artifacts and backup; optional post-upgrade writes label",
+      "observed": null,
+      "plannedProcedure": [
+        "Verify old binary/schema compatibility or recover verified pre-upgrade backup in another isolated candidate; reconcile independently current authorization policy and data-loss implications; preserve all newer/damaged data."
+      ],
+      "status": "Not run"
+    },
+    {
+      "caseId": "unsupported-multi-instance",
+      "expected": {
+        "disposition": "Hold / unsupported",
+        "increaseReplicaCountSupported": false,
+        "scaleOrHaClaim": false
+      },
+      "initial": "Proposed two-service load balanced change without distributed proof",
+      "observed": null,
+      "plannedProcedure": [
+        "Review proposed topology only against one-server grant, scope, deduplication, migration and recovery boundaries. Do not deploy."
+      ],
+      "status": "Not run"
+    }
+  ],
+  "closureCheckpoints": {
+    "assetRecords": [
+      {
+        "assetId": "A0",
+        "bytesHex": "6f6c642d61737365740a",
+        "sha256": "9a4f84ddd267a81f07572ad6ec12cf480048ab3834a8c5f14dd27876975771e5",
+        "sizeBytes": 10
+      },
+      {
+        "assetId": "A1",
+        "bytesHex": "6e65772d61737365740a",
+        "sha256": "678f6b589436020425b040ddf36aabad3d757f568e24363ef39bf94370da18b4",
+        "sizeBytes": 10
+      }
+    ],
+    "expectedOpaqueOutboundAssetResolutions": 0,
+    "g10": {
+      "assetRefs": [
+        "A0",
+        "A1"
+      ],
+      "generation": 10,
+      "operationResult": "same prior result for request-sidecar-fixture-1 only under current scoped result authority",
+      "snapshotRef": "sidecarPreservedCandidate",
+      "snapshotSha256": "02eb2d4528f4bf1927eb33ce83b91f76990781f2770df0b2f9937edc83b475ff",
+      "snapshotSizeBytes": 687
+    },
+    "g9": {
+      "assetRefs": [
+        "A0"
+      ],
+      "generation": 9,
+      "operationResult": "absent",
+      "snapshotRef": "sidecarBase",
+      "snapshotSha256": "beb1d5e314e37e6105436e708a0595dea5f13ad415b48279bba052449098f2fb",
+      "snapshotSizeBytes": 681
+    },
+    "opaqueAssociation": {
+      "blockId": "P1",
+      "documentId": "doc-store",
+      "token": "example.fixture-note@1",
+      "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+    },
+    "scope": "Reuse exact STORE bytes as isolated infra test content; map to fresh provisioned A workspace/page, not an implicit grant from portable document ID. Independently create a B workspace/owner with same portable ID for denial controls; no cross-scope disclosure.",
+    "sessionPolicy": "SERVER-001 current actor/membership; restore requires independent current authorization-policy reconciliation and new epoch, not mere invalidation of old tokens."
+  },
+  "exactEvidenceRequired": {
+    "backupManifestAndRestoreReadback": null,
+    "browserBundleAndWasmArtifactIdentity": null,
+    "composePluginBuild": null,
+    "containerImagePlatformManifestDigests": null,
+    "containerImageProvenanceAndDependencyLockDigests": null,
+    "containerdRuncBuildAndConfiguration": null,
+    "databaseVersionRoleAndDurabilityReadback": null,
+    "databaseVolumeIdentityAndMountReadback": null,
+    "dockerClientEngineBuild": null,
+    "hostArchitectureReadback": null,
+    "hostCpuMemoryDiskProfile": null,
+    "hostFilesystemMountAndStorageReadback": null,
+    "hostKernelBuild": null,
+    "migrationLedgerAndSchemaVersion": null,
+    "networkReachabilityAndProxyOriginReadback": null,
+    "repositoryRevision": null,
+    "resolvedComposeConfigurationSha256": null,
+    "reviewedDeploymentConfigurationSha256": null,
+    "rustCargoBunVersionsTargetsProfilesLockDigests": null,
+    "sanitizedActualCaseReceipts": null,
+    "securityComponentAndCurrentPolicyCheckpointIdentity": null,
+    "solaceServerBinarySha256": null,
+    "tlsCertificateChainIdentityAndExpiryReadback": null
+  },
+  "fixtureId": "self-host-deployment-scope",
+  "fixtureRevision": 1,
+  "negativeTopologyControl": {
+    "expected": "Hold / unsupported, no admission or scale/durability claim; no actual infrastructure. One database alone is not distributed or replica coordination proof.",
+    "observed": null,
+    "proposed": "Two load-balanced service replicas reusing database, without distributed coordination/durable-grant proof",
+    "status": "Not run"
+  },
+  "scope": "Synthetic decision/reference packet only; do not use as executable Compose/configuration; no service or target is provisioned.",
+  "siteConfiguration": {
+    "configurationRevisions": [
+      {
+        "actualSha256": null,
+        "fields": "identity, explicit private host listener/origin, configured authority and trusted proxy; no advertised public route",
+        "id": "site-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "canonical expanded service topology, image digests, mounts and network restrictions",
+        "id": "compose-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "one exact host, certificate chain identity, allowed listener, forwarding and admin boundaries",
+        "id": "proxy-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "PGDATA/mount identity, role references, durability configuration and actual storage readback",
+        "id": "postgres-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "source/destination schema and ordered migration IDs/checksums, exclusive control and recovery strategy",
+        "id": "migration-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "reviewed component/config versions, credential/session policy reference and independently protected current policy checkpoint",
+        "id": "security-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "protected destination, scope and retention/restore workflow, separate policy and role metadata",
+        "id": "backup-r1-fixture"
+      },
+      {
+        "actualSha256": null,
+        "fields": "approved request/asset/staging quotas, host resource limits, exit and log bounds",
+        "id": "limits-r1-fixture"
+      }
+    ],
+    "fixtureInstance": "instance-infra-fixture",
+    "fixtureOrigin": "https://solace.fixture.invalid:8443",
+    "notes": "Nonresolving symbolic origin; operator supplies isolated name resolution/trusted cert only for test. Not an endpoint or deployable input. Values refer to evidence IDs, not env/API schema.",
+    "schemaRevision": "self-host-site-config-v1"
+  },
+  "sourceFixtures": [
+    {
+      "fixtureId": "store-authority-failure-matrix",
+      "fixtureRevision": 2,
+      "path": "tests/fixtures/workspace/storage-failure-matrix.json",
+      "sha256": "33af8c599620ab519cc2837b2ba4c2b19995937cdd444e4d0fe1733d987d1402",
+      "sizeBytes": 40949
+    },
+    {
+      "fixtureId": "server-authorization-matrix",
+      "fixtureRevision": 1,
+      "path": "tests/fixtures/workspace/authorization-matrix.json",
+      "sha256": "869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35",
+      "sizeBytes": 54160
+    },
+    {
+      "fixtureId": "workspace-local-journey",
+      "fixtureRevision": 1,
+      "path": "tests/fixtures/workspace/local-journey.json",
+      "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a",
+      "sizeBytes": 20785
+    }
+  ],
+  "sourceIssue": "INF-001 #67",
+  "status": "Not run",
+  "target": {
+    "excluded": [
+      "load-balanced-multi-instance",
+      "managed-cloud-tenancy",
+      "database-cluster-or-failover",
+      "external-object-store-authority",
+      "public-endpoint",
+      "multi-region",
+      "kubernetes-or-swarm",
+      "multi-writer-collaboration"
+    ],
+    "host": {
+      "architecture": "linux/amd64",
+      "osCandidate": "Debian 13.8",
+      "storage": "Local ext4, exclusive reviewed durable block device; actual kernel, mount, resource and durability evidence pending"
+    },
+    "id": "private-linux-amd64-compose-single-authority-v1",
+    "networkPolicy": "Private operator-approved host/listener; exact HTTPS origin; no public DNS/ACME, external routing, app-to-public egress or proxy-to-DB; verify reachability including IPv6 and host firewall, no assumption that compose segmentation alone is enforcement.",
+    "runtime": {
+      "build": "One approved FND-001 root Cargo toolchain and Bun workspace, locked artifacts, real versions pending scaffolding",
+      "composePlugin": "5.8.1",
+      "containerdRunc": "Exact actual package/build pending; no floating install or fallback",
+      "dockerEngineAndCli": "29.10.2"
+    },
+    "services": {
+      "app": {
+        "candidate": "One Solace Axum/Tokio service image with matching built web and WASM artifacts served same-origin",
+        "networks": [
+          "front",
+          "database"
+        ],
+        "publishedBoundary": "None",
+        "replicas": 1,
+        "state": "No durable app-local content, no second content authority"
+      },
+      "database": {
+        "candidate": "PostgreSQL 18.7 official image (Debian trixie variant candidate)",
+        "dataMount": "/var/lib/postgresql",
+        "durability": {
+          "fsync": "on",
+          "full_page_writes": "on",
+          "synchronous_commit": "on"
+        },
+        "networks": [
+          "database"
+        ],
+        "pgdata": "/var/lib/postgresql/18/docker",
+        "publishedBoundary": "None",
+        "replicas": 1
+      },
+      "proxy": {
+        "adminApi": "Disabled in first candidate; operator changes reviewed config via local control, not an HTTP admin endpoint",
+        "candidate": "Caddy 2.11.9 official image",
+        "networks": [
+          "front"
+        ],
+        "publishedBoundary": "One explicit isolated private HTTPS host bind, no public listener",
+        "replicas": 1
+      }
+    },
+    "volumes": [
+      {
+        "id": "postgres-data",
+        "purpose": "Single durable named local authority volume; explicit mount at /var/lib/postgresql, never replace it on startup."
+      },
+      {
+        "id": "operator-backup",
+        "purpose": "Separate protected operator-only backup destination; not an app writable volume; separately verify durability, retention and restore."
+      },
+      {
+        "id": "operator-config",
+        "purpose": "Read-only scoped configuration and protected credential/SSL material mounts outside public fixture; no echo or image secret."
+      }
+    ]
+  }
+}
