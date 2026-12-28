@@ -9,7 +9,7 @@ working commands, or supported interfaces.
 - Use lowercase kebab-case for ordinary directories, prose Markdown files,
   and scripts: `document-engine/`, `adapter-contract.md`.
 - Keep conventional fixed names such as `README.md`, `AGENTS.md`,
-  `Cargo.toml`, `package.json`, and `tsconfig.json`. The language-specific
+  `Cargo.toml`, `package.json`, `bun.lock`, and `tsconfig.json`. The language-specific
   filename rules below take precedence; avoid paths differing only by case.
 - Use slash-separated branch names with kebab-case segments, such as
   `docs/adapter-contract`. Commit subjects use `type(scope): msg` or

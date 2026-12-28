@@ -26,6 +26,7 @@ The workspace connects a persistence and synchronization layer at the SDK bounda
 
 ## Proposed technology choices
 
+- Bun is the primary TypeScript toolchain; Cargo builds and tests Rust. See the [proposed monorepo layout](monorepo-layout.md) for package boundaries and lockfile policy.
 - Rust for the core and reusable native library; WebAssembly with `wasm-bindgen` for the browser. The TypeScript wrapper keeps the transport detail out of the public document and command APIs.
 - Native DOM and TypeScript first, with a React binding. Vue, Svelte, and Solid wrappers are follow-on candidates. The DOM adapter remains usable without them.
 - React and Vite for the self-hosted workspace UI and Rust, Axum, and Tokio for the service. Select storage engines after examining durability, migration, and recovery behavior.
@@ -34,8 +35,8 @@ The workspace connects a persistence and synchronization layer at the SDK bounda
 
 ## Delivery sequence
 
-1. Define the portable document and operation contract; build native fixtures for edits, rollback, and round trips.
-2. Run the same fixtures through the WASM boundary, then verify the DOM editing path and a standalone TypeScript consumer.
+1. Define the portable document and operation contract; build Rust core and codec fixtures for edits, rollback, and round trips.
+2. Run the same fixtures through the WASM boundary, then verify the DOM editing path and standalone TypeScript and React consumers.
 3. Establish a fair browser benchmark and keyboard, composition, clipboard, and accessibility evidence before expanding the adapter surface.
 4. Build a small local page workflow on public interfaces. Verify persistence and restore before proposing self-hosted support.
 5. Integrate downstream hosts, native adapters, and optional collaboration with separate acceptance evidence.

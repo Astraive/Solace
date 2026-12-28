@@ -18,4 +18,4 @@ TONY Spaces is the intended first downstream consumer, not a dependency or an ex
 - Correct keyboard, selection, composition, and accessibility behavior across supported platforms.
 - Local editing without a network round-trip; collaboration as an optional integration.
 
-Start with the [product vision](docs/product/vision.md) or the [documentation index](docs/README.md).
+Start with the [product vision](docs/product/vision.md), [Bun-first monorepo plan](docs/architecture/monorepo-layout.md), or [documentation index](docs/README.md).
