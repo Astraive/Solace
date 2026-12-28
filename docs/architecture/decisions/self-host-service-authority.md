@@ -103,7 +103,8 @@ operator/bootstrap and credential/session component readiness, required
 protected configuration and verified instance context. No content or
 sign-in route is ready merely because a process responds. Fail closed
 on unknown/incompatible schema, unavailable authorization authority,
-database unavailability or incomplete initialization/restore. No
+database unavailability or incomplete initialization/restore, including
+any unresolved current-authorization reconciliation after restore. No
 unauthenticated best-effort/memory fallback for service operations.
 Health/status output is sanitized and scoped for operator monitoring;
 do not disclose credentials, database internals, workspace IDs, account
@@ -144,7 +145,7 @@ authorization.
 | Principal disabled or local operator revokes principal sessions; reviewed credential replacement/rotation when separately supported | Invalidate affected principal authorization epoch and formerly live sessions/grants. Old credential or queued request cannot regain access. Account recovery/rotation UX is not implemented here. |
 | Workspace owner membership revoked/changed | Durably record current scope change. Conservatively invalidate affected principal's existing interactive sessions and workspace grants/captures; fresh authentication and current membership needed. Revocation does not transfer data to an administrator or another actor. |
 | Writer grant superseded | Only old writer context invalidated; current independently authorized read/result lookup still governed by its own route, not by that old fence. |
-| Restore/instance replacement or credential authority reset | New service authority epoch; invalidate all prior interactive sessions and writer/transfer contexts before data readiness. Never resurrect access from restored session records. |
+| Restore/instance replacement or credential authority reset | Reconcile independently verified current credential/principal/membership policy; hold if unreliable. New authority epoch invalidates all prior sessions and writer/transfer contexts before readiness. No historical credential or grant resurrected even through fresh login. |
 
 Do not promise to recall previously legitimately delivered local bytes.
 Recheck active identity, membership, and grant at **each** access path,
@@ -276,7 +277,7 @@ Define common dispositions:
 | Sync commit — POST scoped page sync/commit | Current owner and exact scope; prior result check only under present receipt authority; novel current writer/base/digest + validation | Same server authority content/asset/result commit, or exact prior authorized receipt; no duplicate application | Scope/conflict/unknown; no multi-writer/provider authority |
 | Sync result — GET scoped page results/{op} | Current owner and same authenticated actor/request/page/workspace operation scope/digest | Read matching durable result or authoritative no-commit; no novel commit | Scope refusal, unknown lookup ≠ no-commit; no global operation or old-fence-only authorization |
 | Backup create — local operator only | Trusted local operator, explicit consistent backup scope and protected destination | Separate versioned backup artifact/readback including required snapshot/assets/metadata/roles/config per STORE; content ack ≠ backup result | No interactive web instance-download or automatic external copy |
-| Backup restore — local operator only | Trusted local operator, explicit recovery choice, isolated verified store/scope/membership/closure and requalification | Promote verified candidate then new authority/session epoch/readiness; preserve previous verified state on failure | No HTTP restore by owner, automatic downgrade or revived token/authority |
+| Backup restore — local operator only | Trusted local operator, explicit recovery choice, isolated verified closure and independently reliable current credential/principal/membership policy reconciliation | Promote only verified candidate with current authority established; new session epoch/readiness after reconciliation. Hold with protected previous authority/source if policy is unreliable | No HTTP restore, automatic downgrade, fresh login using historical credential or revived grant/token |
 
 For backup/restore the trusted infrastructure operator's access is
 inherent, not a web document permission. Protect backup scope and
@@ -284,19 +285,53 @@ access centrally, including credential-related configuration according
 to reviewed SEC/INF policy; never expose backup files/tokens/credentials
 to ordinary app sessions or portable export. A storage snapshot alone
 is not complete backup. Restore into an isolated candidate, confirm
-required roles/configuration, authorization, exact content/asset
-closure and migration identities, then promote only the approved
-verified recovery. Do not bring old active sessions, writer fences
-or transfer tokens back to life.
+required roles/configuration, exact content/asset closure and migration
+identities, **and reconcile current access authority before promotion
+or protected readiness**. The backup's historical account records,
+credential status, disabled-account state and membership/grant history
+may predate a later change or revocation. Never treat restored
+historical credentials or memberships as current solely because the
+backup is internally consistent.
+
+Obtain independently reliable and complete current authorization state
+from the previous verified authority where available or a separately
+verified current policy recovery source. Reconcile current credential
+verifier/rotation/disable status, active principal eligibility, explicit
+membership and revocations/grants, without copying secrets into logs or
+expanding access. Preserve post-backup revocations and credential changes;
+do not restore a stale account, substitute another owner, or revive
+historical grants. The exact protected policy-history/recovery mechanism
+and credential component remain a separately reviewed SEC/INF decision.
+If reliable current policy cannot be established, Hold: keep the source
+backup and previous verified authority protected, keep the isolated
+candidate inactive, deny protected readiness and all old-session,
+fresh-login and data-access paths until a separately authorized policy
+recovery establishes current authority. No default credential, reset,
+membership resurrection or implicit transfer closes that gap.
+
+Only explicit promotion of a verified candidate with reconciled current
+authorization can establish readiness. Use a new service epoch and
+invalidate prior sessions/writer/capture contexts even when policy
+reconciliation passes. Credential/grant invalidation must apply to
+*fresh* login/access as well as old token invalidation; never bring back
+old sessions, credentials, writer fences or transfer tokens. A restored
+content generation is not evidence that historical access is still
+authorized. A currently disabled principal or rotated historical credential
+cannot authenticate; a still-active principal may authenticate with its
+verified **current** credential, but a revoked workspace membership
+remains unavailable to that fresh session on every scoped route.
 
 ## Pinned synthetic workspace authority matrix
 
 Review [authorization-matrix.json](../../../tests/fixtures/workspace/authorization-matrix.json),
-`server-authorization-matrix@1`, 48612 bytes, SHA-256
-`c746dd3d7964918f03f42a28803b6dfe7e3f46b50c08fd7b5f501cc78aafc731`.
-This is a design fixture (labels and illustrative digest names are not
-secret credentials, actual asset hashes or a wire-format claim).
-It contains 19 route classes and 54 independent synthetic cases plus
+`server-authorization-matrix@1`, 54160 bytes, SHA-256
+`869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35`.
+Original synthetic data authored for the authorized Solace design
+review, not real accounts, credentials, private backups or external
+data. Labels/illustrative digests are not actual asset hashes or a
+wire-format claim. It is proposed design evidence only, not permission
+to access real data.
+It contains 19 route classes and 58 independent synthetic cases plus
 a missing-membership policy contrast. Every case is **Not run**.
 Both workspace owners and two pages deliberately use the same
 portable document ID label; independently scoped asset records use
@@ -328,9 +363,18 @@ Expected reference contrasts:
 - Only local operator control may initialize/provision/revoke or
   perform protected backup/verified restore; interactive A cannot
   download/restore an instance backup or invoke operator identity
-  administration. A restored authority invalidates old sessions before
-  readiness. Revocation before novel write/next scoped transfer denies
-  future release; no claim to recall earlier released bytes.
+  administration. For a backup predating actor disable/credential
+  replacement/membership revocation, hold if current policy cannot
+  be reconciled; both prior token, fresh historical credential login
+  and stale workspace access remain denied. If reliable current policy
+  is reconciled, the restored authority retains the current disability,
+  credential revision and revocation, not the backup's old grant;
+  a new session epoch still invalidates all prior tokens. In separate
+  controls, a rotated historical credential fails even with active
+  membership, and a valid current credential does not revive a revoked
+  workspace membership. Revocation
+  before novel write/next scoped transfer denies future release; no
+  claim to recall earlier released bytes.
 
 For the explicit negative review, make an isolated copy of the route
 fixture and remove `membershipRule` from `asset-read`. A route policy

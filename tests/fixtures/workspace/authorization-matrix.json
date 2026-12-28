@@ -1196,15 +1196,126 @@
       "status": "Not run"
     },
     {
-      "after": "restored authority new epoch; all prior session tokens invalid",
+      "after": {
+        "freshHistoricalCredentialLogin": "denied",
+        "oldSessionAdmission": "denied",
+        "promotion": "not authorized",
+        "protectedReadiness": "held",
+        "sourceAndPreviousAuthority": "unchanged; isolated candidate not active",
+        "staleWorkspaceAccess": "denied"
+      },
+      "case": "restore-stale-credential-or-membership",
+      "expected": "Hold protection/readiness; no promotion while reliable current authorization cannot be established",
+      "note": "",
+      "prior": {
+        "latestKnownFacts": "later disable and membership revocation occurred",
+        "previousVerifiedAuthority": "protected",
+        "sourceBackup": "preserved"
+      },
+      "request": {
+        "attempts": [
+          "old token",
+          "fresh login using restored historical credential",
+          "read workspace-a with stale historical membership"
+        ],
+        "candidate": "old backup includes active actor-a, credential revision1 and owner membership; revocation/disable and credential revision2 happened after backup",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "unavailable or cannot establish completeness"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshHistoricalCredentialLogin": "denied",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "restoredAuthorization": "current disable/revocation and credential authority preserved; new epoch",
+        "staleWorkspaceAccess": "denied"
+      },
+      "case": "restore-stale-policy-reconciled",
+      "expected": "candidate may be promoted only after complete current policy reconciliation and other verification; no old access resurrects",
+      "note": "",
+      "prior": {
+        "currentAuthorityPolicy": "revoked actor-a membership and historical credential",
+        "sourceBackup": "preserved"
+      },
+      "request": {
+        "candidate": "old backup content plus stale credential revision1 and membership",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "latest independently verified current policy: actor-a disabled, credential revision2, owner membership revoked"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshCurrentCredentialLogin": "eligible using current verified credential only",
+        "freshHistoricalCredentialLogin": "denied",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "workspaceAccess": "only independently established current membership"
+      },
+      "case": "restore-rotated-credential-only",
+      "expected": "reconcile newer protected credential authority before promotion; old verifier is not valid even though membership remains",
+      "note": "",
+      "prior": {
+        "backupCredential": "revision1",
+        "currentCredential": "revision2",
+        "currentMembership": "workspace-a owner"
+      },
+      "request": {
+        "candidate": "older content backup with actor-a active and historical credential revision1",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "actor-a still eligible; credential revision2 and membership independently current"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshCurrentCredentialLogin": "eligible only under current verified actor policy",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "workspaceAListReadWriteAssetReceipt": "denied/unavailable; no historical membership resurrection"
+      },
+      "case": "restore-membership-only-revoked",
+      "expected": "reconcile current membership before promotion; actor identity may still authenticate but cannot acquire revoked workspace access",
+      "note": "",
+      "prior": {
+        "actorStatus": "active",
+        "oldMembership": "revoked"
+      },
+      "request": {
+        "candidate": "older content backup with active actor-a and historical workspace-a owner grant",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "actor-a remains active with current credential but workspace-a owner membership was revoked after backup"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshLogin": "current active credential and current scope only",
+        "restoredAuthority": "new epoch; all prior session tokens invalid",
+        "staleGrantResurrection": false
+      },
       "case": "restore-verified-new-epoch",
-      "expected": "promote validated authority only; invalidate old sessions before readiness",
+      "expected": "promote validated content and reconciled current policy only; invalidate old sessions before readiness",
       "note": "",
       "prior": "prior instance epoch1",
       "request": {
-        "candidate": "verified scope/closure/membership and explicit promote",
+        "candidate": "verified scope/closure and explicit promote",
         "interface": "trusted local administrative action",
-        "operator": "operator-local"
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "latest credential, disabled-account and membership/grant state verified and reconciled"
       },
       "route": "backup-restore",
       "status": "Not run"
@@ -1242,6 +1353,10 @@
     "expected": "Hold; mandatory resource route lacks authoritative current membership rule, no security or release claim.",
     "modify": "Delete membershipRule from asset-read route in a separate copy; do not alter or accept the pinned original.",
     "status": "Not run"
+  },
+  "provenance": {
+    "origin": "Original synthetic design data authored for the authorized Solace decision review; no real user records, credential material, private backups or external datasets.",
+    "useBoundary": "Proposed repository design fixture only; not a runtime result, live credential, test against a deployed service or authorization to access real data."
   },
   "routeClasses": [
     {
@@ -1444,14 +1559,14 @@
     },
     {
       "authorizationInput": "local operator control; instance administration only; explicit recovery scope and validated backup",
-      "denial": "failed candidate leaves previous verified state protected and readiness held",
-      "durabilityRequirement": "verified restore/promotion then readiness; no resurrected tokens or inferred content ack",
+      "denial": "failed closure or unreliable current policy leaves previous verified state and source protected; protected access/readiness held",
+      "durabilityRequirement": "verified restore plus current policy reconciliation before promotion/readiness; no old or fresh stale-credential session admission or inferred content ack",
       "id": "backup-restore",
       "membershipRule": "not-applicable-local-control",
       "nonGoals": "live overwrite by web request or automatic downgrade/account recovery",
       "plane": "operator-local",
       "proposedEndpoint": "local operator isolated restore/promote command",
-      "resourceScope": "isolated restore, verify exact snapshot/asset closure and identity/membership; promote reviewed candidate; new session epoch"
+      "resourceScope": "isolated restore, verify exact snapshot/asset closure and reconcile independently reliable current credential/principal/membership policy; promote reviewed candidate only with current policy; new session epoch"
     }
   ],
   "scope": "Synthetic SERVER-001 design walkthrough; no server/auth/security/runtime observations. Each case starts independently from baseline unless explicit stated setup."
