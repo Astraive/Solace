@@ -7,4 +7,4 @@ if [ "$#" -ne 1 ] || [ -z "$1" ]; then
 fi
 
 root=$(git rev-parse --show-toplevel)
-exec "$root/.githooks/run-python" "$root/scripts/check-conventions.py" --message-file "$1"
+exec "$root/.githooks/run-python" "$root/scripts/check-conventions.py" --message-file "$1" --check-author

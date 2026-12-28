@@ -117,14 +117,87 @@ class HookTests(unittest.TestCase):
                 self.assertIn("TICKET-ID", self.commit(title, expected=1))
         self.commit("fix(sdk): preserve selection [SDK-042]")
 
-    def test_commit_rejects_coauthor_trailer_but_keeps_the_author(self):
+    def test_human_primary_accepts_ai_and_human_coauthors(self):
         self.install()
         self.write("README.md", "# Authored change\n")
-        self.assertIn("Co-authored-by", self.commit(
-            "docs(sdk): describe selection", "-m",
-            "Co-AuThOrEd-By: Someone Else <other@example.invalid>", expected=1,
-        ))
+        self.commit(
+            "docs(sdk): describe selection",
+            "-m", "Describe the implementation.",
+            "-m", "Co-authored-by: Claude <noreply@anthropic.com>\n"
+                  "Co-AuThOrEd-By: Someone Else <other@example.invalid>",
+        )
+        self.assertEqual(self.git("log", "-1", "--format=%an").strip(), "Example Contributor")
+        message = self.git("log", "-1", "--format=%B")
+        self.assertIn("Co-authored-by: Claude <noreply@anthropic.com>", message)
+        self.assertIn("Co-AuThOrEd-By: Someone Else <other@example.invalid>", message)
+
+    def test_malformed_coauthor_is_rejected_without_rewriting_message(self):
+        self.install()
+        self.write("README.md", "# Authored change\n")
+        for trailer in (
+            "Co-authored-by: Claude",
+            "Co-authored-by: <noreply@anthropic.com>",
+            "Co-authored-by: Claude <invalid>",
+        ):
+            with self.subTest(trailer=trailer):
+                self.assertIn("Co-authored-by", self.commit(
+                    "docs(sdk): describe selection", "-m", trailer, expected=1,
+                ))
         self.commit("docs(sdk): describe selection [usage notes]")
+
+    def test_known_ai_primary_from_config_is_rejected(self):
+        self.install()
+        self.write("README.md", "# Authorship check\n")
+        for name in (
+            "Claude", "Claude Code", "Codex", "OpenAI Codex", "Grok",
+            "GitHub Copilot", "ChatGPT", "Gemini CLI",
+        ):
+            with self.subTest(name=name):
+                self.git("config", "--local", "user.name", name)
+                self.assertIn("AI primary author", self.commit(expected=1))
+        self.git("config", "--local", "user.name", "Example Contributor")
+        self.commit()
+
+    def test_explicit_author_checks_known_names_and_agent_email_not_config(self):
+        self.install()
+        self.write("README.md", "# Authorship check\n")
+        for author in (
+            "CoDiX <noreply@anthropic.com>",
+            "Claude Code <claude@example.invalid>",
+            "Example Contributor <4242+chatgpt-codex-connector[bot]@users.noreply.github.com>",
+            "Grok <grok@example.invalid>",
+        ):
+            with self.subTest(author=author):
+                self.assertIn("AI primary author", self.commit(
+                    "docs(sdk): update documentation", f"--author={author}", expected=1,
+                ))
+        self.commit(
+            "docs(sdk): update documentation",
+            "--author=Alice Claude <alice@openai.com>",
+        )
+        self.assertEqual(self.git("log", "-1", "--format=%an").strip(), "Alice Claude")
+
+    def test_author_environment_is_used_and_not_mutated(self):
+        self.install()
+        self.write("README.md", "# Authorship check\n")
+        self.env.update(GIT_AUTHOR_NAME="Codex", GIT_AUTHOR_EMAIL="codex@example.invalid")
+        self.assertIn("AI primary author", self.commit(expected=1))
+        self.assertEqual(self.git("config", "--local", "--get", "user.name").strip(), "Example Contributor")
+        self.env.update(GIT_AUTHOR_NAME="Human Example", GIT_AUTHOR_EMAIL="human@example.invalid")
+        self.commit()
+        self.assertEqual(self.git("log", "-1", "--format=%an").strip(), "Human Example")
+
+    def test_amend_uses_retained_actual_author_and_allows_human_reset(self):
+        self.write("README.md", "# Historical fixture\n")
+        self.git(
+            "commit", "-m", "fixture before opt-in",
+            "--author=Claude <noreply@anthropic.com>",
+        )
+        self.install()
+        self.assertIn("AI primary author", self.commit(
+            "docs(sdk): amend historical fixture", "--amend", expected=1,
+        ))
+        self.commit("docs(sdk): amend historical fixture", "--amend", "--reset-author")
         self.assertEqual(self.git("log", "-1", "--format=%an").strip(), "Example Contributor")
 
     def test_json_is_read_from_index_not_the_worktree(self):
