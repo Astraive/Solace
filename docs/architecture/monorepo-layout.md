@@ -51,6 +51,9 @@ Solace/
 
 ## Boundaries
 
+For the direct dependency allowlist, edit walkthroughs, and pinning policy,
+see the [workspace boundaries decision](decisions/workspace-boundaries.md).
+
 - The Rust core owns document semantics. The codec and platform bindings
   depend on it; it does not depend on UI, networking, storage, or app code.
 - The SDK exposes the editing contract to consumers. DOM, React, and mobile
