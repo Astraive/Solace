@@ -13,7 +13,7 @@ Use this guide before reporting a result for Solace. The [product vision](../pro
 - Run `git status --short`, `git diff --check`, and `git diff --cached --check`. Compare the changed paths with the declared scope. Verify case-sensitive links and code examples against the delivered tree.
 - Run the repository's checks for the affected files. The [hook guide](../../.githooks/README.md) documents optional local installation and how to run the checks manually. Do not change global Git configuration.
 - Once the Bun workspace exists, use its documented frozen-lockfile installation and scripts. See the [monorepo plan](../architecture/monorepo-layout.md#bun-first-tooling).
-- For product changes, list checks by layer: Rust, WASM, TypeScript, browser, actual mobile device, storage, and self-hosting as applicable. Name the tool and platform and classify each as passed, failed, not run, or inapplicable with a reason.
+- For product changes, list checks by layer: Rust, WASM, TypeScript, browser, actual mobile device, storage, and self-hosting as applicable. Name the tool and platform and classify each as passed, failed, not run, or inapplicable with a reason. Use the [toolchain and target inventory](toolchain-matrix.md) to record separate build-tool and actual runtime identities.
 - For performance work, supply the exact workload and identity required by the [benchmarking guide](benchmarking.md). Verify editing correctness before interpreting a speed result.
 - Keep the status of planned work explicit. A code review or a successful build does not prove a screen reader, mobile keyboard, offline restore, or deployed workspace works.
 
