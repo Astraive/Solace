@@ -1,4 +1,4 @@
-//! Checked insertion and deletion in a provisional schema-bound structural stage.
+//! Checked insertion, deletion and movement in a provisional schema-bound structural stage.
 //!
 //! The immutable admitted base retains its exact rules, document identity
 //! and revision. This stage owns an indexed draft, with no access from the
@@ -15,6 +15,7 @@
 use crate::{
     Revision,
     block_deletion::{DeletionError, DeletionReceipt, DeletionTarget},
+    block_moves::{MoveError, MoveReceipt, MoveTarget},
     block_schema::{PropertyLimit, SchemaBoundSnapshot, SchemaError},
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, StoreError},
@@ -387,5 +388,43 @@ impl StructuralStage {
             .replace_leaf_and_insert_sibling(target, parent, second_index, first, second)?;
         self.totals = totals;
         Ok(outcome)
+    }
+
+    /// Move one existing live subtree within this exact schema-bound stage.
+    /// Root and group placement use the accepted known-schema grammar;
+    /// source and destination properties retain their exact bound rules.
+    /// No changed text, IDs, logical resource totals or admitted base revision.
+    pub fn move_block(
+        &mut self,
+        target: MoveTarget,
+        destination: Parent,
+        index: usize,
+    ) -> Result<MoveReceipt, MoveError> {
+        let id = match target {
+            MoveTarget::Root => return Err(MoveError::RootTarget),
+            MoveTarget::Block(id) => id,
+        };
+        let block = self.store.lookup(&id)?;
+        self.base.bound_schema().validate_known_block(block)?;
+        if let Parent::Block(destination_id) = &destination {
+            let destination_block = self.store.lookup(destination_id)?;
+            self.base
+                .bound_schema()
+                .validate_known_block(destination_block)?;
+        }
+
+        let placement = self.store.move_subtree_checked(&id, destination, index)?;
+        // The subtree records and all per-record resource charges are
+        // unchanged; do not remove/recount descendants or change totals.
+        Ok(MoveReceipt {
+            document_id: self.document_id().clone(),
+            base_revision: self.base_revision(),
+            block_id: id,
+            source_parent: placement.source_parent,
+            source_index: placement.source_index,
+            destination_parent: placement.destination_parent,
+            destination_index: placement.destination_index,
+            changed: placement.changed,
+        })
     }
 }
