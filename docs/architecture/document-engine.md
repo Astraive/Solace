@@ -30,4 +30,4 @@ Settle the offset contract before exposing public APIs: Rust UTF-8 storage, brow
 - Failed multi-operation batches with unchanged state and independently checked invariants.
 - Native/WASM parity for the same fixtures, plus a documented serialization round trip.
 - Bounded malformed-input and stress suites for deep and wide documents.
-- Engine versus boundary versus visible input measurements when a reproducible benchmark harness exists. A passing engine test does not certify the UI.
+- Engine versus boundary versus visible input measurements using the [benchmark guide](../guides/benchmarking.md) when a reproducible harness exists. A passing engine test does not certify the UI.
