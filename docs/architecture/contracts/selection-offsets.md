@@ -177,6 +177,14 @@ after-affinity anchor moves to valid byte 3 (unit 2), without an
 adjustment. The two outcomes are intentional affinities, not input
 clamping.
 
+For an independent cross-block range, assume root order `[L, R]` at
+revision 1, with text `ab` in L and `cd` in R. The anchor is L byte 1
+and focus is R byte 1. The normalized interval starts at L1 and ends
+at R1, forward. A committed move placing R before L advances to
+revision 2. The anchor remains L1 and focus remains R1 with the same
+affinities, while the normalized interval now starts at R1 and ends at
+L1, backward. The endpoint roles did not swap.
+
 ### Negative controls
 
 | Caller input or invalid mapping | Required failure |
@@ -185,7 +193,7 @@ clamping.
 | Same fixture, UTF-16 unit 4 | Between the surrogate units of U+1F469; not a scalar boundary. |
 | Same fixture, UTF-8 byte 2 | Between e and U+0301; valid scalar boundary but not a grapheme boundary. |
 | Same fixture, UTF-16 unit 5 | Between U+1F469 and ZWJ; valid scalar boundary but not a grapheme boundary. |
-| Same fixture, byte 21, negative offset, or mismatched unit | Explicit coordinate failure; do not clamp to start/end or assume a unit. |
+| Same fixture, byte 21, negative offset, or missing/unknown unit tag | Explicit coordinate failure; do not clamp to start/end or assume a unit. |
 | A revision-7 anchor supplied directly to revision 8 | Explicit stale-anchor failure before edit/selection resolution, even if the offset remains legal. |
 | Anchor referencing a deleted block, unrelated document, or non-text block | Explicit identity/target failure; do not resolve an equally numbered surviving block or a sibling. |
 
