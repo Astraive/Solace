@@ -18,6 +18,8 @@ struct BlockCopies {
 struct Trace {
     stage: BlockCopies,
     emitter: BlockCopies,
+    history_capture: BlockCopies,
+    history_replay: BlockCopies,
     other: BlockCopies,
     stage_models: usize,
     stage_root_refs: usize,
@@ -54,6 +56,8 @@ pub(crate) fn block_cloned(block: &Block) {
         let copies = match phase {
             Some(TracePhase::Stage) => &mut trace.stage,
             Some(TracePhase::Emitter) => &mut trace.emitter,
+            Some(TracePhase::HistoryCapture) => &mut trace.history_capture,
+            Some(TracePhase::HistoryReplay) => &mut trace.history_replay,
             None => &mut trace.other,
         };
         copies.records += 1;
@@ -239,14 +243,20 @@ fn actual_qa006_matched_one_block_compact_payload_and_copy_witness() {
             assert_eq!(after.model().parent_of(after_block.id()), Ok(&Parent::Root));
         }
         // Clone-hook counts reflect actual copy calls (stage grows with n),
-        // not a claimed zero-copy engine. Emitter/other deep Block copies
-        // measured independently and zero for this one local text splice.
+        // not a claimed zero-copy engine. Emitter copies stay zero for
+        // this local splice; actual history captures one touched before
+        // image plus after image independently (26 + 27 exact bytes).
+        // No hidden other copies or replay work occur on this ordinary edit.
         assert_eq!(trace.stage_models, 1);
         assert_eq!(trace.stage_root_refs, n);
         assert_eq!(trace.stage.records, n);
         assert_eq!(trace.stage.text_bytes, n * 26);
         assert_eq!(trace.stage.mark_runs, 0);
         assert_eq!(trace.emitter.records, 0);
+        assert_eq!(trace.history_capture.records, 2);
+        assert_eq!(trace.history_capture.text_bytes, 53);
+        assert_eq!(trace.history_capture.mark_runs, 0);
+        assert_eq!(trace.history_replay.records, 0);
         assert_eq!(trace.other.records, 0);
         assert_eq!(trace.join_owned_text_bytes, 0);
         assert_eq!(trace.emitted_records, 1);
@@ -260,12 +270,15 @@ fn actual_qa006_matched_one_block_compact_payload_and_copy_witness() {
             event.handoff_charge().unwrap(),
         ));
         eprintln!(
-            "actual {n}-block copy witness: staged model copies={} blocks={} root refs={} staged text bytes={} emitter blocks={} other blocks={} emitted records={} inserted UTF-8 bytes={}",
+            "actual {n}-block copy witness: staged model copies={} blocks={} root refs={} staged text bytes={} emitter blocks={} history capture blocks={} history capture text bytes={} history replay blocks={} other blocks={} emitted records={} inserted UTF-8 bytes={}",
             trace.stage_models,
             trace.stage.records,
             trace.stage_root_refs,
             trace.stage.text_bytes,
             trace.emitter.records,
+            trace.history_capture.records,
+            trace.history_capture.text_bytes,
+            trace.history_replay.records,
             trace.other.records,
             trace.emitted_records,
             trace.emitted_supplied_text_bytes

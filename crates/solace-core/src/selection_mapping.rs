@@ -64,6 +64,9 @@ pub enum UnresolvedReason {
     DeletedBlock,
     DeletedAncestor,
     SpecializedMappingUnavailable,
+    /// A captured history endpoint could not be revalidated in its
+    /// corresponding restored semantic state. Never synthesize a fallback.
+    HistoryRestoreUnavailable,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -695,6 +698,10 @@ impl PendingSelection {
         }
     }
 
+    pub(crate) fn source_mapping(&self) -> &SelectionMapping {
+        self.source.mapping()
+    }
+
     pub(crate) fn no_change(self) -> SelectionProjection {
         self.source
     }
@@ -774,4 +781,89 @@ impl PendingSelection {
         };
         Ok(SelectionProjection { context, mapping })
     }
+}
+
+/// Resolve captured local history selection against an actual admitted
+/// restored successor. Ordinary caller requests remain context-checked;
+/// historical stamps themselves are never reissued as current anchors.
+/// Selection restoration failure is explicit unresolved, not an invented
+/// caret or a failed document replay masked by a fallback.
+pub(crate) fn restore_history_selection(
+    recorded: &SelectionMapping,
+    snapshot: &SchemaBoundSnapshot,
+    context: TransactionContext,
+) -> Result<SelectionProjection, TransactionError> {
+    if &context.document_id != snapshot.model().document_id()
+        || context.base_revision != snapshot.revision()
+        || &context.schema_identity != snapshot.schema_identity()
+        || context.validation_profile != snapshot.validation_profile()
+    {
+        return Err(internal(None));
+    }
+    let unresolved = |roles: &[EndpointRole]| {
+        SelectionMapping::Unresolved(UnresolvedSelection {
+            affected: roles
+                .iter()
+                .map(|role| UnresolvedEndpoint {
+                    role: *role,
+                    reason: UnresolvedReason::HistoryRestoreUnavailable,
+                })
+                .collect(),
+            surviving: None,
+        })
+    };
+    let mapping = match recorded {
+        SelectionMapping::Unrequested => SelectionMapping::Unrequested,
+        SelectionMapping::MappedCaret(caret) => {
+            match resolve_source(
+                snapshot,
+                &context,
+                |_| false,
+                SelectionRequest::Caret(caret.request(&context)),
+            ) {
+                Ok(projection) => projection.mapping,
+                Err(TransactionError::Rejected(_)) => unresolved(&[EndpointRole::Caret]),
+                Err(error) => return Err(error),
+            }
+        }
+        SelectionMapping::MappedRange(range) => {
+            match resolve_source(
+                snapshot,
+                &context,
+                |_| false,
+                SelectionRequest::Range {
+                    anchor: range.anchor.request(&context),
+                    focus: range.focus.request(&context),
+                },
+            ) {
+                Ok(projection) if matches!(&projection.mapping, SelectionMapping::MappedRange(restored) if restored.direction()==range.direction()) => {
+                    projection.mapping
+                }
+                Ok(_) | Err(TransactionError::Rejected(_)) => {
+                    unresolved(&[EndpointRole::Anchor, EndpointRole::Focus])
+                }
+                Err(error) => return Err(error),
+            }
+        }
+        SelectionMapping::Unresolved(unknown) => {
+            let surviving = match unknown.surviving() {
+                Some((role, endpoint)) => match resolve_anchor(
+                    snapshot.model(),
+                    &context,
+                    &|_| false,
+                    endpoint.request(&context),
+                ) {
+                    Ok(endpoint) => Some((role, endpoint)),
+                    Err(TransactionError::Rejected(_)) => None,
+                    Err(error) => return Err(error),
+                },
+                None => None,
+            };
+            SelectionMapping::Unresolved(UnresolvedSelection {
+                affected: unknown.affected.clone(),
+                surviving,
+            })
+        }
+    };
+    Ok(SelectionProjection { context, mapping })
 }
