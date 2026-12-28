@@ -9,16 +9,18 @@
 //! subtree/attachment, slot repairs and checked accounting. Neither edit
 //! copies the whole document or publishes; the later transaction engine
 //! owns the final staging strategy. IDs removed within this draft cannot
-//! be recycled by ordinary insertion. Persisted lineage history/identity
+//! be recycled by ordinary insertion or splitting. Persisted lineage history/identity
 //! allocation, including intentional restore, remains a separate concern.
 
 use crate::{
     Revision,
     block_deletion::{DeletionError, DeletionReceipt, DeletionTarget},
     block_schema::{PropertyLimit, SchemaBoundSnapshot, SchemaError},
+    block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, StoreError},
     model::{
-        Block, BlockId, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES, ModelError,
+        Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
+        ModelError,
     },
     tree_validation::{MAX_BLOCK_COUNT, MAX_TREE_DEPTH},
 };
@@ -92,8 +94,9 @@ impl Totals {
 /// A provisional structural stage, initialized only from an admitted bound
 /// snapshot. It keeps the original snapshot alive and exposes read-only
 /// observations of the draft; there is no unrestricted mutable store or
-/// schema rebind, existing-ID replacement, move or commit API. Insertion
-/// and deletion remain private staged operations, not history publication.
+/// schema rebind, unrestricted existing-ID replacement, move or commit API.
+/// Insertion, deletion and splitting remain staged operations, not history
+/// publication.
 pub struct StructuralStage {
     base: Arc<SchemaBoundSnapshot>,
     store: BlockStore,
@@ -292,5 +295,97 @@ impl StructuralStage {
             self.base.revision(),
             removed,
         ))
+    }
+
+    /// Split one live known text block at its exact canonical byte boundary.
+    /// Retain the original ID and properties for the first part, and give the
+    /// second an unseen explicit ID immediately after it under the same
+    /// parent. The requested second type must equal the original type; keyboard
+    /// policy and implicit type conversion are not part of this primitive.
+    ///
+    /// This works only on the admitted known-model stage. A future sidecar-
+    /// carrying import path must establish its opaque preservation obligations
+    /// separately and refuse unsafe split/reidentity. All ordinary typed
+    /// failures occur before either structural or text mutation. The base
+    /// snapshot and revision remain unchanged; no whole-document clone per
+    /// split, history, cursor or transaction publication.
+    pub fn split_text_block(
+        &mut self,
+        target: &BlockId,
+        split_byte: i64,
+        new_id: BlockId,
+        second_type: BlockType,
+    ) -> Result<SplitOutcome, SplitError> {
+        if self.is_retired_id(target) {
+            return Err(SplitError::DeletedBlock);
+        }
+        let source = self.store.lookup(target).map_err(StoreError::Lookup)?;
+        let original = source.rich_text().ok_or(SplitError::NonTextTarget)?;
+        if second_type != source.block_type() {
+            return Err(SplitError::IncompatibleSiblingType);
+        }
+        let schema = self.base.bound_schema();
+        let old_property_bytes = schema.validate_known_block(source)?;
+        // Use the same private draft freshness rule as ordinary insertion.
+        // A deleted ID is still unavailable for a different block in this
+        // draft even though it no longer has an indexed live slot.
+        self.check_fresh_id(&new_id)?;
+        // Use current exact immediate parentage, never a base snapshot row or
+        // index guessed by the host. Search only this bounded sibling list.
+        let parent = self
+            .store
+            .parent_of(target)
+            .map_err(StoreError::Lookup)?
+            .clone();
+        let siblings = self
+            .store
+            .ordered_children(&parent)
+            .map_err(StoreError::Lookup)?;
+        let mut positions = siblings.iter().enumerate().filter(|(_, id)| *id == target);
+        let (index, _) = positions.next().ok_or(StoreError::InconsistentIndex)?;
+        if positions.next().is_some() {
+            return Err(StoreError::InconsistentIndex.into());
+        }
+        let second_index = index.checked_add(1).ok_or(StoreError::InvalidChildIndex)?;
+
+        let checked = CheckedSplit::new(original, split_byte)?;
+        let canonical = checked.canonical_byte()?;
+        let original_bytes = original.text().len();
+        self.check_insert_depth(&parent)?;
+        // One new property record, one new live block, zero net new text
+        // bytes. Validate count and property totals before expanding candidates.
+        let totals = self.totals.with_record(0, old_property_bytes)?;
+        let (first_text, second_text) = checked.into_parts()?;
+        let first_bytes = first_text.text().len();
+        let second_bytes = second_text.text().len();
+        if first_bytes > MAX_BLOCK_TEXT_BYTES || second_bytes > MAX_BLOCK_TEXT_BYTES {
+            return Err(ModelError::BlockTextBytesExceeded.into());
+        }
+        if first_bytes.checked_add(second_bytes) != Some(original_bytes) {
+            return Err(SplitError::ComputedOffsetInvalid);
+        }
+        let (first, second) = split_known_block(source, new_id.clone(), first_text, second_text)?;
+        // The actual candidates must still satisfy the exact retained rules.
+        // Same-type split preserves first properties and duplicates the same
+        // charge for the new second. A different charge may not slip through
+        // a preflight based on the old valid shape.
+        if schema.validate_known_block(&first)? != old_property_bytes
+            || schema.validate_known_block(&second)? != old_property_bytes
+        {
+            return Err(SchemaError::InvalidProperty.into());
+        }
+        self.store
+            .preflight_insertion(&parent, second_index, &second)?;
+        let outcome = SplitOutcome::new(
+            target.clone(),
+            new_id,
+            parent.clone(),
+            second_index,
+            canonical,
+        );
+        self.store
+            .replace_leaf_and_insert_sibling(target, parent, second_index, first, second)?;
+        self.totals = totals;
+        Ok(outcome)
     }
 }
