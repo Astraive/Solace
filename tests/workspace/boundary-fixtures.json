@@ -1,0 +1,652 @@
+{
+  "cases": [
+    {
+      "edges": [],
+      "expectedViolations": [],
+      "id": "initial-one-real-core",
+      "members": [
+        "crates/solace-core"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-codec",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-wasm",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-wasm",
+          "target": "crates/solace-codec"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/dom",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/react",
+          "target": "packages/dom"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/extensions",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/editor",
+          "target": "packages/react"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/editor",
+          "target": "packages/extensions"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/editor",
+          "target": "packages/ui"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/editor",
+          "target": "packages/icons"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "packages/editor"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "packages/ui"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "packages/icons"
+        },
+        {
+          "kind": "artifact",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "crates/solace-wasm"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/playground",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/playground",
+          "target": "packages/dom"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/playground",
+          "target": "packages/react"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/playground",
+          "target": "packages/editor"
+        },
+        {
+          "kind": "artifact",
+          "origin": "synthetic declaration",
+          "source": "apps/playground",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "expectedViolations": [],
+      "id": "independent-browser-host",
+      "members": [
+        "crates/solace-core",
+        "crates/solace-codec",
+        "crates/solace-wasm",
+        "packages/sdk",
+        "packages/dom",
+        "packages/react",
+        "packages/editor",
+        "packages/extensions",
+        "packages/ui",
+        "packages/icons",
+        "apps/web",
+        "apps/playground"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-codec",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-native",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-native",
+          "target": "crates/solace-codec"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/mobile",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/mobile",
+          "target": "packages/mobile"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/mobile",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "artifact",
+          "origin": "synthetic declaration",
+          "source": "apps/mobile",
+          "target": "crates/solace-native"
+        }
+      ],
+      "expectedViolations": [],
+      "id": "independent-native-host",
+      "members": [
+        "crates/solace-core",
+        "crates/solace-codec",
+        "crates/solace-native",
+        "packages/sdk",
+        "packages/mobile",
+        "apps/mobile"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/desktop",
+          "target": "packages/editor"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/desktop",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/desktop",
+          "target": "packages/ui"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/desktop",
+          "target": "packages/icons"
+        },
+        {
+          "kind": "artifact",
+          "origin": "synthetic declaration",
+          "source": "apps/desktop",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "expectedViolations": [],
+      "id": "independent-desktop-host",
+      "members": [
+        "crates/solace-core",
+        "crates/solace-codec",
+        "crates/solace-wasm",
+        "packages/sdk",
+        "packages/editor",
+        "packages/ui",
+        "packages/icons",
+        "apps/desktop"
+      ]
+    },
+    {
+      "edges": [],
+      "expectedViolations": [],
+      "id": "mcp-optional-injected-port",
+      "members": [
+        "packages/mcp",
+        "crates/solace-core",
+        "packages/sdk",
+        "crates/solace-server"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-server",
+          "target": "crates/solace-storage"
+        },
+        {
+          "kind": "production",
+          "optional": true,
+          "origin": "synthetic declaration",
+          "source": "crates/solace-server",
+          "target": "crates/solace-sync"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-storage",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-storage",
+          "target": "crates/solace-codec"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-sync",
+          "target": "crates/solace-core"
+        },
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-sync",
+          "target": "crates/solace-codec"
+        }
+      ],
+      "expectedViolations": [],
+      "id": "service-optional-sync",
+      "members": [
+        "crates/solace-server",
+        "crates/solace-storage",
+        "crates/solace-sync",
+        "crates/solace-core",
+        "crates/solace-codec"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "dev",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "packages/test-kit"
+        },
+        {
+          "kind": "dev",
+          "origin": "synthetic declaration",
+          "source": ".",
+          "target": "packages/test-kit"
+        }
+      ],
+      "expectedViolations": [],
+      "id": "test-kit-dev-only",
+      "members": [
+        "packages/sdk",
+        "packages/test-kit"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "crates/solace-core",
+          "target": "crates/solace-server"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "crates/solace-core",
+          "target": "crates/solace-server"
+        }
+      ],
+      "id": "core-to-server",
+      "members": [
+        "crates/solace-core",
+        "crates/solace-server"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "apps/web"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "packages/sdk",
+          "target": "apps/web"
+        }
+      ],
+      "id": "sdk-to-workspace",
+      "members": [
+        "packages/sdk",
+        "apps/web"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/editor",
+          "target": "apps/web"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "packages/editor",
+          "target": "apps/web"
+        }
+      ],
+      "id": "editor-to-workspace",
+      "members": [
+        "packages/editor",
+        "apps/web"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "peerDependencies.fixture-kit",
+          "source": "packages/sdk",
+          "target": "packages/test-kit"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "production-test-kit",
+          "source": "packages/sdk",
+          "target": "packages/test-kit"
+        }
+      ],
+      "id": "runtime-test-kit",
+      "members": [
+        "packages/sdk",
+        "packages/test-kit"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": ".",
+          "target": "packages/test-kit"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "production-test-kit",
+          "source": ".",
+          "target": "packages/test-kit"
+        }
+      ],
+      "id": "root-runtime-test-kit",
+      "members": [
+        "packages/test-kit"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/mcp",
+          "target": "packages/sdk"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "packages/mcp",
+          "target": "packages/sdk"
+        }
+      ],
+      "id": "mcp-to-sdk",
+      "members": [
+        "packages/mcp",
+        "packages/sdk"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "packages/mcp"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "packages/sdk",
+          "target": "packages/mcp"
+        }
+      ],
+      "id": "sdk-to-mcp",
+      "members": [
+        "packages/sdk",
+        "packages/mcp"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "artifact",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-artifact",
+          "source": "packages/sdk",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "id": "sdk-hardwired-wasm",
+      "members": [
+        "packages/sdk",
+        "crates/solace-wasm"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "apps/web",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "apps/web",
+          "target": "crates/solace-wasm"
+        }
+      ],
+      "id": "host-artifact-as-source",
+      "members": [
+        "apps/web",
+        "crates/solace-wasm"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "optional": false,
+          "origin": "synthetic declaration",
+          "source": "crates/solace-server",
+          "target": "crates/solace-sync"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "optional-required",
+          "source": "crates/solace-server",
+          "target": "crates/solace-sync"
+        }
+      ],
+      "id": "required-sync-edge",
+      "members": [
+        "crates/solace-server",
+        "crates/solace-sync"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "optional": true,
+          "origin": "target.cfg(unix).dependencies.alias",
+          "source": "crates/solace-core",
+          "target": "crates/solace-server"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "crates/solace-core",
+          "target": "crates/solace-server"
+        }
+      ],
+      "id": "hidden-optional-core-to-server",
+      "members": [
+        "crates/solace-core",
+        "crates/solace-server"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/dom",
+          "target": "packages/sdk"
+        },
+        {
+          "kind": "dev",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "packages/dom"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "forbidden-edge",
+          "source": "packages/sdk",
+          "target": "packages/dom"
+        },
+        {
+          "code": "cycle",
+          "source": "",
+          "target": ""
+        }
+      ],
+      "id": "hidden-dev-reverse-cycle",
+      "members": [
+        "packages/sdk",
+        "packages/dom"
+      ]
+    },
+    {
+      "edges": [
+        {
+          "kind": "production",
+          "origin": "synthetic declaration",
+          "source": "packages/sdk",
+          "target": "packages/dom"
+        }
+      ],
+      "expectedViolations": [
+        {
+          "code": "missing-member",
+          "source": "packages/sdk",
+          "target": "packages/dom"
+        }
+      ],
+      "id": "unknown-planned-member-reference",
+      "members": [
+        "packages/sdk"
+      ]
+    },
+    {
+      "edges": [],
+      "expectedViolations": [
+        {
+          "code": "unknown-member",
+          "source": "packages/unknown",
+          "target": ""
+        }
+      ],
+      "id": "unapproved-member",
+      "members": [
+        "crates/solace-core",
+        "packages/unknown"
+      ]
+    }
+  ],
+  "fixtureId": "workspace-boundary-graph-v1",
+  "revision": 1,
+  "scope": "Original synthetic graph-only test cases; not actual Solace runtime or implementation. Each resets state. Expected violations name canonical member paths. Source graph FND-001 + MCP-001 additive amendment."
+}
