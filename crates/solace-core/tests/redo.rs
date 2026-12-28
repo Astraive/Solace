@@ -337,7 +337,73 @@ fn expected_doc_h(snapshot: &SchemaBoundSnapshot, text: &str, moved: bool) {
         Some(&plain("keep"))
     );
 }
+fn literal_text_runs(
+    snapshot: &SchemaBoundSnapshot,
+    id: &str,
+    text: &str,
+    expected: &[(usize, usize, &[Mark])],
+) {
+    let rich = snapshot
+        .model()
+        .lookup(&bid(id))
+        .unwrap()
+        .rich_text()
+        .unwrap();
+    assert_eq!(rich.text(), text);
+    let actual = rich
+        .runs()
+        .iter()
+        .map(|run| {
+            (
+                run.start_byte(),
+                run.end_byte(),
+                run.marks().iter().collect::<Vec<_>>(),
+            )
+        })
+        .collect::<Vec<_>>();
+    let expected = expected
+        .iter()
+        .map(|(start, end, marks)| (*start, *end, marks.to_vec()))
+        .collect::<Vec<_>>();
+    assert_eq!(actual, expected, "literal independent mark runs for {id}");
+}
+fn expected_mixed_before(snapshot: &SchemaBoundSnapshot) {
+    literal_text_runs(
+        snapshot,
+        "P1",
+        "Ae\u{301}👩‍💻Z",
+        &[
+            (1, 4, &[Mark::Bold]),
+            (4, 15, &[Mark::Bold, Mark::Emphasis]),
+            (15, 16, &[Mark::Emphasis]),
+        ],
+    );
+    for (id, text) in [
+        ("P2", "keep"),
+        ("P3", "solar"),
+        ("D1", "gone"),
+        ("H1", "Notes"),
+    ] {
+        literal_text_runs(snapshot, id, text, &[]);
+    }
+}
 fn expected_mixed_after(snapshot: &SchemaBoundSnapshot) {
+    // Compare literal byte endpoints and exact mark sets, not only an
+    // expected RichText constructed with the same product normalizer.
+    literal_text_runs(snapshot, "P1", "Ae\u{301}", &[(1, 4, &[Mark::Bold])]);
+    literal_text_runs(
+        snapshot,
+        "P3",
+        "lunar👩‍💻Z",
+        &[
+            (5, 16, &[Mark::Bold, Mark::Emphasis]),
+            (16, 17, &[Mark::Emphasis]),
+        ],
+    );
+    for (id, text) in [("P4", "X"), ("P2", "keep"), ("H1", "Notes")] {
+        literal_text_runs(snapshot, id, text, &[]);
+    }
+
     assert_eq!(
         snapshot.root_child_ids(),
         &[bid("G1"), bid("G2"), bid("H1")]
@@ -601,6 +667,7 @@ fn stack_counts(s: &TransactionSession, undo: usize, redo: usize, bytes: usize) 
 fn mixed_nine_operation_forward_replays_exact_ids_marks_and_recorded_unresolved_after() {
     let mut s = TransactionSession::new(mixed_doc());
     let base = s.snapshot();
+    expected_mixed_before(&base);
     empty_redo(&mut s);
     let selection = backward_mixed_range(&s.context());
     let result = commit(&mut s, mixed_ops(), selection, HistoryIntent::Command);
@@ -629,6 +696,7 @@ fn mixed_nine_operation_forward_replays_exact_ids_marks_and_recorded_unresolved_
     );
     assert_eq!(fingerprint(&s.snapshot()), fingerprint(&base));
     mixed_before_range(result.selection(), &s.context());
+    expected_mixed_before(&s.snapshot());
     assert_eq!(s.redo_top(), Some(group));
     stack_counts(&s, 0, 1, charge);
     assert!(s.is_retired_id(&bid("P4")));
@@ -671,6 +739,7 @@ fn mixed_nine_operation_forward_replays_exact_ids_marks_and_recorded_unresolved_
         false,
     );
     mixed_before_range(r.selection(), &s.context());
+    expected_mixed_before(&s.snapshot());
     let prior = s.context();
     let r = redo(&mut s);
     assert_replay(
