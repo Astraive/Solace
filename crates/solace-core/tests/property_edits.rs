@@ -333,3 +333,107 @@ fn exact_index_miss_returns_typed_lookup_refusal_without_fallback() {
         source_unchanged(&source);
     }
 }
+
+#[test]
+fn all_approved_levels_preserve_fixed_property_charge_and_independent_proposals() {
+    let source = fixture();
+    // The review-core heading record costs 16 logical bytes for every
+    // accepted integer level. Count empty group/paragraph records too.
+    let schema = SchemaRegistry::new(vec![SchemaDefinition::review_core()])
+        .unwrap()
+        .bind(source.schema_identity(), source.validation_profile())
+        .unwrap();
+    let empty = vec![];
+    let old = vec![("level".into(), PropertyValue::Integer(2))];
+    let adjacent = vec![("level".into(), PropertyValue::Integer(6))];
+    assert_eq!(
+        schema
+            .validate_document_property_total([
+                ("group", &empty),
+                ("heading", &old),
+                ("paragraph", &empty),
+                ("heading", &adjacent),
+            ])
+            .unwrap(),
+        34
+    );
+    // Separate proposals from the same immutable source don't silently
+    // adopt each other or advance a revision.
+    let first = stage_property_edit(
+        &source,
+        &bid("H"),
+        vec![set("level", PropertyValue::Integer(1))],
+    )
+    .ok()
+    .unwrap();
+    for n in 1..=6u8 {
+        let staged = stage_property_edit(
+            &source,
+            &bid("H"),
+            vec![set("level", PropertyValue::Integer(i64::from(n)))],
+        )
+        .ok()
+        .unwrap();
+        let properties = vec![("level".into(), PropertyValue::Integer(i64::from(n)))];
+        assert_eq!(
+            schema
+                .validate_document_property_total([
+                    ("group", &empty),
+                    ("heading", &properties),
+                    ("paragraph", &empty),
+                    ("heading", &adjacent),
+                ])
+                .unwrap(),
+            34
+        );
+        assert_eq!(staged.proposed_block().properties(), level(n));
+        assert_eq!(
+            staged.proposed_block().rich_text(),
+            source.model().lookup(&bid("H")).unwrap().rich_text()
+        );
+        assert_eq!(staged.changed_keys().len(), usize::from(n != 2));
+        assert_eq!(first.proposed_block().properties(), level(1));
+        source_unchanged(&source);
+    }
+}
+
+#[test]
+fn decoded_shape_and_quota_guards_precede_closed_schema_matching() {
+    let source = fixture();
+    // A record has depth one; 31 nested arrays reach depth 32.
+    let nested = |arrays| {
+        (0..arrays).fold(PropertyValue::Null, |value, _| {
+            PropertyValue::Array(vec![value])
+        })
+    };
+    rejected(
+        &source,
+        "H",
+        vec![set("level", nested(31))],
+        SchemaError::InvalidProperty,
+    );
+    rejected(
+        &source,
+        "H",
+        vec![set("level", nested(32))],
+        SchemaError::LimitExceeded(PropertyLimit::PropertyDepth),
+    );
+    rejected(
+        &source,
+        "H",
+        vec![set(
+            "level",
+            PropertyValue::Record(vec![
+                ("x".into(), PropertyValue::Null),
+                ("x".into(), PropertyValue::Null),
+            ]),
+        )],
+        SchemaError::DuplicatePropertyKey,
+    );
+    rejected(
+        &source,
+        "H",
+        vec![set(&"x".repeat(65_536), PropertyValue::Null)],
+        SchemaError::LimitExceeded(PropertyLimit::BlockPropertyBytes),
+    );
+}
