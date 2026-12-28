@@ -840,3 +840,80 @@ fn ordinary_apply_is_local_history_and_stale_undo_preserves_actual_handoff_and_g
     ));
     assert_eq!(text(&s, "P1"), "a");
 }
+
+#[test]
+fn actual_history_replay_requires_resnapshot_directly_and_through_real_pending_receipt() {
+    use solace_core::change_sets::{ChangeContinuityError, ChangeSetUnavailable};
+    let mut s = simple();
+    let initial = s.context();
+    let changed = s
+        .apply(TransactionBatch {
+            context: initial.clone(),
+            operations: vec![replace("P1", 1, 1, "b")],
+        })
+        .unwrap();
+    let TransactionOutcome::Changed(first) = changed else {
+        panic!("ordinary change")
+    };
+    let compact = first.change_set().unwrap();
+    assert_eq!(compact.check_continuity(&initial), Ok(()));
+    assert_eq!(compact.records().count(), 1);
+    // Keep actual accepted context/snapshot, not an invented consumer
+    // revision. History replay must not issue a successful empty change.
+    let held = s.context();
+    let held_snapshot = s.snapshot();
+    let result = undo(&mut s);
+    let TransactionOutcome::Changed(replay) = result.transaction() else {
+        panic!("actual undo")
+    };
+    assert!(matches!(
+        replay.change_set(),
+        Err(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    ));
+    let outbound = s.outbound_handoffs().entries().back().unwrap();
+    let intake = s.history_handoffs().entries().back().unwrap();
+    assert!(Arc::ptr_eq(outbound, replay));
+    assert!(Arc::ptr_eq(intake, replay));
+    assert!(matches!(
+        outbound.change_set(),
+        Err(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    ));
+    assert!(matches!(
+        intake.change_set(),
+        Err(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    ));
+    assert_eq!(replay.base_revision(), held.base_revision);
+    assert_eq!(
+        held_snapshot.model().lookup(&id("P1")).unwrap().text(),
+        Some("ab")
+    );
+    let replay_meta = replay.history_replay().unwrap();
+    assert_eq!(replay_meta.direction(), HistoryDirection::Undo);
+    assert_eq!(replay_meta.affected_ids(), &[id("P1")]);
+    // Actual snapshot/context recapture is the independent recovery path.
+    // A caller holding the old base cannot silently adopt a subsequent
+    // ordinary delta; the real continuity guard refuses wrong base.
+    let refreshed = s.snapshot();
+    let recaptured = s.context();
+    assert_eq!(refreshed.revision(), replay.revision());
+    assert_eq!(recaptured.base_revision, refreshed.revision());
+    assert_eq!(
+        refreshed.model().lookup(&id("P1")).unwrap().text(),
+        Some("a")
+    );
+    let next = s
+        .apply(TransactionBatch {
+            context: recaptured.clone(),
+            operations: vec![replace("P1", 1, 1, "c")],
+        })
+        .unwrap();
+    let TransactionOutcome::Changed(next) = next else {
+        panic!("later actual ordinary change")
+    };
+    let compact = next.change_set().unwrap();
+    assert_eq!(
+        compact.check_continuity(&held),
+        Err(ChangeContinuityError::WrongBase)
+    );
+    assert_eq!(compact.check_continuity(&recaptured), Ok(()));
+}
