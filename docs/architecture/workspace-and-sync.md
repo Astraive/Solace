@@ -6,7 +6,7 @@
 
 The workspace is a product built around the editor, not part of the editor's runtime dependency graph. It owns page metadata, navigation, permissions, asset references, history retention, backups, and hosted-service configuration. It should load, edit, and export documents through the same contracts available to other SDK hosts.
 
-The proposed self-hosted stack is React and Vite with a Rust Axum/Tokio service. Choose local and server storage separately and document which runtime owns each copy of the document. One possible split is browser IndexedDB for local state and a transactional database for server state. Treat these as implementation candidates until migrations, quota handling, restore, and deployment are verified.
+The proposed self-hosted stack is React and Vite with a Rust Axum/Tokio service. The [storage authority decision](decisions/storage-authority.md) records separate browser, desktop and server candidates, one transaction boundary per authority, immutable asset closure and distinct working/durable/server-acknowledged states. Treat the candidates as unqualified until migration, quota/denial, restart, restore and deployment observations establish the declared scope.
 
 ## Local first, optional network
 
