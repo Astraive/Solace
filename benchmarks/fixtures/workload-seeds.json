@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "bankId": "qa006-deterministic-workload-recipes",
+  "bankRevision": 1,
+  "status": "versioned-workload-input-plan",
+  "actualBenchmarkStatus": "Not run",
+  "sourceContractRevision": "f8792bb378a3e3824af7e170b83e797b7b39f9b4",
+  "generatorSourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+  "generatorSourcePath": "packages/test-kit/src/document-generator.ts",
+  "generatorSourceSha256": "fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438",
+  "s0OriginalPythonSourceSha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+  "s0IndependentReferencePath": "benchmarks/fixtures/s0-workload-reference-v1.json",
+  "generatedPathsAreVirtual": true,
+  "conversionContract": {
+    "semanticEncoding": "Deterministic normalized semantic workload-plan JSON, sorted keys, exact UTF-8, one trailing LF; no normalization. Digests are not portable codec bytes.",
+    "knownCoreMapping": "CORE-001 currently knows group/paragraph/heading and bold/emphasis only. A reviewed future codec conversion maps stable IDs, order, heading level, text and expectedMarks to markRuns, pins exact conversion version, checks checkpoints and records portable output identity separately. No actual converter or portable export run here.",
+    "mixedListIntent": "List intent is required non-portable plan data in distinct v2 IDs. Current schema must refuse unknown list semantics; never flatten or replace with group and claim list parity. Later reviewed list schema/extension conversion must preserve ordered/bullet roles, starts, item IDs/order, nested parent, text/marks, pin any changed actual output block counts. Hold portable/list-support claim until that proof.",
+    "benchmark": "No editor executed, no timing or performance claim. No network media, user data or external asset; generated payloads are intentionally not committed."
+  },
+  "records": [
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-plain-1000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "plain",
+        "blockCount": 1000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-plain-1000-v1.json",
+      "byteLength": 136999,
+      "sha256": "88e1fd0cfc7f1afc0bb928d57d9efa81aef3422ea1e246ee660bab9e5af71c0f",
+      "parametersSha256": "432e8fe8c3e4d145fb5d2d7323d8324ac8cd5fdf6fb04b11d9de25d3a6b0ad2a",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 1000,
+          "groupBlocks": 0,
+          "headingBlocks": 0,
+          "paragraphBlocks": 1000,
+          "depth": 1,
+          "textBytes": 26000,
+          "maxBlockTextBytes": 26
+        },
+        "rootWidth": 1000,
+        "maximumChildren": 0,
+        "markRuns": 0,
+        "markedTextBlocks": 0,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 1000,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 0
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-plain-10000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "plain",
+        "blockCount": 10000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-plain-10000-v1.json",
+      "byteLength": 1361004,
+      "sha256": "1b253aa5874ff08b21d3ad4bd1ec4763b7af5cea4e4a729265d69c7126e03c4f",
+      "parametersSha256": "7d4ec8d192adad01b3a5859fb7f9a0d2c99795742cf1f75c1fcaf0d5bc2e101b",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 10000,
+          "groupBlocks": 0,
+          "headingBlocks": 0,
+          "paragraphBlocks": 10000,
+          "depth": 1,
+          "textBytes": 260000,
+          "maxBlockTextBytes": 26
+        },
+        "rootWidth": 10000,
+        "maximumChildren": 0,
+        "markRuns": 0,
+        "markedTextBlocks": 0,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 10000,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 0
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-plain-50000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "plain",
+        "blockCount": 50000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-plain-50000-v1.json",
+      "byteLength": 6801005,
+      "sha256": "e5432ddc7bb98abaad1521c285bf3d3ba451f09bdc18ec8bd7c8f7f636cf4ddf",
+      "parametersSha256": "5f99bea807c52dea0d6c623a28aa23b6c9f77c2995c2574d451ab0202047a3ae",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 50000,
+          "groupBlocks": 0,
+          "headingBlocks": 0,
+          "paragraphBlocks": 50000,
+          "depth": 1,
+          "textBytes": 1300000,
+          "maxBlockTextBytes": 26
+        },
+        "rootWidth": 50000,
+        "maximumChildren": 0,
+        "markRuns": 0,
+        "markedTextBlocks": 0,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 50000,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 0
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-rich-1000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "rich",
+        "blockCount": 1000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-rich-1000-v1.json",
+      "byteLength": 212812,
+      "sha256": "e6417e264d217d9f3c3d0499f103ba6e9a8f37a11f41ca3debb914d78f2dd489",
+      "parametersSha256": "1841ef21219d68f0b1f90abed8a7d651080e30bb83461690b288ab35661bff77",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 1000,
+          "groupBlocks": 32,
+          "headingBlocks": 86,
+          "paragraphBlocks": 882,
+          "depth": 17,
+          "textBytes": 89628,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 32,
+        "markRuns": 294,
+        "markedTextBlocks": 294,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-rich-10000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "rich",
+        "blockCount": 10000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-rich-10000-v1.json",
+      "byteLength": 1552730,
+      "sha256": "0b78822ad6c1be3e3986e3b763b09bf2d9d65edec7c724282dd2c4bfd187d262",
+      "parametersSha256": "e9424cbd3e5665a0b5ba2b39de19884e170f72430fae7ce34ec35d91f558eaf6",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 10000,
+          "groupBlocks": 32,
+          "headingBlocks": 906,
+          "paragraphBlocks": 9062,
+          "depth": 17,
+          "textBytes": 313800,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 313,
+        "markRuns": 3021,
+        "markedTextBlocks": 3021,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 9967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "s0-benchmark-rich-50000",
+        "fixtureRevision": 1,
+        "generatorRevision": 1,
+        "seed": 20261228,
+        "profile": "rich",
+        "blockCount": 50000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/s0-benchmark-rich-50000-v1.json",
+      "byteLength": 7507833,
+      "sha256": "9542c5ffcffae72f9b5d2cea3dd8091106e0ab426466c833dc213ab1ca535246",
+      "parametersSha256": "5d40f33721a2c3ab7d459516b0f49dcd1dedc9a74c468f19caeafae9fc7380fa",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 50000,
+          "groupBlocks": 32,
+          "headingBlocks": 4542,
+          "paragraphBlocks": 45426,
+          "depth": 17,
+          "textBytes": 1310168,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 1563,
+        "markRuns": 15141,
+        "markedTextBlocks": 15141,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 49967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": null
+      },
+      "portableConversionDisposition": "planned-known-core-mapping-not-run"
+    },
+    {
+      "recipe": {
+        "fixtureId": "qa006-benchmark-mixed-lists-1000",
+        "fixtureRevision": 1,
+        "generatorRevision": 2,
+        "seed": 20261228,
+        "profile": "mixed-lists",
+        "blockCount": 1000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-1000-v1.json",
+      "byteLength": 220752,
+      "sha256": "6d54b2aa88b18c2fba3ea1d846502145efc6c3b24e31983da3bde9a0e5a035d0",
+      "parametersSha256": "ec5ad81414d6e96bb9d14a1f0c2ed85deb3326dce6020b8393316b0dfab9f561",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 1000,
+          "groupBlocks": 32,
+          "headingBlocks": 86,
+          "paragraphBlocks": 882,
+          "depth": 17,
+          "textBytes": 89628,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 32,
+        "markRuns": 411,
+        "markedTextBlocks": 411,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": {
+          "lists": 4,
+          "items": 67,
+          "ordered": 2,
+          "bullet": 2,
+          "nested": 1
+        }
+      },
+      "portableConversionDisposition": "hold-required-list-schema"
+    },
+    {
+      "recipe": {
+        "fixtureId": "qa006-benchmark-mixed-lists-10000",
+        "fixtureRevision": 1,
+        "generatorRevision": 2,
+        "seed": 20261228,
+        "profile": "mixed-lists",
+        "blockCount": 10000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-10000-v1.json",
+      "byteLength": 1619753,
+      "sha256": "371282ddaa5a5502f5a072ee6bef8dbe8f2d548188ef68cdc794f253d3428717",
+      "parametersSha256": "03b9af017ddb843d3b2e9fd5875600f494798dcc684e03a5eda70541919f0960",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 10000,
+          "groupBlocks": 32,
+          "headingBlocks": 906,
+          "paragraphBlocks": 9062,
+          "depth": 17,
+          "textBytes": 313800,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 313,
+        "markRuns": 4229,
+        "markedTextBlocks": 4229,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 9967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": {
+          "lists": 4,
+          "items": 139,
+          "ordered": 2,
+          "bullet": 2,
+          "nested": 1
+        }
+      },
+      "portableConversionDisposition": "hold-required-list-schema"
+    },
+    {
+      "recipe": {
+        "fixtureId": "qa006-benchmark-mixed-lists-50000",
+        "fixtureRevision": 1,
+        "generatorRevision": 2,
+        "seed": 20261228,
+        "profile": "mixed-lists",
+        "blockCount": 50000
+      },
+      "virtualPath": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-50000-v1.json",
+      "byteLength": 7834235,
+      "sha256": "f17d4a7e9c3513063d806318e41e764ddd442748782e5ca6db6509d4590a75d2",
+      "parametersSha256": "65a35c2d7344b0ef75623a8ef875847bbdd2b2837045d9de245b0fd8a53f5be7",
+      "canonicalStats": {
+        "core": {
+          "totalBlocks": 50000,
+          "groupBlocks": 32,
+          "headingBlocks": 4542,
+          "paragraphBlocks": 45426,
+          "depth": 17,
+          "textBytes": 1310168,
+          "maxBlockTextBytes": 65536
+        },
+        "rootWidth": 17,
+        "maximumChildren": 1563,
+        "markRuns": 21197,
+        "markedTextBlocks": 21197,
+        "textLengthDistribution": {
+          "zero": 0,
+          "oneTo32": 49967,
+          "thirtyThreeTo256": 0,
+          "twoFiftySevenTo4096": 0,
+          "over4096": 1
+        },
+        "listIntent": {
+          "lists": 4,
+          "items": 139,
+          "ordered": 2,
+          "bullet": 2,
+          "nested": 1
+        }
+      },
+      "portableConversionDisposition": "hold-required-list-schema"
+    }
+  ],
+  "registryManifest": {
+    "schemaVersion": 1,
+    "fixtures": [
+      {
+        "id": "s0-benchmark-plain-1000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-plain-1000-v1.json",
+            "byteLength": 136999,
+            "sha256": "88e1fd0cfc7f1afc0bb928d57d9efa81aef3422ea1e246ee660bab9e5af71c0f"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "432e8fe8c3e4d145fb5d2d7323d8324ac8cd5fdf6fb04b11d9de25d3a6b0ad2a",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "s0-benchmark-plain-10000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-plain-10000-v1.json",
+            "byteLength": 1361004,
+            "sha256": "1b253aa5874ff08b21d3ad4bd1ec4763b7af5cea4e4a729265d69c7126e03c4f"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "7d4ec8d192adad01b3a5859fb7f9a0d2c99795742cf1f75c1fcaf0d5bc2e101b",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "s0-benchmark-plain-50000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-plain-50000-v1.json",
+            "byteLength": 6801005,
+            "sha256": "e5432ddc7bb98abaad1521c285bf3d3ba451f09bdc18ec8bd7c8f7f636cf4ddf"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "5f99bea807c52dea0d6c623a28aa23b6c9f77c2995c2574d451ab0202047a3ae",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "s0-benchmark-rich-1000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-rich-1000-v1.json",
+            "byteLength": 212812,
+            "sha256": "e6417e264d217d9f3c3d0499f103ba6e9a8f37a11f41ca3debb914d78f2dd489"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "1841ef21219d68f0b1f90abed8a7d651080e30bb83461690b288ab35661bff77",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "s0-benchmark-rich-10000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-rich-10000-v1.json",
+            "byteLength": 1552730,
+            "sha256": "0b78822ad6c1be3e3986e3b763b09bf2d9d65edec7c724282dd2c4bfd187d262"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "e9424cbd3e5665a0b5ba2b39de19884e170f72430fae7ce34ec35d91f558eaf6",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "s0-benchmark-rich-50000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/s0-benchmark-rich-50000-v1.json",
+            "byteLength": 7507833,
+            "sha256": "9542c5ffcffae72f9b5d2cea3dd8091106e0ab426466c833dc213ab1ca535246"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Preserves exact six S0 v1 byte identities.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "s0-semantic-v1",
+            "seed": 20261228,
+            "parametersSha256": "5d40f33721a2c3ab7d459516b0f49dcd1dedc9a74c468f19caeafae9fc7380fa",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "qa006-benchmark-mixed-lists-1000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-1000-v1.json",
+            "byteLength": 220752,
+            "sha256": "6d54b2aa88b18c2fba3ea1d846502145efc6c3b24e31983da3bde9a0e5a035d0"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Distinct v2 list-intent semantic-plan IDs; portable list conversion Hold pending reviewed schema.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "qa006-list-intent-v2",
+            "seed": 20261228,
+            "parametersSha256": "ec5ad81414d6e96bb9d14a1f0c2ed85deb3326dce6020b8393316b0dfab9f561",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "qa006-benchmark-mixed-lists-10000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-10000-v1.json",
+            "byteLength": 1619753,
+            "sha256": "371282ddaa5a5502f5a072ee6bef8dbe8f2d548188ef68cdc794f253d3428717"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Distinct v2 list-intent semantic-plan IDs; portable list conversion Hold pending reviewed schema.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "qa006-list-intent-v2",
+            "seed": 20261228,
+            "parametersSha256": "03b9af017ddb843d3b2e9fd5875600f494798dcc684e03a5eda70541919f0960",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      },
+      {
+        "id": "qa006-benchmark-mixed-lists-50000",
+        "revision": 1,
+        "class": "synthetic-document",
+        "issue": "QA-006",
+        "criterion": "deterministic-workload-admission",
+        "purpose": "deterministic-engine-input",
+        "targets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "inputs": [
+          {
+            "label": "semantic-plan",
+            "path": "benchmarks/fixtures/generated/qa006-benchmark-mixed-lists-50000-v1.json",
+            "byteLength": 7834235,
+            "sha256": "f17d4a7e9c3513063d806318e41e764ddd442748782e5ca6db6509d4590a75d2"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Original synthetic semantic workload recipe from Solace generator source commit e46c7a9538238530cfe32e73271dec9f25d0992f; accepted contract snapshot f8792bb378a3e3824af7e170b83e797b7b39f9b4; source content SHA-256 fac0fcbf94e6a74c832a15afa83796d951985a4e79273240c058a40a2f644438. Distinct v2 list-intent semantic-plan IDs; portable list conversion Hold pending reviewed schema.",
+          "creator": "Solace QA-006 authorized contributor",
+          "originRef": "https://github.com/Astraive/Solace/issues/123",
+          "permissionRef": "User-authorized Solace contribution of original synthetic workload recipes; no real user data or external media/license.",
+          "permittedPurpose": "deterministic-engine-input",
+          "permittedTargets": [
+            "bun",
+            "node",
+            "browser"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "solace-document-workload",
+            "sourceRevision": "e46c7a9538238530cfe32e73271dec9f25d0992f",
+            "version": "qa006-list-intent-v2",
+            "seed": 20261228,
+            "parametersSha256": "65a35c2d7344b0ef75623a8ef875847bbdd2b2837045d9de245b0fd8a53f5be7",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Exactly pinned ordered semantic-plan bytes, SHA-256, total block count, canonical shape/distribution stats and first-edit plan.",
+          "contrast": "Modified seed/revision, altered bytes/stats, missing recipe or wrong target refuses admission; do not overwrite prior identity.",
+          "limitation": "Semantic plan only, not portable codec, editor execution, list support, performance or product evidence."
+        }
+      }
+    ]
+  }
+}
