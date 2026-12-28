@@ -1,8 +1,9 @@
 # FND-001: Workspace ownership and toolchains
 
-**Status: proposed for independent review.** This decision describes the
-initial workspace boundary, not installed members, stable APIs, or
-supported platforms. Track its review in [FND-001][issue].
+**Status: design specification, not implementation.** This document
+describes the initial workspace boundary, not installed members, stable
+APIs, or supported platforms. Track the decision review in
+[FND-001](https://github.com/Astraive/Solace/issues/4).
 
 ## Decision
 
@@ -141,8 +142,9 @@ feature flag or an extra lockfile.
 
 ## Review boundary
 
-Compare the member inventory with the [monorepo layout][layout] and the
-arrows with the [SDK dependency map][sdk]. Review one permitted browser
+Compare the member inventory with the [monorepo layout](../monorepo-layout.md)
+and the arrows with the [SDK dependency map](../sdk-and-adapters.md#dependency-map).
+Review one permitted browser
 and native edit path, then contrast the rejected inverted examples.
 Check the toolchain rules against the three actual host runtimes. Retain
 the reviewed revision and any exclusions in the issue/PR record.
@@ -150,7 +152,3 @@ the reviewed revision and any exclusions in the issue/PR record.
 This decision does **not** install any members, select storage or sync
 providers, promise registry names or version floors, or certify a runtime,
 deployment, compatibility matrix, or release.
-
-[issue]: https://github.com/Astraive/Solace/issues/4
-[layout]: ../monorepo-layout.md
-[sdk]: ../sdk-and-adapters.md#dependency-map
