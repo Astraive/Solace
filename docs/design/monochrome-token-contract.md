@@ -4,7 +4,7 @@
 Track review in [UI-001](https://github.com/Astraive/Solace/issues/55).
 These are proposed opaque sRGB values and minimum pair constraints, not
 measurements of the rendered editor. See the
-[design system direction](../standards/design-system.md). The UI-001 interaction state matrix supplies complementary state obligations.
+[design system direction](../standards/design-system.md). The [interaction state matrix](interaction-state-matrix.md) supplies complementary state obligations.
 
 ## Ownership and representation
 
