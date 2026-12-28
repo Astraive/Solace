@@ -1,0 +1,584 @@
+{
+  "configuredSelfHostJourney": [
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localGeneration": 1,
+        "localProjection": "empty",
+        "serverGeneration": 9,
+        "sharedPermission": "current-authorized",
+        "sharedProjection": "empty"
+      },
+      "id": "configured-service",
+      "operation": "Independent configured self-host profile, explicit supported endpoint and current authenticated document scope/one-writer fence. Accepted empty snapshot at server generation9, local mirror generation1. Identity is host/server context, not portable document data.",
+      "primaryOwner": "workspace host and configured server authority"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localGeneration": 2,
+        "localProjection": "edited",
+        "operationToken": "fixture-work-001-sync",
+        "serverGeneration": 9,
+        "sharedProjection": "empty",
+        "userVisible": "Locally saved; sync pending"
+      },
+      "id": "offline-known-edit",
+      "operation": "Replicate the same insert-nested, checked bold and no-chrome text fixture mutations as local journey while disconnected; commit edited snapshot + local pending outbox in one local authority transaction.",
+      "primaryOwner": "local host + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "expectedBaseDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+        "localDraft": "edited",
+        "serverAcknowledgementBeforeCommit": "pending-or-unknown",
+        "serverGenerationBeforeCommit": 9
+      },
+      "id": "reconnect-check",
+      "operation": "Reconnect through actual configured self-host service, current authenticated scope/grant/fence, expected server generation9 and exact accepted base digest; validate bounded staged intent and complete snapshot/asset closure. Before commit or uncertain response do not mark acknowledged.",
+      "primaryOwner": "server authority"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localGeneration": 2,
+        "localProjection": "edited",
+        "operationToken": "fixture-work-001-sync",
+        "serverGeneration": 10,
+        "sharedProjection": "edited",
+        "userVisible": "Server acknowledged only after matching receipt"
+      },
+      "id": "durable-server-ack",
+      "operation": "After successful checked commit of snapshot/pointer/operation result (or matching authorized status lookup) return exact receipt; duplicate same input does not write again.",
+      "primaryOwner": "server authority + host"
+    }
+  ],
+  "fixtureId": "workspace-local-journey",
+  "fixtureRevision": 1,
+  "hostFixtureIdentities": {
+    "configuredSharedScope": "fixture-workspace/page-source",
+    "copyPage": "page-copy",
+    "documentId": "doc-work-001",
+    "importScope": "workspace-import",
+    "localScope": "workspace-local",
+    "sourcePage": "page-source"
+  },
+  "localJourney": [
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "authenticatedBackendRequests": 0,
+        "hostPageIndex": [],
+        "localAuthorityGeneration": 0,
+        "serverAcknowledgement": "not-applicable",
+        "userVisible": "No local pages; create/import/open"
+      },
+      "id": "local-start",
+      "operation": "Configure local-only browser fixture profile, verify applicable local writer fence and storage capability; choose injected binding and minimum approved descriptor profile. No account or configured workspace/sync backend.",
+      "primaryOwner": "workspace host"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "chronology": "Engine accepted before storage acknowledgement",
+        "coreRevision": 1,
+        "lineage": "lineage-a",
+        "localGeneration": 1,
+        "projection": "empty",
+        "session": "session-a",
+        "userVisible": "Locally saved only after barrier"
+      },
+      "id": "create",
+      "operation": "Host allocates page-source in fixture local scope and separate portable doc ID; asks compatible SDK session create/open from empty input and captures explicit admitted snapshot; then host persists empty page closure in qualified local transaction.",
+      "primaryOwner": "workspace host + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "additionalAuthOrSave": 0,
+        "additionalEngineCreates": 0,
+        "coreRevision": 1,
+        "lineage": "lineage-a",
+        "projection": "empty",
+        "session": "session-a"
+      },
+      "id": "attach",
+      "operation": "Attach to existing host-owned session using qualified minimum paragraph/heading/group and bold/emphasis configuration; optional text chrome available only for qualified actions.",
+      "primaryOwner": "composed editor / React DOM adapter"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "coreRevision": 2,
+        "localGeneration": 1,
+        "projection": "nested",
+        "userVisible": "Working/unsaved"
+      },
+      "id": "insert-nested",
+      "operation": "One checked bounded transaction inserts G1 at root index0, H1 heading level2 with Notes under G1 index0, then P1 paragraph draft under G1 index1. Renderer consumes exact accepted change.",
+      "primaryOwner": "host intent + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "coreRevision": 3,
+        "localGeneration": 1,
+        "projection": "formatted",
+        "selection": {
+          "anchorByte": 0,
+          "blockId": "P1",
+          "direction": "forward",
+          "focusByte": 5
+        }
+      },
+      "id": "bold",
+      "operation": "Resolve P1 [0,5) exact selection and explicit host-authorized Bold action through accepted adapter/session. No independent DOM mutation.",
+      "primaryOwner": "qualified chrome + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "coreRevision": 3,
+        "documentTransitions": 0,
+        "lineage": "lineage-a",
+        "newEngineCreates": 0,
+        "projection": "formatted",
+        "session": "session-a"
+      },
+      "id": "disable-chrome",
+      "operation": "Disable optional chrome on same supplied session, keep accepted surface/model/history; recover appropriate focus from removed control under validated selection policy.",
+      "primaryOwner": "host + composer"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "caret": {
+          "affinity": "after",
+          "blockId": "H1",
+          "byteOffset": 6
+        },
+        "coreRevision": 4,
+        "localGeneration": 1,
+        "projection": "edited",
+        "userVisible": "Working/unsaved"
+      },
+      "id": "type-without-chrome",
+      "operation": "With same session and chrome off, focus H1 trailing byte5; qualified text input proposes ASCII ! insertion against exact base. Core accepts once.",
+      "primaryOwner": "DOM + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "coreRevision": 4,
+        "durablePointer": "edited",
+        "localGeneration": 2,
+        "projection": "edited",
+        "serverAcknowledgement": "not-applicable",
+        "userVisible": "Locally saved"
+      },
+      "id": "save-local",
+      "operation": "Host explicitly captures portable export at accepted r4 and commits page metadata, exact snapshot bytes, empty attachment closure and current pointer in one qualified local transaction.",
+      "primaryOwner": "workspace local authority"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "coreRevision": "fresh-authoritative-revision",
+        "lineage": "lineage-b",
+        "localGeneration": 2,
+        "previousSession": "session-a",
+        "priorHistoryRestored": false,
+        "projection": "edited",
+        "session": "session-b",
+        "userVisible": "Recovered saved page"
+      },
+      "id": "restart",
+      "operation": "Unmount owned attachment without hidden session disposal; explicit host disposal after verified save, restart same local origin/profile; validate current pointer/digest/closure then open new session + capture exact projection.",
+      "primaryOwner": "host lifecycle + SDK/core"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "exportedArtifactDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "localGeneration": 2,
+        "projection": "edited",
+        "serverAcknowledgement": "not-applicable",
+        "userVisible": "Exported document only (not full workspace backup)"
+      },
+      "id": "export",
+      "operation": "Explicit portable export from accepted reopened revision; complete host-approved file write to a permitted destination. No page metadata, auth, history or sync state in public document.",
+      "primaryOwner": "host explicit export + codec"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "copyDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "implicitOverwrite": false,
+        "lineage": "lineage-c",
+        "newPage": "page-copy",
+        "originalDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "originalPage": "page-source",
+        "portableDocumentId": "doc-work-001",
+        "priorHistoryRestored": false,
+        "projection": "edited",
+        "session": "session-c"
+      },
+      "id": "reimport",
+      "operation": "Open exported original bytes into independent isolated fixture scope workspace-import, page-copy, no implicit replacement of original page. Verify schema/portable admission; explicit new session and snapshot; host can commit copy under separate local authority.",
+      "primaryOwner": "host + SDK/codec/core"
+    }
+  ],
+  "negativeControls": [
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localWorkflowAllowedWithoutService": true,
+        "outcome": "Reject scope coupling"
+      },
+      "id": "mandatory-managed-login",
+      "operation": "Re-propose otherwise same local journey but require hosted login/API before creating P1.",
+      "primaryOwner": "architecture review"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "outcome": "Reject external coupling",
+        "tonyIsOptionalIndependentConsumer": true
+      },
+      "id": "tony-launch-dependency",
+      "operation": "Require a TONY deployment or private adapter to launch local workspace.",
+      "primaryOwner": "architecture review"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "durableProjection": "empty",
+        "localGeneration": 1,
+        "retainRecoverableDraft": true,
+        "userVisible": "Save failed or pending recovery; not saved",
+        "workingProjection": "edited"
+      },
+      "id": "local-save-denied",
+      "operation": "At edited working projection, deny/abort transaction before qualified durable barrier.",
+      "primaryOwner": "local host authority"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localGeneration": 2,
+        "outcome": "Host/SDK refusal, no new engine transition",
+        "projection": "edited"
+      },
+      "id": "stale-session",
+      "operation": "After restart submit a delayed command stamped session-a/lineage-a/r4 against replacement session-b.",
+      "primaryOwner": "SDK host and engine"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "currentProjection": "edited",
+        "implicitOverwrite": false,
+        "newLivePage": false,
+        "outcome": "schema-mismatch / unsupported-format-version",
+        "sourceDigest": "555c7b5f447d227c25c3f458663f8a0c14ddaf3ae9ea833f5e8caaf61d05432e"
+      },
+      "id": "unsupported-import",
+      "operation": "Import independent unsupportedVersion candidate from exact bytes, no approved migration.",
+      "primaryOwner": "host + codec"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "implicitOverwrite": false,
+        "originalDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "outcome": "Hold before replacing page"
+      },
+      "id": "unapproved-overwrite",
+      "operation": "Re-import supported bytes while targeting existing page-source without a separately reviewed overwrite/replace choice.",
+      "primaryOwner": "host lifecycle"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "automaticSharedToLocalExport": false,
+        "discloseCurrentSharedState": false,
+        "freshSharedRead": false,
+        "independentLocalWorkflowStillAvailable": true,
+        "localProjection": "edited",
+        "outcome": "Deny shared publication/lookup under revoked scope",
+        "retainDraft": true,
+        "retainOnlyPermittedExistingDraft": true,
+        "serverAcknowledgement": "none",
+        "serverGeneration": 9,
+        "sharedProjection": "empty"
+      },
+      "id": "shared-authority-missing",
+      "operation": "After local edited outbox commit, omit or revoke current shared write/grant decision before reconnect.",
+      "primaryOwner": "configured self-host server"
+    },
+    {
+      "executionStatus": "Not run",
+      "expected": {
+        "localProjection": "edited",
+        "outcome": "Unknown delivery, no fabricated acknowledgement",
+        "retainPendingToken": true,
+        "sharedGeneration": "unknown-to-client",
+        "userVisible": "Locally saved; sync status unknown"
+      },
+      "id": "unconfirmed-server-response",
+      "operation": "Transmit a queued operation; result unavailable, authoritative status lookup unreachable.",
+      "primaryOwner": "configured self-host server"
+    }
+  ],
+  "provenance": "Original synthetic design fixture from approved CORE/CODEC/STORE/SYNC and proposed SDK/EDT text-preset contracts. No private document, credential, external asset or live service used.",
+  "requiredPreset": "paragraph, heading, group; standard bold/emphasis and qualified text operations",
+  "scope": "Planned local-only browser journey and separate configured self-hosted branch. Not editor, browser, WebView, storage, migration, server, accessibility or release execution evidence. Static approved client/WASM resource initialization is separate from any hosted login, workspace backend or sync service dependency.",
+  "snapshots": {
+    "edited": {
+      "canonicalBytes": 626,
+      "canonicalSha256": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+      "portableDocument": {
+        "blocks": [
+          {
+            "blockId": "G1",
+            "childIds": [
+              "H1",
+              "P1"
+            ],
+            "properties": {},
+            "type": "group"
+          },
+          {
+            "blockId": "H1",
+            "childIds": [],
+            "markRuns": [],
+            "properties": {
+              "level": 2
+            },
+            "text": "Notes!",
+            "type": "heading"
+          },
+          {
+            "blockId": "P1",
+            "childIds": [],
+            "markRuns": [
+              {
+                "endByte": 5,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 0
+              }
+            ],
+            "properties": {},
+            "text": "draft",
+            "type": "paragraph"
+          }
+        ],
+        "documentId": "doc-work-001",
+        "encoding": "utf8-json",
+        "format": "solace.document",
+        "formatVersion": 1,
+        "optionalFeatures": [],
+        "requiredFeatures": [],
+        "rootChildIds": [
+          "G1"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        },
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "validationProfile": "core-validation-v1"
+      }
+    },
+    "empty": {
+      "canonicalBytes": 310,
+      "canonicalSha256": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+      "portableDocument": {
+        "blocks": [],
+        "documentId": "doc-work-001",
+        "encoding": "utf8-json",
+        "format": "solace.document",
+        "formatVersion": 1,
+        "optionalFeatures": [],
+        "requiredFeatures": [],
+        "rootChildIds": [],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        },
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "validationProfile": "core-validation-v1"
+      }
+    },
+    "formatted": {
+      "canonicalBytes": 625,
+      "canonicalSha256": "423e98e494172653f3b5a59ad26338103d7d0d63a3514c84d0c09afd93babeb4",
+      "portableDocument": {
+        "blocks": [
+          {
+            "blockId": "G1",
+            "childIds": [
+              "H1",
+              "P1"
+            ],
+            "properties": {},
+            "type": "group"
+          },
+          {
+            "blockId": "H1",
+            "childIds": [],
+            "markRuns": [],
+            "properties": {
+              "level": 2
+            },
+            "text": "Notes",
+            "type": "heading"
+          },
+          {
+            "blockId": "P1",
+            "childIds": [],
+            "markRuns": [
+              {
+                "endByte": 5,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 0
+              }
+            ],
+            "properties": {},
+            "text": "draft",
+            "type": "paragraph"
+          }
+        ],
+        "documentId": "doc-work-001",
+        "encoding": "utf8-json",
+        "format": "solace.document",
+        "formatVersion": 1,
+        "optionalFeatures": [],
+        "requiredFeatures": [],
+        "rootChildIds": [
+          "G1"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        },
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "validationProfile": "core-validation-v1"
+      }
+    },
+    "nested": {
+      "canonicalBytes": 581,
+      "canonicalSha256": "95eec575bbd3bf82f4dda233c5587562e14f521fc2cdd869104869ec4a20898f",
+      "portableDocument": {
+        "blocks": [
+          {
+            "blockId": "G1",
+            "childIds": [
+              "H1",
+              "P1"
+            ],
+            "properties": {},
+            "type": "group"
+          },
+          {
+            "blockId": "H1",
+            "childIds": [],
+            "markRuns": [],
+            "properties": {
+              "level": 2
+            },
+            "text": "Notes",
+            "type": "heading"
+          },
+          {
+            "blockId": "P1",
+            "childIds": [],
+            "markRuns": [],
+            "properties": {},
+            "text": "draft",
+            "type": "paragraph"
+          }
+        ],
+        "documentId": "doc-work-001",
+        "encoding": "utf8-json",
+        "format": "solace.document",
+        "formatVersion": 1,
+        "optionalFeatures": [],
+        "requiredFeatures": [],
+        "rootChildIds": [
+          "G1"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        },
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "validationProfile": "core-validation-v1"
+      }
+    },
+    "unsupportedVersion": {
+      "canonicalBytes": 626,
+      "canonicalSha256": "555c7b5f447d227c25c3f458663f8a0c14ddaf3ae9ea833f5e8caaf61d05432e",
+      "portableDocument": {
+        "blocks": [
+          {
+            "blockId": "G1",
+            "childIds": [
+              "H1",
+              "P1"
+            ],
+            "properties": {},
+            "type": "group"
+          },
+          {
+            "blockId": "H1",
+            "childIds": [],
+            "markRuns": [],
+            "properties": {
+              "level": 2
+            },
+            "text": "Notes!",
+            "type": "heading"
+          },
+          {
+            "blockId": "P1",
+            "childIds": [],
+            "markRuns": [
+              {
+                "endByte": 5,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 0
+              }
+            ],
+            "properties": {},
+            "text": "draft",
+            "type": "paragraph"
+          }
+        ],
+        "documentId": "doc-work-001",
+        "encoding": "utf8-json",
+        "format": "solace.document",
+        "formatVersion": 2,
+        "optionalFeatures": [],
+        "requiredFeatures": [],
+        "rootChildIds": [
+          "G1"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        },
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "validationProfile": "core-validation-v1"
+      }
+    }
+  },
+  "status": "Not run"
+}
