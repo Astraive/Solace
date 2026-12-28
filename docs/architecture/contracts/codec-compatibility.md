@@ -274,7 +274,7 @@ available route. Hypothetically review an explicit transformer
 `utf8-json`, schema `example.review-loss` version 1 with a *known*
 optional annotation `example.review-note@1`, to the same format/profile
 tuple with schema version 2, no annotation feature. Both schemas/feature
-meaning and the route would first need external review; the actual
+meaning and the route would first need a reviewed project decision; the actual
 initial matrix rejects these unregistered identities.
 
 Create synthetic F from A by changing `schema` to

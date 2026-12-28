@@ -214,7 +214,8 @@ the host's accepted import path. On any failure (including incomplete or
 incompatible migration), leave source and any existing live document,
 selection, history and revision unchanged. No implicit overwrite, silent
 lossy retry, unsupported downgrade or successful partial export.
-[CODEC-002](https://github.com/Astraive/Solace/issues/42) owns the supported
+The [codec compatibility and loss-reporting contract](codec-compatibility.md)
+([CODEC-002](https://github.com/Astraive/Solace/issues/42)) defines the
 migration matrix, exact loss/consent policy and reporting shape.
 
 The format preserves portable logical `documentId` and block identities,
