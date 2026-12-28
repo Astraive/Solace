@@ -1,0 +1,62 @@
+//! Initial native core primitive for the Cargo bootstrap.
+//!
+//! This crate does not yet provide an editor, document, transaction, codec,
+//! persistence, or platform binding.
+
+#![forbid(unsafe_code)]
+
+/// An opaque in-memory revision for one document lineage.
+///
+/// Compare revisions only within the same lineage. This primitive alone
+/// neither identifies a document nor authorizes a state transition. Its
+/// internal representation is not a portable, wire, or storage format.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Revision(u64);
+
+impl Revision {
+    /// Begin an independently managed document lineage.
+    pub const fn initial() -> Self {
+        Self(0)
+    }
+
+    /// Obtain the next revision, or refuse if the internal range is exhausted.
+    ///
+    /// The previous value remains unchanged. Callers must still validate the
+    /// transaction and lineage before publishing any accepted revision.
+    pub const fn checked_next(self) -> Option<Self> {
+        match self.0.checked_add(1) {
+            Some(next) => Some(Self(next)),
+            None => None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Revision;
+
+    #[test]
+    fn successor_advances_without_changing_previous_revision() {
+        let initial = Revision::initial();
+        let next = initial
+            .checked_next()
+            .expect("initial revision has a successor");
+        let later = next.checked_next().expect("next revision has a successor");
+
+        assert_ne!(initial, next);
+        assert_ne!(next, later);
+        assert_ne!(initial, later);
+        assert_eq!(initial, Revision::initial());
+        assert_eq!(next.0, 1);
+        assert_eq!(later.0, 2);
+    }
+
+    #[test]
+    fn exhausted_revision_refuses_to_wrap() {
+        let last = Revision(u64::MAX);
+        let previous = Revision(u64::MAX - 1);
+
+        assert_eq!(last.checked_next(), None);
+        assert_eq!(previous.checked_next(), Some(last));
+    }
+}
