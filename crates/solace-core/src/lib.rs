@@ -7,6 +7,7 @@
 
 pub mod block_store;
 pub mod model;
+pub mod rich_text;
 
 /// An opaque in-memory revision for one document lineage.
 ///

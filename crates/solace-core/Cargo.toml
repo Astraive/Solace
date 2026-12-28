@@ -3,3 +3,7 @@ name = "solace-core"
 version = "0.0.0"
 edition.workspace = true
 publish = false
+
+[dependencies]
+# CORE-002 pins Unicode 17.0.0; 1.14.0 has Unicode 18 data.
+unicode-segmentation = "=1.13.3"

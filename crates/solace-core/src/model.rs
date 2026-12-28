@@ -17,7 +17,7 @@ use std::{collections::HashMap, sync::Arc};
 const MAX_IDENTIFIER_BYTES: usize = 256;
 const MAX_BLOCK_COUNT: usize = 100_000;
 const MAX_TREE_DEPTH: usize = 128;
-const MAX_BLOCK_TEXT_BYTES: usize = 1_048_576;
+pub(crate) const MAX_BLOCK_TEXT_BYTES: usize = 1_048_576;
 const MAX_DOCUMENT_TEXT_BYTES: usize = 67_108_864;
 
 /// A bounded model-construction refusal; never carries caller-supplied text,
