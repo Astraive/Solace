@@ -220,9 +220,9 @@ The page fixture has a known portable v1 document, an existing
 committed generation and an accepted working edit with a new
 attachment. The new attachment is workspace metadata, not an
 unrecognized core block type. Exact example asset bytes and snapshot
-digests are recorded. Each of the 25 cases independently resets to its declared
-initial authority state. Fixture revision 1 has 23946 bytes, SHA-256
-`d8f306b7f268e6033777a7c1b8a8e8e189ac22aae4d5026679d5b959e657fbee`. Scenario reason labels are design notation,
+digests are recorded. Each of the 34 cases independently resets to its declared
+initial authority state. Fixture revision 2 has 40949 bytes, SHA-256
+`33af8c599620ab519cc2837b2ba4c2b19995937cdd444e4d0fe1733d987d1402`. Scenario reason labels are design notation,
 not stable service API error codes.
 
 For reference, on a qualified local authority a complete transaction
@@ -234,6 +234,16 @@ generation 3 remains the verified local pointer. When offline the
 local generation can be 4 while remote remains 9; only a later committed
 server operation can establish generation 10. An uncertain response
 requires authentic authority lookup, never a fabricated ack.
+
+A separate exact opaque-sidecar fixture uses the unknown optional
+`example.fixture-note@1` bag attached to stable P1. A known text edit
+preserves token, canonical value, document/block association and inert
+URI data. On every selected authority, a dropped bag or reassociation
+to P2 without a reviewed preservation transformation refuses before
+pointer/ack promotion; the original snapshot, P1 association and asset
+closure remain unchanged. The URI is a synthetic inert string, not a
+workspace attachment or permission to fetch; all controls require zero
+outbound asset resolutions.
 
 Remove the required multi-record atomic transaction from any candidate
 or omit its verified startup validation: the matrix cannot support that
