@@ -60,5 +60,8 @@ or packages. Record the origin of each committed asset.
   next to similar actions. Verify theme contrast and single-glyph imports;
   do not load an entire icon set for one command.
 
-Start with the icons needed by the first editor workflow. Expanding the
-catalog and supporting more renderer bindings are separate, testable work.
+Start with the icons needed by the first editor workflow. See
+[ICON-001 geometry and workflow inventory](../design/icon-grammar.md) and
+[per-asset originality policy](../design/icon-provenance.md) for the proposed
+review constraints; no artwork is implied. Expanding the catalog and
+supporting more renderer bindings are separate, testable work.

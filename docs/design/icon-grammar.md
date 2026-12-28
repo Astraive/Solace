@@ -32,6 +32,15 @@ one-off stroke-width, offset or aspect changes between hosts. If the
 small-size rendition fails, simplify the shape and repeat optical review
 at the regular size as well.
 
+A numeric review of a purely hypothetical straight edge illustrates the
+bounds rule: a default 2-unit stroke centered at x=3 has painted minimum
+x=2 and meets the outer clearance on that side. At x=2, its painted
+minimum is x=1 and must be rejected. Two unrelated parallel default
+centerlines separated by 4 units retain the required 2 clear units;
+3 units separation leaves only 1 clear unit and fails. Actual curves,
+caps and joins must be checked on the finished shape. These are geometry
+checks, not drawings or rendered results.
+
 Default outlined geometry is the only variant implied for the initial
 inventory. A **heavy** candidate uses a consistent 2.5-unit stroke only
 if a named control context actually needs stronger optical emphasis; it
