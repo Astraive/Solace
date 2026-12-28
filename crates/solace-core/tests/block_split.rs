@@ -581,3 +581,69 @@ fn split_at_full_document_text_budget_does_not_charge_duplicate_text() {
     );
     assert!(Arc::ptr_eq(&base, &doc.snapshot()));
 }
+
+#[test]
+fn split_refuses_reuse_of_retired_subtree_ids_without_partial_mutation() {
+    use solace_core::block_deletion::DeletionTarget;
+    let doc = reference_tree();
+    let base = doc.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&base)).unwrap();
+    stage
+        .delete_subtree(DeletionTarget::Block(bid("G2")))
+        .unwrap();
+    let before = state(&stage);
+    let before_counts = counts(&stage);
+    let root_ids = stage.root_child_ids().to_vec();
+    for retired in ["G2", "P9"] {
+        assert_eq!(
+            stage
+                .split_text_block(&bid("H1"), 15, bid(retired), BlockType::Heading)
+                .err(),
+            Some(SplitError::Store(StoreError::DuplicateBlockId))
+        );
+        assert_eq!(state(&stage), before);
+        assert_eq!(counts(&stage), before_counts);
+        assert_eq!(stage.root_child_ids(), root_ids.as_slice());
+        assert!(matches!(
+            stage.lookup(&bid(retired)),
+            Err(LookupError::UnknownBlock)
+        ));
+        assert!(Arc::ptr_eq(&base, &doc.snapshot()));
+    }
+    // A genuinely unseen ID works on the same post-deletion stage; guards did
+    // not reserve a fresh identity or partially replace the original heading.
+    stage
+        .split_text_block(&bid("H1"), 15, bid("H2"), BlockType::Heading)
+        .unwrap();
+    assert_eq!(
+        stage.lookup(&bid("H1")).unwrap().text(),
+        Some("Ae\u{301}👩‍💻")
+    );
+    assert_eq!(stage.lookup(&bid("H2")).unwrap().text(), Some("אבZ"));
+}
+
+#[test]
+fn split_retired_target_refuses_with_deleted_identity_reason() {
+    use solace_core::block_deletion::DeletionTarget;
+    let doc = reference_tree();
+    let base = doc.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&base)).unwrap();
+    stage
+        .delete_subtree(DeletionTarget::Block(bid("G2")))
+        .unwrap();
+    let before = state(&stage);
+    let before_counts = counts(&stage);
+    assert_eq!(
+        stage
+            .split_text_block(&bid("P9"), 0, bid("never-used"), BlockType::Paragraph)
+            .err(),
+        Some(SplitError::DeletedBlock)
+    );
+    assert_eq!(state(&stage), before);
+    assert_eq!(counts(&stage), before_counts);
+    assert!(matches!(
+        stage.lookup(&bid("never-used")),
+        Err(LookupError::UnknownBlock)
+    ));
+    assert!(Arc::ptr_eq(&base, &doc.snapshot()));
+}

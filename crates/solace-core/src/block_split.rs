@@ -22,6 +22,8 @@ pub enum SplitError {
     Model(ModelError),
     Schema(SchemaError),
     NonTextTarget,
+    /// This ID was removed earlier in the same private draft.
+    DeletedBlock,
     IncompatibleSiblingType,
     Offset(OffsetError),
     ComputedOffsetInvalid,

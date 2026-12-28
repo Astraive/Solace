@@ -9,7 +9,7 @@
 //! subtree/attachment, slot repairs and checked accounting. Neither edit
 //! copies the whole document or publishes; the later transaction engine
 //! owns the final staging strategy. IDs removed within this draft cannot
-//! be recycled by ordinary insertion. Persisted lineage history/identity
+//! be recycled by ordinary insertion or splitting. Persisted lineage history/identity
 //! allocation, including intentional restore, remains a separate concern.
 
 use crate::{
@@ -316,6 +316,9 @@ impl StructuralStage {
         new_id: BlockId,
         second_type: BlockType,
     ) -> Result<SplitOutcome, SplitError> {
+        if self.is_retired_id(target) {
+            return Err(SplitError::DeletedBlock);
+        }
         let source = self.store.lookup(target).map_err(StoreError::Lookup)?;
         let original = source.rich_text().ok_or(SplitError::NonTextTarget)?;
         if second_type != source.block_type() {
@@ -323,13 +326,10 @@ impl StructuralStage {
         }
         let schema = self.base.bound_schema();
         let old_property_bytes = schema.validate_known_block(source)?;
-        match self.store.lookup(&new_id) {
-            Ok(_) | Err(LookupError::DetachedBlock) => {
-                return Err(StoreError::DuplicateBlockId.into());
-            }
-            Err(LookupError::UnknownBlock) => {}
-            Err(error) => return Err(StoreError::Lookup(error).into()),
-        }
+        // Use the same private draft freshness rule as ordinary insertion.
+        // A deleted ID is still unavailable for a different block in this
+        // draft even though it no longer has an indexed live slot.
+        self.check_fresh_id(&new_id)?;
         // Use current exact immediate parentage, never a base snapshot row or
         // index guessed by the host. Search only this bounded sibling list.
         let parent = self
