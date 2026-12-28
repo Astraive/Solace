@@ -5,6 +5,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod block_store;
 pub mod model;
 
 /// An opaque in-memory revision for one document lineage.

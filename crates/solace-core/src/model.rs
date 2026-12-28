@@ -6,7 +6,10 @@
 //! extension schemas. Hosts must not treat an admitted model as persistence,
 //! permission, or a compatible imported live session.
 
-use crate::Revision;
+use crate::{
+    Revision,
+    block_store::{BlockStore, LookupError, Parent},
+};
 use std::{collections::HashMap, sync::Arc};
 
 // Match the admitted portable/bridge candidate identifier byte bound without
@@ -179,6 +182,15 @@ impl Block {
         }
     }
 
+    // Only construction-store internals may modify a group child list.
+    // Immutable snapshots expose no mutable block or store access.
+    pub(crate) fn group_child_ids_mut(&mut self) -> Option<&mut Vec<BlockId>> {
+        match &mut self.data {
+            BlockData::Group { child_ids } => Some(child_ids),
+            BlockData::Paragraph { .. } | BlockData::Heading { .. } => None,
+        }
+    }
+
     /// Exact scalar text for a text block; containers have no text payload.
     pub fn text(&self) -> Option<&str> {
         match &self.data {
@@ -193,11 +205,25 @@ impl Block {
 pub struct DocumentSnapshot {
     document_id: DocumentId,
     revision: Revision,
-    root_child_ids: Vec<BlockId>,
-    blocks: Vec<Block>,
+    store: BlockStore,
 }
 
 impl DocumentSnapshot {
+    /// Look up a live block by its exact identity without scanning the tree.
+    pub fn lookup(&self, id: &BlockId) -> Result<&Block, LookupError> {
+        self.store.lookup(id)
+    }
+
+    /// Return the exact typed parent within this immutable snapshot.
+    pub fn parent_of(&self, id: &BlockId) -> Result<&Parent, LookupError> {
+        self.store.parent_of(id)
+    }
+
+    /// Borrow an exact ordered child list from this snapshot.
+    pub fn ordered_children(&self, parent: &Parent) -> Result<&[BlockId], LookupError> {
+        self.store.ordered_children(parent)
+    }
+
     pub fn document_id(&self) -> &DocumentId {
         &self.document_id
     }
@@ -207,12 +233,12 @@ impl DocumentSnapshot {
     }
 
     pub fn root_child_ids(&self) -> &[BlockId] {
-        &self.root_child_ids
+        self.store.root_child_ids()
     }
 
     /// Semantic depth-first preorder, independent of the input table order.
     pub fn blocks(&self) -> &[Block] {
-        &self.blocks
+        self.store.preordered_snapshot_blocks()
     }
 }
 
@@ -231,7 +257,7 @@ impl Document {
     /// No half-built document is observable. Input block records are consumed
     /// only into an immutable model after uniqueness, reachability, parentage
     /// and initial resource guards succeed. Full tree/schema/rich-text
-    /// validation, persistent lookup and transaction staging remain separate
+    /// validation and transaction staging remain separate
     /// planned slices.
     pub fn try_new(
         document_id: DocumentId,
@@ -253,12 +279,12 @@ impl Document {
                 .ok_or(ModelError::InvalidParent)?;
             ordered.push(block);
         }
+        let store = BlockStore::from_validated_order(root_child_ids, ordered)?;
         Ok(Self {
             snapshot: Arc::new(DocumentSnapshot {
                 document_id,
                 revision,
-                root_child_ids,
-                blocks: ordered,
+                store,
             }),
         })
     }
