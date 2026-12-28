@@ -128,14 +128,32 @@ into neutral records rather than assigning untrusted keys into object
 prototypes. If the reader cannot retain the entire bag and associate it
 with the same portable snapshot, reject rather than discard the payload.
 
-Permit lossless unchanged-snapshot re-export of that known document with
-its opaque sidecars. An unrecognized declared optional feature keeps the
-portable snapshot inspection-only: do not start an editable imported session
-or export a modified version until a reviewed feature contract or migration
-can validate the payload and its preservation. This allows inspection and
-transport without guessing the meaning of unknown annotations. Known
-compatible feature transformations must have their own validated preservation
-evidence. No unknown block type becomes
+Allow the known content tree to remain editable while carrying opaque
+sidecars, as required by [CODEC-006](https://github.com/Astraive/Solace/issues/114).
+For a v1 producer, an optional opaque feature is transport-only: its values
+do not define core semantics or require updating from the known text,
+formatting or order. A consumer cannot infer private feature meanings or
+certify plugin behavior. Preserve each opaque value verbatim at the
+semantic JSON level, including its canonical bytes, feature token and
+document/block association. Validate those obligations on the candidate
+snapshot before publishing a transaction or exporting. The edit path may
+keep immutable sidecar values and check only affected associations and
+limits; it does not require a full JSON serialization or round trip per
+keystroke.
+
+| Proposed known-content change | Opaque preservation rule |
+| --- | --- |
+| Edit the text/marks of a known block, insert a known block, or move/reorder existing blocks | Permit the otherwise valid edit if the exact opaque value and its associated stable document/block ID and feature token remain intact. Do not reinterpret, relocate or rewrite unknown payloads. |
+| Delete a block/ancestor carrying an opaque bag, split/join/reidentify its block, change its type or change schema/feature identity | Hold the change when preservation cannot be established from the declared contract. Keep the source and committed snapshot intact; require a reviewed compatible transformation or explicit loss disposition under CODEC-002 before proceeding. |
+| Missing sidecar, changed capability declaration, invalidated association or unverified round trip | Reject, rather than publish known edits with missing or changed opaque data. |
+
+A host must not offer editable import if its edit/persistence/export path
+cannot carry and validate the sidecars. It may inspect and losslessly
+re-export the unchanged document instead. Known compatible feature
+transformations require their own validated preservation evidence. An
+unknown feature that depends on changing text or position semantics must
+not be declared optional by a producer; changes in that meaning require a
+recognized and validated feature or migration. No unknown block type becomes
 a live block merely because an associated feature is optional. A future
 opaque non-editable block representation would need its own schema/feature
 decision; v1 rejects unknown block types and never synthesizes a substitute.
@@ -185,7 +203,7 @@ No operation index is needed for whole-document/envelope failures.
 | Unsupported required feature, schema, block type or structural field | `schema-mismatch` with respectively `unsupported-required-feature`, `unsupported-schema`, `unknown-block-type`, or `unsupported-format-field`. Unknown validation/segmentation profile rejects with `unsupported-validation-profile` or `unsupported-segmentation-profile`. |
 | Malformed JSON/scalar/numeric token, duplicate key or wrong shape | `malformed-data` with reason `invalid-field-shape`, `invalid-scalar-encoding`, `invalid-number-encoding`, or `duplicate-property-key` as applicable. |
 | Duplicate ID, orphan/cycle/invalid parent, invalid mark position or quota breach | Use CORE-003 applicable `invalid-target`, `invalid-range` or `quota-rejected / limit-exceeded` and the relevant bounded limit ID. An unreachable row is `invalid-target / invalid-parent`. |
-| Unknown optional opaque value | Lossless unchanged-snapshot retention/re-export only if the full payload is admissible and preservable; otherwise reject. Never drop it silently. |
+| Unknown optional opaque value | Permit known-content editing and lossless export if the full admissible value, feature token and stable document/block association remain intact. Hold changes which cannot preserve them; never drop or rewrite data silently. |
 
 Migration is an explicitly reviewed source→target version and capability
 decision, not a version-string guess. Preserve immutable original bytes and
@@ -270,6 +288,18 @@ partially loaded or silently shortened document. An extension-number token
 `9007199254740993` must be rejected before rounding, even though the
 feature is optional. Import followed by a safe unchanged-snapshot export
 of the original fixture retains the data rather than reporting a loss.
+
+For an editable known-content contrast, append ASCII `!` to P1 at its
+valid trailing byte 20, leave its marks unchanged, and reorder G1 children
+to `[G2,P1]`. The portable result has the same P1 scalar sequence with one trailing
+`!` (21 UTF-8 bytes, hex `4165cc81f09f91a9e2808df09f92bbd790d7915a21`)
+and the prior ranges; preorder is `[H1,G1,G2,P2,P1]`.
+P1 still carries exactly the same canonical `example.fixture-note@1`
+value and the same block ID. Editing did not require running the feature.
+Independently propose deleting P1 or its ancestor G1 without an approved
+preservation/loss decision: reject with
+`schema-mismatch / opaque-extension-preservation-required`, leaving the
+entire committed snapshot, including the opaque bag, unchanged.
 
 Retain this exact fixture and the reviewed reference/negative dispositions.
 Future implementation must execute a canonical round trip and independent
