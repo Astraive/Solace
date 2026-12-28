@@ -1,9 +1,11 @@
-//! Initial native core primitive for the Cargo bootstrap.
+//! Native core revision and typed block primitives.
 //!
-//! This crate does not yet provide an editor, document, transaction, codec,
-//! persistence, or platform binding.
+//! The model is not a full editor, transaction engine, rich-text codec,
+//! persistence service, or platform binding.
 
 #![forbid(unsafe_code)]
+
+pub mod model;
 
 /// An opaque in-memory revision for one document lineage.
 ///
