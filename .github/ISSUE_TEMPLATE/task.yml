@@ -6,6 +6,7 @@ body:
       value: |
         Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
         Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+        Contributors submitting changes should follow the [PR workflow](https://github.com/Astraive/Solace/blob/main/docs/project/management/delivery/pull-request-workflow.md): commit subjects use `type(scope): msg` or `type(scope): msg [TICKET-ID]` for a real ticket. Use truthful primary authorship; AI agents may appear only as optional, truthful co-authors.
   - type: textarea
     id: tracking
     attributes:
