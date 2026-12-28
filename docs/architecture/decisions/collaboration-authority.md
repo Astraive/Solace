@@ -290,3 +290,6 @@ matrix with source contracts and explicit false-release controls; record
 exact revision, environment, reviewed expected outcomes and missing
 runtime evidence. The test plan is a desk review, not a Rust/WASM/native
 or service runtime pass.
+
+See the [production collaboration profile](../collaboration-profile.md)
+for the operation/conflict and target matrix.
