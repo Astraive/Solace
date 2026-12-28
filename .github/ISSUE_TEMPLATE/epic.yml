@@ -1,0 +1,52 @@
+name: Workstream epic
+description: Define an ownership boundary and reviewable outcomes.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
+        Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+  - type: textarea
+    id: tracking
+    attributes:
+      label: Planning references
+      description: 'If known: stable ID, parent, milestone, priority, size, owner and targets. Triage can supply missing
+        values.'
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal and source
+      description: Link the roadmap or vision and name the product outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and boundaries
+      description: Identify owning components and explicit non-goals; avoid duplicating other repositories.
+    validations:
+      required: true
+  - type: textarea
+    id: children
+    attributes:
+      label: Child acceptance outcomes
+      description: List atomic tasks or decisions, their acceptance evidence and prerequisite order.
+    validations:
+      required: true
+  - type: textarea
+    id: gate
+    attributes:
+      label: Phase and gate
+      description: Describe intended exit evidence and untested scope; do not claim acceptance.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related work
+      description: List hard prerequisites, what this unblocks, and related context with verified links; use none where
+        appropriate.
+    validations:
+      required: true

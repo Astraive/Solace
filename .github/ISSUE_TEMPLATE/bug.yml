@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible deviation from accepted behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
+        Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Revision and environment
+      description: Include package/app version or SHA, platform, device or browser and release/debug mode.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Use a minimal synthetic fixture. Keep private data out of reports.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Link documentation or the accepted requirement where available.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and impact
+      description: State frequency, affected scope, and any loss of work or compatibility problem.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and last known good revision
+      description: Provide redacted logs, fixture, screenshots, regression range or workaround if available.
+    validations:
+      required: false

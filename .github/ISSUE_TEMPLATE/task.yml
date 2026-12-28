@@ -1,0 +1,52 @@
+name: Planned work
+description: Propose an independently verifiable change to Solace.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Astraive/Solace/issues) and the [issue guide](https://github.com/Astraive/Solace/blob/main/docs/project/management/issues/issue-structure.md).
+        Do not include credentials, private workspaces, personal data or vulnerability details. Follow the [security policy](https://github.com/Astraive/Solace/blob/main/SECURITY.md) for private reports.
+  - type: textarea
+    id: tracking
+    attributes:
+      label: Planning references
+      description: 'If known: stable ID, parent, milestone, priority, size, owner and targets. Triage can supply missing
+        values.'
+    validations:
+      required: false
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome and source
+      description: What changes for a user or integrator? Link the requirement or decision.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and limits
+      description: Identify affected APIs, formats and targets, including explicit exclusions.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: State observable success, relevant failure or cancellation cases, and compatibility expectations.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification plan
+      description: Name the fixture, target, command or procedure, expected result and proposed proof.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related work
+      description: List hard prerequisites, what this unblocks, and related context with verified links; use none where
+        appropriate.
+    validations:
+      required: true

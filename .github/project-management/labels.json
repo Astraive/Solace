@@ -1,0 +1,232 @@
+[
+  {
+    "name": "priority:P0",
+    "color": "B60205",
+    "description": "Blocks an agreed exit criterion or risks data loss or unauthorized access."
+  },
+  {
+    "name": "priority:P1",
+    "color": "D93F0B",
+    "description": "Needed for an agreed phase outcome or compatibility decision."
+  },
+  {
+    "name": "priority:P2",
+    "color": "1D76DB",
+    "description": "Planned improvement with a documented alternative."
+  },
+  {
+    "name": "priority:P3",
+    "color": "64748B",
+    "description": "Optional refinement outside current exit criteria."
+  },
+  {
+    "name": "size:S",
+    "color": "DDF4FF",
+    "description": "Up to one person-day."
+  },
+  {
+    "name": "size:M",
+    "color": "80C8FF",
+    "description": "Over one through three person-days."
+  },
+  {
+    "name": "size:L",
+    "color": "3388D7",
+    "description": "Over three through five person-days."
+  },
+  {
+    "name": "size:XL",
+    "color": "123D72",
+    "description": "Roadmap or epic container only; split implementation."
+  },
+  {
+    "name": "kind:roadmap",
+    "color": "24292F",
+    "description": "Product scope and phase index."
+  },
+  {
+    "name": "kind:epic",
+    "color": "563D7C",
+    "description": "Workstream grouping independently verifiable outcomes."
+  },
+  {
+    "name": "kind:task",
+    "color": "0052CC",
+    "description": "One outcome with a test or reviewed decision."
+  },
+  {
+    "name": "kind:gate",
+    "color": "A40E26",
+    "description": "Independent phase sign-off; not a feature or release."
+  },
+  {
+    "name": "type:epic",
+    "color": "7353BA",
+    "description": "Coordinates a roadmap or workstream."
+  },
+  {
+    "name": "type:feature",
+    "color": "7353BA",
+    "description": "Adds a new user or integrator capability."
+  },
+  {
+    "name": "type:task",
+    "color": "7353BA",
+    "description": "Implements a bounded internal or integration change."
+  },
+  {
+    "name": "type:bug",
+    "color": "B60205",
+    "description": "Observed behavior differs from an accepted requirement."
+  },
+  {
+    "name": "type:enhancement",
+    "color": "7353BA",
+    "description": "Improves an existing capability."
+  },
+  {
+    "name": "type:chore",
+    "color": "7353BA",
+    "description": "Routine repository or tooling work."
+  },
+  {
+    "name": "type:documentation",
+    "color": "7353BA",
+    "description": "Changes a guide, specification or decision."
+  },
+  {
+    "name": "type:test",
+    "color": "7353BA",
+    "description": "Exercises a requirement or verifies a gate."
+  },
+  {
+    "name": "type:research",
+    "color": "7353BA",
+    "description": "Compares options and records a decision with evidence."
+  },
+  {
+    "name": "type:security",
+    "color": "7353BA",
+    "description": "Public defensive policy or hardening; report vulnerabilities privately."
+  },
+  {
+    "name": "type:refactor",
+    "color": "7353BA",
+    "description": "Changes internals without changing supported behavior."
+  },
+  {
+    "name": "type:performance",
+    "color": "7353BA",
+    "description": "Measures or improves a declared resource budget."
+  },
+  {
+    "name": "type:maintenance",
+    "color": "7353BA",
+    "description": "Maintains compatibility or an existing support commitment."
+  },
+  {
+    "name": "type:duplicate",
+    "color": "7353BA",
+    "description": "Points to a canonical issue; not a delivered outcome."
+  },
+  {
+    "name": "area:foundation",
+    "color": "0E8A16",
+    "description": "Product boundaries, design decisions and bootstrap."
+  },
+  {
+    "name": "area:engine",
+    "color": "0E8A16",
+    "description": "Rust document model, transactions, history and portable format."
+  },
+  {
+    "name": "area:wasm",
+    "color": "0E8A16",
+    "description": "Browser WASM build, ABI and compact transaction boundary."
+  },
+  {
+    "name": "area:sdk",
+    "color": "0E8A16",
+    "description": "Portable TypeScript API, extensions and packaging."
+  },
+  {
+    "name": "area:web",
+    "color": "0E8A16",
+    "description": "DOM rendering, composition, selection and web adapters."
+  },
+  {
+    "name": "area:native",
+    "color": "0E8A16",
+    "description": "Native editable surfaces, FFI and mobile adapters."
+  },
+  {
+    "name": "area:workspace",
+    "color": "0E8A16",
+    "description": "Self-hostable workspace, persistence and authorization."
+  },
+  {
+    "name": "area:sync",
+    "color": "0E8A16",
+    "description": "Optional synchronization, reconnect and collaboration."
+  },
+  {
+    "name": "area:integration",
+    "color": "0E8A16",
+    "description": "Independent SDK consumers, including proposed TONY integration."
+  },
+  {
+    "name": "area:documentation",
+    "color": "0E8A16",
+    "description": "Guides and contributor documentation."
+  },
+  {
+    "name": "area:quality",
+    "color": "0E8A16",
+    "description": "Verification, accessibility and comparative performance evidence."
+  },
+  {
+    "name": "area:release-engineering",
+    "color": "0E8A16",
+    "description": "Versioning, compatibility, artifacts and release readiness."
+  },
+  {
+    "name": "platform:all",
+    "color": "006B75",
+    "description": "Applies across all targets; exclusive of specific platform labels."
+  },
+  {
+    "name": "platform:browser",
+    "color": "006B75",
+    "description": "Browser SDK, renderer or WASM."
+  },
+  {
+    "name": "platform:ios",
+    "color": "006B75",
+    "description": "iOS device or simulator; distinguish evidence."
+  },
+  {
+    "name": "platform:android",
+    "color": "006B75",
+    "description": "Android device or emulator; distinguish evidence."
+  },
+  {
+    "name": "platform:desktop",
+    "color": "006B75",
+    "description": "Desktop integration or native host."
+  },
+  {
+    "name": "platform:server",
+    "color": "006B75",
+    "description": "Self-hosted service or storage deployment."
+  },
+  {
+    "name": "platform:node",
+    "color": "006B75",
+    "description": "Node.js or supported server-side JavaScript consumer."
+  },
+  {
+    "name": "path:critical",
+    "color": "B60205",
+    "description": "On a computed longest hard-prerequisite path to a gate."
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "repository": "Solace",
+    "id": "S0",
+    "title": "S0 — Foundation decisions",
+    "goal": "Agree document, SDK and ownership contracts and a representative verification plan.",
+    "entry_conditions": [
+      "Vision and initial architectural proposals are available for review."
+    ],
+    "exit_conditions": [
+      "Record reviewed boundary decisions, target matrix, pinned fixtures and explicit exclusions."
+    ],
+    "gate": "SQA-S0",
+    "risks": [
+      "Proposals mistaken for shipped or supported behavior."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Agree document, SDK and ownership contracts and a representative verification plan. Exit: Record reviewed boundary decisions, target matrix, pinned fixtures and explicit exclusions. Gate: SQA-S0."
+  },
+  {
+    "repository": "Solace",
+    "id": "S1",
+    "title": "S1 — Portable engine and WASM",
+    "goal": "Exercise identical editing and persistence semantics on native Rust and browser WASM.",
+    "entry_conditions": [
+      "S0 document and data contracts accepted."
+    ],
+    "exit_conditions": [
+      "Show native and browser WASM transaction, rejected-edit, history and import/export receipts against the same fixture."
+    ],
+    "gate": "SQA-S1",
+    "risks": [
+      "Native execution substituted for browser-WASM evidence."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Exercise identical editing and persistence semantics on native Rust and browser WASM. Exit: Show native and browser WASM transaction, rejected-edit, history and import/export receipts against the same fixture. Gate: SQA-S1."
+  },
+  {
+    "repository": "Solace",
+    "id": "S2",
+    "title": "S2 — TypeScript SDK and web editor",
+    "goal": "Prove independent browser embedding with responsive editing and correct input handling.",
+    "entry_conditions": [
+      "S1 core and WASM contracts accepted; SDK export scope agreed."
+    ],
+    "exit_conditions": [
+      "Demonstrate independent typed consumer, editing smoke, IME, selection and accessibility behavior, and comparative benchmark receipts."
+    ],
+    "gate": "SQA-S2",
+    "risks": [
+      "Engine-only speed treated as input-to-paint performance."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Prove independent browser embedding with responsive editing and correct input handling. Exit: Demonstrate independent typed consumer, editing smoke, IME, selection and accessibility behavior, and comparative benchmark receipts. Gate: SQA-S2."
+  },
+  {
+    "repository": "Solace",
+    "id": "S3",
+    "title": "S3 — Native mobile adapters",
+    "goal": "Verify shared engine access and editable surfaces on named iOS and Android targets.",
+    "entry_conditions": [
+      "S1 shared edit contract accepted; native boundary and platform matrix agreed."
+    ],
+    "exit_conditions": [
+      "Record release-build real-device typing, composition, selection and scrolling tests; identify simulator-only or untested targets separately."
+    ],
+    "gate": "SQA-S3",
+    "risks": [
+      "Simulator results interpreted as real-device support."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Verify shared engine access and editable surfaces on named iOS and Android targets. Exit: Record release-build real-device typing, composition, selection and scrolling tests; identify simulator-only or untested targets separately. Gate: SQA-S3."
+  },
+  {
+    "repository": "Solace",
+    "id": "S4",
+    "title": "S4 — Self-hosted workspace and sync",
+    "goal": "Demonstrate a private workspace deployment, durable edits and recovery.",
+    "entry_conditions": [
+      "S2 integration contract accepted; deploy, auth and sync scope agreed."
+    ],
+    "exit_conditions": [
+      "Prove clean self-host setup, workspace isolation, offline and reconnect behavior within scope, and backup restore on disposable data."
+    ],
+    "gate": "SQA-S4",
+    "risks": [
+      "Demo login or a mock sync test substituted for real authorization and recovery."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Demonstrate a private workspace deployment, durable edits and recovery. Exit: Prove clean self-host setup, workspace isolation, offline and reconnect behavior within scope, and backup restore on disposable data. Gate: SQA-S4."
+  },
+  {
+    "repository": "Solace",
+    "id": "S5",
+    "title": "S5 — Integration and release readiness",
+    "goal": "Verify versioned SDK consumption and publishability for an explicitly supported scope.",
+    "entry_conditions": [
+      "Required engine, SDK, adapter and workspace gates accepted for the proposed target set."
+    ],
+    "exit_conditions": [
+      "Record independent SDK/TONY integration candidate evidence where in scope, compatibility, source/artifact provenance and license review."
+    ],
+    "gate": "SQA-S5",
+    "risks": [
+      "Integration candidate or merged PR reported as public deployment or release."
+    ],
+    "signoff": [
+      "Responsible maintainer",
+      "Independent evidence reviewer",
+      "Project owner"
+    ],
+    "description": "Verify versioned SDK consumption and publishability for an explicitly supported scope. Exit: Record independent SDK/TONY integration candidate evidence where in scope, compatibility, source/artifact provenance and license review. Gate: SQA-S5."
+  }
+]
