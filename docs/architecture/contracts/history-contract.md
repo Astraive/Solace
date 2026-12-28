@@ -184,7 +184,7 @@ Start each contrasting case independently at the revision-15 row, with
 | Start and update provisional composition with text, then cancel before commit. | Revision **15**, P1 unchanged, original caret/selection and document unchanged, undo still `[]`, redo still `[M,T]`. No group or accepted document event. |
 | Submit atomic batch: insert `x` into P1 at byte 1, then insert another paragraph using existing ID P2 in G1 at index 1. | Reject duplicate ID in the second operation. Discard the staged insertion, leave revision **15**, P1 `a`, original caret, both stacks and change stream unchanged. |
 | Contrast: commit final IME text `é` at P1 byte 1 (valid composed scalar, UTF-8 length 2). | One new group I, revision **16**, P1 `aé`, caret P1 byte 3 after, undo `[I]`, redo `[]`. Intermediate composition updates create no group. |
-| Contrast: accepted two-operation command inserts a fresh paragraph P3 under G1 and applies a known mark in that new block. | One state-changing transaction, one revision and one isolated group, clears redo after validation. Undo restores the prior tree atomically. |
+| Contrast: accepted two-operation command inserts fresh paragraph P3, text `note`, under G1 at index 1; then applies `bold` to P3 bytes `[0, 4)`. | Revision **16** only, G1 children `[P1,P3]`, P3 text `note` entirely bold, P1 caret unchanged except revision. Undo `[C]`, redo `[]`. Undo C at base 16 publishes revision **17**, removes P3, restores G1 children `[P1]` and the P1 byte-1 after caret, undo `[]`, redo `[C]`. |
 
 ### Deleted-anchor history fixture
 
