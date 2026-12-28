@@ -239,3 +239,133 @@ fn block_result_limit_is_utf8_exact_inclusive_and_range_checked_first() {
     );
     assert_eq!(original, rich("é", &[(0, 2, Bold)]));
 }
+
+#[test]
+fn staged_heading_preserves_identity_properties_and_adjacent_snapshot() {
+    use solace_core::{
+        Revision,
+        model::{Block, BlockId, BlockProperties, BlockType, Document, DocumentId, HeadingLevel},
+    };
+    let id = |s| BlockId::new(s).unwrap();
+    let revision = Revision::initial();
+    let heading = Block::heading_with_marks(
+        id("H1"),
+        HeadingLevel::new(2).unwrap(),
+        rich(MIXED, &[(1, 17, Bold), (4, 19, Emphasis)]),
+    );
+    let adjacent = Block::paragraph_with_marks(id("P2"), rich("keep", &[(0, 4, Bold)]));
+    let document = Document::try_new(
+        DocumentId::new("fixture").unwrap(),
+        revision,
+        vec![id("H1"), id("P2")],
+        vec![heading, adjacent],
+    )
+    .unwrap();
+    let before = document.snapshot();
+    let head = &before.blocks()[0];
+    let next = head.with_replaced_text(4, 15, "🦀").unwrap();
+    assert_eq!(next.id(), head.id());
+    assert_eq!(next.block_type(), BlockType::Heading);
+    assert_eq!(
+        next.properties(),
+        BlockProperties::Heading {
+            level: HeadingLevel::new(2).unwrap()
+        },
+    );
+    assert_eq!(next.child_ids(), head.child_ids());
+    assert_eq!(next.text(), Some("Ae\u{301}🦀אבZ"));
+    assert_eq!(
+        runs(next.rich_text().unwrap()),
+        vec![
+            (1, 4, vec![Bold]),
+            (4, 10, vec![Bold, Emphasis]),
+            (10, 12, vec![Emphasis])
+        ]
+    );
+    assert_eq!(head.text(), Some(MIXED));
+    assert_eq!(
+        before.blocks()[1].rich_text(),
+        Some(&rich("keep", &[(0, 4, Bold)]))
+    );
+
+    // Document assembly is still a caller-owned staging step. This primitive
+    // neither mutates the admitted snapshot nor publishes a revision.
+    let staged = Document::try_new(
+        before.document_id().clone(),
+        revision,
+        before.root_child_ids().to_vec(),
+        vec![next, before.blocks()[1].clone()],
+    )
+    .unwrap()
+    .snapshot();
+    assert_eq!(staged.blocks()[0].id(), head.id());
+    assert_eq!(
+        staged.blocks()[1].rich_text(),
+        before.blocks()[1].rich_text()
+    );
+    assert_eq!(staged.root_child_ids(), before.root_child_ids());
+    assert_eq!(staged.revision(), revision);
+    assert!(std::sync::Arc::ptr_eq(&before, &document.snapshot()));
+}
+
+#[test]
+fn invalid_or_oversize_block_splice_has_no_effect_on_target_marks_or_neighbor() {
+    use solace_core::{
+        Revision,
+        model::{Block, BlockId, Document, DocumentId},
+    };
+    let id = |s| BlockId::new(s).unwrap();
+    let block =
+        Block::paragraph_with_marks(id("P1"), rich(MIXED, &[(1, 17, Bold), (4, 19, Emphasis)]));
+    let adjacent = Block::paragraph_with_marks(id("P2"), rich("keep", &[(0, 4, Bold)]));
+    let document = Document::try_new(
+        DocumentId::new("fixture").unwrap(),
+        Revision::initial(),
+        vec![id("P1"), id("P2")],
+        vec![block, adjacent],
+    )
+    .unwrap();
+    let before = document.snapshot();
+    let target = &before.blocks()[0];
+    assert_eq!(
+        target.with_replaced_text(4, 21, "x").err(),
+        Some(TextEditError::Offset(OffsetError::OffsetOutsideText))
+    );
+    assert_eq!(
+        target
+            .with_replaced_text(4, 15, &"x".repeat(1_048_576))
+            .err(),
+        Some(TextEditError::BlockTextBytesExceeded)
+    );
+    let after = document.snapshot();
+    assert!(std::sync::Arc::ptr_eq(&before, &after));
+    assert_eq!(
+        after.blocks()[0].rich_text(),
+        Some(&rich(MIXED, &[(1, 17, Bold), (4, 19, Emphasis)]))
+    );
+    assert_eq!(
+        after.blocks()[1].rich_text(),
+        Some(&rich("keep", &[(0, 4, Bold)]))
+    );
+    assert_eq!(after.revision(), Revision::initial());
+}
+
+#[test]
+fn group_target_refuses_and_unadmitted_oversize_plain_source_refuses() {
+    use solace_core::model::{Block, BlockId};
+    let id = |s| BlockId::new(s).unwrap();
+    let group = Block::group(id("G1"), vec![id("P1")]);
+    assert_eq!(
+        group.with_replaced_text(0, 0, "x").err(),
+        Some(TextEditError::NonTextTarget)
+    );
+    assert_eq!(group.child_ids(), &[id("P1")]);
+    // CORE-006 plain construction may represent a candidate before document
+    // admission. Cannot use this operation to admit an invalid source.
+    let over = Block::paragraph(id("P1"), "x".repeat(1_048_577));
+    assert_eq!(
+        over.with_replaced_text(0, 1, "").err(),
+        Some(TextEditError::BlockTextBytesExceeded)
+    );
+    assert_eq!(over.text().unwrap().len(), 1_048_577);
+}
