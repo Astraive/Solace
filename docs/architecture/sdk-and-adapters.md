@@ -26,6 +26,7 @@ standalone web composition, minimum text preset and optional chrome.
 | `ui` | Grayscale semantic tokens and accessible visual primitives; no document logic. | Shared implementation package; independent publication undecided. |
 | `icons` | Original framework-independent SVG geometry and individual glyph exports. | Shared implementation package; independent publication undecided. |
 | `test-kit` | Reusable synthetic fixtures, assertions, and host harness helpers. | Repo-internal dev dependency; never a production dependency. |
+| `mcp` | Optional official MCP server/client SDK wrapper over injected scoped domain operations, transport and protocol lifecycle. | Independent integration package candidate; no dependency of SDK/editor/apps and no production host qualification. See [MCP-001](mcp-sdk-boundary.md). |
 
 Publishing internal packages as transitive build artifacts, if needed, does
 not make their APIs supported for third-party use. Decide stable exports,
@@ -47,6 +48,11 @@ Web workspace / Tauri web surface / TONY / other React hosts
 Custom DOM host  → packages/dom → packages/sdk
 Custom host      → packages/sdk
 Mobile app       → packages/mobile → packages/sdk
+
+Optional MCP host/composition (not a new mandatory app)
+  → packages/mcp   [no internal direct production dependencies]
+    receives host-injected authorized domain interface
+  Host separately uses local SDK/core authority or authorized Axum API.
 
 Browser host provides WASM implementation of the SDK engine boundary:
   solace-wasm → solace-core + solace-codec
@@ -72,6 +78,10 @@ or use `sdk` with a custom renderer. Hosts provide a document, persistence
 and permissions as needed. The composed editor does not import a Solace
 workspace app or require a server, account, or network connection for edits.
 TONY uses the same supported APIs as any other host.
+The MCP wrapper is a separately chosen, independent host integration,
+not an editor, app, account or model-provider prerequisite. A configured
+service call is not a source dependency or alternate authority; the
+base SDK/native/browser edit paths remain unchanged.
 
 ## Engine and edit flow
 

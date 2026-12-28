@@ -32,6 +32,13 @@ optional feature or conditional import, requires a reviewed revision of
 this decision. Keep the graph acyclic across all targets, not just the
 default build.
 
+Additive scope amendment in [MCP-001](../mcp-sdk-boundary.md):
+reserve one optional planned TypeScript integration member with no
+internal production imports. The original direct dependency edges and
+standalone editor, native and workspace ownership remain unchanged;
+adding the MCP member does not authorize any existing member to import
+it or widen privileges.
+
 | Planned member | Owns | Allowed direct production dependencies within Solace |
 | --- | --- | --- |
 | `crates/solace-core` | Document invariants, transactions, revision and history semantics | None |
@@ -50,6 +57,7 @@ default build.
 | `packages/test-kit` | Synthetic fixtures and host test harness helpers | None |
 | `packages/ui` | Semantic tokens and accessible UI primitives | None |
 | `packages/icons` | Framework-independent original glyphs | None |
+| `packages/mcp` | Optional official MCP server/client SDK wrapper, host-injected scoped domain interface and transport adapters | None |
 | `apps/web` | Browser workspace navigation, page lifecycle and host composition | `packages/editor`, `packages/sdk`, `packages/ui`, `packages/icons`, `crates/solace-wasm` (browser binding artifact) |
 | `apps/desktop` | Tauri desktop shell, WebView host composition and explicit local privileges | `packages/editor`, `packages/sdk`, `packages/ui`, `packages/icons`, `crates/solace-wasm` (WebView binding artifact) |
 | `apps/mobile` | Expo workspace shell and platform-native editor composition | `packages/mobile`, `packages/sdk`, `crates/solace-native` (native binding artifact) |
@@ -63,7 +71,13 @@ must not discover a workspace or import a concrete binding itself. A web
 host may supply editor or UI inputs through published interfaces rather
 than importing internal code. A workspace app's optional calls to a
 service are remote protocol interactions, not source imports from the
-server crate; the editor still works without them.
+server crate; the editor still works without them. The optional MCP
+integration also receives a narrow domain port from its host: a local
+host may use its existing permission-checked SDK/core boundary, and
+a configured remote host may call the separately authorized Axum API.
+These are injected interface/protocol interactions, not new internal
+source import edges. No package, app or crate acquires an MCP runtime,
+subprocess, file or shared-service privilege by this addition.
 
 `packages/test-kit` is available to tests and benchmark harnesses only.
 Do not ship that package with production code or expose it through public
@@ -97,6 +111,8 @@ example needs login, a workspace app, a datastore, or a network connection.
 | `packages/sdk` → `crates/solace-wasm` or `crates/solace-native` as a hardwired dependency | Reject | Binding choice belongs to the host so other adapters and standalone execution stay portable. |
 | `apps/web` → `packages/editor`; browser host injects a WASM binding into the SDK | Allow | The app consumes the embedding API. Injection satisfies the interface without adding a reverse SDK dependency. |
 | `apps/mobile` → `packages/mobile`; native host injects the native binding | Allow | The host connects the native surface with the same semantics without importing the web editor or workspace service. |
+| `packages/sdk` or `crates/solace-core` → `packages/mcp`; MCP imports backend storage or SDK implementation | Reject | The new member is optional and receives an injected authorized port; no reverse network dependency or second model/storage authority. |
+| Existing app or Rust server adds direct MCP package import, including optional feature or native subprocess adapter | Requires separate reviewed revision | No new member edge was admitted; select actual host and privilege/target scope first. |
 
 ## Toolchain and pinning
 
