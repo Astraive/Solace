@@ -6,9 +6,12 @@
 //! host authority or persistence operation. Initialize the draft once from
 //! the admitted model. Insertion preflights only its candidate, exact parent,
 //! position, bounded parent chain and budgets. Deletion preflights its exact
-//! subtree/attachment, slot repairs and checked accounting. Neither edit
-//! copies the whole document or publishes; the later transaction engine
-//! owns the final staging strategy. IDs removed within this draft cannot
+//! subtree/attachment, slot repairs and checked accounting. Splitting
+//! checks both text parts and their paired structural change; movement
+//! checks current ancestry, post-detach position and prospective subtree
+//! depth. Staged edits neither copy the whole document per operation nor
+//! publish; the later transaction engine owns the final staging strategy.
+//! IDs removed within this draft cannot
 //! be recycled by ordinary insertion or splitting. Persisted lineage history/identity
 //! allocation, including intentional restore, remains a separate concern.
 
@@ -94,10 +97,10 @@ impl Totals {
 
 /// A provisional structural stage, initialized only from an admitted bound
 /// snapshot. It keeps the original snapshot alive and exposes read-only
-/// observations of the draft; there is no unrestricted mutable store or
-/// schema rebind, unrestricted existing-ID replacement, move or commit API.
-/// Insertion, deletion and splitting remain staged operations, not history
-/// publication.
+/// observations of the draft; there is no unrestricted mutable store,
+/// schema rebind, unrestricted existing-ID replacement or commit API.
+/// Insertion, deletion, splitting and movement remain staged operations,
+/// not history publication.
 pub struct StructuralStage {
     base: Arc<SchemaBoundSnapshot>,
     store: BlockStore,
@@ -173,7 +176,7 @@ impl StructuralStage {
         self.store.ordered_walk()
     }
 
-    // The stage starts from a valid tree and only admits new single records.
+    // Each insertion adds a single record to a valid staged tree.
     // Its indexed ancestor walk is bounded by the structural depth profile,
     // not a full preorder scan; no unbounded walk on a broken parent index.
     fn check_insert_depth(&self, parent: &Parent) -> Result<(), InsertionError> {
