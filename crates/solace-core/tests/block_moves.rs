@@ -8,8 +8,8 @@ use solace_core::{
         CORE_VALIDATION_PROFILE, PropertyRecord, PropertyValue, SchemaBlockInput,
         SchemaBoundDocument, SchemaDefinition, SchemaRegistry,
     },
-    block_store::Parent,
-    model::{BlockId, BlockProperties, BlockType, DocumentId, ModelError},
+    block_store::{LookupError, Parent, StoreError},
+    model::{Block, BlockId, BlockProperties, BlockType, DocumentId, ModelError},
     rich_text::{Mark, MarkSpan, RichText},
 };
 use std::sync::Arc;
@@ -237,6 +237,62 @@ fn cross_parent_subtree_and_root_move_preserves_descendant_ids_content_and_marks
 }
 
 #[test]
+fn invalid_target_parent_or_post_removal_position_preserves_tree_and_index() {
+    let document = reference();
+    let prior = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&prior)).unwrap();
+    let roots = stage.root_child_ids().to_vec();
+    let old = projection(&stage);
+    let old_counts = counts(&stage);
+    let cases = [
+        (MoveTarget::Root, Parent::Root, 0, MoveError::RootTarget),
+        (
+            target("missing"),
+            Parent::Root,
+            0,
+            MoveError::Store(StoreError::Lookup(LookupError::UnknownBlock)),
+        ),
+        (
+            target("G3"),
+            parent("missing"),
+            0,
+            MoveError::Store(StoreError::Lookup(LookupError::UnknownBlock)),
+        ),
+        (
+            target("G3"),
+            parent("P2"),
+            0,
+            MoveError::Store(StoreError::NonGroupParent),
+        ),
+        (
+            target("P1"),
+            parent("G1"),
+            3,
+            MoveError::Store(StoreError::InvalidChildIndex),
+        ),
+        (
+            target("P1"),
+            parent("G1"),
+            usize::MAX,
+            MoveError::Store(StoreError::InvalidChildIndex),
+        ),
+        (
+            target("G3"),
+            Parent::Root,
+            4,
+            MoveError::Store(StoreError::InvalidChildIndex),
+        ),
+    ];
+    for (target, dest, index, expected) in cases {
+        assert_eq!(stage.move_block(target, dest, index), Err(expected));
+        assert_eq!(projection(&stage), old);
+        assert_eq!(stage.root_child_ids(), roots);
+        assert_eq!(counts(&stage), old_counts);
+        assert!(Arc::ptr_eq(&prior, &document.snapshot()));
+    }
+}
+
+#[test]
 fn moving_into_self_or_descendant_refuses_before_changing_ancestor_index() {
     let document = reference();
     let mut stage = StructuralStage::from_snapshot(document.snapshot()).unwrap();
@@ -301,4 +357,63 @@ fn prospective_depth_checks_entire_subtree_height_not_only_moved_root() {
     assert_eq!(projection(&stage), checkpoint);
     assert_eq!(counts(&stage), old_counts);
     assert!(Arc::ptr_eq(&prior, &document.snapshot()));
+}
+
+#[test]
+fn ordinary_id_root_is_not_the_virtual_root_target() {
+    let document = reference();
+    let mut stage = StructuralStage::from_snapshot(document.snapshot()).unwrap();
+    stage
+        .insert(
+            Parent::Root,
+            3,
+            Block::paragraph(bid("root"), "ordinary".into()),
+        )
+        .unwrap();
+    let moved = stage.move_block(target("root"), parent("G2"), 0).unwrap();
+    assert_eq!(moved.block_id, bid("root"));
+    assert_eq!(stage.parent_of(&bid("root")).unwrap(), &parent("G2"));
+    assert_eq!(stage.lookup(&bid("root")).unwrap().text(), Some("ordinary"));
+    assert_eq!(
+        stage.move_block(MoveTarget::Root, parent("G2"), 0),
+        Err(MoveError::RootTarget)
+    );
+}
+
+#[test]
+fn both_physical_group_slot_directions_and_root_list_reorder_are_exact() {
+    let document = reference();
+    let base = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&base)).unwrap();
+    let original = projection(&stage);
+    let original_counts = counts(&stage);
+
+    // Existing cross-parent test covers G1's earlier slot -> G2's later
+    // slot. This path covers root->group, the reverse physical slots,
+    // and same-root-list post-detach ordering without relying on rows.
+    stage.move_block(target("G3"), Parent::Root, 1).unwrap();
+    let into_group = stage.move_block(target("G3"), parent("G2"), 1).unwrap();
+    assert_eq!(into_group.source_parent, Parent::Root);
+    assert_eq!(into_group.source_index, 1);
+    assert_eq!(
+        stage.ordered_children(&parent("G2")).unwrap(),
+        &[bid("P2"), bid("G3")]
+    );
+    let back = stage.move_block(target("G3"), parent("G1"), 1).unwrap();
+    assert_eq!(back.source_parent, parent("G2"));
+    assert_eq!(back.destination_parent, parent("G1"));
+    assert_eq!(stage.parent_of(&bid("P3")).unwrap(), &parent("G3"));
+    assert_eq!(projection(&stage), original);
+
+    stage.move_block(target("H1"), Parent::Root, 0).unwrap();
+    assert_eq!(stage.root_child_ids(), &[bid("H1"), bid("G1"), bid("G2")]);
+    assert_eq!(
+        stage.move_block(target("H1"), Parent::Root, 3),
+        Err(MoveError::Store(StoreError::InvalidChildIndex))
+    );
+    assert_eq!(stage.root_child_ids(), &[bid("H1"), bid("G1"), bid("G2")]);
+    stage.move_block(target("H1"), Parent::Root, 2).unwrap();
+    assert_eq!(projection(&stage), original);
+    assert_eq!(counts(&stage), original_counts);
+    assert!(Arc::ptr_eq(&base, &document.snapshot()));
 }
