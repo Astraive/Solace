@@ -50,7 +50,7 @@ Do not claim the selected profile merely because an API object exists.
 | --- | --- | --- |
 | Transactions/concurrency | One database transaction validates current generation and publishes all page/asset records. Service can coordinate concurrent authorized clients with row locking/constraints; no multi-node guarantee follows. | One database transaction can publish the same records, with multiple readers but one writer at a time. An embedded process must handle busy/lock failures and use a compatible local filesystem. |
 | Migrations | Versioned schema changes and staged data conversion; require transaction-capable DDL/data steps or an explicit offline recovery plan for nontransactional operations. | Explicit schema/data migrations in a qualified transaction and separate copy/backup before migration. Verify locking, restart and rollback; no automatic cross-database downgrade. |
-| Backup and restore | Matched versioned `pg_dump` / restore or reviewed physical backup/WAL recovery. Restore into an isolated candidate and verify page metadata, exact codec bytes, asset closure and authorization scope. | SQLite online backup API or a verified consistent offline copy; not copying a live main file while ignoring journal/WAL state. Restore into an isolated database and verify the same closure. |
+| Backup and restore | Matched versioned `pg_dump` / restore or reviewed physical backup/WAL recovery. Restore into an isolated candidate and verify page metadata, exact codec bytes, asset closure and authorization scope; include required roles/configuration separately, not inferred from a database dump. | SQLite online backup API or a verified consistent offline copy; not copying a live main file while ignoring journal/WAL state. Restore into an isolated database and verify the same closure. |
 | Operating cost | Separate database service/process, connections, disk, patching and backup storage/restore operations. More work than embedded storage; no price or resource benchmark claimed. | No separate server database service; simpler single-node operation, local-file backup, resource and operations cost. Writer contention and topology constraints become service concerns. |
 | Fit | Selected because the intended service has concurrent workspace requests, transactional metadata/asset coordination and a later scale/collaboration path. Avoid forcing a storage-engine migration merely to add service concurrency. | Keep as alternative if a deliberately small single-process server proves sufficient. For desktop, exactly this low-overhead local owner is a better fit than operating a PostgreSQL service. |
 
@@ -220,8 +220,10 @@ The page fixture has a known portable v1 document, an existing
 committed generation and an accepted working edit with a new
 attachment. The new attachment is workspace metadata, not an
 unrecognized core block type. Exact example asset bytes and snapshot
-digests are recorded. Each case independently resets to its declared
-initial authority state.
+digests are recorded. Each of the 25 cases independently resets to its declared
+initial authority state. Fixture revision 1 has 23946 bytes, SHA-256
+`d8f306b7f268e6033777a7c1b8a8e8e189ac22aae4d5026679d5b959e657fbee`. Scenario reason labels are design notation,
+not stable service API error codes.
 
 For reference, on a qualified local authority a complete transaction
 publishes the document and *both* asset references at generation 4;
