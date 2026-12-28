@@ -7,7 +7,9 @@
 [QA-001](https://github.com/Astraive/Solace/issues/47) are accepted.
 Reuse the Rust editing authority and portable codec; native Swift/Kotlin
 hosts compose through `solace-native`, not a second document engine,
-DOM adapter, JavaScript editing loop, or persistence service.
+DOM adapter, JavaScript editing loop, or persistence service. See the
+[native target matrix](native-target-matrix.md) for planned device and
+simulator distinctions.
 
 ## ABI identity and exact field representation
 
