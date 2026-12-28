@@ -5,7 +5,7 @@
 //! record can be attached once, but moves, removal, editing, history, resource
 //! admission and durable state are separate engine decisions.
 
-use crate::model::{Block, BlockId, BlockType};
+use crate::model::{Block, BlockId, BlockType, ModelError};
 use std::collections::HashMap;
 
 /// The virtual root is typed separately from all opaque block IDs.
@@ -229,6 +229,60 @@ impl BlockStore {
         }
         Ok(slot)
     }
+
+    /// Build the persistent index for an already validated complete tree in
+    /// semantic preorder. This is private to model admission: no detached
+    /// records or arbitrary unreviewed row order can enter a live snapshot.
+    pub(crate) fn from_validated_order(
+        root_child_ids: Vec<BlockId>,
+        blocks: Vec<Block>,
+    ) -> Result<Self, ModelError> {
+        let mut by_id = HashMap::with_capacity(blocks.len());
+        for (slot, block) in blocks.iter().enumerate() {
+            if by_id
+                .insert(block.id().clone(), Entry { slot, parent: None })
+                .is_some()
+            {
+                return Err(ModelError::DuplicateBlockId);
+            }
+        }
+        for id in &root_child_ids {
+            set_parent(&mut by_id, id, Parent::Root)?;
+        }
+        for block in &blocks {
+            for child in block.child_ids() {
+                set_parent(&mut by_id, child, Parent::Block(block.id().clone()))?;
+            }
+        }
+        if by_id.values().any(|entry| entry.parent.is_none()) {
+            return Err(ModelError::UnreachableBlock);
+        }
+        Ok(Self {
+            root_child_ids,
+            blocks,
+            by_id,
+        })
+    }
+
+    // Only the immutable model snapshot calls this, after construction via
+    // from_validated_order and without any mutable store access thereafter.
+    // A mutable construction store must instead use ordered_walk.
+    pub(crate) fn preordered_snapshot_blocks(&self) -> &[Block] {
+        &self.blocks
+    }
+}
+
+fn set_parent(
+    index: &mut HashMap<BlockId, Entry>,
+    id: &BlockId,
+    parent: Parent,
+) -> Result<(), ModelError> {
+    let entry = index.get_mut(id).ok_or(ModelError::MissingBlock)?;
+    if entry.parent.is_some() {
+        return Err(ModelError::InvalidParent);
+    }
+    entry.parent = Some(parent);
+    Ok(())
 }
 
 fn children_mut<'a>(

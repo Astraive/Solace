@@ -1,6 +1,7 @@
 use solace_core::{
+    Revision,
     block_store::{BlockStore, LookupError, Parent, StoreError},
-    model::{Block, BlockId, BlockProperties, HeadingLevel},
+    model::{Block, BlockId, BlockProperties, BlockType, Document, DocumentId, HeadingLevel},
 };
 
 fn bid(value: &str) -> BlockId {
@@ -235,6 +236,65 @@ fn attaching_new_detached_records_is_not_a_move_or_reparent_api() {
     assert_eq!(
         store.ordered_children(&parent("G1")).unwrap(),
         &[bid("D"), bid("P1"), bid("G3")]
+    );
+}
+
+#[test]
+fn immutable_snapshot_index_reconstructs_semantic_order_from_shuffled_records() {
+    let document = Document::try_new(
+        DocumentId::new("doc-a").unwrap(),
+        Revision::initial(),
+        vec![bid("G1"), bid("G2"), bid("H1")],
+        vec![
+            heading(),
+            paragraph("P2", "keep"),
+            Block::group(bid("G2"), vec![bid("P2")]),
+            paragraph("P3", "solar ink"),
+            Block::group(bid("G3"), vec![bid("P3")]),
+            paragraph("P1", "alpha"),
+            Block::group(bid("G1"), vec![bid("P1"), bid("G3")]),
+        ],
+    )
+    .unwrap();
+    let snapshot = document.snapshot();
+    drop(document);
+    let store = reference_store();
+    let snapshot_order: Vec<_> = snapshot
+        .blocks()
+        .iter()
+        .map(|b| b.id().as_str().to_owned())
+        .collect();
+    assert_eq!(snapshot_order, walk(&store));
+    // Both indexed snapshot and independently inserted store return exact values.
+    for id in ["G1", "P1", "G3", "P3", "G2", "P2", "H1"] {
+        let key = bid(id);
+        let a = snapshot.lookup(&key).unwrap();
+        let b = store.lookup(&key).unwrap();
+        assert_eq!(a.id(), b.id());
+        assert_eq!(a.block_type(), b.block_type());
+        assert_eq!(a.properties(), b.properties());
+        assert_eq!(a.text(), b.text());
+        assert_eq!(a.child_ids(), b.child_ids());
+        assert_eq!(
+            snapshot.parent_of(&key).unwrap(),
+            store.parent_of(&key).unwrap()
+        );
+    }
+    assert_eq!(
+        snapshot.lookup(&bid("P4")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    assert_eq!(
+        snapshot.ordered_children(&Parent::Root).unwrap(),
+        snapshot.root_child_ids()
+    );
+    assert_eq!(
+        snapshot.ordered_children(&parent("G3")).unwrap(),
+        &[bid("P3")]
+    );
+    assert_eq!(
+        snapshot.lookup(&bid("P3")).unwrap().block_type(),
+        BlockType::Paragraph
     );
 }
 
