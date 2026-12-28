@@ -27,6 +27,10 @@ The Rust engine should own long-lived document state. Browser and native bridges
 
 The [Unicode offset and selection-anchor contract](contracts/selection-offsets.md) specifies the distinction between Rust UTF-8 storage, UTF-16 host ranges, and extended grapheme boundaries. Verify conversion, combining marks, emoji sequences, right-to-left selections, and composition before exposing public APIs. A renderer maps presentation selection to stable document anchors; DOM coordinates do not enter the core.
 
+The [compact change-set and resnapshot contract](contracts/change-sets.md)
+defines atomic result alternatives, ordered replay and recovery when a
+consumer misses a revision, independent of the later wire format.
+
 ## Acceptance evidence
 
 - Deterministic edit/undo/redo traces with exact document, history and revision expectations.
