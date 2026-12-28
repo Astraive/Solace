@@ -191,6 +191,73 @@ impl BlockStore {
         Ok(())
     }
 
+    /// Internal compound split application for the admitted structural stage.
+    /// Recheck current identity, source/part shape, parent and insertion slot
+    /// before acquiring a mutable child list; no caller-visible prepared token
+    /// and no ordinary typed failure after the first mutation. Schema, exact
+    /// mark construction and incremental resource accounting are the stage's
+    /// responsibilities, not a public bypass on this store.
+    pub(crate) fn replace_leaf_and_insert_sibling(
+        &mut self,
+        original_id: &BlockId,
+        parent: Parent,
+        second_index: usize,
+        first: Block,
+        second: Block,
+    ) -> Result<(), StoreError> {
+        let entry = self.live_entry(original_id).map_err(StoreError::Lookup)?;
+        let old_slot = entry.slot;
+        if entry.parent.as_ref() != Some(&parent) {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let original = &self.blocks[old_slot];
+        if first.id() != original_id
+            || first.block_type() != original.block_type()
+            || second.block_type() != original.block_type()
+            || first.properties() != original.properties()
+            || second.properties() != original.properties()
+            || !original.child_ids().is_empty()
+            || !first.child_ids().is_empty()
+            || !second.child_ids().is_empty()
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let source_text = original.text().ok_or(StoreError::InconsistentIndex)?;
+        let first_text = first.text().ok_or(StoreError::InconsistentIndex)?;
+        let second_text = second.text().ok_or(StoreError::InconsistentIndex)?;
+        if first_text.len().checked_add(second_text.len()) != Some(source_text.len())
+            || !source_text.starts_with(first_text)
+            || !source_text.ends_with(second_text)
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        self.validate_new_block(&second)?;
+        let parent_slot = self.validated_parent_slot(&parent, second_index)?;
+        let first_index = second_index
+            .checked_sub(1)
+            .ok_or(StoreError::InvalidChildIndex)?;
+        let children = self.ordered_children(&parent).map_err(StoreError::Lookup)?;
+        if children.get(first_index) != Some(original_id) {
+            return Err(StoreError::InvalidChildIndex);
+        }
+        let second_id = second.id().clone();
+        let second_slot = self.blocks.len();
+        // The last fallible access precedes mutation. The original is a
+        // checked text slot, so cannot be the group owning this child list.
+        let children = children_mut(parent_slot, &mut self.root_child_ids, &mut self.blocks)?;
+        children.insert(second_index, second_id.clone());
+        self.blocks[old_slot] = first;
+        self.blocks.push(second);
+        self.by_id.insert(
+            second_id,
+            Entry {
+                slot: second_slot,
+                parent: Some(parent),
+            },
+        );
+        Ok(())
+    }
+
     /// Attach a previously staged single detached block exactly once. This
     /// cannot move an already attached block or use a detached parent. A
     /// failed attachment keeps the detached record unadmitted.
