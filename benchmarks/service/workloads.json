@@ -1,0 +1,875 @@
+{
+  "status": "proposed-research-only",
+  "sourceIssue": "SCALE-001",
+  "fixtureStatus": "not-registered",
+  "qualificationStatus": "Not run",
+  "observed": null,
+  "scopeNote": "Synthetic experiment planning; not a deployed topology, measurement, availability commitment, SLA or authorization to provision infrastructure. Pin actual compatible generator, versions, artifacts, host, scope and fault model before any run.",
+  "samplePlan": {
+    "independentRepetitions": 3,
+    "seeds": [
+      67001,
+      67002,
+      67003
+    ],
+    "warmupSeconds": 300,
+    "steadySeconds": 900,
+    "burstSeconds": 60,
+    "recoveryWindowSeconds": 600,
+    "resourceSamplingSeconds": 5,
+    "minimumSuccessfulObservationsPerQuantilePerFamilyPerRun": {
+      "p50": 100,
+      "p95": 400,
+      "p99": 1000
+    },
+    "sampling": "Open-loop declared arrival schedule including driver-side dropped/late requests, deadlines and all completions; separate warmup, steady, burst, reconnect, forced fault and recovery. Do not pool configurations or keep sampling to pass. Insufficient opportunities or successes for a quantile: Insufficient evidence, not Pass.",
+    "lowRateSupplement": {
+      "steadySeconds": 1800,
+      "when": "Predeclare before any observations when a required steady family cannot even receive 1000 opportunities in 900 seconds at its planned arrival rate. Run the same candidate, rate and 3 independent seeds as a separate 1800-second steady trial with original warmup, never append observations retrospectively or pool primary and supplemental runs. Insufficient correct samples still means insufficient evidence; do not sample until passing. Sparse fault/recovery controls report actual counts/time series, not fabricated quantiles.",
+      "observed": null
+    }
+  },
+  "dataset": {
+    "syntheticOnly": true,
+    "documentsPerWorkspace": 10,
+    "sizeAssignmentByDocumentOrdinal": {
+      "1Through8": 1000,
+      "9": 10000,
+      "10": 50000
+    },
+    "content": "Use future pinned 1k/10k/50k workload generator from QA-003 compatible with accepted schema/profile; store actual bytes, hashes, structure, seed, asset and optional sidecar closure. Do not claim fixture registration before pinning.",
+    "skew": "For multi-tenant read traffic, concentrate 60% in first 20% of synthetic tenant scopes and 40% in remaining tenant scopes. For the private single-tenant baseline, apply the same skew to workspaces instead; do not describe those workspaces as independent hosted tenants. Declare hot document ordinals and deterministic selection. Keep positive write fences and actor scopes valid; expected denial/retry controls separate.",
+    "authoritativeIdentity": "Synthetic tenant/workspace/document/asset/operation IDs, never portable ID alone; tenant-first permission and immutable document association.",
+    "assetNote": "Proposed bytes depend on approved upload/asset/transaction limits; an incompatible case is held or reviewed under a new pinned scope, not silently reduced.",
+    "workspacePerTenantDefault": 1
+  },
+  "proposedScenarios": [
+    {
+      "id": "standalone-isolation-control",
+      "profile": "local-no-network",
+      "requires": [
+        "qualified-local-engine-and-sdk"
+      ],
+      "documentBlockCountsTestedSeparately": [
+        1000,
+        10000,
+        50000
+      ],
+      "concurrentEditorsPerDocument": 1,
+      "serverMetrics": "out-of-scope for local-only profile; record reviewed Not applicable, never infer server support",
+      "note": "No server, peer, account or mandatory workspace persistence. Exercise accepted/rejected core path and explicit export; actual host durability separately qualified.",
+      "observed": null,
+      "preconditions": "Initialize and admit the standalone host and required static WASM/client artifacts before measured offline editing. Cold offline app launch/cache is a separate host receipt, not implied. Disable workspace/service requests during local edit/export.",
+      "networkRequestsPermittedDuringAdmittedLocalEdit": 0
+    },
+    {
+      "id": "single-baseline",
+      "profile": "single-instance-self-host",
+      "requires": [
+        "qualified-single-instance",
+        "revisioned-single-writer-sync-if-reconnect"
+      ],
+      "tenants": 1,
+      "documents": 100,
+      "documentSizeCounts": {
+        "1000": 80,
+        "10000": 10,
+        "50000": 10
+      },
+      "concurrency": {
+        "activeDocumentsWithAuthorizedWriters": 10,
+        "editorsPerActiveDocument": 1,
+        "activeEditorsAcrossDocs": 10,
+        "concurrentReaders": 10,
+        "sameDocAdditionalContenders": 0,
+        "proposedConcurrentSubscriptions": 10,
+        "concurrentMcpClientsConditional": 0
+      },
+      "offeredRequestsPerSecond": {
+        "steady": 45,
+        "burst": 90
+      },
+      "attachments": [
+        {
+          "count": 16,
+          "sizeBytes": 262144
+        },
+        {
+          "count": 4,
+          "sizeBytes": 4194304
+        }
+      ],
+      "offlineReconnect": {
+        "clients": 10,
+        "pendingLogicalOperationsPerClient": 10,
+        "disconnectSeconds": 60,
+        "positivePrerequisite": "Distinct in-scope documents; current authorized writer fence and remembered server base still valid. Test revoked/stale separate negative control; no automatic overwrite or double commit."
+      },
+      "aggregateResourceEnvelopeCandidate": {
+        "vCPU": 4,
+        "memoryMiB": 8192,
+        "storageGiB": 100
+      },
+      "observed": null,
+      "assetCommitPayloadCycle": {
+        "positions1Through9Bytes": 262144,
+        "position10Bytes": 4194304,
+        "generation": "Unique deterministic seeded synthetic bytes and scoped asset ID; verify admitted bytes/reference in one authority closure. No assumed dedup or immediate reclamation. Hold cases beyond approved upload/codec/asset budget."
+      },
+      "workspacesPerTenant": 10,
+      "tenantScopeNote": "One operator-controlled private instance, 10 synthetic isolated workspaces with only explicitly provisioned actors/membership in admitted scope; no managed/public tenant signup or production multitenancy implied.",
+      "anchor": "Private N-like reference only; one operator-controlled scope, not full N",
+      "offeredRequestsPerSecondByFamily": {
+        "steady": {
+          "boundedRead": 30,
+          "durableEditBatch": 5,
+          "syncStatusOrDelivery": 5,
+          "assetDownload": 2,
+          "assetCommit": 1,
+          "inventory": 2
+        },
+        "burst": {
+          "boundedRead": 60,
+          "durableEditBatch": 10,
+          "syncStatusOrDelivery": 10,
+          "assetDownload": 4,
+          "assetCommit": 2,
+          "inventory": 4
+        }
+      },
+      "candidateBoundary": "Retain INF-001 initial one private Linux amd64/ext4-host deployment: manual private same-origin TLS Caddy, exactly one Axum/Tokio service with matching web/WASM build, one PostgreSQL authority database owning content and asset bytes. No additional object store, worker, managed account or replica. The 4vCPU/8GiB/100GiB resource envelope is only a proposed trial budget; measure service/proxy/DB/storage separately and pin host overhead."
+    },
+    {
+      "id": "tier-N-conditional",
+      "profile": "single-instance-self-host",
+      "requires": [
+        "qualified-single-instance",
+        "explicit-synthetic-tenant-workspace-admission",
+        "qualified-revisioned-reconnect",
+        "separately-qualified-MCP-for-full-N"
+      ],
+      "tenants": 5,
+      "documents": 50,
+      "documentSizeCounts": {
+        "1000": 40,
+        "10000": 5,
+        "50000": 5
+      },
+      "concurrency": {
+        "activeDocumentsWithAuthorizedWriters": 10,
+        "editorsPerActiveDocument": 1,
+        "activeEditorsAcrossDocs": 10,
+        "concurrentReaders": 10,
+        "sameDocAdditionalContenders": 0,
+        "proposedConcurrentSubscriptions": 15,
+        "concurrentMcpClientsConditional": 5
+      },
+      "offeredRequestsPerSecond": {
+        "steady": 45,
+        "burst": 90
+      },
+      "attachments": [
+        {
+          "count": 16,
+          "sizeBytes": 262144
+        },
+        {
+          "count": 4,
+          "sizeBytes": 4194304
+        }
+      ],
+      "offlineReconnect": {
+        "clients": 10,
+        "pendingLogicalOperationsPerClient": 10,
+        "disconnectSeconds": 60,
+        "positivePrerequisite": "Distinct in-scope documents; current authorized writer fence and remembered server base still valid. Test revoked/stale separate negative control; no automatic overwrite or double commit."
+      },
+      "aggregateResourceEnvelopeCandidate": {
+        "vCPU": 4,
+        "memoryMiB": 8192,
+        "storageGiB": 100
+      },
+      "observed": null,
+      "assetCommitPayloadCycle": {
+        "positions1Through9Bytes": 262144,
+        "position10Bytes": 4194304,
+        "generation": "Unique deterministic seeded synthetic bytes and scoped asset ID; verify admitted bytes/reference in one authority closure. No assumed dedup or immediate reclamation. Hold cases beyond approved upload/codec/asset budget."
+      },
+      "workspacesPerTenant": 1,
+      "tenantScopeNote": "Five synthetic isolated scopes only if admitted under reviewed authority/routing; not a managed production tenant claim.",
+      "anchor": "SCALEQA-001 N",
+      "offeredRequestsPerSecondByFamily": {
+        "steady": {
+          "boundedRead": 30,
+          "durableEditBatch": 5,
+          "syncStatusOrDelivery": 5,
+          "assetDownload": 2,
+          "assetCommit": 1,
+          "inventory": 2
+        },
+        "burst": {
+          "boundedRead": 60,
+          "durableEditBatch": 10,
+          "syncStatusOrDelivery": 10,
+          "assetDownload": 4,
+          "assetCommit": 2,
+          "inventory": 4
+        }
+      },
+      "hold": "If private server scope cannot admit five tenant scopes or MCP not ready, exercise private reference only and hold full N; do not reduce N to passing profile.",
+      "optionalMcpWorkload": {
+        "concurrentClients": 5,
+        "offeredLogicalCallsPerSecondCandidate": 5,
+        "mixPercent": {
+          "authorizedRead": 90,
+          "explicitlyApprovedWrite": 10
+        },
+        "scope": "future reviewed MCP workload only, no real user actions or model/user waiting; include server queue time; separately held if unqualified; not included in mandatory service rates"
+      }
+    },
+    {
+      "id": "single-hot-fence-control",
+      "profile": "single-instance-self-host",
+      "requires": [
+        "qualified-single-instance",
+        "revisioned-single-writer-fence"
+      ],
+      "tenants": 1,
+      "documents": 100,
+      "documentSizeCounts": {
+        "1000": 80,
+        "10000": 10,
+        "50000": 10
+      },
+      "concurrency": {
+        "activeDocumentsWithAuthorizedWriters": 1,
+        "editorsPerActiveDocument": 1,
+        "activeEditorsAcrossDocs": 1,
+        "concurrentReaders": 8,
+        "sameDocAdditionalContenders": 7
+      },
+      "intentionalRefusal": "Exactly one current writer fence; seven stale/invalid-fence contenders cannot publish. Separate expected-denial cohort and require no side effects; not seven service errors or evidence of eight simultaneous collaborators.",
+      "barrierRepetitions": 30,
+      "observed": null,
+      "workspacesPerTenant": 10,
+      "tenantScopeNote": "One operator-controlled private instance, 10 synthetic isolated workspaces with only explicitly provisioned actors/membership in admitted scope; no managed/public tenant signup or production multitenancy implied."
+    },
+    {
+      "id": "shared-authority-growth",
+      "profile": "replicated-service-candidate",
+      "requires": [
+        "single-instance-qualified",
+        "reviewed-shared-authority-and-placement-policy",
+        "reviewed-tenant-and-workspace-isolation-admission-for-synthetic-scopes",
+        "separately-qualified-MCP-for-full-T"
+      ],
+      "tenants": 25,
+      "documents": 250,
+      "documentSizeCounts": {
+        "1000": 200,
+        "10000": 25,
+        "50000": 25
+      },
+      "concurrency": {
+        "activeDocumentsWithAuthorizedWriters": 100,
+        "editorsPerActiveDocument": 1,
+        "activeEditorsAcrossDocs": 100,
+        "concurrentReaders": 100,
+        "sameDocAdditionalContenders": 0,
+        "proposedConcurrentSubscriptions": 150,
+        "concurrentMcpClientsConditional": 50
+      },
+      "offeredRequestsPerSecond": {
+        "steady": 450,
+        "burst": 900
+      },
+      "attachments": [
+        {
+          "count": 100,
+          "sizeBytes": 262144
+        },
+        {
+          "count": 20,
+          "sizeBytes": 4194304
+        }
+      ],
+      "offlineReconnect": {
+        "clients": 50,
+        "pendingLogicalOperationsPerClient": 20,
+        "disconnectSeconds": 120,
+        "positivePrerequisite": "Distinct in-scope documents; current authorized writer fence and remembered server base still valid. Test revoked/stale separate negative control; no automatic overwrite or double commit."
+      },
+      "aggregateResourceEnvelopeCandidate": {
+        "trialAppReplicaCount": 3,
+        "vCPUPerAppReplica": 4,
+        "memoryMiBPerAppReplica": 8192,
+        "databaseMediaAndDriver": "declare and measure separately; exact allocations unresolved, not production topology choice"
+      },
+      "topologyNote": "Only after separate plan approves at least two distinct service contenders for the same authority and declared resources; no production node count or provider selected.",
+      "observed": null,
+      "assetCommitPayloadCycle": {
+        "positions1Through9Bytes": 262144,
+        "position10Bytes": 4194304,
+        "generation": "Unique deterministic seeded synthetic bytes and scoped asset ID; verify admitted bytes/reference in one authority closure. No assumed dedup or immediate reclamation. Hold cases beyond approved upload/codec/asset budget."
+      },
+      "anchor": "SCALEQA-001 T conditional trial",
+      "workspacesPerTenant": 1,
+      "offeredRequestsPerSecondByFamily": {
+        "steady": {
+          "boundedRead": 300,
+          "durableEditBatch": 50,
+          "syncStatusOrDelivery": 50,
+          "assetDownload": 20,
+          "assetCommit": 10,
+          "inventory": 20
+        },
+        "burst": {
+          "boundedRead": 600,
+          "durableEditBatch": 100,
+          "syncStatusOrDelivery": 100,
+          "assetDownload": 40,
+          "assetCommit": 20,
+          "inventory": 40
+        }
+      },
+      "optionalMcpWorkload": {
+        "concurrentClients": 50,
+        "offeredLogicalCallsPerSecondCandidate": 50,
+        "mixPercent": {
+          "authorizedRead": 90,
+          "explicitlyApprovedWrite": 10
+        },
+        "scope": "future reviewed MCP workload only, no real user actions or model/user waiting; include server queue time; separately held if unqualified; not included in mandatory service rates"
+      }
+    },
+    {
+      "id": "partition-routing-growth",
+      "profile": "partitioned-multi-tenant-candidate",
+      "requires": [
+        "shared-authority-qualification",
+        "SCALE-002-scoped-routing",
+        "reviewed-migration-rollback-and-security",
+        "separately-qualified-MCP-for-full-E"
+      ],
+      "tenants": 1000,
+      "documents": 10000,
+      "documentSizeCounts": {
+        "1000": 8000,
+        "10000": 1000,
+        "50000": 1000
+      },
+      "concurrency": {
+        "activeDocumentsWithAuthorizedWriters": 2000,
+        "editorsPerActiveDocument": 1,
+        "activeEditorsAcrossDocs": 2000,
+        "concurrentReaders": 2000,
+        "sameDocAdditionalContenders": 0,
+        "proposedConcurrentSubscriptions": 3000,
+        "concurrentMcpClientsConditional": 1000
+      },
+      "offeredRequestsPerSecond": {
+        "steady": 4500,
+        "burst": 9000
+      },
+      "attachments": [
+        {
+          "count": 1000,
+          "sizeBytes": 262144
+        },
+        {
+          "count": 200,
+          "sizeBytes": 4194304
+        }
+      ],
+      "offlineReconnect": {
+        "clients": 250,
+        "pendingLogicalOperationsPerClient": 20,
+        "disconnectSeconds": 120,
+        "positivePrerequisite": "Distinct in-scope documents; current authorized writer fence and remembered server base still valid. Test revoked/stale separate negative control; no automatic overwrite or double commit."
+      },
+      "aggregateResourceEnvelopeCandidate": {
+        "actual": "not selected; size from measured capacity curve with explicit owner-approved spend cap before any provisioning"
+      },
+      "topologyNote": "Logical test tenants and resource envelope only. Actual number, kind, location and movement of partitions deferred; no sharding authorized.",
+      "observed": null,
+      "assetCommitPayloadCycle": {
+        "positions1Through9Bytes": 262144,
+        "position10Bytes": 4194304,
+        "generation": "Unique deterministic seeded synthetic bytes and scoped asset ID; verify admitted bytes/reference in one authority closure. No assumed dedup or immediate reclamation. Hold cases beyond approved upload/codec/asset budget."
+      },
+      "anchor": "SCALEQA-001 E conditional trial",
+      "workspacesPerTenant": 1,
+      "offeredRequestsPerSecondByFamily": {
+        "steady": {
+          "boundedRead": 3000,
+          "durableEditBatch": 500,
+          "syncStatusOrDelivery": 500,
+          "assetDownload": 200,
+          "assetCommit": 100,
+          "inventory": 200
+        },
+        "burst": {
+          "boundedRead": 6000,
+          "durableEditBatch": 1000,
+          "syncStatusOrDelivery": 1000,
+          "assetDownload": 400,
+          "assetCommit": 200,
+          "inventory": 400
+        }
+      },
+      "optionalMcpWorkload": {
+        "concurrentClients": 1000,
+        "offeredLogicalCallsPerSecondCandidate": 1000,
+        "mixPercent": {
+          "authorizedRead": 90,
+          "explicitlyApprovedWrite": 10
+        },
+        "scope": "future reviewed MCP workload only, no real user actions or model/user waiting; include server queue time; separately held if unqualified; not included in mandatory service rates"
+      }
+    },
+    {
+      "id": "collaboration-hot-docs",
+      "profile": "production-collaboration-conditional",
+      "requires": [
+        "COLLAB-001-authority-and-conflict-policy",
+        "implemented-qualified-multi-writer-semantics",
+        "reviewed-tenant-and-workspace-isolation-admission-for-synthetic-scopes"
+      ],
+      "tenants": 25,
+      "documents": 250,
+      "documentSizeCounts": {
+        "1000": 200,
+        "10000": 25,
+        "50000": 25
+      },
+      "concurrency": {
+        "hotDocuments": 10,
+        "simultaneousEditorsPerHotDocument": 4,
+        "otherActiveDocuments": 60,
+        "editorsPerOtherDocument": 1,
+        "activeEditorsAcrossDocs": 100,
+        "concurrentReaders": 100,
+        "proposedConcurrentSubscriptions": 150
+      },
+      "offeredRequestsPerSecond": {
+        "steady": 450,
+        "burst": 900
+      },
+      "offlineReconnect": {
+        "clients": 20,
+        "pendingLogicalOperationsPerClient": 20,
+        "disconnectSeconds": 120,
+        "positivePrerequisite": "Distinct in-scope documents; current authorized writer fence and remembered server base still valid. Test revoked/stale separate negative control; no automatic overwrite or double commit."
+      },
+      "hold": "No simultaneous editors accepted in initial SYNC-001 profile. Do not run as positive concurrent-write test until accepted production collaboration contract and executable evidence scope.",
+      "observed": null,
+      "assetCommitPayloadCycle": {
+        "positions1Through9Bytes": 262144,
+        "position10Bytes": 4194304,
+        "generation": "Unique deterministic seeded synthetic bytes and scoped asset ID; verify admitted bytes/reference in one authority closure. No assumed dedup or immediate reclamation. Hold cases beyond approved upload/codec/asset budget."
+      },
+      "workspacesPerTenant": 1,
+      "offeredRequestsPerSecondByFamily": {
+        "steady": {
+          "boundedRead": 300,
+          "durableEditBatch": 50,
+          "syncStatusOrDelivery": 50,
+          "assetDownload": 20,
+          "assetCommit": 10,
+          "inventory": 20
+        },
+        "burst": {
+          "boundedRead": 600,
+          "durableEditBatch": 100,
+          "syncStatusOrDelivery": 100,
+          "assetDownload": 40,
+          "assetCommit": 20,
+          "inventory": 40
+        }
+      }
+    },
+    {
+      "id": "regional-fault-experiment",
+      "profile": "conditional-regional-candidate",
+      "requires": [
+        "qualified-shared-authority-or-approved-partition",
+        "reviewed-data-location-authority-recovery-and-regional-scope"
+      ],
+      "inheritsWorkload": "shared-authority-growth",
+      "syntheticNetworkConditions": {
+        "remoteAdditionalRoundTripMs": [
+          50,
+          150
+        ],
+        "forcedDisconnectSeconds": 60
+      },
+      "faultNote": "Declared injected delay/outage is a synthetic fault test only, not regional production evidence. One authorized write owner per scope; no active-active rule or provider selected. Distinguish authorized rejection/unavailable from false ack; recovery must prove exact authority and closure.",
+      "observed": null
+    },
+    {
+      "id": "stress-only-corpus",
+      "profile": "conditional-limit-stress",
+      "requires": [
+        "qualified-core-profile-and-approved-fixture-scope",
+        "declared-resource-envelope-before-execution"
+      ],
+      "documentBlockCountsTestedSeparately": [
+        100000
+      ],
+      "aggregateWorkspaceBlockCountCandidate": 1000000,
+      "aggregateNote": "Use multiple independently valid documents and same authority, never exceed per-document quotas; e.g. 10 distinct 100k-block pages only if all validation/encoded limits are met. Separate stress-only observation, not ordinary supported workload or promise.",
+      "observed": null
+    }
+  ],
+  "proposedTrialBudgets": {
+    "status": "proposed-review-only",
+    "scope": "Apply to successful eligible steady-window samples of exact admitted candidate; not SLA or capacity estimate. Set final reviewed deadline and target before each run. Evaluate burst/recovery separately.",
+    "latencyMs": {
+      "request": {
+        "p50": 100,
+        "p95": 250,
+        "p99": 1000,
+        "deadline": 2000
+      },
+      "durableWrite": {
+        "p50": 150,
+        "p95": 500,
+        "p99": 1500,
+        "deadline": 3000
+      },
+      "logicalSyncReconnect": {
+        "p50": 300,
+        "p95": 1500,
+        "p99": 5000,
+        "deadline": 10000
+      },
+      "durableWriteAck": {
+        "p50": 150,
+        "p95": 500,
+        "p99": 1500,
+        "deadline": 3000
+      }
+    },
+    "requestAvailabilityPercentAtDeadline": 99,
+    "unexpectedErrorPercentMaximum": 1,
+    "projectionLagP95MsMaximum": 1000,
+    "acknowledgedLossCountProcessRestartMaximum": 0,
+    "serviceProcessRestartTrialRtoSecondsMaximum": 120,
+    "isolatedBackupRestoreTrialRtoSecondsMaximum": 600,
+    "resource": {
+      "CPUUtilizationP95PercentMaximumOfDeclaredAggregateVCPU": 70,
+      "peakMemoryPercentMaximumOfDeclaredAggregateMemory": 80,
+      "peakStoragePercentMaximumOfDeclaredQualifiedVolume": 70,
+      "nonAssetEgressMiBPer1000EligibleLogicalOperationsMaximum": 128,
+      "assetDownloadEgressBytesPerLogicalDeliveredAssetByteMaximum": 1.5
+    },
+    "observed": null,
+    "backupRestoreCheckpointAgeTrialSecondsMaximum": 300,
+    "backupRestoreLossAtOrBeforeDeclaredCheckpointCountMaximum": 0,
+    "regionalFaultRpoRto": "unresolved; must pin fault domain and accepted authority/barriers before regional qualification; do not inherit single-process-restart target.",
+    "projectionLagApplicability": "only where scope includes a derived/replica read projection, not a mandatory new projection dependency",
+    "futureSCALEQA001Targets": {
+      "localVisibleInputMsP95At60Hz": 16.7,
+      "boundedHttpReadMsP95": 250,
+      "durableWriteAckMsP95": 500,
+      "mcpReadMsP95": 750,
+      "mcpExplicitlyApprovedWriteResultMsP95ExcludingModelUserWait": 1500,
+      "sameRegionSyncFanoutMsP95": 1000,
+      "enterpriseVisibleSuccessPercentRolling28Days": 99.9,
+      "appNodeFailoverRtoSecondsMaximum": 60,
+      "qualifiedHaDatabaseRecoveryRtoSecondsMaximum": 300,
+      "qualifiedHaAcknowledgedLossCountMaximum": 0,
+      "disasterRestoreRpoSecondsMaximum": 300,
+      "disasterRestoreRtoSecondsMaximum": 3600,
+      "observed": null,
+      "note": "Downstream trial/qualification hypotheses, not a service SLA. Rolling 28-day availability requires actual qualified 28-day observation; short synthetic tests cannot establish it."
+    }
+  },
+  "planId": "solace-service-workloads",
+  "planSchemaVersion": 1,
+  "planRevision": 1,
+  "metricDefinitions": [
+    {
+      "id": "server-request-latency-ms",
+      "definition": "Monotonic service-ingress first accepted request byte to last response byte on the same declared observation boundary; parse/queue/service included, driver RTT separate; correct complete samples only; retain all timeouts/misses in deadline denominator.",
+      "reported": "p50/p95/p99",
+      "window": "steady, burst and op-family separately",
+      "ownerRole": "service performance reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.latencyMs.request",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "durable-write-latency-ms",
+      "definition": "Eligible novel request ingress to verified authoritative commit of snapshot/asset/pointer/scoped operation result closure; duplicate lookups, intended refusals and transport accepts excluded from successful novel-write latency but tracked separately.",
+      "reported": "p50/p95/p99",
+      "window": "steady, burst, per-write family and declared authority",
+      "ownerRole": "storage/service reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.latencyMs.durableWrite",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "logical-sync-reconnect-ms",
+      "definition": "Client offered eligible frozen logical operation after declared reconnect to matching authenticated durable receipt and local outbox acknowledgement; one operation ID despite retries; retain no-completion/deadline misses and report backlog drain separately.",
+      "reported": "p50/p95/p99",
+      "window": "reconnect window",
+      "ownerRole": "sync reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.latencyMs.logicalSyncReconnect",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "availability-at-deadline-percent",
+      "definition": "100*correct authorized eligible outcomes within predeclared operation-family deadline / offered eligible request attempts including overload/driver drops/timeouts. Measure API deadline from planned driver offer timestamp through verified correct response on the driver's monotonic clock, distinct from ingress server timer. Sync logical deadline uses reconnect operation clock/identity; classify deliberate negative controls before run.",
+      "reported": "count and ratio",
+      "window": "per-window, op-family and tenant cohort",
+      "ownerRole": "reliability reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.requestAvailabilityPercentAtDeadline",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "unexpected-error-percent",
+      "definition": "100*incorrect, unavailable, failed, truncated or timeout eligible attempts / all offered eligible attempts in that family. Correct but late deadline miss separate. Keep expected denial/stale/invalid control cohorts outside only when predeclared.",
+      "reported": "count and ratio",
+      "window": "per-window, family and tenant cohort",
+      "ownerRole": "reliability and authorization reviewers",
+      "proposedTargetRef": "proposedTrialBudgets.unexpectedErrorPercentMaximum",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "projection-lag-ms-and-generations",
+      "definition": "Compare observed authorized derived/replica view with exact authoritative committed scoped generation; monotonic or calibrated clock for outstanding commit age. Count outstanding accepted transitions via the validated ordered ledger, not arithmetic on opaque core/authority tokens. Unknown or different lineage cannot report zero lag.",
+      "reported": "p50/p95/p99 age and generation difference",
+      "window": "5s sampling plus commit-to-visible events; relevant profiles only",
+      "ownerRole": "storage/sync reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.projectionLagP95MsMaximum",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "recovery-point-ack-loss",
+      "definition": "Compare exact authenticated acknowledged operation ledger and snapshot/asset closure before declared fault versus recovering authority. Record missing-operation count including holes, earliest/latest missing acknowledged age and selected backup checkpoint age separately. Do not infer no loss from only the most recent recovered generation; scope/fault domain explicit.",
+      "reported": "counts, seconds and restore point",
+      "window": "each declared fault/control",
+      "ownerRole": "independent recovery reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.acknowledgedLossCountProcessRestartMaximum; backup restore targets separately",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "recovery-time-seconds",
+      "definition": "Monotonic fault/unavailability boundary to correct authorized representative read/write and validated closure/receipt/fence on recovered authority, not service health alone. Incomplete recovery holds.",
+      "reported": "seconds",
+      "window": "each declared restart/restore fault",
+      "ownerRole": "independent recovery reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.serviceProcessRestartTrialRtoSecondsMaximum; backup/region separate",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "resource-CPU",
+      "definition": "Aggregate service+selected store CPU used / declared allocated vCPU, sample cadence fixed and measured groups explicit.",
+      "reported": "p95 percent",
+      "window": "5s samples each phase",
+      "ownerRole": "infra/cost reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.resource.CPUUtilizationP95PercentMaximumOfDeclaredAggregateVCPU",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "resource-memory",
+      "definition": "Peak measured RSS/working set of declared app+store resource scope with measurement method/cadence, exclude overlapping double-count or report method limitation.",
+      "reported": "peak MiB and allocated-percent",
+      "window": "5s samples and peak per phase",
+      "ownerRole": "infra/cost reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.resource.peakMemoryPercentMaximumOfDeclaredAggregateMemory",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "resource-storage",
+      "definition": "Peak bytes of actual qualified volume; persistent snapshots, assets, index, WAL/staging, backup/inflight reported separately and counted against corresponding pinned scope.",
+      "reported": "peak GiB and volume-percent",
+      "window": "5s sampling/checkpoints and peak per phase",
+      "ownerRole": "storage/infra reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.resource.peakStoragePercentMaximumOfDeclaredQualifiedVolume",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "resource-egress",
+      "definition": "Actual outbound bytes including retries and transport, separate asset and nonasset cohorts; nonasset per 1000 eligible logical ops, asset per verified logical delivered asset byte; disclose exact counted boundaries.",
+      "reported": "MiB per 1000 ops; byte ratio",
+      "window": "per phase and traffic cohort",
+      "ownerRole": "infra/cost reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.resource.nonAssetEgressMiBPer1000EligibleLogicalOperationsMaximum; asset ratio separate",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "scope-correctness",
+      "definition": "Verify exact authorized revision, expected accepted effect, durable acknowledgement and asset/opaque sidecar closure; zero unauthorized reads/writes, duplicate effects, false acks, broken closure or lost acknowledgements in scoped model. No speed masking of safety failure.",
+      "reported": "counts and invariant verdict",
+      "window": "all positive/negative and forced-fault cases",
+      "ownerRole": "independent correctness/security reviewer",
+      "proposedTargetRef": "zero violations, mandatory",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "local-visible-input-ms",
+      "definition": "Actual platform input timestamp to presented first correct frame, with correctness and QA-003 instrumentation. No network/bridge timing substitute.",
+      "reported": "p50/p95/p99",
+      "window": "matched 60Hz local fixture, per target",
+      "ownerRole": "editor performance reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.futureSCALEQA001Targets.localVisibleInputMsP95At60Hz",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "durable-write-ack-client-ms",
+      "definition": "Client monotonic request offer to verified response carrying matching new committed durable operation receipt; separate from authority commit latency and duplicate receipt lookup.",
+      "reported": "p50/p95/p99",
+      "window": "steady/burst per writer family",
+      "ownerRole": "service and storage reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.latencyMs.durableWriteAck",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "mcp-read-tool-ms",
+      "definition": "Authorized eligible tool-read request boundary to verified result delivered; include service queue, no private unauthorized content. Track model generation separately by explicitly instrumented operation boundary.",
+      "reported": "p50/p95/p99",
+      "window": "future admitted MCP read cohort",
+      "ownerRole": "MCP/service reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.futureSCALEQA001Targets.mcpReadMsP95",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "mcp-approved-write-result-ms",
+      "definition": "From explicit synthetic approved write request ready to enter service through verified correct result; include actual queue/authority effects, account model and user wait separately. No write before actual approval.",
+      "reported": "p50/p95/p99",
+      "window": "future admitted MCP approved-write cohort",
+      "ownerRole": "MCP/security reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.futureSCALEQA001Targets.mcpExplicitlyApprovedWriteResultMsP95ExcludingModelUserWait",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "same-region-sync-fanout-ms",
+      "definition": "Declared authorized committed generation through visible delivery/application by eligible same-region subscribed recipient; record commit/receive/apply identity and calibrated clocks, missing/slow recipients separately.",
+      "reported": "p50/p95/p99",
+      "window": "future admitted collaboration profile",
+      "ownerRole": "sync/collaboration reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.futureSCALEQA001Targets.sameRegionSyncFanoutMsP95",
+      "observed": null,
+      "status": "Not run"
+    },
+    {
+      "id": "enterprise-visible-success-rolling-28d",
+      "definition": "Correct timely eligible visible operation outcomes divided by all eligible offered attempts over actual rolling 28-day approved enterprise deployment interval. Short synthetic windows do not qualify.",
+      "reported": "percent, counts, 28-day interval",
+      "window": "actual qualified enterprise 28-day window only",
+      "ownerRole": "reliability reviewer",
+      "proposedTargetRef": "proposedTrialBudgets.futureSCALEQA001Targets.enterpriseVisibleSuccessPercentRolling28Days",
+      "observed": null,
+      "status": "Not run"
+    }
+  ],
+  "tierAnchorsFromSCALEQA001": {
+    "sourceIssue": "https://github.com/Astraive/Solace/issues/701",
+    "status": "provisional downstream qualification targets; not admitted topology, capacity or SLA",
+    "L": {
+      "devices": 1,
+      "activeEditors": 1,
+      "documentBlockCounts": [
+        1000,
+        10000,
+        50000
+      ],
+      "requiredNetworkRequests": 0
+    },
+    "N": {
+      "tenantScopes": 5,
+      "activeEditors": 10,
+      "concurrentMcpClients": 5,
+      "boundedReadsPerSecond": 30,
+      "durableEditBatchesPerSecond": 5,
+      "appAndDatabaseCandidateEnvelope": {
+        "vCPU": 4,
+        "memoryMiB": 8192
+      }
+    },
+    "T": {
+      "tenantScopes": 25,
+      "activeEditors": 100,
+      "concurrentMcpClients": 50,
+      "boundedReadsPerSecond": 300,
+      "durableEditBatchesPerSecond": 50,
+      "optionalTrialAppEnvelope": {
+        "replicas": 3,
+        "vCPUPerReplica": 4,
+        "memoryMiBPerReplica": 8192,
+        "scope": "trial only after separate shared-authority topology approval; database/media allocations measured separately"
+      }
+    },
+    "E": {
+      "tenantScopes": 1000,
+      "activeEditors": 2000,
+      "concurrentMcpClients": 1000,
+      "boundedReadsPerSecond": 3000,
+      "durableEditBatchesPerSecond": 500,
+      "resourceChoice": "from observed capacity curve after owner-approved spend cap; not selected or authorized here"
+    },
+    "McpMixPercent": {
+      "approvedRead": 90,
+      "explicitlyApprovedWrite": 10
+    },
+    "note": "MCP scope, tenant identity/admission, app/DB physical placement, actual subscriptions/connections and offered load are separately declared. No mandatory MCP or managed tenancy in initial local/private baseline. Full N/T/E remains Not run/held until all requested capabilities and resource scope are admitted; a narrowed reference workload is not full-tier acceptance.",
+    "observed": null
+  },
+  "provenance": {
+    "origin": "Original synthetic planning data authored for Solace SCALE-001, with QA-003 and SCALEQA-001 backlog dimensions as referenced requirements. No user data, credentials, measured telemetry or upstream benchmark bytes.",
+    "permission": "Design review only; no endpoint, service, dataset or spend authorized.",
+    "observed": null
+  },
+  "correctnessControls": {
+    "status": "Not run",
+    "observed": null,
+    "source": "STORE-001, SYNC-001, SERVER-001 and INF-001 design requirements; independently approve actual fixtures and authorization before exercising.",
+    "requiredInApplicableCandidate": [
+      {
+        "id": "identity-isolation",
+        "expected": "Same portable document ID and same asset hash in different authorized scopes remain isolated; foreign scope, stale grant and unauthorized receipt access denied, no existence leak."
+      },
+      {
+        "id": "fence-generation-idempotency",
+        "expected": "Novel write needs current writer and expected generation; exact currently authorized prior receipt only for same scope+operation+digest; no duplicate result application, missing authority result stays unknown."
+      },
+      {
+        "id": "durable-closure",
+        "expected": "No ack until exact authorized content, asset, known and opaque optional-value closure and operation receipt atomically committed/recoverable under the qualified barrier. Missing referenced bytes hold, not partial render."
+      },
+      {
+        "id": "restart-reconcile",
+        "expected": "Service/process restart uses same verified authority and current policy; no alternative-writer fallback, false no-commit, or lost acknowledged effect."
+      },
+      {
+        "id": "restored-current-policy",
+        "expected": "Restored backup containing stale credential/disabled principal/revoked membership cannot authorize even a fresh login or previous scope. No current verifiable policy means Hold on promotion/readiness; preserve backup and previous verified authority. Current credential rotation and revoked membership independently checked."
+      },
+      {
+        "id": "fairness-backpressure",
+        "expected": "Overload bounded and scoped, eligible small cohort not hidden by aggregate success; intended refusal controls distinct, no ack or authorization bypass."
+      },
+      {
+        "id": "rehome-rollback",
+        "expected": "Later approved placement/fault trial preserves logical scope, authority fence, exact committed operation sequence/closure and current authorization; fail closed on ambiguous owner, no stale-history overwrite."
+      }
+    ]
+  }
+}
