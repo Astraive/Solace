@@ -26,6 +26,7 @@ mod transaction_handoff;
 pub mod transaction_input;
 pub mod transactions;
 mod tree_validation;
+pub mod undo;
 
 /// An opaque in-memory revision for one document lineage.
 ///

@@ -7,6 +7,8 @@
 //! outbound intake here are bounded metadata handoffs, not undo replay,
 //! storage or network authority. Compact semantic change records derive from actual staged effects. Caller selection
 //! mapping is per-dispatch and separate from the shared transition handoff.
+//! Local reversible undo material is independently bounded and belongs only
+//! to this session; its metadata never retains replay payload through queues.
 
 use crate::{
     Revision,
@@ -22,10 +24,16 @@ use crate::{
     model::{Block, BlockId, BlockType, DocumentId},
     property_edits::PropertyChange,
     rich_text::Mark,
-    selection_mapping::{PendingSelection, SelectionRequest, SelectionTransactionOutcome},
+    selection_mapping::{
+        PendingSelection, SelectionRequest, SelectionTransactionOutcome, restore_history_selection,
+    },
     transaction_error::{StageFailure, envelope},
     transaction_input::{
         BatchInputError, BatchInputLimit, SuppliedInput, preflight_supplied_inputs,
+    },
+    undo::{
+        HistoryDirection, HistoryGroupInfo, HistoryIntent, HistoryReplayEffect, HistorySummary,
+        PendingHistory, UndoHistory, UndoOutcome, replay_candidate,
     },
 };
 use std::{collections::HashSet, sync::Arc};
@@ -208,8 +216,11 @@ pub struct CommittedTransition {
     context: TransactionContext,
     revision: Revision,
     effects: Vec<AppliedOperation>,
-    compact_summary: CompactSummary,
+    compact_summary: Option<CompactSummary>,
     handoff_charge: Option<usize>,
+    // Ordinary and history replay journals are disjoint. An actual replay
+    // uses explicit metadata with no fabricated public operation indices.
+    history_replay: Option<HistoryReplayEffect>,
 }
 impl CommittedTransition {
     pub fn context(&self) -> &TransactionContext {
@@ -224,20 +235,31 @@ impl CommittedTransition {
     pub fn revision(&self) -> Revision {
         self.revision
     }
+    /// Ordinary local operation facts only. For history replay, this
+    /// slice is empty and callers must inspect the explicit replay journal;
+    /// it is never an empty ordinary change or a complete specialized delta.
     pub fn effects(&self) -> &[AppliedOperation] {
         &self.effects
     }
-    /// Complete ordinary compact projection. Accepted specialized history
-    /// replay may later explicitly require resnapshot instead of supplying a
-    /// guessed ordinary record stream.
+    /// Complete ordinary compact projection only. An actual specialized
+    /// history replay retains its metadata receipt, but must not give a
+    /// consumer an empty fabricated successful delta. Require resnapshot.
     pub fn change_set(
         &self,
     ) -> Result<crate::change_sets::ChangeSetView<'_>, crate::change_sets::ChangeSetUnavailable>
     {
-        Ok(crate::change_sets::ChangeSetView::new(self))
+        match (&self.compact_summary, &self.history_replay) {
+            (Some(summary), None) => Ok(crate::change_sets::ChangeSetView::new(self, summary)),
+            _ => {
+                Err(crate::change_sets::ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+            }
+        }
     }
-    pub(crate) fn compact_summary(&self) -> &CompactSummary {
-        &self.compact_summary
+    pub(crate) fn compact_summary(&self) -> Option<&CompactSummary> {
+        self.compact_summary.as_ref()
+    }
+    pub fn history_replay(&self) -> Option<&HistoryReplayEffect> {
+        self.history_replay.as_ref()
     }
     /// Logical metadata handoff charge, not a portable or undo-record size.
     /// None indicates checked accounting could not represent the value.
@@ -264,6 +286,7 @@ pub struct TransactionSession {
     retired_ids: Arc<HashSet<BlockId>>,
     history: HistoryTransitionIntake,
     outbound: PendingOutboundTransitions,
+    undo_history: UndoHistory,
 }
 impl TransactionSession {
     pub fn new(current: Arc<SchemaBoundSnapshot>) -> Self {
@@ -273,6 +296,7 @@ impl TransactionSession {
             retired_ids: Arc::new(HashSet::new()),
             history: HistoryTransitionIntake::default(),
             outbound: PendingOutboundTransitions::default(),
+            undo_history: UndoHistory::default(),
         }
     }
     pub fn snapshot(&self) -> Arc<SchemaBoundSnapshot> {
@@ -334,6 +358,17 @@ impl TransactionSession {
         batch: TransactionBatch,
         selection: SelectionRequest,
     ) -> Result<SelectionTransactionOutcome, TransactionError> {
+        self.apply_with_history(batch, selection, HistoryIntent::Command)
+    }
+
+    /// Explicit caller intent only determines local grouping policy; the
+    /// same actual driver validates and publishes every semantic change.
+    pub fn apply_with_history(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+        intent: HistoryIntent,
+    ) -> Result<SelectionTransactionOutcome, TransactionError> {
         let TransactionBatch {
             context,
             operations,
@@ -363,6 +398,8 @@ impl TransactionSession {
             ));
         }
 
+        let mut replay_capture =
+            PendingHistory::new(intent, operations.len(), selection.source_mapping());
         let mut stage = StructuralStage::from_snapshot_with_retired(
             Arc::clone(&self.current),
             Arc::clone(&self.retired_ids),
@@ -370,10 +407,20 @@ impl TransactionSession {
         .map_err(|_| internal(InternalFault::InconsistentStage))?;
         let mut effects = Vec::new();
         for (operation_index, operation) in operations.into_iter().enumerate() {
+            let before = trace_scope(TracePhase::HistoryCapture, || {
+                replay_capture.capture_before(&stage, &operation)
+            });
             if let Some((effect, supplement)) =
                 apply_operation(&mut stage, operation).map_err(|error| error.at(operation_index))?
             {
                 selection.observe(&stage, operation_index, &effect)?;
+                trace_scope(TracePhase::HistoryCapture, || {
+                    replay_capture.observe(before, &stage, &effect)
+                })
+                .map_err(|_| TransactionError::Internal {
+                    operation_index: Some(operation_index),
+                    fault: InternalFault::InconsistentStage,
+                })?;
                 effects.push(AppliedOperation {
                     operation_index,
                     counts: AppliedCounts::from_stage(&stage),
@@ -415,12 +462,21 @@ impl TransactionSession {
         let selection = selection.finish(&snapshot, destination_context)?;
         let compact_summary = CompactSummary::from_effects(&effects)
             .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        let proposal = replay_capture
+            .finish(
+                context.base_revision,
+                revision,
+                selection.mapping(),
+                &effects,
+            )
+            .map_err(|_| internal(InternalFault::InconsistentStage))?;
         let mut record = CommittedTransition {
             context,
             revision,
             effects,
-            compact_summary,
+            compact_summary: Some(compact_summary),
             handoff_charge: None,
+            history_replay: None,
         };
         record.handoff_charge = measure_handoff(&record);
         let transition = Arc::new(record);
@@ -431,12 +487,103 @@ impl TransactionSession {
         // barriers, not partial accepted edits or invented retry outcomes.
         self.current = snapshot;
         Arc::make_mut(&mut self.retired_ids).extend(new_retired);
+        self.undo_history.record(proposal, revision);
         self.history.record(Arc::clone(&transition));
         self.outbound.record(Arc::clone(&transition));
         Ok(SelectionTransactionOutcome::new(
             TransactionOutcome::Changed(transition),
             selection,
         ))
+    }
+
+    pub fn history_summary(&self) -> HistorySummary {
+        self.undo_history.summary()
+    }
+    pub fn undo_top(&self) -> Option<HistoryGroupInfo> {
+        self.undo_history.top_info(HistoryDirection::Undo)
+    }
+    pub fn redo_top(&self) -> Option<HistoryGroupInfo> {
+        self.undo_history.top_info(HistoryDirection::Redo)
+    }
+
+    /// An explicit non-edit host boundary (navigation, focus or composition
+    /// start, including monotonic >=1,000ms timing) ends typing grouping.
+    /// It changes neither stack, document, revision, selection nor handoff.
+    pub fn end_typing_run(&mut self, context: TransactionContext) -> Result<(), TransactionError> {
+        self.check_context(&context)?;
+        self.undo_history.end_run();
+        Ok(())
+    }
+
+    pub fn undo(&mut self, context: TransactionContext) -> Result<UndoOutcome, TransactionError> {
+        self.replay_history(context, HistoryDirection::Undo)
+    }
+
+    // Shared authority for the later redo owner. Only undo is public in
+    // this slice. No public operation replay, original revision reuse or
+    // caller-specified arbitrary historic row restore.
+    pub(crate) fn replay_history(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+    ) -> Result<UndoOutcome, TransactionError> {
+        self.check_context(&context)?;
+        let Some(group) = self.undo_history.top(direction) else {
+            return Ok(UndoOutcome::EmptyHistory {
+                context,
+                barrier: self.undo_history.summary().barrier,
+            });
+        };
+        let revision = self
+            .current
+            .revision()
+            .checked_next()
+            .ok_or_else(|| internal(InternalFault::RevisionExhausted))?;
+        let candidate = trace_scope(TracePhase::HistoryReplay, || {
+            replay_candidate(
+                &self.current,
+                &self.retired_ids,
+                &group,
+                direction,
+                revision,
+            )
+        })
+        .ok_or_else(|| internal(InternalFault::InconsistentStage))?;
+        let mut destination_context = context.clone();
+        destination_context.base_revision = revision;
+        let selection = restore_history_selection(
+            group.selection(direction),
+            &candidate.snapshot,
+            destination_context,
+        )?;
+        let mut record = CommittedTransition {
+            context,
+            revision,
+            effects: vec![],
+            compact_summary: None,
+            handoff_charge: None,
+            history_replay: Some(candidate.effect),
+        };
+        record.handoff_charge = measure_handoff(&record);
+        let transition = Arc::new(record);
+        // All candidate validation is finished before any owned state or
+        // stack moves. The same retained group and charge are transferred.
+        self.current = candidate.snapshot;
+        let retired = Arc::make_mut(&mut self.retired_ids);
+        for (id, retire) in candidate.retirement {
+            if retire {
+                retired.insert(id);
+            } else {
+                retired.remove(&id);
+            }
+        }
+        self.undo_history.transfer(direction, &group);
+        self.history.record(Arc::clone(&transition));
+        self.outbound.record(Arc::clone(&transition));
+        Ok(UndoOutcome::Restored(SelectionTransactionOutcome::new(
+            TransactionOutcome::Changed(transition),
+            selection,
+        )))
     }
 }
 fn internal(fault: InternalFault) -> TransactionError {

@@ -344,14 +344,31 @@ fn measure_entry(record: &CommittedTransition) -> Result<usize, ChargeOverflow> 
     m.text(context.schema_identity.id())?;
     m.charge(4)?;
     m.text(&context.validation_profile)?;
-    m.charge(16 + 1 + 8 + 4)?;
-    for applied in record.effects() {
-        m.effect(&applied.effect)?;
-        m.supplement(&applied.supplement)?;
-    }
-    m.charge(1 + 4)?; // root-list change indicator + affected ID count
-    for id in &record.compact_summary().affected {
-        m.id(id)?;
+    m.charge(16 + 1 + 8)?;
+    match (record.history_replay(), record.compact_summary()) {
+        (Some(replay), None) => {
+            // Separate history metadata variant. The existing version/kind
+            // field distinguishes it; no ordinary supplement/summary or
+            // replay payload Arc is retained. Actual bounded receipt stays
+            // in each queue and explicitly refuses compact adoption.
+            m.charge(1 + 8 + 8 + 1 + 4)?;
+            for id in replay.affected_ids() {
+                m.id(id)?;
+            }
+        }
+        (None, Some(summary)) => {
+            // Preserve exact accepted ordinary v2 accounting.
+            m.charge(4)?;
+            for applied in record.effects() {
+                m.effect(&applied.effect)?;
+                m.supplement(&applied.supplement)?;
+            }
+            m.charge(1 + 4)?;
+            for id in &summary.affected {
+                m.id(id)?;
+            }
+        }
+        _ => return Err(ChargeOverflow),
     }
     Ok(m.0)
 }

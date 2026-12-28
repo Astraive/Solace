@@ -24,6 +24,8 @@ pub(crate) mod fixture_trace;
 pub(crate) enum TracePhase {
     Stage,
     Emitter,
+    HistoryCapture,
+    HistoryReplay,
 }
 
 #[inline]
@@ -129,10 +131,15 @@ pub enum ChangeSetUnavailable {
 #[derive(Clone, Copy)]
 pub struct ChangeSetView<'a> {
     transition: &'a CommittedTransition,
+    summary: &'a CompactSummary,
 }
 impl<'a> ChangeSetView<'a> {
-    pub(crate) fn new(transition: &'a CommittedTransition) -> Self {
-        Self { transition }
+    /// Only constructed from a complete ordinary journal.
+    pub(crate) fn new(transition: &'a CommittedTransition, summary: &'a CompactSummary) -> Self {
+        Self {
+            transition,
+            summary,
+        }
     }
     pub fn context(&self) -> &'a TransactionContext {
         self.transition.context()
@@ -149,10 +156,10 @@ impl<'a> ChangeSetView<'a> {
         })
     }
     pub fn affected_block_ids(&self) -> &'a [BlockId] {
-        &self.transition.compact_summary().affected
+        &self.summary.affected
     }
     pub fn root_list_changed(&self) -> bool {
-        self.transition.compact_summary().root_changed
+        self.summary.root_changed
     }
     /// Check exact held document/lineage/schema/profile/base and successor.
     /// This alone never changes a consumer view or proves all staged replay
