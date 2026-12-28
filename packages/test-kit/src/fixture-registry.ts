@@ -369,3 +369,113 @@ export function assertAppendOnlyRegistry(previous: FixtureRegistry, current: Fix
     }
   }
 }
+
+export interface FixtureByteSource {
+  read(path: string, expectedByteLength: number): Uint8Array | Promise<Uint8Array>;
+}
+export interface ResolvedFixture {
+  readonly identity: FixtureRecord;
+  readonly inputs: readonly { readonly identity: FixtureInput; readonly bytes: Uint8Array }[];
+}
+function safeInputContext(record: FixtureRecord, input: FixtureInput): AdmissionContext {
+  return { fixtureId: record.id, revision: record.revision, inputLabel: input.label };
+}
+
+function isBytes(value: unknown): value is Uint8Array {
+  // Other typed arrays/DataView do not express the same ordered byte contract.
+  // Recognize a Uint8Array from another realm without interpreting an arbitrary
+  // object as bytes. Clone before any asynchronous work.
+  return ArrayBuffer.isView(value) && Object.prototype.toString.call(value) === "[object Uint8Array]";
+}
+
+function safeSourceCode(error: unknown): AdmissionCode {
+  if (error instanceof FixtureAdmissionError) {
+    switch (error.code) {
+      case "path-refused":
+      case "input-unavailable":
+      case "length-mismatch":
+      case "budget-exceeded":
+        return error.code;
+    }
+  }
+  return "input-unavailable";
+}
+
+async function digestBytes(bytes: Uint8Array, context: AdmissionContext): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) refuse("hash-unavailable", context);
+  try {
+    // This is an owned copy, so the ArrayBuffer contains exactly the intended
+    // bytes rather than an offset/longer ArrayBuffer or shared mutable storage.
+    const hash = await subtle.digest("SHA-256", bytes.buffer as ArrayBuffer);
+    return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  } catch {
+    refuse("hash-unavailable", context);
+  }
+}
+
+export async function resolveFixture(registry: FixtureRegistry, query: FixtureLookup, source: FixtureByteSource): Promise<ResolvedFixture> {
+  // Lookup performs exact identity, target and provenance checks before the
+  // host is invoked. Never fall back to another revision, loader or path.
+  const record = registry.lookup(query);
+  const inputs: Array<{ readonly identity: FixtureInput; readonly bytes: Uint8Array }> = [];
+  for (const input of record.inputs) {
+    const context = safeInputContext(record, input);
+    let loaded: unknown;
+    try {
+      loaded = await source.read(input.path, input.byteLength);
+    } catch (error) {
+      refuse(safeSourceCode(error), context);
+    }
+    if (!isBytes(loaded)) refuse("input-unavailable", context);
+    if (loaded.byteLength !== input.byteLength) refuse("length-mismatch", context);
+    let bytes: Uint8Array;
+    try {
+      bytes = new Uint8Array(loaded);
+    } catch {
+      refuse("input-unavailable", context);
+    }
+    if (bytes.byteLength !== input.byteLength) refuse("length-mismatch", context);
+    if (await digestBytes(bytes, context) !== input.sha256) refuse("digest-mismatch", context);
+    inputs.push(Object.freeze({ identity: input, bytes }));
+  }
+  // Only a complete validated ordered result escapes; owned byte copies can
+  // be consumed/mutated by the runner, but cannot alter the registry or source.
+  return Object.freeze({ identity: record, inputs: Object.freeze(inputs) });
+}
+
+export async function withAdmittedFixture<T>(
+  registry: FixtureRegistry,
+  query: FixtureLookup,
+  source: FixtureByteSource,
+  runner: (fixture: ResolvedFixture) => T | Promise<T>,
+): Promise<T> {
+  const resolved = await resolveFixture(registry, query, source);
+  return await runner(resolved);
+}
+
+/** Explicit in-memory/bundled host map; never performs URL or filesystem I/O. */
+export function createMapFixtureSource(
+  inputs: ReadonlyMap<string, Uint8Array>,
+  overrides?: Partial<FixtureRegistryPolicy>,
+): FixtureByteSource {
+  const policy = normalizeFixturePolicy(overrides);
+  const captured = new Map<string, Uint8Array>();
+  for (const [locator, raw] of inputs) {
+    const path = requireFixtureLocator(locator, policy.allowedRoots, policy.maxPathCharacters);
+    if (!isBytes(raw)) refuse("input-unavailable");
+    if (raw.byteLength > policy.maxInputBytes) refuse("budget-exceeded");
+    captured.set(path, new Uint8Array(raw));
+  }
+  return Object.freeze({
+    read: async (locator: string, expectedByteLength: number): Promise<Uint8Array> => {
+      const path = requireFixtureLocator(locator, policy.allowedRoots, policy.maxPathCharacters);
+      const length = natural(expectedByteLength);
+      if (length > policy.maxInputBytes) refuse("budget-exceeded");
+      const bytes = captured.get(path);
+      if (!bytes) refuse("input-unavailable");
+      if (bytes.byteLength !== length) refuse("length-mismatch");
+      return new Uint8Array(bytes);
+    },
+  });
+}
