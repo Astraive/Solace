@@ -5,10 +5,13 @@
 //! arbitrary description or serialized protocol is held here. A native
 //! internal fault is separate from a known validation refusal; transport
 //! outcome recovery and the encoded diagnostic-byte cap belong to bindings.
+//! Binding-facing dispatch uses the public entrypoints below, not raw
+//! lower-level core error Debug output. No transport encoding is chosen.
 
 use crate::{
     block_schema::{CORE_VALIDATION_PROFILE, PropertyLimit},
     model::{MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES},
+    selection_mapping::{SelectionRequest, SelectionTransactionOutcome},
     transaction_input::BatchInputLimit,
     transactions::{
         CompatibilityReason, TransactionBatch, TransactionError, TransactionOutcome,
@@ -424,6 +427,18 @@ impl TransactionSession {
         batch: TransactionBatch,
     ) -> Result<TransactionOutcome, PublicError> {
         self.apply(batch).map_err(PublicError::from)
+    }
+
+    /// Use the same CORE-021 selection-aware dispatch once. Valid mapped,
+    /// unresolved and NoChange outcomes pass through without reconstruction;
+    /// an invalid source or later operation projects only its typed refusal.
+    pub fn apply_public_with_selection(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+    ) -> Result<SelectionTransactionOutcome, PublicError> {
+        self.apply_with_selection(batch, selection)
+            .map_err(PublicError::from)
     }
 }
 

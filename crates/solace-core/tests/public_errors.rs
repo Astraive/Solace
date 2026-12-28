@@ -12,6 +12,11 @@ use solace_core::{
     property_edits::PropertyChange,
     public_errors::{PublicError, PublicValidationError},
     rich_text::{Mark, MarkSpan, RichText},
+    selection_mapping::{
+        AnchorRequest, EndpointRole, SelectionMapping, SelectionRequest,
+        SelectionTransactionOutcome, UnresolvedEndpoint, UnresolvedReason,
+    },
+    text_offsets::{Affinity, OffsetUnit, TextOffset},
     transactions::{
         CommittedTransition, Operation, TransactionBatch, TransactionContext, TransactionOutcome,
         TransactionSession,
@@ -214,8 +219,8 @@ fn unchanged(s: &TransactionSession, c: &Checkpoint) {
         assert_eq!(s.is_retired_id(i), *r);
     }
 }
-fn rejected(
-    result: Result<TransactionOutcome, PublicError>,
+fn rejected<T>(
+    result: Result<T, PublicError>,
     class: &str,
     reason: &str,
     index: Option<usize>,
@@ -527,4 +532,177 @@ fn actual_prior_committed_retirement_and_no_change_outcome_are_preserved() {
     );
     assert_eq!(context.base_revision, expected_context.base_revision);
     unchanged(&s, &c);
+}
+
+// Exercise the same actual CORE-021 authority through the public error entrypoint.
+fn requested_caret(s: &TransactionSession, target: &str, byte: i64) -> SelectionRequest {
+    SelectionRequest::Caret(AnchorRequest::new(
+        s.context(),
+        id(target),
+        TextOffset::new(OffsetUnit::Utf8Byte, byte),
+        Affinity::After,
+    ))
+}
+fn apply_selection(
+    s: &mut TransactionSession,
+    selection: SelectionRequest,
+    operations: Vec<Operation>,
+) -> Result<SelectionTransactionOutcome, PublicError> {
+    let context = s.context();
+    s.apply_public_with_selection(
+        TransactionBatch {
+            context,
+            operations,
+        },
+        selection,
+    )
+}
+
+#[test]
+fn public_selection_source_refusal_and_late_edit_refusal_leave_real_state_unchanged() {
+    let mut s = session();
+    let c = checkpoint(&s);
+    let invalid = requested_caret(&s, "PRIVATE-SELECTION-ID-SENTINEL", 0);
+    let e = rejected(
+        apply_selection(&mut s, invalid, vec![replace("SEED", 0, 5, "lunar")]),
+        "invalid-target",
+        "missing-block",
+        None,
+        None,
+    );
+    assert!(!format!("{e:?}").contains("PRIVATE-SELECTION-ID-SENTINEL"));
+    unchanged(&s, &c);
+    let invalid = requested_caret(&s, "P1", 3);
+    rejected(
+        apply_selection(&mut s, invalid, vec![replace("SEED", 0, 5, "lunar")]),
+        "invalid-range",
+        "not-scalar-boundary",
+        None,
+        None,
+    );
+    unchanged(&s, &c);
+    let invalid = requested_caret(&s, "P1", 2);
+    rejected(
+        apply_selection(&mut s, invalid, vec![replace("SEED", 0, 5, "lunar")]),
+        "invalid-range",
+        "not-grapheme-boundary",
+        None,
+        None,
+    );
+    unchanged(&s, &c);
+    // Tentative selection would move through the first valid edit, but an
+    // invalid later operation has no published selection or state result.
+    let caret = requested_caret(&s, "SEED", 2);
+    rejected(
+        apply_selection(
+            &mut s,
+            caret,
+            vec![replace("SEED", 2, 2, "!"), replace("never-live", 0, 0, "x")],
+        ),
+        "invalid-target",
+        "missing-block",
+        Some(1),
+        None,
+    );
+    unchanged(&s, &c);
+}
+
+#[test]
+fn public_selection_acceptance_preserves_exact_mapped_unresolved_and_nochange_outcomes() {
+    let mut s = session();
+    let source = s.context();
+    let base = s.snapshot();
+    let initial_history = s.history_handoffs().entries().len();
+    let initial_outbound = s.outbound_handoffs().entries().len();
+    let caret = requested_caret(&s, "SEED", 2);
+    let changed = apply_selection(&mut s, caret, vec![replace("SEED", 2, 2, "!")]).unwrap();
+    let TransactionOutcome::Changed(receipt) = changed.transaction() else {
+        panic!("actual selection edit must commit")
+    };
+    assert_eq!(receipt.base_revision(), base.revision());
+    assert_eq!(receipt.revision(), base.revision().checked_next().unwrap());
+    assert_eq!(receipt.effects().len(), 1);
+    assert_eq!(s.history_handoffs().entries().len(), initial_history + 1);
+    assert_eq!(s.outbound_handoffs().entries().len(), initial_outbound + 1);
+    assert!(Arc::ptr_eq(
+        receipt,
+        s.history_handoffs().entries().back().unwrap()
+    ));
+    assert!(Arc::ptr_eq(
+        receipt,
+        s.outbound_handoffs().entries().back().unwrap()
+    ));
+    assert_eq!(
+        base.model().lookup(&id("SEED")).unwrap().text(),
+        Some("solar")
+    );
+    assert_eq!(
+        s.snapshot().model().lookup(&id("SEED")).unwrap().text(),
+        Some("so!lar")
+    );
+    let SelectionMapping::MappedCaret(endpoint) = changed.selection().mapping() else {
+        panic!("mapped caret must pass through")
+    };
+    assert_eq!(endpoint.block_id(), &id("SEED"));
+    assert_eq!(endpoint.byte_offset(), 3);
+    assert_eq!(endpoint.affinity(), Affinity::After);
+    assert!(!endpoint.adjusted());
+    assert_eq!(
+        changed.selection().context().base_revision,
+        receipt.revision()
+    );
+    assert!(changed.selection().context().same_lineage(&source));
+
+    let c = checkpoint(&s);
+    let caret = changed
+        .selection()
+        .request_for_context(&s.context())
+        .unwrap();
+    let nochange = apply_selection(&mut s, caret, vec![replace("SEED", 2, 3, "!")]).unwrap();
+    assert!(
+        matches!(nochange.transaction(),TransactionOutcome::NoChange{revision,..} if *revision==c.snapshot.revision())
+    );
+    assert_eq!(
+        nochange.selection().mapping(),
+        changed.selection().mapping()
+    );
+    assert_eq!(
+        nochange.selection().context().base_revision,
+        c.snapshot.revision()
+    );
+    unchanged(&s, &c);
+
+    // A legal deletion that loses the selected endpoint is an accepted
+    // unresolved projection, not a validation refusal or fallback caret.
+    let caret = requested_caret(&s, "P4", 1);
+    let gone = apply_selection(
+        &mut s,
+        caret,
+        vec![Operation::Delete {
+            target: DeletionTarget::Block(id("P4")),
+        }],
+    )
+    .unwrap();
+    let TransactionOutcome::Changed(receipt) = gone.transaction() else {
+        panic!("valid deletion must commit")
+    };
+    assert_eq!(
+        receipt.revision(),
+        c.snapshot.revision().checked_next().unwrap()
+    );
+    let SelectionMapping::Unresolved(unresolved) = gone.selection().mapping() else {
+        panic!("unresolved endpoint must remain explicit")
+    };
+    assert_eq!(
+        unresolved.affected(),
+        &[UnresolvedEndpoint {
+            role: EndpointRole::Caret,
+            reason: UnresolvedReason::DeletedBlock
+        }]
+    );
+    assert!(unresolved.surviving().is_none());
+    assert!(s.is_retired_id(&id("P4")));
+    assert_eq!(gone.selection().context().base_revision, receipt.revision());
+    assert_eq!(s.history_handoffs().entries().len(), initial_history + 2);
+    assert_eq!(s.outbound_handoffs().entries().len(), initial_outbound + 2);
 }
