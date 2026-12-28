@@ -366,7 +366,12 @@ impl BoundSchema {
         properties: &'a PropertyRecord,
     ) -> Result<ValidatedProperties<'a>, SchemaError> {
         let mut bytes = 0;
-        account_record(properties, 1, &mut bytes)?;
+        account_supplied_properties(
+            properties
+                .iter()
+                .map(|(key, value)| (key.as_str(), Some(value))),
+            |amount| charge_block(&mut bytes, amount),
+        )?;
         let index = self
             .definition
             .blocks
@@ -493,48 +498,81 @@ fn check_depth(depth: usize) -> Result<(), SchemaError> {
         Ok(())
     }
 }
-fn account_record(
-    record: &PropertyRecord,
+/// Shared logical property accounting traversal. Charge each record/key/value
+/// without cloning caller values. A partial supplied patch can name an explicit
+/// unset using None (key charge only, not a synthetic null value); decoded
+/// complete records always supply Some(value). The caller supplies the budget
+/// so transaction input accounting does not accidentally use a projected
+/// per-block resource cap. Shape, duplicate keys, numeric safety, and depth
+/// retain exactly the same meaning for both scopes.
+pub(crate) fn account_supplied_properties<'a, E>(
+    entries: impl IntoIterator<Item = (&'a str, Option<&'a PropertyValue>)>,
+    mut charge: impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
+    account_entries(entries, 1, &mut charge)
+}
+
+fn account_entries<'a, E>(
+    entries: impl IntoIterator<Item = (&'a str, Option<&'a PropertyValue>)>,
     depth: usize,
-    total: &mut usize,
-) -> Result<(), SchemaError> {
+    charge: &mut impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
     check_depth(depth)?;
-    charge_block(total, 1)?;
+    charge(1)?;
     let mut seen = BTreeSet::new();
-    for (key, value) in record {
-        charge_block(total, 1)?;
-        charge_block(total, key.len())?;
-        if !seen.insert(key.as_str()) {
-            return Err(SchemaError::DuplicatePropertyKey);
+    for (key, value) in entries {
+        // Bound the charge before retaining another duplicate-detection key.
+        charge(1)?;
+        charge(key.len())?;
+        if !seen.insert(key) {
+            return Err(SchemaError::DuplicatePropertyKey.into());
         }
-        account_value(value, depth, total)?;
+        if let Some(value) = value {
+            account_value(value, depth, charge)?;
+        }
     }
     Ok(())
 }
-fn account_value(
+
+fn account_value<E>(
     value: &PropertyValue,
     enclosing_depth: usize,
-    total: &mut usize,
-) -> Result<(), SchemaError> {
+    charge: &mut impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
     match value {
-        PropertyValue::Null | PropertyValue::Boolean(_) => charge_block(total, 1),
+        PropertyValue::Null | PropertyValue::Boolean(_) => charge(1),
         PropertyValue::Integer(number) => {
             if !(-MAX_SAFE_INTEGER..=MAX_SAFE_INTEGER).contains(number) {
-                return Err(SchemaError::InvalidFieldShape);
+                return Err(SchemaError::InvalidFieldShape.into());
             }
-            charge_block(total, 9)
+            charge(9)
         }
         PropertyValue::Text(text) => {
-            charge_block(total, 1)?;
-            charge_block(total, text.len())
+            charge(1)?;
+            charge(text.len())
         }
-        PropertyValue::Record(record) => account_record(record, enclosing_depth + 1, total),
+        PropertyValue::Record(record) => account_entries(
+            record
+                .iter()
+                .map(|(key, value)| (key.as_str(), Some(value))),
+            enclosing_depth + 1,
+            charge,
+        ),
         PropertyValue::Array(items) => {
             let depth = enclosing_depth + 1;
             check_depth(depth)?;
-            charge_block(total, 1)?;
+            charge(1)?;
             for item in items {
-                account_value(item, depth, total)?;
+                account_value(item, depth, charge)?;
             }
             Ok(())
         }
