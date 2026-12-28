@@ -7,6 +7,9 @@ exist before its behavior is [verified or released](../standards/claim-status.md
 Only a release record can identify the actual distribution name and version;
 target support also requires its own evidence.
 
+See the [headless session and injected engine decision](adr/sdk-engine-boundary.md)
+for the common host operations, authority and observation boundaries.
+
 ## Package responsibilities
 
 | TypeScript package | Owns | Intended exposure |
