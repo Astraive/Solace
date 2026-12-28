@@ -17,6 +17,28 @@ use crate::{
 use std::{collections::HashSet, ops::Range};
 use unicode_segmentation::UnicodeSegmentation;
 
+#[cfg(test)]
+pub(crate) mod fixture_trace;
+
+#[derive(Clone, Copy)]
+pub(crate) enum TracePhase {
+    Stage,
+    Emitter,
+}
+
+#[inline]
+pub(crate) fn trace_scope<T>(phase: TracePhase, f: impl FnOnce() -> T) -> T {
+    #[cfg(test)]
+    {
+        fixture_trace::phase(phase, f)
+    }
+    #[cfg(not(test))]
+    {
+        let _ = phase;
+        f()
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct MarkPatchRun {
     pub range: Range<usize>,
@@ -398,6 +420,8 @@ impl CompactSummary {
                 }
             }
         }
+        #[cfg(test)]
+        fixture_trace::accepted_projection(effects, &result);
         Ok(result)
     }
 }
@@ -586,7 +610,7 @@ pub(crate) fn capture_split(
     Ok(Supplement::Split(SplitPatch {
         trim_end_byte: end,
         first_adjustments,
-        second: second.clone(),
+        second: trace_scope(TracePhase::Emitter, || second.clone()),
     }))
 }
 pub(crate) fn capture_join(
@@ -602,6 +626,8 @@ pub(crate) fn capture_join(
         .text()
         .ok_or_else(StageFailure::inconsistent)?
         .to_owned();
+    #[cfg(test)]
+    fixture_trace::join_owned_text(inserted_text.len());
     let at = if survives_left { old.text().len() } else { 0 };
     let mark_adjustments = splice_adjustments(old, new, at..at, &inserted_text)?;
     Ok(Supplement::Join(JoinPatch {
@@ -610,4 +636,102 @@ pub(crate) fn capture_join(
         inserted_text,
         mark_adjustments,
     }))
+}
+
+#[cfg(test)]
+mod mark_oracle {
+    use super::*;
+    use crate::{
+        rich_text::{
+            Mark::{Bold, Emphasis},
+            MarkSpan,
+        },
+        text_edits::replace_rich_text,
+    };
+
+    #[test]
+    fn independent_scalar_coverage_matches_actual_local_projection() {
+        let mut cases = 0usize;
+        // Original ASCII and Unicode seams; enumerate independent per-cluster
+        // mark masks and every legal range for smaller inputs. No mutation
+        // replay policy in the oracle: actual #92 result is the authority.
+        for text in ["abcd", "Aé👩‍💻אבZ", "\rX\n", "👩X\u{200d}💻", "🇮X🇳🇺🇸"]
+        {
+            let points: Vec<_> = text
+                .grapheme_indices(true)
+                .map(|(i, _)| i)
+                .chain(std::iter::once(text.len()))
+                .collect();
+            let gaps = points.len() - 1;
+            // Limit masks in fixture build but vary first/last and disjoint
+            // marks via deterministic stride across all possible masks.
+            let max = 1u64 << (gaps.min(6) * 2);
+            for mask in (0..max).step_by((max / 96).max(1) as usize) {
+                let mut spans = vec![];
+                for (i, p) in points.windows(2).enumerate() {
+                    for (bit, mark) in [(0, Bold), (1, Emphasis)] {
+                        if ((mask >> (i * 2 + bit)) & 1) != 0 {
+                            spans.push(MarkSpan::new(p[0], p[1], mark));
+                        }
+                    }
+                }
+                let old = RichText::try_new(text.into(), spans).unwrap();
+                for (i, &a) in points.iter().enumerate() {
+                    for &b in &points[i..] {
+                        for inserted in ["", "!", "́", "\u{200d}", "🇨"] {
+                            let actual =
+                                replace_rich_text(&old, a as i64, b as i64, inserted).unwrap();
+                            let patch = splice_adjustments(&old, &actual, a..b, inserted)
+                                .unwrap_or_else(|_| panic!("invalid compact witness"));
+                            let mut baseline = vec![vec![]; actual.text().len()];
+                            for run in old.runs() {
+                                for ob in run.start_byte()..run.end_byte() {
+                                    if ob < a {
+                                        baseline[ob] = run.marks().iter().collect();
+                                    } else if ob >= b {
+                                        baseline[a + inserted.len() + ob - b] =
+                                            run.marks().iter().collect();
+                                    }
+                                }
+                            }
+                            let mut expected = vec![vec![]; actual.text().len()];
+                            for r in actual.runs() {
+                                for set in &mut expected[r.start_byte()..r.end_byte()] {
+                                    *set = r.marks().iter().collect();
+                                }
+                            }
+                            for (start, g) in actual.text().grapheme_indices(true) {
+                                let end = start + g.len();
+                                assert_eq!(
+                                    patch
+                                        .iter()
+                                        .any(|r| r.region.start <= start && r.region.end >= end),
+                                    baseline[start..end] != expected[start..end]
+                                );
+                            }
+                            // Apply only the emitted authoritative coverage to
+                            // the mechanical baseline, explicit empty runs
+                            // replace prior covered marks. Complete exact match.
+                            for adjust in &patch {
+                                let mut pos = adjust.region.start;
+                                for run in &adjust.runs {
+                                    assert_eq!(run.range.start, pos);
+                                    assert!(!run.range.is_empty());
+                                    for set in &mut baseline[run.range.clone()] {
+                                        *set = run.marks.clone();
+                                    }
+                                    pos = run.range.end;
+                                }
+                                assert_eq!(pos, adjust.region.end);
+                            }
+                            assert_eq!(baseline, expected);
+                            cases += 1;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(cases > 10_000);
+        eprintln!("actual localized projection independent scalar/EGC oracle: {cases} cases");
+    }
 }

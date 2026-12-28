@@ -15,7 +15,9 @@ use crate::{
     block_moves::MoveTarget,
     block_schema::{PropertyValue, SchemaBoundSnapshot, SchemaIdentity},
     block_store::{LookupError, Parent, StoreError},
-    change_sets::{CompactSummary, Supplement, capture_join, capture_split},
+    change_sets::{
+        CompactSummary, Supplement, TracePhase, capture_join, capture_split, trace_scope,
+    },
     mark_edits::{MarkEditAction, checked_mark},
     model::{Block, BlockId, BlockType, DocumentId},
     property_edits::PropertyChange,
@@ -472,7 +474,7 @@ fn apply_operation(
                 }
                 Err(error) => return Err(error.into()),
             }
-            let inserted = stage.lookup(&id)?.clone();
+            let inserted = trace_scope(TracePhase::Emitter, || stage.lookup(&id).cloned())?;
             (
                 OperationEffect::Insert { id, parent, index },
                 Supplement::Inserted(inserted),

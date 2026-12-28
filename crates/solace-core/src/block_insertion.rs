@@ -28,7 +28,9 @@ use crate::{
     },
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, RemovedSubtree, StoreError},
-    change_sets::{MarkAdjustment, Supplement, actual_mark_region, splice_adjustments},
+    change_sets::{
+        MarkAdjustment, Supplement, TracePhase, actual_mark_region, splice_adjustments, trace_scope,
+    },
     mark_edits::{MarkEditAction, checked_mark, edit_mark},
     model::{
         Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
@@ -146,10 +148,14 @@ impl StructuralStage {
             let property_bytes = base.bound_schema().validate_known_block(block)?;
             totals = totals.with_record(block.text().map_or(0, str::len), property_bytes)?;
         }
-        let store = BlockStore::from_validated_order(
-            model.root_child_ids().to_vec(),
-            model.blocks().to_vec(),
-        )?;
+        let (roots, blocks) = trace_scope(TracePhase::Stage, || {
+            let roots = model.root_child_ids().to_vec();
+            let blocks = model.blocks().to_vec();
+            #[cfg(test)]
+            crate::change_sets::fixture_trace::stage_model_copied(roots.len());
+            (roots, blocks)
+        });
+        let store = BlockStore::from_validated_order(roots, blocks)?;
         Ok(Self {
             base,
             store,
