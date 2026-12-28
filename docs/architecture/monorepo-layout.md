@@ -55,7 +55,7 @@ Solace/
 - The SDK exposes the editing contract to consumers. DOM, React, and mobile
   adapters integrate that contract with platform input and rendering. The
   headless SDK does not depend on the visual packages or app services.
-- UI and icon packages support the app shells and optional consumer UI.
+- The [UI and icon packages](../standards/design-system.md) support the app shells and optional consumer UI.
   Workspace storage and access policy stay above the editor. The server is
   a Rust binary crate, not a fifth application in this count.
 - The test kit serves tests, fixtures, and benchmarks; do not add it to

@@ -30,6 +30,7 @@ working commands, or supported interfaces.
 | TypeScript class, interface, type and component | PascalCase | `BlockSnapshot`, `EditorSurface` |
 | TypeScript functions, values, methods and fields | camelCase | `applyTransaction`, `blockId` |
 | React component file, hook file | PascalCase for component; camelCase prefixed with `use` for hook | `EditorSurface.tsx`, `useEditorSelection.ts` |
+| SVG glyph source | kebab-case concept name | `insert-block.svg` |
 | Swift and Kotlin types, methods and fields | platform conventions: PascalCase types; lower camelCase members | `EditorSurface`, `updateSelection` |
 | Swift and Kotlin source file names | PascalCase for a file named after the main type | `EditorSurface.swift`, `EditorSurface.kt` |
 | CLI flags, subcommands and API path segments | kebab-case | `--no-server`, `/api/block-types` |
@@ -38,6 +39,9 @@ working commands, or supported interfaces.
 Keep host adapter names distinct from engine names. A Cargo package may use
 hyphens although its Rust import uses underscores. Do not assume a registry
 scope or package name is reserved without checking before publication.
+
+See the [design system](design-system.md#icon-package) for original SVG artwork
+and wrapper naming.
 
 ## WASM and native interfaces
 

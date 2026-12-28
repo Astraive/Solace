@@ -17,5 +17,6 @@ TONY Spaces is the intended first downstream consumer, not a dependency or an ex
 - Portable, versioned documents and explicit import/export boundaries.
 - Correct keyboard, selection, composition, and accessibility behavior across supported platforms.
 - Local editing without a network round-trip; collaboration as an optional integration.
+- [Monochrome workspace UI and original Phosphor-inspired icons](docs/standards/design-system.md).
 
 Start with the [product vision](docs/product/vision.md), [Bun-first monorepo plan](docs/architecture/monorepo-layout.md), or [documentation index](docs/README.md).

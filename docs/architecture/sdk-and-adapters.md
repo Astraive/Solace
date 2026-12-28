@@ -16,6 +16,10 @@ Expose documented, versioned extension points for block schemas, commands, rende
 - Keep synchronous work on the edit path bounded. Move expensive indexing, import and export, and deferred media work off that path; do not put a worker round-trip between a keystroke and its visible result without measuring the impact.
 - Translate OS or browser composition state, clipboard formats, keyboard shortcuts, pointer interactions, and selection anchors explicitly. Test Unicode, right-to-left, screen-reader, native selection, and undo behavior instead of only simulating keyboard events.
 
+The [monochrome design system and original icons](../standards/design-system.md)
+are optional visual layers. They do not belong in the headless SDK or in
+the edit path.
+
 ## Native mobile path
 
 The initial proposal is React Native and Expo for navigation and surrounding UI, with a native editor surface using platform text primitives on iOS and Android. Rust native bindings reuse the document contract; typed, small edit operations cross the platform boundary. Avoid a controlled text input per rendered block or full-document message per edit. Exact Swift/Kotlin, renderer and bridge choices are contingent on prototype measurements.

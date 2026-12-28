@@ -12,5 +12,6 @@ Solace is in planning. Design documents describe intended capabilities and evide
 | [Workspace and sync](architecture/workspace-and-sync.md) | Local persistence, self-hosting, and optional collaboration. |
 | [Contributor preflight](guides/contributor-preflight.md) | Scope, verification, and evidence before opening a change. |
 | [Benchmarking](guides/benchmarking.md) | Matched workloads, measurement boundaries, and performance acceptance. |
+| [Design system](standards/design-system.md) | Monochrome light/dark UI, accessibility, and original Phosphor-inspired SVG icons. |
 | [Naming conventions](standards/naming-conventions.md) | Paths, identifiers, and compatibility conventions. |
 | [Project management](project/management/README.md) | Issues, planning, boards, and evidence-based delivery. |
