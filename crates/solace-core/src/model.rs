@@ -19,7 +19,7 @@ use std::sync::Arc;
 // choosing an external Rust representation or ID generation strategy.
 const MAX_IDENTIFIER_BYTES: usize = 256;
 pub(crate) const MAX_BLOCK_TEXT_BYTES: usize = 1_048_576;
-const MAX_DOCUMENT_TEXT_BYTES: usize = 67_108_864;
+pub(crate) const MAX_DOCUMENT_TEXT_BYTES: usize = 67_108_864;
 
 /// A bounded model-construction refusal; never carries caller-supplied text,
 /// identifiers or a partially initialized document.

@@ -126,6 +126,20 @@ impl BlockStore {
         Ok(())
     }
 
+    // The admitted structural stage shares construction validation without
+    // acquiring an editable slot or mutating the store. Stage-level schema,
+    // prospective depth and resource accounting are separate preflights.
+    pub(crate) fn preflight_insertion(
+        &self,
+        parent: &Parent,
+        child_index: usize,
+        block: &Block,
+    ) -> Result<(), StoreError> {
+        self.validate_new_block(block)?;
+        self.validated_parent_slot(parent, child_index)?;
+        Ok(())
+    }
+
     /// Insert an unseen single block at an explicit position in a live
     /// parent's ordered child list. A new empty group can receive children
     /// later. All ordinary validation errors occur before changing the index
