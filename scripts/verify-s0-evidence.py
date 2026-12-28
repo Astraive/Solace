@@ -8,6 +8,7 @@ import functools
 import hashlib
 import io
 import json
+import re
 import runpy
 import subprocess
 from pathlib import Path
@@ -122,10 +123,10 @@ def evaluate(evidence, plan, generator, git, *, require_complete, generated_cach
         require(set(t['fixturePlanIds'])=={p['fixturePlanId'] for p in plans if t['targetClassId'] in p['targetClassIds']}, 'target-to-fixture reverse mapping mismatch')
     if require_complete:
         require(accepted==37 and all(x['sources'] for x in plans), 'required predecessor/fixture evidence missing')
-        require(len(reviewer_ids)==3 and all(x['verdict']=='Pass' and x['reviewedRevision']==revision and x['reviewEvidenceUrl'] for x in evidence['gateRoles']), 'missing distinct independent gate review')
+        require(len(reviewer_ids)==3 and all(x['verdict']=='Pass' and x['reviewedRevision']==revision and x['reviewEvidenceUrl'] and x.get('reviewedDateUtc') and all(isinstance(x.get(k),str) and re.fullmatch(r'[0-9a-f]{64}',x[k]) for k in ('reviewedEvidenceSha256','reviewedFixturePlanSha256','reviewedCheckerSha256')) for x in evidence['gateRoles']), 'missing distinct independent gate review')
         require(all(r['gateRoleVerdict']=='Pass' for r in predecessors), 'required predecessor not reviewed for exact integrated gate scope')
         require(all(all(v=='Pass' for v in t['designGateCriterionVerdicts'].values()) for t in targets), 'required criterion × target plan review incomplete')
-        require(evidence['ownerDecision']['recordedDecision'] and evidence['ownerDecision']['evidenceUrl'], 'required scoped owner/delegated decision not recorded')
+        require(evidence['ownerDecision'].get('scopeApprovalExplicit') is True and evidence['ownerDecision'].get('state')=='Accepted for named S0 design scope' and evidence['ownerDecision']['recordedDecision'] and evidence['ownerDecision']['evidenceUrl'], 'required explicit scoped owner decision not recorded')
     return accepted, len(targets), len(plans)
 
 def main():
@@ -182,6 +183,18 @@ def main():
     try:evaluate(c,f,a.generator,git,require_complete=False,generated_cache=generated_cache)
     except Hold as ex:print(f'missing-independent-review-role: Hold ({ex})')
     else:raise AssertionError('missing review role accepted')
+    # Synthetic negative only: demonstrate owner approval cannot be replaced by
+    # structurally present reviewer fields. Do not write this copy or credit it.
+    if e['snapshot']['verifiedAcceptedPredecessorCount']==37:
+        c=copy.deepcopy(e);c['ownerDecision'].update({'state':'Pending','scopeApprovalExplicit':False,'recordedDecision':None,'evidenceUrl':None})
+        for i,r in enumerate(c['gateRoles']):
+            r.update({'assignedReviewerIdentifier':f'synthetic-control-reviewer-{i}','verdict':'Pass','reviewedRevision':revision,'reviewEvidenceUrl':'https://example.invalid/synthetic-only','reviewedDateUtc':'synthetic-only','reviewedEvidenceSha256':'0'*64,'reviewedFixturePlanSha256':'0'*64,'reviewedCheckerSha256':'0'*64})
+        for r in c['predecessors']:r['gateRoleVerdict']='Pass'
+        for t in c['criterionTargetMatrix']:t['designGateCriterionVerdicts']={k:'Pass' for k in t['designGateCriterionVerdicts']}
+        try:evaluate(c,f,a.generator,git,require_complete=True,generated_cache=generated_cache)
+        except Hold as ex:
+            require('explicit scoped owner decision' in str(ex),'owner omission control failed for wrong reason');print(f'explicit-owner-scope-approval-missing: Hold ({ex})')
+        else:raise AssertionError('missing owner approval incorrectly accepted')
     try:evaluate(e,f,a.generator,git,require_complete=True,generated_cache=generated_cache)
     except (Hold,subprocess.CalledProcessError) as ex:print(f'Current design gate: Hold ({ex})')
     else:print('All required recorded fields structurally present; independent semantic/owner disposition still authoritative. No release/support approval.')

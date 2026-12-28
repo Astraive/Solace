@@ -945,7 +945,7 @@
         "S0.3": "Not run"
       },
       "exactMissingRuntimeInputs": [
-        "approved COLLAB design, authority/scale routing and real multi-actor/network/failure evidence"
+        "selected and independently qualified collaboration provider/wire/profile, exact actual scoped multi-actor authority, routing/epoch, durable commit/fanout, network/reconnect and recovery evidence on each required target; COLLAB-001 S0 design decision is accepted"
       ],
       "explicitExclusions": [
         "no two-server guarantee or production collaboration"
@@ -1034,6 +1034,10 @@
       "assignedReviewerIdentifier": "sol-gate-engine-sdk-reviewer-20261228",
       "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
       "reviewEvidenceUrl": null,
+      "reviewedCheckerSha256": null,
+      "reviewedDateUtc": null,
+      "reviewedEvidenceSha256": null,
+      "reviewedFixturePlanSha256": null,
       "reviewedRevision": null,
       "roleDescription": "Engine/SDK and codec transaction/ownership",
       "roleId": "engine-sdk",
@@ -1043,6 +1047,10 @@
       "assignedReviewerIdentifier": "sol-gate-architecture-reviewer-20261228",
       "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
       "reviewEvidenceUrl": null,
+      "reviewedCheckerSha256": null,
+      "reviewedDateUtc": null,
+      "reviewedEvidenceSha256": null,
+      "reviewedFixturePlanSha256": null,
       "reviewedRevision": null,
       "roleDescription": "Toolchain/target/authority/topology and explicit scope exclusions",
       "roleId": "architecture",
@@ -1052,6 +1060,10 @@
       "assignedReviewerIdentifier": "sol-gate-quality-reviewer-20261228",
       "distinctIndependentSolReviewer": "Orchestrator-assigned distinct Sol gate reviewer, independent of gate packet author; predecessor contributions require separate recorded ticket review and corroboration",
       "reviewEvidenceUrl": null,
+      "reviewedCheckerSha256": null,
+      "reviewedDateUtc": null,
+      "reviewedEvidenceSha256": null,
+      "reviewedFixturePlanSha256": null,
       "reviewedRevision": null,
       "roleDescription": "Fixture/provenance/contrast and criterion×target evidence",
       "roleId": "quality",
@@ -1064,50 +1076,108 @@
     {
       "caseId": "duplicate-independent-reviewer-identity",
       "expected": "Hold; distinct role labels alone do not prove independent reviewers",
-      "observed": null,
+      "observed": "Hold (placeholder or duplicate independent reviewer identity)",
       "procedure": "Assign the same reviewer identifier to two distinct roles in isolated record copy; attempt independence validation.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     },
     {
       "caseId": "missing-required-predecessor",
       "expected": "Hold",
-      "observed": null,
+      "observed": "Hold (missing/duplicate required predecessor)",
       "procedure": "Remove a required accepted predecessor row in an isolated copy; attempt validator/design sign-off.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     },
     {
       "caseId": "stale-file-or-combined-revision",
       "expected": "Hold; recheck affected inputs and reviewer scope",
-      "observed": null,
+      "observed": "Hold (stale combined source pin)",
       "procedure": "Replace one accepted source/topic or combined revision/hash with an unrelated or older value; attempt same check.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     },
     {
       "caseId": "missing-required-target",
       "expected": "Hold required design matrix; no product Pass, no missing-to-N/A conversion",
-      "observed": null,
+      "observed": "Hold (missing or duplicate mandatory target-plan class)",
       "procedure": "Remove required real browser plan row from matrix in isolated copy, leaving native engine rows. Or swap physical mobile with simulator as required.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     },
     {
       "caseId": "unsupported-scope-as-pass",
       "expected": "Hold incorrect claim; record Not run/unsupported",
-      "observed": null,
+      "observed": "Hold (runtime result falsely credited at S0)",
       "procedure": "Mark future public deployment/HA or unrun target Pass using candidate version/desk check.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     },
     {
       "caseId": "missing-independent-review-or-owner-disposition",
       "expected": "Hold; no gate acceptance or release",
-      "observed": null,
+      "observed": "Current design gate Hold (missing distinct independent gate review); separate explicit-owner-scope-approval-missing contrast confirms owner decision is independent.",
       "procedure": "Use all issue closures but omit distinct required reviewer/dated owner disposition.",
-      "status": "Not run"
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "tampered-benchmark-input",
+      "expected": "Hold: benchmark generated byte identity/checkpoint mismatch",
+      "observed": "Hold (benchmark generated byte identity/checkpoint mismatch)",
+      "procedure": "Alter one benchmark input expected digest on isolated copy; regenerate exact independent recipe bytes.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "duplicate-benchmark-input-id",
+      "expected": "Hold: benchmark representatives incomplete or duplicate ID",
+      "observed": "Hold (benchmark representatives incomplete or duplicate ID)",
+      "procedure": "Duplicate one expected generated input ID in isolated six-input plan.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "historical-merged-but-reopened-is-not-accepted",
+      "expected": "Hold: historical/open predecessor falsely accepted",
+      "observed": "Hold (historical/open predecessor falsely accepted)",
+      "procedure": "Mark previously merged predecessor reopened but retain accepted designation in isolated copy.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "explicit-owner-scope-approval-missing",
+      "expected": "Hold; required explicit scoped owner decision absent",
+      "observed": "Hold (required explicit scoped owner decision not recorded)",
+      "procedure": "In isolated structural control only, set synthetic reviewer disposition fields to satisfy prerequisites, retain missing explicit owner scope approval. Never transfer synthetic fields to actual evidence.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
+    },
+    {
+      "caseId": "missing-independent-review-role",
+      "expected": "Hold: missing independent reviewer role",
+      "observed": "Hold (missing independent reviewer role)",
+      "procedure": "Remove one distinct required role from isolated copy; validate structural coverage.",
+      "status": "Pass",
+      "verificationModality": "Decision-evidence structural negative control only; product/runtime Not run"
     }
   ],
   "ownerDecision": {
+    "approvedExclusions": [],
     "authorizedScope": "User delegated work on Solace issues, commits/PRs and issue closure; delegated S0 design disposition, if explicitly recorded, must not masquerade as direct human sign-off or release authority. Independent review required.",
     "evidenceUrl": null,
     "recordedDecision": null,
+    "scopeApprovalExplicit": false,
+    "scopeForApproval": {
+      "designOnly": "S0 reviewed document engine/codec/transaction, SDK/adapter and host ownership, storage/authority/security/synchronization/private and future service boundaries, candidate target plan matrix, exact reference/negative/benchmark input plan and documented follow-ups at the pinned combined predecessor revision.",
+      "explicitExclusionsForApproval": [
+        "No functioning editor/SDK/runtime, platform-support, actual browser/native/device/service, deployment, security assurance, benchmark or performance qualification.",
+        "No publication, package release, license/namespace/support decision, TONY or external integration qualification.",
+        "No public cloud/HA/replicated service guarantee or selected production collaboration provider; required future production collaboration profile remains mandatory independent qualification, not optional removal.",
+        "No unsupported target substitution: actual browser vs compile, native physical vs simulator/emulator, actual desktop OS/WebView vs browser, local/one-writer vs production multi-user, local MCP vs remote host/profile.",
+        "Unapproved schema/list/media and optional profile/runtime claims remain held until separate reviewed target/fixture/admission decisions."
+      ]
+    },
     "state": "Pending; no recorded direct human sign-off"
   },
   "policySourcePins": [
@@ -3515,5 +3585,13 @@
     "verifiedAcceptedPredecessorCount": 37
   },
   "sourcePinInterpretation": "Reviewed file bytes resolve to https://github.com/Astraive/Solace/blob/<acceptedPr or historicalMergedPr reviewedGitHubTopicHead>/<path>; integrated bytes resolve at snapshot.mainRevision. Historical merged/reopened input is not currently accepted. Changed file bytes require review of later accepted PR and recheck at combined revision; same bytes do not substitute independent gate review.",
-  "status": "Hold (draft; independent gate and owner disposition not yet recorded)"
+  "status": "Pending independent gate reviews and explicit scoped owner decision; all 37 predecessor decision receipts verified. Phase acceptance held.",
+  "structuralDeskCheck": {
+    "checkerSha256": "f9d58e0efa4a00848477891d2ff87dfa1605e5f1e47bef50f4858df5e0a77e99",
+    "command": "python3 scripts/verify-s0-evidence.py --repo .",
+    "generatorSha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+    "observed": "37/37 accepted exact topic+merge ancestry and source identities; 19 target plan classes; 30 fixture families; ten deliberate negative controls Hold, gate itself held pending distinct independent review and explicit owner decision.",
+    "productRuntimeStatus": "Not run",
+    "sourceRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed"
+  }
 }

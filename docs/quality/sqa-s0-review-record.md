@@ -1,7 +1,8 @@
 # SQA-S0: Foundation design evidence and scoped gate record
 
-**Status: Hold — draft pending all 37 predecessor decisions, exact-revision
-independent gate review and recorded scoped disposition.** Owning issue:
+**Status: Pending — all 37 predecessor design receipts verified; exact-
+revision independent gate reviews and explicit scoped owner decision remain
+pending. Phase acceptance held.** Owning issue:
 [SQA-S0 #84](https://github.com/Astraive/Solace/issues/84). This is a
 phase-specific evidence record, not a change to the general acceptance policy.
 It does not approve publishing a package, deploying a service, asserting
