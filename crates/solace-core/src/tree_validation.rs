@@ -9,7 +9,7 @@ use std::collections::HashMap;
 
 // Inclusive structural dimensions of core-validation-v1. The virtual root
 // is depth zero and does not consume a block count.
-const MAX_BLOCK_COUNT: usize = 100_000;
+pub(crate) const MAX_BLOCK_COUNT: usize = 100_000;
 const MAX_TREE_DEPTH: usize = 128;
 
 /// Validate every record and reference, returning only semantic-root preorder.
