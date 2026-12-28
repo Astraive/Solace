@@ -9,8 +9,9 @@ needed for those claims.
 
 ## Target structure
 
-The initial design calls for **seven Rust crates, nine TypeScript packages,
-and four apps**. Create each workspace member when its first real use case
+The proposed design, including the additive
+[MCP-001 boundary](mcp-sdk-boundary.md), calls for **seven Rust crates,
+ten TypeScript packages, and four apps**. Create each workspace member when its first real use case
 lands, not as an empty placeholder.
 
 ```text
@@ -32,7 +33,8 @@ Solace/
 │   ├── mobile/            # React Native integration
 │   ├── test-kit/          # Shared test fixtures and helpers
 │   ├── ui/                # Monochrome tokens and UI primitives
-│   └── icons/             # Original Solace SVG icons
+│   ├── icons/             # Original Solace SVG icons
+│   └── mcp/               # Optional MCP server and client SDK
 ├── apps/
 │   ├── web/               # React + Vite workspace
 │   ├── desktop/           # Tauri workspace shell
@@ -69,6 +71,10 @@ see the [workspace boundaries decision](decisions/workspace-boundaries.md).
 - The test kit serves tests, fixtures, and benchmarks; do not add it to
   production bundles. TONY is an external SDK consumer, not a workspace app
   or a private editor fork.
+- The optional MCP package wraps official protocol SDKs and receives a
+  host-injected checked domain interface. It introduces no dependency from
+  core, SDK, editor, native/browser runtime or existing app; no new
+  mandatory service app or independent storage/authorization authority.
 
 ## Bun-first tooling
 
@@ -88,8 +94,10 @@ compatibility exceptions need evidence from a real build.
 Build the Rust core and codec before the WASM and native bindings. Build
 Bun workspace packages in dependency order: SDK before DOM and extensions;
 DOM before React; React, UI, icons, and extensions before the composed
-editor; editor before web, desktop, and playground consumers. UI and icons
-can be developed independently of the engine. The SDK and native bridge
+editor; editor before web, desktop, and playground consumers. UI, icons and the optional MCP wrapper
+can be developed independently of the engine. MCP has its own qualified
+Bun/Node runtime and external SDK artifact gates; no editor/browser/native
+build acquires a process-runtime dependency. The SDK and native bridge
 are prerequisites for the mobile adapter and then the mobile app. Run
 only the gates relevant to each slice; the browser and mobile release
 paths are independent. See the [package graph](sdk-and-adapters.md#dependency-map)
