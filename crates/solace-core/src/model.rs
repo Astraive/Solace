@@ -10,6 +10,7 @@ use crate::{
     Revision,
     block_store::{BlockStore, LookupError, Parent},
     rich_text::RichText,
+    text_edits::{TextEditError, replace_rich_text},
     tree_validation::validated_order,
 };
 use std::sync::Arc;
@@ -213,6 +214,33 @@ impl Block {
             BlockData::Paragraph { text } | BlockData::Heading { text, .. } => Some(text),
             BlockData::Group { .. } => None,
         }
+    }
+
+    /// Produce a staged text replacement of this single block, preserving
+    /// its exact ID, block type and typed properties. Refuse a nontext
+    /// target before interpreting offsets. Never modify the original block,
+    /// an adjacent block or the admitted document/revision; document-wide
+    /// resource accounting and commit publication belong to transactions.
+    pub fn with_replaced_text(
+        &self,
+        start_byte: i64,
+        end_byte: i64,
+        replacement: &str,
+    ) -> Result<Self, TextEditError> {
+        let original = self.rich_text().ok_or(TextEditError::NonTextTarget)?;
+        let text = replace_rich_text(original, start_byte, end_byte, replacement)?;
+        let data = match &self.data {
+            BlockData::Paragraph { .. } => BlockData::Paragraph { text },
+            BlockData::Heading { level, .. } => BlockData::Heading {
+                level: *level,
+                text,
+            },
+            BlockData::Group { .. } => return Err(TextEditError::NonTextTarget),
+        };
+        Ok(Self {
+            id: self.id.clone(),
+            data,
+        })
     }
 }
 
