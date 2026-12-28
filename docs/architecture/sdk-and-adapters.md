@@ -66,6 +66,8 @@ TONY uses the same supported APIs as any other host.
 
 ## Engine and edit flow
 
+The [browser bridge contract](contracts/wasm-boundary.md) defines opaque handles, bounded transport, ownership and explicit snapshot recovery separately from the public SDK surface.
+
 1. A host creates or opens a document using the SDK. The SDK takes an
    engine binding: `solace-wasm` in the browser or `solace-native` on a
    native surface. The Rust document core owns the state, validation,
