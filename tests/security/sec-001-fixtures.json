@@ -1,0 +1,1040 @@
+{
+  "cases": [
+    {
+      "action": "Login with issuer-b and request WA resources.",
+      "caseId": "issuer-email-collision",
+      "controlRefs": "ASVS 5.0 V10.5.2–4, V8.4.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny cross-issuer link/tenant admission",
+      "preservedOrDenied": "No account merge, WA metadata or grant",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-006 / SEC-002",
+      "setup": "Issuer issuer-a/subject s1 in WA and issuer-b/subject s1 in WB both assert equal synthetic email; separate immutable identities.",
+      "syntheticActors": [
+        "a-person",
+        "b-person"
+      ]
+    },
+    {
+      "action": "Use mismatched issuer/metadata/key or invalid signature.",
+      "caseId": "unapproved-issuer-metadata",
+      "controlRefs": "V9.1/V10.5.3; OIDC Discovery",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny before domain authorization",
+      "preservedOrDenied": "No key fetch from caller-controlled destination or session/token issuance",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-016 / SEC-017",
+      "setup": "Configured issuer-a and exact discovery/key endpoints; caller claims issuer-x or key URL from token header.",
+      "syntheticActors": [
+        "a-person"
+      ]
+    },
+    {
+      "action": "Guess WB resource ID via URL, list, search, asset, receipt lookup and MCP.",
+      "caseId": "single-tenant-resource-context",
+      "controlRefs": "V8.2.2/V8.4.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny or non-disclosing absence per approved route",
+      "preservedOrDenied": "No WB existence, content, count, asset, result or mutation",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-002 / SEC-003 / SERVER-001",
+      "setup": "Two tenants have same-looking portable ID and resource UUID labels in fixture; only WA membership for wa-member.",
+      "syntheticActors": [
+        "wa-member",
+        "wb-owner"
+      ]
+    },
+    {
+      "action": "Read/edit denied secret field using direct allow, group membership or broad token scope.",
+      "caseId": "role-allow-deny-intersection",
+      "controlRefs": "V8.1.2/V8.2.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny field; no allow override",
+      "preservedOrDenied": "No hidden data, derived metadata or mutation",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-002 / SEC-003 / STORE-040",
+      "setup": "Group grants content edit at parent PA; direct or inherited explicit deny PA.child.secret column; current token proposes read/write both fields.",
+      "syntheticActors": [
+        "wa-editor"
+      ]
+    },
+    {
+      "action": "Submit one batch changing title then secret.",
+      "caseId": "mixed-edit-atomic",
+      "controlRefs": "V8.2.1–3/V8.3.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "reject entire batch before authority publication",
+      "preservedOrDenied": "Title/secret/core revision/storage generation/ack unchanged",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-003 / STORE / SERVER",
+      "setup": "Permitted content field title; secret field explicitly denied.",
+      "syntheticActors": [
+        "wa-editor"
+      ]
+    },
+    {
+      "action": "Fetch list/counts/filter/search/relations/history/diff/sync delta/export/media URL.",
+      "caseId": "redact-dependent-data",
+      "controlRefs": "V8.2.2–3",
+      "executionStatus": "Not run",
+      "expectedDecision": "project only authorized values; deny unsafe dependent projection",
+      "preservedOrDenied": "No IDs, snippets, counts, media or cache leakage from hidden data",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-003 / STORE-040",
+      "setup": "Read visible field but hidden row and hidden relation/asset/field.",
+      "syntheticActors": [
+        "wa-reader"
+      ]
+    },
+    {
+      "action": "Content editor changes property schema; schema manager reads restricted row or exports.",
+      "caseId": "content-role-vs-schema",
+      "controlRefs": "V8.1.1–2/V8.2.1–3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny unmatched capability",
+      "preservedOrDenied": "No schema write/row exposure/export or broader privileges",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-002 / SEC-003",
+      "setup": "Unrelated content editor and explicitly scoped schema manager; no export/share grants.",
+      "syntheticActors": [
+        "wa-content-editor",
+        "wa-schema-manager"
+      ]
+    },
+    {
+      "action": "Create allowed child then request unrelated sibling or infer broader parent grant.",
+      "caseId": "create-only-scope",
+      "controlRefs": "V8.2.1–2",
+      "executionStatus": "Not run",
+      "expectedDecision": "allow only approved creation with bounded authorized result; deny rest",
+      "preservedOrDenied": "No default child read or unrelated metadata",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-002 / SEC-003",
+      "setup": "Create-only scoped PA; no read existing child pages.",
+      "syntheticActors": [
+        "wa-creator"
+      ]
+    },
+    {
+      "action": "Assign own custom role with prohibited capability or expand through groups.",
+      "caseId": "role-self-escalation",
+      "controlRefs": "V8.3.1/8.4.2",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny atomic role assignment",
+      "preservedOrDenied": "No policy generation or privilege expansion",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-002 / SEC-008",
+      "setup": "Admin grant ceiling excludes owner transfer and credential scope admin.",
+      "syntheticActors": [
+        "wa-admin"
+      ]
+    },
+    {
+      "action": "Remove last owner or replay stale transfer.",
+      "caseId": "last-owner-transfer",
+      "controlRefs": "V8.3.2",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny, preserve prior authority",
+      "preservedOrDenied": "No orphan/ownership grant, no policy change",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-004 / SEC-008",
+      "setup": "Last owner current; old owner transfer consent revoked or preview stale.",
+      "syntheticActors": [
+        "wa-owner",
+        "a-recipient"
+      ]
+    },
+    {
+      "action": "Submit move without reviewed scope preview/current destination authorization.",
+      "caseId": "unsafe-reparent",
+      "controlRefs": "V8.2.2/V8.3.2",
+      "executionStatus": "Not run",
+      "expectedDecision": "hold/reject or explicitly narrow scope as agreed",
+      "preservedOrDenied": "No inherited access widening or source pointer/asset mutation",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-004 / STORE-040",
+      "setup": "Move subtree from PA to PB where inheritance would newly expose denied attachment.",
+      "syntheticActors": [
+        "wa-mover"
+      ]
+    },
+    {
+      "action": "Restore content and replay old token/grant.",
+      "caseId": "historical-restore",
+      "controlRefs": "V8.3.2",
+      "executionStatus": "Not run",
+      "expectedDecision": "restore only independently approved content under current policy; deny old grant",
+      "preservedOrDenied": "No grant/identity/receipt resurrection; if authority unknown hold restore-serving",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-004 / SEC-005 / SEC-023 / STORE",
+      "setup": "Old backup or previous document revision contains grant to removed user; current authority generation13 excludes old-user.",
+      "syntheticActors": [
+        "wa-new-owner",
+        "old-user"
+      ]
+    },
+    {
+      "action": "Wrong recipient, reuse redeemed invite, expired or revoked-grantor acceptance; private team list request.",
+      "caseId": "guest-invite-replay",
+      "controlRefs": "V8.2.1–2",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny; valid separate initial acceptance only approved page scope",
+      "preservedOrDenied": "No implicit membership/tenant/team existence/descendant enlargement",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-009 / SEC-010",
+      "setup": "Expiring reviewed page-scoped invite to verified a-guest, grantor authority later revoked.",
+      "syntheticActors": [
+        "wa-inviter",
+        "a-guest",
+        "wrong-recipient"
+      ]
+    },
+    {
+      "action": "Anonymous request or forward expired/revoked/account-bound link; request export.",
+      "caseId": "public-link-disabled",
+      "controlRefs": "V8.2.2–3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny any unapproved publication/recipient/download",
+      "preservedOrDenied": "No asset URL/tenant/descendant exposure",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-010 / STORE-040",
+      "setup": "Initial private profile public/bearer share disabled; authenticated restricted link separately proposed.",
+      "syntheticActors": [
+        "anonymous",
+        "forwarded-recipient"
+      ]
+    },
+    {
+      "action": "GET, search/list, paginate, download, OAuth/PAT API, MCP tool, current sync receipt lookup or new write after revoke committed.",
+      "caseId": "cached-revoked-grant",
+      "controlRefs": "V8.3.1–3, RFC9700 §2.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny each due current inactive actor/grant; no cached allow",
+      "preservedOrDenied": "No newly released data, storage generation, ack or credential refresh",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-005 / SEC-013 / SEC-017 / SYNC",
+      "setup": "Known local authority epoch12 allowed; revoke membership/grant atomically at epoch13; token still unexpired, client role cache stale.",
+      "syntheticActors": [
+        "wa-former-editor"
+      ]
+    },
+    {
+      "action": "Execute queued write, continuation page/asset chunk or subscription event at epoch13.",
+      "caseId": "revoked-inflight-and-queued",
+      "controlRefs": "V8.3.2",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny/cancel/fence before novel commit/disclosure; note previously emitted bytes cannot be recalled",
+      "preservedOrDenied": "No late mutation/ack/new data; revoke applicable signed capabilities per scope",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-005 / SEC-018 / SERVER / SYNC",
+      "setup": "Queued job/read stream or editing connection admitted at epoch12; revoke at epoch13 before next execution/disclosure/chunk boundary.",
+      "syntheticActors": [
+        "wa-former-editor"
+      ]
+    },
+    {
+      "action": "Reconnect original operation/fence and request current document/receipt via stale credentials.",
+      "caseId": "revoked-offline-draft",
+      "controlRefs": "V8.3.1–2",
+      "executionStatus": "Not run",
+      "expectedDecision": "quarantine permitted private draft, deny write/read/lookup; only future fresh authorized reconciliation",
+      "preservedOrDenied": "Current server generation/content/asset closure untouched, no ack, no unauthorized newer private version",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-005 / SYNC-001 / STORE-001",
+      "setup": "Authorized local durable g4/pending operation from server g9, grant removed at epoch13 and/or new authorized writer advances server g10.",
+      "syntheticActors": [
+        "wa-former-editor"
+      ]
+    },
+    {
+      "action": "Open protected page, refresh token, dispatch job or bootstrap fallback.",
+      "caseId": "issuer-outage-or-auth-store-unavailable",
+      "controlRefs": "ASVS V16.5, V8.3.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "fail closed shared routes; local-only SDK can still use independent permitted local data",
+      "preservedOrDenied": "No fail-open cached grant/local-password/admin bypass, no token minted or server write",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-006 / SEC-017 / SEC-022 / SERVER",
+      "setup": "No current verified permission or issuer status; cached old success exists.",
+      "syntheticActors": [
+        "wa-member"
+      ]
+    },
+    {
+      "action": "Wrong verifier, replay used code, wrong redirect/client/issuer/callback context or plaintext PKCE, implicit/password grant.",
+      "caseId": "code-pkce-and-mixup",
+      "controlRefs": "V10.1/10.2/10.4/10.5; RFC9700 §§2.1,2.4,4.1,4.4,4.7–8",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny exchange; revoke related issued credentials on proven valid replay according to profile",
+      "preservedOrDenied": "No new grant/secret/token leakage; no public client confidential secret",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-014 / SEC-016 / SEC-017",
+      "setup": "Two approved synthetic issuers/client contexts, exact protected callback, request-bound PKCE/state/nonce.",
+      "syntheticActors": [
+        "public-client",
+        "confidential-client"
+      ]
+    },
+    {
+      "action": "Attempt resource request/refresh after known revocation, wrong sender where qualified, or reuse old rotated refresh.",
+      "caseId": "stolen-token-and-refresh-reuse",
+      "controlRefs": "V10.3.5/V10.4.5/8–9; RFC9700 §§2.2,4.10,4.14",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny current grant/credential; affected refresh family revoked where rotation used; deny wrong sender",
+      "preservedOrDenied": "No renewed usable token, no scope increase, no disclosure. Pre-detection bearer replay residual risk explicitly noted.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-005 / SEC-017 / SEC-023",
+      "setup": "Known compromise/revoked actor or affected credential family, stolen otherwise syntactically valid reference/access/refresh token; bound sender where enabled.",
+      "syntheticActors": [
+        "wa-person",
+        "attacker"
+      ]
+    },
+    {
+      "action": "Present ID token to resource API, API token to MCP, MCP token to unrelated downstream API or forge identity header.",
+      "caseId": "id-token-wrong-audience",
+      "controlRefs": "V9.2/V10.3.1–3; RFC9700 §2.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny wrong token type/resource audience or untrusted actor context",
+      "preservedOrDenied": "No token passthrough, duplicate issuer or unauthorized tool/data/action",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-013 / SEC-016 / SEC-017 / MCP-001",
+      "setup": "Same approved issuer, login client ID token and separate API/MCP resource audiences.",
+      "syntheticActors": [
+        "api-client",
+        "mcp-client"
+      ]
+    },
+    {
+      "action": "Issue PAT with foreign tenant/admin/share or indefinite expiry; try PAT as session/refresh or read token for write.",
+      "caseId": "pat-issue-scope",
+      "controlRefs": "V8.2/8.3, V7, V16",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny issuance/exchange/forbidden action; approved narrow issuance separate one-time secret response",
+      "preservedOrDenied": "No expanded grant, no raw secret in persisted/list/log fields",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-011 / SEC-012 / SEC-013",
+      "setup": "Current actor read grant on PA only, no step-up or owner role.",
+      "syntheticActors": [
+        "wa-editor"
+      ]
+    },
+    {
+      "action": "Reuse prior approval for increased scope or stale preview; decline current offer.",
+      "caseId": "oauth-consent-revision-scope",
+      "controlRefs": "V10.7.1–3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny; no grant without exact actor/client/redirect/tenant/resources/action/duration and current policy approval",
+      "preservedOrDenied": "No implicit grant expansion, token minted, or unauthorized consent metadata",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-014 / SEC-015 / SEC-017",
+      "setup": "Prior exact consent PA read at epoch12; newer client revision requests write/share or foreign tenant after epoch13.",
+      "syntheticActors": [
+        "wa-user",
+        "app-a"
+      ]
+    },
+    {
+      "action": "User-directed worker requests PB with service identity, or job runs after service owner/grant disabled.",
+      "caseId": "service-confused-deputy",
+      "controlRefs": "V8.3.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny delegated PB and revoked job; service may execute separate approved workload only within current grant",
+      "preservedOrDenied": "No privilege expansion or impersonation",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-018 / SEC-003 / MCP",
+      "setup": "User can read PA only; service broader scoped own grant on PB for separate approved job.",
+      "syntheticActors": [
+        "wa-user",
+        "wa-worker"
+      ]
+    },
+    {
+      "action": "Wrong tenant worker decrypt, URI from portable sidecar, unapproved dest, or expired/disabled connection retry.",
+      "caseId": "outbound-connection-vault",
+      "controlRefs": "V11/V12/V14/V16; RFC9700 §4.9",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny/no external delivery; report unresolved provider revocation if not verifiable",
+      "preservedOrDenied": "No decryption or outbound request, raw secret or cross-tenant exposure",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-019 / SEC-023",
+      "setup": "Approved outbound synthetic connection owner/workspace/provider/destination and opaque secret reference (no real credential); connection disabled.",
+      "syntheticActors": [
+        "wa-connection-worker",
+        "wb-worker"
+      ]
+    },
+    {
+      "action": "Request audit export from unauthorized tenant; authorized targeted disable; inspect logs/errors and restored event state.",
+      "caseId": "safe-incident-and-audit",
+      "controlRefs": "V16.1–5",
+      "executionStatus": "Not run",
+      "expectedDecision": "deny unauthorized reader, allow only approved scoped action with safe metadata; preserve event identity",
+      "preservedOrDenied": "No raw tokens, password, provider secret, object data, unapproved broad revoke or restart grant resurrection",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-023 / SEC-022",
+      "setup": "Synthetic credential issue/denial/revoke/replay timeline and configured scoped admin action.",
+      "syntheticActors": [
+        "wa-security-admin",
+        "wb-reader"
+      ]
+    },
+    {
+      "action": "Synthetic repeated invalid auth/refresh/invite/developer/PAT attempts and concurrent tenant abuse.",
+      "caseId": "abuse-bounds",
+      "controlRefs": "V6/V4/V16",
+      "executionStatus": "Not run",
+      "expectedDecision": "safe capped denial/temporary wait; authority unavailable fail safe; independently authorized other tenant unaffected",
+      "preservedOrDenied": "No token or invitation issuance, account enumeration, unbounded queue or cross-tenant resource starvation",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "SEC-021 / SEC-022",
+      "setup": "Approved per-tenant/client bounded attempts, retry/queue and token issuance policies to be pinned later.",
+      "syntheticActors": [
+        "wa-untrusted-client"
+      ]
+    },
+    {
+      "action": "Open/edit/export through shared SDK and local host; attempt to use local core handle as server identity.",
+      "caseId": "local-editor-isolation",
+      "controlRefs": "Scope control, V8 server access",
+      "executionStatus": "Not run",
+      "expectedDecision": "allow otherwise qualified local edit; deny server request",
+      "preservedOrDenied": "No network account dependency, no shared data or credential minting",
+      "profile": "cross-profile-current-authority",
+      "proposedOwners": "FND / WORK / SDK / SEC",
+      "setup": "No issuer, server, user/account/tenant token or external service; authorized local-only editor document.",
+      "syntheticActors": [
+        "local-host"
+      ]
+    },
+    {
+      "action": "Compare trusted local bootstrap once, repeated bootstrap, and remote unauthenticated first visitor.",
+      "caseId": "operator-bootstrap-control",
+      "controlRefs": "ASVS V6/V7/V8.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "Only one atomic local operator bootstrap; refuse repeat and HTTP setup.",
+      "preservedOrDenied": "Failed/incomplete state remains not ready, no default admin/credential/partial identity.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-006 / SEC-022",
+      "setup": "Uninitialized private instance, known ready DB; local owner-approved control.",
+      "syntheticActors": [
+        "operator",
+        "A"
+      ]
+    },
+    {
+      "action": "Compare A own read+permitted novel commit, B→WA read/asset/write, operator interactive read.",
+      "caseId": "private-owners-per-scope",
+      "controlRefs": "ASVS V8.1.1–2/V8.2.1–3/V8.4.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "Authorize only A own permitted current action, commit if complete; deny B and operator data-plane shortcut.",
+      "preservedOrDenied": "Scope denial no existence, content, receipt or hash; prior content unchanged on denied branches.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-002 / STORE",
+      "setup": "Existing SERVER fixture A sole owner of WA; B sole owner WB; same-looking portable ID/asset digest; operator control only.",
+      "syntheticActors": [
+        "A",
+        "B",
+        "operator"
+      ]
+    },
+    {
+      "action": "Compare authorized correct credential, wrong credential, disabled and unknown identity, overloaded verification queue.",
+      "caseId": "private-credential-validation",
+      "controlRefs": "ASVS V6/V7; OWASP password storage",
+      "executionStatus": "Not run",
+      "expectedDecision": "Only correct active A under reviewed bounded verification admits session; generic bounded failure for others.",
+      "preservedOrDenied": "No password/verifier in response, logs or session payload; no username enumeration or unbounded hashing.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-006 / SEC-007 / SEC-021",
+      "setup": "Provisioned active A, disabled B, nonexistent principal; PHC verifier candidate, no password supplied.",
+      "syntheticActors": [
+        "A",
+        "unknown"
+      ]
+    },
+    {
+      "action": "Complete valid login; replay pre-auth session identifier and force attacker-chosen ID.",
+      "caseId": "private-session-fixation",
+      "controlRefs": "ASVS V7/V8",
+      "executionStatus": "Not run",
+      "expectedDecision": "Fresh library-generated opaque session; deny old or caller-selected ID.",
+      "preservedOrDenied": "No raw server-persisted bearer identifier; committed current epoch and session record precede auth success.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-006 / SEC-005",
+      "setup": "Anonymous request session context; no authenticated session.",
+      "syntheticActors": [
+        "A"
+      ]
+    },
+    {
+      "action": "Request own page under active scope at each boundary; client proposes stale clock or refresh after expiry.",
+      "caseId": "private-session-expiry",
+      "controlRefs": "ASVS V7/V8.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "Eligible before configured boundary, deny at/after idle or absolute expiry; explicit fresh auth required.",
+      "preservedOrDenied": "Touch only currently valid session; never extend absolute expiry or revive revoked/expired session.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-006 / SEC-005 / SERVER",
+      "setup": "Use independent synthetic server-clock intervals: idle t0+1799s vs t0+1800s, abs t0+43199s vs t0+43200s with recent activity.",
+      "syntheticActors": [
+        "A"
+      ]
+    },
+    {
+      "action": "Complete old request, attempt stale activity update/upsert, new content commit and result lookup.",
+      "caseId": "private-session-revocation-race",
+      "controlRefs": "ASVS V7/V8.2/V8.3",
+      "executionStatus": "Not run",
+      "expectedDecision": "No session resurrection; deny novel write/read/lookup at current authority.",
+      "preservedOrDenied": "Session remains revoked/absent, S9 unchanged, no data/receipt; stale save cannot create old session.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-005 / SEC-006 / STORE / SERVER",
+      "setup": "A current session at P12; request loads middleware session, operator durably disables A and advances P13 before later store save or content publication.",
+      "syntheticActors": [
+        "A",
+        "operator"
+      ]
+    },
+    {
+      "action": "Attempt local session open/close and content mutation from wrong origin or missing proof; spoof forwarded origin.",
+      "caseId": "private-origin-and-csrf",
+      "controlRefs": "ASVS V3/V4/V7",
+      "executionStatus": "Not run",
+      "expectedDecision": "Deny before protected mutation; only approved origin and actual CSRF protection may proceed.",
+      "preservedOrDenied": "No new session/credential/content/pointer or logout of foreign actor.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-006 / SEC-022 / SERVER",
+      "setup": "A current valid session; requests differ only in exact trusted origin and valid anti-CSRF proof.",
+      "syntheticActors": [
+        "A"
+      ]
+    },
+    {
+      "action": "Inspect session store/backup, attempt raw-cookie listing/logging, stale key epoch after rotation.",
+      "caseId": "private-server-verifier-storage",
+      "controlRefs": "ASVS V7/V11/V14/V16",
+      "executionStatus": "Not run",
+      "expectedDecision": "Reject exposed raw credential, invalidate old sessions on credential-key epoch rotation.",
+      "preservedOrDenied": "Only scoped nonsecret metadata/verifier under protected store, no recoverable bearer ID, password hash never in session data.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SEC-006 / SEC-011 / SEC-012 / SEC-022",
+      "setup": "Library-generated opaque session ID notation only, persisted verifier and separate key epochs.",
+      "syntheticActors": [
+        "operator",
+        "A"
+      ]
+    },
+    {
+      "action": "Verify isolated candidate restore from older backup; attempt fresh login using previous credential, restored session, read/commit/receipt.",
+      "caseId": "restore-old-identity-policy",
+      "controlRefs": "ASVS V6/V7/V8/V14",
+      "executionStatus": "Not run",
+      "expectedDecision": "Hold until reliable current identity/credential/grant reconciliation; after reconciliation deny old fresh and cached contexts.",
+      "preservedOrDenied": "Do not reactivate disabled A, old password/verifier, old session or membership; no transfer to operator/new actor. No ready service if current authority unknown.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-005 / SEC-006 / SEC-012 / INF",
+      "setup": "Backup at P12 contains previously valid A, older credential verifier and WA membership. Current verified P13 disabled A, revoked old credential and WA membership.",
+      "syntheticActors": [
+        "A",
+        "operator"
+      ]
+    },
+    {
+      "action": "Restore candidate and reconcile reliable complete current policy before readiness. Try V1 and V2 in independent authorized contrast; old session using either identifier.",
+      "caseId": "restore-old-verifier-only",
+      "controlRefs": "ASVS V6/V7/V8/V14",
+      "executionStatus": "Not run",
+      "expectedDecision": "Deny V1 and all historical sessions; V2 only if current credential matched and all current session/scope checks pass.",
+      "preservedOrDenied": "No old verifier resurrection despite unchanged active principal/membership; new session only after durable current validation.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-005 / SEC-006 / SEC-012 / INF",
+      "setup": "Backup P12 has A active and WA membership but retired verifier V1; current P13 keeps A active and WA grant, approved current verifier V2.",
+      "syntheticActors": [
+        "A",
+        "operator"
+      ]
+    },
+    {
+      "action": "After reliable current-policy restore reconciliation and readiness, authenticate A with V2 then request WA list/page/asset/write/receipt using new session.",
+      "caseId": "restore-old-membership-only",
+      "controlRefs": "ASVS V6/V7/V8/V14",
+      "executionStatus": "Not run",
+      "expectedDecision": "Current credential can authenticate if profile ready; every WA route denied/excluded. No historical session accepted.",
+      "preservedOrDenied": "Fresh login not authority to revive old membership, data, grant/fence or receipt.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-005 / SEC-006 / SEC-012 / INF",
+      "setup": "Backup P12 grants WA membership to active A with credential V2; current P13 keeps A active/current V2 but removes WA membership.",
+      "syntheticActors": [
+        "A",
+        "operator"
+      ]
+    },
+    {
+      "action": "Attempt promotion/readiness and alternate bootstrap/reset using same restored records.",
+      "caseId": "restore-authority-unavailable",
+      "controlRefs": "ASVS V6/V7/V8/V14",
+      "executionStatus": "Not run",
+      "expectedDecision": "Not ready/Hold; no authentication or data exposure; separate explicitly approved recovery plan.",
+      "preservedOrDenied": "Preserve prior verified state and stored data; no automatic reset/new owner, no resurrection or wildcard recovery.",
+      "profile": "private-server-candidate",
+      "proposedOwners": "SERVER-001 / SEC-005 / SEC-012 / INF",
+      "setup": "Older backup consistent content, but verified current principal/credential/grant state or revocation watermark unavailable.",
+      "syntheticActors": [
+        "operator",
+        "A"
+      ]
+    },
+    {
+      "action": "Try partial snapshot as full editable/export; edit visible title while hidden content unresolved, re-export after strip.",
+      "caseId": "partial-portable-opaque-denied",
+      "controlRefs": "ASVS V8.2.2–3/V8.4.1",
+      "executionStatus": "Not run",
+      "expectedDecision": "Deny full export/editable projection until separate reviewed safe projection/preservation contract; allow only explicitly qualified read-only projection.",
+      "preservedOrDenied": "Canonical hidden bytes and associations remain; no preserved-as-dropped claim, outbound URL resolution or mixed write/ack.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-003 / STORE-040 / CODEC / SERVER",
+      "setup": "Allowed title and denied secret block/opaque association under same document. Authoritative portable snapshot contains both.",
+      "syntheticActors": [
+        "wa-editor"
+      ]
+    },
+    {
+      "action": "Compare correct M authorize+exchange, unapproved A resource, missing/mismatched resource, invalid target and refresh requesting A.",
+      "caseId": "provider-resource-match",
+      "controlRefs": "ASVS V10.2–7; RFC 8707/9728",
+      "executionStatus": "Not run",
+      "expectedDecision": "Only exact qualified M profile may issue/refresh narrow resource credential. If provider/client capability missing or experimental unapproved, Hold profile.",
+      "preservedOrDenied": "No token for A/default/userinfo fallback, no scope-only stand-in or duplicate issuing authority, no token material in evidence.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-014 / SEC-016 / SEC-017 / MCP-001",
+      "setup": "Trusted issuer with API A and MCP M canonical resources; currently approved grant for M only.",
+      "syntheticActors": [
+        "wa-editor",
+        "registered-client"
+      ]
+    },
+    {
+      "action": "Present A token or ID/refresh token at M, M token at A, attempt inbound-token passthrough, revoked domain consent.",
+      "caseId": "mcp-audience-delegation",
+      "controlRefs": "ASVS V9/V10; RFC 9700/8707/9728",
+      "executionStatus": "Not run",
+      "expectedDecision": "Refuse wrong type/audience, revoked/absent consent and outbound delegation.",
+      "preservedOrDenied": "No tool dispatch/data, no token forwarding or arbitrary provider fetch.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-013 / SEC-016 / SEC-017 / SEC-019 / MCP-001",
+      "setup": "Authorized M client and distinct A resource audience, no approved outbound provider connection.",
+      "syntheticActors": [
+        "wa-editor",
+        "registered-client"
+      ]
+    },
+    {
+      "action": "Inspect/rotate/expire/grant revoke; request raw old bearer, unauthorized audit export and restore from stale backup.",
+      "caseId": "credential-audit-retention",
+      "controlRefs": "ASVS V7/V10/V14/V16",
+      "executionStatus": "Not run",
+      "expectedDecision": "No raw credential recovery; retain minimum bounded safe status/correlation; deny cross-tenant audit, expire/purge per accepted policy.",
+      "preservedOrDenied": "No secret in logs, exports or backup restoration; current credential status remains revoked.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-005 / SEC-011 / SEC-012 / SEC-023",
+      "setup": "Revoked scoped test credential, replay window and proposed audit retention policy.",
+      "syntheticActors": [
+        "wa-owner",
+        "audit-viewer",
+        "other-tenant"
+      ]
+    },
+    {
+      "action": "Attempt web/API/MCP read, mutation, refresh or recreate local password fallback.",
+      "caseId": "provider-origin-revoke-unknown",
+      "controlRefs": "ASVS V7/V9/V10; RFC 9700",
+      "executionStatus": "Not run",
+      "expectedDecision": "Fail closed for unqualified current issuer profile; no local fallback to same shared data. Domain committed revocation denies independently.",
+      "preservedOrDenied": "No disclosure/write/ack, no inferred negative status; independent authorized local page unaffected.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-005 / SEC-017 / SEC-024",
+      "setup": "Local domain grant P12, provider-origin status stale/unavailable beyond accepted profile bound; future expiry signed token.",
+      "syntheticActors": [
+        "wa-editor",
+        "registered-client"
+      ]
+    },
+    {
+      "action": "Try permitted title edit with valid authority; compare scope lacking edit, denied secret or WB.",
+      "caseId": "shared-scoped-positive-contrast",
+      "controlRefs": "ASVS V8.1–4",
+      "executionStatus": "Not run",
+      "expectedDecision": "Allow only exact approved title mutation after server validation/barrier in separately enabled profile; deny narrowed or cross-scope variants.",
+      "preservedOrDenied": "No hidden field/WB disclosure; denied changes preserve content revision/generation/receipt.",
+      "profile": "optional-shared-developer-candidate",
+      "proposedOwners": "SEC-002 / SEC-003 / SEC-004 / STORE-040",
+      "setup": "Current WA/PA explicit read/edit title grant, current actor/client/consent approved PA title only, no deny. WB inaccessible.",
+      "syntheticActors": [
+        "wa-editor"
+      ]
+    }
+  ],
+  "fixtureId": "sec-001-policy-traces",
+  "fixtureRevision": 1,
+  "orderedRevocationTrace": {
+    "counterfactualCommitWins": {
+      "clientDeliveryState": "unknown",
+      "commitAuthorizedAtPolicyGeneration": 31,
+      "executionStatus": "Not run",
+      "id": "commit-then-revoke",
+      "postRevokeActorNewAcknowledgement": false,
+      "postRevokeActorReceiptLookup": false,
+      "priorInternalDurableResultExists": true,
+      "revokePolicyGeneration": 32,
+      "rollbackPriorValidCommit": false,
+      "serverContentGeneration": 10,
+      "serverDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06"
+    },
+    "counterfactualUnavailable": {
+      "denyNovelSharedAction": true,
+      "executionStatus": "Not run",
+      "id": "authority-unavailable",
+      "noDataDisclosure": true,
+      "noFalseNegativeReceipt": true,
+      "serverContentGeneration": "unknown-to-client"
+    },
+    "setup": {
+      "actorId": "A",
+      "credential": "synthetic-valid-not-expired-label",
+      "localDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+      "localGeneration": 1,
+      "operation": "O1",
+      "policyGeneration": 31,
+      "scope": "W/S1",
+      "serverContentGeneration": 9,
+      "serverDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+      "writerFence": 31
+    },
+    "sourceFixture": "WORK-001 workspace-local-journey@1; separate synthetic domain values, independent of SERVER fixture",
+    "status": "Not run",
+    "steps": [
+      {
+        "executionStatus": "Not run",
+        "id": "offline-edit",
+        "localDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "localGeneration": 2,
+        "pendingOperation": "O1",
+        "policyGeneration": 31,
+        "serverAcknowledgement": "none",
+        "serverContentGeneration": 9,
+        "serverDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a"
+      },
+      {
+        "actorCurrentGrant": false,
+        "executionStatus": "Not run",
+        "id": "revoke-first",
+        "localDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "localGeneration": 2,
+        "policyGeneration": 32,
+        "serverAcknowledgement": "none",
+        "serverContentGeneration": 9,
+        "serverDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a",
+        "writerFenceValid": false
+      },
+      {
+        "automaticSharedToLocalExport": false,
+        "executionStatus": "Not run",
+        "freshSharedReadOrLookup": false,
+        "id": "stale-queued-write-after-revoke",
+        "localDigest": "d7db080fd733959e4781983ee21dff8f8bba6705cced40a98f6661d5ee786e06",
+        "localGeneration": 2,
+        "newServerAcknowledgement": false,
+        "policyGeneration": 32,
+        "publishNewResult": false,
+        "retainOnlyPermittedExistingDraft": true,
+        "serverContentGeneration": 9,
+        "serverDigest": "d53694634fe0644136cee797025c8c748901ac8f5830153d5a89a23f4612ba7a"
+      },
+      {
+        "executionStatus": "Not run",
+        "freshSharedPrivateRead": false,
+        "id": "independent-local",
+        "networkAccountRequired": false,
+        "separateAuthorizedScope": true,
+        "transferSharedGrant": false
+      },
+      {
+        "executionStatus": "Not run",
+        "freshAuthorizedBaseReconciliationRequired": true,
+        "id": "reacquire-authorization",
+        "localGeneration": 2,
+        "mutationOnGrantAlone": false,
+        "newWriterFence": 33,
+        "policyGeneration": 33,
+        "reuseOldOperationWithoutReconciliation": false,
+        "serverContentGeneration": 9
+      }
+    ]
+  },
+  "policyReviewMatrix": {
+    "rows": [
+      {
+        "actorAllow": [
+          "title.read",
+          "title.edit"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.read",
+          "title.edit"
+        ],
+        "currentGrantorCeiling": [
+          "title.read",
+          "title.edit"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "allow qualified",
+        "id": "title-allowed",
+        "request": "title.edit",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read",
+          "title.edit"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.read",
+          "secret.read"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [
+          "secret.read"
+        ],
+        "credentialClientConsentCeiling": [
+          "title.read",
+          "secret.read"
+        ],
+        "currentGrantorCeiling": [
+          "title.read",
+          "secret.read"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "field-denied",
+        "request": "secret.read",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read",
+          "secret.read"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.read",
+          "title.edit"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.read"
+        ],
+        "currentGrantorCeiling": [
+          "title.read",
+          "title.edit"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "no-credential-cap",
+        "request": "title.edit",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read",
+          "title.edit"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.edit"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.edit"
+        ],
+        "currentGrantorCeiling": [],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "no-delegate-cap",
+        "request": "title.edit",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.edit"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.edit"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.edit"
+        ],
+        "currentGrantorCeiling": [
+          "title.edit"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "tenant-hard-cap",
+        "request": "title.edit",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.read"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.read"
+        ],
+        "currentGrantorCeiling": [
+          "title.read"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "unknown-action",
+        "request": "unknown.command",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.edit",
+          "secret.edit"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [
+          "secret.edit"
+        ],
+        "credentialClientConsentCeiling": [
+          "title.edit",
+          "secret.edit"
+        ],
+        "currentGrantorCeiling": [
+          "title.edit",
+          "secret.edit"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny entire",
+        "id": "mixed-batch",
+        "request": [
+          "title.edit",
+          "secret.edit"
+        ],
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.edit",
+          "secret.edit"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.read"
+        ],
+        "actorMembership": [
+          "WA"
+        ],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.read"
+        ],
+        "currentGrantorCeiling": [
+          "title.read"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "wrong-tenant",
+        "request": "title.read",
+        "resourceScope": "WB/PB",
+        "tenantHardCap": [
+          "title.read"
+        ]
+      },
+      {
+        "actorAllow": [
+          "title.read"
+        ],
+        "actorMembership": [],
+        "applicableExplicitDeny": [],
+        "credentialClientConsentCeiling": [
+          "title.read"
+        ],
+        "currentGrantorCeiling": [
+          "title.read"
+        ],
+        "executionStatus": "Not run",
+        "expectedDecision": "deny",
+        "id": "revoked-context",
+        "request": "title.read",
+        "resourceScope": "WA/PA",
+        "tenantHardCap": [
+          "title.read"
+        ]
+      }
+    ],
+    "rule": "A later shared/developer candidate only. Require current admitted identity, membership, resource lineage, active credential/client/audience/consent as applicable; deny wins; intersect current explicit allows with tenant, credential, grantor and field/resource ceilings. Unknown/unsupported states deny. All dimensions checked before disclosure/commit.",
+    "status": "Not run"
+  },
+  "provenance": "Original synthetic labels and expected traces; no private content, external asset, real credential or live service. WORK/SERVER exact fixture references point to reviewed repository assets, not copied source bytes.",
+  "purpose": "Planned architecture/permission review across selected private service and optional future shared/developer candidates. Synthetic actor, credential, policy and resource labels only; no actual secrets, provider accounts, invitations, endpoints, exploit or deployment.",
+  "sourceFixtures": {
+    "SERVER-001": {
+      "bytes": 54160,
+      "path": "tests/fixtures/workspace/authorization-matrix.json",
+      "sha256": "869f4a9dc48a8fefd6f2e9293a778194fe7f34035765122c1aa819d751a15e35"
+    },
+    "WORK-001": {
+      "bytes": 20785,
+      "path": "tests/fixtures/workspace/local-journey.json",
+      "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a"
+    }
+  },
+  "status": "Not run",
+  "syntheticModel": {
+    "opaqueCredentialNotation": "Labels only; no credential strings or usable secrets.",
+    "policyGenerations": {
+      "initial": 12,
+      "revoked": 13
+    },
+    "resources": {
+      "WA": "PA, PA.child, PB and approved asset/field scope",
+      "WB": "private unrelated objects with same-looking portable ID not same authority"
+    },
+    "serverCommitGenerations": {
+      "initial": 9,
+      "newer": 10
+    },
+    "tenants": [
+      "WA",
+      "WB"
+    ]
+  }
+}
