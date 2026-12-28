@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "registry-admission-calibration",
+      "revision": 1,
+      "class": "synthetic-calibration",
+      "issue": "QA-005",
+      "criterion": "fixture-reader-admission",
+      "purpose": "fixture-reader-calibration",
+      "targets": [
+        "bun",
+        "node",
+        "browser"
+      ],
+      "inputs": [
+        {
+          "label": "payload",
+          "path": "tests/editor/inputs/registry-calibration-v1.txt",
+          "byteLength": 6,
+          "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Original tiny manually authored UTF-8 literals for Solace QA-005 admission calibration; v1 repeats the public QA-001 illustrative bytes under a new fixture ID.",
+        "creator": "Solace QA-005 authorized contributor",
+        "originRef": "https://github.com/Astraive/Solace/issues/122",
+        "permissionRef": "Authorized Solace fixture-reader calibration and repository contribution for intended use; no external asset, user data, or broader license claim.",
+        "permittedPurpose": "fixture-reader-calibration",
+        "permittedTargets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "redistributionPermitted": true,
+        "generation": {
+          "method": "authored-literal",
+          "encoding": "utf-8",
+          "lineEndings": "LF"
+        },
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "Exact ordered input identities and bytes including final LF, only after admission.",
+        "contrast": "Reject unknown revision, unadmitted target or provenance, altered input, missing file, or locator escape before runner.",
+        "limitation": "Fixture-reader calibration only; not editor, codec, WASM, product, browser support or performance evidence."
+      }
+    },
+    {
+      "id": "registry-admission-calibration",
+      "revision": 2,
+      "class": "synthetic-calibration",
+      "issue": "QA-005",
+      "criterion": "fixture-reader-admission",
+      "purpose": "fixture-reader-calibration",
+      "targets": [
+        "bun",
+        "node",
+        "browser"
+      ],
+      "inputs": [
+        {
+          "label": "payload",
+          "path": "tests/editor/inputs/registry-calibration-v2.txt",
+          "byteLength": 13,
+          "sha256": "2eb07c89ef6d5b92093c89367548936c3bfb8940c17a51c864bc1fc7fba01113"
+        },
+        {
+          "label": "trailing",
+          "path": "tests/editor/inputs/registry-calibration-tail-v2.txt",
+          "byteLength": 13,
+          "sha256": "4f6440205fd65cf8342050750c61aa7d7f417e82b2cee3c79f2e801565de842f"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Original tiny manually authored UTF-8 literals for Solace QA-005 admission calibration; v1 repeats the public QA-001 illustrative bytes under a new fixture ID.",
+        "creator": "Solace QA-005 authorized contributor",
+        "originRef": "https://github.com/Astraive/Solace/issues/122",
+        "permissionRef": "Authorized Solace fixture-reader calibration and repository contribution for intended use; no external asset, user data, or broader license claim.",
+        "permittedPurpose": "fixture-reader-calibration",
+        "permittedTargets": [
+          "bun",
+          "node",
+          "browser"
+        ],
+        "redistributionPermitted": true,
+        "generation": {
+          "method": "authored-literal",
+          "encoding": "utf-8",
+          "lineEndings": "LF"
+        },
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "Exact ordered input identities and bytes including final LF, only after admission.",
+        "contrast": "Reject unknown revision, unadmitted target or provenance, altered input, missing file, or locator escape before runner.",
+        "limitation": "Fixture-reader calibration only; not editor, codec, WASM, product, browser support or performance evidence."
+      }
+    }
+  ]
+}
