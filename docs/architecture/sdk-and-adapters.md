@@ -1,8 +1,11 @@
 # SDK, adapters, and ready-to-embed editor
 
-**Status: proposed.** No packages, API signatures, binaries, or registry
-names are shipped. The [monorepo layout](monorepo-layout.md) reserves these
-boundaries, and their contracts still need implementation and verification.
+**Status: proposed.** Package labels and interfaces below are design
+placeholders in the [monorepo layout](monorepo-layout.md), not registered names,
+install commands, shipped binaries, or stable APIs. A source package can
+exist before its behavior is [verified or released](../standards/claim-status.md).
+Only a release record can identify the actual distribution name and version;
+target support also requires its own evidence.
 
 ## Package responsibilities
 

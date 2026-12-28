@@ -1,9 +1,11 @@
 # Monorepo layout
 
-**Status: proposed layout.** The repository is a documentation and tooling
-baseline. No product crates, TypeScript packages, or apps in the tree below
-have been created. Names are planning labels, not registry reservations or
-published packages.
+**Status: proposed layout.** The diagram names planned workspace members,
+not an inventory of the checkout or a list of installable artifacts. Names
+are reserved within this design only. They do not reserve a registry name,
+prove implementation, or designate a supported release. See the
+[claim status rubric](../standards/claim-status.md) for the separate evidence
+needed for those claims.
 
 ## Target structure
 
