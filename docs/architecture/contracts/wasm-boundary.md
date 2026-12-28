@@ -95,18 +95,22 @@ edit or label it rejected because encoding the full delta would
 exceed the transfer cap.** Instead, deliver a bounded accepted
 recovery notice with the exact document/lineage, base and committed
 successor revision, and explicit `snapshot-required` disposition.
-It is not a delta and the consumer must not advance its held projection
-cursor on the notice alone. Discard partial encodings and stop sending
+Reserve bounded control-notice space before committing. This notice is
+not a delta and the consumer must not advance its held projection
+cursor on the notice alone. A runtime/transport fault can still make
+handoff outcome uncertain. Discard partial encodings and stop sending
 incremental edits from the stale projection until explicit recovery.
 The core's logical accepted event remains distinct from bridge delivery.
 
 A bridge profile must keep an admitted editable document recoverable
 via its complete explicit snapshot representation. Before open and
 before committing state-changing browser transactions, enforce that the
-staged projection remains representable under the bulk cap; reject
-atomically with a bridge quota/profile reason if the bound cannot be
-established. This is a transport admission condition, not a new
-document-semantic rule. The future encoder must implement exact or
+staged projection remains representable under the bulk cap. A proven
+limit breach rejects atomically with the corresponding bridge quota
+reason; an unaccounted/unrepresentable projection or inability to prove
+fit rejects as `schema-mismatch / unsupported-bridge-projection`.
+Do not claim a measured over-limit value from an uncertain bound. This
+is a transport admission condition, not a new document-semantic rule. The future encoder must implement exact or
 provably conservative, checked incremental accounting for changed
 portions, not serializing the tree on every keypress. If the selected
 framing cannot establish this invariant, it cannot qualify for the
@@ -120,8 +124,10 @@ browser parity within the declared common admissible scope.
 For admission and bulk upload, bound observed cumulative bytes, lengths
 and shapes during reading; decode and validate completely before the
 session is published. For capture, record one immutable committed
-projection and its exact context/revision, then return bounded chunks
-and a complete/end result for that same capture. The host must validate
+projection and its exact context/revision. Return an opaque transfer
+token distinct from the session handle, then bounded chunks in
+identified sequence and a complete/end result for the same token.
+Only the active matching transfer token may retrieve the next chunk. The host must validate
 sequence, total and context, stage chunks privately and install the
 projection atomically only after complete validated capture. Do not
 adopt an incomplete/truncated or mixed-revision result. A resnapshot
@@ -168,7 +174,7 @@ Use the following bridge-level extensions where the request is refused
 | Refusal | Classification |
 | --- | --- |
 | Unknown, disposed or foreign handle | `invalid-target / invalid-handle` with bridge profile; no sensitive handle value echoed. |
-| Unsupported bridge contract/profile or command family | `schema-mismatch` with `unsupported-bridge-contract` or `unsupported-bridge-command`. |
+| Unsupported bridge contract/profile, command family or unaccounted projection | `schema-mismatch` with `unsupported-bridge-contract`, `unsupported-bridge-command` or `unsupported-bridge-projection`. |
 | Malformed frame/field, wrong lengths or invalid scalar representation | CORE-003 `malformed-data` reasons with appropriate known profile. |
 | Transfer or admission cap exceeded | `quota-rejected / limit-exceeded` with bridge profile, named applicable limit and maximum. |
 | Busy/reentrant bridge operation or active transfer | Explicit bounded not-dispatched/busy status; no accepted transition, not a core validation outcome. |
