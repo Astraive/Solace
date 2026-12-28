@@ -67,9 +67,12 @@ pub fn replace_rich_text(
         return Err(TextEditError::ReversedRange);
     }
     let old = original.text();
-    let offsets = TextOffsets::try_new(old).map_err(local_offset_error)?;
-    let start = as_byte(&offsets, start_byte)?;
-    let end = as_byte(&offsets, end_byte)?;
+    let (start, end) = {
+        let offsets = TextOffsets::try_new(old).map_err(local_offset_error)?;
+        // Release this bounded old-text table before allocating result text
+        // and its resegmentation/formatting tables.
+        (as_byte(&offsets, start_byte)?, as_byte(&offsets, end_byte)?)
+    };
     let removed = end
         .checked_sub(start)
         .ok_or(TextEditError::ComputedOffsetInvalid)?;

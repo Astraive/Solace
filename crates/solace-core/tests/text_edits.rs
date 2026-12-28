@@ -369,3 +369,81 @@ fn group_target_refuses_and_unadmitted_oversize_plain_source_refuses() {
     );
     assert_eq!(over.text().unwrap().len(), 1_048_577);
 }
+
+#[test]
+fn regional_indicator_regrouping_unions_only_actual_resulting_clusters() {
+    // Originally AB and CD are independent two-indicator clusters. Prepend E:
+    // EA now joins the unmarked insert with bold A; BC joins two divergent
+    // surviving marks; D retains its emphasis mark as the final singleton.
+    let original = rich("🇦🇧🇨🇩", &[(0, 8, Bold), (8, 16, Emphasis)]);
+    let edited = replace_rich_text(&original, 0, 0, "🇪").unwrap();
+    assert_eq!(edited.text(), "🇪🇦🇧🇨🇩");
+    assert_eq!(
+        runs(&edited),
+        vec![
+            (0, 8, vec![Bold]),
+            (8, 16, vec![Bold, Emphasis]),
+            (16, 20, vec![Emphasis]),
+        ]
+    );
+}
+
+#[test]
+fn exhaustive_ascii_mark_projection_matches_independent_per_position_oracle() {
+    // Independently model 256 possible mark assignments across four old
+    // scalar positions, all 15 ordered half-open ranges and three inserted
+    // lengths. Compare pointwise bits to actual canonical output; the oracle
+    // never calls the production inheritance or span-projection functions.
+    let source = "abcd";
+    for assignment in 0..256u16 {
+        let old_bits: Vec<u16> = (0..4).map(|i| (assignment >> (i * 2)) & 3).collect();
+        let mut old_spans = Vec::new();
+        for (i, &bits) in old_bits.iter().enumerate() {
+            for (bit, mark) in [(1, Bold), (2, Emphasis)] {
+                if bits & bit != 0 {
+                    old_spans.push((i, i + 1, mark));
+                }
+            }
+        }
+        let old = rich(source, &old_spans);
+        for start in 0..=4 {
+            for end in start..=4 {
+                for inserted in ["", "Q", "XY"] {
+                    let inheritance = if start == end {
+                        if start > 0 && start < 4 {
+                            old_bits[start - 1] & old_bits[start]
+                        } else {
+                            0
+                        }
+                    } else {
+                        old_bits[start..end].iter().copied().fold(3, |a, b| a & b)
+                    };
+                    let expected: Vec<_> = old_bits[..start]
+                        .iter()
+                        .copied()
+                        .chain(std::iter::repeat_n(inheritance, inserted.len()))
+                        .chain(old_bits[end..].iter().copied())
+                        .collect();
+                    let candidate =
+                        replace_rich_text(&old, start as i64, end as i64, inserted).unwrap();
+                    let wanted = [&source[..start], inserted, &source[end..]].concat();
+                    assert_eq!(candidate.text(), wanted);
+                    let mut actual = vec![0u16; wanted.len()];
+                    for run in candidate.runs() {
+                        let bits = u16::from(run.marks().contains(Bold))
+                            | (u16::from(run.marks().contains(Emphasis)) << 1);
+                        assert!(bits > 0);
+                        for cell in &mut actual[run.start_byte()..run.end_byte()] {
+                            assert_eq!(*cell, 0);
+                            *cell = bits;
+                        }
+                    }
+                    assert_eq!(
+                        actual, expected,
+                        "assignment={assignment}, range={start}..{end}, inserted={inserted}"
+                    );
+                }
+            }
+        }
+    }
+}
