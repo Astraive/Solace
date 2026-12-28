@@ -10,6 +10,9 @@ target support also requires its own evidence.
 See the [headless session and injected engine decision](adr/sdk-engine-boundary.md)
 for the common host operations, authority and observation boundaries.
 
+See the [composed editor boundary](adr/composed-editor-boundary.md) for
+standalone web composition, minimum text preset and optional chrome.
+
 ## Package responsibilities
 
 | TypeScript package | Owns | Intended exposure |
