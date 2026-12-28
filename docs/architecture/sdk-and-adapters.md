@@ -4,6 +4,9 @@
 names are shipped. The [monorepo layout](monorepo-layout.md) reserves these
 boundaries, and their contracts still need implementation and verification.
 
+See the [headless session and injected engine decision](adr/sdk-engine-boundary.md)
+for the common host operations, authority and observation boundaries.
+
 ## Package responsibilities
 
 | TypeScript package | Owns | Intended exposure |
