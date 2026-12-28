@@ -622,7 +622,9 @@ impl From<SchemaError> for DocumentAdmissionError {
 }
 /// Single typed semantic projection used for both admission and prospective
 /// staging. Never infer a known block from display text or arbitrary extras.
-fn known_block_properties(block: &Block) -> Result<(&'static str, PropertyRecord), SchemaError> {
+pub(crate) fn known_block_properties(
+    block: &Block,
+) -> Result<(&'static str, PropertyRecord), SchemaError> {
     match (block.block_type(), block.properties()) {
         (BlockType::Group, BlockProperties::Empty) => Ok(("group", vec![])),
         (BlockType::Paragraph, BlockProperties::Empty) => Ok(("paragraph", vec![])),
@@ -637,7 +639,7 @@ fn known_block_properties(block: &Block) -> Result<(&'static str, PropertyRecord
     }
 }
 
-fn construct_block(input: SchemaBlockInput) -> Result<Block, DocumentAdmissionError> {
+pub(crate) fn construct_block(input: SchemaBlockInput) -> Result<Block, DocumentAdmissionError> {
     let SchemaBlockInput {
         id,
         block_type,
