@@ -61,7 +61,8 @@ Use the initial local-history budget of **100 whole groups and
 semantic policy constants, not measured heap use or public
 limits. The implementation must record an exact, versioned internal
 history-record byte-accounting representation before claiming this
-budget is enforced. Charge each group's complete retained forward and
+budget is enforced. The native CORE-023 representation is documented
+in [history record accounting v1](history-record-accounting.md). Charge each group's complete retained forward and
 inverse replay records, payloads (including deleted subtree content and
 marks/properties), original identity references, grouping metadata, and
 stored selection endpoints. Include metadata/length overhead; charge
