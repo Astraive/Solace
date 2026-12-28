@@ -404,9 +404,15 @@ impl StructuralStage {
             MoveTarget::Root => return Err(MoveError::RootTarget),
             MoveTarget::Block(id) => id,
         };
+        if self.is_retired_id(&id) {
+            return Err(MoveError::DeletedBlock);
+        }
         let block = self.store.lookup(&id)?;
         self.base.bound_schema().validate_known_block(block)?;
         if let Parent::Block(destination_id) = &destination {
+            if self.is_retired_id(destination_id) {
+                return Err(MoveError::DeletedBlock);
+            }
             let destination_block = self.store.lookup(destination_id)?;
             self.base
                 .bound_schema()

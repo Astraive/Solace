@@ -24,6 +24,8 @@ pub enum MoveTarget {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum MoveError {
     RootTarget,
+    /// Exact ID previously removed in this same uncommitted stage.
+    DeletedBlock,
     Store(StoreError),
     Model(ModelError),
     Schema(SchemaError),

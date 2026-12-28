@@ -422,3 +422,69 @@ fn both_physical_group_slot_directions_and_root_list_reorder_are_exact() {
     assert_eq!(counts(&stage), original_counts);
     assert!(Arc::ptr_eq(&base, &document.snapshot()));
 }
+
+#[test]
+fn known_retired_move_target_and_destination_refuse_after_slot_repair() {
+    use solace_core::block_deletion::DeletionTarget;
+
+    let document = reference();
+    let base = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&base)).unwrap();
+    // The accepted deletion primitive removes G3/P3 and may swap surviving
+    // physical slots. The identities do not become fresh or movable again.
+    stage
+        .delete_subtree(DeletionTarget::Block(bid("G3")))
+        .unwrap();
+    assert_eq!(
+        stage.lookup(&bid("G3")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    assert_eq!(
+        stage.lookup(&bid("P3")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    let checkpoint = projection(&stage);
+    let checkpoint_counts = counts(&stage);
+    for (moved, destination) in [
+        (target("G3"), Parent::Root),
+        (target("P3"), Parent::Root),
+        (target("P1"), parent("G3")),
+    ] {
+        assert_eq!(
+            stage.move_block(moved, destination, 0),
+            Err(MoveError::DeletedBlock)
+        );
+        assert_eq!(projection(&stage), checkpoint);
+        assert_eq!(counts(&stage), checkpoint_counts);
+    }
+    // A never-known ID is still a distinct missing-block reason.
+    assert_eq!(
+        stage.move_block(target("never-known"), Parent::Root, 0),
+        Err(MoveError::Store(StoreError::Lookup(
+            LookupError::UnknownBlock
+        )))
+    );
+    assert_eq!(
+        stage.move_block(target("P1"), parent("never-known"), 0),
+        Err(MoveError::Store(StoreError::Lookup(
+            LookupError::UnknownBlock
+        )))
+    );
+    assert_eq!(projection(&stage), checkpoint);
+    assert_eq!(counts(&stage), checkpoint_counts);
+
+    // Surviving G2 and P2 remain addressable by exact repaired slots after
+    // deletion, including when the subsequent move traverses its subtree.
+    let moved = stage.move_block(target("G2"), parent("G1"), 0).unwrap();
+    assert_eq!(moved.block_id, bid("G2"));
+    assert_eq!(stage.root_child_ids(), &[bid("G1"), bid("H1")]);
+    assert_eq!(
+        stage.ordered_children(&parent("G1")).unwrap(),
+        &[bid("G2"), bid("P1"), bid("P4")]
+    );
+    assert_eq!(stage.parent_of(&bid("P2")).unwrap(), &parent("G2"));
+    assert_eq!(stage.lookup(&bid("P2")).unwrap().text(), Some("keep"));
+    assert_eq!(ordered(&stage), ["G1", "G2", "P2", "P1", "P4", "H1"]);
+    assert_eq!(counts(&stage), checkpoint_counts);
+    assert!(Arc::ptr_eq(&base, &document.snapshot()));
+}
