@@ -63,8 +63,24 @@ pub fn replace_rich_text(
     end_byte: i64,
     replacement: &str,
 ) -> Result<RichText, TextEditError> {
+    replace_rich_text_preflight(original, start_byte, end_byte, replacement, |_| Ok(()))
+}
+
+/// Reuse exact local offset and block quota validation, allowing only an
+/// additional caller-owned prospective document byte preflight before
+/// allocating the replacement. The check is not a reusable edit token.
+pub(crate) fn replace_rich_text_preflight<E>(
+    original: &RichText,
+    start_byte: i64,
+    end_byte: i64,
+    replacement: &str,
+    check_projected_len: impl FnOnce(usize) -> Result<(), E>,
+) -> Result<RichText, E>
+where
+    E: From<TextEditError>,
+{
     if start_byte > end_byte {
-        return Err(TextEditError::ReversedRange);
+        return Err(TextEditError::ReversedRange.into());
     }
     let old = original.text();
     let (start, end) = {
@@ -82,7 +98,7 @@ pub fn replace_rich_text(
         .and_then(|size| size.checked_add(replacement.len()))
         .ok_or(TextEditError::BlockTextBytesExceeded)?;
     if new_len > MAX_BLOCK_TEXT_BYTES {
-        return Err(TextEditError::BlockTextBytesExceeded);
+        return Err(TextEditError::BlockTextBytesExceeded.into());
     }
     let inserted_end = start
         .checked_add(replacement.len())
@@ -91,6 +107,9 @@ pub fn replace_rich_text(
     let old_range = old
         .get(start..end)
         .ok_or(TextEditError::ComputedOffsetInvalid)?;
+    // The transaction-level resource preflight is before candidate text
+    // allocation, but after the exact source ranges and local byte quota.
+    check_projected_len(new_len)?;
     if old_range == replacement {
         return Ok(original.clone());
     }
@@ -103,7 +122,9 @@ pub fn replace_rich_text(
     text.push_str(&old[end..]);
     let projected = project_marks(original.runs(), start, end, inserted_end, new_len)?;
     let spans = align_to_resulting_graphemes(&text, projected)?;
-    RichText::try_new(text, spans).map_err(TextEditError::Formatting)
+    RichText::try_new(text, spans)
+        .map_err(TextEditError::Formatting)
+        .map_err(E::from)
 }
 
 fn inherits(runs: &[MarkRun], start: usize, end: usize, mark: Mark) -> bool {

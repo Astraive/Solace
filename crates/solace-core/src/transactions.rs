@@ -1,0 +1,536 @@
+//! Revision-checked, atomic local engine transactions.
+//!
+//! One exact admitted view and local lineage own commit authority. A batch
+//! stages against its declared current context, never publishes intermediate
+//! operations, and either commits one successor plus one transition handoff or
+//! leaves all engine-owned state unchanged. History-transition and pending
+//! outbound intake here are bounded metadata handoffs, not undo replay,
+//! compact renderer deltas, selection mapping, storage or network authority.
+
+use crate::{
+    Revision,
+    block_deletion::DeletionTarget,
+    block_insertion::StructuralStage,
+    block_moves::MoveTarget,
+    block_schema::{PropertyValue, SchemaBoundSnapshot, SchemaIdentity},
+    block_store::{LookupError, Parent, StoreError},
+    mark_edits::{MarkEditAction, checked_mark},
+    model::{Block, BlockId, BlockType, DocumentId},
+    property_edits::PropertyChange,
+    rich_text::Mark,
+    transaction_error::{StageFailure, envelope},
+    transaction_input::{
+        BatchInputError, BatchInputLimit, SuppliedInput, preflight_supplied_inputs,
+    },
+};
+use std::{collections::HashSet, sync::Arc};
+
+pub use crate::transaction_error::{
+    CompatibilityReason, InternalFault, TransactionError, ValidationDiagnostic,
+};
+use crate::transaction_handoff::measure_handoff;
+pub use crate::transaction_handoff::{
+    HistoryTransitionIntake, OutboundGap, PendingOutboundTransitions,
+};
+
+/// A request's explicit declared context. The opaque local lineage token is
+/// obtainable only from an existing transaction session's context, never
+/// reconstructed from portable document ID or revision. No wire representation
+/// or host authority is implied by this in-process token.
+#[derive(Clone)]
+pub struct TransactionContext {
+    pub document_id: DocumentId,
+    pub base_revision: Revision,
+    pub schema_identity: SchemaIdentity,
+    pub validation_profile: String,
+    lineage: Arc<()>,
+}
+impl TransactionContext {
+    pub fn same_lineage(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.lineage, &other.lineage)
+    }
+}
+
+/// One typed operation in the caller's declared order. All ranges are
+/// canonical UTF-8 byte positions on the current staged text. Source
+/// identity and destination indexes are exact, never clamped or rebased.
+pub enum Operation {
+    Insert {
+        parent: Parent,
+        index: usize,
+        block: Block,
+    },
+    Delete {
+        target: DeletionTarget,
+    },
+    Move {
+        target: MoveTarget,
+        parent: Parent,
+        index: usize,
+    },
+    ReplaceText {
+        target: BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        text: String,
+    },
+    EditMark {
+        target: BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        mark: String,
+        action: MarkEditAction,
+    },
+    UpdateProperties {
+        target: BlockId,
+        patch: Vec<PropertyChange>,
+    },
+    Split {
+        target: BlockId,
+        split_byte: i64,
+        new_id: BlockId,
+        second_type: BlockType,
+    },
+    Join {
+        left: BlockId,
+        right: BlockId,
+        survivor: BlockId,
+    },
+}
+impl Operation {
+    fn supplied(&self) -> SuppliedInput<'_> {
+        match self {
+            Self::Insert { block, .. } => SuppliedInput::Insert(block),
+            Self::ReplaceText { text, .. } => SuppliedInput::Text(text),
+            Self::UpdateProperties { patch, .. } => SuppliedInput::Properties(patch),
+            Self::Delete { .. }
+            | Self::Move { .. }
+            | Self::EditMark { .. }
+            | Self::Split { .. }
+            | Self::Join { .. } => SuppliedInput::None,
+        }
+    }
+}
+pub struct TransactionBatch {
+    pub context: TransactionContext,
+    pub operations: Vec<Operation>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct AppliedCounts {
+    pub live_blocks: usize,
+    pub text_bytes: usize,
+    pub property_bytes: usize,
+}
+impl AppliedCounts {
+    fn from_stage(stage: &StructuralStage) -> Self {
+        Self {
+            live_blocks: stage.live_block_count(),
+            text_bytes: stage.total_text_bytes(),
+            property_bytes: stage.total_property_bytes(),
+        }
+    }
+}
+
+/// Actual accepted local operation facts, sufficient to identify touched
+/// content and structure. They are not independently executable commands or
+/// the complete CORE-005 renderer delta. Later selection/compact/history
+/// owners obtain localized before/after effect data during actual staging,
+/// not by replaying caller input against a different committed view.
+pub enum OperationEffect {
+    Insert {
+        id: BlockId,
+        parent: Parent,
+        index: usize,
+    },
+    Delete {
+        parent: Parent,
+        index: usize,
+        removed: Vec<BlockId>,
+    },
+    Move {
+        id: BlockId,
+        source_parent: Parent,
+        source_index: usize,
+        destination_parent: Parent,
+        destination_index: usize,
+    },
+    TextSplice {
+        id: BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        inserted_text: String,
+    },
+    Mark {
+        id: BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        mark: Mark,
+        action: MarkEditAction,
+    },
+    Properties {
+        id: BlockId,
+        entries: Vec<(String, PropertyValue)>,
+    },
+    Split {
+        first_id: BlockId,
+        second_id: BlockId,
+        parent: Parent,
+        second_index: usize,
+        split_byte: u32,
+    },
+    Join {
+        left: BlockId,
+        right: BlockId,
+        survivor: BlockId,
+        parent: Parent,
+        survivor_index: usize,
+        old_left_byte_extent: u32,
+        removed: BlockId,
+    },
+}
+pub struct AppliedOperation {
+    pub operation_index: usize,
+    pub counts: AppliedCounts,
+    pub effect: OperationEffect,
+}
+
+/// Single immutable accepted-transition handoff. No old or new full model
+/// is retained by this metadata record. Older committed snapshots remain
+/// independently readable by callers holding their original Arc.
+pub struct CommittedTransition {
+    context: TransactionContext,
+    revision: Revision,
+    effects: Vec<AppliedOperation>,
+    handoff_charge: Option<usize>,
+}
+impl CommittedTransition {
+    pub fn context(&self) -> &TransactionContext {
+        &self.context
+    }
+    pub fn document_id(&self) -> &DocumentId {
+        &self.context.document_id
+    }
+    pub fn base_revision(&self) -> Revision {
+        self.context.base_revision
+    }
+    pub fn revision(&self) -> Revision {
+        self.revision
+    }
+    pub fn effects(&self) -> &[AppliedOperation] {
+        &self.effects
+    }
+    /// Logical metadata handoff charge, not a portable or undo-record size.
+    /// None indicates checked accounting could not represent the value.
+    pub fn handoff_charge(&self) -> Option<usize> {
+        self.handoff_charge
+    }
+}
+
+pub enum TransactionOutcome {
+    Changed(Arc<CommittedTransition>),
+    NoChange {
+        context: TransactionContext,
+        revision: Revision,
+    },
+}
+
+/// Sole owner of the current committed semantic view for one local
+/// in-process lineage. New ordinary edits cannot recycle retired IDs in
+/// this lineage; history restoration and persisted identity allocation
+/// remain separate decisions. No externally mutable model or queue slot.
+pub struct TransactionSession {
+    current: Arc<SchemaBoundSnapshot>,
+    lineage: Arc<()>,
+    retired_ids: Arc<HashSet<BlockId>>,
+    history: HistoryTransitionIntake,
+    outbound: PendingOutboundTransitions,
+}
+impl TransactionSession {
+    pub fn new(current: Arc<SchemaBoundSnapshot>) -> Self {
+        Self {
+            current,
+            lineage: Arc::new(()),
+            retired_ids: Arc::new(HashSet::new()),
+            history: HistoryTransitionIntake::default(),
+            outbound: PendingOutboundTransitions::default(),
+        }
+    }
+    pub fn snapshot(&self) -> Arc<SchemaBoundSnapshot> {
+        Arc::clone(&self.current)
+    }
+    pub fn context(&self) -> TransactionContext {
+        TransactionContext {
+            document_id: self.current.model().document_id().clone(),
+            base_revision: self.current.revision(),
+            schema_identity: self.current.schema_identity().clone(),
+            validation_profile: self.current.validation_profile().into(),
+            lineage: Arc::clone(&self.lineage),
+        }
+    }
+    pub fn is_retired_id(&self, id: &BlockId) -> bool {
+        self.retired_ids.contains(id)
+    }
+    pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
+        &self.history
+    }
+    pub fn outbound_handoffs(&self) -> &PendingOutboundTransitions {
+        &self.outbound
+    }
+
+    fn check_context(&self, context: &TransactionContext) -> Result<(), TransactionError> {
+        if &context.schema_identity != self.current.schema_identity() {
+            return Err(envelope("schema-mismatch", "unsupported-schema"));
+        }
+        if context.validation_profile != self.current.validation_profile() {
+            return Err(envelope(
+                "schema-mismatch",
+                "unsupported-validation-profile",
+            ));
+        }
+        if &context.document_id != self.current.model().document_id()
+            || !Arc::ptr_eq(&context.lineage, &self.lineage)
+        {
+            return Err(envelope("invalid-target", "wrong-document"));
+        }
+        if context.base_revision != self.current.revision() {
+            return Err(envelope("stale-revision", "base-revision-mismatch"));
+        }
+        Ok(())
+    }
+
+    pub fn apply(
+        &mut self,
+        batch: TransactionBatch,
+    ) -> Result<TransactionOutcome, TransactionError> {
+        let TransactionBatch {
+            context,
+            operations,
+        } = batch;
+        self.check_context(&context)?;
+        // Bound the actual operation count before allocating the borrowed
+        // payload view; derive every supplied view from the actual operation.
+        if operations.len() > BatchInputLimit::Operations.maximum() {
+            return Err(BatchInputError::LimitExceeded(BatchInputLimit::Operations).into());
+        }
+        let supplied: Vec<_> = operations.iter().map(Operation::supplied).collect();
+        preflight_supplied_inputs(&supplied)?;
+        drop(supplied);
+        if operations.is_empty() {
+            return Ok(TransactionOutcome::NoChange {
+                context,
+                revision: self.current.revision(),
+            });
+        }
+
+        let mut stage = StructuralStage::from_snapshot_with_retired(
+            Arc::clone(&self.current),
+            Arc::clone(&self.retired_ids),
+        )
+        .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        let mut effects = Vec::new();
+        for (operation_index, operation) in operations.into_iter().enumerate() {
+            if let Some(effect) =
+                apply_operation(&mut stage, operation).map_err(|error| error.at(operation_index))?
+            {
+                effects.push(AppliedOperation {
+                    operation_index,
+                    counts: AppliedCounts::from_stage(&stage),
+                    effect,
+                });
+            }
+        }
+        // Check every operation first. Legal net-zero edits have no
+        // published identity bookkeeping, transition, or history handoff.
+        if stage
+            .semantically_unchanged()
+            .map_err(|_| internal(InternalFault::InconsistentStage))?
+        {
+            return Ok(TransactionOutcome::NoChange {
+                context,
+                revision: self.current.revision(),
+            });
+        }
+        if effects.is_empty() {
+            return Err(internal(InternalFault::InconsistentStage));
+        }
+        let revision = self
+            .current
+            .revision()
+            .checked_next()
+            .ok_or_else(|| internal(InternalFault::RevisionExhausted))?;
+        let (snapshot, new_retired) = stage
+            .finish_transaction(revision)
+            .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        if new_retired.iter().any(|id| self.retired_ids.contains(id)) {
+            return Err(internal(InternalFault::InconsistentStage));
+        }
+        let mut record = CommittedTransition {
+            context,
+            revision,
+            effects,
+            handoff_charge: None,
+        };
+        record.handoff_charge = measure_handoff(&record);
+        let transition = Arc::new(record);
+        // All ordinary fallible validation and finalization are complete.
+        // Session's exclusive borrow prevents observers seeing a partial
+        // update. Both bounded intake operations are infallible metadata
+        // retention decisions; larger receipts explicitly create gaps or
+        // barriers, not partial accepted edits or invented retry outcomes.
+        self.current = snapshot;
+        Arc::make_mut(&mut self.retired_ids).extend(new_retired);
+        self.history.record(Arc::clone(&transition));
+        self.outbound.record(Arc::clone(&transition));
+        Ok(TransactionOutcome::Changed(transition))
+    }
+}
+fn internal(fault: InternalFault) -> TransactionError {
+    TransactionError::Internal {
+        operation_index: None,
+        fault,
+    }
+}
+
+/// The operation boundary always has the current staged model, including
+/// prior edits in this batch. Future localized delta/selection/history
+/// observers can consume actual local before/after effects here, never an
+/// independently replayed command or a whole-document diff.
+fn apply_operation(
+    stage: &mut StructuralStage,
+    operation: Operation,
+) -> Result<Option<OperationEffect>, StageFailure> {
+    let effect = match operation {
+        Operation::Insert {
+            parent,
+            index,
+            block,
+        } => {
+            let id = block.id().clone();
+            let retired_parent = match &parent {
+                Parent::Root => false,
+                Parent::Block(id) => stage.is_retired_id(id),
+            };
+            match stage.insert(parent.clone(), index, block) {
+                Ok(()) => {}
+                Err(crate::block_insertion::InsertionError::Store(StoreError::Lookup(
+                    LookupError::UnknownBlock,
+                ))) if retired_parent => {
+                    return Err(StageFailure::target("deleted-block"));
+                }
+                Err(error) => return Err(error.into()),
+            }
+            OperationEffect::Insert { id, parent, index }
+        }
+        Operation::Delete { target } => {
+            let receipt = stage.delete_subtree(target)?;
+            OperationEffect::Delete {
+                parent: receipt.original_parent().clone(),
+                index: receipt.original_index(),
+                removed: receipt.removed_ids().cloned().collect(),
+            }
+        }
+        Operation::Move {
+            target,
+            parent,
+            index,
+        } => {
+            let receipt = stage.move_block(target, parent, index)?;
+            if !receipt.changed {
+                return Ok(None);
+            }
+            OperationEffect::Move {
+                id: receipt.block_id,
+                source_parent: receipt.source_parent,
+                source_index: receipt.source_index,
+                destination_parent: receipt.destination_parent,
+                destination_index: receipt.destination_index,
+            }
+        }
+        Operation::ReplaceText {
+            target,
+            start_byte,
+            end_byte,
+            text,
+        } => {
+            if !stage.stage_replace_text(&target, start_byte, end_byte, &text)? {
+                return Ok(None);
+            }
+            OperationEffect::TextSplice {
+                id: target,
+                start_byte,
+                end_byte,
+                inserted_text: text,
+            }
+        }
+        Operation::EditMark {
+            target,
+            start_byte,
+            end_byte,
+            mark,
+            action,
+        } => {
+            if !stage.stage_edit_mark(&target, start_byte, end_byte, &mark, action)? {
+                return Ok(None);
+            }
+            let mark = checked_mark(&mark)?;
+            OperationEffect::Mark {
+                id: target,
+                start_byte,
+                end_byte,
+                mark,
+                action,
+            }
+        }
+        Operation::UpdateProperties { target, patch } => {
+            let entries = stage.stage_property_patch(&target, patch)?;
+            if entries.is_empty() {
+                return Ok(None);
+            }
+            OperationEffect::Properties {
+                id: target,
+                entries,
+            }
+        }
+        Operation::Split {
+            target,
+            split_byte,
+            new_id,
+            second_type,
+        } => {
+            let result = stage.split_text_block(&target, split_byte, new_id, second_type)?;
+            OperationEffect::Split {
+                first_id: result.first_id().clone(),
+                second_id: result.second_id().clone(),
+                parent: result.parent().clone(),
+                second_index: result.second_index(),
+                split_byte: result.split_byte(),
+            }
+        }
+        Operation::Join {
+            left,
+            right,
+            survivor,
+        } => {
+            let result = stage.join_text_blocks(&left, &right, &survivor)?;
+            let mut removed = result.removed().removed_ids();
+            let id = removed
+                .next()
+                .ok_or_else(StageFailure::inconsistent)?
+                .clone();
+            if removed.next().is_some() {
+                return Err(StageFailure::inconsistent());
+            }
+            OperationEffect::Join {
+                left: result.left_id().clone(),
+                right: result.right_id().clone(),
+                survivor: result.survivor_id().clone(),
+                parent: result.parent().clone(),
+                survivor_index: result.survivor_index(),
+                old_left_byte_extent: result.old_left_byte_extent(),
+                removed: id,
+            }
+        }
+    };
+    Ok(Some(effect))
+}

@@ -365,8 +365,9 @@ impl BoundSchema {
         block_type: &str,
         properties: &'a PropertyRecord,
     ) -> Result<ValidatedProperties<'a>, SchemaError> {
-        let mut bytes = 0;
-        account_record(properties, 1, &mut bytes)?;
+        let bytes = account_block_property_entries(
+            properties.iter().map(|(key, value)| (key.as_str(), value)),
+        )?;
         let index = self
             .definition
             .blocks
@@ -408,6 +409,36 @@ impl BoundSchema {
         Ok(self
             .validate_properties(block_type, &properties)?
             .accounted_bytes())
+    }
+
+    /// Final admission for a consumed, private staged model under these
+    /// exact retained rules. No schema rebind or externally writable snapshot.
+    /// Return the independently recomputed property charge with the new view
+    /// so the transaction can verify its incremental accounting.
+    pub(crate) fn admit_staged_model(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        roots: Vec<BlockId>,
+        blocks: Vec<Block>,
+    ) -> Result<(Arc<SchemaBoundSnapshot>, usize), DocumentAdmissionError> {
+        let mut property_bytes = 0;
+        for block in &blocks {
+            add_charge(
+                &mut property_bytes,
+                self.validate_known_block(block)?,
+                PropertyLimit::DocumentPropertyBytes,
+            )?;
+        }
+        let document = Document::try_new(document_id, revision, roots, blocks)
+            .map_err(DocumentAdmissionError::Model)?;
+        Ok((
+            Arc::new(SchemaBoundSnapshot {
+                schema: self.clone(),
+                model: document.snapshot(),
+            }),
+            property_bytes,
+        ))
     }
 
     /// Atomic admission into CORE-006's current typed model. Only exact
@@ -493,48 +524,94 @@ fn check_depth(depth: usize) -> Result<(), SchemaError> {
         Ok(())
     }
 }
-fn account_record(
-    record: &PropertyRecord,
+/// Bound a complete prospective record using borrowed exact values before
+/// materializing a property candidate or cloning any changed names.
+pub(crate) fn account_block_property_entries<'a>(
+    entries: impl IntoIterator<Item = (&'a str, &'a PropertyValue)>,
+) -> Result<usize, SchemaError> {
+    let mut bytes = 0;
+    account_supplied_properties(
+        entries.into_iter().map(|(key, value)| (key, Some(value))),
+        |amount| charge_block(&mut bytes, amount),
+    )?;
+    Ok(bytes)
+}
+
+/// Shared logical property accounting traversal. Charge each record/key/value
+/// without cloning caller values. A partial supplied patch can name an explicit
+/// unset using None (key charge only, not a synthetic null value); decoded
+/// complete records always supply Some(value). The caller supplies the budget
+/// so transaction input accounting does not accidentally use a projected
+/// per-block resource cap. Shape, duplicate keys, numeric safety, and depth
+/// retain exactly the same meaning for both scopes.
+pub(crate) fn account_supplied_properties<'a, E>(
+    entries: impl IntoIterator<Item = (&'a str, Option<&'a PropertyValue>)>,
+    mut charge: impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
+    account_entries(entries, 1, &mut charge)
+}
+
+fn account_entries<'a, E>(
+    entries: impl IntoIterator<Item = (&'a str, Option<&'a PropertyValue>)>,
     depth: usize,
-    total: &mut usize,
-) -> Result<(), SchemaError> {
+    charge: &mut impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
     check_depth(depth)?;
-    charge_block(total, 1)?;
+    charge(1)?;
     let mut seen = BTreeSet::new();
-    for (key, value) in record {
-        charge_block(total, 1)?;
-        charge_block(total, key.len())?;
-        if !seen.insert(key.as_str()) {
-            return Err(SchemaError::DuplicatePropertyKey);
+    for (key, value) in entries {
+        // Bound the charge before retaining another duplicate-detection key.
+        charge(1)?;
+        charge(key.len())?;
+        if !seen.insert(key) {
+            return Err(SchemaError::DuplicatePropertyKey.into());
         }
-        account_value(value, depth, total)?;
+        if let Some(value) = value {
+            account_value(value, depth, charge)?;
+        }
     }
     Ok(())
 }
-fn account_value(
+
+fn account_value<E>(
     value: &PropertyValue,
     enclosing_depth: usize,
-    total: &mut usize,
-) -> Result<(), SchemaError> {
+    charge: &mut impl FnMut(usize) -> Result<(), E>,
+) -> Result<(), E>
+where
+    E: From<SchemaError>,
+{
     match value {
-        PropertyValue::Null | PropertyValue::Boolean(_) => charge_block(total, 1),
+        PropertyValue::Null | PropertyValue::Boolean(_) => charge(1),
         PropertyValue::Integer(number) => {
             if !(-MAX_SAFE_INTEGER..=MAX_SAFE_INTEGER).contains(number) {
-                return Err(SchemaError::InvalidFieldShape);
+                return Err(SchemaError::InvalidFieldShape.into());
             }
-            charge_block(total, 9)
+            charge(9)
         }
         PropertyValue::Text(text) => {
-            charge_block(total, 1)?;
-            charge_block(total, text.len())
+            charge(1)?;
+            charge(text.len())
         }
-        PropertyValue::Record(record) => account_record(record, enclosing_depth + 1, total),
+        PropertyValue::Record(record) => account_entries(
+            record
+                .iter()
+                .map(|(key, value)| (key.as_str(), Some(value))),
+            enclosing_depth + 1,
+            charge,
+        ),
         PropertyValue::Array(items) => {
             let depth = enclosing_depth + 1;
             check_depth(depth)?;
-            charge_block(total, 1)?;
+            charge(1)?;
             for item in items {
-                account_value(item, depth, total)?;
+                account_value(item, depth, charge)?;
             }
             Ok(())
         }

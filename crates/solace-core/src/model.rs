@@ -229,6 +229,12 @@ impl Block {
     ) -> Result<Self, TextEditError> {
         let original = self.rich_text().ok_or(TextEditError::NonTextTarget)?;
         let text = replace_rich_text(original, start_byte, end_byte, replacement)?;
+        self.with_rich_text_candidate(text)
+    }
+
+    /// Rebuild a known text leaf from already checked canonical rich text
+    /// while retaining its exact typed properties and identity.
+    pub(crate) fn with_rich_text_candidate(&self, text: RichText) -> Result<Self, TextEditError> {
         let data = match &self.data {
             BlockData::Paragraph { .. } => BlockData::Paragraph { text },
             BlockData::Heading { level, .. } => BlockData::Heading {
