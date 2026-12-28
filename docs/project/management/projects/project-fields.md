@@ -15,3 +15,9 @@ Use native Title, Repository, Assignees, Labels, Milestone, and parent/sub-issue
 | Start, Target | Approved dates only. |
 
 Use [field options](../../../../.github/project-management/project.json) as a desired mapping; avoid shadowing native fields. Validate one atomic task and one gate against actual issue metadata when applied.
+
+## Field check
+
+For a proposed S1 engine research or implementation item, the actual title contains its stable ID, the native milestone is the matching S1 milestone, Kind is task, Work type is the selected atom type, and Area is engine. It can still be Backlog with no dates or effort estimate. If priority or milestone is missing, record an unmapped value rather than fabricate one. Keep all applicable targets in labels when the board cannot represent multiplicity; no field repair may silently narrow scope.
+
+The proposed configuration is a mapping to GitHub Projects, not evidence that particular field types/options are supported or installed. Read back the actual fields after an authorized update and record any fallback.
