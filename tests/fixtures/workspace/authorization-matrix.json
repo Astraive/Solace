@@ -176,6 +176,29 @@
     },
     {
       "after": {
+        "actor-a authEpoch": "advanced",
+        "generation": 7,
+        "noContentMutation": true,
+        "oldSessions": "invalid",
+        "oldWriterGrants": "invalid"
+      },
+      "case": "operator-revoke-principal",
+      "expected": "allow durable explicit revocation; no implicit operator content grant",
+      "note": "",
+      "prior": {
+        "actor-a authEpoch": 3,
+        "generation": 7
+      },
+      "request": {
+        "action": "revoke actor-a sessions and owner scope",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "operator-identity",
+      "status": "Not run"
+    },
+    {
+      "after": {
         "noContent": true,
         "noMutation": true
       },
@@ -193,6 +216,22 @@
         "workspace": "workspace-a"
       },
       "route": "operator-identity",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noActorOrCredentialDisclosure": true,
+        "noContent": true,
+        "noContentMutation": true
+      },
+      "case": "health-ready-sanitized",
+      "expected": "sanitized ready/liveness only",
+      "note": "",
+      "prior": {},
+      "request": {
+        "readiness": "all qualified gates established"
+      },
+      "route": "health",
       "status": "Not run"
     },
     {
@@ -973,6 +1012,32 @@
     },
     {
       "after": {
+        "generation": 7,
+        "noAutomaticRetry": true,
+        "result": "no committed result in this scope"
+      },
+      "case": "sync-authoritative-no-commit",
+      "expected": "authoritative no commit; a fresh checked retry still requires current original base/grant",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authority": "available and verified no matching commit in exact scope",
+        "csrf": "valid",
+        "digest": "digest-novel",
+        "operation": "op-a-novel",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
         "noReceiptOrRetryAuthorization": true
       },
       "case": "sync-receipt-unavailable",
@@ -1015,6 +1080,27 @@
         "writerFence": "fence-a-7"
       },
       "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "revoke-before-content-read",
+      "expected": "deny old credential/current scope; no snapshot content",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authorizationMutation": "membership revoked",
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "content-read-export",
       "status": "Not run"
     },
     {

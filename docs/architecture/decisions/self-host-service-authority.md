@@ -292,11 +292,11 @@ or transfer tokens back to life.
 ## Pinned synthetic workspace authority matrix
 
 Review [authorization-matrix.json](../../../tests/fixtures/workspace/authorization-matrix.json),
-`server-authorization-matrix@1`, 46146 bytes, SHA-256
-`424b6326c83eb0c1aeba32c400768cedc146cbe1033b2f5243b9a22409c52662`.
+`server-authorization-matrix@1`, 48612 bytes, SHA-256
+`c746dd3d7964918f03f42a28803b6dfe7e3f46b50c08fd7b5f501cc78aafc731`.
 This is a design fixture (labels and illustrative digest names are not
 secret credentials, actual asset hashes or a wire-format claim).
-It contains 19 route classes and 50 independent synthetic cases plus
+It contains 19 route classes and 54 independent synthetic cases plus
 a missing-membership policy contrast. Every case is **Not run**.
 Both workspace owners and two pages deliberately use the same
 portable document ID label; independently scoped asset records use
