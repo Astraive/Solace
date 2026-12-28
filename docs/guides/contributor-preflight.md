@@ -8,6 +8,49 @@ Use this guide before reporting a result for Solace. The [product vision](../pro
 2. For tracked work, link the issue, its acceptance criteria, and any dependencies. Follow the [project management guide](../project/management/README.md) rather than inventing an ID.
 3. Follow [naming conventions](../standards/naming-conventions.md). Keep changes in reviewable slices and avoid publishing local test data, recordings, credentials, or reviewer notes.
 
+## Native Cargo baseline
+
+The initial [FND-003](https://github.com/Astraive/Solace/issues/85) slice
+has one intentional workspace member, `crates/solace-core`, and one root
+`Cargo.lock`. Do not create empty members to anticipate later crates.
+The root `rust-toolchain.toml` pins Rust 1.101.0 with the minimal profile,
+`rustfmt`, and `clippy`; a native host's standard library is sufficient for
+this slice. The pin is not a released compatibility floor or a claim that
+other targets or WASM bindings work.
+
+Use the pinned Rust/Cargo installation in an isolated environment. If
+using a standalone Rust distribution instead of the rustup proxy, select
+its exact binaries for this invocation and verify the version rather than
+assuming `rust-toolchain.toml` changes the executable. Run from the root:
+
+```sh
+rustc -Vv
+cargo -Vv
+cargo fmt --all -- --check
+cargo clippy -p solace-core --all-targets --locked -- -D warnings
+cargo test -p solace-core --locked
+cargo test --workspace --locked
+cargo metadata --no-deps --format-version 1 --locked
+```
+
+Record the expected Rust/Cargo version, actual native host/target, and
+workspace member list in the receipt. During the first slice, metadata
+must show only the real `solace-core` library member; later approved
+members change that explicit expectation. For the negative preflight,
+create a disposable copy of the checked tree, add an intentionally absent
+member such as `crates/not-a-member` to that copy's root manifest, and run
+the same metadata check. Require a nonzero exit identifying the missing
+manifest. Do not alter the working checkout; discard only the disposable
+copy after checking the original tree is unchanged. With this initial
+no-dependency slice, the Cargo checks can also be run with `--offline`
+where Cargo accepts that option. Keep local toolchains, caches and build
+outputs outside tracked source. No global installation change is needed.
+
+The revision bootstrap is an in-memory primitive, not a document engine,
+transaction API, durable generation, codec, portable/wire representation,
+WASM artifact or released package. Native test observations do not
+establish browser, device, performance, storage or server behavior.
+
 ## Before opening a pull request
 
 - Run `git status --short`, `git diff --check`, and `git diff --cached --check`. Compare the changed paths with the declared scope. Verify case-sensitive links and code examples against the delivered tree.
