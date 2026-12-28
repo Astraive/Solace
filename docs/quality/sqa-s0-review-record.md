@@ -1,8 +1,8 @@
 # SQA-S0: Foundation design evidence and scoped gate record
 
-**Status: Pending — all 37 predecessor design receipts verified; exact-
-revision independent gate reviews and explicit scoped owner decision remain
-pending. Phase acceptance held.** Owning issue:
+**Status: Pending explicit scoped project-owner decision — all 37 predecessor
+design receipts verified and three distinct independent S0 design reviews
+Pass. Phase acceptance held.** Owning issue:
 [SQA-S0 #84](https://github.com/Astraive/Solace/issues/84). This is a
 phase-specific evidence record, not a change to the general acceptance policy.
 It does not approve publishing a package, deploying a service, asserting
@@ -186,12 +186,36 @@ completed, including COLLAB-001 #71 PR #860 normal merge
 and merge identities and exact frozen integration source bytes are in the
 versioned machine record. This is predecessor design acceptance only.
 
-Independent gate role/criterion × target plan dispositions are pending
-on this exact combined source evidence. The project-owner scoped decision
-is also pending: the user's authorization of independent repository operation
-and issue closure does not replace explicit approval of this S0 design-only
-scope and its exclusions. **Hold phase acceptance; decision Pending.**
+Independent reviewers have completed the three criterion × candidate-target
+**design-plan** reviews of the corrected packet at local candidate
+`00b2a492c3ecf440752563441d8ced253d0ad449` (tree
+`acf2cd205a146bbc8099607f91369cfd3acce361`). The exact pre-disposition
+packet evidence, fixture plan and checker digests are preserved in the
+machine review record and each actual review comment. These are separate
+Sol delegated review roles, not three human signatories, product tests or a
+project-owner decision.
+
+| Criterion × target design-plan review | Role disposition and exact receipt |
+| --- | --- |
+| S0.1, engine/SDK/authority agreement | [Pass, design scope only](https://github.com/Astraive/Solace/issues/84#issuecomment-8147822023) |
+| S0.2, architecture/target ownership and exclusions | [Pass, design scope only](https://github.com/Astraive/Solace/issues/84#issuecomment-8147786988) |
+| S0.3, reference/negative/benchmark input and provenance plans | [Pass, design scope only](https://github.com/Astraive/Solace/issues/84#issuecomment-8147755017) |
+
+All 19 named target-plan classes and five collaboration subrows were
+reviewed for the S0 scope; actual target/artifact/runtime observations
+remain null/Not run. Independent reviewers corroborated all 19 later
+changed source-pin entries, including the separate reviewed UI/UX process
+and docs index link. The structural check reproduced all 37 predecessor
+receipts, exact digest/plan coverage, and ten deliberate Hold contrasts
+including missing explicit owner approval. No product or benchmark was run.
+
+The project-owner scoped decision is **Pending**: authorization of
+independent repository operation and issue closure does not replace
+explicit approval of this pinned S0 design-only scope and its stated
+exclusions. Record an actual scoped approval in a separate decision before
+phase acceptance or issue closure. The machine record explicitly retains
+`scopeApprovalExplicit: false`, no approved exclusions and no recorded
+owner decision. Do not use a merge, review or automatic close as a
+substitute. Until approval is actually recorded, **hold phase acceptance**.
 No S1 phase acceptance, product/release/platform support, deployment,
 security/collaboration/scale qualification or performance claim follows.
-Record actual role reviews and scoped owner disposition separately before
-closing SQA-S0; no `Closes #84` action while the gate decision is pending.
