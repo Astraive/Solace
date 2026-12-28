@@ -5,6 +5,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod block_insertion;
 pub mod block_schema;
 pub mod block_store;
 pub mod model;
