@@ -1,12 +1,13 @@
 //! Block identity index and ordered-child access.
 //!
 //! This construction store uses an exact typed ID-to-slot index and separate
-//! ordered child lists. It is not a document transaction API: a new detached
-//! record can be attached once, but moves, removal, editing, history, resource
-//! admission and durable state are separate engine decisions.
+//! ordered child lists. Its public construction API attaches a new detached
+//! record once. The private checked structural-stage owner can remove a
+//! complete subtree; no public unrestricted removal, move, history,
+//! revision, resource admission or durable state API is exposed here.
 
 use crate::model::{Block, BlockId, BlockType, ModelError};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 /// The virtual root is typed separately from all opaque block IDs.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -46,6 +47,29 @@ struct Entry {
 enum ParentSlot {
     Root,
     Group(usize),
+}
+
+// Internal removal plan, never a reusable caller-visible reservation.
+// The descending physical slot order keeps remaining original removal slots
+// stable. Each possible tail relocation is computed and checked before the
+// first mutation; the receipt order is separately the semantic preorder.
+struct RemovalStep {
+    slot: usize,
+    ordinal: usize,
+    moved: Option<(BlockId, Entry)>,
+}
+struct RemovalPlan {
+    parent: Parent,
+    parent_slot: ParentSlot,
+    index: usize,
+    ids: Vec<BlockId>,
+    steps: Vec<RemovalStep>,
+}
+
+pub(crate) struct RemovedSubtree {
+    pub(crate) parent: Parent,
+    pub(crate) index: usize,
+    pub(crate) blocks: Vec<Block>,
 }
 
 /// Exact-indexed block construction store.
@@ -192,6 +216,177 @@ impl BlockStore {
         Ok(())
     }
 
+    /// Internally preflight one exact indexed subtree and all physical tail
+    /// slot repairs. No document-wide copy, unbounded recursion, or traversal
+    /// of unrelated descendants. The stage computes its own resource totals
+    /// on the immutable checked IDs before a mutation can occur.
+    fn plan_subtree_removal(&self, target: &BlockId) -> Result<RemovalPlan, StoreError> {
+        let target_entry = self.live_entry(target).map_err(StoreError::Lookup)?;
+        let parent = target_entry
+            .parent
+            .as_ref()
+            .ok_or(StoreError::InconsistentIndex)?
+            .clone();
+        let siblings = self.ordered_children(&parent).map_err(StoreError::Lookup)?;
+        let index = siblings
+            .iter()
+            .position(|id| id == target)
+            .ok_or(StoreError::InconsistentIndex)?;
+        if siblings[index + 1..].iter().any(|id| id == target) {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let parent_slot = self.validated_parent_slot(&parent, index)?;
+
+        let mut pending = vec![(target, None)];
+        let mut seen_slots = HashSet::new();
+        let mut ids = Vec::new();
+        let mut slots = Vec::new();
+        while let Some((id, expected_parent)) = pending.pop() {
+            let entry = self.live_entry(id).map_err(StoreError::Lookup)?;
+            if let Some(expected) = expected_parent
+                && !matches!(entry.parent.as_ref(), Some(Parent::Block(actual)) if actual == expected)
+            {
+                return Err(StoreError::InconsistentIndex);
+            }
+            if !seen_slots.insert(entry.slot) {
+                return Err(StoreError::InconsistentIndex);
+            }
+            let block = &self.blocks[entry.slot]; // entry checked exact id and slot
+            let ordinal = ids.len();
+            ids.push(id.clone());
+            slots.push((entry.slot, ordinal));
+            // An admitted tree cannot have more pending and visited nodes
+            // than occupied slots. Fail before expanding malformed fanout.
+            if pending
+                .len()
+                .checked_add(block.child_ids().len())
+                .and_then(|count| count.checked_add(ids.len()))
+                .is_none_or(|count| count > self.blocks.len())
+            {
+                return Err(StoreError::InconsistentIndex);
+            }
+            pending.extend(
+                block
+                    .child_ids()
+                    .iter()
+                    .rev()
+                    .map(|child| (child, Some(block.id()))),
+            );
+        }
+
+        // Simulate swaps of tail slots into descending removal slots. The
+        // virtual map stores only relocated original slot numbers, not a
+        // copy of all records or of their payloads. Check every moved
+        // survivor's original exact index before any mutation. A survivor
+        // can relocate more than once as the tail shrinks; its parent is
+        // copied unchanged from the original validated entry.
+        slots.sort_unstable_by_key(|entry| std::cmp::Reverse(entry.0));
+        let mut relocated = HashMap::new();
+        let mut length = self.blocks.len();
+        let mut steps = Vec::with_capacity(slots.len());
+        for (slot, ordinal) in slots {
+            let tail = length.checked_sub(1).ok_or(StoreError::InconsistentIndex)?;
+            if slot > tail || relocated.remove(&slot).is_some() {
+                return Err(StoreError::InconsistentIndex);
+            }
+            let moved = if slot == tail {
+                None
+            } else {
+                let source = relocated.remove(&tail).unwrap_or(tail);
+                if seen_slots.contains(&source) {
+                    return Err(StoreError::InconsistentIndex);
+                }
+                let block = self
+                    .blocks
+                    .get(source)
+                    .ok_or(StoreError::InconsistentIndex)?;
+                let entry = self.entry(block.id()).map_err(StoreError::Lookup)?;
+                if entry.slot != source {
+                    return Err(StoreError::InconsistentIndex);
+                }
+                relocated.insert(slot, source);
+                Some((
+                    block.id().clone(),
+                    Entry {
+                        slot,
+                        parent: entry.parent.clone(),
+                    },
+                ))
+            };
+            steps.push(RemovalStep {
+                slot,
+                ordinal,
+                moved,
+            });
+            length -= 1;
+        }
+        Ok(RemovalPlan {
+            parent,
+            parent_slot,
+            index,
+            ids,
+            steps,
+        })
+    }
+
+    /// Checked removal is available only inside the structural-stage owner.
+    /// The preflight callback borrows immutable store and exact planned IDs;
+    /// it cannot mutate an index or publish an edit. All ordinary fallible
+    /// lookups, accounting, target/index checks and planned slot repairs run
+    /// before detaching any child. Removed records are moved, not copied.
+    pub(crate) fn remove_subtree_checked<T, E>(
+        &mut self,
+        target: &BlockId,
+        check: impl FnOnce(&Self, &[BlockId]) -> Result<T, E>,
+    ) -> Result<(RemovedSubtree, T), E>
+    where
+        E: From<StoreError>,
+    {
+        let plan = self.plan_subtree_removal(target).map_err(E::from)?;
+        let checked = check(self, &plan.ids)?;
+        let RemovalPlan {
+            parent,
+            parent_slot,
+            index,
+            ids,
+            steps,
+        } = plan;
+        let mut removed = Vec::with_capacity(steps.len());
+        let children = children_mut(parent_slot, &mut self.root_child_ids, &mut self.blocks)
+            .map_err(E::from)?;
+        if children.get(index) != Some(target) {
+            return Err(E::from(StoreError::InconsistentIndex));
+        }
+
+        // No ordinary typed failure after this point. Each removal slot was
+        // checked, is unique, and descends; every moved tail survivor has
+        // already been verified against its original entry. The simulated
+        // replacement retains exact parent and updates only its slot.
+        children.remove(index);
+        for step in steps {
+            let block = self.blocks.swap_remove(step.slot);
+            debug_assert_eq!(block.id(), &ids[step.ordinal]);
+            let previous = self.by_id.remove(block.id());
+            debug_assert!(previous.is_some());
+            if let Some((id, entry)) = step.moved {
+                debug_assert_eq!(self.blocks.get(step.slot).map(Block::id), Some(&id));
+                let previous = self.by_id.insert(id, entry);
+                debug_assert!(previous.is_some());
+            }
+            removed.push((step.ordinal, block));
+        }
+        removed.sort_unstable_by_key(|(ordinal, _)| *ordinal);
+        let blocks = removed.into_iter().map(|(_, block)| block).collect();
+        Ok((
+            RemovedSubtree {
+                parent,
+                index,
+                blocks,
+            },
+            checked,
+        ))
+    }
+
     fn entry(&self, id: &BlockId) -> Result<&Entry, LookupError> {
         let entry = self.by_id.get(id).ok_or(LookupError::UnknownBlock)?;
         let block = self
@@ -212,10 +407,18 @@ impl BlockStore {
         Ok(entry)
     }
 
-    fn validate_new_block(&self, block: &Block) -> Result<(), StoreError> {
-        if self.by_id.contains_key(block.id()) {
+    /// The existing exact index includes both live and privately detached
+    /// records. Structural-stage fresh-ID checks reuse this rule rather than
+    /// a lookup that could misread a detached record as unused.
+    pub(crate) fn check_fresh_id(&self, id: &BlockId) -> Result<(), StoreError> {
+        if self.by_id.contains_key(id) {
             return Err(StoreError::DuplicateBlockId);
         }
+        Ok(())
+    }
+
+    fn validate_new_block(&self, block: &Block) -> Result<(), StoreError> {
+        self.check_fresh_id(block.id())?;
         if !block.child_ids().is_empty() {
             return Err(StoreError::NonEmptyChildren);
         }
@@ -310,5 +513,84 @@ fn children_mut<'a>(
             .get_mut(index)
             .and_then(Block::group_child_ids_mut)
             .ok_or(StoreError::InconsistentIndex),
+    }
+}
+
+#[cfg(test)]
+mod removal_controls {
+    use super::*;
+
+    fn bid(value: &str) -> BlockId {
+        BlockId::new(value).unwrap()
+    }
+    fn small_store() -> BlockStore {
+        let mut store = BlockStore::new();
+        store
+            .insert(Parent::Root, 0, Block::group(bid("G"), vec![]))
+            .unwrap();
+        store
+            .insert(
+                Parent::Block(bid("G")),
+                0,
+                Block::paragraph(bid("P"), "payload".into()),
+            )
+            .unwrap();
+        store
+            .insert(
+                Parent::Root,
+                1,
+                Block::paragraph(bid("keep"), "keep".into()),
+            )
+            .unwrap();
+        store
+    }
+
+    #[test]
+    fn caller_preflight_failure_leaves_every_slot_and_parent_untouched() {
+        let mut store = small_store();
+        let result = store.remove_subtree_checked(&bid("G"), |view, ids| {
+            assert_eq!(ids, &[bid("G"), bid("P")]);
+            assert_eq!(view.lookup(&bid("P")).unwrap().text(), Some("payload"));
+            Err::<(), _>(StoreError::InconsistentIndex)
+        });
+        assert!(matches!(result, Err(StoreError::InconsistentIndex)));
+        assert_eq!(store.root_child_ids(), &[bid("G"), bid("keep")]);
+        assert_eq!(
+            store.ordered_children(&Parent::Block(bid("G"))).unwrap(),
+            &[bid("P")]
+        );
+        assert_eq!(store.by_id.get(&bid("P")).unwrap().slot, 1);
+        assert_eq!(store.parent_of(&bid("P")), Ok(&Parent::Block(bid("G"))));
+        assert_eq!(store.lookup(&bid("keep")).unwrap().text(), Some("keep"));
+    }
+
+    #[test]
+    fn inconsistent_tail_slot_refuses_before_detachment_or_callback() {
+        let mut store = small_store();
+        // Synthetic impossible index: the tail survivor's index slot no
+        // longer identifies its own record. Removal must preflight this
+        // repair, not detach the selected group before finding the error.
+        store.by_id.get_mut(&bid("keep")).unwrap().slot = 0;
+        let mut checked = false;
+        let result = store.remove_subtree_checked(&bid("G"), |_, _| {
+            checked = true;
+            Ok::<(), StoreError>(())
+        });
+        assert!(matches!(
+            result,
+            Err(StoreError::Lookup(LookupError::InconsistentIndex))
+        ));
+        assert!(!checked);
+        assert_eq!(store.root_child_ids(), &[bid("G"), bid("keep")]);
+        assert_eq!(
+            store.ordered_children(&Parent::Block(bid("G"))).unwrap(),
+            &[bid("P")]
+        );
+        assert_eq!(
+            store.blocks.iter().map(Block::id).collect::<Vec<_>>(),
+            vec![&bid("G"), &bid("P"), &bid("keep")]
+        );
+        assert_eq!(store.by_id.get(&bid("keep")).unwrap().slot, 0);
+        assert_eq!(store.by_id.len(), 3);
     }
 }

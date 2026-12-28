@@ -1,16 +1,20 @@
-//! Checked insertion into a provisional schema-bound structural stage.
+//! Checked insertion and deletion in a provisional schema-bound structural stage.
 //!
 //! The immutable admitted base retains its exact rules, document identity
 //! and revision. This stage owns an indexed draft, with no access from the
 //! live snapshot and no revision/transaction publication, history, codec,
 //! host authority or persistence operation. Initialize the draft once from
-//! the admitted model. Individual insertions preflight only the candidate,
-//! exact parent/position, bounded parent chain and incremental budgets;
-//! they do not reserialize or copy the whole document per insert. The later
-//! transaction engine owns the final staging strategy and publication.
+//! the admitted model. Insertion preflights only its candidate, exact parent,
+//! position, bounded parent chain and budgets. Deletion preflights its exact
+//! subtree/attachment, slot repairs and checked accounting. Neither edit
+//! copies the whole document or publishes; the later transaction engine
+//! owns the final staging strategy. IDs removed within this draft cannot
+//! be recycled by ordinary insertion. Persisted lineage history/identity
+//! allocation, including intentional restore, remains a separate concern.
 
 use crate::{
     Revision,
+    block_deletion::{DeletionError, DeletionReceipt, DeletionTarget},
     block_schema::{PropertyLimit, SchemaBoundSnapshot, SchemaError},
     block_store::{BlockStore, LookupError, Parent, StoreError},
     model::{
@@ -18,7 +22,7 @@ use crate::{
     },
     tree_validation::{MAX_BLOCK_COUNT, MAX_TREE_DEPTH},
 };
-use std::sync::Arc;
+use std::{collections::HashSet, sync::Arc};
 
 /// Structured local insertion refusal; no caller-supplied diagnostic data
 /// and no accepted revision or partial block. Existing model/store/schema
@@ -85,14 +89,19 @@ impl Totals {
     }
 }
 
-/// A provisional insertion stage, initialized only from an admitted bound
+/// A provisional structural stage, initialized only from an admitted bound
 /// snapshot. It keeps the original snapshot alive and exposes read-only
 /// observations of the draft; there is no unrestricted mutable store or
-/// schema rebind, existing-ID replacement, move/delete or commit API.
+/// schema rebind, existing-ID replacement, move or commit API. Insertion
+/// and deletion remain private staged operations, not history publication.
 pub struct StructuralStage {
     base: Arc<SchemaBoundSnapshot>,
     store: BlockStore,
     totals: Totals,
+    // Only IDs removed during this draft; not a persisted lineage allocator
+    // or historical tombstone table. Ordinary insertion cannot recycle one
+    // of these into a different logical block in the same stage.
+    retired_ids: HashSet<BlockId>,
 }
 
 impl StructuralStage {
@@ -114,6 +123,7 @@ impl StructuralStage {
             base,
             store,
             totals,
+            retired_ids: HashSet::new(),
         })
     }
 
@@ -175,6 +185,22 @@ impl StructuralStage {
         Ok(())
     }
 
+    /// True only for an ID removed in this same stage. Historic lineage
+    /// identity/restore authority remains outside this draft.
+    pub(crate) fn is_retired_id(&self, id: &BlockId) -> bool {
+        self.retired_ids.contains(id)
+    }
+
+    /// Shared ordinary fresh-ID preflight for staged insertion and later
+    /// split/creation operations. A removed draft ID is not newly available
+    /// merely because it no longer has a live index slot.
+    pub(crate) fn check_fresh_id(&self, id: &BlockId) -> Result<(), StoreError> {
+        if self.is_retired_id(id) {
+            return Err(StoreError::DuplicateBlockId);
+        }
+        self.store.check_fresh_id(id)
+    }
+
     /// Validate the candidate against the exact admitted schema, then
     /// target/identity/position and prospective depth/count/text/property
     /// budgets, without changing the draft. A legal child is a known single
@@ -191,6 +217,7 @@ impl StructuralStage {
         block: Block,
     ) -> Result<(), InsertionError> {
         let property_bytes = self.base.bound_schema().validate_known_block(&block)?;
+        self.check_fresh_id(block.id())?;
         self.store.preflight_insertion(&parent, index, &block)?;
         self.check_insert_depth(&parent)?;
         let totals = self
@@ -203,5 +230,67 @@ impl StructuralStage {
         self.store.insert(parent, index, block)?;
         self.totals = totals;
         Ok(())
+    }
+
+    /// Remove one complete live subtree from this draft, preserving exact
+    /// semantic recovery material and the admitted base. The virtual root
+    /// itself is never a deletable block. No accepted revision, history
+    /// replay or state publication is defined here.
+    pub fn delete_subtree(
+        &mut self,
+        target: DeletionTarget,
+    ) -> Result<DeletionReceipt, DeletionError> {
+        let id = match target {
+            DeletionTarget::Root => return Err(DeletionError::RootSentinel),
+            DeletionTarget::Block(id) => id,
+        };
+        if self.is_retired_id(&id) {
+            return Err(DeletionError::DeletedBlock);
+        }
+        let schema = self.base.bound_schema();
+        let before = self.totals;
+        let retired = &self.retired_ids;
+        let (removed, remaining) = self.store.remove_subtree_checked(&id, |store, ids| {
+            let mut text = 0usize;
+            let mut properties = 0usize;
+            for id in ids {
+                if retired.contains(id) {
+                    return Err(DeletionError::CounterInconsistent);
+                }
+                let block = store.lookup(id).map_err(StoreError::Lookup)?;
+                text = text
+                    .checked_add(block.text().map_or(0, str::len))
+                    .ok_or(DeletionError::CounterInconsistent)?;
+                properties = properties
+                    .checked_add(schema.validate_known_block(block)?)
+                    .ok_or(DeletionError::CounterInconsistent)?;
+            }
+            Ok(Totals {
+                live_blocks: before
+                    .live_blocks
+                    .checked_sub(ids.len())
+                    .ok_or(DeletionError::CounterInconsistent)?,
+                text_bytes: before
+                    .text_bytes
+                    .checked_sub(text)
+                    .ok_or(DeletionError::CounterInconsistent)?,
+                property_bytes: before
+                    .property_bytes
+                    .checked_sub(properties)
+                    .ok_or(DeletionError::CounterInconsistent)?,
+            })
+        })?;
+        // The store has already completed its exact indexed removal. These
+        // staged identity and accounting updates do not authorize ordinary
+        // reuse or actual history restoration of any deleted ID.
+        for block in &removed.blocks {
+            self.retired_ids.insert(block.id().clone());
+        }
+        self.totals = remaining;
+        Ok(DeletionReceipt::from_removed(
+            self.base.model().document_id().clone(),
+            self.base.revision(),
+            removed,
+        ))
     }
 }
