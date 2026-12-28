@@ -280,6 +280,40 @@ impl<'a> TextOffsets<'a> {
             .ok_or(OffsetError::OffsetOutsideText)
     }
 
+    /// Internal remapping of an already validated position through an
+    /// actual accepted staged edit. Only a new EGC interior may adjust;
+    /// malformed/scalar-interior/outside coordinates still fail. Do not
+    /// expose this path as ordinary caller-offset resolution.
+    pub(crate) fn adjust_mapped_byte(
+        &self,
+        candidate: u32,
+        affinity: Affinity,
+    ) -> Result<(Boundary, bool), OffsetError> {
+        match self.resolve(TextOffset::new(OffsetUnit::Utf8Byte, i64::from(candidate))) {
+            Ok(boundary) => Ok((boundary, false)),
+            Err(OffsetError::NotGraphemeBoundary) => {
+                let Err(insertion) = self
+                    .boundaries
+                    .binary_search_by_key(&candidate, |boundary| boundary.utf8_byte)
+                else {
+                    return Err(OffsetError::NotGraphemeBoundary);
+                };
+                let index = match affinity {
+                    Affinity::Before => insertion
+                        .checked_sub(1)
+                        .ok_or(OffsetError::OffsetOutsideText)?,
+                    Affinity::After => insertion,
+                };
+                self.boundaries
+                    .get(index)
+                    .copied()
+                    .map(|boundary| (boundary, true))
+                    .ok_or(OffsetError::OffsetOutsideText)
+            }
+            Err(error) => Err(error),
+        }
+    }
+
     /// Checked explicit conversion; the target unit cannot affect input
     /// validity. No nearest valid boundary or affinity-based adjustment.
     pub fn convert(&self, input: TextOffset, target: OffsetUnit) -> Result<u32, OffsetError> {

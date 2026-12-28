@@ -5,7 +5,8 @@
 //! operations, and either commits one successor plus one transition handoff or
 //! leaves all engine-owned state unchanged. History-transition and pending
 //! outbound intake here are bounded metadata handoffs, not undo replay,
-//! compact renderer deltas, selection mapping, storage or network authority.
+//! compact renderer deltas, storage or network authority. Caller selection
+//! mapping is per-dispatch and separate from the shared transition handoff.
 
 use crate::{
     Revision,
@@ -18,6 +19,7 @@ use crate::{
     model::{Block, BlockId, BlockType, DocumentId},
     property_edits::PropertyChange,
     rich_text::Mark,
+    selection_mapping::{PendingSelection, SelectionRequest, SelectionTransactionOutcome},
     transaction_error::{StageFailure, envelope},
     transaction_input::{
         BatchInputError, BatchInputLimit, SuppliedInput, preflight_supplied_inputs,
@@ -303,6 +305,18 @@ impl TransactionSession {
         &mut self,
         batch: TransactionBatch,
     ) -> Result<TransactionOutcome, TransactionError> {
+        self.apply_with_selection(batch, SelectionRequest::Unrequested)
+            .map(|result| result.into_parts().0)
+    }
+
+    /// One actual dispatch with explicit caller selection. Source validation
+    /// precedes staging; tentative mapping never publishes on rejection or
+    /// NoChange, and this session owns no global cursor/navigation state.
+    pub fn apply_with_selection(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+    ) -> Result<SelectionTransactionOutcome, TransactionError> {
         let TransactionBatch {
             context,
             operations,
@@ -316,11 +330,20 @@ impl TransactionSession {
         let supplied: Vec<_> = operations.iter().map(Operation::supplied).collect();
         preflight_supplied_inputs(&supplied)?;
         drop(supplied);
+        let mut selection = PendingSelection::from_request(
+            &self.current,
+            &context,
+            |id| self.is_retired_id(id),
+            selection,
+        )?;
         if operations.is_empty() {
-            return Ok(TransactionOutcome::NoChange {
-                context,
-                revision: self.current.revision(),
-            });
+            return Ok(SelectionTransactionOutcome::new(
+                TransactionOutcome::NoChange {
+                    context,
+                    revision: self.current.revision(),
+                },
+                selection.no_change(),
+            ));
         }
 
         let mut stage = StructuralStage::from_snapshot_with_retired(
@@ -333,6 +356,7 @@ impl TransactionSession {
             if let Some(effect) =
                 apply_operation(&mut stage, operation).map_err(|error| error.at(operation_index))?
             {
+                selection.observe(&stage, operation_index, &effect)?;
                 effects.push(AppliedOperation {
                     operation_index,
                     counts: AppliedCounts::from_stage(&stage),
@@ -346,10 +370,13 @@ impl TransactionSession {
             .semantically_unchanged()
             .map_err(|_| internal(InternalFault::InconsistentStage))?
         {
-            return Ok(TransactionOutcome::NoChange {
-                context,
-                revision: self.current.revision(),
-            });
+            return Ok(SelectionTransactionOutcome::new(
+                TransactionOutcome::NoChange {
+                    context,
+                    revision: self.current.revision(),
+                },
+                selection.no_change(),
+            ));
         }
         if effects.is_empty() {
             return Err(internal(InternalFault::InconsistentStage));
@@ -365,6 +392,9 @@ impl TransactionSession {
         if new_retired.iter().any(|id| self.retired_ids.contains(id)) {
             return Err(internal(InternalFault::InconsistentStage));
         }
+        let mut destination_context = context.clone();
+        destination_context.base_revision = revision;
+        let selection = selection.finish(&snapshot, destination_context)?;
         let mut record = CommittedTransition {
             context,
             revision,
@@ -382,7 +412,10 @@ impl TransactionSession {
         Arc::make_mut(&mut self.retired_ids).extend(new_retired);
         self.history.record(Arc::clone(&transition));
         self.outbound.record(Arc::clone(&transition));
-        Ok(TransactionOutcome::Changed(transition))
+        Ok(SelectionTransactionOutcome::new(
+            TransactionOutcome::Changed(transition),
+            selection,
+        ))
     }
 }
 fn internal(fault: InternalFault) -> TransactionError {
