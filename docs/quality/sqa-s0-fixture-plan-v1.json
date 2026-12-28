@@ -6,7 +6,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Duplicate P2 after staged edit rollback all; cycle G2→G3 reject; stale r9 reject at r10 without history/redo/event changes.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "r8 insert G3→P3 (solar ink), r9 move G3 preserving IDs, r10 solar wind mark slices [0,6) emphasis/[6,10) bold+emphasis; no other IDs/order changed.",
       "fixturePlanId": "s0-core-tree-transaction",
@@ -36,7 +36,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Byte5 and UTF-16 unit4 interior reject; byte2 scalar-only vs grapheme rejection; stale/deleted endpoints no inferred caret movement.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "20 UTF-8 bytes, 11 UTF-16 units, 9 scalars, 6 graphemes; byte15 ↔ UTF-16 unit8, preserved anchor/focus and affinity, resegmentation controls.",
       "fixturePlanId": "s0-core-unicode-offsets",
@@ -74,7 +74,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Depth, block count, UTF-8 byte, property accounting, batch, diagnostic overrun; wrong/stale target and range classified; no partial effects.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Limit inclusivity, correct bounded failure classes and exact stage rollback; no mutation when rejected.",
       "fixturePlanId": "s0-core-validation-bounds",
@@ -103,7 +103,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Rejected/no-op/canceled input does not consume redo; accepted new group invalidates redo; stale/history barrier no replay.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Group boundaries and revision/stack/selection checkpoints; deleted anchor unresolved, undo restores exact ID/byte/affinity, redo unresolved.",
       "fixturePlanId": "s0-core-history",
@@ -138,7 +138,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "No-op/reject emits no change; gaps/discontinuity demand exact snapshot, no partial replay or document-wide fallback on normal edit.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "r12→r13 localized change and caret mapping; r13→r14 ordered changes; matching base/revision and exact replay.",
       "fixturePlanId": "s0-core-deltas",
@@ -169,7 +169,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Required feature/version/duplicate decoded key/unsafe number/malformed UTF-8/interior byte crossing reject; optional unknown inert sidecar preserve exact association or hold dangerous discard/reidentity.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Canonical five-block ordered JSON 973 bytes SHA 50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5; document/block IDs, Unicode, marks and optional token/opaque payload preserved.",
       "fixturePlanId": "s0-codec-canonical",
@@ -207,7 +207,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Required unknown unsupported, optional opaque destructive edit refusal, no inferred loss consent; explicit hypothetical future conversion hold or report.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Known supported import/edit/round-trip, alias/version/migration distinctions, E-prime safe known-content edit with exact opaque sidecar retained.",
       "fixturePlanId": "s0-codec-compatibility",
@@ -245,7 +245,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Wrong/old ABI, wrong-instance or released token; late close/unknown output refuse; simulator artifact not real device.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Opaque one-owner token and owned bounded buffers, declared status and selection equivalence; candidate toolchain/ABI identities separate.",
       "fixturePlanId": "s0-native-abi-lifecycle",
@@ -283,7 +283,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Memory growth/lifetime invalid handle, stale base, oversized transfer, incompatible/old host/missing metadata/wrong pair reject or resnapshot before data use.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "r7→r8→r9, byte3→4→5 after, explicit bounded snapshot/owned result, matching module/wrapper/producer manifest.",
       "fixturePlanId": "s0-wasm-bridge-lifecycle",
@@ -325,7 +325,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Stale r7 against r9 reorder, invalid offsets/binding failure, late result after scope close; no silent retarget or invented accepted revision.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Equivalent host calls, byte15/unit8 to byte16/unit9; no concrete runtime/workspace source import or authority bypass.",
       "fixturePlanId": "s0-sdk-common-call",
@@ -363,7 +363,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "T1/1 surrogate-interior reject; duplicate/stale input or unqualified browser path no silent DOM/SDK write; actual OS IME and browser distinct.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "T1/5 → block UTF-16 unit8 → byte15; one non-IME edit yields r8 byte16/unit9. Qualified composition commits once, no engine mutation during provisional display.",
       "fixturePlanId": "s0-dom-input-ime",
@@ -395,7 +395,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Invalid enum, duplicate/incompatible descriptor/revoked queue and unknown required data refusal; unavailable renderer preserves bounded non-executable content fallback and admitted unaffected/known edits, disables unsupported block-specific interaction, or holds unsafe path; no arbitrary extension loading.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "One explicit compatible namespaced registration, one authorized validated proposal, exact schema/portability/ownership and safe rendering.",
       "fixturePlanId": "s0-extension-eligibility",
@@ -427,7 +427,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Duplicate hidden session, workspace/network dependency, stale/no-auth command or missing binding cannot mutate.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Same host authority and one semantic revision per accepted edit; toggle chrome no edit, optional surface and text labels.",
       "fixturePlanId": "s0-editor-composition",
@@ -459,7 +459,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Gray-swatch-only selection, color-only error, inaccessible label/forced-colors, copied external SVG/theme or browser renderer native import reject.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "74 numeric contrast pairs meet declared thresholds, 11 state rows, independent markup/geometry/reference contrasts at design level. No icon adoption or rendered support.",
       "fixturePlanId": "s0-ui-icon-visual-design",
@@ -513,7 +513,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Wrong ABI/closed session, unknown completion/suspension, stale context/callback; desktop viewport/emulator does not fill physical device.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "One native editable surface and injected ABI authority, host lifecycle fences and no transient native buffer authority.",
       "fixturePlanId": "s0-mobile-host-lifecycle",
@@ -549,7 +549,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Unapproved package namespace/license/signing, internal dependency imports, private forks or source import as external packed evidence hold; release needs distinct authorization.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "External consumer uses same SDK; host owns identity/page/persistence, engine owns edits; public candidate vs internal/test kit clear.",
       "fixturePlanId": "s0-tenant-external-sdk-and-release",
@@ -589,7 +589,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "No service/account for local; no implicit overwrite by document ID, revoked shared read/export or new remote ack from local save.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Five pinned canonical snapshots; explicit local create/edit/commit/restart/export/new-lineage isolated re-import; host owns page, revision/local generation/server ack distinct.",
       "fixturePlanId": "s0-workspace-local-and-configured",
@@ -630,7 +630,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Missing/corrupt asset, quota/denial or failed transaction no ack; wrong opaque association/drop refuse; unknown network reply not authoritative no-commit; no silent store reset.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "34 planned cases including strict IndexedDB, native SQLite WAL FULL and PostgreSQL transaction; before-/after-commit, exact closure, pointer and result; kept opaque stable association.",
       "fixturePlanId": "s0-store-durable-authority",
@@ -670,7 +670,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Changed digest conflict, stale fence, revoked scope, uncertain delivery, unknown sidecar and offline conflict hold; no provider multi-writer production claim.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Current scoped writer/fence/base and request digest; actual remote durable ack only committed exact result or authorized lookup, local offline draft maintained.",
       "fixturePlanId": "s0-sync-candidate-traces",
@@ -705,7 +705,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "No broad filesystem or remote grant, same document ID not overwrite; missing or incompatible mounted WebView/WASM artifact hold.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Host-owned selected file/privilege boundary and native SQLite local generation/reopen; explicit imported document into independent page scope.",
       "fixturePlanId": "s0-desktop-host-privilege",
@@ -740,7 +740,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "A/B same-ID equality confers no grant; old credential fresh login after rotation and former membership after revoke both deny; unknown current policy before restore hold; missing membershipRule Hold.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Explicit operator/private identity/owner scopes, current session and membership, durable write barrier and current scoped receipt; restore independent current auth policy and new epoch.",
       "fixturePlanId": "s0-server-authorization",
@@ -776,7 +776,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Mismatched image/volume/config, missing/corrupt closure, stale/unknown auth policy or LB replica absent distributed proof Hold; no deployment/HA claim.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "16 setup/restart/config/backup/restore/upgrade cases; single private durable DB, explicit Caddy protected state and no issuance/resume, new epoch/current policy before ready.",
       "fixturePlanId": "s0-infra-private-target",
@@ -810,7 +810,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Wrong audience, missing scope, revoked membership, stale credential, conflicting operation result, restore current policy unknown or race after committed revoke deny/hold; no public/OAuth security certification.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "46 planned traces; one current domain auth path, scope-bound credential/resource/receipt; explicit maintained private candidate and future issuer requirement.",
       "fixturePlanId": "s0-domain-identity-policy",
@@ -846,7 +846,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "BAU profile loss, stale policy restore, unauthorized scope, 7 stale contenders, unknown/insufficient observations or inconsistent denominators hold; no SLI/HA/SLA claim.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "9 proposed scenarios, 19 metric families, 7 correctness controls; local no required network; conditional wider profiles pinned separately, exact measured attempts separate logical operation identity.",
       "fixturePlanId": "s0-scale-service-workload",
@@ -888,7 +888,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Forbidden dependency graph/cycle, missing artifact/target/toolchain or unsupported claim remains Hold/unqualified; no actual scaffolding required at S0.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Explicit acyclic ownership, injected engine/host storage boundaries, planned vs reviewed vs implemented/verified/released distinguish.",
       "fixturePlanId": "s0-toolchain-ownership-and-claim",
@@ -947,7 +947,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Same fixture revision changed bytes, missing browser or physical target, missing observed checkpoint, real user export renamed/digested, unclear licensing/generator or stale artifact Hold, not N/A or Pass.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Expected/semantic result, actual run receipt and independent gate decision separate. Fixture exact identity and source permission required.",
       "fixturePlanId": "s0-quality-negative-ledger",
@@ -1012,7 +1012,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Right text wrong or missing caret/selection, handler-only timestamp, wrong dev/prod feature/target, insufficient valid pairs or incomparable hardware forbid comparative timing claim.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "All six plain/rich 1K/10K/50K inputs with exact depth/counts/UTF-8 bytes + first-edit checkpoints. Current approved rich schema group/heading/paragraph+bold only; list/media/extra features deferred until admitted matched fixture revision.",
       "fixturePlanId": "s0-benchmark-semantic-inputs",
@@ -1256,7 +1256,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Delimiter/family/case collisions, same tenant ID or portable ID not scope, cross-tenant relationship even actor admitted both tenants, wrong route epoch/receipt and current restore policy hold; no physical partition qualification.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Original scoped-resource-routing@1 exact 80,433-byte fixture; 26 typed schemas, 35 equality, 28 scope and 15 order/conditional placement cases. Stable tenant/workspace/page, portable ID separate, exact receipt scope and logical identity across physical routing change.",
       "fixturePlanId": "s0-routing-key-contract",
@@ -1292,7 +1292,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Cycle/move/delete stale resurrection, opaque loss, invalid grapheme, revoked scope or unknown authority, old peer/incomplete causality, partial/provisional ack and comment-only write refusal; false-release synthetic convergence/one-writer/omitted target/features remain Hold. No provider selected, no production runtime.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Exact planned production collaboration operation/conflict controls: concurrent separate blocks cat!/dog? preserve IDs and both scoped admitted ops in either schedule; same text ABcdef with independent bold[4,6), move/other edit preserve one parent and identity, exact same-scope receipt before novel generation check and current permission, actor-intent undo and independent authorized comments/presence. Five actual target classes and future selected provider remain mandatory.",
       "fixturePlanId": "s0-collaboration-authority",
@@ -1339,7 +1339,7 @@
     {
       "actualProductStatus": "Not run",
       "contrastingExpected": "Wrong protocol version/feature/audience/scope, direct DB bypass, response cache mismatch by endpoint/issuer/audience/URI/cursor/method, stale current policy, cancellation unknown/no commit distinction; no qualified host, published package or remote credential runtime.",
-      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan PASS; owner scoped decision Pending; runtime fixture admission and actual runs remain separate.",
+      "currentDesignAdmissionState": "Independently reviewed S0.3 design plan Pass and explicit scoped owner S0 approval recorded; runtime fixture admission and actual product runs remain separate.",
       "currentlyUnacceptedIssueNumbers": [],
       "expectedReference": "Approved optional planned MCP package additive 21st member, existing 37 edges unchanged, zero direct MCP internal dependency; modern 2026 per-request/no session profile and 2025 legacy held separate, exact reviewed official SDK2.6.0+Zod4.6.7 package/export evidence; host/tool/resource authority under domain scope, bounded current cache/receipt.",
       "fixturePlanId": "s0-mcp-boundary",
@@ -1401,5 +1401,5 @@
   "sourceLocatorRule": "Paths are repository-relative at sourceRevision; exact SHA-256 and size are included. Runtime artifact, target, actual runs and separate procedure version still required.",
   "sourceRevision": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
   "sourceTree": "71985403b2765897a55371261d2ef28d47b7976f",
-  "status": "Independent S0.3 design fixture/recipe review PASS; explicit scoped project-owner decision Pending. Not runtime fixture registration or product qualification."
+  "status": "S0.3 reference/fixture design review Pass and explicit scoped project-owner S0 approval recorded. Not runtime fixture registration or product qualification."
 }

@@ -1,8 +1,10 @@
 # SQA-S0: Foundation design evidence and scoped gate record
 
-**Status: Pending explicit scoped project-owner decision — all 37 predecessor
-design receipts verified and three distinct independent S0 design reviews
-Pass. Phase acceptance held.** Owning issue:
+**Status: Accepted for named S0 design-only scope — 37 predecessor design
+receipts, three distinct independent S0 design reviews Pass, and explicit
+scoped project-owner approval recorded. Final operational acceptance and
+closure require independent verification and normal integration of this
+exact evidence record.** Owning issue:
 [SQA-S0 #84](https://github.com/Astraive/Solace/issues/84). This is a
 phase-specific evidence record, not a change to the general acceptance policy.
 It does not approve publishing a package, deploying a service, asserting
@@ -209,13 +211,26 @@ and docs index link. The structural check reproduced all 37 predecessor
 receipts, exact digest/plan coverage, and ten deliberate Hold contrasts
 including missing explicit owner approval. No product or benchmark was run.
 
-The project-owner scoped decision is **Pending**: authorization of
-independent repository operation and issue closure does not replace
-explicit approval of this pinned S0 design-only scope and its stated
-exclusions. Record an actual scoped approval in a separate decision before
-phase acceptance or issue closure. The machine record explicitly retains
-`scopeApprovalExplicit: false`, no approved exclusions and no recorded
-owner decision. Do not use a merge, review or automatic close as a
-substitute. Until approval is actually recorded, **hold phase acceptance**.
-No S1 phase acceptance, product/release/platform support, deployment,
-security/collaboration/scale qualification or performance claim follows.
+The owner explicitly selected **“Approve S0 and continue”** on
+2026-12-28 at 16:21:41 IST (10:51:41 UTC), for the named S0 design-only
+engine, SDK, portable format and ownership contracts, candidate target/
+fixture plan, and design-only exclusions at combined predecessor source
+`269a5166b2e4057630d30a9131f5dd11b72fd5ed` and corrected reviewed
+packet `00b2a492c3ecf440752563441d8ced253d0ad449`. The
+[authorized delegated operational receipt](https://github.com/Astraive/Solace/issues/84#issuecomment-8147858489)
+records that actual selection and timestamp; it is not a human-authored
+GitHub signature. `scopeApprovalExplicit` and the exact named scope/
+exclusions are recorded in machine evidence. The earlier deliberately
+missing-owner contrast still correctly yields Hold on an isolated copy.
+
+**Accept the S0 design scope only** after this exact evidence record is
+independently verified and normally merged to main, and read back the
+issue closure. Runtime, benchmarks, platform support, production
+collaboration and release remain unverified; no deployment, registry
+publication, security/performance/support claim or waiver of later
+mandatory product verification is authorized. The future S1–S9 gates
+remain separate. The actual required production collaboration profile
+cannot be waived by a narrower local/private scope or an optional
+provider comparator. This owner decision authorizes progressing to S1
+only after S0 is operationally accepted, not declaring S1 or a product
+complete.
