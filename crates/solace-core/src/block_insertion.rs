@@ -28,6 +28,9 @@ use crate::{
     },
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, RemovedSubtree, StoreError},
+    change_sets::{
+        MarkAdjustment, Supplement, TracePhase, actual_mark_region, splice_adjustments, trace_scope,
+    },
     mark_edits::{MarkEditAction, checked_mark, edit_mark},
     model::{
         Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
@@ -145,10 +148,14 @@ impl StructuralStage {
             let property_bytes = base.bound_schema().validate_known_block(block)?;
             totals = totals.with_record(block.text().map_or(0, str::len), property_bytes)?;
         }
-        let store = BlockStore::from_validated_order(
-            model.root_child_ids().to_vec(),
-            model.blocks().to_vec(),
-        )?;
+        let (roots, blocks) = trace_scope(TracePhase::Stage, || {
+            let roots = model.root_child_ids().to_vec();
+            let blocks = model.blocks().to_vec();
+            #[cfg(test)]
+            crate::change_sets::fixture_trace::stage_model_copied(roots.len());
+            (roots, blocks)
+        });
+        let store = BlockStore::from_validated_order(roots, blocks)?;
         Ok(Self {
             base,
             store,
@@ -353,6 +360,20 @@ impl StructuralStage {
         new_id: BlockId,
         second_type: BlockType,
     ) -> Result<SplitOutcome, SplitError> {
+        self.split_text_block_observed(target, split_byte, new_id, second_type, |_, _, _| Ok(()))
+            .map(|(outcome, _)| outcome)
+    }
+
+    /// Collect only the actual localized checked split witness before either
+    /// candidate is moved into the store; discard it if the operation fails.
+    pub(crate) fn split_text_block_observed<T>(
+        &mut self,
+        target: &BlockId,
+        split_byte: i64,
+        new_id: BlockId,
+        second_type: BlockType,
+        witness: impl FnOnce(&crate::rich_text::RichText, &Block, &Block) -> Result<T, SplitError>,
+    ) -> Result<(SplitOutcome, T), SplitError> {
         if self.is_retired_id(target) {
             return Err(SplitError::DeletedBlock);
         }
@@ -420,10 +441,11 @@ impl StructuralStage {
             second_index,
             canonical,
         );
+        let supplement = witness(original, &first, &second)?;
         self.store
             .replace_leaf_and_insert_sibling(target, parent, second_index, first, second)?;
         self.totals = totals;
-        Ok(outcome)
+        Ok((outcome, supplement))
     }
 
     /// Move one existing live subtree within this exact schema-bound stage.
@@ -667,7 +689,7 @@ impl StructuralStage {
         start_byte: i64,
         end_byte: i64,
         replacement: &str,
-    ) -> Result<bool, StageFailure> {
+    ) -> Result<Option<Supplement>, StageFailure> {
         let original = self.edit_target(id)?;
         let rich = original.rich_text().ok_or(TextEditError::NonTextTarget)?;
         let old_len = rich.text().len();
@@ -688,11 +710,14 @@ impl StructuralStage {
             },
         )?;
         if &candidate == rich {
-            return Ok(false);
+            return Ok(None);
         }
+        let start = usize::try_from(start_byte).map_err(|_| StageFailure::inconsistent())?;
+        let end = usize::try_from(end_byte).map_err(|_| StageFailure::inconsistent())?;
+        let adjustments = splice_adjustments(rich, &candidate, start..end, replacement)?;
         let replacement = original.with_rich_text_candidate(candidate)?;
         self.replace_checked_leaf(id, replacement)?;
-        Ok(true)
+        Ok(Some(Supplement::Text(adjustments)))
     }
 
     pub(crate) fn stage_edit_mark(
@@ -702,17 +727,20 @@ impl StructuralStage {
         end_byte: i64,
         discriminator: &str,
         action: MarkEditAction,
-    ) -> Result<bool, StageFailure> {
+    ) -> Result<Option<Supplement>, StageFailure> {
         let kind = checked_mark(discriminator)?;
         let original = self.edit_target(id)?;
         let rich = original.rich_text().ok_or(TextEditError::NonTextTarget)?;
         let candidate = edit_mark(rich, start_byte, end_byte, kind, action)?;
         if &candidate == rich {
-            return Ok(false);
+            return Ok(None);
         }
+        let start = usize::try_from(start_byte).map_err(|_| StageFailure::inconsistent())?;
+        let end = usize::try_from(end_byte).map_err(|_| StageFailure::inconsistent())?;
+        let adjustment: MarkAdjustment = actual_mark_region(&candidate, start..end)?;
         let replacement = original.with_rich_text_candidate(candidate)?;
         self.replace_checked_leaf(id, replacement)?;
-        Ok(true)
+        Ok(Some(Supplement::Mark(adjustment)))
     }
 
     /// Actual validated changed property entries from the resulting known

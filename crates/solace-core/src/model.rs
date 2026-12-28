@@ -128,10 +128,23 @@ enum BlockData {
 
 /// A complete typed block record. A record is not a live document until all
 /// records and ordered parent references are admitted together.
-#[derive(Clone)]
+#[cfg_attr(not(test), derive(Clone))]
 pub struct Block {
     id: BlockId,
     data: BlockData,
+}
+
+// Test-only exact clone observation includes every actual Block clone in the
+// current thread/transaction, categorized by its real stage/emitter seam.
+#[cfg(test)]
+impl Clone for Block {
+    fn clone(&self) -> Self {
+        crate::change_sets::fixture_trace::block_cloned(self);
+        Self {
+            id: self.id.clone(),
+            data: self.data.clone(),
+        }
+    }
 }
 
 impl Block {

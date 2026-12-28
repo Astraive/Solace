@@ -71,7 +71,12 @@ fn exact_charge(session: &TransactionSession, inserted_bytes: usize) -> usize {
         + 8
         + 4;
     let effect = 1 + 8 + 3 * 8 + (4 + "P0".len()) + 16 + (4 + inserted_bytes);
-    context + effect
+    // CORE022 logical representation v2 adds one per-effect supplement
+    // discriminator, empty splice-adjustment list count, root flag,
+    // ordered affected count and actual retained P0 identity bytes.
+    let compact_supplement = 1 + 4;
+    let compact_summary = 1 + 4 + (4 + "P0".len());
+    context + effect + compact_supplement + compact_summary
 }
 fn same_receipt_ids(a: &[Arc<CommittedTransition>], b: &[Arc<CommittedTransition>]) -> bool {
     a.len() == b.len() && a.iter().zip(b).all(|(x, y)| Arc::ptr_eq(x, y))
@@ -124,6 +129,14 @@ fn exact_aggregate_byte_cap_then_eviction_and_sticky_gap() {
     let next = commit(&mut s, replace(text_len, "i".into()));
     let charge = overhead + 1;
     assert_eq!(next.handoff_charge(), Some(charge));
+    let direct = next.change_set().expect("ordinary direct compact result");
+    let records: Vec<_> = direct.records().collect();
+    assert!(
+        matches!(records.as_slice(), [solace_core::change_sets::ChangeRecord::TextSplice {
+        id: block, inserted_text: "i", mark_adjustments, ..
+    }] if *block == &id("P0") && mark_adjustments.is_empty())
+    );
+    assert_eq!(direct.affected_block_ids(), &[id("P0")]);
     assert_eq!(
         s.history_handoffs().evicted_through(),
         Some(events[0].revision())
