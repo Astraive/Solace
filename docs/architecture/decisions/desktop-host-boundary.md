@@ -160,8 +160,11 @@ object/authorized scope at use time, not a frontend-provided pathname
 or string-prefix assertion. Refuse if the object/permission or its
 resolved scope cannot be safely established, or if a user cancels,
 changes selection, closes the session or completes the operation.
-A later import/export obtains a new explicit grant. Do not persist
-selection-derived filesystem/asset scope, accept arbitrary file URLs
+A later import/export obtains a new explicit grant. A selected-file
+read grant does not grant a workspace destination or cross-profile
+write; the host independently authorizes the intended import scope
+and its own local storage authority. Do not persist selection-derived
+filesystem/asset scope, accept arbitrary file URLs
 as access authority or grant a directory when a single file is
 sufficient. Raw paths, filesystem and shell APIs do not become editor
 APIs. Use exact bounded source/export size and CODEC validation;
@@ -208,8 +211,8 @@ provider or live deployment.
 
 Use the synthetic, versioned
 [desktop target-capability matrix](../../../tests/fixtures/desktop/target-capability-matrix.json),
-`desktop-target-capability-matrix@1`, 21642 bytes, SHA-256
-`d366c3fa74f50f8c9328df71c23128cd60ce50565c79c1d64fa80870e2334527`.
+`desktop-target-capability-matrix@1`, 22237 bytes, SHA-256
+`9b358cab5c82c166ebe5cd7f50c690d4bea5cb257b1d2f76a931f430931c25f1`.
 It records three candidate targets, eight capability categories,
 eleven WORK-001 journey steps and nine negative controls, all
 **Not run** for actual product execution. This JSON is a review
@@ -229,7 +232,7 @@ authority profile, packaged target identity and actual observations.
 | Insert nested content, bold selection, disable chrome and type | Existing host-owned session and public editor operations; exact WORK-001 nested/formatted/edited snapshot and revision effects, working/unsaved until host save. No extra filesystem permission or second engine on typing/chrome change. |
 | Save and restart | Explicit qualified native SQLite commit of complete closure and expected generation/fence; Working → Locally saved only after barrier; restart verifies exact edited pointer/digest/closure and fresh compatible session, not old handle/history. |
 | Export | User-selected single destination write grant only; after complete authorized write, exact edited portable bytes; no implicit overwrite or backup claim. |
-| Re-import | User-selected single source read grant only; validate bytes/schema, explicit independent page/copy and new session, original content and page untouched. |
+| Re-import | User-selected single source read grant only; validate bytes/schema, authorize independent isolated fixture scope `workspace-import` with its own app-private local SQLite authority and writer fence, then explicitly open page-copy/session-c. Original `workspace-local` page-source and authority/pointer remain untouched; no implicit overwrite or cross-scope permission. |
 
 For the negative design walk, substitute unrestricted file/shell
 permission or remote/wildcard capability in a copy of the reviewed

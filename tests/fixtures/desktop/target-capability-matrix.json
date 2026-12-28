@@ -144,7 +144,7 @@
         "implicit overwrite by portable ID"
       ],
       "id": "picker-import-once",
-      "limit": "direct trusted picker result, verify actual authorized target object/scope; portable bounds and current host authorization, no grant-to-core transfer",
+      "limit": "direct trusted picker result, verify actual authorized target object/scope; portable bounds and current host authorization, no grant-to-core transfer; the read grant does not authorize a destination store or cross-profile write. Independently authorize the separate import scope and its own local authority.",
       "mode": "localOnly",
       "operationFamilies": [
         "select import file",
@@ -232,6 +232,10 @@
       "fixtureRevision": 1,
       "note": "Refer exact logical snapshots/checkpoints, no duplicate bytes; WORK fixture is browser-first and does not qualify desktop.",
       "path": "tests/fixtures/workspace/local-journey.json",
+      "scopeIdentities": {
+        "independentImportScope": "workspace-import",
+        "sourceLocalScope": "workspace-local"
+      },
       "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a",
       "sizeBytes": 20785,
       "snapshotReferences": {
@@ -372,14 +376,14 @@
       "workStepId": "export"
     },
     {
-      "authorityIdentity": "desktop profile and actual target (unassigned), not browser IndexedDB receipt",
+      "authorityIdentity": "desktop independently authorized workspace-import target scope and separate local authority/profile/fence; not the original workspace-local authority and not a browser IndexedDB receipt",
       "capabilityIds": [
         "picker-import-once",
         "editor-local",
         "native-local-store"
       ],
       "executionStatus": "Not run",
-      "expected": "Read consented exported bytes, validate before fresh authorized independent page/copy/session; original unchanged, no implicit overwrite by portable ID.",
+      "expected": "Read consented exported bytes; validate before fresh authorized page-copy/session-c in independent isolated fixture scope workspace-import, with a separate app-private local SQLite authority and valid writer fence. Original workspace-local page-source and its authority/pointer remain unchanged; no implicit overwrite or shared scope permission.",
       "workStepId": "reimport"
     }
   ],
