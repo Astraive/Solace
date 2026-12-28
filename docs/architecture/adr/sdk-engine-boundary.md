@@ -139,6 +139,11 @@ emitting partial data or undoing the commit. If handoff fails, obtain
 authoritative snapshot on usable instance; an unusable instance requires
 recovery from independently known state, not guessed reopen/retry.
 
+The SDK must recheck the applicable host-provided authorization and
+cancellation state at dequeue before an actual dispatch; if revoked or
+unavailable, refuse rather than silently send the queued request. The
+SDK does not implement domain permission policy.
+
 The host must not directly mutate the binding outside the SDK-owned
 session. Future sync/history/extension actions enter reviewed command
 and capability paths. Portable opaque-sidecar policy is an admission and
@@ -267,7 +272,7 @@ later independent evidence.
 
 Continue independently from r8 before disposal. Healthy session moves
 P2 from root index 1 to root index 0 (after detach), receiving r9. Root
-is now [P2,P1]; P2 still `next` and P1 still contains the appended `!`.
+is now [P2,P1]; P2 still `next` and P1 still contains the inserted `!`.
 A second presenter remains at r7 and missed both changes; its old UI's
 first row was P1 with old caret byte 15.
 
