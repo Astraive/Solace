@@ -103,10 +103,19 @@ pub fn edit_mark_by_discriminator(
     discriminator: &str,
     action: MarkEditAction,
 ) -> Result<RichText, MarkEditError> {
-    let mark = match discriminator {
-        "bold" => Mark::Bold,
-        "emphasis" => Mark::Emphasis,
-        _ => return Err(MarkEditError::UnknownMark),
-    };
-    edit_mark(original, start_byte, end_byte, mark, action)
+    edit_mark(
+        original,
+        start_byte,
+        end_byte,
+        checked_mark(discriminator)?,
+        action,
+    )
+}
+
+pub(crate) fn checked_mark(discriminator: &str) -> Result<Mark, MarkEditError> {
+    match discriminator {
+        "bold" => Ok(Mark::Bold),
+        "emphasis" => Ok(Mark::Emphasis),
+        _ => Err(MarkEditError::UnknownMark),
+    }
 }

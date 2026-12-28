@@ -6,8 +6,8 @@
 
 use crate::{
     block_schema::{
-        DocumentAdmissionError, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot, SchemaError,
-        construct_block, known_block_properties,
+        BoundSchema, DocumentAdmissionError, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot,
+        SchemaError, account_block_property_entries, construct_block, known_block_properties,
     },
     block_store::LookupError,
     model::{Block, BlockId, ModelError},
@@ -128,7 +128,28 @@ pub fn stage_property_edit<'a>(
         .model()
         .lookup(id)
         .map_err(PropertyEditError::Lookup)?;
-    let schema = source.bound_schema();
+    let candidate = checked_property_candidate(source.bound_schema(), original, patch)?;
+    Ok(StagedPropertyEdit {
+        source,
+        original,
+        replacement: candidate.replacement,
+        changed_keys: candidate.changed_keys,
+    })
+}
+
+pub(crate) struct PropertyCandidate {
+    pub(crate) replacement: Option<Block>,
+    pub(crate) changed_keys: Vec<String>,
+}
+
+/// Internal staged-state property admission. The bound-rule owner and
+/// current indexed typed block are supplied by the private transaction stage,
+/// not by an untrusted caller or alternate registry.
+pub(crate) fn checked_property_candidate(
+    schema: &BoundSchema,
+    original: &Block,
+    patch: Vec<PropertyChange>,
+) -> Result<PropertyCandidate, PropertyEditError> {
     let old_charge = schema.validate_known_block(original)?;
 
     // Keep duplicate detection separate from candidate editing, including
@@ -140,31 +161,55 @@ pub fn stage_property_edit<'a>(
         }
     }
 
-    let (block_type, mut properties) = known_block_properties(original)?;
-    let mut changed_keys = Vec::new();
+    let (block_type, previous) = known_block_properties(original)?;
+    for entry in &patch {
+        if let PropertyChange::Unset { key } = entry
+            && !previous.iter().any(|(name, _)| name == key)
+        {
+            return Err(SchemaError::InvalidProperty.into());
+        }
+    }
+    // Account the exact complete prospective record without moving or
+    // cloning any supplied values/unknown keys. Existing property order is
+    // retained; new entries follow the submitted order. The current known
+    // typed model has at most one prior field.
+    let retained = previous.iter().filter_map(|(name, value)| {
+        match patch.iter().find(|entry| entry.key() == name) {
+            Some(PropertyChange::Set { key, value }) => Some((key.as_str(), value)),
+            Some(PropertyChange::Unset { .. }) => None,
+            None => Some((name.as_str(), value)),
+        }
+    });
+    let additional = patch.iter().filter_map(|entry| match entry {
+        PropertyChange::Set { key, value } if !previous.iter().any(|(name, _)| name == key) => {
+            Some((key.as_str(), value))
+        }
+        _ => None,
+    });
+    account_block_property_entries(retained.chain(additional))?;
+
+    // Only after the full projected record was bounded, consume supplied
+    // values into prospective slots. No repeated scans of a growing
+    // unknown-field list and no eager changed-key copies.
+    let mut slots: Vec<_> = previous.iter().cloned().map(Some).collect();
     for entry in patch {
+        let index = previous.iter().position(|(name, _)| name == entry.key());
         match entry {
             PropertyChange::Set { key, value } => {
-                if let Some((_, current)) = properties.iter_mut().find(|(name, _)| name == &key) {
-                    if *current != value {
-                        *current = value;
-                        changed_keys.push(key);
-                    }
+                let pair = Some((key, value));
+                if let Some(index) = index {
+                    slots[index] = pair;
                 } else {
-                    changed_keys.push(key.clone());
-                    properties.push((key, value));
+                    slots.push(pair);
                 }
             }
-            PropertyChange::Unset { key } => {
-                let index = properties
-                    .iter()
-                    .position(|(name, _)| name == &key)
-                    .ok_or(SchemaError::InvalidProperty)?;
-                properties.remove(index);
-                changed_keys.push(key);
+            PropertyChange::Unset { .. } => {
+                let index = index.ok_or(SchemaError::InvalidProperty)?;
+                slots[index] = None;
             }
         }
     }
+    let properties: Vec<_> = slots.into_iter().flatten().collect();
 
     // Validation accounts decoded shape/quota before strict field matching.
     // The complete record prevents required removals or unknown sets from
@@ -178,6 +223,25 @@ pub fn stage_property_edit<'a>(
         // staging, not silently extend this fixed-size implementation.
         return Err(SchemaError::InvalidProperty.into());
     }
+
+    // The validated known record is now bounded and schema-compatible.
+    let mut changed_keys: Vec<_> = previous
+        .iter()
+        .filter(|(key, value)| {
+            properties
+                .iter()
+                .find(|(name, _)| name == key)
+                .map(|(_, candidate)| candidate)
+                != Some(value)
+        })
+        .map(|(key, _)| key.clone())
+        .collect();
+    changed_keys.extend(
+        properties
+            .iter()
+            .filter(|(key, _)| !previous.iter().any(|(name, _)| name == key))
+            .map(|(key, _)| key.clone()),
+    );
 
     let replacement = if changed_keys.is_empty() {
         None
@@ -196,9 +260,7 @@ pub fn stage_property_edit<'a>(
     };
 
     changed_keys.sort_unstable();
-    Ok(StagedPropertyEdit {
-        source,
-        original,
+    Ok(PropertyCandidate {
         replacement,
         changed_keys,
     })

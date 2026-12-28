@@ -18,7 +18,10 @@ pub mod property_edits;
 pub mod rich_text;
 pub mod text_edits;
 pub mod text_offsets;
+mod transaction_error;
+mod transaction_handoff;
 pub mod transaction_input;
+pub mod transactions;
 mod tree_validation;
 
 /// An opaque in-memory revision for one document lineage.

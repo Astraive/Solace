@@ -773,6 +773,34 @@ impl BlockStore {
         Ok(slot)
     }
 
+    /// Replace exactly one existing live text leaf in its current slot.
+    /// The private stage validates schema and projected totals first. No
+    /// parent link, child list, index key, or other record is modified.
+    pub(crate) fn replace_live_leaf(
+        &mut self,
+        id: &BlockId,
+        replacement: Block,
+    ) -> Result<(), StoreError> {
+        let slot = self.live_entry(id).map_err(StoreError::Lookup)?.slot;
+        let original = self.blocks.get(slot).ok_or(StoreError::InconsistentIndex)?;
+        if replacement.id() != id
+            || replacement.block_type() != original.block_type()
+            || original.block_type() == BlockType::Group
+            || !original.child_ids().is_empty()
+            || !replacement.child_ids().is_empty()
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        self.blocks[slot] = replacement;
+        Ok(())
+    }
+
+    /// Consume a private stage's records without cloning text or marks.
+    /// Final canonical model admission validates the complete returned tree.
+    pub(crate) fn into_stage_records(self) -> (Vec<BlockId>, Vec<Block>) {
+        (self.root_child_ids, self.blocks)
+    }
+
     /// Build the persistent index for an already validated complete tree in
     /// semantic preorder. This is private to model admission: no detached
     /// records or arbitrary unreviewed row order can enter a live snapshot.

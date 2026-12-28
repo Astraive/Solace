@@ -23,15 +23,19 @@ use crate::{
     block_join::{JoinError, JoinFacts, JoinOutcome, checked_join_len, join_rich_text},
     block_moves::{MoveError, MoveReceipt, MoveTarget},
     block_schema::{
-        PropertyLimit, SchemaBlockInput, SchemaBoundSnapshot, SchemaError, construct_block,
-        known_block_properties,
+        PropertyLimit, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot, SchemaError,
+        construct_block, known_block_properties,
     },
     block_split::{CheckedSplit, SplitError, SplitOutcome, split_known_block},
     block_store::{BlockStore, LookupError, Parent, RemovedSubtree, StoreError},
+    mark_edits::{MarkEditAction, checked_mark, edit_mark},
     model::{
         Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
         ModelError,
     },
+    property_edits::{PropertyChange, checked_property_candidate},
+    text_edits::{TextEditError, replace_rich_text_preflight},
+    transaction_error::StageFailure,
     tree_validation::{MAX_BLOCK_COUNT, MAX_TREE_DEPTH},
 };
 use std::{collections::HashSet, sync::Arc};
@@ -115,6 +119,9 @@ pub struct StructuralStage {
     // or historical tombstone table. Ordinary insertion cannot recycle one
     // of these into a different logical block in the same stage.
     retired_ids: HashSet<BlockId>,
+    // Transaction-created drafts share their engine lineage membership
+    // read-only; standalone structural stages start with an empty set.
+    prior_retired_ids: Arc<HashSet<BlockId>>,
 }
 
 impl StructuralStage {
@@ -122,9 +129,19 @@ impl StructuralStage {
     /// Copy records once into the draft owned by this stage. This is not a
     /// promise of a final copy-on-write transaction strategy.
     pub fn from_snapshot(base: Arc<SchemaBoundSnapshot>) -> Result<Self, InsertionError> {
+        Self::from_snapshot_with_retired(base, Arc::new(HashSet::new()))
+    }
+
+    pub(crate) fn from_snapshot_with_retired(
+        base: Arc<SchemaBoundSnapshot>,
+        prior_retired_ids: Arc<HashSet<BlockId>>,
+    ) -> Result<Self, InsertionError> {
         let model = base.model();
         let mut totals = Totals::default();
         for block in model.blocks() {
+            if prior_retired_ids.contains(block.id()) {
+                return Err(StoreError::InconsistentIndex.into());
+            }
             let property_bytes = base.bound_schema().validate_known_block(block)?;
             totals = totals.with_record(block.text().map_or(0, str::len), property_bytes)?;
         }
@@ -137,6 +154,7 @@ impl StructuralStage {
             store,
             totals,
             retired_ids: HashSet::new(),
+            prior_retired_ids,
         })
     }
 
@@ -208,10 +226,11 @@ impl StructuralStage {
         }
     }
 
-    /// True only for an ID removed in this same stage. Historic lineage
-    /// identity/restore authority remains outside this draft.
+    /// Same-draft retirement plus exact committed local lineage membership
+    /// when this stage is created by transaction authority. Intentional
+    /// history restoration remains outside ordinary edits.
     pub(crate) fn is_retired_id(&self, id: &BlockId) -> bool {
-        self.retired_ids.contains(id)
+        self.retired_ids.contains(id) || self.prior_retired_ids.contains(id)
     }
 
     /// Shared ordinary fresh-ID preflight for staged insertion and later
@@ -596,5 +615,185 @@ impl StructuralStage {
             prior_survivor,
             DeletionReceipt::from_removed(document_id, revision, removed),
         ))
+    }
+}
+
+// Restricted methods for the transaction owner. None expose a mutable live
+// store or allow an operation to publish a revision independently.
+impl StructuralStage {
+    fn edit_target(&self, id: &BlockId) -> Result<&Block, StageFailure> {
+        if self.is_retired_id(id) {
+            return Err(StageFailure::target("deleted-block"));
+        }
+        Ok(self.store.lookup(id)?)
+    }
+
+    fn replace_checked_leaf(&mut self, id: &BlockId, candidate: Block) -> Result<(), StageFailure> {
+        let original = self.edit_target(id)?;
+        let schema = self.base.bound_schema();
+        let old_property = schema.validate_known_block(original)?;
+        let new_property = schema.validate_known_block(&candidate)?;
+        let old_text = original.text().map_or(0, str::len);
+        let new_text = candidate.text().map_or(0, str::len);
+        if new_text > MAX_BLOCK_TEXT_BYTES {
+            return Err(ModelError::BlockTextBytesExceeded.into());
+        }
+        let text_bytes = self
+            .totals
+            .text_bytes
+            .checked_sub(old_text)
+            .ok_or_else(StageFailure::inconsistent)?
+            .checked_add(new_text)
+            .filter(|&n| n <= MAX_DOCUMENT_TEXT_BYTES)
+            .ok_or(ModelError::DocumentTextBytesExceeded)?;
+        let prop_limit = PropertyLimit::DocumentPropertyBytes;
+        let property_bytes = self
+            .totals
+            .property_bytes
+            .checked_sub(old_property)
+            .ok_or_else(StageFailure::inconsistent)?
+            .checked_add(new_property)
+            .filter(|&n| n <= prop_limit.maximum())
+            .ok_or(SchemaError::LimitExceeded(prop_limit))?;
+        self.store.replace_live_leaf(id, candidate)?;
+        self.totals.text_bytes = text_bytes;
+        self.totals.property_bytes = property_bytes;
+        Ok(())
+    }
+
+    pub(crate) fn stage_replace_text(
+        &mut self,
+        id: &BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        replacement: &str,
+    ) -> Result<bool, StageFailure> {
+        let original = self.edit_target(id)?;
+        let rich = original.rich_text().ok_or(TextEditError::NonTextTarget)?;
+        let old_len = rich.text().len();
+        let current_total = self.totals.text_bytes;
+        let candidate = replace_rich_text_preflight::<StageFailure>(
+            rich,
+            start_byte,
+            end_byte,
+            replacement,
+            |projected| {
+                current_total
+                    .checked_sub(old_len)
+                    .ok_or_else(StageFailure::inconsistent)?
+                    .checked_add(projected)
+                    .filter(|&n| n <= MAX_DOCUMENT_TEXT_BYTES)
+                    .ok_or(ModelError::DocumentTextBytesExceeded)?;
+                Ok(())
+            },
+        )?;
+        if &candidate == rich {
+            return Ok(false);
+        }
+        let replacement = original.with_rich_text_candidate(candidate)?;
+        self.replace_checked_leaf(id, replacement)?;
+        Ok(true)
+    }
+
+    pub(crate) fn stage_edit_mark(
+        &mut self,
+        id: &BlockId,
+        start_byte: i64,
+        end_byte: i64,
+        discriminator: &str,
+        action: MarkEditAction,
+    ) -> Result<bool, StageFailure> {
+        let kind = checked_mark(discriminator)?;
+        let original = self.edit_target(id)?;
+        let rich = original.rich_text().ok_or(TextEditError::NonTextTarget)?;
+        let candidate = edit_mark(rich, start_byte, end_byte, kind, action)?;
+        if &candidate == rich {
+            return Ok(false);
+        }
+        let replacement = original.with_rich_text_candidate(candidate)?;
+        self.replace_checked_leaf(id, replacement)?;
+        Ok(true)
+    }
+
+    /// Actual validated changed property entries from the resulting known
+    /// typed record, not a copy of unvalidated caller input. Current live
+    /// schema has only a required heading level, so no accepted removal.
+    pub(crate) fn stage_property_patch(
+        &mut self,
+        id: &BlockId,
+        patch: Vec<PropertyChange>,
+    ) -> Result<Vec<(String, PropertyValue)>, StageFailure> {
+        let original = self.edit_target(id)?;
+        let checked = checked_property_candidate(self.base.bound_schema(), original, patch)?;
+        let Some(replacement) = checked.replacement else {
+            return Ok(vec![]);
+        };
+        let (_, properties) = known_block_properties(&replacement)?;
+        let mut changes = Vec::with_capacity(checked.changed_keys.len());
+        for key in checked.changed_keys {
+            let value = properties
+                .iter()
+                .find(|(name, _)| name == &key)
+                .map(|(_, value)| value.clone())
+                .ok_or_else(StageFailure::inconsistent)?;
+            changes.push((key, value));
+        }
+        self.replace_checked_leaf(id, replacement)?;
+        Ok(changes)
+    }
+
+    /// Exact final semantic comparison after every op passed, including
+    /// cancellations. One ordered walk per transaction, not per operation.
+    pub(crate) fn semantically_unchanged(&self) -> Result<bool, StageFailure> {
+        if self.root_child_ids() != self.base.root_child_ids()
+            || self.live_block_count() != self.base.blocks().len()
+        {
+            return Ok(false);
+        }
+        let staged = self.store.ordered_walk()?;
+        let prior = self.base.blocks();
+        Ok(staged.len() == prior.len()
+            && staged.into_iter().zip(prior).all(|(a, b)| {
+                a.id() == b.id()
+                    && a.block_type() == b.block_type()
+                    && a.properties() == b.properties()
+                    && a.child_ids() == b.child_ids()
+                    && a.rich_text() == b.rich_text()
+            }))
+    }
+
+    /// Consume private staged records into one canonical bound snapshot.
+    /// Check independent final totals against incremental stage bookkeeping.
+    /// An unexpected mismatch is not a caller-facing validation reason.
+    pub(crate) fn finish_transaction(
+        self,
+        revision: Revision,
+    ) -> Result<(Arc<SchemaBoundSnapshot>, HashSet<BlockId>), StageFailure> {
+        let Self {
+            base,
+            store,
+            totals,
+            retired_ids,
+            prior_retired_ids: _,
+        } = self;
+        let (roots, blocks) = store.into_stage_records();
+        let (snapshot, property_bytes) = base
+            .bound_schema()
+            .admit_staged_model(base.model().document_id().clone(), revision, roots, blocks)
+            .map_err(|_| StageFailure::inconsistent())?;
+        let text_bytes = snapshot
+            .blocks()
+            .iter()
+            .try_fold(0usize, |total, block| {
+                total.checked_add(block.text().map_or(0, str::len))
+            })
+            .ok_or_else(StageFailure::inconsistent)?;
+        if snapshot.blocks().len() != totals.live_blocks
+            || text_bytes != totals.text_bytes
+            || property_bytes != totals.property_bytes
+        {
+            return Err(StageFailure::inconsistent());
+        }
+        Ok((snapshot, retired_ids))
     }
 }

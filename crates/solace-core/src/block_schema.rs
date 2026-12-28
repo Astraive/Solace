@@ -365,12 +365,8 @@ impl BoundSchema {
         block_type: &str,
         properties: &'a PropertyRecord,
     ) -> Result<ValidatedProperties<'a>, SchemaError> {
-        let mut bytes = 0;
-        account_supplied_properties(
-            properties
-                .iter()
-                .map(|(key, value)| (key.as_str(), Some(value))),
-            |amount| charge_block(&mut bytes, amount),
+        let bytes = account_block_property_entries(
+            properties.iter().map(|(key, value)| (key.as_str(), value)),
         )?;
         let index = self
             .definition
@@ -413,6 +409,36 @@ impl BoundSchema {
         Ok(self
             .validate_properties(block_type, &properties)?
             .accounted_bytes())
+    }
+
+    /// Final admission for a consumed, private staged model under these
+    /// exact retained rules. No schema rebind or externally writable snapshot.
+    /// Return the independently recomputed property charge with the new view
+    /// so the transaction can verify its incremental accounting.
+    pub(crate) fn admit_staged_model(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        roots: Vec<BlockId>,
+        blocks: Vec<Block>,
+    ) -> Result<(Arc<SchemaBoundSnapshot>, usize), DocumentAdmissionError> {
+        let mut property_bytes = 0;
+        for block in &blocks {
+            add_charge(
+                &mut property_bytes,
+                self.validate_known_block(block)?,
+                PropertyLimit::DocumentPropertyBytes,
+            )?;
+        }
+        let document = Document::try_new(document_id, revision, roots, blocks)
+            .map_err(DocumentAdmissionError::Model)?;
+        Ok((
+            Arc::new(SchemaBoundSnapshot {
+                schema: self.clone(),
+                model: document.snapshot(),
+            }),
+            property_bytes,
+        ))
     }
 
     /// Atomic admission into CORE-006's current typed model. Only exact
@@ -498,6 +524,19 @@ fn check_depth(depth: usize) -> Result<(), SchemaError> {
         Ok(())
     }
 }
+/// Bound a complete prospective record using borrowed exact values before
+/// materializing a property candidate or cloning any changed names.
+pub(crate) fn account_block_property_entries<'a>(
+    entries: impl IntoIterator<Item = (&'a str, &'a PropertyValue)>,
+) -> Result<usize, SchemaError> {
+    let mut bytes = 0;
+    account_supplied_properties(
+        entries.into_iter().map(|(key, value)| (key, Some(value))),
+        |amount| charge_block(&mut bytes, amount),
+    )?;
+    Ok(bytes)
+}
+
 /// Shared logical property accounting traversal. Charge each record/key/value
 /// without cloning caller values. A partial supplied patch can name an explicit
 /// unset using None (key charge only, not a synthetic null value); decoded
