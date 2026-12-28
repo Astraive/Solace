@@ -13,6 +13,8 @@ Use a documented export representation independent of Rust memory layout, which 
 
 ## Edits and history
 
+The [local history contract](contracts/history-contract.md) defines history grouping, retention, redo and selection restoration separately from atomic transactions.
+
 1. The host resolves user intent into an explicit command or bounded operation batch against a document revision.
 2. The engine validates target IDs, positions, sizes, schema and transaction invariants. Reject stale revisions or define an explicit rebase step; never silently apply to a different target.
 3. Apply a successful edit atomically. Rejection leaves the document, revision, and history unchanged.
