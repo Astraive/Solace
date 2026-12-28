@@ -126,3 +126,60 @@ OS/architecture, exact Bun revision, clean checkout and lock digest,
 commands and exit statuses, and separately any runtime or target
 that was not run. The separate locked CI and target qualification lanes
 must use matching reviewed toolchain identities before asserting support.
+
+
+## Workspace dependency direction
+
+After the Cargo and Bun baselines exist, check the actual declared
+workspace graph using the
+[boundary checker](../../scripts/check-workspace-boundaries.py) and the
+[reviewed FND-001 ownership policy](../architecture/decisions/workspace-boundaries.md).
+Use the pinned Cargo executable and Python 3.10+; the checker invokes
+locked offline Cargo metadata, reads the root Bun manifest and actual
+`packages/*` / `apps/*` package manifests, then prints a JSON receipt.
+It does not create members, install dependencies, alter lockfiles or fix
+violations.
+
+```sh
+python3 scripts/check-workspace-boundaries.py
+python3 tests/workspace/test-workspace-boundaries.py
+```
+
+Review `presentMembers`, `plannedOmissions`, `edges`, `violations`,
+manifest digests and rule/policy identity separately. A successful empty
+internal edge set or omitted planned member is not support for that
+component. An unavailable or invalid inventory fails rather than
+reporting incomplete omissions as a complete graph. Root maintainer
+tooling is separate from planned product members; a README-only planning
+directory is not a member.
+
+The checker enforces declared internal production edges including
+optional, peer, build and conditional declarations; resolves actual
+local member names/paths and aliases rather than assuming a registry
+namespace; rejects ambiguous nonlocal references to an actual member.
+Test-only dependencies cannot create cycles or reverse the reviewed
+member direction; the explicit test-kit allowance is development-only
+for TypeScript tests/harnesses. A new unreviewed internal test-only edge
+requires a reviewed rule revision, not a hidden production import.
+Cross-language host artifact edges are reviewed separately from source
+dependencies. The optional MCP member has no internal production imports.
+The policy's member, artifact and optional-edge markers must agree with
+the checker, so an amended architecture table requires an explicit rule
+review.
+
+Use an individual case from the
+[synthetic graph fixtures](../../tests/workspace/boundary-fixtures.json)
+for a named negative control. For example, the following must exit
+nonzero and name the prohibited source and target:
+
+```sh
+python3 scripts/check-workspace-boundaries.py --fixture sdk-to-workspace
+```
+
+The test suite also checks actual disposable Cargo metadata and package
+manifests for hidden renamed/target-specific and alias/dependency-group
+edges. These are manifest-graph checks, not source-import, artifact,
+package licensing, external dependency, dynamic module, browser,
+deployment or runtime qualification. Verify actual source imports,
+transitive runtime bundles, emitted artifacts and target behavior in
+the owning implementation/release checks.
