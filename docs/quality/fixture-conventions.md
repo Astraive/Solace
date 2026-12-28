@@ -30,6 +30,11 @@ capture sample results as expectations after the run.
 
 ## Admission sequence
 
+Apply the [provenance and public-evidence policy](fixture-provenance.md) before
+placing inputs or results in a public registry, repository, CI output, or
+review thread. Admission to an approved private run does not allow public
+redistribution.
+
 1. Match the fixture to the criterion, verify explicit permission for this use,
    and compare every required input's bytes to its pinned size and digest.
    Missing, mismatched, unverifiable, or disallowed inputs cannot support
