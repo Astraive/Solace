@@ -12,9 +12,74 @@ Use this guide before reporting a result for Solace. The [product vision](../pro
 
 - Run `git status --short`, `git diff --check`, and `git diff --cached --check`. Compare the changed paths with the declared scope. Verify case-sensitive links and code examples against the delivered tree.
 - Run the repository's checks for the affected files. The [hook guide](../../.githooks/README.md) documents optional local installation and how to run the checks manually. Do not change global Git configuration.
-- Once the Bun workspace exists, use its documented frozen-lockfile installation and scripts. See the [monorepo plan](../architecture/monorepo-layout.md#bun-first-tooling).
+- Use the [Bun workspace preflight](#bun-workspace-preflight) for the frozen install and actual root tooling check. See the [monorepo plan](../architecture/monorepo-layout.md#bun-first-tooling).
 - For product changes, list checks by layer: Rust, WASM, TypeScript, browser, actual mobile device, storage, and self-hosting as applicable. Name the tool and platform and classify each as passed, failed, not run, or inapplicable with a reason. Use the [toolchain and target inventory](toolchain-matrix.md) to record separate build-tool and actual runtime identities.
 - For performance work, supply the exact workload and identity required by the [benchmarking guide](benchmarking.md). Verify editing correctness before interpreting a speed result.
 - Keep the status of planned work explicit. A code review or a successful build does not prove a screen reader, mobile keyboard, offline restore, or deployed workspace works.
 
 A concise receipt should say **what was checked, where, at which revision, the observed result, and what remains unverified**. Use synthetic fixtures or sanitized logs for public evidence. Do not attach real user documents or exposed access details.
+
+## Bun workspace preflight
+
+For the root maintainer tooling, use the exact Bun version declared by
+`packageManager` in [package.json](../../package.json), currently Bun
+**1.5.0**. Obtain that version from the
+[official Bun release](https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0)
+for your actual maintainer platform; verify its release checksum and
+source before running it. Use the same version for install and checks;
+the root check rejects a mismatch. Git must be available on PATH. No
+global install or Git settings change is required.
+
+From a clean checkout at the repository root:
+
+```sh
+bun --version
+bun install --frozen-lockfile
+bun run check
+bun run test:bootstrap
+```
+
+The frozen install must retain the exact tracked root
+[bun.lock](../../bun.lock). Do not use npm, Yarn or pnpm to install this
+workspace, generate a parallel lockfile, or fix a frozen error by updating
+the lock silently. If an intentional reviewed dependency change requires
+a new lock, generate it using the pinned Bun, inspect the lock diff and
+resolved graph/integrity, then repeat the clean frozen install. The root
+package remains private; the `packages/*` and `apps/*` workspace patterns
+admit actual package manifests as their real uses land. The planned
+`packages/mcp/README.md` is a design locator only, with no package
+manifest or workspace membership. This bootstrap installs no placeholder
+editor, application, runtime package, or MCP dependency.
+
+The `check` command strictly type-checks and runs the actual
+[root workspace checker](../../scripts/check-bun-workspace.ts) using
+Bun's built-in checker and the locked, development-only `@types/bun`
+declarations. It verifies the active version and private workspace
+metadata, one nonempty regular root lock, no alternate root lock or
+nested/alternate Git-visible lockfile, then prints the actual SHA-256
+of that lock. It is read-only; notably the digest by itself is not
+evidence of a successful frozen install. The
+[bootstrap tests](../../tests/workspace/bun-bootstrap.test.ts) exercise
+positive and negative controls in disposable Git fixtures, including a
+valid additional local dependency causing a frozen-lockfile refusal
+without modifying the original lock. Process-based fixtures use a
+bounded test timeout because they invoke real Git/Bun subprocesses;
+a timeout is a failed test, not a lock-drift success. Check the actual
+command and failure, not merely its expected outcome.
+
+For the existing repository hook tests, Git and Python 3.10+ with a
+POSIX shell (Git Bash on Windows) must be available:
+
+```sh
+bun run check:hooks
+```
+
+This invokes the existing disposable hook fixture suite, not a runtime
+test or an opt-in/global Git configuration change. The root TypeScript
+configuration checks maintainer tooling only. Rust remains owned by
+Cargo; these Bun commands neither create nor qualify a Rust, emitted
+WASM, browser, desktop or mobile runtime. Record the actual maintainer
+OS/architecture, exact Bun revision, clean checkout and lock digest,
+commands and exit statuses, and separately any runtime or target
+that was not run. The separate locked CI and target qualification lanes
+must use matching reviewed toolchain identities before asserting support.
