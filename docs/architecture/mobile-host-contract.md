@@ -296,6 +296,6 @@ shared checked session and Rust binding, and passes physical-device
 receipts. A visually identical screenshot is not native IME,
 keyboard, accessibility, recovery or latency proof.
 
-Retain these reviewed boundaries and the target-specific planned
-receipts. No native adapter, editor UI, draft store or runtime checks
+Retain these reviewed boundaries and the
+[target-specific planned receipts](mobile-target-matrix.md). No native adapter, editor UI, draft store or runtime checks
 are implemented or approved by this document.
