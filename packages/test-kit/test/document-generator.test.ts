@@ -190,3 +190,149 @@ test("modified seed needs explicit new immutable revision; generator revision/pr
   assert.notEqual(listRecipe.fixtureId, makeFixtureRecipe("rich", 1000).fixtureId);
   assert.equal(listRecipe.generatorRevision, 2);
 });
+
+import {
+  createGeneratedWorkloadBank,
+  WorkloadBankError,
+  workloadRegistryPolicy,
+  virtualWorkloadPath,
+} from "../src/workload-fixture-source.ts";
+import {
+  FixtureRegistry,
+  FixtureAdmissionError,
+  withAdmittedFixture,
+  assertAppendOnlyRegistry,
+  type FixtureByteSource,
+} from "../src/fixture-registry.ts";
+import { canonicalSemanticBytes, sha256Hex } from "../src/document-generator.ts";
+import { createHash } from "node:crypto";
+
+function seedBank(): any {
+  return JSON.parse(readFileSync(new URL("../../../benchmarks/fixtures/workload-seeds.json", import.meta.url), "utf8"));
+}
+function admissionFailure(code: string): (error: unknown) => boolean {
+  return (error) => error instanceof FixtureAdmissionError && error.code === code;
+}
+
+test("versioned bank admits all nine virtual generated recipe records with exact registry/hash/stats; no large committed input", { timeout: 180_000 }, async () => {
+  const raw = seedBank();
+  assert.equal(raw.records.length, 9);
+  assert.equal(raw.generatedPathsAreVirtual, true);
+  assert.equal(raw.status, "versioned-workload-input-plan");
+  assert.equal(raw.actualBenchmarkStatus, "Not run");
+  assert.match(raw.sourceContractRevision, /^[0-9a-f]{40}$/);
+  assert.match(raw.generatorSourceRevision, /^[0-9a-f]{40}$/);
+  assert.notEqual(raw.generatorSourceRevision, raw.sourceContractRevision);
+  for (const fixture of raw.registryManifest.fixtures) {
+    assert.equal(fixture.provenance.generation.sourceRevision, raw.generatorSourceRevision);
+    assert.ok(fixture.provenance.source.includes(`generator source commit ${raw.generatorSourceRevision};`));
+    assert.ok(fixture.provenance.source.includes(`accepted contract snapshot ${raw.sourceContractRevision};`));
+  }
+  const originalPythonHash = createHash("sha256").update(readFileSync(new URL("../../../scripts/generate-s0-benchmark-inputs.py", import.meta.url))).digest("hex");
+  assert.equal(raw.s0OriginalPythonSourceSha256, originalPythonHash);
+  const actualSourceHash = createHash("sha256").update(readFileSync(new URL("../src/document-generator.ts", import.meta.url))).digest("hex");
+  assert.equal(raw.generatorSourceSha256, actualSourceHash);
+  const bank = await createGeneratedWorkloadBank(raw);
+  assert.equal(bank.registry.records().length, 9);
+  let runs = 0;
+  for (const record of bank.records) {
+    const { recipe } = record;
+    const received = await withAdmittedFixture(
+      bank.registry, { id: recipe.fixtureId, revision: recipe.fixtureRevision, target: "bun" }, bank.source,
+      (fixture) => {
+        runs++;
+        assert.equal(fixture.identity.id, recipe.fixtureId);
+        assert.equal(fixture.inputs.length, 1);
+        assert.equal(fixture.inputs[0]?.bytes.length, record.byteLength);
+        assert.equal(fixture.inputs[0]?.identity.sha256, record.sha256);
+        return fixture.identity.revision;
+      },
+    );
+    assert.equal(received, recipe.fixtureRevision);
+  }
+  assert.equal(runs, 9);
+  await assert.rejects(async () => bank.source.read("benchmarks/fixtures/generated/../outside.json", 0), admissionFailure("path-refused"));
+  await assert.rejects(async () => bank.source.read("benchmarks/fixtures/generated/missing.json", 0), admissionFailure("input-unavailable"));
+});
+
+test("versioned bank refuses stale recipe, duplicate mapping and digest/parameter disagreement before generating", { timeout: 180_000 }, async () => {
+  for (const alter of [
+    (d: any) => { d.sourceContractRevision = "f".repeat(40); },
+    (d: any) => { d.sourceContractRevision = d.generatorSourceRevision; },
+    (d: any) => { d.generatorSourceRevision = "f".repeat(40); },
+    (d: any) => { d.registryManifest.fixtures[0].provenance.generation.sourceRevision = d.sourceContractRevision; },
+    (d: any) => { d.registryManifest.fixtures[0].provenance.source = d.generatorSourceSha256; },
+    (d: any) => { d.records[0].recipe.seed++; },
+    (d: any) => { d.records[0].recipe.generatorRevision = 2; },
+    (d: any) => { d.records[0].recipe.fixtureId = "replacement"; },
+    (d: any) => { d.records[0].virtualPath = "benchmarks/fixtures/generated/../escape.json"; },
+    (d: any) => { d.records.push(d.records[0]); },
+    (d: any) => { d.records[0].sha256 = "0".repeat(64); },
+    (d: any) => { d.records[0].parametersSha256 = "0".repeat(64); },
+    (d: any) => { d.records[0].portableConversionDisposition = "verified-supported"; },
+    (d: any) => { d.registryManifest.fixtures.pop(); },
+  ]) {
+    const raw = seedBank(); alter(raw);
+    await assert.rejects(() => createGeneratedWorkloadBank(raw), WorkloadBankError);
+  }
+});
+
+test("changed seed bytes cannot be admitted under earlier fixture identity; no runner; append reviewed revision preserves old pins", { timeout: 180_000 }, async () => {
+  const raw = seedBank();
+  const originalRecord = raw.records[0];
+  const original = await createGeneratedWorkloadBank(raw);
+  const oldRecipe: FixtureRecipe = originalRecord.recipe;
+  const newRecipe = makeFixtureRecipe(oldRecipe.profile, oldRecipe.blockCount, oldRecipe.seed + 1, 2);
+  const newGenerated = await generateDocumentFixture(newRecipe);
+  const badSource: FixtureByteSource = { read: () => newGenerated.bytes };
+  let runs = 0;
+  await assert.rejects(
+    () => withAdmittedFixture(original.registry, { id: oldRecipe.fixtureId, revision: 1, target: "bun" }, badSource, () => { runs++; }),
+    admissionFailure(newGenerated.bytes.length === originalRecord.byteLength ? "digest-mismatch" : "length-mismatch"),
+  );
+  assert.equal(runs, 0);
+  const newPath = virtualWorkloadPath(newRecipe);
+  const parametersSha256 = await sha256Hex(canonicalSemanticBytes(newRecipe));
+  const updatedRecord = {
+    ...originalRecord,
+    recipe: newRecipe,
+    virtualPath: newPath,
+    byteLength: newGenerated.bytes.length,
+    sha256: newGenerated.sha256,
+    parametersSha256,
+    canonicalStats: canonicalWorkloadStats(newGenerated.plan),
+  };
+  const oldFixture = raw.registryManifest.fixtures[0];
+  const newFixture = structuredClone(oldFixture);
+  newFixture.revision = 2;
+  newFixture.inputs[0].path = newPath;
+  newFixture.inputs[0].byteLength = newGenerated.bytes.length;
+  newFixture.inputs[0].sha256 = newGenerated.sha256;
+  newFixture.provenance.generation.seed = newRecipe.seed;
+  newFixture.provenance.generation.parametersSha256 = parametersSha256;
+  raw.records.push(updatedRecord);
+  raw.registryManifest.fixtures.push(newFixture);
+
+  const appended = await createGeneratedWorkloadBank(raw);
+  assert.doesNotThrow(() => assertAppendOnlyRegistry(original.registry, appended.registry));
+  assert.equal(appended.registry.lookup({ id: oldRecipe.fixtureId, revision: 1, target: "node" }).inputs[0]?.sha256, originalRecord.sha256);
+  assert.equal(appended.registry.lookup({ id: oldRecipe.fixtureId, revision: 2, target: "node" }).inputs[0]?.sha256, newGenerated.sha256);
+  for (const revision of [1, 2]) {
+    await withAdmittedFixture(appended.registry, { id: oldRecipe.fixtureId, revision, target: "bun" }, appended.source, (fixture) => assert.equal(fixture.identity.revision, revision));
+  }
+  assert.equal(original.registry.records().length, 9);
+  assert.throws(() => FixtureRegistry.fromManifest(raw.registryManifest), (e) => e instanceof FixtureAdmissionError && e.code === "provenance-refused");
+});
+
+test("canonical-stat drift does not reach runner even if input digest metadata still matches", { timeout: 180_000 }, async () => {
+  const raw = seedBank();
+  raw.records[0].canonicalStats.rootWidth++;
+  const bank = await createGeneratedWorkloadBank(raw);
+  let runs = 0;
+  await assert.rejects(
+    () => withAdmittedFixture(bank.registry, { id: raw.records[0].recipe.fixtureId, revision: 1, target: "browser" }, bank.source, () => { runs++; }),
+    admissionFailure("input-unavailable"),
+  );
+  assert.equal(runs, 0);
+  assert.deepEqual(workloadRegistryPolicy.allowedRoots, ["benchmarks/fixtures/generated"]);
+});
