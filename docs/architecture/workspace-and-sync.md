@@ -8,6 +8,10 @@ The workspace is a product built around the editor, not part of the editor's run
 
 The proposed self-hosted stack is React and Vite with a Rust Axum/Tokio service. The [storage authority decision](decisions/storage-authority.md) records separate browser, desktop and server candidates, one transaction boundary per authority, immutable asset closure and distinct working/durable/server-acknowledged states. Treat the candidates as unqualified until migration, quota/denial, restart, restore and deployment observations establish the declared scope.
 
+The [self-host service authority decision](decisions/self-host-service-authority.md)
+separates private operator/session and per-resource authorization from
+local workspace access and durable server acknowledgement.
+
 ## Local first, optional network
 
 - A host should accept an edit without waiting for network confirmation. Track the distinction between an edit visible on screen, a locally persisted edit, and a synchronized edit.

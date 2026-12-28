@@ -1,0 +1,1573 @@
+{
+  "baseline": {
+    "actors": [
+      {
+        "active": true,
+        "authEpoch": 3,
+        "id": "actor-a"
+      },
+      {
+        "active": true,
+        "authEpoch": 5,
+        "id": "actor-b"
+      }
+    ],
+    "assets": [
+      {
+        "digest": "digest-common-fixture",
+        "id": "asset-a",
+        "page": "page-a",
+        "referenced": true,
+        "workspace": "workspace-a"
+      },
+      {
+        "digest": "digest-common-fixture",
+        "id": "asset-b",
+        "page": "page-b",
+        "referenced": true,
+        "workspace": "workspace-b"
+      },
+      {
+        "digest": "digest-stage",
+        "id": "asset-stage-hidden",
+        "page": "page-a",
+        "referenced": false,
+        "workspace": "workspace-a"
+      }
+    ],
+    "database": "qualified proposed readiness only, never an actual backend",
+    "instance": "instance-fixture",
+    "localOperator": "operator-local",
+    "pages": [
+      {
+        "acceptedGeneration": 7,
+        "id": "page-a",
+        "portableDocumentId": "doc-shared-label",
+        "referencedAssets": [
+          "asset-a"
+        ],
+        "workspace": "workspace-a",
+        "writerActor": "actor-a",
+        "writerClient": "client-a1",
+        "writerFence": "fence-a-7"
+      },
+      {
+        "acceptedGeneration": 4,
+        "id": "page-b",
+        "portableDocumentId": "doc-shared-label",
+        "referencedAssets": [
+          "asset-b"
+        ],
+        "workspace": "workspace-b",
+        "writerActor": "actor-b",
+        "writerClient": "client-b1",
+        "writerFence": "fence-b-4"
+      }
+    ],
+    "priorResults": [
+      {
+        "actor": "actor-a",
+        "committedGeneration": 7,
+        "digest": "digest-prior",
+        "operation": "op-a-prior",
+        "originalBaseGeneration": 6,
+        "page": "page-a",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-6"
+      }
+    ],
+    "sessions": [
+      {
+        "active": true,
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "id": "session-a-current"
+      },
+      {
+        "active": true,
+        "actor": "actor-b",
+        "authEpoch": 5,
+        "id": "session-b-current"
+      },
+      {
+        "active": false,
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "id": "session-a-expired"
+      }
+    ],
+    "workspaces": [
+      {
+        "id": "workspace-a",
+        "membershipGeneration": 2,
+        "ownerActor": "actor-a"
+      },
+      {
+        "id": "workspace-b",
+        "membershipGeneration": 4,
+        "ownerActor": "actor-b"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "after": "one committed operator/bootstrap record; no public endpoint",
+      "case": "bootstrap-local-once",
+      "expected": "allow local bootstrap; not yet claim deployment",
+      "note": "",
+      "prior": "bootstrap absent",
+      "request": {
+        "database": "ready",
+        "instance": "uninitialized",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "bootstrap",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "bootstrap": "unchanged",
+        "noContent": true
+      },
+      "case": "bootstrap-repeat",
+      "expected": "deny already initialized",
+      "note": "",
+      "prior": {
+        "bootstrap": "initialized"
+      },
+      "request": {
+        "instance": "initialized",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "bootstrap",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "bootstrap-remote-forbidden",
+      "expected": "no route / deny",
+      "note": "",
+      "prior": {},
+      "request": {
+        "interface": "HTTP",
+        "session": "anonymous"
+      },
+      "route": "bootstrap",
+      "status": "Not run"
+    },
+    {
+      "after": "new owner association only for new workspace",
+      "case": "provision-local-private",
+      "expected": "allow committed explicit owner membership",
+      "note": "",
+      "prior": "actors A,B; workspace C absent",
+      "request": {
+        "action": "provision synthetic new actor and empty workspace owner",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "operator-identity",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "actor-a authEpoch": "advanced",
+        "generation": 7,
+        "noContentMutation": true,
+        "oldSessions": "invalid",
+        "oldWriterGrants": "invalid"
+      },
+      "case": "operator-revoke-principal",
+      "expected": "allow durable explicit revocation; no implicit operator content grant",
+      "note": "",
+      "prior": {
+        "actor-a authEpoch": 3,
+        "generation": 7
+      },
+      "request": {
+        "action": "revoke actor-a sessions and owner scope",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "operator-identity",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "operator-control-web-denied",
+      "expected": "deny no control-plane authority",
+      "note": "",
+      "prior": {},
+      "request": {
+        "action": "create actor",
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "interface": "HTTP",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "operator-identity",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noActorOrCredentialDisclosure": true,
+        "noContent": true,
+        "noContentMutation": true
+      },
+      "case": "health-ready-sanitized",
+      "expected": "sanitized ready/liveness only",
+      "note": "",
+      "prior": {},
+      "request": {
+        "readiness": "all qualified gates established"
+      },
+      "route": "health",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "health-closed-before-ready",
+      "expected": "sanitized not ready, data routes closed",
+      "note": "",
+      "prior": {},
+      "request": {
+        "readiness": "uninitialized/migration not validated"
+      },
+      "route": "health",
+      "status": "Not run"
+    },
+    {
+      "after": "new active instance-bound server-owned session; no workspace content",
+      "case": "login-active-local-principal",
+      "expected": "allow new opaque session after authority record commit",
+      "note": "",
+      "prior": "actor active",
+      "request": {
+        "actor": "actor-a",
+        "credentialCheck": "vetted component accepts",
+        "origin": "configured same-origin"
+      },
+      "route": "session-open",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "login-unrecognized-credential",
+      "expected": "generic authentication refusal",
+      "note": "",
+      "prior": {},
+      "request": {
+        "credentialCheck": "invalid or inactive",
+        "origin": "configured same-origin"
+      },
+      "route": "session-open",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "login-unavailable-backend",
+      "expected": "unavailable; no fallback identity",
+      "note": "",
+      "prior": {},
+      "request": {
+        "database": "unavailable"
+      },
+      "route": "session-open",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noWorkspaceContent": true
+      },
+      "case": "current-session-self",
+      "expected": "own bounded session status only",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "session-current",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "current-expired",
+      "expected": "unauthenticated",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-expired",
+        "workspace": "workspace-a"
+      },
+      "route": "session-current",
+      "status": "Not run"
+    },
+    {
+      "after": "session-a-current invalid; no content mutation",
+      "case": "logout-self",
+      "expected": "allow revoke matching own session commit",
+      "note": "",
+      "prior": "session-a-current live",
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "session-close",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "session-b-current": "live"
+      },
+      "case": "logout-foreign",
+      "expected": "deny/ignore foreign target; never close Bob",
+      "note": "",
+      "prior": {
+        "session-b-current": "live"
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "targetSession": "session-b-current",
+        "workspace": "workspace-a"
+      },
+      "route": "session-close",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noOtherData": true,
+        "returnedWorkspaceLabels": [
+          "workspace-a"
+        ]
+      },
+      "case": "list-filtered",
+      "expected": "allow only current membership workspaces",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "request": "list",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "workspace-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "workspace-scope-cross",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-b"
+      },
+      "route": "workspace-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "returnedPageLabels": [
+          "page-a"
+        ]
+      },
+      "case": "page-read-own",
+      "expected": "allow committed scoped page metadata",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "page-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "page-path-mismatch",
+      "expected": "generic resource not available even under workspace-a path",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-b",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "page-read",
+      "status": "Not run"
+    },
+    {
+      "after": "page-a unchanged; page-a-new independent generation and receipt",
+      "case": "page-create-own",
+      "expected": "allow new page after full validated closure commit",
+      "note": "",
+      "prior": "page-a generation7; page-a-new absent",
+      "request": {
+        "actor": "actor-a",
+        "approvedImport": "yes",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "freshPage": "page-a-new",
+        "operation": "new-page-1",
+        "samePortableDocumentId": "doc-shared-label",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "page-create",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "page-create-cross",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-b"
+      },
+      "route": "page-create",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 8,
+        "receipt": "durable after commit"
+      },
+      "case": "page-metadata-own",
+      "expected": "allow transactional authorized update",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "action": "valid title rename",
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 7,
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "page-metadata-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "page-metadata-stale-fence",
+      "expected": "authorized scope but stale writer refused",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 7,
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-6"
+      },
+      "route": "page-metadata-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noNewCommit": true
+      },
+      "case": "content-read-own",
+      "expected": "allow exact current scoped committed snapshot or reviewed export",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "content-read-export",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "content-read-cross-same-portable-id",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-b",
+        "portableDocumentId": "doc-shared-label",
+        "session": "session-a-current",
+        "workspace": "workspace-b"
+      },
+      "route": "content-read-export",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 8,
+        "receipt": "post-commit"
+      },
+      "case": "content-write-own",
+      "expected": "allow accepted core/codec effect and full authorized durable commit",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-novel",
+        "expectedGeneration": 7,
+        "operation": "op-a-novel",
+        "page": "page-a",
+        "session": "session-a-current",
+        "validCompleteClosure": true,
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "content-write-wrong-generation",
+      "expected": "authorized scope stale generation conflict; no retry",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 6,
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "content-write-cross-valid-looking-fence",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 4,
+        "page": "page-b",
+        "session": "session-a-current",
+        "workspace": "workspace-b",
+        "writerFence": "fence-b-4"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "content-write-csrf-denied",
+      "expected": "deny before state change",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "invalid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "staging": "not content acknowledged"
+      },
+      "case": "asset-stage-own",
+      "expected": "allow bounded scoped staging only",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-a-stage",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 7,
+        "page": "page-a",
+        "session": "session-a-current",
+        "validBoundedBytes": true,
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "asset-stage",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "asset-stage-cross",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-a-stage",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-b",
+        "session": "session-a-current",
+        "workspace": "workspace-b"
+      },
+      "route": "asset-stage",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "asset-stage-incomplete-closure-fails-write",
+      "expected": "reject missing/corrupt reference closure; no partial pointer",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "expectedGeneration": 7,
+        "page": "page-a",
+        "session": "session-a-current",
+        "validCompleteClosure": false,
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noNewCommit": true
+      },
+      "case": "asset-read-own-referenced",
+      "expected": "allow bounded authorized bytes of referenced asset",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "asset-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "asset-read-foreign-same-digest",
+      "expected": "generic resource not available; no hash-based permit",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-b",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-common-fixture",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "asset-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "asset-read-staged-only",
+      "expected": "deny/unavailable uncommitted or unreferenced asset",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-stage-hidden",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "asset-read",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "fence": "new scoped fence",
+        "generation": 7,
+        "oldFence": "invalid"
+      },
+      "case": "writer-replace-own",
+      "expected": "allow one new server fence; retire old fence",
+      "note": "",
+      "prior": {
+        "fence": "fence-a-7",
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "explicitReplace": true,
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerClient": "client-a2"
+      },
+      "route": "writer-grant",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "writer-grant-cross",
+      "expected": "generic resource not available",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "page": "page-b",
+        "session": "session-a-current",
+        "workspace": "workspace-b"
+      },
+      "route": "writer-grant",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 8,
+        "receipt": "post-commit only"
+      },
+      "case": "sync-new-commit",
+      "expected": "allow one accepted durable transition after validation",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-novel",
+        "expectedGeneration": 7,
+        "operation": "op-a-novel",
+        "page": "page-a",
+        "session": "session-a-current",
+        "validCompleteClosure": true,
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "sync-commit",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true,
+        "returnedOriginalGeneration": 7
+      },
+      "case": "sync-duplicate-old-fence-current-permission",
+      "expected": "current scope + matching previous result returns original receipt, no novel write",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-prior",
+        "expectedGeneration": 6,
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-6"
+      },
+      "route": "sync-commit",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "sync-conflicting-same-op",
+      "expected": "scoped operation identity conflict; not duplicate success",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "different-input",
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "sync-commit",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "sync-novel-old-fence",
+      "expected": "reject stale writer grant; no novel write",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-novel",
+        "expectedGeneration": 7,
+        "operation": "op-a-novel",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-6"
+      },
+      "route": "sync-commit",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "returnedOriginalGeneration": 7
+      },
+      "case": "sync-receipt-own-old-fence",
+      "expected": "authorized same actor scope returns exact prior receipt without requiring current write grant",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "digest": "digest-prior",
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-6"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "sync-receipt-other-actor-guess",
+      "expected": "generic resource not available, no stored receipt disclosure",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-b",
+        "authEpoch": 5,
+        "csrf": "valid",
+        "digest": "digest-prior",
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-b-current",
+        "workspace": "workspace-a"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noAutomaticRetry": true,
+        "result": "no committed result in this scope"
+      },
+      "case": "sync-authoritative-no-commit",
+      "expected": "authoritative no commit; a fresh checked retry still requires current original base/grant",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authority": "available and verified no matching commit in exact scope",
+        "csrf": "valid",
+        "digest": "digest-novel",
+        "operation": "op-a-novel",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noReceiptOrRetryAuthorization": true
+      },
+      "case": "sync-receipt-unavailable",
+      "expected": "unavailable/unknown; do not treat as authoritative no-commit",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authority": "unavailable",
+        "csrf": "valid",
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "generation": 7,
+        "noContentMutation": true
+      },
+      "case": "revoke-before-queued-write",
+      "expected": "old session/scope invalid; no new write after revocation linearizes",
+      "note": "",
+      "prior": {
+        "generation": 7
+      },
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authorizationMutation": "membership revoked before commit",
+        "csrf": "valid",
+        "expectedGeneration": 7,
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a",
+        "writerFence": "fence-a-7"
+      },
+      "route": "content-write",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "revoke-before-content-read",
+      "expected": "deny old credential/current scope; no snapshot content",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authorizationMutation": "membership revoked",
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "content-read-export",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "revoke-before-receipt-read",
+      "expected": "no prior receipt disclosure to now-unauthorized actor",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "authorizationMutation": "membership revoked",
+        "csrf": "valid",
+        "digest": "digest-prior",
+        "operation": "op-a-prior",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "sync-result",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "newChunksAfterRevocation": 0
+      },
+      "case": "revoke-during-asset-transfer",
+      "expected": "stop further release; never claim previously released bytes recalled",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "asset": "asset-a",
+        "authEpoch": 3,
+        "authorizationMutation": "revoke before next bounded chunk",
+        "csrf": "valid",
+        "page": "page-a",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "asset-read",
+      "status": "Not run"
+    },
+    {
+      "after": "separate backup completion status",
+      "case": "backup-local-create",
+      "expected": "allow protected backup operation per qualified receipt, not new content save",
+      "note": "",
+      "prior": "authority available",
+      "request": {
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "scope": "instance-controlled local backup"
+      },
+      "route": "backup-create",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "backup-no-http-download",
+      "expected": "no interactive route",
+      "note": "",
+      "prior": {},
+      "request": {
+        "action": "instance backup download",
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "backup-create",
+      "status": "Not run"
+    },
+    {
+      "after": "unchanged prior store; no promoted candidate",
+      "case": "restore-isolated-failure",
+      "expected": "hold readiness and preserve previous verified authority",
+      "note": "",
+      "prior": "prior verified store",
+      "request": {
+        "candidate": "invalid or incomplete closure",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshHistoricalCredentialLogin": "denied",
+        "oldSessionAdmission": "denied",
+        "promotion": "not authorized",
+        "protectedReadiness": "held",
+        "sourceAndPreviousAuthority": "unchanged; isolated candidate not active",
+        "staleWorkspaceAccess": "denied"
+      },
+      "case": "restore-stale-credential-or-membership",
+      "expected": "Hold protection/readiness; no promotion while reliable current authorization cannot be established",
+      "note": "",
+      "prior": {
+        "latestKnownFacts": "later disable and membership revocation occurred",
+        "previousVerifiedAuthority": "protected",
+        "sourceBackup": "preserved"
+      },
+      "request": {
+        "attempts": [
+          "old token",
+          "fresh login using restored historical credential",
+          "read workspace-a with stale historical membership"
+        ],
+        "candidate": "old backup includes active actor-a, credential revision1 and owner membership; revocation/disable and credential revision2 happened after backup",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "unavailable or cannot establish completeness"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshHistoricalCredentialLogin": "denied",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "restoredAuthorization": "current disable/revocation and credential authority preserved; new epoch",
+        "staleWorkspaceAccess": "denied"
+      },
+      "case": "restore-stale-policy-reconciled",
+      "expected": "candidate may be promoted only after complete current policy reconciliation and other verification; no old access resurrects",
+      "note": "",
+      "prior": {
+        "currentAuthorityPolicy": "revoked actor-a membership and historical credential",
+        "sourceBackup": "preserved"
+      },
+      "request": {
+        "candidate": "old backup content plus stale credential revision1 and membership",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "latest independently verified current policy: actor-a disabled, credential revision2, owner membership revoked"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshCurrentCredentialLogin": "eligible using current verified credential only",
+        "freshHistoricalCredentialLogin": "denied",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "workspaceAccess": "only independently established current membership"
+      },
+      "case": "restore-rotated-credential-only",
+      "expected": "reconcile newer protected credential authority before promotion; old verifier is not valid even though membership remains",
+      "note": "",
+      "prior": {
+        "backupCredential": "revision1",
+        "currentCredential": "revision2",
+        "currentMembership": "workspace-a owner"
+      },
+      "request": {
+        "candidate": "older content backup with actor-a active and historical credential revision1",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "actor-a still eligible; credential revision2 and membership independently current"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshCurrentCredentialLogin": "eligible only under current verified actor policy",
+        "noImplicitRegrant": true,
+        "oldSessionAdmission": "denied",
+        "workspaceAListReadWriteAssetReceipt": "denied/unavailable; no historical membership resurrection"
+      },
+      "case": "restore-membership-only-revoked",
+      "expected": "reconcile current membership before promotion; actor identity may still authenticate but cannot acquire revoked workspace access",
+      "note": "",
+      "prior": {
+        "actorStatus": "active",
+        "oldMembership": "revoked"
+      },
+      "request": {
+        "candidate": "older content backup with active actor-a and historical workspace-a owner grant",
+        "explicitPromote": true,
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "actor-a remains active with current credential but workspace-a owner membership was revoked after backup"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "freshLogin": "current active credential and current scope only",
+        "restoredAuthority": "new epoch; all prior session tokens invalid",
+        "staleGrantResurrection": false
+      },
+      "case": "restore-verified-new-epoch",
+      "expected": "promote validated content and reconciled current policy only; invalidate old sessions before readiness",
+      "note": "",
+      "prior": "prior instance epoch1",
+      "request": {
+        "candidate": "verified scope/closure and explicit promote",
+        "interface": "trusted local administrative action",
+        "operator": "operator-local",
+        "reliableCurrentPolicy": "latest credential, disabled-account and membership/grant state verified and reconciled"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    },
+    {
+      "after": {
+        "noContent": true,
+        "noMutation": true
+      },
+      "case": "restore-web-denied",
+      "expected": "no interactive restore route",
+      "note": "",
+      "prior": {},
+      "request": {
+        "actor": "actor-a",
+        "authEpoch": 3,
+        "candidate": "caller uploaded archive",
+        "csrf": "valid",
+        "session": "session-a-current",
+        "workspace": "workspace-a"
+      },
+      "route": "backup-restore",
+      "status": "Not run"
+    }
+  ],
+  "constraints": [
+    "Synthetic labels/digest placeholders are not credentials or actual hashes of assets/requests.",
+    "Allow cases are design expectations conditioned on the declared candidate authority justifying all relevant checks.",
+    "Denied cases cannot disclose unauthorized scoped content, metadata, existence or receipt and do not mutate content or grant authority."
+  ],
+  "fixtureId": "server-authorization-matrix",
+  "fixtureRevision": 1,
+  "negativePolicyControl": {
+    "copyOnly": true,
+    "expected": "Hold; mandatory resource route lacks authoritative current membership rule, no security or release claim.",
+    "modify": "Delete membershipRule from asset-read route in a separate copy; do not alter or accept the pinned original.",
+    "status": "Not run"
+  },
+  "provenance": {
+    "origin": "Original synthetic design data authored for the authorized Solace decision review; no real user records, credential material, private backups or external datasets.",
+    "useBoundary": "Proposed repository design fixture only; not a runtime result, live credential, test against a deployed service or authorization to access real data."
+  },
+  "routeClasses": [
+    {
+      "authorizationInput": "local operator control; instance administration only; uninitialized instance and ready DB",
+      "denial": "already initialized/unready rejects without opening data routes",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit",
+      "id": "bootstrap",
+      "membershipRule": "not-applicable-local-control",
+      "nonGoals": "public first visitor setup/default secrets",
+      "plane": "operator-local",
+      "proposedEndpoint": "local operator bootstrap command",
+      "resourceScope": "instance setup state"
+    },
+    {
+      "authorizationInput": "local operator control; instance administration only; explicit target principal/owner association",
+      "denial": "interactive HTTP session is not operator control",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit",
+      "id": "operator-identity",
+      "membershipRule": "not-applicable-local-control",
+      "nonGoals": "public registration, impersonation, account recovery, owner transfer via unrestricted API",
+      "plane": "operator-local",
+      "proposedEndpoint": "local provision/disable/revoke command",
+      "resourceScope": "finite private identities and memberships; explicit target, no implicit content access"
+    },
+    {
+      "authorizationInput": "configured local health boundary; no workspace payload",
+      "denial": "degraded closed data path; sanitized status",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement",
+      "id": "health",
+      "membershipRule": "not-applicable-no-content",
+      "nonGoals": "DB connection details, account/tenant IDs",
+      "plane": "service-control",
+      "proposedEndpoint": "GET /health/live; protected/sanitized readiness",
+      "resourceScope": "service health state only"
+    },
+    {
+      "authorizationInput": "configured trusted origin + admitted active private principal and vetted credential; rate/attempt bounds",
+      "denial": "generic authentication failure or unavailable; no account enumeration",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit",
+      "id": "session-open",
+      "membershipRule": "not-applicable-identity-only",
+      "nonGoals": "hosted auth, public login enrollment, SSO/recovery",
+      "plane": "session-control",
+      "proposedEndpoint": "POST /session",
+      "resourceScope": "instance-local authenticated actor only"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes; self",
+      "denial": "expired/revoked/wrong instance fails without data",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement",
+      "id": "session-current",
+      "membershipRule": "not-applicable-identity-only",
+      "nonGoals": "membership grant from cookie claims, all-user directory",
+      "plane": "session-control",
+      "proposedEndpoint": "GET /session/current",
+      "resourceScope": "current session/actor metadata only"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes; own session",
+      "denial": "foreign/invalid session never revokes another actor; no workspace data",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit",
+      "id": "session-close",
+      "membershipRule": "not-applicable-identity-only",
+      "nonGoals": "remote operator masquerade, implicit document save",
+      "plane": "session-control",
+      "proposedEndpoint": "POST /session/close",
+      "resourceScope": "own session only"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement",
+      "id": "workspace-read",
+      "membershipRule": "required-filter-per-workspace",
+      "nonGoals": "all-workspace directory or public sharing",
+      "plane": "resource",
+      "proposedEndpoint": "GET /workspaces; GET /workspaces/{workspace}",
+      "resourceScope": "only current authorized workspace records; list filtered per membership"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement",
+      "id": "page-read",
+      "membershipRule": "required",
+      "nonGoals": "cross-workspace metadata or page search leakage",
+      "plane": "resource",
+      "proposedEndpoint": "GET /workspaces/{workspace}/pages[/{page}]",
+      "resourceScope": "page parent workspace must match requested scope"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; scoped operation identity; approved create/import intent",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit; atomic initial validated snapshot/page/assets/pointer/result",
+      "id": "page-create",
+      "membershipRule": "required",
+      "nonGoals": "replace by portable documentId; arbitrary owner transfer",
+      "plane": "resource",
+      "proposedEndpoint": "POST /workspaces/{workspace}/pages",
+      "resourceScope": "fresh server page ID in current workspace; explicit portable source association"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; current server writer grant for exact page/actor/client plus expected accepted generation and identity",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit; transaction advances applicable committed page state only",
+      "id": "page-metadata-write",
+      "membershipRule": "required",
+      "nonGoals": "authorization changes through metadata; delete/owner move",
+      "plane": "resource",
+      "proposedEndpoint": "PATCH /workspaces/{workspace}/pages/{page}",
+      "resourceScope": "exact existing page and approved metadata fields"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement",
+      "id": "content-read-export",
+      "membershipRule": "required",
+      "nonGoals": "public URLs, export actor/tenant/session secrets",
+      "plane": "resource",
+      "proposedEndpoint": "GET /workspaces/{workspace}/pages/{page}/snapshot or approved export",
+      "resourceScope": "exact committed page and allowed snapshot/export; no historical scope guess"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; current server writer grant for exact page/actor/client plus expected accepted generation and identity; scoped identity/digest",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit; atomic authority transaction, receipt only post-commit",
+      "id": "content-write",
+      "membershipRule": "required",
+      "nonGoals": "client-supplied success, stale overwrite, bypass fence",
+      "plane": "resource",
+      "proposedEndpoint": "POST /workspaces/{workspace}/pages/{page}/commit",
+      "resourceScope": "exact page, valid accepted base and full canonical snapshot/asset closure"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; current server writer grant for exact page/actor/client plus expected accepted generation and identity",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "bounded staging is not saved; only joined content commit publishes reference closure",
+      "id": "asset-stage",
+      "membershipRule": "required",
+      "nonGoals": "global digest probing, external URL fetch or arbitrary filesystem upload",
+      "plane": "resource",
+      "proposedEndpoint": "POST /workspaces/{workspace}/pages/{page}/asset-stage",
+      "resourceScope": "bounded staged immutable bytes/digest under exact page/actor grant"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement; recheck authorization during bounded transfer",
+      "id": "asset-read",
+      "membershipRule": "required",
+      "nonGoals": "guessable ID/digest public URL or staged-only asset download",
+      "plane": "resource",
+      "proposedEndpoint": "GET /workspaces/{workspace}/pages/{page}/assets/{asset}",
+      "resourceScope": "asset must be referenced by current readable page within same workspace"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; exact client/page and explicit grant issue/replace",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit; control-plane fence only; no content generation increment",
+      "id": "writer-grant",
+      "membershipRule": "required",
+      "nonGoals": "parallel writer grant, cross-workspace or anonymous fence",
+      "plane": "resource",
+      "proposedEndpoint": "POST /workspaces/{workspace}/pages/{page}/writer-grant",
+      "resourceScope": "one active writer fence for exact authorized page"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; current scope receipt check authorized scoped result lookup; no novel write without current grant; novel write current server writer grant for exact page/actor/client plus expected accepted generation and identity; exact operation digest/base",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "PostgreSQL qualified commit of applicable authority state; no successful acknowledgement before commit; matching prior authorized receipt may return original ack without mutation",
+      "id": "sync-commit",
+      "membershipRule": "required",
+      "nonGoals": "simultaneous multi-writer convergence or provider-granted authorization",
+      "plane": "resource",
+      "proposedEndpoint": "POST /workspaces/{workspace}/pages/{page}/sync/commit",
+      "resourceScope": "optional qualified revisioned single-writer mode; same authority as content-write"
+    },
+    {
+      "authorizationInput": "current active server session; same-origin mutation defense for state changes and current active owner membership for exact workspace and resource association; authorized scoped result lookup; no novel write without current grant; same authenticated actor/request scope and digest",
+      "denial": "generic denied/unavailable; no resource existence, data or mutation",
+      "durabilityRequirement": "read committed authoritative state; no new content acknowledgement; matching durable prior result or authoritative no-commit, no new mutation",
+      "id": "sync-result",
+      "membershipRule": "required",
+      "nonGoals": "cross-actor/global operation lookup, unavailable as no-commit",
+      "plane": "resource",
+      "proposedEndpoint": "GET /workspaces/{workspace}/pages/{page}/sync/results/{operation}",
+      "resourceScope": "exact scoped prior result only; old writer token does not authorize read"
+    },
+    {
+      "authorizationInput": "local operator control; instance administration only; explicit approved backup scope and protected destination",
+      "denial": "interactive web token cannot download instance backup",
+      "durabilityRequirement": "qualified completed backup artifact/readback separate from content acknowledgement",
+      "id": "backup-create",
+      "membershipRule": "not-applicable-local-control",
+      "nonGoals": "web public backup, automatic external upload, recovery guarantee",
+      "plane": "operator-local",
+      "proposedEndpoint": "local operator backup command",
+      "resourceScope": "versioned consistent authority backup; roles/config and required blobs scoped"
+    },
+    {
+      "authorizationInput": "local operator control; instance administration only; explicit recovery scope and validated backup",
+      "denial": "failed closure or unreliable current policy leaves previous verified state and source protected; protected access/readiness held",
+      "durabilityRequirement": "verified restore plus current policy reconciliation before promotion/readiness; no old or fresh stale-credential session admission or inferred content ack",
+      "id": "backup-restore",
+      "membershipRule": "not-applicable-local-control",
+      "nonGoals": "live overwrite by web request or automatic downgrade/account recovery",
+      "plane": "operator-local",
+      "proposedEndpoint": "local operator isolated restore/promote command",
+      "resourceScope": "isolated restore, verify exact snapshot/asset closure and reconcile independently reliable current credential/principal/membership policy; promote reviewed candidate only with current policy; new session epoch"
+    }
+  ],
+  "scope": "Synthetic SERVER-001 design walkthrough; no server/auth/security/runtime observations. Each case starts independently from baseline unless explicit stated setup."
+}
