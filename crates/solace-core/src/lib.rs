@@ -8,6 +8,7 @@
 pub mod block_insertion;
 pub mod block_schema;
 pub mod block_store;
+pub mod mark_edits;
 pub mod model;
 pub mod rich_text;
 pub mod text_edits;
