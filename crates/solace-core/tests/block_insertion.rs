@@ -12,7 +12,10 @@ use solace_core::{
 };
 use std::sync::Arc;
 
+const COUNT: usize = 100_000;
 const DEPTH: usize = 128;
+const BLOCK_TEXT: usize = 1_048_576;
+const DOCUMENT_TEXT: usize = 67_108_864;
 
 fn bid(id: &str) -> BlockId {
     BlockId::new(id).unwrap()
@@ -331,5 +334,112 @@ fn depth_128_is_inclusive_next_child_refuses_without_partial_insert() {
         stage.lookup(&bid("too-deep")).err(),
         Some(LookupError::UnknownBlock)
     );
+    assert!(Arc::ptr_eq(&prior, &document.snapshot()));
+}
+
+#[test]
+fn count_100000_is_inclusive_next_record_refuses_without_partial_insert() {
+    let roots: Vec<_> = (0..COUNT - 1).map(|n| bid(&format!("B{n}"))).collect();
+    let blocks = roots
+        .iter()
+        .cloned()
+        .map(|id| raw_paragraph(id, rich(String::new())))
+        .collect();
+    let document = admitted(roots, blocks);
+    let prior = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&prior)).unwrap();
+    stage
+        .insert(
+            Parent::Root,
+            COUNT - 1,
+            Block::paragraph(bid("last"), String::new()),
+        )
+        .unwrap();
+    assert_eq!(counts(&stage), (COUNT, 0, COUNT));
+    assert_eq!(stage.root_child_ids().len(), COUNT);
+    assert_eq!(stage.root_child_ids().last(), Some(&bid("last")));
+    assert_eq!(
+        stage.insert(Parent::Root, 0, Block::group(bid("too-many"), vec![])),
+        Err(InsertionError::Model(ModelError::BlockCountExceeded))
+    );
+    assert_eq!(counts(&stage), (COUNT, 0, COUNT));
+    assert_eq!(stage.root_child_ids().first(), Some(&bid("B0")));
+    assert_eq!(stage.root_child_ids().last(), Some(&bid("last")));
+    assert_eq!(
+        stage.lookup(&bid("too-many")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    assert_eq!(stage.lookup(&bid("last")).unwrap().text(), Some(""));
+    assert!(Arc::ptr_eq(&prior, &document.snapshot()));
+}
+
+#[test]
+fn oversized_block_candidate_refuses_and_exact_utf8_limit_is_inclusive() {
+    let document = reference();
+    let prior = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&prior)).unwrap();
+    let before_counts = counts(&stage);
+    let before_order = ordered(&stage);
+    assert_eq!(
+        stage.insert(
+            Parent::Root,
+            0,
+            Block::paragraph(bid("large"), "x".repeat(BLOCK_TEXT + 1))
+        ),
+        Err(InsertionError::Model(ModelError::BlockTextBytesExceeded))
+    );
+    assert_eq!(counts(&stage), before_counts);
+    assert_eq!(ordered(&stage), before_order);
+    assert_eq!(
+        stage.lookup(&bid("large")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    stage
+        .insert(
+            Parent::Root,
+            0,
+            Block::paragraph(bid("max"), "é".repeat(BLOCK_TEXT / 2)),
+        )
+        .unwrap();
+    assert_eq!(
+        stage.lookup(&bid("max")).unwrap().text().unwrap().len(),
+        BLOCK_TEXT
+    );
+    assert_eq!(counts(&stage), (6, 14 + BLOCK_TEXT, 21));
+    assert!(Arc::ptr_eq(&prior, &document.snapshot()));
+}
+
+#[test]
+fn aggregate_document_text_guard_is_incremental_exact_and_atomic() {
+    assert_eq!(DOCUMENT_TEXT / BLOCK_TEXT, 64);
+    let roots: Vec<_> = (0..64).map(|n| bid(&format!("L{n}"))).collect();
+    let blocks = roots
+        .iter()
+        .cloned()
+        .map(|id| raw_paragraph(id, rich("x".repeat(BLOCK_TEXT))))
+        .collect();
+    let document = admitted(roots, blocks);
+    let prior = document.snapshot();
+    let mut stage = StructuralStage::from_snapshot(Arc::clone(&prior)).unwrap();
+    assert_eq!(counts(&stage), (64, DOCUMENT_TEXT, 64));
+    stage
+        .insert(Parent::Root, 64, Block::group(bid("zero"), vec![]))
+        .unwrap();
+    assert_eq!(counts(&stage), (65, DOCUMENT_TEXT, 65));
+    assert_eq!(
+        stage.insert(
+            parent("zero"),
+            0,
+            Block::paragraph(bid("overflow"), "x".into())
+        ),
+        Err(InsertionError::Model(ModelError::DocumentTextBytesExceeded))
+    );
+    assert_eq!(stage.ordered_children(&parent("zero")).unwrap(), &[]);
+    assert_eq!(
+        stage.lookup(&bid("overflow")).err(),
+        Some(LookupError::UnknownBlock)
+    );
+    assert_eq!(counts(&stage), (65, DOCUMENT_TEXT, 65));
+    assert_eq!(prior.blocks().len(), 64);
     assert!(Arc::ptr_eq(&prior, &document.snapshot()));
 }
