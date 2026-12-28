@@ -2,8 +2,9 @@
 //!
 //! This construction store uses an exact typed ID-to-slot index and separate
 //! ordered child lists. Its public construction API attaches a new detached
-//! record once. The private checked structural-stage owner can remove or move a
-//! complete subtree; no public unrestricted removal, move, history,
+//! record once. The private checked structural-stage owner preflights exact
+//! subtree removal/movement and paired text-block edits; no public unrestricted
+//! mutation, history,
 //! revision, resource admission or durable state API is exposed here.
 
 use crate::{
@@ -406,6 +407,99 @@ impl BlockStore {
         Ok(height)
     }
 
+    /// Internal compound join of two exact live adjacent compatible text
+    /// leaves. The structural owner has already checked rich marks, schema
+    /// and resource charges. Recheck both current identities/ordered
+    /// membership, exact replacement shape and ordered concatenation, and
+    /// reuse the deletion removal plan. No separate fallible public delete
+    /// followed by replacement; no ordinary typed error after detaching.
+    pub(crate) fn replace_leaf_and_remove_sibling(
+        &mut self,
+        left: &BlockId,
+        right: &BlockId,
+        survivor: &BlockId,
+        replacement: Block,
+    ) -> Result<(Block, RemovedSubtree), StoreError> {
+        if left == right || (survivor != left && survivor != right) {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let left_entry = self.live_entry(left).map_err(StoreError::Lookup)?;
+        let right_entry = self.live_entry(right).map_err(StoreError::Lookup)?;
+        let parent = left_entry
+            .parent
+            .as_ref()
+            .ok_or(StoreError::InconsistentIndex)?;
+        if right_entry.parent.as_ref() != Some(parent) {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let left_block = &self.blocks[left_entry.slot];
+        let right_block = &self.blocks[right_entry.slot];
+        let survivor_slot = if survivor == left {
+            left_entry.slot
+        } else {
+            right_entry.slot
+        };
+        let survivor_block = &self.blocks[survivor_slot];
+        if replacement.id() != survivor
+            || replacement.block_type() != survivor_block.block_type()
+            || left_block.block_type() != right_block.block_type()
+            || left_block.properties() != right_block.properties()
+            || replacement.properties() != survivor_block.properties()
+            || !left_block.child_ids().is_empty()
+            || !right_block.child_ids().is_empty()
+            || !replacement.child_ids().is_empty()
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let left_text = left_block.text().ok_or(StoreError::InconsistentIndex)?;
+        let right_text = right_block.text().ok_or(StoreError::InconsistentIndex)?;
+        let result = replacement.text().ok_or(StoreError::InconsistentIndex)?;
+        if left_text.len().checked_add(right_text.len()) != Some(result.len())
+            || result.get(..left_text.len()) != Some(left_text)
+            || result.get(left_text.len()..) != Some(right_text)
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let children = self.ordered_children(parent).map_err(StoreError::Lookup)?;
+        let mut positions = children.iter().enumerate().filter(|(_, id)| *id == left);
+        let (left_index, _) = positions.next().ok_or(StoreError::InconsistentIndex)?;
+        if positions.next().is_some() {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let right_index = left_index
+            .checked_add(1)
+            .ok_or(StoreError::InvalidChildIndex)?;
+        if children.get(right_index) != Some(right)
+            || children.iter().filter(|id| *id == right).count() != 1
+        {
+            return Err(StoreError::InvalidChildIndex);
+        }
+        let (removed_id, removed_index) = if survivor == left {
+            (right, right_index)
+        } else {
+            (left, left_index)
+        };
+        let plan = self.plan_subtree_removal(removed_id)?;
+        if plan.ids.len() != 1
+            || plan.ids.first() != Some(removed_id)
+            || &plan.parent != parent
+            || plan.index != removed_index
+            || plan.steps.iter().any(|step| step.slot == survivor_slot)
+        {
+            return Err(StoreError::InconsistentIndex);
+        }
+        let removed = Vec::with_capacity(plan.steps.len());
+        // Last ordinary fallible access precedes mutation. The surviving
+        // text leaf cannot own this parent's child list. Replace its exact
+        // current physical slot before compaction, preserving its ID. If
+        // that slot is a relocated tail, #95's preflighted simulation moves
+        // the replacement with the same identity and correct parent/index.
+        self.detach_removal(removed_id, &plan)?;
+        let prior_survivor = std::mem::replace(&mut self.blocks[survivor_slot], replacement);
+        let removed = self.apply_removed_slots(plan, removed);
+        Ok((prior_survivor, removed))
+    }
+
     /// Attach a previously staged single detached block exactly once. This
     /// cannot move an already attached block or use a detached parent. A
     /// failed attachment keeps the detached record unadmitted.
@@ -559,25 +653,38 @@ impl BlockStore {
     {
         let plan = self.plan_subtree_removal(target).map_err(E::from)?;
         let checked = check(self, &plan.ids)?;
+        let removed = Vec::with_capacity(plan.steps.len());
+        self.detach_removal(target, &plan).map_err(E::from)?;
+        Ok((self.apply_removed_slots(plan, removed), checked))
+    }
+
+    // Shared final exact detachment check for ordinary removal and paired
+    // join. This is the last fallible operation before any model mutation.
+    fn detach_removal(&mut self, target: &BlockId, plan: &RemovalPlan) -> Result<(), StoreError> {
+        let children = children_mut(plan.parent_slot, &mut self.root_child_ids, &mut self.blocks)?;
+        if children.get(plan.index) != Some(target) {
+            return Err(StoreError::InconsistentIndex);
+        }
+        children.remove(plan.index);
+        Ok(())
+    }
+
+    // Only used immediately after the validated detachment; no stale or
+    // externally reusable plan. Each removal slot was checked, is unique
+    // and descends. Every moved tail survivor has an exact preflighted
+    // slot/parent mapping. No ordinary typed failure after this point.
+    fn apply_removed_slots(
+        &mut self,
+        plan: RemovalPlan,
+        mut removed: Vec<(usize, Block)>,
+    ) -> RemovedSubtree {
         let RemovalPlan {
             parent,
-            parent_slot,
             index,
             ids,
             steps,
+            ..
         } = plan;
-        let mut removed = Vec::with_capacity(steps.len());
-        let children = children_mut(parent_slot, &mut self.root_child_ids, &mut self.blocks)
-            .map_err(E::from)?;
-        if children.get(index) != Some(target) {
-            return Err(E::from(StoreError::InconsistentIndex));
-        }
-
-        // No ordinary typed failure after this point. Each removal slot was
-        // checked, is unique, and descends; every moved tail survivor has
-        // already been verified against its original entry. The simulated
-        // replacement retains exact parent and updates only its slot.
-        children.remove(index);
         for step in steps {
             let block = self.blocks.swap_remove(step.slot);
             debug_assert_eq!(block.id(), &ids[step.ordinal]);
@@ -592,14 +699,11 @@ impl BlockStore {
         }
         removed.sort_unstable_by_key(|(ordinal, _)| *ordinal);
         let blocks = removed.into_iter().map(|(_, block)| block).collect();
-        Ok((
-            RemovedSubtree {
-                parent,
-                index,
-                blocks,
-            },
-            checked,
-        ))
+        RemovedSubtree {
+            parent,
+            index,
+            blocks,
+        }
     }
 
     fn entry(&self, id: &BlockId) -> Result<&Entry, LookupError> {
@@ -868,5 +972,64 @@ mod removal_controls {
         );
         assert_eq!(store.by_id.get(&bid("keep")).unwrap().slot, 0);
         assert_eq!(store.by_id.len(), 3);
+    }
+}
+
+#[cfg(test)]
+mod join_controls {
+    use super::*;
+
+    fn bid(value: &str) -> BlockId {
+        BlockId::new(value).unwrap()
+    }
+    fn store() -> BlockStore {
+        let mut store = BlockStore::new();
+        for (index, (id, text)) in [("L", "left"), ("R", "right"), ("tail", "keep")]
+            .into_iter()
+            .enumerate()
+        {
+            store
+                .insert(Parent::Root, index, Block::paragraph(bid(id), text.into()))
+                .unwrap();
+        }
+        store
+    }
+    #[test]
+    fn corrupt_tail_relocation_is_refused_before_replacing_survivor_or_child_list() {
+        let mut store = store();
+        // Removing R would move the physical tail into its slot. The
+        // deliberately broken index must be caught before replacing L.
+        store.by_id.get_mut(&bid("tail")).unwrap().slot = 0;
+        let result = store.replace_leaf_and_remove_sibling(
+            &bid("L"),
+            &bid("R"),
+            &bid("L"),
+            Block::paragraph(bid("L"), "leftright".into()),
+        );
+        assert!(matches!(
+            result,
+            Err(StoreError::Lookup(LookupError::InconsistentIndex))
+        ));
+        assert_eq!(store.root_child_ids(), &[bid("L"), bid("R"), bid("tail")]);
+        assert_eq!(store.lookup(&bid("L")).unwrap().text(), Some("left"));
+        assert_eq!(store.lookup(&bid("R")).unwrap().text(), Some("right"));
+        assert_eq!(store.by_id.get(&bid("tail")).unwrap().slot, 0);
+        assert_eq!(store.by_id.len(), 3);
+    }
+    #[test]
+    fn wrong_paired_replacement_refuses_before_removing_either_block() {
+        let mut store = store();
+        for replacement in [
+            Block::paragraph(bid("L"), "rightleft".into()),
+            Block::paragraph(bid("R"), "leftright".into()),
+        ] {
+            let result =
+                store.replace_leaf_and_remove_sibling(&bid("L"), &bid("R"), &bid("L"), replacement);
+            assert!(matches!(result, Err(StoreError::InconsistentIndex)));
+            assert_eq!(store.root_child_ids(), &[bid("L"), bid("R"), bid("tail")]);
+            assert_eq!(store.lookup(&bid("L")).unwrap().text(), Some("left"));
+            assert_eq!(store.lookup(&bid("R")).unwrap().text(), Some("right"));
+            assert_eq!(store.lookup(&bid("tail")).unwrap().text(), Some("keep"));
+        }
     }
 }
