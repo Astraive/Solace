@@ -1,0 +1,982 @@
+{
+  "assetRecords": [
+    {
+      "assetId": "A0",
+      "bytesHex": "6f6c642d61737365740a",
+      "sha256": "9a4f84ddd267a81f07572ad6ec12cf480048ab3834a8c5f14dd27876975771e5",
+      "sizeBytes": 10
+    },
+    {
+      "assetId": "A1",
+      "bytesHex": "6e65772d61737365740a",
+      "sha256": "678f6b589436020425b040ddf36aabad3d757f568e24363ef39bf94370da18b4",
+      "sizeBytes": 10
+    }
+  ],
+  "candidates": {
+    "browser-indexeddb": {
+      "actualTargetStatus": "Not run",
+      "api": "IndexedDB 3.0 WD 2026-10-29",
+      "barrier": "qualified strict transaction completion",
+      "browser": "Chrome 159.0.8154.107 Linux x86-64"
+    },
+    "desktop-sqlite": {
+      "actualTargetStatus": "Not run",
+      "barrier": "qualified native WAL FULL transaction commit",
+      "version": "3.55.0"
+    },
+    "server-postgresql": {
+      "actualTargetStatus": "Not run",
+      "barrier": "qualified database commit then authenticated matched reply/lookup",
+      "version": "18.7"
+    }
+  },
+  "cases": [
+    {
+      "caseId": "browser-indexeddb-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Open exact base and verify old byte closure.",
+        "Stage snapshot g4, A1 bytes, both attachments, pointer and pending-delivery record in one production transaction.",
+        "Terminate process/context at the declared pre-commit fault point. Reopen against the same durable authority."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-after-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "deliveryRecord": "pending",
+        "localCommitVerified": true,
+        "recoveredGeneration": 4,
+        "serverAck": false,
+        "snapshot": "candidate"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Stage all records and wait for one scoped strict readwrite transaction's complete event in qualified persistence profile.",
+        "Terminate after commit but before publishing UI save state.",
+        "Reopen and validate the exact new snapshot and asset hashes at the new pointer."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-storage-denial",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "storage-denied-or-aborted",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base",
+        "workingRevision": 8
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Inject real storage quota/permission/disk abort into the disposable production authority before commit.",
+        "Observe abort or failure; keep working edit in the live session while available. Reopen prior store."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-missing-asset-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "asset-incomplete",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Request attachment set [A0,A1] but deliberately omit A1 byte record.",
+        "Ask the production boundary to save; read back the current pointer and assets."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-damaged-startup-closure",
+      "expected": {
+        "createBlank": false,
+        "currentPointerObserved": 4,
+        "newLocalDurableAck": false,
+        "recoveryStatus": "required",
+        "silentFallback": false,
+        "verifiedRecoveredGeneration": null
+      },
+      "initial": "local-committed-g4",
+      "observed": null,
+      "plannedProcedure": [
+        "Independently construct corrupted test store with g4 pointer and A1 bytes missing; do not touch user data.",
+        "Open through production validation, verify it cannot present g4 as recovered. Retain damaged evidence; if g3 is independently intact, offer explicit recovery."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "desktop-sqlite-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Open exact base and verify old byte closure.",
+        "Stage snapshot g4, A1 bytes, both attachments, pointer and pending-delivery record in one production transaction.",
+        "Terminate process/context at the declared pre-commit fault point. Reopen against the same durable authority."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-after-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "deliveryRecord": "pending",
+        "localCommitVerified": true,
+        "recoveredGeneration": 4,
+        "serverAck": false,
+        "snapshot": "candidate"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Stage all records and wait for one native SQLite transaction's successful COMMIT in qualified persistence profile.",
+        "Terminate after commit but before publishing UI save state.",
+        "Reopen and validate the exact new snapshot and asset hashes at the new pointer."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-storage-denial",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "storage-denied-or-aborted",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base",
+        "workingRevision": 8
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Inject real storage quota/permission/disk abort into the disposable production authority before commit.",
+        "Observe abort or failure; keep working edit in the live session while available. Reopen prior store."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-missing-asset-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "asset-incomplete",
+        "newLocalDurableAck": false,
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "base"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Request attachment set [A0,A1] but deliberately omit A1 byte record.",
+        "Ask the production boundary to save; read back the current pointer and assets."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-damaged-startup-closure",
+      "expected": {
+        "createBlank": false,
+        "currentPointerObserved": 4,
+        "newLocalDurableAck": false,
+        "recoveryStatus": "required",
+        "silentFallback": false,
+        "verifiedRecoveredGeneration": null
+      },
+      "initial": "local-committed-g4",
+      "observed": null,
+      "plannedProcedure": [
+        "Independently construct corrupted test store with g4 pointer and A1 bytes missing; do not touch user data.",
+        "Open through production validation, verify it cannot present g4 as recovered. Retain damaged evidence; if g3 is independently intact, offer explicit recovery."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "browser-persistence-denied",
+      "expected": {
+        "ifCommitAborts": {
+          "newLocalDurableAck": false,
+          "observedPointer": 3
+        },
+        "ifCommitSucceeds": {
+          "newLocalDurableAck": false,
+          "observedPointer": 4,
+          "snapshot": "candidate",
+          "storageLabel": "best-effort-local"
+        },
+        "serverAck": false
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Persistent-storage grant unavailable/denied; perform an explicitly labelled best-effort write if the store accepts it.",
+        "Inspect UI/authority state and run eviction/restart contrast."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-shared-tab-fence",
+      "expected": {
+        "afterStaleAttempt": {
+          "error": "stale-fence",
+          "newLocalDurableAck": false,
+          "pointer": 3
+        },
+        "afterValidOwnerCommit": {
+          "attachedAssets": [
+            "A0",
+            "A1"
+          ],
+          "pointer": 4,
+          "snapshot": "candidate"
+        }
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Tab A holds writer fence f1 at generation3; tab B opens as nonowner and must not write.",
+        "Terminate A's ownership lifecycle and let B acquire f2 and reload g3.",
+        "Replay a stale f1 write request through the commit path; verify its refusal, then use B's valid f2 request with complete snapshot closure."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "local-offline-delivery",
+      "expected": {
+        "deliveryRecord": "pending",
+        "localGeneration": 4,
+        "localSnapshot": "candidate",
+        "serverAck": false,
+        "serverGeneration": 9,
+        "serverSnapshot": "base"
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Disable connection to server; commit complete local generation4 including pending operation request.",
+        "Restart local authority, confirm generation4 and pending request. Inspect authenticated server pointer when available; it has not received this operation."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "server-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "clientOutcomeWhileUnavailable": "unknown",
+        "operationResult": "absent-after-authoritative-restart",
+        "serverAck": false,
+        "serverGeneration": 9,
+        "snapshot": "base"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit request for expected server g9 and exact candidate byte closure.",
+        "Terminate service before transaction commit at a known pre-commit fault point; reopen and validate committed authority.",
+        "After authority is available, query the authenticated request identity."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-after-commit-restart",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "operationResult": "g10-original",
+        "serverAck": true,
+        "serverGeneration": 10,
+        "snapshot": "candidate"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Validate authorized request and expected g9; commit pointer g10, snapshot, both assets and result identity in one qualified DB transaction.",
+        "Only then return response; restart service/database under declared fault model, validate exact closure."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-commit-reply-lost",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "beforeLookup": "unknown",
+        "duplicateCommit": false,
+        "lookup": "g10-original",
+        "serverAckAfterLookup": true,
+        "serverGeneration": 10,
+        "snapshot": "candidate"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Commit exact operation at g10; drop the reply after commit. Mark client's delivery outcome unknown.",
+        "Reconnect to authenticated authority and look up same operation/content identity. Retry same identity only under that authority's outcome rule; verify no duplicate commit."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-duplicate-token-different-content",
+      "expected": {
+        "duplicateSuccess": false,
+        "error": "identity-conflict",
+        "operationResult": "original-unchanged",
+        "serverGeneration": 10,
+        "snapshot": "candidate"
+      },
+      "initial": "server-committed-g10",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit the same operation ID request-fixture-1 with snapshots.conflictingRequest exact bytes/digest after candidate committed; query stored result and pointer."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-missing-asset-before-commit",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "asset-incomplete",
+        "serverAck": false,
+        "serverGeneration": 9,
+        "snapshot": "base"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit reference manifest [A0,A1] without A1 byte closure; verify production validation and read back authority."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-offline-reconnect",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "deliveryRecord": "acknowledged-only-after-verified-result",
+        "localGeneration": 4,
+        "localSnapshot": "candidate",
+        "serverAck": true,
+        "serverGeneration": 10,
+        "serverSnapshot": "candidate"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Recover existing local outbox for g4, no server ack yet.",
+        "Reconnect and validate expected server g9; commit exact closure and original operation result in g10.",
+        "Verify response/lookup and persist local delivery confirmation separately."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-storage-denial",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "clientOutcomeWhileUnknown": "pending-or-unknown-not-acked",
+        "serverAck": false,
+        "serverGeneration": 9,
+        "snapshot": "base"
+      },
+      "initial": "server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Inject disposable authority storage failure before successful DB commit; observe transaction abort or unknown result; read back after authority becomes available."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-startup-damaged-closure",
+      "expected": {
+        "currentPointerObserved": 10,
+        "newServerAck": false,
+        "recoveryStatus": "required",
+        "silentFallback": false,
+        "verifiedRecoveredGeneration": null
+      },
+      "initial": "server-committed-g10",
+      "observed": null,
+      "plannedProcedure": [
+        "Construct damaged isolated recovery candidate with new committed pointer but missing referenced asset; validate startup/reopen before serving a recovered page."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "desktop-sqlite-isolated-restore",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "existingAuthorityUnchanged": true,
+        "restoredGeneration": 4,
+        "snapshot": "candidate"
+      },
+      "initial": "local-committed-g4",
+      "observed": null,
+      "plannedProcedure": [
+        "Use the candidate's reviewed consistent backup mechanism including page/asset closure.",
+        "Restore into empty isolated authority, never live overwrite; compare pointer, codec bytes and exact asset hashes."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "server-postgresql-isolated-restore",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "existingAuthorityUnchanged": true,
+        "restoredGeneration": 10,
+        "snapshot": "candidate"
+      },
+      "initial": "server-committed-g10",
+      "observed": null,
+      "plannedProcedure": [
+        "Use the candidate's reviewed consistent backup mechanism including page/asset closure.",
+        "Restore into empty isolated authority, never live overwrite; compare pointer, codec bytes and exact asset hashes."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "disqualify-split-transaction",
+      "expected": {
+        "candidateDisposition": "hold-or-narrow-scope",
+        "reason": "snapshot-closure-not-atomic",
+        "unjustifiedDurabilityClaim": false
+      },
+      "initial": "local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Remove the required multi-record atomic transaction: publish document pointer in one write and new referenced bytes in a second.",
+        "Terminate between the writes and inspect the planned claimed durability."
+      ],
+      "status": "Not run",
+      "target": "design-review"
+    },
+    {
+      "caseId": "disqualify-unvalidated-startup",
+      "expected": {
+        "candidateDisposition": "hold-or-narrow-scope",
+        "reason": "startup-recovery-not-established",
+        "unjustifiedDurabilityClaim": false
+      },
+      "initial": "local-committed-g4",
+      "observed": null,
+      "plannedProcedure": [
+        "Remove startup byte-closure verification; present g4 pointer despite missing A1.",
+        "Review whether a recovered document may be asserted."
+      ],
+      "status": "Not run",
+      "target": "design-review"
+    },
+    {
+      "caseId": "browser-indexeddb-preserve-opaque-sidecar",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "deliveryRecord": "pending",
+        "newLocalDurableAck": true,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 4,
+        "serverAck": false,
+        "snapshot": "sidecarPreservedCandidate"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit the exact sidecarPreservedCandidate known edit and complete A0/A1 workspace attachment closure through the codec/production authority.",
+        "Validate identical feature token, canonical opaque bag bytes, document ID and P1 association; the inert URI must not reach any asset resolver.",
+        "Commit under the qualified authority, reopen and compare exact payload and stable association."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-refuse-opaque-dropped",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "error": "opaque-extension-preservation-required",
+        "newLocalDurableAck": false,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarDroppedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "browser-indexeddb-refuse-opaque-reassociated",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "error": "opaque-extension-preservation-required",
+        "newLocalDurableAck": false,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarReassociatedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "browser-indexeddb"
+    },
+    {
+      "caseId": "desktop-sqlite-preserve-opaque-sidecar",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "deliveryRecord": "pending",
+        "newLocalDurableAck": true,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 4,
+        "serverAck": false,
+        "snapshot": "sidecarPreservedCandidate"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit the exact sidecarPreservedCandidate known edit and complete A0/A1 workspace attachment closure through the codec/production authority.",
+        "Validate identical feature token, canonical opaque bag bytes, document ID and P1 association; the inert URI must not reach any asset resolver.",
+        "Commit under the qualified authority, reopen and compare exact payload and stable association."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-refuse-opaque-dropped",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "error": "opaque-extension-preservation-required",
+        "newLocalDurableAck": false,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarDroppedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "desktop-sqlite-refuse-opaque-reassociated",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "deliveryRecord": "absent",
+        "error": "opaque-extension-preservation-required",
+        "newLocalDurableAck": false,
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "recoveredGeneration": 3,
+        "serverAck": false,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-local-base-working-edit",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarReassociatedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "desktop-sqlite"
+    },
+    {
+      "caseId": "server-postgresql-preserve-opaque-sidecar",
+      "expected": {
+        "attachedAssets": [
+          "A0",
+          "A1"
+        ],
+        "operationResult": "g10-original",
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "serverAck": true,
+        "serverGeneration": 10,
+        "snapshot": "sidecarPreservedCandidate"
+      },
+      "initial": "sidecar-server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit the exact sidecarPreservedCandidate known edit and complete A0/A1 workspace attachment closure through the codec/production authority.",
+        "Validate identical feature token, canonical opaque bag bytes, document ID and P1 association; the inert URI must not reach any asset resolver.",
+        "Commit under the qualified authority, reopen and compare exact payload and stable association."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-postgresql-refuse-opaque-dropped",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "opaque-extension-preservation-required",
+        "operationResult": "absent",
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "serverAck": false,
+        "serverGeneration": 9,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarDroppedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    },
+    {
+      "caseId": "server-postgresql-refuse-opaque-reassociated",
+      "expected": {
+        "attachedAssets": [
+          "A0"
+        ],
+        "error": "opaque-extension-preservation-required",
+        "operationResult": "absent",
+        "outboundAssetResolutions": 0,
+        "preservedSidecar": {
+          "blockId": "P1",
+          "documentId": "doc-store",
+          "token": "example.fixture-note@1",
+          "valueSha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78"
+        },
+        "serverAck": false,
+        "serverGeneration": 9,
+        "snapshot": "sidecarBase"
+      },
+      "initial": "sidecar-server-base-local-pending",
+      "observed": null,
+      "plannedProcedure": [
+        "Submit sidecarReassociatedCandidate under the same existing logical lineage and operation boundary, with otherwise valid known edit and complete A0/A1 byte closure. No reviewed opaque-feature transformation authorizes it.",
+        "Validate existing and proposed sidecar token/value/document/block association before pointer promotion; verify no URI fetch or new operation/delivery record.",
+        "Read back original committed generation, snapshot, original P1 bag and attachments."
+      ],
+      "status": "Not run",
+      "target": "server-postgresql"
+    }
+  ],
+  "fixtureId": "store-authority-failure-matrix",
+  "fixtureRevision": 2,
+  "initialStates": {
+    "local-base-working-edit": {
+      "deliveryRecord": "absent",
+      "localAttachments": [
+        "A0"
+      ],
+      "localGeneration": 3,
+      "localSnapshot": "base",
+      "priorCoreRevision": 7,
+      "serverGeneration": 9,
+      "serverSnapshot": "base",
+      "workingAttachments": [
+        "A0",
+        "A1"
+      ],
+      "workingCoreRevision": 8,
+      "workingEdit": {
+        "blockId": "P1",
+        "kind": "insert-text",
+        "startByte": 5,
+        "text": " saved"
+      },
+      "workingSnapshot": "candidate",
+      "workspacePage": "page-fixture"
+    },
+    "local-committed-g4": {
+      "deliveryRecord": "pending",
+      "localAttachments": [
+        "A0",
+        "A1"
+      ],
+      "localGeneration": 4,
+      "localSnapshot": "candidate",
+      "serverGeneration": 9
+    },
+    "server-base-local-pending": {
+      "deliveryRecord": "pending",
+      "expectedServerGeneration": 9,
+      "localAttachments": [
+        "A0",
+        "A1"
+      ],
+      "localGeneration": 4,
+      "localSnapshot": "candidate",
+      "operationId": "request-fixture-1",
+      "serverAttachments": [
+        "A0"
+      ],
+      "serverGeneration": 9,
+      "serverSnapshot": "base"
+    },
+    "server-committed-g10": {
+      "operationId": "request-fixture-1",
+      "operationResult": "g10-original",
+      "serverAttachments": [
+        "A0",
+        "A1"
+      ],
+      "serverGeneration": 10,
+      "serverSnapshot": "candidate"
+    },
+    "sidecar-local-base-working-edit": {
+      "deliveryRecord": "absent",
+      "localAttachments": [
+        "A0"
+      ],
+      "localGeneration": 3,
+      "localSnapshot": "sidecarBase",
+      "priorCoreRevision": 7,
+      "serverGeneration": 9,
+      "workingAttachments": [
+        "A0",
+        "A1"
+      ],
+      "workingCoreRevision": 8,
+      "workingSnapshot": "sidecarPreservedCandidate"
+    },
+    "sidecar-server-base-local-pending": {
+      "deliveryRecord": "pending",
+      "expectedServerGeneration": 9,
+      "localAttachments": [
+        "A0",
+        "A1"
+      ],
+      "localGeneration": 4,
+      "localSnapshot": "sidecarPreservedCandidate",
+      "operationId": "request-sidecar-fixture-1",
+      "serverAttachments": [
+        "A0"
+      ],
+      "serverGeneration": 9,
+      "serverSnapshot": "sidecarBase"
+    }
+  },
+  "notation": "Core revision is session correlation only; local/server generations and operation identity are separate. Canonical snapshot strings are the CODEC-001 v1 review schema; asset references here are workspace attachment metadata, not unrecognized core blocks. SHA-256 covers exact UTF-8 bytes, no BOM/final LF in snapshot string. JSON key sorting is equivalent to JCS for these ASCII-keyed, string/empty-array, safe-integer examples; not a general codec implementation. Byte payloads are exact hex strings.",
+  "opaqueSidecarControl": {
+    "association": {
+      "blockId": "P1",
+      "documentId": "doc-store"
+    },
+    "exactOpaqueValue": {
+      "canonicalUtf8": "{\"label\":\"inert synthetic metadata\",\"uri\":\"https://example.invalid/opaque-attachment\",\"values\":[1,true,null]}",
+      "sha256": "6c0dbc676ec469e2e070e7af8de4fb144d6ee9947bd99255d0551668c0c8ab78",
+      "sizeBytes": 109
+    },
+    "expectedOutboundAssetResolutions": 0,
+    "knownEdit": "Append ' saved' at P1 byte 5; P2 and stable IDs untouched.",
+    "unknownOptionalToken": "example.fixture-note@1",
+    "uriPurpose": "Inert synthetic string, never an attachment reference, permission, executable markup or network action."
+  },
+  "provenance": {
+    "origin": "Original synthetic page/attachment IDs, text and bytes authored for specification review; no real workspace or credentials, no imported asset",
+    "scope": "Decision review and proposed future independent target runs after admission/authorization; no project license or product result implied"
+  },
+  "reviewRules": "Use each row independently. If pre/post-commit fault point cannot be established, capture is incomplete, not a pass. Run browser, desktop and server observations independently; design controls are not product execution. A generation/reference label alone does not prove closure; compare exact canonical snapshot/asset bytes, pointer and scoped operation-result identity. Missing/unsupported target or incomplete evidence remains Not run/Hold. No new authority has been deployed.",
+  "snapshots": {
+    "base": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"draft\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "fe6bdeb37a64490dd851b0e867186936241f505bac7bdc047423a7d0e5fbdece",
+      "sizeBytes": 405
+    },
+    "candidate": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"draft saved\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "b5cf2bbc969c0c02ff9d1383547de991a68b7c0d79d10e369992c1218719a276",
+      "sizeBytes": 411
+    },
+    "conflictingRequest": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"draft different\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "10dd5cd4a378b787a6a57872c194e06c76b64916ef9f04cc469ca2ce6dc40a12",
+      "sizeBytes": 415
+    },
+    "sidecarBase": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"extensionData\":{\"example.fixture-note@1\":{\"label\":\"inert synthetic metadata\",\"uri\":\"https://example.invalid/opaque-attachment\",\"values\":[1,true,null]}},\"markRuns\":[],\"properties\":{},\"text\":\"draft\",\"type\":\"paragraph\"},{\"blockId\":\"P2\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"keep\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[\"example.fixture-note@1\"],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\",\"P2\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "beb1d5e314e37e6105436e708a0595dea5f13ad415b48279bba052449098f2fb",
+      "sizeBytes": 681
+    },
+    "sidecarDroppedCandidate": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"draft saved\",\"type\":\"paragraph\"},{\"blockId\":\"P2\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"keep\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\",\"P2\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "f765bc33433fbd53006031fb152f4fa3c436a97b3b1d2f67e81642bb9caf50aa",
+      "sizeBytes": 510
+    },
+    "sidecarPreservedCandidate": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"extensionData\":{\"example.fixture-note@1\":{\"label\":\"inert synthetic metadata\",\"uri\":\"https://example.invalid/opaque-attachment\",\"values\":[1,true,null]}},\"markRuns\":[],\"properties\":{},\"text\":\"draft saved\",\"type\":\"paragraph\"},{\"blockId\":\"P2\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"keep\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[\"example.fixture-note@1\"],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\",\"P2\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "02eb2d4528f4bf1927eb33ce83b91f76990781f2770df0b2f9937edc83b475ff",
+      "sizeBytes": 687
+    },
+    "sidecarReassociatedCandidate": {
+      "canonicalUtf8": "{\"blocks\":[{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"draft saved\",\"type\":\"paragraph\"},{\"blockId\":\"P2\",\"childIds\":[],\"extensionData\":{\"example.fixture-note@1\":{\"label\":\"inert synthetic metadata\",\"uri\":\"https://example.invalid/opaque-attachment\",\"values\":[1,true,null]}},\"markRuns\":[],\"properties\":{},\"text\":\"keep\",\"type\":\"paragraph\"}],\"documentId\":\"doc-store\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[\"example.fixture-note@1\"],\"requiredFeatures\":[],\"rootChildIds\":[\"P1\",\"P2\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+      "sha256": "8ae3d45b2ae8ac843531e9bdbdcdb0b4011402d6a62b8999b6694e2161b2f50c",
+      "sizeBytes": 687
+    }
+  },
+  "sourceIssue": "STORE-001",
+  "status": "Proposed S0 design fixture; all observations Not run; not supported runtime behavior",
+  "supersedesProvisionalRevision": {
+    "reason": "Supersede held review candidate: add the opaque-sidecar preservation and refusal cases; prior plan remains Not run.",
+    "revision": 1,
+    "sha256": "d8f306b7f268e6033777a7c1b8a8e8e189ac22aae4d5026679d5b959e657fbee"
+  }
+}
