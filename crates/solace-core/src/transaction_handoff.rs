@@ -8,9 +8,10 @@
 
 use crate::{
     Revision,
-    block_schema::{SchemaError, account_supplied_properties},
+    block_schema::{SchemaError, account_supplied_properties, known_block_properties},
     block_store::Parent,
-    model::BlockId,
+    change_sets::{MarkAdjustment, Supplement},
+    model::{Block, BlockId},
     transactions::{CommittedTransition, OperationEffect},
 };
 use std::{collections::VecDeque, sync::Arc};
@@ -131,7 +132,12 @@ impl PendingOutboundTransitions {
     }
 }
 
-/// Internal logical handoff metadata representation v1 (not wire size):
+/// Internal logical handoff representation v2 (not wire size):
+/// v1 metadata plus one supplement tag per actual effect, retained new
+/// block body/authoritative mark runs or specialized payload, and root flag
+/// + ordered affected ID list. Account every actually owned supplemental
+/// field. Borrowing ordinary effect text/IDs into the view is not a second
+/// copy. Caller-specific selection projection is not retained here.
 /// one version tag; scoped lineage marker; document/schema/profile text as
 /// 4-byte length + exact UTF-8; schema version; two 8-byte opaque revision
 /// accounting terms; optional charge metadata tag+8; 4-byte effect count.
@@ -169,6 +175,70 @@ impl Measure {
         }
         Ok(())
     }
+
+    fn block_payload(&mut self, block: &Block) -> Result<(), ChargeOverflow> {
+        // Complete owned new-block payload; its ID is separately retained
+        // inside this actual copied Block. Known schema property accounting
+        // remains shared with model admission.
+        self.id(block.id())?;
+        self.charge(1)?; // exact known type tag
+        let (_, properties) = known_block_properties(block)?;
+        account_supplied_properties(
+            properties
+                .iter()
+                .map(|(key, value)| (key.as_str(), Some(value))),
+            |n| self.charge(n),
+        )?;
+        self.charge(4)?; // child count
+        for id in block.child_ids() {
+            self.id(id)?;
+        }
+        self.charge(1)?; // text optional tag
+        if let Some(text) = block.rich_text() {
+            self.text(text.text())?;
+            self.charge(4)?; // canonical sparse run count
+            for run in text.runs() {
+                self.charge(16 + 4)?; // two logical coordinates and mark count
+                self.charge(run.marks().iter().count())?;
+            }
+        }
+        Ok(())
+    }
+    fn adjustment(&mut self, value: &MarkAdjustment) -> Result<(), ChargeOverflow> {
+        self.charge(16 + 4)?; // region and run count
+        for run in &value.runs {
+            self.charge(16 + 4)?; // run coordinates, mark count
+            self.charge(run.marks.len())?;
+        }
+        Ok(())
+    }
+    fn adjustments(&mut self, values: &[MarkAdjustment]) -> Result<(), ChargeOverflow> {
+        self.charge(4)?;
+        for value in values {
+            self.adjustment(value)?;
+        }
+        Ok(())
+    }
+    fn supplement(&mut self, value: &Supplement) -> Result<(), ChargeOverflow> {
+        self.charge(1)?; // supplement discriminator
+        match value {
+            Supplement::None => Ok(()),
+            Supplement::Inserted(block) => self.block_payload(block),
+            Supplement::Text(adjustments) => self.adjustments(adjustments),
+            Supplement::Mark(adjustment) => self.adjustment(adjustment),
+            Supplement::Split(p) => {
+                self.charge(8)?; // original trim extent
+                self.adjustments(&p.first_adjustments)?;
+                self.block_payload(&p.second)
+            }
+            Supplement::Join(p) => {
+                self.charge(16)?; // exact removed index + insert position
+                self.text(&p.inserted_text)?;
+                self.adjustments(&p.mark_adjustments)
+            }
+        }
+    }
+
     fn effect(&mut self, effect: &OperationEffect) -> Result<(), ChargeOverflow> {
         self.charge(1 + 8 + 3 * 8)?;
         match effect {
@@ -276,6 +346,11 @@ fn measure_entry(record: &CommittedTransition) -> Result<usize, ChargeOverflow> 
     m.charge(16 + 1 + 8 + 4)?;
     for applied in record.effects() {
         m.effect(&applied.effect)?;
+        m.supplement(&applied.supplement)?;
+    }
+    m.charge(1 + 4)?; // root-list change indicator + affected ID count
+    for id in &record.compact_summary().affected {
+        m.id(id)?;
     }
     Ok(m.0)
 }

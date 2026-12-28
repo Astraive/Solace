@@ -12,6 +12,7 @@ pub mod block_moves;
 pub mod block_schema;
 pub mod block_split;
 pub mod block_store;
+pub mod change_sets;
 pub mod mark_edits;
 pub mod model;
 pub mod property_edits;

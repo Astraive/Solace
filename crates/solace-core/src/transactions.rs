@@ -5,7 +5,7 @@
 //! operations, and either commits one successor plus one transition handoff or
 //! leaves all engine-owned state unchanged. History-transition and pending
 //! outbound intake here are bounded metadata handoffs, not undo replay,
-//! compact renderer deltas, storage or network authority. Caller selection
+//! storage or network authority. Compact semantic change records derive from actual staged effects. Caller selection
 //! mapping is per-dispatch and separate from the shared transition handoff.
 
 use crate::{
@@ -15,6 +15,7 @@ use crate::{
     block_moves::MoveTarget,
     block_schema::{PropertyValue, SchemaBoundSnapshot, SchemaIdentity},
     block_store::{LookupError, Parent, StoreError},
+    change_sets::{CompactSummary, Supplement, capture_join, capture_split},
     mark_edits::{MarkEditAction, checked_mark},
     model::{Block, BlockId, BlockType, DocumentId},
     property_edits::PropertyChange,
@@ -195,6 +196,7 @@ pub struct AppliedOperation {
     pub operation_index: usize,
     pub counts: AppliedCounts,
     pub effect: OperationEffect,
+    pub(crate) supplement: Supplement,
 }
 
 /// Single immutable accepted-transition handoff. No old or new full model
@@ -204,6 +206,7 @@ pub struct CommittedTransition {
     context: TransactionContext,
     revision: Revision,
     effects: Vec<AppliedOperation>,
+    compact_summary: CompactSummary,
     handoff_charge: Option<usize>,
 }
 impl CommittedTransition {
@@ -221,6 +224,18 @@ impl CommittedTransition {
     }
     pub fn effects(&self) -> &[AppliedOperation] {
         &self.effects
+    }
+    /// Complete ordinary compact projection. Accepted specialized history
+    /// replay may later explicitly require resnapshot instead of supplying a
+    /// guessed ordinary record stream.
+    pub fn change_set(
+        &self,
+    ) -> Result<crate::change_sets::ChangeSetView<'_>, crate::change_sets::ChangeSetUnavailable>
+    {
+        Ok(crate::change_sets::ChangeSetView::new(self))
+    }
+    pub(crate) fn compact_summary(&self) -> &CompactSummary {
+        &self.compact_summary
     }
     /// Logical metadata handoff charge, not a portable or undo-record size.
     /// None indicates checked accounting could not represent the value.
@@ -353,7 +368,7 @@ impl TransactionSession {
         .map_err(|_| internal(InternalFault::InconsistentStage))?;
         let mut effects = Vec::new();
         for (operation_index, operation) in operations.into_iter().enumerate() {
-            if let Some(effect) =
+            if let Some((effect, supplement)) =
                 apply_operation(&mut stage, operation).map_err(|error| error.at(operation_index))?
             {
                 selection.observe(&stage, operation_index, &effect)?;
@@ -361,6 +376,7 @@ impl TransactionSession {
                     operation_index,
                     counts: AppliedCounts::from_stage(&stage),
                     effect,
+                    supplement,
                 });
             }
         }
@@ -395,10 +411,13 @@ impl TransactionSession {
         let mut destination_context = context.clone();
         destination_context.base_revision = revision;
         let selection = selection.finish(&snapshot, destination_context)?;
+        let compact_summary = CompactSummary::from_effects(&effects)
+            .map_err(|_| internal(InternalFault::InconsistentStage))?;
         let mut record = CommittedTransition {
             context,
             revision,
             effects,
+            compact_summary,
             handoff_charge: None,
         };
         record.handoff_charge = measure_handoff(&record);
@@ -432,8 +451,8 @@ fn internal(fault: InternalFault) -> TransactionError {
 fn apply_operation(
     stage: &mut StructuralStage,
     operation: Operation,
-) -> Result<Option<OperationEffect>, StageFailure> {
-    let effect = match operation {
+) -> Result<Option<(OperationEffect, Supplement)>, StageFailure> {
+    let (effect, supplement) = match operation {
         Operation::Insert {
             parent,
             index,
@@ -453,15 +472,22 @@ fn apply_operation(
                 }
                 Err(error) => return Err(error.into()),
             }
-            OperationEffect::Insert { id, parent, index }
+            let inserted = stage.lookup(&id)?.clone();
+            (
+                OperationEffect::Insert { id, parent, index },
+                Supplement::Inserted(inserted),
+            )
         }
         Operation::Delete { target } => {
             let receipt = stage.delete_subtree(target)?;
-            OperationEffect::Delete {
-                parent: receipt.original_parent().clone(),
-                index: receipt.original_index(),
-                removed: receipt.removed_ids().cloned().collect(),
-            }
+            (
+                OperationEffect::Delete {
+                    parent: receipt.original_parent().clone(),
+                    index: receipt.original_index(),
+                    removed: receipt.removed_ids().cloned().collect(),
+                },
+                Supplement::None,
+            )
         }
         Operation::Move {
             target,
@@ -472,13 +498,16 @@ fn apply_operation(
             if !receipt.changed {
                 return Ok(None);
             }
-            OperationEffect::Move {
-                id: receipt.block_id,
-                source_parent: receipt.source_parent,
-                source_index: receipt.source_index,
-                destination_parent: receipt.destination_parent,
-                destination_index: receipt.destination_index,
-            }
+            (
+                OperationEffect::Move {
+                    id: receipt.block_id,
+                    source_parent: receipt.source_parent,
+                    source_index: receipt.source_index,
+                    destination_parent: receipt.destination_parent,
+                    destination_index: receipt.destination_index,
+                },
+                Supplement::None,
+            )
         }
         Operation::ReplaceText {
             target,
@@ -486,15 +515,20 @@ fn apply_operation(
             end_byte,
             text,
         } => {
-            if !stage.stage_replace_text(&target, start_byte, end_byte, &text)? {
+            let Some(supplement) =
+                stage.stage_replace_text(&target, start_byte, end_byte, &text)?
+            else {
                 return Ok(None);
-            }
-            OperationEffect::TextSplice {
-                id: target,
-                start_byte,
-                end_byte,
-                inserted_text: text,
-            }
+            };
+            (
+                OperationEffect::TextSplice {
+                    id: target,
+                    start_byte,
+                    end_byte,
+                    inserted_text: text,
+                },
+                supplement,
+            )
         }
         Operation::EditMark {
             target,
@@ -503,27 +537,35 @@ fn apply_operation(
             mark,
             action,
         } => {
-            if !stage.stage_edit_mark(&target, start_byte, end_byte, &mark, action)? {
+            let Some(supplement) =
+                stage.stage_edit_mark(&target, start_byte, end_byte, &mark, action)?
+            else {
                 return Ok(None);
-            }
+            };
             let mark = checked_mark(&mark)?;
-            OperationEffect::Mark {
-                id: target,
-                start_byte,
-                end_byte,
-                mark,
-                action,
-            }
+            (
+                OperationEffect::Mark {
+                    id: target,
+                    start_byte,
+                    end_byte,
+                    mark,
+                    action,
+                },
+                supplement,
+            )
         }
         Operation::UpdateProperties { target, patch } => {
             let entries = stage.stage_property_patch(&target, patch)?;
             if entries.is_empty() {
                 return Ok(None);
             }
-            OperationEffect::Properties {
-                id: target,
-                entries,
-            }
+            (
+                OperationEffect::Properties {
+                    id: target,
+                    entries,
+                },
+                Supplement::None,
+            )
         }
         Operation::Split {
             target,
@@ -531,14 +573,26 @@ fn apply_operation(
             new_id,
             second_type,
         } => {
-            let result = stage.split_text_block(&target, split_byte, new_id, second_type)?;
-            OperationEffect::Split {
-                first_id: result.first_id().clone(),
-                second_id: result.second_id().clone(),
-                parent: result.parent().clone(),
-                second_index: result.second_index(),
-                split_byte: result.split_byte(),
-            }
+            let (result, supplement) = stage.split_text_block_observed(
+                &target,
+                split_byte,
+                new_id,
+                second_type,
+                |before, first, second| {
+                    capture_split(before, first, second)
+                        .map_err(|_| crate::block_split::SplitError::ComputedOffsetInvalid)
+                },
+            )?;
+            (
+                OperationEffect::Split {
+                    first_id: result.first_id().clone(),
+                    second_id: result.second_id().clone(),
+                    parent: result.parent().clone(),
+                    second_index: result.second_index(),
+                    split_byte: result.split_byte(),
+                },
+                supplement,
+            )
         }
         Operation::Join {
             left,
@@ -554,16 +608,31 @@ fn apply_operation(
             if removed.next().is_some() {
                 return Err(StageFailure::inconsistent());
             }
-            OperationEffect::Join {
-                left: result.left_id().clone(),
-                right: result.right_id().clone(),
-                survivor: result.survivor_id().clone(),
-                parent: result.parent().clone(),
-                survivor_index: result.survivor_index(),
-                old_left_byte_extent: result.old_left_byte_extent(),
-                removed: id,
-            }
+            let removed_block = result
+                .removed()
+                .removed_blocks()
+                .first()
+                .ok_or_else(StageFailure::inconsistent)?;
+            let supplement = capture_join(
+                result.prior_survivor(),
+                removed_block,
+                result.removed().original_index(),
+                stage.lookup(result.survivor_id())?,
+                result.left_id() == result.survivor_id(),
+            )?;
+            (
+                OperationEffect::Join {
+                    left: result.left_id().clone(),
+                    right: result.right_id().clone(),
+                    survivor: result.survivor_id().clone(),
+                    parent: result.parent().clone(),
+                    survivor_index: result.survivor_index(),
+                    old_left_byte_extent: result.old_left_byte_extent(),
+                    removed: id,
+                },
+                supplement,
+            )
         }
     };
-    Ok(Some(effect))
+    Ok(Some((effect, supplement)))
 }
