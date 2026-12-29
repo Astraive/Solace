@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "native-core-only",
+  "fixture": "s0-benchmark-rich-* semantic recipe v1; CORE028 commands v1",
+  "sourceRevision": "d9a55d9429a8cf52a8cc7447189a78634b1e455c",
+  "sourceTree": "1e17d416b5f2f3f2ab116e169bfbd8e89d8fc341",
+  "sourceClean": true,
+  "sourcePins": {
+    "Cargo.toml": "60518f7824b745f189f25e5668474b936637e6ea1a2e358dc5bb907ec4f2bc91",
+    "Cargo.lock": "24fe3a90f00ddc79e4bd09cb0146f529ec0e6aabbe401ddbcfc3e36ab719a9e4",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "crates/solace-core/Cargo.toml": "f5312ac259166a06fd0becc30abbcd4082d903f76e18d5eb8c85b80e4dde6bd9",
+    "crates/solace-core/benches/engine_cost.rs": "2c347d6b0d07f0bb1b132b93814a947d47f93d50b9a2ef780808aafe0d169eaf",
+    "crates/solace-core/benches/engine_cost/fixture.rs": "1c6fde1c17eb74aab9049cf13345c30ffdc41807db7acf56f661351b985731af",
+    "crates/solace-core/src/change_sets/fixture_trace.rs": "e11245c4e43164430f8950d069eec53513fc33ca7e6baac246f5bb05be5c56ec",
+    "benchmarks/engine/run-engine-cost.py": "252b3e63b1435c51bc98e3fedc38ca3bc2b77d7ac882c48681e096cb2229369a",
+    "scripts/generate-s0-benchmark-inputs.py": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+  },
+  "artifact": {
+    "sha256": "456263876ba3e0d12e2e2994fd199b98582758b7c48a004838d689ce4655240b",
+    "sizeBytes": 1093552
+  },
+  "toolchain": {
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+  },
+  "target": {
+    "osKernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "logicalCpuCount": 9,
+    "cpuAffinityCount": 9,
+    "memoryTotal": "10206448 kB",
+    "cgroupCpuMax": "unavailable",
+    "cgroupMemoryMax": "unavailable",
+    "scope": "shared Linux cloud process; power/thermal/frequency/background contention uncontrolled; no platform qualification"
+  },
+  "samplePlan": {
+    "seed": 20261228,
+    "pairsPerCell": 30,
+    "totalCells": 18,
+    "orderPolicy": "balanced AB/BA shuffled within each cell; shuffled cell pairs with seeded PRNG; single sequential fresh process per arm",
+    "cold": "first transaction of fresh process after untimed native fixture admission; OS cache not flushed",
+    "warm": "one identical untimed transaction with fresh disposable session, then reset same fixture; process/OS caches reused, no previous model/session",
+    "timeoutSeconds": 45,
+    "metric": "native actual driver apply_with_history ns, intentional copy ns separately, explicit snapshot-read ns separately; no codec/render/startup work in transaction timer",
+    "rss": "Linux process VmRSS before/after transaction and optional retained control, VmHWM coarse process high-water; includes allocator and fixture/reference data, not isolated model allocation",
+    "analysis": "nearest rank ceil(p*n) p50/p95, complete passing pairs only; retain all failed/invalid attempts, no replacement/outlier trimming; <30 valid pairs unavailable for full result",
+    "timingMode": "full"
+  }
+}
