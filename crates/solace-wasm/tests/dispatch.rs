@@ -447,3 +447,109 @@ fn bounded_property_inputs_distinguish_wire_admission_and_actual_schema() {
     );
     assert!(Arc::ptr_eq(a.revisioned_snapshot().view(), old.view()));
 }
+
+/// Independent test-only literal SPS1 writer, not the public #133 capture.
+/// Explicit root/child identity references and preorder rows are emitted
+/// once to compare the exact real admitted model's charge to byte extent.
+fn measured_test_projection(s: &ProjectedTransactionSession, stamp: u64) -> Vec<u8> {
+    use solace_core::{
+        model::{BlockProperties, BlockType},
+        rich_text::Mark,
+    };
+    let captured = s.revisioned_snapshot();
+    let context = captured.context();
+    let snapshot = captured.view();
+    let mut out = b"SPS1".to_vec();
+    out.extend_from_slice(&1u16.to_le_bytes());
+    out.extend_from_slice(&0u16.to_le_bytes());
+    out.extend_from_slice(&0u32.to_le_bytes());
+    out.extend_from_slice(&stamp.to_le_bytes());
+    out.extend(identity(context.document_id.as_str()));
+    out.extend(identity(context.schema_identity.id()));
+    out.extend_from_slice(&context.schema_identity.version().to_le_bytes());
+    out.extend(identity(&context.validation_profile));
+    out.extend(identity("uax29-17.0.0-default-egc"));
+    out.extend_from_slice(&context.base_revision.bridge_v1_bytes());
+    let root = snapshot.root_child_ids();
+    out.extend_from_slice(&u32::try_from(root.len()).unwrap().to_le_bytes());
+    for id in root {
+        out.extend(identity(id.as_str()));
+    }
+    out.extend_from_slice(
+        &u32::try_from(snapshot.blocks().len())
+            .unwrap()
+            .to_le_bytes(),
+    );
+    for row in snapshot.blocks() {
+        out.extend(identity(row.id().as_str()));
+        out.push(match row.block_type() {
+            BlockType::Group => 0,
+            BlockType::Paragraph => 1,
+            BlockType::Heading => 2,
+        });
+        out.push(match row.properties() {
+            BlockProperties::Empty => 0,
+            BlockProperties::Heading { level } => level.get(),
+        });
+        out.extend_from_slice(&u32::try_from(row.child_ids().len()).unwrap().to_le_bytes());
+        for id in row.child_ids() {
+            out.extend(identity(id.as_str()));
+        }
+        let text = row.text().unwrap_or("");
+        out.extend_from_slice(&u32::try_from(text.len()).unwrap().to_le_bytes());
+        out.extend_from_slice(text.as_bytes());
+        let runs = row.rich_text().map(|rich| rich.runs()).unwrap_or(&[]);
+        out.extend_from_slice(&u32::try_from(runs.len()).unwrap().to_le_bytes());
+        for run in runs {
+            out.extend_from_slice(&u32::try_from(run.start_byte()).unwrap().to_le_bytes());
+            out.extend_from_slice(&u32::try_from(run.end_byte()).unwrap().to_le_bytes());
+            out.push(
+                u8::from(run.marks().contains(Mark::Bold))
+                    | (u8::from(run.marks().contains(Mark::Emphasis)) << 1),
+            );
+        }
+    }
+    let n = u32::try_from(out.len()).unwrap();
+    out[8..12].copy_from_slice(&n.to_le_bytes());
+    out
+}
+#[test]
+fn actual_known_semantic_projection_exact_footprint_not_public_capture() {
+    let mut a = open(A);
+    let b = open(B);
+    assert_eq!(
+        measured_test_projection(&a, 1).len() as u64,
+        a.projection_bytes()
+    );
+    assert_eq!(
+        measured_test_projection(&b, 2).len() as u64,
+        b.projection_bytes()
+    );
+    assert_eq!(a.projection_bytes(), 252);
+    assert_eq!(b.projection_bytes(), 228);
+    call(&mut a, MIX).unwrap();
+    assert_eq!(
+        measured_test_projection(&a, 1).len() as u64,
+        a.projection_bytes()
+    );
+    assert_eq!(a.projection_bytes(), 252);
+    let mut bom = open(include_bytes!(
+        "../../../tests/fixtures/wasm/dispatch-v1/bom-leading-doc.json"
+    ));
+    assert!(bom.context().document_id.as_str().starts_with('\u{feff}'));
+    assert_eq!(
+        measured_test_projection(&bom, 1).len() as u64,
+        bom.projection_bytes()
+    );
+    assert_eq!(bom.projection_bytes(), 255);
+    call(
+        &mut bom,
+        include_bytes!("../../../tests/fixtures/wasm/dispatch-v1/bom-command.bin"),
+    )
+    .unwrap();
+    assert_eq!(bom.projection_bytes(), 255);
+    assert_eq!(
+        measured_test_projection(&bom, 1).len() as u64,
+        bom.projection_bytes()
+    );
+}

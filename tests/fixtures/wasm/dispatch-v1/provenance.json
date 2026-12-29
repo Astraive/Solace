@@ -124,8 +124,8 @@
     },
     {
       "path": "crates/solace-wasm/tests/dispatch.rs",
-      "bytes": 14675,
-      "sha256": "d9b560e8e0c7ca7652a8af1bb90536e7c3544689b0935a9575169021fea44d68"
+      "bytes": 18797,
+      "sha256": "9f1ecb2fd8f3d2edd478e2fd4501720b4988466269ac1ee8471fefcd39911559"
     },
     {
       "path": "crates/solace-wasm/tests/dispatch_handles.rs",
@@ -150,7 +150,7 @@
   ],
   "generatedControls": {
     "native": "Deterministic original test-only frame generation in dispatch.rs test helper: actual raw64MiB valid extent but malformed trailing bytes and +1, operation count1024 equality and 1025 declared bound, seven full 1MiB insert texts plus 1048568-byte tail and 8 empty-record bytes inclusive 8MiB, plus one more byte; exact fixture inputs and typed outcomes, not producer-generated reference.",
-    "projection": "Small native actual projected cap252 calibration with independently fixed header/row cost, mixed final equal and valid +1 text/new mark run refusal preserving previous actual Arc/history/outbound. Production fixed known-profile formula is independent of the test calibration.",
+    "projection": "Small native actual projected cap252 calibration with independently fixed header/row cost, mixed final equal and valid +1 text/new mark run refusal preserving previous actual Arc/history/outbound. Production fixed known-profile formula is independent of the test calibration. Independent native test-only SPS1 field writer on actual A, B, mixed final and valid leading-scalar model verifies actual complete projected extent, not a public capture implementation.",
     "browser": "Use actual copied owned command bytes, exact field comparison via bounded independent read-only small-model fixture, actual stale/late/refusal/count/transfer/lineage/opaque/leading identity; no full capture or host cursor claim."
   }
 }
