@@ -399,6 +399,10 @@ fn actual_core028_rich_copy_and_compact_controls() {
             fixture.verify_selection(scenario, result.selection().mapping());
             expected.verify(&session.snapshot(), event.revision());
             fixture.verify(&initial, base.base_revision);
+            assert_eq!(
+                engine_cost_fixture::observed_changed_blocks(&initial, &session.snapshot()),
+                affected
+            );
             assert_eq!(trace.stage_models, 1);
             assert_eq!(trace.stage.records, n, "actual staged full model copy");
             assert_eq!(trace.stage.text_bytes, fixture.text_bytes());

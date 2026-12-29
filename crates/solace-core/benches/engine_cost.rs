@@ -33,6 +33,7 @@ struct Sample {
     hwm: Option<u64>,
     records: usize,
     affected: usize,
+    changed_blocks: usize,
     supplied: usize,
     adjustments: usize,
     handoff_charge: usize,
@@ -91,6 +92,11 @@ fn trial(fixture: &Fixture, scenario: Scenario, arm: Arm, measure: bool) -> Samp
     assert!(output.selection().context().same_lineage(&base));
     fixture.verify_selection(scenario, output.selection().mapping());
     let (records, affected, supplied, adjustments) = fixture.verify_changes(scenario, event, &base);
+    let changed_blocks = fixture::observed_changed_blocks(&initial, read.view());
+    assert_eq!(
+        changed_blocks, affected,
+        "actual changed model rows vs compact affected IDs for these traces"
+    );
     let history = s.history_summary();
     assert_eq!((history.undo_groups, history.redo_groups), (1, 0));
     assert_eq!(history.barrier, None);
@@ -120,6 +126,7 @@ fn trial(fixture: &Fixture, scenario: Scenario, arm: Arm, measure: bool) -> Samp
         hwm,
         records,
         affected,
+        changed_blocks,
         supplied,
         adjustments,
         handoff_charge,
@@ -150,7 +157,7 @@ fn main() {
     // Only a verified sample emits Pass. A failure/nonzero child remains
     // in the outer driver's raw scheduled record, excluded from percentiles.
     println!(
-        "{n}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\tPass",
+        "{n}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\tPass",
         scenario.label(),
         arm.label(),
         args[3],
@@ -162,6 +169,7 @@ fn main() {
         optional(a.hwm),
         a.records,
         a.affected,
+        a.changed_blocks,
         a.supplied,
         a.adjustments,
         a.handoff_charge,

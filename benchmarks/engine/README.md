@@ -31,6 +31,10 @@ Separate scenarios:
 Both arms run the identical actual semantic transaction and compare the
 complete pre/post snapshots, actual selection, retained history/metadata,
 and ordered compact records independently with the predeclared reference.
+Record actual changed semantic row count from an independent before/after
+stable-ID, payload and parent relation comparison, actual affected-ID and
+record counts, supplied payload and actual bounded logical handoff charge
+as trace size (not a serialized/wire byte count).
 The negative **full-copy** arm makes one actual extra full clone of the
 committed successor's roots/blocks and keeps it alive for measurement;
 the ordinary **compact** arm does not. Confirm the control clones real

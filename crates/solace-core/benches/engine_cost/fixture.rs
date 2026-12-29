@@ -460,6 +460,28 @@ impl Fixture {
     }
 }
 
+/// Independently count actual semantic changed rows, including parent
+/// relations, not emitted affected-list length. These scenarios preserve
+/// total membership; the fixture's full-model checks separately guard it.
+pub fn observed_changed_blocks(before: &SchemaBoundSnapshot, after: &SchemaBoundSnapshot) -> usize {
+    assert_eq!(before.blocks().len(), after.blocks().len());
+    after
+        .blocks()
+        .iter()
+        .filter(|row| {
+            let old = before
+                .model()
+                .lookup(row.id())
+                .expect("preserved actual row identity");
+            old.block_type() != row.block_type()
+                || old.properties() != row.properties()
+                || old.child_ids() != row.child_ids()
+                || old.rich_text() != row.rich_text()
+                || before.model().parent_of(row.id()).unwrap()
+                    != after.model().parent_of(row.id()).unwrap()
+        })
+        .count()
+}
 pub struct FullCopy {
     pub roots: Vec<BlockId>,
     pub blocks: Vec<Block>,

@@ -16,7 +16,7 @@ SCENARIOS=("local-text","deep-subtree-move","bulk-32-text")
 MODES=("cold","warm")
 ARMS=("compact","full-copy")
 SEED=20261228
-FIELDS=("size","scenario","arm","cache_state","tx_ns","copy_ns","snapshot_ns","rss_before_kib","rss_after_kib","hwm_kib","records","affected","supplied_bytes","adjustment_runs","handoff_logical_bytes","history_logical_bytes","extra_blocks","extra_text_bytes","extra_roots","verdict")
+FIELDS=("size","scenario","arm","cache_state","tx_ns","copy_ns","snapshot_ns","rss_before_kib","rss_after_kib","hwm_kib","records","affected","changed_blocks","supplied_bytes","adjustment_runs","handoff_logical_bytes","history_logical_bytes","extra_blocks","extra_text_bytes","extra_roots","verdict")
 META=("pair","order","sample","start_unix_ns","wall_ns","exit_code","failure_kind","load1")
 
 def sha(path):
@@ -90,7 +90,7 @@ def summarize(rows,smoke):
         for arm in ARMS:
             selected=[r for r in g["samples"] if r["arm"]==arm]
             metrics={}
-            for metric in ("tx_ns","copy_ns","snapshot_ns","rss_before_kib","rss_after_kib","hwm_kib","records","affected","supplied_bytes","adjustment_runs","handoff_logical_bytes","history_logical_bytes","extra_blocks","extra_text_bytes","extra_roots"):
+            for metric in ("tx_ns","copy_ns","snapshot_ns","rss_before_kib","rss_after_kib","hwm_kib","records","affected","changed_blocks","supplied_bytes","adjustment_runs","handoff_logical_bytes","history_logical_bytes","extra_blocks","extra_text_bytes","extra_roots"):
                 values=[int(r[metric]) for r in selected if str(r[metric]).isdigit()]
                 metrics[metric]={"count":len(values),"p50":percentile(values,.50),"p95":percentile(values,.95),"min":min(values,default=None),"max":max(values,default=None)}
             result["arms"][arm]=metrics
