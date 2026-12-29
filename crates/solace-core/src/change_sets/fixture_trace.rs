@@ -359,3 +359,94 @@ fn explicit_recovery_capture_is_distinct_from_ordinary_borrowed_delta_read() {
         assert_eq!(trace.other.records, 0);
     }
 }
+
+// CORE028: share the exact rich benchmark fixture/command definitions
+// with an independent, test-only observation of actual Block::clone sites.
+// This is never part of the uninstrumented release timing binary.
+use crate as engine;
+#[path = "../../benches/engine_cost/fixture.rs"]
+mod engine_cost_fixture;
+
+#[test]
+fn actual_core028_rich_copy_and_compact_controls() {
+    use crate::{
+        transactions::{TransactionOutcome, TransactionSession},
+        undo::HistoryIntent,
+    };
+    use engine_cost_fixture::{Arm, Fixture, FullCopy, SCENARIOS, SIZES, Scenario};
+    for n in SIZES {
+        let fixture = Fixture::new(n);
+        for scenario in SCENARIOS {
+            assert_eq!(Scenario::parse(scenario.label()), Some(scenario));
+            assert_eq!(Arm::parse(Arm::FullCopy.label()), Some(Arm::FullCopy));
+            assert_eq!(Arm::parse(Arm::Compact.label()), Some(Arm::Compact));
+            let initial = fixture.admit();
+            fixture.verify(&initial, initial.revision());
+            let expected = fixture.expected_after(scenario);
+            let mut session = TransactionSession::new(initial.clone());
+            let base = session.context();
+            let (batch, request) = fixture.make_batch(&session, scenario);
+            let (result, trace) = capture(|| {
+                session
+                    .apply_with_history(batch, request, HistoryIntent::Command)
+                    .unwrap()
+            });
+            let TransactionOutcome::Changed(event) = result.transaction() else {
+                panic!("expected actual compact Changed");
+            };
+            let (records, affected, supplied, adjustment_runs) =
+                fixture.verify_changes(scenario, event, &base);
+            fixture.verify_selection(scenario, result.selection().mapping());
+            expected.verify(&session.snapshot(), event.revision());
+            fixture.verify(&initial, base.base_revision);
+            assert_eq!(
+                engine_cost_fixture::observed_changed_blocks(&initial, &session.snapshot()),
+                affected
+            );
+            assert_eq!(trace.stage_models, 1);
+            assert_eq!(trace.stage.records, n, "actual staged full model copy");
+            assert_eq!(trace.stage.text_bytes, fixture.text_bytes());
+            assert_eq!(trace.stage_root_refs, 17);
+            assert_eq!(
+                trace.emitter.records, 0,
+                "ordinary emitter must not clone full model"
+            );
+            assert_eq!(trace.emitted_records, records);
+            assert_eq!(trace.affected_ids, affected);
+            assert_eq!(trace.emitted_supplied_text_bytes, supplied);
+            assert_eq!(trace.emitted_adjustment_runs, adjustment_runs);
+            // Same actual successor, negative arm makes a real deliberate
+            // extra full-copy of roots and block records outside engine.
+            let (control, extra) = capture(|| FullCopy::take(&session.snapshot()));
+            expected.verify_blocks(&control.roots, &control.blocks);
+            let (blocks, bytes, root_refs) = control.payload();
+            assert_eq!((blocks, bytes, root_refs), (n, expected.text_bytes(), 17));
+            assert_eq!(extra.other.records, blocks);
+            assert_eq!(extra.other.text_bytes, bytes);
+            assert_eq!(extra.stage.records, 0);
+            assert_eq!(extra.emitter.records, 0);
+            assert_eq!(extra.history_capture.records, 0);
+            println!(
+                "core028-copy\t{n}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\tPass",
+                scenario.label(),
+                trace.stage.records,
+                trace.stage.text_bytes,
+                trace.stage.mark_runs,
+                trace.stage_root_refs,
+                trace.emitter.records,
+                trace.emitter.text_bytes,
+                trace.history_capture.records,
+                trace.history_capture.text_bytes,
+                trace.other.records,
+                trace.other.text_bytes,
+                records,
+                affected,
+                supplied,
+                adjustment_runs,
+                extra.other.records,
+                extra.other.text_bytes,
+                extra.other.mark_runs
+            );
+        }
+    }
+}
