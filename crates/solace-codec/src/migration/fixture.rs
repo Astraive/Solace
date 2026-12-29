@@ -51,19 +51,7 @@ impl MigrationFailure {
             // Unsupported identity/meaning is distinct from an invalid
             // value of a known property (both may share SchemaMismatch).
             Self::Decode(DecodeError::Rejected(diagnostic))
-                if matches!(
-                    diagnostic.reason(),
-                    "unsupported-format"
-                        | "unsupported-format-version"
-                        | "unsupported-format-encoding"
-                        | "unsupported-schema"
-                        | "unsupported-validation-profile"
-                        | "unsupported-segmentation-profile"
-                        | "unsupported-required-feature"
-                        | "unsupported-format-field"
-                        | "unknown-block-type"
-                        | "unknown-mark"
-                ) =>
+                if diagnostic.is_unsupported_meaning() =>
             {
                 FailureDisposition::Unsupported
             }

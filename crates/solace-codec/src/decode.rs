@@ -7,6 +7,7 @@ use crate::{
         Budget, Meter, add, claim_reference, core_limit, measure_text, portable_limit,
     },
     encode::{ENCODING, EncodeError, FORMAT, FORMAT_VERSION, PortableLimit, SEGMENTATION_PROFILE},
+    import_preview::{Observer, Position, Subject, TokenRole},
     strict_json::{Kind, Span, lex},
 };
 use solace_core::{
@@ -146,15 +147,64 @@ fn required<T: Copy>(value: Option<T>) -> Result<T> {
 fn unsupported_field() -> DecodeError {
     DecodeError::portable(PortableReason::UnsupportedFormatField)
 }
+fn observe_unsupported<'a>(
+    observer: &mut Option<&mut Observer<'a>>,
+    span: Span<'a>,
+    subject: Subject,
+    role: TokenRole,
+    position: Position,
+    error: DecodeError,
+) -> Result<()> {
+    if let DecodeError::Rejected(diagnostic) = error
+        && diagnostic.is_unsupported_meaning()
+        && let Some(observer) = observer.as_deref_mut()
+    {
+        observer.unsupported(span, subject, role, position, diagnostic.reason())?;
+    }
+    Ok(())
+}
+
+// The same actual field parser selects bounded known names, with an optional
+// source observation only at the exact unsupported token/refusal point.
+#[cfg(test)]
 fn fields<'a, const N: usize>(span: Span<'a>, keys: [&str; N]) -> Result<[Option<Span<'a>>; N]> {
+    fields_observed(span, keys, &mut None, Position::default())
+}
+fn fields_observed<'a, const N: usize>(
+    span: Span<'a>,
+    keys: [&str; N],
+    observer: &mut Option<&mut Observer<'a>>,
+    position: Position,
+) -> Result<[Option<Span<'a>>; N]> {
     let mut slots = [None; N];
     let maximum = keys.iter().map(|s| s.len()).max().unwrap_or(0);
     span.object(|key, value| {
-        let key = key.string(maximum, unsupported_field())?;
-        let index = keys
-            .iter()
-            .position(|name| *name == key)
-            .ok_or_else(unsupported_field)?;
+        let decoded = match key.string(maximum, unsupported_field()) {
+            Ok(decoded) => decoded,
+            Err(error) => {
+                observe_unsupported(
+                    observer,
+                    key,
+                    Subject::StructuralField,
+                    TokenRole::Key,
+                    position,
+                    error,
+                )?;
+                return Err(error);
+            }
+        };
+        let Some(index) = keys.iter().position(|name| *name == decoded) else {
+            let error = unsupported_field();
+            observe_unsupported(
+                observer,
+                key,
+                Subject::StructuralField,
+                TokenRole::Key,
+                position,
+                error,
+            )?;
+            return Err(error);
+        };
         if slots[index].replace(value).is_some() {
             return Err(DecodeError::duplicate());
         }
@@ -168,6 +218,26 @@ fn literal(span: Span<'_>, expected: &str, reason: PortableReason) -> Result<()>
         return Err(overflow);
     }
     Ok(())
+}
+fn literal_observed<'a>(
+    span: Span<'a>,
+    expected: &str,
+    reason: PortableReason,
+    subject: Subject,
+    observer: &mut Option<&mut Observer<'a>>,
+) -> Result<()> {
+    let result = literal(span, expected, reason);
+    if let Err(error) = result {
+        observe_unsupported(
+            observer,
+            span,
+            subject,
+            TokenRole::StringValue,
+            Position::default(),
+            error,
+        )?;
+    }
+    result
 }
 fn identity(span: Span<'_>) -> Result<String> {
     let value = span.string(
@@ -209,7 +279,16 @@ fn feature_token(token: &str) -> bool {
     }
     count >= 2
 }
+#[cfg(test)]
 fn features(span: Span<'_>, count: &mut usize) -> Result<Vec<String>> {
+    features_observed(span, count, &mut None, false)
+}
+fn features_observed<'a>(
+    span: Span<'a>,
+    count: &mut usize,
+    observer: &mut Option<&mut Observer<'a>>,
+    required: bool,
+) -> Result<Vec<String>> {
     let mut output = Vec::new();
     span.array_guarded(
         count,
@@ -218,6 +297,9 @@ fn features(span: Span<'_>, count: &mut usize) -> Result<Vec<String>> {
             let token = identity(entry)?;
             if !feature_token(&token) || output.contains(&token) {
                 return Err(DecodeError::field());
+            }
+            if let Some(observer) = observer.as_deref_mut() {
+                observer.declaration(entry, &token, required, output.len())?;
             }
             output.push(token);
             Ok(())
@@ -372,12 +454,14 @@ fn canonical_value(node: &PropertyValue) -> Result<Vec<u8>> {
     emit_value(&mut writer, node).map_err(writer_error)?;
     writer.finish().map_err(writer_error)
 }
-fn opaque_bag(
-    span: Span<'_>,
+fn opaque_bag<'a>(
+    span: Span<'a>,
     optional: &[String],
     association: OpaqueAssociation,
     total: &mut usize,
     output: &mut Vec<OpaqueEntry>,
+    observer: &mut Option<&mut Observer<'a>>,
+    block_row: Option<usize>,
 ) -> Result<()> {
     let mut meter = Meter::new(
         portable_limit(PortableLimit::ExtensionBagBytes),
@@ -394,6 +478,7 @@ fn opaque_bag(
                 PortableLimit::IdentityBytes.maximum(),
                 DecodeError::portable_limit(PortableLimit::IdentityBytes),
             )?;
+            let key_span = key;
             let key = meter.scalar_string(key)?;
             if entries.contains_key(&key) {
                 return Err(DecodeError::duplicate());
@@ -402,7 +487,11 @@ fn opaque_bag(
                 return Err(DecodeError::field());
             }
             let node = value(entry, meter, 1, false)?;
-            entries.insert(key, canonical_value(&node)?);
+            let canonical = canonical_value(&node)?;
+            if let Some(observer) = observer.as_deref_mut() {
+                observer.opaque_entry(key_span, &key, block_row)?;
+            }
+            entries.insert(key, canonical);
             Ok(())
         },
     )?;
@@ -473,11 +562,41 @@ fn rich_error(error: RichTextError) -> DecodeError {
     };
     DecodeError::core(reason)
 }
+#[cfg(test)]
 fn bind(schema: Span<'_>) -> Result<BoundSchema> {
-    let [id, version] = fields(schema, ["id", "version"])?;
-    let id = identity(required(id)?)?;
-    if id != "solace.review-core" || required(version)?.integer()? != 1 {
-        return Err(DecodeError::portable(PortableReason::UnsupportedSchema));
+    bind_observed(schema, &mut None)
+}
+fn bind_observed<'a>(
+    schema: Span<'a>,
+    observer: &mut Option<&mut Observer<'a>>,
+) -> Result<BoundSchema> {
+    let [id, version] = fields_observed(schema, ["id", "version"], observer, Position::default())?;
+    let id_span = required(id)?;
+    let id = identity(id_span)?;
+    if id != "solace.review-core" {
+        let error = DecodeError::portable(PortableReason::UnsupportedSchema);
+        observe_unsupported(
+            observer,
+            id_span,
+            Subject::Schema,
+            TokenRole::StringValue,
+            Position::default(),
+            error,
+        )?;
+        return Err(error);
+    }
+    let version = required(version)?;
+    if version.integer()? != 1 {
+        let error = DecodeError::portable(PortableReason::UnsupportedSchema);
+        observe_unsupported(
+            observer,
+            version,
+            Subject::Schema,
+            TokenRole::Number,
+            Position::default(),
+            error,
+        )?;
+        return Err(error);
     }
     let identity = SchemaIdentity::new(&id, 1).map_err(schema_error)?;
     let registry = SchemaRegistry::new(vec![SchemaDefinition::review_core()])
@@ -492,13 +611,28 @@ struct Run {
     end: usize,
     marks: u8,
 }
-fn mark_bits(span: Span<'_>) -> Result<u8> {
+fn mark_bits<'a>(
+    span: Span<'a>,
+    observer: &mut Option<&mut Observer<'a>>,
+    position: Position,
+) -> Result<u8> {
     let mut bits = 0;
     span.array(|mark| {
         let bit = match identity(mark)?.as_str() {
             "bold" => 1,
             "emphasis" => 2,
-            _ => return Err(DecodeError::core(PublicReason::UnknownMark)),
+            _ => {
+                let error = DecodeError::core(PublicReason::UnknownMark);
+                observe_unsupported(
+                    observer,
+                    mark,
+                    Subject::Mark,
+                    TokenRole::StringValue,
+                    position,
+                    error,
+                )?;
+                return Err(error);
+            }
         };
         if bits & bit != 0 {
             return Err(DecodeError::field());
@@ -511,18 +645,28 @@ fn mark_bits(span: Span<'_>) -> Result<u8> {
     }
     Ok(bits)
 }
-fn rich_text(text: Span<'_>, runs: Span<'_>, budget: &mut Budget) -> Result<RichText> {
+fn rich_text<'a>(
+    text: Span<'a>,
+    runs: Span<'a>,
+    budget: &mut Budget,
+    observer: &mut Option<&mut Observer<'a>>,
+    row: usize,
+) -> Result<RichText> {
     let size = measure_text(text, &mut budget.text)?;
     let text = text.string(size, DecodeError::core_limit(PublicLimit::BlockTextBytes))?;
     let mut decoded = Vec::new();
+    let mut run = 0usize;
     runs.array_guarded(
         &mut budget.runs,
         |count| add(count, 1, portable_limit(PortableLimit::MarkRuns)),
         |_, entry| {
-            let [start, end, marks] = fields(entry, ["startByte", "endByte", "marks"])?;
+            let position = Position::mark(row, run);
+            run += 1;
+            let [start, end, marks] =
+                fields_observed(entry, ["startByte", "endByte", "marks"], observer, position)?;
             let start = required(start)?.integer()?;
             let end = required(end)?.integer()?;
-            let marks = mark_bits(required(marks)?)?;
+            let marks = mark_bits(required(marks)?, observer, position)?;
             if start >= end {
                 return Err(DecodeError::core(PublicReason::InvalidInterval));
             }
@@ -552,13 +696,15 @@ fn rich_text(text: Span<'_>, runs: Span<'_>, budget: &mut Budget) -> Result<Rich
     }
     RichText::try_new(text, spans).map_err(rich_error)
 }
-fn block(
-    span: Span<'_>,
+fn block<'a>(
+    span: Span<'a>,
     optional: &[String],
     budget: &mut Budget,
     opaque: &mut Vec<OpaqueEntry>,
+    observer: &mut Option<&mut Observer<'a>>,
+    row: usize,
 ) -> Result<SchemaBlockInput> {
-    let parts = fields(
+    let parts = fields_observed(
         span,
         [
             "blockId",
@@ -569,29 +715,60 @@ fn block(
             "markRuns",
             "extensionData",
         ],
+        observer,
+        Position::block(row),
     )?;
-    block_parts(parts, optional, budget, opaque)
+    block_parts_observed(parts, optional, budget, opaque, observer, row)
 }
 
-// Source grammars select their exact named fields before using the same
-// bounded typed block materialization and actual semantic admission.
+// Source grammars select exact named fields before using the same bounded
+// typed block materialization and actual semantic admission.
+#[cfg(test)]
 fn block_parts(
-    [id, kind, props, children, text, runs, extension]: [Option<Span<'_>>; 7],
+    parts: [Option<Span<'_>>; 7],
     optional: &[String],
     budget: &mut Budget,
     opaque: &mut Vec<OpaqueEntry>,
 ) -> Result<SchemaBlockInput> {
+    block_parts_observed(parts, optional, budget, opaque, &mut None, 0)
+}
+fn block_parts_observed<'a>(
+    [id, kind, props, children, text, runs, extension]: [Option<Span<'a>>; 7],
+    optional: &[String],
+    budget: &mut Budget,
+    opaque: &mut Vec<OpaqueEntry>,
+    observer: &mut Option<&mut Observer<'a>>,
+    row: usize,
+) -> Result<SchemaBlockInput> {
     let id = BlockId::new(&identity(required(id)?)?).map_err(model_error)?;
-    let block_type = identity(required(kind)?)?;
+    let kind = required(kind)?;
+    let block_type = identity(kind)?;
     let is_text = match block_type.as_str() {
         "group" => false,
         "paragraph" | "heading" => true,
-        _ => return Err(DecodeError::core(PublicReason::UnknownBlockType)),
+        _ => {
+            let error = DecodeError::core(PublicReason::UnknownBlockType);
+            observe_unsupported(
+                observer,
+                kind,
+                Subject::BlockType,
+                TokenRole::StringValue,
+                Position::block(row),
+                error,
+            )?;
+            return Err(error);
+        }
     };
     let properties = properties(required(props)?, &mut budget.properties)?;
     let child_ids = id_list(required(children)?, &mut budget.references)?;
     let text = if is_text {
-        Some(rich_text(required(text)?, required(runs)?, budget)?)
+        Some(rich_text(
+            required(text)?,
+            required(runs)?,
+            budget,
+            observer,
+            row,
+        )?)
     } else {
         if text.is_some() || runs.is_some() {
             return Err(DecodeError::field());
@@ -605,6 +782,8 @@ fn block_parts(
             OpaqueAssociation::Block(id.clone()),
             &mut budget.opaque,
             opaque,
+            observer,
+            Some(row),
         )?;
     }
     Ok(SchemaBlockInput {
@@ -618,6 +797,12 @@ fn block_parts(
 /// Full validated decode, no host mutation or migration. Optional material
 /// is inspection-only until explicitly consumed by the guarded carrier.
 pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
+    decode_snapshot_observed(source, None)
+}
+pub(crate) fn decode_snapshot_observed<'a>(
+    source: &'a [u8],
+    mut observer: Option<&mut Observer<'a>>,
+) -> Result<DecodedEnvelope<'a>> {
     let [
         format,
         version,
@@ -631,7 +816,7 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
         roots,
         blocks,
         extension,
-    ] = fields(
+    ] = fields_observed(
         lex(source)?,
         [
             "format",
@@ -647,33 +832,65 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
             "blocks",
             "extensionData",
         ],
+        &mut observer,
+        Position::default(),
     )?;
-    literal(required(format)?, FORMAT, PortableReason::UnsupportedFormat)?;
-    if required(version)?.integer()? != i64::from(FORMAT_VERSION) {
-        return Err(DecodeError::portable(
-            PortableReason::UnsupportedFormatVersion,
-        ));
+    literal_observed(
+        required(format)?,
+        FORMAT,
+        PortableReason::UnsupportedFormat,
+        Subject::Format,
+        &mut observer,
+    )?;
+    let version = required(version)?;
+    if version.integer()? != i64::from(FORMAT_VERSION) {
+        let error = DecodeError::portable(PortableReason::UnsupportedFormatVersion);
+        observe_unsupported(
+            &mut observer,
+            version,
+            Subject::FormatVersion,
+            TokenRole::Number,
+            Position::default(),
+            error,
+        )?;
+        return Err(error);
     }
-    literal(
+    literal_observed(
         required(encoding)?,
         ENCODING,
         PortableReason::UnsupportedEncoding,
+        Subject::Encoding,
+        &mut observer,
     )?;
-    literal(
+    literal_observed(
         required(profile)?,
         CORE_VALIDATION_PROFILE,
         PortableReason::UnsupportedValidationProfile,
+        Subject::ValidationProfile,
+        &mut observer,
     )?;
-    literal(
+    literal_observed(
         required(segmentation)?,
         SEGMENTATION_PROFILE,
         PortableReason::UnsupportedSegmentationProfile,
+        Subject::SegmentationProfile,
+        &mut observer,
     )?;
-    let schema = bind(required(schema)?)?;
+    let schema = bind_observed(required(schema)?, &mut observer)?;
     let id = DocumentId::new(&identity(required(id)?)?).map_err(model_error)?;
     let mut feature_count = 0;
-    let required_tokens = features(required(required_features)?, &mut feature_count)?;
-    let optional = features(required(optional)?, &mut feature_count)?;
+    let required_tokens = features_observed(
+        required(required_features)?,
+        &mut feature_count,
+        &mut observer,
+        true,
+    )?;
+    let optional = features_observed(
+        required(optional)?,
+        &mut feature_count,
+        &mut observer,
+        false,
+    )?;
     if required_tokens
         .iter()
         .any(|token| optional.binary_search(token).is_ok())
@@ -681,6 +898,9 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
         return Err(DecodeError::field());
     }
     if !required_tokens.is_empty() {
+        if let Some(observer) = observer.as_deref_mut() {
+            observer.required_refusal()?;
+        }
         return Err(DecodeError::portable(
             PortableReason::UnsupportedRequiredFeature,
         ));
@@ -703,11 +923,21 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
             OpaqueAssociation::Document,
             &mut budget.opaque,
             &mut opaque,
+            &mut observer,
+            None,
         )?;
     }
     let mut inputs = Vec::with_capacity(count);
     blocks.array(|span| {
-        inputs.push(block(span, &optional, &mut budget, &mut opaque)?);
+        let row = inputs.len();
+        inputs.push(block(
+            span,
+            &optional,
+            &mut budget,
+            &mut opaque,
+            &mut observer,
+            row,
+        )?);
         Ok(())
     })?;
     let snapshot = admit_snapshot(schema, id, roots, inputs)?;

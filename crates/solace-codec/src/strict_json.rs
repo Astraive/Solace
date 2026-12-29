@@ -37,8 +37,7 @@ pub(crate) enum Kind {
 }
 impl<'a> Span<'a> {
     /// Exact range of this actual borrowed token in its originating raw
-    /// source. Fixture-only local report locator; never search/re-encode.
-    #[cfg(test)]
+    /// source. Private local report locator; never search/re-encode.
     pub(crate) fn source_range(self, source: &[u8]) -> Option<std::ops::Range<usize>> {
         let start = (self.0.as_ptr() as usize).checked_sub(source.as_ptr() as usize)?;
         let end = start.checked_add(self.0.len())?;
