@@ -1,0 +1,78 @@
+name: Verify locked lanes
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  locked-verification:
+    name: ${{ matrix.lane }} locked verification
+    runs-on: ubuntu-24.04
+    # Candidate exact official Debian linux/amd64 manifest; actual hosted
+    # execution Not run until independently observed. Builder refuses host drift.
+    container:
+      image: debian@sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: bun
+            tools: bun
+          - lane: native
+            tools: cargo
+          - lane: browser
+            tools: browser
+    steps:
+      - name: Install verification host utilities
+        shell: sh
+        run: |
+          set -eu
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git python3 tar xz-utils unzip
+      - name: Install pinned native compiler prerequisite
+        if: matrix.lane != 'bun'
+        shell: sh
+        run: |
+          set -eu
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            gcc=4:14.2.0-1 gcc-14=14.2.0-19 gcc-14-x86-64-linux-gnu=14.2.0-19 \
+            libc6-dev binutils
+          dpkg-query -W -f='${Package} ${Version}\n' gcc gcc-14 gcc-14-x86-64-linux-gnu libc6-dev binutils
+          ld --version | head -1
+          /usr/bin/cc --version | head -1
+          sha256sum "$(readlink -f /usr/bin/cc)"
+      - name: Checkout exact source revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, already reviewed CORE-027
+        with:
+          persist-credentials: false
+      - name: Fresh exact toolchain and cold locked verification
+        shell: sh
+        env:
+          LANE: ${{ matrix.lane }}
+          TOOL_SCOPE: ${{ matrix.tools }}
+        run: |
+          set -eu
+          # Separate fresh child dirs, no cache-restore shortcut, no user
+          # config or build overrides passed to the independent verifier.
+          base="$(mktemp -d "${RUNNER_TEMP:-/tmp}/solace-verify.XXXXXX")"
+          mkdir "$base/home"
+          env -i PATH=/usr/bin:/bin HOME="$base/home" LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+            PYTHONDONTWRITEBYTECODE=1 \
+            python3 scripts/provision-verification-toolchain.py \
+              --scope "$TOOL_SCOPE" --output "$base/tools"
+          env -i PATH=/usr/bin:/bin HOME="$base/home" LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+            PYTHONDONTWRITEBYTECODE=1 \
+            python3 scripts/test-locked-verification.py \
+              crates/solace-wasm/browser/bootstrap-contract.json
+          env -i PATH=/usr/bin:/bin HOME="$base/home" LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+            PYTHONDONTWRITEBYTECODE=1 \
+            python3 scripts/run-locked-verification.py \
+              --repo "$PWD" --lane "$LANE" --tools-dir "$base/tools" \
+              --receipt-dir "$base/receipt"
