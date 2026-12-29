@@ -17,7 +17,7 @@ const STATIC={
 const PATHS={
   "wasm-module":"generated/solace_wasm_bg.wasm","generated-glue":"generated/solace_wasm.js",
   "generated-js-types":"generated/solace_wasm.d.ts","generated-wasm-types":"generated/solace_wasm_bg.wasm.d.ts",
-  "js-wrapper":"solace-bootstrap.mjs"
+  "js-wrapper":"solace-bootstrap.mjs","js-wrapper-types":"solace-bootstrap.d.mts"
 };
 const INPUT_KEYS=["sourceRevision","sourceTree","cargoLockSha256","bunLockSha256","rustToolchainConfigSha256","rustcExact","cargoExact","bunExact",
  "wasmBindgenCrate","wasmBindgenCLI","targetTriple","profile","rustcBinarySha256","cargoBinarySha256","bunBinarySha256","wasmBindgenBinarySha256","hostCcVersion","hostCcBinarySha256","targetStdTreeSha256","cargoFlags","generatorMode","generatorFlags","bootstrapScope","abiRevision","wireKind","wireRevision","actualFamilies"];
@@ -42,9 +42,9 @@ function wellFormed(s){
   }
   return true;
 }
-function canonical(value){
+function canonical(value,maximum=MAX_METADATA){
   const chunks=[];let bytes=0,nodes=0;
-  function emit(s){bytes+=encoder.encode(s).byteLength;require(bytes<=MAX_METADATA,"metadata-limit");chunks.push(s);}
+  function emit(s){bytes+=encoder.encode(s).byteLength;require(bytes<=maximum,"metadata-limit");chunks.push(s);}
   function walk(v,depth){
     require(depth<=8&&++nodes<=512,"metadata-shape");
     if(v===null||typeof v==="boolean"){emit(String(v));return;}
@@ -54,13 +54,19 @@ function canonical(value){
       emit(JSON.stringify(v));return;
     }
     if(Array.isArray(v)){
-      require(v.length<=32,"metadata-shape");emit("[");
-      v.forEach((x,i)=>{if(i)emit(",");walk(x,depth+1);});emit("]");return;
+      require(v.length<=32&&Object.keys(v).length===v.length,"metadata-shape");emit("[");
+      for(let i=0;i<v.length;i++){
+        const d=Object.getOwnPropertyDescriptor(v,String(i));
+        require(d&&Object.hasOwn(d,"value"),"metadata-shape");
+        if(i)emit(",");walk(d.value,depth+1);
+      }
+      emit("]");return;
     }
     require(plain(v),"metadata-shape");const keys=Object.keys(v).sort();
     require(keys.length<=32,"metadata-shape");emit("{");
     keys.forEach((k,i)=>{if(i)emit(",");require(k.length<=256&&wellFormed(k),"metadata-token");
-      emit(JSON.stringify(k));emit(":");walk(v[k],depth+1);});emit("}");
+      const d=Object.getOwnPropertyDescriptor(v,k);require(d&&Object.hasOwn(d,"value"),"metadata-shape");
+      emit(JSON.stringify(k));emit(":");walk(d.value,depth+1);});emit("}");
   }
   walk(value,0);emit("\n");return chunks.join("");
 }
@@ -131,6 +137,30 @@ function mappedError(e){
 }
 function validId(id){return typeof id==="string"&&id.length>0&&id.length<=256&&wellFormed(id)&&encoder.encode(id).byteLength<=256;}
 function validIndex(n){return Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff;}
+// Capture actual TypedArray/ArrayBuffer intrinsics, not overridable own
+// properties or subclass getters. No shared or detached input is copied.
+const Bytes=Uint8Array;
+const typedPrototype=Object.getPrototypeOf(Bytes.prototype);
+const typedTag=Object.getOwnPropertyDescriptor(typedPrototype,Symbol.toStringTag).get;
+const typedLength=Object.getOwnPropertyDescriptor(typedPrototype,"byteLength").get;
+const typedOffset=Object.getOwnPropertyDescriptor(typedPrototype,"byteOffset").get;
+const typedBuffer=Object.getOwnPropertyDescriptor(typedPrototype,"buffer").get;
+const arrayBufferLength=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get;
+const typedSet=Bytes.prototype.set;
+function captureOwned(input){
+  try{
+    if(typedTag.call(input)!=="Uint8Array")return refused("invalid-transfer");
+    const n=typedLength.call(input),offset=typedOffset.call(input),buffer=typedBuffer.call(input);
+    // The actual non-shared ArrayBuffer getter rejects shared buffers and
+    // proxies even when a caller shadows input.buffer.
+    const capacity=arrayBufferLength.call(buffer);
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(offset)||n<0||offset<0||offset+n>capacity)return refused("invalid-transfer");
+    if(n>MAX_CHUNK)return refused("transfer-limit");
+    const view=new Bytes(buffer,offset,n),owned=new Bytes(n);
+    typedSet.call(owned,view);
+    return typedLength.call(owned)===n?ok(owned):refused("internal-bootstrap");
+  }catch{return refused("invalid-transfer");}
+}
 function makeBinding(glue){
   let active=null, poisoned=false;
   return Object.freeze({
@@ -138,12 +168,10 @@ function makeBinding(glue){
     openKnownPortable(input){
       if(poisoned)return refused("internal-bootstrap");
       if(active!==null)return refused("bootstrap-live-limit");
-      if(!(input instanceof Uint8Array)||typeof SharedArrayBuffer!=="undefined"&&input.buffer instanceof SharedArrayBuffer)return refused("invalid-transfer");
-      if(input.byteLength>MAX_CHUNK)return refused("transfer-limit");
-      let owned;
-      try{owned=new Uint8Array(input);}catch{return refused("invalid-transfer");}
+      const captured=captureOwned(input);
+      if(captured.kind==="refused")return captured;
       let raw;
-      try{raw=glue.solace_bootstrap_open(owned);}catch(e){return mappedError(e);}
+      try{raw=glue.solace_bootstrap_open(captured.value);}catch(e){return mappedError(e);}
       const state={raw};active=state;
       function guarded(read){
         if(active!==state||state.raw===null)return refused("disposed-bootstrap");
@@ -190,14 +218,19 @@ export async function initializeBootstrap({artifactBaseUrl,approvedRecord,reques
   let blob;
   try{
     require(Array.isArray(requestedFamilies)&&requestedFamilies.length===FAMILIES.length&&FAMILIES.every((x,i)=>requestedFamilies[i]===x),"unsupported-bootstrap-family");
-    require(exactKeys(approvedRecord,["schema","manifestSha256","manifestSizeBytes","manifest"])&&approvedRecord.schema==="solace.wasm-bootstrap-approved-build.v1","expected-record-shape");
-    const m=approvedRecord.manifest,rows=metadataShape(m);
+    require(exactKeys(approvedRecord,["schema","manifestSha256","manifestSizeBytes","manifest"]),"expected-record-shape");
+    // Own the complete bounded expected record synchronously before the
+    // first await. Later changes to any caller row/array cannot replace
+    // resource paths, extents or digests during async loading.
+    const stable=JSON.parse(canonical(approvedRecord,MAX_METADATA*2));
+    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema==="solace.wasm-bootstrap-approved-build.v1","expected-record-shape");
+    const m=stable.manifest,rows=metadataShape(m);
     const expected=encoder.encode(canonical(m));
-    require(Number.isSafeInteger(approvedRecord.manifestSizeBytes)&&approvedRecord.manifestSizeBytes===expected.byteLength&&typeof approvedRecord.manifestSha256==="string"&&HEX64.test(approvedRecord.manifestSha256)&&await sha256(expected)===approvedRecord.manifestSha256,"expected-record-mismatch");
+    require(Number.isSafeInteger(stable.manifestSizeBytes)&&stable.manifestSizeBytes===expected.byteLength&&typeof stable.manifestSha256==="string"&&HEX64.test(stable.manifestSha256)&&await sha256(expected)===stable.manifestSha256,"expected-record-mismatch");
     require(m.buildPairId===BUILD_PAIR&&m.buildInputs.sourceRevision===SOURCE_REVISION&&await sha256(encoder.encode(canonical(m.buildInputs)))===BUILD_PAIR,"build-pair-mismatch");
     const base=baseUrl(artifactBaseUrl);
     let actual;
-    try{actual=await checkedRead(new URL("artifact-manifest.json",base),expected.byteLength,approvedRecord.manifestSha256);}
+    try{actual=await checkedRead(new URL("artifact-manifest.json",base),expected.byteLength,stable.manifestSha256);}
     catch(e){throw new Refusal(e instanceof Refusal&&e.code==="artifact-missing"?"artifact-missing":"manifest-integrity-mismatch");}
     let parsed;
     try{parsed=JSON.parse(decoder.decode(actual));}catch{throw new Refusal("malformed-metadata");}

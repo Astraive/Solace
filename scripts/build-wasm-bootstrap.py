@@ -118,6 +118,7 @@ def main()->int:
         template=(ROOT/"crates/solace-wasm/browser/bootstrap.mjs").read_text()
         if template.count("__SOLACE_BUILD_PAIR__")!=1 or template.count("__SOLACE_SOURCE_REVISION__")!=1:raise RuntimeError("wrapper-template-identity")
         (dist/"solace-bootstrap.mjs").write_text(template.replace("__SOLACE_BUILD_PAIR__",pair).replace("__SOLACE_SOURCE_REVISION__",before["sourceRevision"]))
+        shutil.copyfile(ROOT/"crates/solace-wasm/browser/bootstrap.d.mts",dist/"solace-bootstrap.d.mts")
         rows=[artifact(kind,dist/path,dist) for kind,path in PLAN["artifactPaths"].items()]
         manifest={**static,"buildPairId":pair,"buildInputs":inputs,"artifacts":rows}
         V.validate_manifest(manifest);raw_manifest=V.canonical(manifest)

@@ -37,7 +37,7 @@ The output directory must not exist and must be outside the source.
 The build refuses ambient compiler/linker/config overrides rather than
 silently replacing them. It records exact source revision/tree, both
 lock digests, producer tools, flags and the actual raw module, generated
-WASM/JS/declarations, intentional wrapper and manifest byte identities.
+WASM/JS/declarations, intentional wrapper and its own narrow TypeScript declaration and manifest byte identities.
 Source and contributor Git configuration are unchanged. The producer
 descriptor embeds a build-pair hash of exact pinned build inputs in
 both intentional wrapper and module; actual artifact file sizes and
@@ -81,8 +81,7 @@ bun test tests/browser/wasm/build-and-load.test.ts
 
 The fixture uses actual sandboxed local browser loading only, exact
 literal model/mark/escape expectations and actual codec refusal.
-Missing/wrong/mismatched resources, full-host family mismatch and
-ownership/refusal controls are distinct from the positive known open
+Missing/wrong/mismatched resources, full-host family mismatch, synchronous expected-record ownership and intrinsic typed-array/refusal controls are distinct from the positive known open
 and cleanup. A missing prerequisite reports Not run/failure, never
 a successful empty product result. Retain exact command/log/artifacts
 and browser identity with independent review; no hosted deployment,
