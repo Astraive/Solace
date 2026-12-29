@@ -69,7 +69,8 @@ def main()->int:
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("receipt-dir","toolchain-dir","wasm-bindgen-bin","bun-bin","cargo-cache-dir"):
         p.add_argument("--"+n,type=Path,required=True)
-    a=p.parse_args();out=a.receipt_dir.resolve()
+    p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
+    a=p.parse_args();PLAN=V.plan_for_scope(a.scope);out=a.receipt_dir.resolve()
     if out.exists() or out==ROOT or ROOT in out.parents:raise SystemExit("fresh receipt directory outside repository required")
     out.mkdir(parents=False)
     receipt={"schema":"solace.browser-build-receipt.v1","mode":"browser-artifact-build","status":"Fail",
@@ -101,14 +102,14 @@ def main()->int:
                  "cargoFlags":PLAN["cargoFlags"],"generatorMode":"web","generatorFlags":PLAN["generatorFlags"],
                  "bootstrapScope":static["scope"],"abiRevision":static["abiRevision"],"wireKind":static["wireKind"],
                  "wireRevision":static["wireRevision"],"actualFamilies":static["actualFamilies"]}
-        V.validate_inputs(inputs)
+        V.validate_inputs(inputs,PLAN)
         pair=hashlib.sha256(V.canonical(inputs)).hexdigest()
         env=dict(os.environ);home=out/"home";home.mkdir();ch=out/"cargo-home";ch.mkdir()
         copy_registry(a.cargo_cache_dir.resolve(),ch);receipt["lockedArchives"]=archive_check(ch)
         target=out/"target"
         env.update({"HOME":str(home),"XDG_CACHE_HOME":str(out/"xdg-cache"),"CARGO_HOME":str(ch),"CARGO_TARGET_DIR":str(target),
                     "PATH":str(bin_dir)+os.pathsep+"/usr/bin:/bin","RUSTC":str(rustc),"RUSTDOC":str(bin_dir/"rustdoc"),
-                    "CARGO_TERM_COLOR":"never","SOLACE_BOOTSTRAP_BUILD_PAIR":pair,"SOLACE_BOOTSTRAP_SOURCE_REVISION":before["sourceRevision"]})
+                    "CARGO_TERM_COLOR":"never","SOLACE_BOOTSTRAP_BUILD_PAIR":pair,"SOLACE_BOOTSTRAP_SOURCE_REVISION":before["sourceRevision"],"SOLACE_BOOTSTRAP_SCOPE":static["scope"]})
         receipt["steps"]=[step([str(cargo),"build",*PLAN["cargoFlags"]],out/"cargo-build.log",env)]
         raw=target/"wasm32-unknown-unknown"/"release"/"solace_wasm.wasm"
         if not raw.is_file() or raw.stat().st_size>V.MAX_BYTES or raw.open("rb").read(8)!=b"\x00asm\x01\x00\x00\x00":raise RuntimeError("raw-wasm-artifact")
@@ -116,24 +117,25 @@ def main()->int:
         dist=out/"dist";generated=dist/"generated";generated.mkdir(parents=True)
         receipt["steps"].append(step([str(bindgen),*PLAN["generatorFlags"],"--out-dir",str(generated),str(raw_copy)],out/"wasm-bindgen.log",env))
         template=(ROOT/"crates/solace-wasm/browser/bootstrap.mjs").read_text()
-        if template.count("__SOLACE_BUILD_PAIR__")!=1 or template.count("__SOLACE_SOURCE_REVISION__")!=1:raise RuntimeError("wrapper-template-identity")
-        (dist/"solace-bootstrap.mjs").write_text(template.replace("__SOLACE_BUILD_PAIR__",pair).replace("__SOLACE_SOURCE_REVISION__",before["sourceRevision"]))
-        shutil.copyfile(ROOT/"crates/solace-wasm/browser/bootstrap.d.mts",dist/"solace-bootstrap.d.mts")
+        if any(template.count(token)!=1 for token in ("__SOLACE_BUILD_PAIR__","__SOLACE_SOURCE_REVISION__","__SOLACE_HANDLE_PROFILE__")):raise RuntimeError("wrapper-template-identity")
+        handle_profile=a.scope==V.SCOPES[1]
+        (dist/"solace-bootstrap.mjs").write_text(template.replace("__SOLACE_BUILD_PAIR__",pair).replace("__SOLACE_SOURCE_REVISION__",before["sourceRevision"]).replace("__SOLACE_HANDLE_PROFILE__","handles" if handle_profile else "bootstrap"))
+        shutil.copyfile(ROOT/"crates/solace-wasm/browser"/("handles.d.mts" if handle_profile else "bootstrap.d.mts"),dist/"solace-bootstrap.d.mts")
         rows=[artifact(kind,dist/path,dist) for kind,path in PLAN["artifactPaths"].items()]
         manifest={**static,"buildPairId":pair,"buildInputs":inputs,"artifacts":rows}
-        V.validate_manifest(manifest);raw_manifest=V.canonical(manifest)
+        V.validate_manifest(manifest,PLAN);raw_manifest=V.canonical(manifest)
         (dist/"artifact-manifest.json").write_bytes(raw_manifest)
-        approved={"schema":"solace.wasm-bootstrap-approved-build.v1","manifestSha256":hashlib.sha256(raw_manifest).hexdigest(),"manifestSizeBytes":len(raw_manifest),"manifest":manifest}
+        approved={"schema":V.approved_schema(PLAN),"manifestSha256":hashlib.sha256(raw_manifest).hexdigest(),"manifestSizeBytes":len(raw_manifest),"manifest":manifest}
         expected=out/"approved-build-candidate.json";expected.write_bytes(V.canonical(approved))
         # Trusted local clean producer record, independent path from artifact
         # bytes; fixture host authorizes exact record before wrapper execution.
-        verified=V.verify(dist,expected)
+        verified=V.verify(dist,expected,PLAN)
         after=state()
         if after!=before:raise RuntimeError("source-or-git-config-changed")
         receipt["artifacts"]=[artifact(k,dist/p,out) for k,p in PLAN["artifactPaths"].items()]+[artifact("artifact-manifest",dist/"artifact-manifest.json",out),artifact("raw-rust-wasm",raw_copy,out)]
         receipt["manifestSha256"]=approved["manifestSha256"];receipt["buildPairId"]=pair
         receipt["expectedRecordSha256"]=hfile(expected);receipt["independentByteCheck"]=verified
-        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
+        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM004 handle lifecycle artifacts; browser runtime Not run" if handle_profile else "actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
     except (RuntimeError,OSError,ValueError,subprocess.SubprocessError,V.Refusal) as e:
         receipt["reason"]=e.code if isinstance(e,V.Refusal) else str(e) if isinstance(e,RuntimeError) else type(e).__name__
         receipt["artifacts"]=[];receipt["status"]="Fail"

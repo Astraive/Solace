@@ -3,16 +3,21 @@
 const BUILD_PAIR="__SOLACE_BUILD_PAIR__";
 const SOURCE_REVISION="__SOLACE_SOURCE_REVISION__";
 const MAX_METADATA=16384, MAX_TOTAL=134217728, MAX_CHUNK=1048576;
-const FAMILIES=["open-known-portable-v1","read-known-state-v1","cleanup-bootstrap-v1"];
+// Unexpanded source template defaults to the existing narrow bootstrap for
+// its static tests. The clean producer replaces this exact profile token.
+const HANDLE_PROFILE="__SOLACE_HANDLE_PROFILE__"==="handles";
+const FAMILIES=HANDLE_PROFILE
+  ?["open-known-portable-handles-v1","read-known-handle-state-v1","close-handle-v1","teardown-handles-v1"]
+  :["open-known-portable-v1","read-known-state-v1","cleanup-bootstrap-v1"];
 const STATIC={
-  schema:"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,scope:"wasm003-bootstrap-v1",
-  bridgeDesign:"wasm-bridge-v1",abiRevision:1,wireKind:"wasm003-known-portable-read-v1",wireRevision:1,
-  actualFamilies:FAMILIES,unavailableFullFamilies:["dispatch","explicit-snapshot","close"],
+  schema:HANDLE_PROFILE?"solace.wasm-handles-artifact.v1":"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,scope:HANDLE_PROFILE?"wasm004-handles-v1":"wasm003-bootstrap-v1",
+  bridgeDesign:"wasm-bridge-v1",abiRevision:HANDLE_PROFILE?2:1,wireKind:HANDLE_PROFILE?"wasm004-known-handle-read-close-v1":"wasm003-known-portable-read-v1",wireRevision:1,
+  actualFamilies:FAMILIES,unavailableFullFamilies:HANDLE_PROFILE?["dispatch","explicit-snapshot"]:["dispatch","explicit-snapshot","close"],
   validationProfile:"core-validation-v1",segmentationProfile:"uax29-17.0.0-default-egc",
   portableReader:{format:"solace.document",formatVersion:1,encoding:"utf8-json",editableScope:"known compatible schema with no opaque feature declarations"},
   initializationModes:["explicit-verified-local-resource-bytes"],
   limits:{metadataBytes:16384,artifactEntries:32,identityUtf8Bytes:256,initializationAggregateBinaryBytes:MAX_TOTAL,
-    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,bootstrapLiveSessions:1}
+    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,...(HANDLE_PROFILE?{bridgeLiveHandles:16}:{bootstrapLiveSessions:1})}
 };
 const PATHS={
   "wasm-module":"generated/solace_wasm_bg.wasm","generated-glue":"generated/solace_wasm.js",
@@ -82,7 +87,7 @@ function metadataShape(m){
   require(typeof input.rustcExact==="string"&&input.rustcExact.startsWith("rustc 1.101.0 (4fe83d837 ")&&typeof input.cargoExact==="string"&&input.cargoExact.startsWith("cargo 1.101.0 (6b5fa4792 ")&&input.bunExact==="1.5.0+9749a871a"&&
     input.wasmBindgenCrate==="0.2.131"&&input.wasmBindgenCLI==="0.2.131"&&input.targetTriple==="wasm32-unknown-unknown"&&input.profile==="release","toolchain-or-target-mismatch");
   require(exact(input.cargoFlags,["--locked","--offline","--release","--target","wasm32-unknown-unknown","-p","solace-wasm","--jobs","2"])&&input.generatorMode==="web"&&exact(input.generatorFlags,["--target","web","--out-name","solace_wasm"]),"build-flags");
-  require(input.bootstrapScope===STATIC.scope&&input.abiRevision===1&&input.wireKind===STATIC.wireKind&&input.wireRevision===1&&exact(input.actualFamilies,FAMILIES),"unsupported-bootstrap-family");
+  require(input.bootstrapScope===STATIC.scope&&input.abiRevision===STATIC.abiRevision&&input.wireKind===STATIC.wireKind&&input.wireRevision===STATIC.wireRevision&&exact(input.actualFamilies,FAMILIES),"unsupported-bootstrap-family");
   require(typeof m.buildPairId==="string"&&HEX64.test(m.buildPairId),"build-pair-mismatch");
   require(Array.isArray(m.artifacts)&&m.artifacts.length===Object.keys(PATHS).length,"artifact-inventory");
   const rows=new Map();let total=0;
@@ -211,10 +216,143 @@ function makeBinding(glue){
     }
   });
 }
+// A token is an object identity in this binding's private live map, not a
+// serializable record, pointer, document identifier or mutable user field.
+const invalidHandle=()=>({kind:"refused",diagnostic:{code:"invalid-handle",class:"invalid-target",reason:"invalid-handle",profile:"wasm-bridge-v1"}});
+const liveLimit=()=>({kind:"refused",diagnostic:{code:"live-handle-limit",class:"quota-rejected",reason:"limit-exceeded",profile:"wasm-bridge-v1",limit:{id:"bridge-live-handles",maximum:16}}});
+const registryFault=()=>refused("handle-registry-fault");
+const mapGet=Map.prototype.get,mapHas=Map.prototype.has,mapSet=Map.prototype.set,mapDelete=Map.prototype.delete,mapValues=Map.prototype.values,mapClear=Map.prototype.clear;
+const freezeHandleObject=Object.freeze;
+function handleError(error){
+  if(error==="invalid-handle")return invalidHandle();
+  if(error==="live-handle-limit")return liveLimit();
+  if(error==="handle-generation-exhausted")return refused(error);
+  if(error==="handle-registry-fault")return registryFault();
+  return mappedError(error);
+}
+function makeHandleBinding(registry){
+  const keys=new Map();
+  let state="live";
+  function failure(error){
+    const result=handleError(error);
+    // Raw traps and internal faults are not proof of successful release or
+    // a usable instance. Stop any later operation rather than retargeting.
+    if(result.diagnostic.code==="internal-bootstrap"||result.diagnostic.code==="handle-registry-fault"){
+      state="poisoned";return registryFault();
+    }
+    return result;
+  }
+  function lookup(token){
+    if(state==="poisoned")return registryFault();
+    if(state!=="live")return invalidHandle();
+    const key=mapGet.call(keys,token);
+    if(key===undefined)return invalidHandle();
+    try{registry.check_handle(key);return ok(key);}
+    catch(e){return failure(e);}
+  }
+  // Check the exact live handle before even validating a body/id/index
+  // or invoking a generated data getter. No coercion of foreign tokens.
+  function read(token,fn){
+    const checked=lookup(token);
+    if(checked.kind==="refused")return checked;
+    try{return fn(checked.value);}catch(e){return failure(e);}
+  }
+  function idRead(token,id,fn){
+    return read(token,key=>validId(id)?ok(fn(key,id)):refused("invalid-identity"));
+  }
+  function indexRead(token,index,fn){
+    return read(token,key=>validIndex(index)?ok(fn(key,index)):refused("invalid-index"));
+  }
+  function idIndexRead(token,id,index,fn){
+    return read(token,key=>{
+      if(!validId(id))return refused("invalid-identity");
+      if(!validIndex(index))return refused("invalid-index");
+      return ok(fn(key,id,index));
+    });
+  }
+  const binding={
+    liveDocumentCount(){
+      if(state==="poisoned")return registryFault();
+      if(state==="closed")return ok(0);
+      try{return ok(registry.live_count());}catch(e){return failure(e);}
+    },
+    openKnownPortable(input){
+      if(state==="poisoned")return registryFault();
+      if(state!=="live")return invalidHandle();
+      // Actual owning registry capacity check before owned input capture
+      // or decoder admission; the open itself rechecks before publication.
+      try{registry.check_open();}catch(e){return failure(e);}
+      const captured=captureOwned(input);
+      if(captured.kind==="refused")return captured;
+      let key;
+      try{key=registry.open(captured.value);}catch(e){return failure(e);}
+      try{
+        // A new literal allocates a fresh identity for every real open. No
+        // external factory return value or previously issued key is reused.
+        const token={__proto__:null};
+        freezeHandleObject(token);
+        if(mapHas.call(keys,token))throw new Refusal("handle-registry-fault");
+        mapSet.call(keys,token,key);
+        return {kind:"opened",handle:token};
+      }catch{
+        // No token was published. Release the real slot and generated key;
+        // an uncertain free poisons the instance instead of claiming success.
+        try{registry.close(key);key.free();}catch{}
+        state="poisoned";return registryFault();
+      }
+    },
+    readMetadata:token=>read(token,key=>ok({documentId:registry.document_id(key),initialRevision:registry.is_initial_revision(key),rootCount:registry.root_count(key)})),
+    readRootId:(token,index)=>indexRead(token,index,(key,i)=>registry.root_id(key,i)),
+    readBlockType:(token,id)=>idRead(token,id,(key,x)=>registry.block_type(key,x)),
+    readChildCount:(token,id)=>idRead(token,id,(key,x)=>registry.child_count(key,x)),
+    readChildId:(token,id,index)=>idIndexRead(token,id,index,(key,x,i)=>registry.child_id(key,x,i)),
+    readText:(token,id)=>idRead(token,id,(key,x)=>registry.text(key,x)),
+    readHeadingLevel:(token,id)=>idRead(token,id,(key,x)=>registry.heading_level(key,x)),
+    readMarkRunCount:(token,id)=>idRead(token,id,(key,x)=>registry.mark_run_count(key,x)),
+    readMarkRun:(token,id,index)=>idIndexRead(token,id,index,(key,x,i)=>{
+      const run=registry.mark_run(key,x,i);
+      try{
+        const marks=[];if(run.bold)marks.push("bold");if(run.emphasis)marks.push("emphasis");
+        return {startByte:run.start_byte,endByte:run.end_byte,marks};
+      }finally{run.free();}
+    }),
+    close(token){
+      const checked=lookup(token);
+      if(checked.kind==="refused")return checked;
+      const key=checked.value;
+      // Public identity is no longer live before the Rust registry invalidates
+      // its generation and drops its owned session. Never release twice.
+      mapDelete.call(keys,token);
+      try{registry.close(key);key.free();return {kind:"closed"};}
+      catch{state="poisoned";return registryFault();}
+    },
+    teardown(){
+      if(state==="poisoned")return registryFault();
+      if(state!=="live")return invalidHandle();
+      state="disposing";
+      // Bounded by 16 live slots. Invalidate all host tokens before any
+      // native session is released; successful teardown frees generated
+      // keys and registry exactly once and keeps no borrowed state.
+      try{const retained=Array.from(mapValues.call(keys));mapClear.call(keys);
+        registry.teardown();for(const key of retained)key.free();registry.free();state="closed";return {kind:"closed"};}
+      catch{state="poisoned";return registryFault();}
+    }
+  };
+  freezeHandleObject(binding);
+  return binding;
+}
 /** Intentional bootstrap boundary, not the full bridge ABI. The host must
  * already have verified this intentional wrapper byte and independently
  * authorized the expected build record. No live document at initialization. */
-export async function initializeBootstrap({artifactBaseUrl,approvedRecord,requestedFamilies}={}){
+export async function initializeBootstrap(options){
+  if(HANDLE_PROFILE)return refused("unsupported-bootstrap-family");
+  return initialize(options);
+}
+export async function initializeHandles(options){
+  if(!HANDLE_PROFILE)return refused("unsupported-bootstrap-family");
+  return initialize(options);
+}
+async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={}){
   let blob;
   try{
     require(Array.isArray(requestedFamilies)&&requestedFamilies.length===FAMILIES.length&&FAMILIES.every((x,i)=>requestedFamilies[i]===x),"unsupported-bootstrap-family");
@@ -223,7 +361,7 @@ export async function initializeBootstrap({artifactBaseUrl,approvedRecord,reques
     // first await. Later changes to any caller row/array cannot replace
     // resource paths, extents or digests during async loading.
     const stable=JSON.parse(canonical(approvedRecord,MAX_METADATA*2));
-    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema==="solace.wasm-bootstrap-approved-build.v1","expected-record-shape");
+    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema===(HANDLE_PROFILE?"solace.wasm-handles-approved-build.v1":"solace.wasm-bootstrap-approved-build.v1"),"expected-record-shape");
     const m=stable.manifest,rows=metadataShape(m);
     const expected=encoder.encode(canonical(m));
     require(Number.isSafeInteger(stable.manifestSizeBytes)&&stable.manifestSizeBytes===expected.byteLength&&typeof stable.manifestSha256==="string"&&HEX64.test(stable.manifestSha256)&&await sha256(expected)===stable.manifestSha256,"expected-record-mismatch");
@@ -243,8 +381,13 @@ export async function initializeBootstrap({artifactBaseUrl,approvedRecord,reques
     blob=URL.createObjectURL(new Blob([glueBytes],{type:"text/javascript"}));
     const glue=await import(blob);
     await glue.default({module_or_path:wasmBytes});
+    const identity=`${STATIC.scope}|${STATIC.abiRevision}|${STATIC.wireKind}|${STATIC.wireRevision}|${BUILD_PAIR}|${SOURCE_REVISION}|${FAMILIES.join(",")}`;
+    if(HANDLE_PROFILE){
+      require(typeof glue.solace_handles_build_metadata==="function"&&typeof glue.solace_handles_registry==="function","module-metadata-mismatch");
+      require(glue.solace_handles_build_metadata()===identity,"module-metadata-mismatch");
+      return {kind:"ready",binding:makeHandleBinding(glue.solace_handles_registry())};
+    }
     require(typeof glue.solace_bootstrap_build_metadata==="function"&&typeof glue.solace_bootstrap_open==="function","module-metadata-mismatch");
-    const identity=`${STATIC.scope}|1|${STATIC.wireKind}|1|${BUILD_PAIR}|${SOURCE_REVISION}|${FAMILIES.join(",")}`;
     require(glue.solace_bootstrap_build_metadata()===identity,"module-metadata-mismatch");
     return {kind:"ready",binding:makeBinding(glue)};
   }catch(e){return refused(e instanceof Refusal?e.code:"initialization-failed");}

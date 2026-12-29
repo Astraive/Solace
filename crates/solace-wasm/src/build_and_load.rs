@@ -85,6 +85,10 @@ impl BootstrapDocument {
         }
     }
 
+    pub(crate) fn context(&self) -> solace_core::transactions::TransactionContext {
+        self.session.context()
+    }
+
     pub fn document_id(&self) -> String {
         let view = self.session.revisioned_snapshot();
         view.context().document_id.as_str().to_owned()
