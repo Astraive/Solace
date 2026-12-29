@@ -2,6 +2,7 @@
 //! fully admitted core sessions through BootstrapDocument. A portable ID,
 //! a revision, a pointer or a serialized value is never a live handle.
 use crate::{
+    bridge_patches::{CompactEncodeError, DELTA_BYTES, encode_with_maximum},
     build_and_load::{BootstrapDocument, BootstrapError},
     dispatch::{CONTROL_BYTES, DispatchError, write_control},
 };
@@ -57,6 +58,54 @@ pub struct DispatchReceipt {
 impl DispatchReceipt {
     pub fn outcome(&self) -> &SelectionTransactionOutcome {
         &self.outcome
+    }
+    /// ABI4 consumes the one actual outcome and already reserved control.
+    /// Ordinary bytes are SCP1; an accepted changed result that cannot
+    /// deliver a complete compact response becomes a bounded SCR1 notice.
+    /// No edit is rerun, rejected retroactively, or relabeled NoChange.
+    pub fn into_compact_bytes(self) -> Result<Vec<u8>, DispatchHandleError> {
+        self.into_compact_bytes_with_maximum(DELTA_BYTES)
+    }
+    fn into_compact_bytes_with_maximum(
+        self,
+        maximum: usize,
+    ) -> Result<Vec<u8>, DispatchHandleError> {
+        match encode_with_maximum(&self.outcome, self.stamp, maximum) {
+            Ok(bytes) => Ok(bytes),
+            Err(error) => {
+                if !matches!(self.outcome.transaction(), TransactionOutcome::Changed(_)) {
+                    // The actual core says NoChange, so no commit occurred.
+                    // Never fabricate a changed recovery notice.
+                    return Err(DispatchHandleError::NotCommitted);
+                }
+                let cause = match error {
+                    CompactEncodeError::DeltaLimit => 1,
+                    CompactEncodeError::MappingUnavailable => 2,
+                    CompactEncodeError::OutputUnavailable => 3,
+                    CompactEncodeError::InconsistentOutcome => 4,
+                };
+                let mut control = self.into_control_bytes()?;
+                // Reuse the precommit-reserved actual SDA1 body. SCR1 has
+                // its own magic and trailing finite reason. The ABI3
+                // control encoder and its exact wire contract are unchanged.
+                let length = control
+                    .len()
+                    .checked_add(1)
+                    .filter(|n| *n <= CONTROL_BYTES && *n <= control.capacity())
+                    .ok_or(DispatchHandleError::OutcomeUncertain)?;
+                if control.get(..6) != Some(b"SDA1\x01\x01") {
+                    return Err(DispatchHandleError::OutcomeUncertain);
+                }
+                control[..4].copy_from_slice(b"SCR1");
+                control[6..8].copy_from_slice(
+                    &u16::try_from(length)
+                        .map_err(|_| DispatchHandleError::OutcomeUncertain)?
+                        .to_le_bytes(),
+                );
+                control.push(cause);
+                Ok(control)
+            }
+        }
     }
     pub fn into_control_bytes(mut self) -> Result<Vec<u8>, DispatchHandleError> {
         let (tag, context, next) = match self.outcome.transaction() {
@@ -320,6 +369,72 @@ impl HandleRegistry {
 mod tests {
     use super::*;
     const A: &[u8] = include_bytes!("../../../tests/fixtures/wasm/handles-v1/A-ink.json");
+
+    #[test]
+    fn actual_accepted_compact_limit_retains_real_successor_and_nochange_never_fakes_change() {
+        const DISPATCH_A: &[u8] = include_bytes!("../../../tests/fixtures/wasm/dispatch-v1/a.json");
+        const MIX: &[u8] =
+            include_bytes!("../../../tests/fixtures/wasm/dispatch-v1/mixed-command.bin");
+        const SAME: &[u8] =
+            include_bytes!("../../../tests/fixtures/wasm/dispatch-v1/no-change-command.bin");
+        let mut r = HandleRegistry::new();
+        let key = r.open_dispatch_known_portable(DISPATCH_A).unwrap();
+        let accepted = r.dispatch(&key, &key, MIX).unwrap();
+        // Test-only small cap, exactly one byte below the real mixed SCP1.
+        let control = accepted.into_compact_bytes_with_maximum(446).unwrap();
+        assert_eq!(&control[..6], b"SCR1\x01\x01");
+        assert_eq!(
+            u16::from_le_bytes(control[6..8].try_into().unwrap()) as usize,
+            control.len()
+        );
+        assert!(control.len() <= CONTROL_BYTES);
+        assert_eq!(&control[8..16], &1u64.to_le_bytes());
+        assert_eq!(
+            &control[control.len() - 17..control.len() - 9],
+            &0u64.to_le_bytes()
+        );
+        assert_eq!(
+            &control[control.len() - 9..control.len() - 1],
+            &1u64.to_le_bytes()
+        );
+        assert_eq!(control.last(), Some(&1)); // accepted delta-limit recovery
+        assert_eq!(
+            r.context(&key).unwrap().base_revision.bridge_v1_bytes(),
+            1u64.to_le_bytes()
+        );
+        assert_eq!(
+            r.document(&key).unwrap().text("P1").unwrap(),
+            "Ae\u{301}🙂!"
+        );
+        let unchanged = r.dispatch(&key, &key, SAME).unwrap();
+        assert_eq!(
+            unchanged.into_compact_bytes_with_maximum(1),
+            Err(DispatchHandleError::NotCommitted)
+        );
+        assert_eq!(
+            r.context(&key).unwrap().base_revision.bridge_v1_bytes(),
+            1u64.to_le_bytes()
+        );
+        assert_eq!(
+            r.document(&key).unwrap().text("P1").unwrap(),
+            "Ae\u{301}🙂!"
+        );
+        assert_eq!(r.live_count(), 1);
+
+        let mut fresh = HandleRegistry::new();
+        let key = fresh.open_dispatch_known_portable(DISPATCH_A).unwrap();
+        let accepted = fresh
+            .dispatch(&key, &key, MIX)
+            .unwrap()
+            .into_compact_bytes()
+            .unwrap();
+        assert_eq!(&accepted[..4], b"SCP1");
+        assert_eq!(accepted.len(), 447);
+        assert_eq!(
+            fresh.context(&key).unwrap().base_revision.bridge_v1_bytes(),
+            1u64.to_le_bytes()
+        );
+    }
 
     #[test]
     fn projected_lineage_stamp_never_wraps_or_revives() {

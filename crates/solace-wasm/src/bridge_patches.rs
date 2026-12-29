@@ -524,7 +524,7 @@ fn write_response(
     }
     w.patch_size(length, w.len)
 }
-fn encode_with_maximum(
+pub(crate) fn encode_with_maximum(
     outcome: &SelectionTransactionOutcome,
     stamp: u64,
     maximum: usize,
