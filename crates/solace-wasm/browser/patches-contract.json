@@ -1,0 +1,49 @@
+{
+  "schema": "solace.wasm-patches-artifact.v1",
+  "metadataVersion": 1,
+  "scope": "wasm006-compact-patches-v1",
+  "bridgeDesign": "wasm-bridge-v1",
+  "abiRevision": 4,
+  "wireKind": "wasm006-bounded-compact-patch-v1",
+  "wireRevision": 1,
+  "actualFamilies": [
+    "open-projected-known-portable-v1",
+    "read-known-handle-state-v1",
+    "read-dispatch-context-v1",
+    "dispatch-compact-v1",
+    "read-compact-result-v1",
+    "check-patch-continuity-v1",
+    "carry-held-context-v1",
+    "close-handle-v1",
+    "teardown-handles-v1"
+  ],
+  "unavailableFullFamilies": [
+    "dispatch",
+    "explicit-snapshot"
+  ],
+  "validationProfile": "core-validation-v1",
+  "segmentationProfile": "uax29-17.0.0-default-egc",
+  "portableReader": {
+    "format": "solace.document",
+    "formatVersion": 1,
+    "encoding": "utf8-json",
+    "editableScope": "known compatible schema with no opaque feature declarations"
+  },
+  "initializationModes": [
+    "explicit-verified-local-resource-bytes"
+  ],
+  "limits": {
+    "metadataBytes": 16384,
+    "artifactEntries": 32,
+    "identityUtf8Bytes": 256,
+    "initializationAggregateBinaryBytes": 134217728,
+    "singleChunkPortableOpenBytes": 1048576,
+    "singleReadBodyBytes": 1048576,
+    "controlBytes": 4096,
+    "typedDiagnosticBytes": 1024,
+    "bridgeLiveHandles": 16,
+    "bridgeCommandBytes": 67108864,
+    "bridgeBulkProjectionBytes": 134217728,
+    "bridgeDeltaBytes": 16777216
+  }
+}
