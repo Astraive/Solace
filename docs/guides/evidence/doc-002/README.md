@@ -27,6 +27,16 @@ contains the actual owner full optimized 311/311 across 44 suites, and
 explicitly leaves full native debug Not run. None of those earlier owner
 observations is relabeled as an independent DOC-002 full-suite replay.
 
+The historical REL-002 local evidence recorded hosted CI as Not run at its
+measurement time. Subsequently, the actual
+[PR verification run](https://github.com/Astraive/Solace/actions/runs/52442168721)
+and [main push run](https://github.com/Astraive/Solace/actions/runs/52442211653)
+both completed **Fail** in all three hosted lanes at the fresh-toolchain and
+cold-verification step, after successful checkout and host utilities.
+See the [observed failure follow-up](https://github.com/Astraive/Solace/pull/902#issuecomment-8173200118).
+This local guide replay does not diagnose the hosted failure or qualify
+those hosted lanes.
+
 The local receipt records actual scopes, source/guide hashes, step and
 artifact digests, and explicit unexecuted modalities. Raw local paths, logs
 with machine paths, binary distributions or private data are not published.
