@@ -183,3 +183,101 @@ package licensing, external dependency, dynamic module, browser,
 deployment or runtime qualification. Verify actual source imports,
 transitive runtime bundles, emitted artifacts and target behavior in
 the owning implementation/release checks.
+
+## Scoped clean-checkout receipts
+
+[FND-006](https://github.com/Astraive/Solace/issues/127) separates the native
+Cargo, Bun maintainer, and actual emitted-browser artifact-build lanes. The
+runner requires a clean Git root (the default is the current directory)
+and a **fresh, nonexistent** receipt directory whose parent already exists
+outside that checkout. It runs source commands in a disposable detached clone,
+with isolation-local HOME, caches and build outputs, without editing the
+contributor's Git settings, locks or tracked source. The summary records both
+the exact source revision/tree and before/after preservation checks. Existing
+output is refused rather than reused or overwritten.
+
+Prepare the approved standalone Rust 1.101.0 installation, including actual
+native rustfmt and Clippy, and the separately identified wasm32 toolchain
+and wasm-bindgen CLI 0.2.131 for the emitted-browser lane. Use the exact Bun
+1.5.0 revision and reviewed locked dependency caches. See
+[toolchain-matrix.md](toolchain-matrix.md) and the actual
+[WASM bootstrap producer contract](../architecture/contracts/wasm-bootstrap.md).
+Do not assume an installed Rustup proxy, matching version alone, or any
+browser executable establishes the exact producer identity. The current
+reviewed WASM producer has an exact host C compiler, binary and target std
+identity, and rejects another producer identity rather than silently using it.
+Use verified tools obtained by official checksum/signature paths; the runner
+does not install tools or modify the machine.
+
+Select the intended scope:
+
+```sh
+# Set these to exact, locally approved absolute paths. The parent must exist.
+python3 scripts/run-scoped-preflight.py --scope native \
+  --receipt-dir "$RECEIPTS/native" \
+  --toolchain-dir "$RUST_BIN" --cargo-cache-dir "$CARGO_CACHE"
+
+python3 scripts/run-scoped-preflight.py --scope browser \
+  --receipt-dir "$RECEIPTS/browser" \
+  --wasm-toolchain-dir "$WASM_RUST_BIN" --cargo-cache-dir "$CARGO_CACHE" \
+  --wasm-bindgen-bin "$WASM_BINDGEN" --bun-bin "$BUN"
+
+python3 scripts/run-scoped-preflight.py --scope all \
+  --receipt-dir "$RECEIPTS/all" \
+  --toolchain-dir "$RUST_BIN" --wasm-toolchain-dir "$WASM_RUST_BIN" \
+  --cargo-cache-dir "$CARGO_CACHE" --wasm-bindgen-bin "$WASM_BINDGEN" \
+  --bun-bin "$BUN" --bun-cache-dir "$BUN_CACHE"
+```
+
+The native and browser producer lanes copy registry archives and index into
+isolated Cargo homes, check each actual locked registry package checksum,
+and use locked/offline Cargo. The Bun lane requires an explicitly supplied
+approved Bun cache; it copies dependency-cache data, checks internal links,
+and performs an offline frozen install with lifecycle scripts disabled. The
+runner does not copy Cargo credentials/config or install global dependencies.
+It refuses an ambient compiler, linker, Git, Rustup, Cargo or Bun override
+instead of quietly producing evidence for another toolchain. Override names,
+not values, are recorded. Invoke it from a reviewed clean shell; do not
+disable safety checks or use Python optimized mode.
+
+The native lane runs fmt, strict all-target workspace Clippy, locked offline
+debug and optimized workspace tests (with explicit build jobs and test-thread
+limits), metadata, manifest graph and repository checks. It records actual
+test suite counts and Cargo compiler-artifact output identities, including
+nonempty test executables, paths relative to the fresh receipt directory,
+exact extents and SHA-256. A filename without an actual compiler-artifact
+record or a test executable is not enough. The Bun lane's frozen install,
+root check and fixture test are separate observations.
+
+The browser lane invokes the accepted WASM producer from the clean detached
+source and validates actual emitted bytes using the separate approved-record
+verifier. It keeps the original producer receipt under `browser-build/` and
+writes a root `browser-build-receipt.json` with the same source/tree, locks,
+pair, tool versions, artifact identities and original receipt digest; only
+relative artifact/log paths are projected into the enclosing receipt
+namespace. The root receipt includes all six distribution roles (module,
+generated glue, generated JS types, generated WASM types, intentional wrapper,
+wrapper types), the manifest and the producer's raw Rust WASM. Missing,
+duplicate, mismatched, or symlink artifacts fail validation. Static/emitted
+artifact-build Pass is **not** browser-runtime Pass: the compile-only
+`browserRuntimeStatus` remains `Not run`. A real sandboxed browser check is a
+separate observed runtime lane; full bridge dispatch/snapshot/lifetime,
+renderer, device and release support are not inferred.
+
+Read `preflight-summary.json` for separate row statuses, exact commands,
+actual step/log identities and exit codes. Exit 0 requires every selected row
+to pass; exit 4 means a selected prerequisite was unavailable and no other
+selected row failed; exit 2 is failure. The summary may show a genuine
+completed native row and a distinct browser row `Not run`. In a disposable
+environment, omit the `--wasm-bindgen-bin` argument from the otherwise
+qualified browser or combined command: the browser row must not fall through
+to native success. A present but wrong tool or invalid actual artifact is
+a failure, never a substitute build. For an absent prerequisite, the browser
+receipt has no artifact rows. An incomplete source preservation check cannot
+produce an accepted root browser-build receipt.
+
+Keep the original logs and exact file identities locally. Share concise,
+sanitized receipt evidence and the intended limits, not machine paths,
+cache contents, credentials, or user document fixtures. These review commands
+do not modify repository settings, deploy software or establish a support
+matrix.
