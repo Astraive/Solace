@@ -13,6 +13,7 @@ Solace is in planning. Design documents describe intended capabilities and evide
 | [Workspace and sync](architecture/workspace-and-sync.md) | Local persistence, self-hosting, and optional collaboration. |
 | [Optional MCP SDK](architecture/mcp-sdk-boundary.md) | Proposed scoped host integration, protocol versions, server/client transport and independent qualification. |
 | [Contributor preflight](guides/contributor-preflight.md) | Scope, verification, and evidence before opening a change. |
+| [Locked verification lanes](release/build-matrix.md) | Scoped Bun, native Cargo and browser artifact build commands and evidence boundaries. |
 | [Benchmarking](guides/benchmarking.md) | Matched workloads, measurement boundaries, and performance acceptance. |
 | [Design system](standards/design-system.md) | Monochrome light/dark UI, accessibility, and original Phosphor-inspired SVG icons. |
 | [UI/UX handbook](uiux/README.md) | Required visual-work routing: brief, moodboard, pending branding, surface/component guidance, ten pinned references and independent visual evidence. |
