@@ -1,5 +1,9 @@
 # Contributor preflight
 
+For current executable setup and the independent cold verification lanes,
+start with [Build from source](build-from-source.md). The original baseline
+sections below preserve their scoped historical checks.
+
 Use this guide before reporting a result for Solace. The [product vision](../product/vision.md) describes the intended editor and workspace, not a software release. Start from a fresh checkout or isolated branch and record the exact revision you tested.
 
 ## Before writing
