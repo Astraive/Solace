@@ -10,3 +10,5 @@ pub mod decode;
 mod decode_limits;
 
 pub mod opaque_extensions;
+
+pub mod migration;
