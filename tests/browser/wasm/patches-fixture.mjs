@@ -202,7 +202,8 @@ window.runPatchesCase=async({mode,approved,inputs,dense})=>{
       equal(ok(b.liveDocumentCount(),"count-after-close"),0,"closed-zero");
       equal(hex(ok(b.readPatchBytes(first),"historical-bytes")),hex(firstReply.raw),"owned-after-close");
       closed(b.teardown(),"teardown-locality");
-      observations.push({name,n,beforeBytes:source(name+"-before.json").byteLength,beforeSha256:await sha(source(name+"-before.json")),first:firstReply.witness,noChange:sameReply.witness,second:secondReply.witness,firstModelSha,secondModelSha,heldRevision:held.revision,actualRevision:carriedSecond.revision,gap:"wrong-base",stale:wrong,copyStable:true,closedLiveCount:0});
+      const commands=await Promise.all(["first","same","second"].map(async part=>{const command=source(name+"-"+part+".bin");return {bytes:command.byteLength,sha256:await sha(command)};}));
+      observations.push({name,n,beforeBytes:source(name+"-before.json").byteLength,beforeSha256:await sha(source(name+"-before.json")),commands,first:firstReply.witness,noChange:sameReply.witness,second:secondReply.witness,firstModelSha,secondModelSha,heldRevision:held.revision,actualRevision:carriedSecond.revision,gap:"wrong-base",stale:wrong,copyStable:true,closedLiveCount:0});
     }
     return observations;
   }
@@ -219,9 +220,10 @@ window.runPatchesCase=async({mode,approved,inputs,dense})=>{
     const count=diagnostic(b.dispatch(a,held.lineage,source("over-count-command.bin")),"wire","quota-rejected","limit-exceeded",undefined);
     equal(count.limit,{id:"batch-operations",maximum:1024},"count-limit");
     equal(ok(b.readContext(a),"post-refusal").revision,"1","no-applied-revision");
-    inspect(b,a,expected);inspect(b,h2,other);equal(ok(b.liveDocumentCount(),"two-live"),2,"no-leak");
+    const postA=inspect(b,a,expected),postB=inspect(b,h2,other);equal(ok(b.liveDocumentCount(),"two-live"),2,"no-leak");
     closed(b.teardown(),"mixed-teardown");equal(ok(b.liveDocumentCount(),"mixed-closed"),0,"closed-count");
-    return {actual:q.witness,actualModelSha256:await modelHash(actual),late,stale,count,liveAfter:0};
+    const commands=await Promise.all(["mixed-command.bin","late-invalid-command.bin","over-count-command.bin"].map(async name=>{const command=source(name);return {name,bytes:command.byteLength,sha256:await sha(command)};}));
+    return {actual:q.witness,commands,actualModelSha256:await modelHash(actual),postRefusalModelSha256:await modelHash(postA),independentSurvivorSha256:await modelHash(postB),late,stale,count,liveAfter:0};
   }
   if(mode==="selection-and-leading-scalar"){
     const b=await init(),before=doc("a.json"),cases=["nochange-backward","delete-ancestor","delete-both","delete-direct","combine-before","combine-after","split-specialized"],observations=[];
@@ -238,15 +240,17 @@ window.runPatchesCase=async({mode,approved,inputs,dense})=>{
       observations.push({name,...q.witness,modelSha256:await modelHash(actual),commandSha256:await sha(command)});
     }
     const bad=opened(b.openKnownPortable(source("a.json")),"open-conflict"),held=ok(b.readContext(bad),"conflict-held");
-    const conflict=diagnostic(b.dispatch(bad,held.lineage,bound(source("sel-combine-adjust.bin"),held.stamp)),"core","invalid-range","conflicting-affinity",undefined);
-    equal(ok(b.readContext(bad),"conflict-no-commit").revision,"0","conflict-revision");inspect(b,bad,before);closed(b.close(bad),"conflict-close");
+    const conflictCommand=bound(source("sel-combine-adjust.bin"),held.stamp);
+    const conflict=diagnostic(b.dispatch(bad,held.lineage,conflictCommand),"core","invalid-range","conflicting-affinity",undefined);
+    const conflictRevision=ok(b.readContext(bad),"conflict-no-commit").revision;
+    equal(conflictRevision,"0","conflict-revision");const conflictModel=inspect(b,bad,before);closed(b.close(bad),"conflict-close");
     const bomBefore=doc("bom-text-before.json"),bom=opened(b.openKnownPortable(source("bom-text-before.json")),"open-bom-text"),bc=ok(b.readContext(bom),"bom-held");
     const command=bound(source("bom-text-command.bin"),bc.stamp),r=b.dispatch(bom,bc.lineage,command);
     const q=await reply(b,r,bound(source("bom-text.scp1"),bc.stamp,13),"changed");
     const after=doc("bom-text-after.json");equal(applyPatch(bomBefore,q.data),after,"bom-staged");
-    inspect(b,bom,after);equal(q.data.selection.endpoint.blockId,"\ufeffP1","bom-id");equal(q.data.records[0].insertedText,"\ufeff","bom-text");
+    const bomModel=inspect(b,bom,after);equal(q.data.selection.endpoint.blockId,"\ufeffP1","bom-id");equal(q.data.records[0].insertedText,"\ufeff","bom-text");
     closed(b.teardown(),"selection-teardown");equal(ok(b.liveDocumentCount(),"selection-closed"),0,"selection-cleanup");
-    return {observations,conflict,bom:q.witness,liveAfter:0};
+    return {observations,conflict:{diagnostic:conflict,commandBytes:conflictCommand.length,commandSha256:await sha(conflictCommand),revision:conflictRevision,modelSha256:await modelHash(conflictModel)},bom:{...q.witness,commandBytes:command.length,commandSha256:await sha(command),modelSha256:await modelHash(bomModel)},liveAfter:0};
   }
   if(mode==="actual-dense-limit-and-recovery"){
     const results=[];
