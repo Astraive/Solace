@@ -1,0 +1,216 @@
+{
+  "fixtureId": "codec-opaque-guarded-native-v1",
+  "fixtureRevision": 1,
+  "fixtureClass": "original synthetic known model and optional inert data reference/negative controls",
+  "sourceCommit": "4b59a0c46f61390ebfb96bd6d6c814628e4c3323",
+  "sourcePins": [
+    {
+      "path": "docs/architecture/contracts/portable-format.md",
+      "bytes": 20417,
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    {
+      "path": "docs/architecture/contracts/codec-compatibility.md",
+      "bytes": 24264,
+      "sha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    {
+      "path": "docs/architecture/contracts/document-semantics.md",
+      "bytes": 9729,
+      "sha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d"
+    },
+    {
+      "path": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs",
+      "bytes": 69296,
+      "sha256": "51e0328e1e2e98b8b7607a22a2082e563cf3a52d51d5a8b3b9ca86e77b4abd42"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/original.json",
+      "id": "original",
+      "bytes": 973,
+      "sha256": "50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5",
+      "scope": "protected P1",
+      "expectation": "source exact; original opaque on P1, no carrier runtime yet"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/safe-text-move-oracle.json",
+      "id": "safe-text-move-oracle",
+      "bytes": 974,
+      "sha256": "9597ee657b559f04dc3dc4c013fa4da08332aeebe654d9825cb622c83d18e41e",
+      "scope": "protected P1",
+      "expectation": "expected after accepted append at byte20 and same-parent reorder; exact same token/value/ID, original unchanged"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/safe-move-out-delete-ancestor-oracle.json",
+      "id": "safe-move-out-delete-ancestor-oracle",
+      "bytes": 740,
+      "sha256": "a1d435f53c0f0761360d905a39438a444130cde98787d0fe075bdd2d5a1ae765",
+      "scope": "protected P1",
+      "expectation": "move P1 to virtual root then delete now-unprotected G1; original P1 exact opaque data retained"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/join-protected-left-source.json",
+      "id": "join-protected-left-source",
+      "bytes": 1072,
+      "sha256": "baf6d82fd9952d49edab002975522b78b31f127e7bae8aa13c9124c836ab2ed0",
+      "scope": "protected P1",
+      "expectation": "valid same-parent same-type adjacent P1/P3; refuse join regardless of kept ID"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/group-protected-source.json",
+      "id": "group-protected-source",
+      "bytes": 973,
+      "sha256": "260839b1aba72e48d075f241022d524b9c9a3b84db606acf1425dc5c936d0246",
+      "scope": "protected G2",
+      "expectation": "G2 itself protected, P2 unprotected child"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/group-child-delete-oracle.json",
+      "id": "group-child-delete-oracle",
+      "bytes": 873,
+      "sha256": "de8396715d2d1ce22a5ce7300b99a3d5cd6896dee3014530351ab1b444089f1b",
+      "scope": "protected G2",
+      "expectation": "delete unprotected child P2 allowed; group G2 same type/ID and value"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/document-only-source.json",
+      "id": "document-only-source",
+      "bytes": 973,
+      "sha256": "20685d4b5f78cbeb6402f82e71e61d421dc1d18100407dfbea3187b37717b8bc",
+      "scope": "document association",
+      "expectation": "no protected block IDs; document identity still protected"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/document-only-empty-oracle.json",
+      "id": "document-only-empty-oracle",
+      "bytes": 417,
+      "sha256": "c490f9a031d90f7425bcfad47bebacd183f5566a87c02eceedccd11b3e5a2b3e",
+      "scope": "document association",
+      "expectation": "delete all known content while preserving same document association, feature token and opaque canonical value"
+    },
+    {
+      "path": "tests/fixtures/codec/opaque-guard-v1/declaration-only-source.json",
+      "id": "declaration-only-source",
+      "bytes": 883,
+      "sha256": "4b2b8804c19b41628c5f77ac752cdaec36362d358f0501c6236f9d0efe6d58c8",
+      "scope": "optional declaration",
+      "expectation": "retain declaration even when no value entries; no known-only encoder bypass"
+    },
+    {
+      "id": "distinct-scope-utf16-source",
+      "path": "tests/fixtures/codec/opaque-guard-v1/distinct-scope-utf16-source.json",
+      "bytes": 1159,
+      "sha256": "3ccbaeecfaf44daa5589441bbdfec09db66659626ed16e69ab87ca24fb0a23fa",
+      "scope": "separate document/P1 values at same optional token",
+      "expectation": "original neutral safe integer/array/UTF16-sensitive keys"
+    },
+    {
+      "id": "distinct-scope-utf16-oracle",
+      "path": "tests/fixtures/codec/opaque-guard-v1/distinct-scope-utf16-oracle.json",
+      "bytes": 1159,
+      "sha256": "d05945955b17fe9d4ec24b889227eb48e01dc815c389012dc6d8e7030f842d79",
+      "scope": "same exact separate associations",
+      "expectation": "independently canonical UTF16 key order, actual guarded export and re-decode fresh context"
+    }
+  ],
+  "guardRefusals": [
+    {
+      "source": "original",
+      "operations": [
+        "delete P1"
+      ],
+      "operationIndex": 0
+    },
+    {
+      "source": "original",
+      "operations": [
+        "delete G1"
+      ],
+      "operationIndex": 0
+    },
+    {
+      "source": "original",
+      "operations": [
+        "move P1 from G1 into G2 at index1",
+        "delete G2"
+      ],
+      "operationIndex": 1
+    },
+    {
+      "source": "original",
+      "operations": [
+        "append ! at P1 byte20",
+        "delete G1"
+      ],
+      "operationIndex": 1
+    },
+    {
+      "source": "original",
+      "operations": [
+        "split P1 at byte4 new P9"
+      ],
+      "operationIndex": 0
+    },
+    {
+      "source": "join-protected-left-source",
+      "operations": [
+        "join P1,P3 keeping P1"
+      ],
+      "operationIndex": 0
+    },
+    {
+      "source": "join-protected-left-source",
+      "operations": [
+        "join P1,P3 keeping P3"
+      ],
+      "operationIndex": 0
+    },
+    {
+      "source": "group-protected-source",
+      "operations": [
+        "delete G2"
+      ],
+      "operationIndex": 0
+    }
+  ],
+  "expectedRefusal": {
+    "class": "schema-mismatch",
+    "reason": "opaque-extension-preservation-required",
+    "profile": "portable-format-v1",
+    "noPublication": "original source, current known snapshot/opaque bytes, revision, retained ID ledger, selection output, real history/redo/outbound/accepted transition unchanged; no candidate target."
+  },
+  "procedurePins": [
+    {
+      "path": "crates/solace-core/tests/guarded_session.rs",
+      "bytes": 7691,
+      "sha256": "25f5ad26bdd85d7d36fa0a599eef3baf720788f056d5be103024a6da22ec67c9"
+    },
+    {
+      "path": "crates/solace-codec/tests/opaque_extensions.rs",
+      "bytes": 12416,
+      "sha256": "b28efbe285a193df9ca13c7df44693b89920ad89936acb69a9c46600cf4b90be"
+    }
+  ],
+  "generatedControls": "Actual unknown required contrast changes required token only; independent over-limit document bag constructed from exact synthetic original and 65537 logical bytes, must refuse quota. Core-only guard control uses original minimal typed known groups/paragraphs, actual staged effects, fresh lineage. No plugin/network invocation.",
+  "provenance": "Original independently authored synthetic fixture/oracles derived from accepted CODEC001 exact 973-byte document, stable identity and allowed edit rules, and the prior accepted CODEC004 original synthetic distinct-scope UTF16 control. Changed fixture candidates prepared independently from semantic expectations, not by product encoder. All doc/block IDs, neutral values, strings, URL-looking data synthetic; no real document, external protected asset or secret.",
+  "responsibleSource": "Authorized Solace CODEC-006 contributor on behalf of NeerajCodz account; distinct independent guard/source review.",
+  "permissionReference": "CODEC-006 #114 (https://github.com/Astraive/Solace/issues/114): original synthetic fixture contribution and exact native tests only.",
+  "permissionDisposition": "Original synthetic bytes specifically authored for authorized public Solace repository contribution; exact listed bytes and typed synthetic procedures may be used and redistributed for scoped native opaque preservation checks. No broader license, real user export, unknown plugin behavior or target approval.",
+  "permittedTargetModes": [
+    "native Rust x86_64-unknown-linux-gnu debug",
+    "native Rust x86_64-unknown-linux-gnu release"
+  ],
+  "retention": "Preserve exact fixture revision and source/operation comparisons. Recheck changes to bytes, origin, permission, procedure or target; materially altered fixture requires new revision.",
+  "reviewDate": "2026-12-29",
+  "reviewDisposition": "Exact original synthetic fixture provenance prepared for independent native source/admission review and owning PR maintainer gate.",
+  "comparison": "Byte-exact canonical export of original and independently prepared valid known edits; retain canonical opaque value, token and document/block association. Actual real transaction effects/selection/history/undo/redo and transitions observed. Destructive changes hold at exact relevant operation before any publication, even dynamic moved ancestor and net-identity change. Existing committed source, view, exact history/redo/queue references remain unchanged. No direct raw schema-bound Arc/plain encoder extraction from inspector/carrier.",
+  "limitations": "Native guarded edit/export only; no plugin execution, arbitrary sidecar rewrite or authorization for loss, host persistence/sync, migration, browser/native device support, performance or release qualification.",
+  "verificationCommand": "cargo test --locked --offline -p solace-core --test guarded_session; cargo test --locked --offline -p solace-codec --test opaque_extensions; cargo test --locked --offline -p solace-codec --doc"
+}
