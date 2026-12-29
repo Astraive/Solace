@@ -43,6 +43,9 @@ pub enum PortableLimit {
     IdentityBytes,
     Features,
     MarkRuns,
+    JsonDepth,
+    ExtensionBagBytes,
+    ExtensionTotalBytes,
 }
 impl PortableLimit {
     pub const fn id(self) -> &'static str {
@@ -51,6 +54,9 @@ impl PortableLimit {
             Self::IdentityBytes => "portable-identity-bytes",
             Self::Features => "portable-features",
             Self::MarkRuns => "portable-mark-runs",
+            Self::JsonDepth => "portable-json-depth",
+            Self::ExtensionBagBytes => "portable-extension-bag-bytes",
+            Self::ExtensionTotalBytes => "portable-extension-total-bytes",
         }
     }
     pub const fn maximum(self) -> usize {
@@ -59,6 +65,9 @@ impl PortableLimit {
             Self::IdentityBytes => 256,
             Self::Features => 256,
             Self::MarkRuns => 262_144,
+            Self::JsonDepth => 48,
+            Self::ExtensionBagBytes => 65_536,
+            Self::ExtensionTotalBytes => 8_388_608,
         }
     }
 }

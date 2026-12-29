@@ -1,0 +1,717 @@
+{
+  "fixtureId": "codec-decode-v1-native",
+  "fixtureRevision": 1,
+  "fixtureClass": "original synthetic decoder reference and negative controls",
+  "sourceCommit": "1bab644a04c5051ade181d221b44cc17275f31f3",
+  "sourcePins": [
+    {
+      "path": "docs/architecture/contracts/portable-format.md",
+      "bytes": 20417,
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    {
+      "path": "docs/architecture/contracts/codec-compatibility.md",
+      "bytes": 24264,
+      "sha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    {
+      "path": "crates/solace-core/src/block_schema.rs",
+      "bytes": 27897,
+      "sha256": "3b2b033eeff5eaaac5cec9f25f928250b0eff7f31230ec1e290aaa0f728e7e7b"
+    },
+    {
+      "path": "crates/solace-core/src/rich_text.rs",
+      "bytes": 9692,
+      "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+    },
+    {
+      "path": "crates/solace-core/src/public_errors.rs",
+      "bytes": 27401,
+      "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+    },
+    {
+      "path": "crates/solace-core/src/tree_validation.rs",
+      "bytes": 6558,
+      "sha256": "512f7df44187a118c88f857ed1a04c87508a073886495de5e54a11d68ff33333"
+    }
+  ],
+  "fixtureWrapper": {
+    "path": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs",
+    "bytes": 69296,
+    "sha256": "51e0328e1e2e98b8b7607a22a2082e563cf3a52d51d5a8b3b9ca86e77b4abd42",
+    "encoding": "Rust byte string literals, exact payload bytes including deliberately malformed input; wrapper UTF-8/LF"
+  },
+  "fixtures": [
+    {
+      "id": "known-noncanonical",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#KNOWN_NONCANONICAL",
+      "bytes": 1345,
+      "sha256": "c19e01ee050f41a4bb76e12f561f5970e35ba4f2cd02ae76fd47f54d90fac4e1",
+      "outcome": "editable",
+      "model": {
+        "documentId": "doc-u",
+        "root": [
+          "H1",
+          "G1"
+        ],
+        "preorder": [
+          "H1",
+          "G1",
+          "P1",
+          "G2",
+          "P2"
+        ],
+        "P1Utf8Hex": "4165cc81f09f91a9e2808df09f92bbd790d7915a",
+        "markRuns": [
+          [
+            4,
+            15,
+            [
+              "bold"
+            ]
+          ],
+          [
+            15,
+            19,
+            [
+              "bold",
+              "emphasis"
+            ]
+          ]
+        ],
+        "headingLevel": 2
+      }
+    },
+    {
+      "id": "known-canonical-oracle",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#KNOWN_CANONICAL_ORACLE",
+      "bytes": 859,
+      "sha256": "5a3f8899725fd71def3129d75ee82ac149ac511bfacbebfcc2467d89c7897231",
+      "outcome": "oracle-only"
+    },
+    {
+      "id": "opaque-contract-exact",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#OPAQUE_CONTRACT_EXACT",
+      "bytes": 973,
+      "sha256": "50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5",
+      "outcome": "inspection-only",
+      "association": "P1",
+      "feature": "example.fixture-note@1",
+      "value": "{\"note\":\"Synthetic Δ\",\"values\":[1,true,null]}"
+    },
+    {
+      "id": "opaque-scope-utf16",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#OPAQUE_SCOPE_UTF16",
+      "bytes": 1159,
+      "sha256": "3ccbaeecfaf44daa5589441bbdfec09db66659626ed16e69ab87ca24fb0a23fa",
+      "outcome": "inspection-only",
+      "associations": [
+        {
+          "scope": "document",
+          "feature": "example.fixture-note@1",
+          "canonicalValue": "{\"__proto__\":[true,null,\"https://example.invalid/inert\"],\"integer\":-9007199254740991,\"𐀀\":\"nonBMP\",\"\":\"BMP\"}"
+        },
+        {
+          "scope": "block",
+          "blockId": "P1",
+          "feature": "example.fixture-note@1",
+          "canonicalValue": "{\"name\":\"é\",\"note\":\"Δ\",\"numbers\":[9007199254740991,-9007199254740991,0]}"
+        }
+      ]
+    },
+    {
+      "id": "opaque-declaration-only",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#OPAQUE_DECLARATION_ONLY",
+      "bytes": 883,
+      "sha256": "758a038c314219870def2ce8f0ea1a179fc0eba97551d7b5a5283d725dd25653",
+      "outcome": "inspection-only",
+      "features": [
+        "example.fixture-note@1"
+      ],
+      "entries": 0
+    },
+    {
+      "id": "empty-bags-known",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#EMPTY_BAGS_KNOWN",
+      "bytes": 897,
+      "sha256": "cf6cee75bd4d3db3e25acd78b3514bfda6b1d4846eccd5727fae54cb18e3eb95",
+      "outcome": "editable"
+    },
+    {
+      "id": "truncated",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/truncated",
+      "bytes": 1344,
+      "sha256": "5f772d4eb5ff9df0e8ab2ef990bb76bb51421be1935966b31f3273f809eb166b",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "invalid-utf8",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/invalid-utf8",
+      "bytes": 860,
+      "sha256": "1ba8fe28ccb7a5ab6a437f5dfc633cf0ac2da7642936904b1f55f7320aea0b0b",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-scalar-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "bom",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/bom",
+      "bytes": 862,
+      "sha256": "1812d993504bae00ed3f95d4b8add73b7a483a9620b30cfb5348a98305f79bbe",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-scalar-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "trailing",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/trailing",
+      "bytes": 862,
+      "sha256": "84ee96e6bee83309d3426404f616e05c29ef2b6374f445d6247f27584826b289",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "duplicate-escaped-key",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/duplicate-escaped-key",
+      "bytes": 885,
+      "sha256": "971eb981024b8c312151478816b265adbc28a9838a8b0b0b41321e321f1e67a9",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "duplicate-property-key",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unpaired-surrogate",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unpaired-surrogate",
+      "bytes": 860,
+      "sha256": "93d5df39347b2f2eda18edafe8b92f9a21c53a6a5d83d3ceb4385a812205848c",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-scalar-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "raw-control",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/raw-control",
+      "bytes": 859,
+      "sha256": "22c97af3918b0d266d9fe866e20f92b193b9446bc75109e21d7475ed4479718c",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "leading-zero",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/leading-zero",
+      "bytes": 1144,
+      "sha256": "5a5a4afb1f6733fc797fc01a649b3d38fb7457f56f5f7eef865dc9b393816da6",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "negative-zero",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/negative-zero",
+      "bytes": 1144,
+      "sha256": "63282d3449a43c62271f5b839a1fab79954598ef985b38f37d9529f8a84233e6",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "fraction",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/fraction",
+      "bytes": 1145,
+      "sha256": "7750ae032f5d136b711b74f881117a962cc2349103de9e891609906c2837f1ab",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "exponent",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/exponent",
+      "bytes": 1145,
+      "sha256": "c2859c14140ad007a2d0b0b3725427f27da8237f111eeeb949fb58ab0ea099ab",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unsafe-positive",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unsafe-positive",
+      "bytes": 1158,
+      "sha256": "67c53f826b3f1faac2ae120253a4d4c20b02b2dbcaddd474b559ef56cbca0c50",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unsafe-negative",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unsafe-negative",
+      "bytes": 1159,
+      "sha256": "717eee915e3287c42f60c253366b9c43e350b6eb22213132c231ac7de4c63b7d",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-number-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "opaque-duplicate-escaped-key",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/opaque-duplicate-escaped-key",
+      "bytes": 1160,
+      "sha256": "60f294b22b30c74445f2671252356a75d3a8ed942e22fdf011e30f33c0d9b2df",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "duplicate-property-key",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-version",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-version",
+      "bytes": 859,
+      "sha256": "90b614e0e3a2786ce76b66486538adc110fa5a4ac459338f418dd3743b5abfd5",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format-version",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-encoding",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-encoding",
+      "bytes": 861,
+      "sha256": "3dc38e52a9ac0b1aa10701c6cf41e0b85027d9f2c65722a9d0a061a594209ec9",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format-encoding",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-format",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-format",
+      "bytes": 859,
+      "sha256": "08d1a6200f8ce2c194152fa238b6c7cf1d67e3ddf3e3f968526fb78a286778c5",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-schema",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-schema",
+      "bytes": 861,
+      "sha256": "72b7fcb470db8764b6f3f8a435e7c47dc6f3822b34b56557ecce663a54ed497c",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-schema",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-validation",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-validation",
+      "bytes": 853,
+      "sha256": "c9abbaeec259b44e13c7628a078072ff49d43dda5a5b3fdedd4e97c4a6539d89",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-validation-profile",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-segmentation",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-segmentation",
+      "bytes": 847,
+      "sha256": "24c946e23fb3bc4e37da281291c4627e64e04f8e385517eee683f1902d5609d9",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-segmentation-profile",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "required-unknown",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/required-unknown",
+      "bytes": 879,
+      "sha256": "cc35e185940b10c9d144106aaf132eb3f68402cd5b8c6221b013f15c16aa0e2c",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-required-feature",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "required-optional-collision",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/required-optional-collision",
+      "bytes": 1183,
+      "sha256": "0dcf4c05103a45db0051fffaf2fa0a679d260a2a76b3d8467b58293789e1987d",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "duplicate-optional",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/duplicate-optional",
+      "bytes": 1184,
+      "sha256": "c0e1ee2e496df0f708f0d5bf54b995f45836b5c69d460d91212927f97d5c0e3b",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "bad-feature-token",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/bad-feature-token",
+      "bytes": 877,
+      "sha256": "66b79d1ad4d93cf8ec7cd21edfbba89d4f9acd717b430183e9e60298672c6e1e",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "undeclared-extension",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/undeclared-extension",
+      "bytes": 905,
+      "sha256": "8db48b639447785569eb4fea288427004981cd1f8f292a3cff81868f0571ccda",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unknown-field-before-missing",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unknown-field-before-missing",
+      "bytes": 860,
+      "sha256": "edee57a0c1e488ee6b920637c9a33256db4daada9b2af8dd5c2ecd2cf2375d1a",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format-field",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "missing-required",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/missing-required",
+      "bytes": 838,
+      "sha256": "d580608e70cf84a68c5d762c314db733e4244e2224b8c203d665d8fd6756b7b3",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "wrong-shape",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/wrong-shape",
+      "bytes": 312,
+      "sha256": "3d1a0c0879e228d23d3291b25d36c70c8b0809ccc315dec37c9eb4cbe3293ac3",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unknown-block-type",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unknown-block-type",
+      "bytes": 865,
+      "sha256": "6d57d5b0086e9db4ecb137ff51b744e0f49b4cbcb773342a4f0ba6fe8fb4c405",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unknown-block-type",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "nontext-text-field",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/nontext-text-field",
+      "bytes": 895,
+      "sha256": "130fc893e70ea6287b1082e2ef01bc1ae2e2dfd09e388c06ae4933a21bebfbe4",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "heading-level",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/heading-level",
+      "bytes": 859,
+      "sha256": "a7180868501f801bcb3fc9da77836a981be5a3032bd50cfebea9c511ba0ce08a",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "invalid-property",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "duplicate-block-id",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/duplicate-block-id",
+      "bytes": 859,
+      "sha256": "4266702ccd18c182efd7b1825cd4761c04c28992881bee00b3c6e62639247668",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-target",
+        "reason": "duplicate-block-id",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "missing-child",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/missing-child",
+      "bytes": 876,
+      "sha256": "ebae542c0dcb084b99ce9f91aa701f0aeea22838ea6e14107f047eba5730b776",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-target",
+        "reason": "missing-block",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "orphan",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/orphan",
+      "bytes": 854,
+      "sha256": "02b12b8bbaad2b7bb670b024d851f80ad2759941fa600a73e96445c6b7bf8f12",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-target",
+        "reason": "invalid-parent",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "cycle",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/cycle",
+      "bytes": 864,
+      "sha256": "b6632a19cfcdbde1992bffbcd4a876e7da90466a22b4c1084ece370b273875f0",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-target",
+        "reason": "cycle",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "duplicate-membership",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/duplicate-membership",
+      "bytes": 864,
+      "sha256": "f0dfc1b033947cc7dd77a0441c20296a1878ded3257a4c25b98ebcd29a56e398",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-target",
+        "reason": "invalid-parent",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "invalid-scalar-endpoint",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/invalid-scalar-endpoint",
+      "bytes": 859,
+      "sha256": "9e9c04e4259d776e28baf1e14a72b5903d7499345c6720b81df639252e66af1b",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-range",
+        "reason": "not-scalar-boundary",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "invalid-egc-endpoint",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/invalid-egc-endpoint",
+      "bytes": 859,
+      "sha256": "c12a53009ec0eec086d5302fb5e7ea41112c1f95ea52f91e63ab87cf3ebfb648",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-range",
+        "reason": "not-grapheme-boundary",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "overlap",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/overlap",
+      "bytes": 859,
+      "sha256": "00dff9a9f3e578002b5aac7825328784a0228cd7f03b4cd9fdeaf8a18040c9ae",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "invalid-range",
+        "reason": "invalid-interval",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "duplicate-mark",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/duplicate-mark",
+      "bytes": 866,
+      "sha256": "ecd39a64090193d8f58e8b574a0c11f314128fe1d4d72f870502bda8a69a584c",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "unknown-mark",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/unknown-mark",
+      "bytes": 870,
+      "sha256": "6e385be7247f02f16b1b10aad2c16e9d8115bfc3bf8cb127b70a98a0669592e6",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unknown-mark",
+        "profile": "core-validation-v1"
+      }
+    },
+    {
+      "id": "empty-mark-set",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/empty-mark-set",
+      "bytes": 853,
+      "sha256": "59e892ed569a8b70536ae208294c7544b8ca897e0e40bde99d72917a5b3a63bf",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "malformed-data",
+        "reason": "invalid-field-shape",
+        "profile": "portable-format-v1"
+      }
+    },
+    {
+      "id": "identity-max-plus-one",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#REFUSALS/identity-max-plus-one",
+      "bytes": 1111,
+      "sha256": "5e404df82550ab0ee19f8eb807029fbe840cdec6040b260aec95b572967384e1",
+      "outcome": "rejected",
+      "diagnostic": {
+        "class": "quota-rejected",
+        "reason": "limit-exceeded",
+        "profile": "portable-format-v1",
+        "limit": {
+          "id": "portable-identity-bytes",
+          "maximum": 256
+        }
+      }
+    },
+    {
+      "id": "identity-max",
+      "locator": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs#IDENTITY_MAX",
+      "bytes": 1110,
+      "sha256": "2ed7cf057f48917fb1d97368504464748b49f5e436488347e24d228782986e64",
+      "outcome": "editable",
+      "identityUtf8Bytes": 256
+    }
+  ],
+  "upstreamReference": {
+    "sourceCommit": "19bb5542f4efa059aebdfb489f8b11c497637cc5",
+    "acceptedIssue": "CODEC-003 #106",
+    "provenancePath": "tests/fixtures/codec/canonical-v1-provenance.json",
+    "fixtures": [
+      {
+        "path": "tests/fixtures/codec/canonical-v1-expected.json",
+        "bytes": 939,
+        "sha256": "f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4"
+      },
+      {
+        "path": "tests/fixtures/codec/canonical-v1-middle.json",
+        "bytes": 939,
+        "sha256": "3b176a48d602f4856d305369978881f6358c027bb6db5c30d33b93d6a48b7f4e"
+      }
+    ]
+  },
+  "generatedControls": {
+    "procedurePath": "crates/solace-codec/tests/decode.rs",
+    "procedureSha256": "4c95e2d96ff8c4b20ed5b08094f8308f5883f8c9c0ecd02014754c89901501ce",
+    "parameters": [
+      "JSON depth 48/49, root depth 1, nested opaque array null",
+      "logical extension bag cost 65536/65537, key example.limit@1 and repeated ASCII x",
+      "optional feature tokens 256/257, example.f{i}@1",
+      "logical unknown property label cost 65536/65537",
+      "logical unknown property nested depth 32/33"
+    ],
+    "expected": "Inclusive portable controls inspect-only where optional; one above exact typed limit. Inclusive unapproved property remains invalid-property, exceeding logical limit yields quota-rejected. No supported custom schema."
+  },
+  "provenance": "Original synthetic v1 inputs authored independently from the accepted Solace portable-format and validation contracts, including the exact 973-byte design example and intentional isolated corruptions. All arbitrary strings, IDs and URL-looking data are invented test content. No user/workspace exports, credentials, third-party assets or external private content.",
+  "responsibleSource": "Authorized Solace CODEC-004 contributor on behalf of responsible NeerajCodz account. Independent documentation review verified all 50 exact payloads in the committed Rust wrapper against independent source-digest manifest.",
+  "permissionReference": "CODEC-004 #112 (https://github.com/Astraive/Solace/issues/112): authorized Solace original synthetic fixture contribution and intended native decoder verification; exact reviewed source distribution only.",
+  "permissionDisposition": "Original synthetic material specifically created for the authorized public repository contribution; exact listed fixture bytes and synthetic procedure may be used and redistributed for scoped native codec verification. No broader license, third-party content or target approval.",
+  "permittedTargetModes": [
+    "native Rust x86_64-unknown-linux-gnu debug",
+    "native Rust x86_64-unknown-linux-gnu release"
+  ],
+  "retention": "Preserve exact wrapper, fixture revision, source pins and checkpoints. Recheck on changes to bytes, origin, permission, procedure, intended use or target; materially changed fixture requires new revision.",
+  "reviewDate": "2026-12-29",
+  "reviewDisposition": "independent documentation source and exact fixture identity review passed; eligible for public admission of exact original synthetic native decoder fixture scope, subject to owning PR final independent QA and maintainer gate",
+  "comparison": "Exact source bytes unchanged on admission and refusal, known preorder/identities/properties/Unicode/canonical runs and exact canonical known-only encode; 43 typed independent malformed, unsupported, range, target and quota contrasts expose no partial model; opaque canonical values/token/scope retained inspection-only with no direct editable extraction.",
+  "expectedScope": "Native bounded v1 decoder and inspection-only inert retention. No editable opaque carrier, migration, workspace mutation, wire ABI, browser runtime, general performance or release qualification.",
+  "verificationCommand": "cargo test --locked --offline -p solace-codec --test decode; cargo test --locked --offline -p solace-codec --doc; cargo test --locked --offline -p solace-codec --lib"
+}

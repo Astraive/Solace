@@ -2,4 +2,8 @@
 #![forbid(unsafe_code)]
 
 mod canonical_writer;
+pub mod decode_error;
 pub mod encode;
+mod strict_json;
+
+pub mod decode;
