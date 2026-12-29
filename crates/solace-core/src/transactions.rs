@@ -20,6 +20,7 @@ use crate::{
     change_sets::{
         CompactSummary, Supplement, TracePhase, capture_join, capture_split, trace_scope,
     },
+    guarded_session::{GuardedError, ProtectionGuard},
     mark_edits::{MarkEditAction, checked_mark},
     model::{Block, BlockId, BlockType, DocumentId},
     property_edits::PropertyChange,
@@ -369,6 +370,17 @@ impl TransactionSession {
         selection: SelectionRequest,
         intent: HistoryIntent,
     ) -> Result<SelectionTransactionOutcome, TransactionError> {
+        self.apply_guarded(batch, selection, intent, None)
+            .map_err(GuardedError::ordinary)
+    }
+
+    pub(crate) fn apply_guarded(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+        intent: HistoryIntent,
+        guard: Option<&ProtectionGuard>,
+    ) -> Result<SelectionTransactionOutcome, GuardedError> {
         let TransactionBatch {
             context,
             operations,
@@ -413,6 +425,9 @@ impl TransactionSession {
             if let Some((effect, supplement)) =
                 apply_operation(&mut stage, operation).map_err(|error| error.at(operation_index))?
             {
+                if let Some(guard) = guard {
+                    guard.effect(&effect, operation_index)?;
+                }
                 selection.observe(&stage, operation_index, &effect)?;
                 trace_scope(TracePhase::HistoryCapture, || {
                     replay_capture.observe(before, &stage, &effect)
@@ -444,7 +459,7 @@ impl TransactionSession {
             ));
         }
         if effects.is_empty() {
-            return Err(internal(InternalFault::InconsistentStage));
+            return Err(internal(InternalFault::InconsistentStage).into());
         }
         let revision = self
             .current
@@ -455,7 +470,10 @@ impl TransactionSession {
             .finish_transaction(revision)
             .map_err(|_| internal(InternalFault::InconsistentStage))?;
         if new_retired.iter().any(|id| self.retired_ids.contains(id)) {
-            return Err(internal(InternalFault::InconsistentStage));
+            return Err(internal(InternalFault::InconsistentStage).into());
+        }
+        if let Some(guard) = guard {
+            guard.snapshot(&snapshot)?;
         }
         let mut destination_context = context.clone();
         destination_context.base_revision = revision;
@@ -527,6 +545,16 @@ impl TransactionSession {
         context: TransactionContext,
         direction: HistoryDirection,
     ) -> Result<UndoOutcome, TransactionError> {
+        self.replay_guarded(context, direction, None)
+            .map_err(GuardedError::ordinary)
+    }
+
+    pub(crate) fn replay_guarded(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+        guard: Option<&ProtectionGuard>,
+    ) -> Result<UndoOutcome, GuardedError> {
         self.check_context(&context)?;
         let Some(group) = self.undo_history.top(direction) else {
             return Ok(UndoOutcome::EmptyHistory {
@@ -534,6 +562,11 @@ impl TransactionSession {
                 barrier: self.undo_history.summary().barrier,
             });
         };
+        if let Some(guard) = guard
+            && !group.preserves_guard(guard)
+        {
+            return Err(GuardedError::preservation(None));
+        }
         let revision = self
             .current
             .revision()
@@ -549,6 +582,9 @@ impl TransactionSession {
             )
         })
         .ok_or_else(|| internal(InternalFault::InconsistentStage))?;
+        if let Some(guard) = guard {
+            guard.snapshot(&candidate.snapshot)?;
+        }
         let mut destination_context = context.clone();
         destination_context.base_revision = revision;
         let selection = restore_history_selection(

@@ -608,6 +608,19 @@ pub(crate) struct UndoGroup {
     charge: usize,
 }
 impl UndoGroup {
+    // Guarded history originates in the actual guarded operation loop.
+    // Verify both recorded directions for each protected row before any
+    // replay changes state; never adopt an absent/reidentified/retyped row.
+    pub(crate) fn preserves_guard(&self, guard: &crate::guarded_session::ProtectionGuard) -> bool {
+        self.transactions.iter().all(|tx| {
+            tx.records.iter().all(|record| {
+                record.rows.iter().all(|row| {
+                    guard.preserves_row(&row.id, row.before.as_ref())
+                        && guard.preserves_row(&row.id, row.after.as_ref())
+                })
+            })
+        })
+    }
     fn measure(
         transactions: &[Arc<ReplayTransaction>],
         before: &SelectionMapping,
