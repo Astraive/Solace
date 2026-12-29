@@ -221,7 +221,8 @@ function makeBinding(glue){
 const invalidHandle=()=>({kind:"refused",diagnostic:{code:"invalid-handle",class:"invalid-target",reason:"invalid-handle",profile:"wasm-bridge-v1"}});
 const liveLimit=()=>({kind:"refused",diagnostic:{code:"live-handle-limit",class:"quota-rejected",reason:"limit-exceeded",profile:"wasm-bridge-v1",limit:{id:"bridge-live-handles",maximum:16}}});
 const registryFault=()=>refused("handle-registry-fault");
-const mapGet=Map.prototype.get,mapSet=Map.prototype.set,mapDelete=Map.prototype.delete,mapValues=Map.prototype.values,mapClear=Map.prototype.clear;
+const mapGet=Map.prototype.get,mapHas=Map.prototype.has,mapSet=Map.prototype.set,mapDelete=Map.prototype.delete,mapValues=Map.prototype.values,mapClear=Map.prototype.clear;
+const freezeHandleObject=Object.freeze;
 function handleError(error){
   if(error==="invalid-handle")return invalidHandle();
   if(error==="live-handle-limit")return liveLimit();
@@ -269,7 +270,7 @@ function makeHandleBinding(registry){
       return ok(fn(key,id,index));
     });
   }
-  return Object.freeze({
+  const binding={
     liveDocumentCount(){
       if(state==="poisoned")return registryFault();
       if(state==="closed")return ok(0);
@@ -286,7 +287,11 @@ function makeHandleBinding(registry){
       let key;
       try{key=registry.open(captured.value);}catch(e){return failure(e);}
       try{
-        const token=Object.freeze(Object.create(null));
+        // A new literal allocates a fresh identity for every real open. No
+        // external factory return value or previously issued key is reused.
+        const token={__proto__:null};
+        freezeHandleObject(token);
+        if(mapHas.call(keys,token))throw new Refusal("handle-registry-fault");
         mapSet.call(keys,token,key);
         return {kind:"opened",handle:token};
       }catch{
@@ -332,7 +337,9 @@ function makeHandleBinding(registry){
         registry.teardown();for(const key of retained)key.free();registry.free();state="closed";return {kind:"closed"};}
       catch{state="poisoned";return registryFault();}
     }
-  });
+  };
+  freezeHandleObject(binding);
+  return binding;
 }
 /** Intentional bootstrap boundary, not the full bridge ABI. The host must
  * already have verified this intentional wrapper byte and independently
