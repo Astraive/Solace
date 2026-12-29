@@ -37,7 +37,7 @@
       "bytes": 973,
       "sha256": "50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5",
       "scope": "protected P1",
-      "expectation": "source exact; original opaque on P1, no carrier runtime yet"
+      "expectation": "source exact; original opaque on P1, initial guarded canonical export exact"
     },
     {
       "path": "tests/fixtures/codec/opaque-guard-v1/safe-text-move-oracle.json",
@@ -154,7 +154,7 @@
     {
       "source": "original",
       "operations": [
-        "split P1 at byte4 new P9"
+        "split P1 at byte4 new NEW"
       ],
       "operationIndex": 0
     },
@@ -209,7 +209,7 @@
   ],
   "retention": "Preserve exact fixture revision and source/operation comparisons. Recheck changes to bytes, origin, permission, procedure or target; materially altered fixture requires new revision.",
   "reviewDate": "2026-12-29",
-  "reviewDisposition": "Exact original synthetic fixture provenance prepared for independent native source/admission review and owning PR maintainer gate.",
+  "reviewDisposition": "Independent native source and original synthetic fixture identity review passed; eligible for exact scoped fixture admission subject to final corrected metadata review and owning maintainer gate.",
   "comparison": "Byte-exact canonical export of original and independently prepared valid known edits; retain canonical opaque value, token and document/block association. Actual real transaction effects/selection/history/undo/redo and transitions observed. Destructive changes hold at exact relevant operation before any publication, even dynamic moved ancestor and net-identity change. Existing committed source, view, exact history/redo/queue references remain unchanged. No direct raw schema-bound Arc/plain encoder extraction from inspector/carrier.",
   "limitations": "Native guarded edit/export only; no plugin execution, arbitrary sidecar rewrite or authorization for loss, host persistence/sync, migration, browser/native device support, performance or release qualification.",
   "verificationCommand": "cargo test --locked --offline -p solace-core --test guarded_session; cargo test --locked --offline -p solace-codec --test opaque_extensions; cargo test --locked --offline -p solace-codec --doc"
