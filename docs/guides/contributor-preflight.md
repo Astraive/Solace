@@ -192,8 +192,10 @@ runner requires a clean Git root (the default is the current directory)
 and a **fresh, nonexistent** receipt directory whose parent already exists
 outside that checkout. It runs source commands in a disposable detached clone,
 with isolation-local HOME, caches and build outputs, without editing the
-contributor's Git settings, locks or tracked source. The summary records both
-the exact source revision/tree and before/after preservation checks. Existing
+contributor's Git settings, locks or tracked source. The summary records the exact source revision/tree and before/after
+preservation checks, plus actual Git/Python identities. The original checkout
+is inspected read-only; disposable clone/checkout do not inherit user Git
+settings or global hooks. Existing
 output is refused rather than reused or overwritten.
 
 Prepare the approved standalone Rust 1.101.0 installation, including actual
@@ -273,8 +275,9 @@ environment, omit the `--wasm-bindgen-bin` argument from the otherwise
 qualified browser or combined command: the browser row must not fall through
 to native success. A present but wrong tool or invalid actual artifact is
 a failure, never a substitute build. For an absent prerequisite, the browser
-receipt has no artifact rows. An incomplete source preservation check cannot
-produce an accepted root browser-build receipt.
+receipt has no artifact rows. An incomplete source preservation check invalidates every otherwise
+successful row's attribution (the actual step logs are retained as historical
+observations), and cannot produce an accepted root browser-build receipt.
 
 Keep the original logs and exact file identities locally. Share concise,
 sanitized receipt evidence and the intended limits, not machine paths,

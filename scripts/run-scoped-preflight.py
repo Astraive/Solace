@@ -12,6 +12,7 @@ EXPECTED_RUST="rustc 1.101.0 (4fe83d837 "
 EXPECTED_CARGO="cargo 1.101.0 (6b5fa4792 "
 EXPECTED_BUN="1.5.0+9749a871a"
 MAX_TIMEOUT=900
+GIT=Path("/usr/bin/git")
 
 def hfile(p:Path)->str:
     h=hashlib.sha256()
@@ -36,15 +37,20 @@ def ambient_names(env:dict[str,str])->list[str]:
 def command(argv:list[str],cwd:Path,env:dict[str,str]|None=None)->bytes:
     return subprocess.check_output(argv,cwd=cwd,env=env,stderr=subprocess.STDOUT,timeout=60)
 
-def clean_state(repo:Path)->dict[str,str]:
-    top=Path(command(["git","rev-parse","--show-toplevel"],repo).decode().strip()).resolve()
+def clean_state(repo: Path, env: dict[str, str] | None = None) -> dict[str, str]:
+    # Git status may otherwise refresh the contributor's existing index.
+    read_env = {**(os.environ if env is None else env), "GIT_OPTIONAL_LOCKS": "0"}
+    def git(*args: str) -> bytes:
+        return command([str(GIT), "-c", "core.fsmonitor=false", "-c",
+                        "core.untrackedCache=false", *args], repo, read_env)
+    top=Path(git("rev-parse","--show-toplevel").decode().strip()).resolve()
     if top!=repo.resolve():raise RuntimeError("not-repository-root")
-    rev=command(["git","rev-parse","HEAD"],repo).decode().strip()
-    status=command(["git","status","--porcelain=v1","--untracked-files=all"],repo)
+    rev=git("rev-parse","HEAD").decode().strip()
+    status=git("status","--porcelain=v1","--untracked-files=all")
     if status:raise RuntimeError("dirty-source")
-    return {"sourceRevision":rev,"sourceTree":command(["git","rev-parse","HEAD^{tree}"],repo).decode().strip(),
+    return {"sourceRevision":rev,"sourceTree":git("rev-parse","HEAD^{tree}").decode().strip(),
             "cleanStatusSha256":hbytes(status),
-            "localGitConfigSha256":hbytes(command(["git","config","--local","--null","--list"],repo)),
+            "localGitConfigSha256":hbytes(git("config","--local","--null","--list")),
             "cargoLockSha256":hfile(repo/"Cargo.lock"),"bunLockSha256":hfile(repo/"bun.lock"),
             "rustToolchainConfigSha256":hfile(repo/"rust-toolchain.toml"),
             "cargoManifestSha256":hfile(repo/"Cargo.toml"),"bunManifestSha256":hfile(repo/"package.json")}
@@ -340,19 +346,30 @@ def main()->int:
         write(out/"preflight-summary.json",summary);return 2
     before=None
     try:
-        before=clean_state(repo);summary.update(before)
-        src=out/"source"
-        subprocess.run(["git","clone","--quiet","--no-hardlinks","--no-checkout",str(repo),str(src)],check=True,timeout=90)
-        subprocess.run(["git","checkout","--quiet","--detach",before["sourceRevision"]],cwd=src,check=True,timeout=90)
-        subprocess.run(["git","remote","remove","origin"],cwd=src,check=True,timeout=60)
-        clone_before=clean_state(src)
-        if any(clone_before[key] != value for key, value in before.items() if key!="localGitConfigSha256"):
-            raise RuntimeError("source-identity")
-        # Explicit environment, no credentials/config/path wrappers inherited.
+        # Fresh explicit environment is constructed before any disposable
+        # clone/checkout, not only before the compiler commands. Git's own
+        # user/system settings are excluded from those disposable operations.
         home=out/"home";home.mkdir()
         cache=out/"xdg-cache";cache.mkdir()
+        config=out/"xdg-config";config.mkdir()
         base_env={"PATH":"/usr/bin:/bin","HOME":str(home),"XDG_CACHE_HOME":str(cache),
-                  "LANG":"C.UTF-8","LC_ALL":"C.UTF-8"}
+                  "XDG_CONFIG_HOME":str(config),"LANG":"C.UTF-8","LC_ALL":"C.UTF-8"}
+        git_env={**base_env,"GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":os.devnull}
+        summary["reviewTools"]={"git":{"version":command([str(GIT),"--version"],repo,git_env).decode().strip(),
+                                       "sha256":hfile(GIT.resolve())},
+                                "python":{"version":platform.python_version(),
+                                          "sha256":hfile(Path(sys.executable).resolve())}}
+        before=clean_state(repo);summary.update(before)
+        src=out/"source"
+        git=[str(GIT),"-c","core.hooksPath="+os.devnull]
+        subprocess.run([*git,"clone","--quiet","--no-hardlinks","--no-checkout",str(repo),str(src)],
+                       env=git_env,check=True,timeout=90)
+        subprocess.run([*git,"checkout","--quiet","--detach",before["sourceRevision"]],
+                       cwd=src,env=git_env,check=True,timeout=90)
+        subprocess.run([*git,"remote","remove","origin"],cwd=src,env=git_env,check=True,timeout=60)
+        clone_before=clean_state(src,git_env)
+        if any(clone_before[key] != value for key, value in before.items() if key!="localGitConfigSha256"):
+            raise RuntimeError("source-identity")
         env=dict(base_env)
         held=False;failed=False
         if a.scope in ("native","all"):
@@ -385,8 +402,8 @@ def main()->int:
                         ("native-debug",[cargo,"test","--workspace","--locked","--offline","--jobs","2","--message-format=json","--","--test-threads=2"]),
                         ("native-release",[cargo,"test","--workspace","--locked","--offline","--release","--jobs","2","--message-format=json","--","--test-threads=2"]),
                         ("native-metadata",[cargo,"metadata","--no-deps","--locked","--offline","--format-version","1"]),
-                        ("manifest-graph",["python3","scripts/check-workspace-boundaries.py"]),
-                        ("repository-check",["python3","scripts/check-repository.py"])]
+                        ("manifest-graph",[sys.executable,"scripts/check-workspace-boundaries.py"]),
+                        ("repository-check",[sys.executable,"scripts/check-repository.py"])]
                     for label,argv in cmds:
                         step=run_step(out,label,argv,src,env);row["steps"].append(step)
                         if step["status"]!="Pass":row["status"]="Fail";failed=True;break
@@ -422,7 +439,7 @@ def main()->int:
             summary["browserArtifactBuildStatus"]=row["status"]
             held |= row["status"]=="Not run"
             failed |= row["status"]=="Fail"
-        summary["disposableGitAndSourceUnchanged"]=clean_state(src)==clone_before
+        summary["disposableGitAndSourceUnchanged"]=clean_state(src,git_env)==clone_before
         if not summary["disposableGitAndSourceUnchanged"]:
             raise RuntimeError("disposable-source-or-git-config-changed")
         summary["status"]="Fail" if failed else "Not run" if held else "Pass"
@@ -437,8 +454,12 @@ def main()->int:
             # not an admissible root Pass if end-of-run source checks failed.
             if not summary["originalGitAndSourceUnchanged"] or not summary.get("disposableGitAndSourceUnchanged",False):
                 for row in summary["rows"]:
-                    if row["id"]=="browser" and row["status"]=="Pass":
-                        row.update(status="Fail",reason="source-preservation",artifacts=[])
+                    if row["status"]!="Pass":
+                        continue
+                    row.update(status="Fail",reason="source-preservation",observedStatus="Pass")
+                    if "artifacts" in row:
+                        row["artifacts"]=[]
+                    if row["id"]=="browser":
                         summary["browserArtifactBuildStatus"]="Fail"
                         invalid={"schema":"solace.browser-build-receipt.v1","mode":"browser-artifact-build",
                                  "status":"Fail","reason":"source-preservation","targetTriple":"wasm32-unknown-unknown",
