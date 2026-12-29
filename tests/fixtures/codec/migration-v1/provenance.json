@@ -1,0 +1,278 @@
+{
+  "fixtureId": "codec007-original-synthetic-migration-v1",
+  "fixtureRevision": 1,
+  "origin": "Original Solace contribution; independently authored known lossless synthetic source and fixed canonical target, original negative variants, and independently authored QA compact/spacious hint and malformed-hint variants. No external, personal, workspace, or private document data.",
+  "creator": "NeerajCodz-authorized Solace CODEC-007 contributors, with independent original fixture and expected report review.",
+  "permission": "Owner explicitly approved synthetic migration and loss-preview tests for https://github.com/Astraive/Solace/issues/115 on 2026-12-29; exact original synthetic fixture and native verification scope only. No real historical format, external asset or blanket license claim.",
+  "reviewDisposition": "Independent QA/DOC/release/oracle source review 2026-12-29 within the declared original synthetic native scope; independently recheck exact final candidate and actual procedure receipts before acceptance.",
+  "allowedTargets": [
+    "Locked native Rust codec integration build: production v1-only registry and decoder contrasts",
+    "Locked native Rust codec unit tests: cfg(test)-only synthetic route, exact canonical target and bound consent"
+  ],
+  "fixtureClass": "Original synthetic exact portable semantic/diagnostic route qualification, no actual historical or user data",
+  "scope": "Production current v1 only; empty historical registry. Test-only explicit synthetic source and known one layout hint loss; no host adoption, no opaque loss, no full import preview UI, no browser/native-device/release support.",
+  "retention": "Retain exact original source/target/negative bytes and provenance, independent expected report identities and bounded actual native receipts. Recheck on scope, source, bytes, route, dependency, procedure, ownership or target change; no arbitrary private document/diagnostic payload.",
+  "fixtures": [
+    {
+      "path": "ambiguous-mark-field.json",
+      "bytes": 1202,
+      "sha256": "2cd976b680e4d27e711c534438cccc0120e50a5a61d1f457a18ddd763f1f720a",
+      "expectation": "Hold ambiguous old/current values"
+    },
+    {
+      "path": "ambiguous-text-field.json",
+      "bytes": 1207,
+      "sha256": "959c19c4a48e1806386e1c6b5e307d760bed77e3da7c453c7aae14abe3711852",
+      "expectation": "Hold ambiguous old/current values"
+    },
+    {
+      "path": "duplicate-legacy-key.json",
+      "bytes": 877,
+      "sha256": "d1f56ac4f5b425fd706b17521043f064e0c8382632c9bff72c6df1221a5aace7",
+      "expectation": "invalid duplicate decoded field"
+    },
+    {
+      "path": "fixture-unregistered-source-version.json",
+      "bytes": 1180,
+      "sha256": "52224512256c8d81bd9bde79944c8fd817f59ecc17715aaa8f07b788cfbdc84f",
+      "expectation": "missing exact fixture route"
+    },
+    {
+      "path": "hint-compact.json",
+      "bytes": 885,
+      "sha256": "ed04111c427a30519a3759bf2704d75086887d077b77ed2ec847b3e7ece9f93d",
+      "expectation": "complete one understood compact-layout-hint loss, exact separate approval"
+    },
+    {
+      "path": "hint-duplicate.json",
+      "bytes": 919,
+      "sha256": "3ee52ae078183b4675d17a1c51d050d2669d6f6008388eafad599b6d3444f353",
+      "expectation": "invalid duplicate decoded hint field"
+    },
+    {
+      "path": "hint-null.json",
+      "bytes": 880,
+      "sha256": "d2e29befe9dbd8335f71c7e05cd6ecc9905993cfa0e11a57db6ea93b075a368d",
+      "expectation": "Hold unknown layout hint shape"
+    },
+    {
+      "path": "hint-number.json",
+      "bytes": 877,
+      "sha256": "9dafd83dc662e2f33428e055a9db6647c93b12a4529b882b395b4d617ec31d79",
+      "expectation": "Hold unknown layout hint shape"
+    },
+    {
+      "path": "hint-object.json",
+      "bytes": 894,
+      "sha256": "151313b432b5762b198475149d9c900876506668feca68e76c866467dbcfa8d6",
+      "expectation": "Hold unknown layout hint shape"
+    },
+    {
+      "path": "hint-spacious.json",
+      "bytes": 886,
+      "sha256": "944d4febd965306b3949b02004092c344e4d43e607ae2a70632fa5389ddf195e",
+      "expectation": "complete one understood spacious-layout-hint loss, exact separate approval"
+    },
+    {
+      "path": "hint-string-case.json",
+      "bytes": 885,
+      "sha256": "18a9885ec94af62fd6a38fd38fd2dca624869a4a6d018718120c5a347d814e10",
+      "expectation": "Hold unknown layout hint value"
+    },
+    {
+      "path": "hint-unrecognized.json",
+      "bytes": 890,
+      "sha256": "72d1339d9de8b20c2d2552ed2729c0e107d198f0afcce9a923481673d4af2ae2",
+      "expectation": "Hold unknown layout hint value"
+    },
+    {
+      "path": "missing-legacy-mark-runs.json",
+      "bytes": 875,
+      "sha256": "645e598e50662f48075bb08eba76ad3edc13ea5283788e7c760e634c43d64369",
+      "expectation": "invalid incomplete old grammar"
+    },
+    {
+      "path": "optional-unpreservable.json",
+      "bytes": 1316,
+      "sha256": "64537557f3230a516483611eb5ae96febd99bdc7733a011b7f578058a714a002",
+      "expectation": "Hold opaque extension preservation required"
+    },
+    {
+      "path": "real-version-0.json",
+      "bytes": 693,
+      "sha256": "7a9a878438286856c7fbb60c7f1a16d4a47b9e55f38232acac090a339ea8ea8d",
+      "expectation": "production unsupported and fixture route missing"
+    },
+    {
+      "path": "real-version-2.json",
+      "bytes": 693,
+      "sha256": "cf5ed4567ffea325c617c78a091d67e4d6ef41196e9d0a8222b06bfb6b132033",
+      "expectation": "production unsupported and fixture route missing"
+    },
+    {
+      "path": "required-unknown.json",
+      "bytes": 1208,
+      "sha256": "5d6ccd91e4a48ac7467874636dfb0704e538658582b5c7c0ed8dc5cd1d3f652b",
+      "expectation": "unsupported mandatory feature"
+    },
+    {
+      "path": "source-synthetic-v0.json",
+      "bytes": 852,
+      "sha256": "15e2ce96c23cda7f1a4f206e00c03e628385e18a1d439822a2ff0332a396bb41",
+      "expectation": "test-only complete source, exact no-loss conversion after bound approval"
+    },
+    {
+      "path": "target-v1.json",
+      "bytes": 693,
+      "sha256": "6bbb5f17f8a875fbfdff539934f30691d8a33e90a8a0eb717756ab853f204410",
+      "expectation": "independent fixed canonical current target, actual normal editable v1"
+    },
+    {
+      "path": "unknown-structural-field.json",
+      "bytes": 1250,
+      "sha256": "6726c931f24ef7d24f7650e40dae949384dab15b57e042415ae7a061863aaa8e",
+      "expectation": "unsupported unknown structural meaning"
+    },
+    {
+      "path": "unsafe-legacy-mark-number.json",
+      "bytes": 1194,
+      "sha256": "f02968047d93af6d054890c9326d2db0c02438969ef841c0199276e636eb3a22",
+      "expectation": "invalid strict integer"
+    }
+  ],
+  "generatedControls": [
+    {
+      "name": "invalid-known-heading-level",
+      "source": "source-synthetic-v0.json",
+      "recipe": "replace the one exact ASCII value of heading level 2 with 7; no other bytes changed",
+      "bytes": 852,
+      "sha256": "cee3bcaad9b887d76137d82193578679da462327569880937ff562acd5b8e07a",
+      "expectation": "actual invalid-property diagnostic, Invalid disposition, no candidate"
+    }
+  ],
+  "expectedCompleteReportDigests": {
+    "lossless": "cc6c61c2aae54a650d01330703bd5598d9016c22e82b0c5a0bd063de42ab7a1d",
+    "compact": "b53885651954be31414f826fb1282ff9042185971b56114e89c15df5408d894f",
+    "spacious": "b53fd926901f13d278b95ed544c577f5459120e9a68ec2f78ec2b491d64340f7"
+  },
+  "lossLocators": {
+    "field": "legacyLayoutHint",
+    "compactValueToken": [
+      369,
+      378
+    ],
+    "spaciousValueToken": [
+      369,
+      379
+    ]
+  },
+  "acceptedSourcePins": [
+    {
+      "path": "docs/architecture/contracts/portable-format.md",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 20417,
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    {
+      "path": "docs/architecture/contracts/codec-compatibility.md",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 24264,
+      "sha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    {
+      "path": "crates/solace-codec/src/strict_json.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 14476,
+      "sha256": "8bd85a968fa6caee7a7c5fff8cab9250a8ec4e5ae763f34e67badebc9bb2940c"
+    },
+    {
+      "path": "crates/solace-codec/src/decode.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 24871,
+      "sha256": "75c1117680af68ada44b648d273f956f960419b93dc6d18cba924fd165db7286"
+    },
+    {
+      "path": "crates/solace-codec/src/encode.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 14532,
+      "sha256": "d81c4d232cd51578eb0ecfda63b1e0ff443d98ddfc5993f0fcff9a1243b2ab36"
+    },
+    {
+      "path": "crates/solace-codec/src/decode_error.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 5910,
+      "sha256": "358919b0e42b8b461926afe0919c8d06362b235874d111b33db07b751d3aa358"
+    },
+    {
+      "path": "crates/solace-core/src/block_schema.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 27908,
+      "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+    },
+    {
+      "path": "crates/solace-core/src/model.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 12743,
+      "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+    },
+    {
+      "path": "crates/solace-core/src/rich_text.rs",
+      "base": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "bytes": 9692,
+      "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "crates/solace-codec/tests/migration.rs",
+      "bytes": 2938,
+      "sha256": "31a0e6d29167d30c18df1af49f37d982536e71564fd7985a354df83e6b7c175e"
+    },
+    {
+      "path": "crates/solace-codec/src/migration.rs",
+      "bytes": 2565,
+      "sha256": "4eb3e4eb8a7dca4b0bc798da204f575972b309e39ba767c756ec5509af62b9dd"
+    },
+    {
+      "path": "crates/solace-codec/src/migration/fixture_tests.rs",
+      "bytes": 11263,
+      "sha256": "3305e96f0b40a7be42a30ebc46dd911ea581720fcd84202d8d06c5bbe3b317f8"
+    },
+    {
+      "path": "crates/solace-codec/src/migration/fixture.rs",
+      "bytes": 14380,
+      "sha256": "7de1bb22b71ebfef84700d79242822d0908b148f2a8c8ce11d4bc7d015fd9047"
+    },
+    {
+      "path": "crates/solace-codec/src/decode/fixture_migration.rs",
+      "bytes": 7430,
+      "sha256": "4661bedf292f3f214508becfde305792cb044c7252de46279fba78c3f9838927"
+    },
+    {
+      "path": "crates/solace-codec/src/decode.rs",
+      "bytes": 25636,
+      "sha256": "766e49f59a3762e2916360896240d7c2787d4da67b20376bd67f1ef47bc28c21"
+    },
+    {
+      "path": "crates/solace-codec/src/strict_json.rs",
+      "bytes": 14981,
+      "sha256": "7ad26c29d8e0f12654ff520c6297150fec77821fd4faa194cbfb7a9d97ca7f05"
+    },
+    {
+      "path": "crates/solace-codec/Cargo.toml",
+      "bytes": 226,
+      "sha256": "9d7b0bfa6cdce3d9db4d58ded1ace7cef97c9ca3e705ec5927e2a0b1e48d2d7f"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    }
+  ]
+}

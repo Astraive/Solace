@@ -1,0 +1,65 @@
+{
+  "format": "solace.synthetic-migration-fixture",
+  "formatVersion": 0,
+  "encoding": "utf8-json",
+  "schema": {
+    "version": 1,
+    "id": "solace.review-core"
+  },
+  "validationProfile": "core-validation-v1",
+  "segmentationProfile": "uax29-17.0.0-default-egc",
+  "documentId": "doc-migration-test",
+  "requiredFeatures": [],
+  "optionalFeatures": [],
+  "rootChildIds": [
+    "G",
+    "H"
+  ],
+  "blocks": [
+    {
+      "blockId": "P",
+      "type": "paragraph",
+      "properties": {},
+      "childIds": [],
+      "legacyText": "Aé👩‍💻Z",
+      "legacyMarkRuns": [
+        {
+          "startByte": 4,
+          "endByte": 15,
+          "marks": [
+            "emphasis",
+            "bold"
+          ]
+        },
+        {
+          "startByte": 1,
+          "endByte": 4,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "unknownLayout": {
+        "untrusted": "fixture data"
+      }
+    },
+    {
+      "blockId": "H",
+      "type": "heading",
+      "properties": {
+        "level": 2
+      },
+      "childIds": [],
+      "legacyText": "Title",
+      "legacyMarkRuns": []
+    },
+    {
+      "blockId": "G",
+      "type": "group",
+      "properties": {},
+      "childIds": [
+        "P"
+      ]
+    }
+  ]
+}
