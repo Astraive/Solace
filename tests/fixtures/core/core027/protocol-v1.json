@@ -1,0 +1,101 @@
+{
+  "acceptedSourcePins": {
+    "docs/architecture/contracts/document-semantics.md": {
+      "bytes": 9729,
+      "sha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d"
+    },
+    "docs/architecture/contracts/selection-offsets.md": {
+      "bytes": 13676,
+      "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+    },
+    "docs/architecture/contracts/validation-contract.md": {
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    "docs/quality/fixture-conventions.md": {
+      "bytes": 6333,
+      "sha256": "e9992c1ef5998d3aff70eb9fa7b6e845f0219755d3ad63500cbc049b67a0d5ef"
+    },
+    "docs/quality/fixture-provenance.md": {
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416"
+    }
+  },
+  "calibrationHistory": "Initial watchdog run observed all 75 new seeded rows and three new controls; incomplete on inherited test harness summary because tree_validation has ten tests (nine filtered), not nine tests. Corrected harness count only before full replay; no expected semantic, timeout or fixture-byte change.",
+  "class": "original synthetic seeded typed-native failure and boundary controls",
+  "extraControlObservations": "Actual precommitted retired subtree, nonempty redo retained through late selected-dispatch rejection, exact operations1024 and 8MiB supplied payload positive; actual specialized/current recovery path.",
+  "extraControls": {
+    "operation_count_valid_exact_boundary": "operations-at-bound",
+    "precommitted_retirement_and_unknown_controls": "retirement-and-recovery",
+    "supplied_payload_valid_exact_boundary": "payload-at-bound"
+  },
+  "fixtureId": "core027-native-typed-malformed-corpus",
+  "fixtureRevision": 1,
+  "inheritedControls": [
+    {
+      "filteredOut": 9,
+      "scope": "actual legal 100000 blocks and depth128, deterministic semantic traversal",
+      "source": "crates/solace-core/tests/tree_validation.rs",
+      "sourceSha256": "dc8741ba659fd49f3bf1c76544f3e41b86d391171d29290dd3797509ea61c563",
+      "target": "tree_validation",
+      "test": "combined_maximum_depth_and_count_are_inclusive_and_canonical"
+    },
+    {
+      "filteredOut": 9,
+      "scope": "actual model bounds +1 rejected without replacing admitted snapshot",
+      "source": "crates/solace-core/tests/tree_validation.rs",
+      "sourceSha256": "dc8741ba659fd49f3bf1c76544f3e41b86d391171d29290dd3797509ea61c563",
+      "target": "tree_validation",
+      "test": "count_and_depth_one_above_maximum_are_refused"
+    },
+    {
+      "filteredOut": 8,
+      "scope": "actual 100000 blocks, depth128, 64MiB admitted text bounds and late +1 typed failures; unchanged real state",
+      "source": "crates/solace-core/tests/transactions.rs",
+      "sourceSha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6",
+      "target": "transactions",
+      "test": "prospective_count_depth_and_document_text_refuse_late_without_partial_publication"
+    }
+  ],
+  "limitsExcluded": "No malformed raw UTF-8/wire JSON or unsupported schema property maxima positive in direct Rust String/closed review-core. Native diagnostics finite only; encoded 1024-byte diagnostic limit belongs real transport qualification.",
+  "permission": "Independently reviewed eligible for public admission: exact original synthetic generator/TSV within authorized Solace #108 repository contribution; native Linux x86_64 Rust1.101.0 debug/release only, no private data, external targets or broader license.",
+  "permissionReference": "CORE-027 issue #108 and QA-001 fixture policy; synthetic native-only exact reviewed locators/digests.",
+  "responsibleSource": "Original independently authored Solace QA seed corpus and actual accepted native regression tests; responsible NeerajCodz repository contribution.",
+  "retention": "Retain immutable generator, exact TSV, source pins and run receipts; recheck changes to source, fixture bytes, target, budget or use. Never replace prior input identity.",
+  "reviewDate": "2026-12-29",
+  "reviewDisposition": "eligible for public admission, independent QA scoped original synthetic native fixture and exact read-only schedule source; hosted execution Not run.",
+  "schedule": "Dedicated weekly and relevant-main-change native verification lane; configuration is not evidence of hosted execution.",
+  "seedBank": {
+    "algorithm": "wrapping xorshift64 and seeded Fisher-Yates over 24 fixed templates, three seed orders plus three boundary controls",
+    "bytes": 8502,
+    "file": "tests/fixtures/core/core027/seed-bank-v1.tsv",
+    "generator": "tests/fixtures/core/core027/generate-seed-bank-v1.py",
+    "generatorSha256": "8d652d065c2b39d5f07992c12853bcb7fadb2c6dc7e8b62e44f2091a91b94bc9",
+    "rows": 75,
+    "sha256": "0268723f4e550b2ee9353d8e64f56027941940725c205bfa17b5075159d9f11e"
+  },
+  "sourceCommit": "1bab644a04c5051ade181d221b44cc17275f31f3",
+  "totalIndividualProcesses": 81,
+  "verificationWorkflow": {
+    "checkoutAction": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 (v7.0.1)",
+    "checkoutPrimarySource": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+    "path": ".github/workflows/native-malformed-corpus.yml",
+    "permissions": "contents: read; checkout credentials not persisted",
+    "status": "Configuration only until observed hosted run; actual local native receipts separate.",
+    "triggers": [
+      "weekly Monday 03:37 UTC",
+      "relevant changes on default main",
+      "manual dispatch"
+    ],
+    "weeklyUtc": "37 3 * * 1"
+  },
+  "watchdog": {
+    "clock": "monotonic wall time including case construction, validation, assertions and process startup; compile excluded",
+    "entireFixedCorpusSeconds": 600,
+    "observedEnvironment": "Record native OS/kernel/machine, Rust/Cargo/Python identities, CPU model/logical count, visible memory and cgroup/process limits where available. These observations are not product memory or latency thresholds.",
+    "onTimeout": "Fail/incomplete, never a typed quota rejection or passing execution",
+    "perAlreadyBuiltCaseSeconds": 120,
+    "scope": "Predeclared engineering verification watchdog only; not a product performance or interaction latency SLO, memory or other target qualification",
+    "target": "native Linux x86_64-unknown-linux-gnu Rust 1.101.0 debug or release"
+  }
+}
