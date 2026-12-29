@@ -50,7 +50,8 @@ sum of four actual valid immutable edit durations (and each separately).
 Secondary actual index timer includes construction of the global offset
 table and same exact literal query points; actual owned contiguous raw
 UTF8 materialization is serialization preparation, **not** portable codec
-serialization. Measure RSS-before/after and HWM whole process with held
+serialization. Measure RSS-before/after and HWM to the post-edit, pre-final-index/export
+observation point (not final whole-process maximum) with held
 original and final values; includes allocator, table and reference
 verification effects, not exact owned heap capacity. Actual candidate
 retained shared segment count/UTF8 payload by Arc identity is a logical
@@ -86,3 +87,10 @@ repository publication of these synthetic inputs/receipts only. Stable
 literal reference revision 1; pin exact source/fixture/procedure bytes,
 artifact and target per run, preserve historical raw observations and
 re-evaluate on source/target change.
+
+## Recorded observation
+
+[Actual native study v1](results/native-study-v1/README.md) retains the exact
+measured source/artifact/target, original raw paired observations and
+threshold arithmetic. [Decision](../../docs/architecture/decisions/long-text-storage.md)
+retains current simple storage for all scoped observed workloads.

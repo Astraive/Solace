@@ -25,7 +25,7 @@ Reject duplicate identities, unreachable nodes, invalid parentage, and cyclic st
 
 ## The fast path
 
-The Rust engine should own long-lived document state. Browser and native bridges hold document handles and transfer compact commands and results, not a full JSON tree per keystroke. Bulk parse/export and snapshot generation have distinct APIs and performance measurements. Where justified, evaluate a segmented text buffer or rope for large blocks against simpler storage for short ones rather than requiring a particular data structure upfront.
+The Rust engine should own long-lived document state. Browser and native bridges hold document handles and transfer compact commands and results, not a full JSON tree per keystroke. Bulk parse/export and snapshot generation have distinct APIs and performance measurements. Where justified, evaluate a segmented text buffer or rope for large blocks against simpler storage for short ones rather than requiring a particular data structure upfront. The [CORE-029 native long-text study](decisions/long-text-storage.md) retains the existing simple representation; its unmarked scoped research does not establish general adoption or change offset semantics.
 
 The [Unicode offset and selection-anchor contract](contracts/selection-offsets.md) specifies the distinction between Rust UTF-8 storage, UTF-16 host ranges, and extended grapheme boundaries. Verify conversion, combining marks, emoji sequences, right-to-left selections, and composition before exposing public APIs. A renderer maps presentation selection to stable document anchors; DOM coordinates do not enter the core.
 
