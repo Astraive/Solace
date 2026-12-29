@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "native unmarked leaf research only",
+  "sourceRevision": "755856d3b645507d3cbb59629c10acc9f3884940",
+  "sourceTree": "fa3962f77db271e242b2e38488d3e04fad6754d2",
+  "sourceClean": true,
+  "sourcePins": {
+    "Cargo.toml": "5793856e13a0aab8b03c5ed65034346291c4c258ce9e4487a329a2f40265fee3",
+    "Cargo.lock": "da28a454c237e0fc5ee403524108081428e57533fc0a0a1ee9db09144be0181d",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "crates/solace-core/Cargo.toml": "656c9e5d04a2f0cbac6c258cd24c59dcb4d58c4c5f3ae136d521f86af51772e6",
+    "crates/solace-core/benches/long_text_storage.rs": "fdbf94241e345d498209df3f5928b9b509f8fc182e98a6181beded77d05e9338",
+    "crates/solace-core/tests/text_storage_study.rs": "1cdc9fae19b690600e486536261ec65626bfc87f426f1e5c69bcfa4bd35feb33",
+    "crates/solace-core/tests/text_storage_study_fixtures/mod.rs": "4a9f6ea34bdd45f977c8b1b8c031ef8137bf76123ae6910ce50a499a6f106a59",
+    "crates/solace-core/tests/text_storage_study_fixtures/candidate.rs": "a2fb2a1bf13538bff4d0bb1cede2c5553f8520d21a2e68a0fada63f8cc4782c3",
+    "benchmarks/long-text/reference-inputs-v1.json": "b36b33524389bc18ae534f3ead56c2ad18dfa8de2515ec7278bc1279681ee758",
+    "benchmarks/long-text/run-long-text-study.py": "adf3adc6f3995b3579df6e2210daf855e502918ff38d75ab66495fa2271189c7",
+    "benchmarks/long-text/README.md": "e1bfcd45aac4118282e49da4c6ff3fe3b787e5f69b09733f5c80349320d7dd40"
+  },
+  "artifact": {
+    "sha256": "7b6dc14deb3dbba5d2f11ebf8a138a8a10fe0f486ee853e00c97f4e891f543fb",
+    "sizeBytes": 619632
+  },
+  "toolchain": {
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+  },
+  "target": {
+    "osKernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "logicalCpuCount": 9,
+    "cpuAffinityCount": 9,
+    "memoryTotal": "10206448 kB",
+    "cgroupCpuMax": "unavailable",
+    "cgroupMemoryMax": "unavailable",
+    "scope": "shared Linux cloud; thermal/power/frequency and other host contention uncontrolled; no product target qualification"
+  },
+  "plan": {
+    "fixture": "original long-text-storage-v1 literal unmarked traces",
+    "seed": 20261229,
+    "pairsPerCell": 30,
+    "cells": 6,
+    "mode": "first declared trace after untimed source admission and independent initial correctness; no previous edit/warmup, OS caches not flushed; per-edit correctness outside timers",
+    "timeoutSeconds": 45,
+    "primary": "sum actual four valid immutable edit times; per-edit separately; actual rejected negative untimed",
+    "secondary": "actual full-table index construction+queries and owned raw UTF8 materialization (not portable codec); VmRSS/HWM whole process, real segment Arc shared payload counts not allocator bytes",
+    "analysis": "nearest-rank p50/p95; pairs both correct and all required numeric; retain invalid/failed rows, no replacements/outlier exclusions; median paired segmented/simple ratio; 5000 deterministic paired resamples percentile 95% CI on median edit ratio; descriptive shared-host study",
+    "decision": "candidate further limited research only if edit ratio median <=0.85 and upper95 <=0.95, index/export candidate p95 <=1.20 simple, RSS-after median <=1.10 simple, actual shared payload; otherwise keep simple; marked unsupported blocks production adoption even with scoped advantage",
+    "runMode": "full"
+  }
+}

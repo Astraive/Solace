@@ -1,0 +1,1310 @@
+[
+  {
+    "size": 65520,
+    "profile": "ascii",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 7068930,
+          "p50": 12389369,
+          "p95": 25008625,
+          "max": 39609951
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 1956457,
+          "p50": 3501462,
+          "p95": 10590510,
+          "max": 13478393
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 1602003,
+          "p50": 2805719,
+          "p95": 8267566,
+          "max": 11220924
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 1842303,
+          "p50": 2986108,
+          "p95": 5615023,
+          "max": 7634649
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 1509378,
+          "p50": 2999471,
+          "p95": 4346146,
+          "max": 15676282
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 1569011,
+          "p50": 2868697,
+          "p95": 4878364,
+          "max": 9897339
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 2846,
+          "p50": 4819,
+          "p95": 6583,
+          "max": 8095
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 1404,
+          "p50": 1448,
+          "p95": 1460,
+          "max": 1460
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 2628,
+          "p50": 2676,
+          "p95": 2692,
+          "max": 2696
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 2628,
+          "p50": 2676,
+          "p95": 2692,
+          "max": 2696
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 65518,
+          "p50": 65518,
+          "p95": 65518,
+          "max": 65518
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 7078286,
+          "p50": 12265207,
+          "p95": 30026349,
+          "max": 38968933
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 1862290,
+          "p50": 3483589,
+          "p95": 13459586,
+          "max": 18749443
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 1535298,
+          "p50": 2886089,
+          "p95": 11634088,
+          "max": 20558403
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 1561206,
+          "p50": 2902920,
+          "p95": 5288713,
+          "max": 11594590
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 1696830,
+          "p50": 2892269,
+          "p95": 3576763,
+          "max": 4281595
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 1583758,
+          "p50": 2870821,
+          "p95": 4222023,
+          "max": 4562432
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 3407,
+          "p50": 5751,
+          "p95": 8175,
+          "max": 129062
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 1476,
+          "p50": 1504,
+          "p95": 1532,
+          "max": 1532
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 2568,
+          "p50": 2608,
+          "p95": 2636,
+          "max": 2636
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 2568,
+          "p50": 2608,
+          "p95": 2636,
+          "max": 2636
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 65518,
+          "p50": 65518,
+          "p95": 65518,
+          "max": 65518
+        },
+        "segments": {
+          "count": 30,
+          "min": 18,
+          "p50": 18,
+          "p95": 18,
+          "max": 18
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 61424,
+          "p50": 61424,
+          "p95": 61424,
+          "max": 61424
+        }
+      }
+    },
+    "editMedianPairedRatio": 0.9237452806779021,
+    "editMedianBootstrap95": [
+      0.7505483634692435,
+      1.0473111566416604
+    ],
+    "indexP95Ratio": 0.8654587890530514,
+    "exportP95Ratio": 1.241835029621753,
+    "processRssAfterP50Ratio": 0.9745889387144993,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  },
+  {
+    "size": 65520,
+    "profile": "mixed",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 4441916,
+          "p50": 7318432,
+          "p95": 12076924,
+          "max": 17951315
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 916438,
+          "p50": 1652567,
+          "p95": 5169640,
+          "max": 5176678
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 934361,
+          "p50": 1697442,
+          "p95": 4812323,
+          "max": 12121687
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 925825,
+          "p50": 1639613,
+          "p95": 4150417,
+          "max": 4345315
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 854020,
+          "p50": 1554133,
+          "p95": 3038134,
+          "max": 3138962
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 860513,
+          "p50": 1557589,
+          "p95": 6399924,
+          "max": 7092333
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 2094,
+          "p50": 3687,
+          "p95": 7494,
+          "max": 7765
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 1404,
+          "p50": 1456,
+          "p95": 1468,
+          "max": 1472
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 1876,
+          "p50": 1928,
+          "p95": 1940,
+          "max": 1944
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 1876,
+          "p50": 1928,
+          "p95": 1940,
+          "max": 1944
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 65518,
+          "p50": 65518,
+          "p95": 65518,
+          "max": 65518
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 3927991,
+          "p50": 6463655,
+          "p95": 13089092,
+          "max": 15564933
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 933169,
+          "p50": 1636397,
+          "p95": 3040809,
+          "max": 5725110
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 1005796,
+          "p50": 1760350,
+          "p95": 3138634,
+          "max": 3804831
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 835776,
+          "p50": 1583238,
+          "p95": 4722922,
+          "max": 9531865
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 945152,
+          "p50": 1545136,
+          "p95": 2558105,
+          "max": 3307368
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 867075,
+          "p50": 1558941,
+          "p95": 4667237,
+          "max": 4675283
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 2776,
+          "p50": 4598,
+          "p95": 8456,
+          "max": 8737
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 1436,
+          "p50": 1440,
+          "p95": 1500,
+          "max": 1504
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 1816,
+          "p50": 1820,
+          "p95": 1880,
+          "max": 1884
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 1816,
+          "p50": 1820,
+          "p95": 1880,
+          "max": 1884
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 65518,
+          "p50": 65518,
+          "p95": 65518,
+          "max": 65518
+        },
+        "segments": {
+          "count": 30,
+          "min": 18,
+          "p50": 18,
+          "p95": 18,
+          "max": 18
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 15,
+          "p50": 15,
+          "p95": 15,
+          "max": 15
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 61425,
+          "p50": 61425,
+          "p95": 61425,
+          "max": 61425
+        }
+      }
+    },
+    "editMedianPairedRatio": 0.8661203406968381,
+    "editMedianBootstrap95": [
+      0.7638483643914942,
+      1.0356122835162997
+    ],
+    "indexP95Ratio": 0.72926444126524,
+    "exportP95Ratio": 1.1283693621563917,
+    "processRssAfterP50Ratio": 0.9439834024896265,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  },
+  {
+    "size": 524280,
+    "profile": "ascii",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 61054235,
+          "p50": 97043401,
+          "p95": 150527130,
+          "max": 165295700
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 15680208,
+          "p50": 27070764,
+          "p95": 63650713,
+          "max": 67887632
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 13533024,
+          "p50": 22947116,
+          "p95": 31603682,
+          "max": 40122997
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 14644501,
+          "p50": 23581528,
+          "p95": 53461879,
+          "max": 64208403
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 13484757,
+          "p50": 23297364,
+          "p95": 45664973,
+          "max": 46146854
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 12978484,
+          "p50": 22804370,
+          "p95": 92181169,
+          "max": 108882832
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 45225,
+          "p50": 58129,
+          "p95": 447278,
+          "max": 13646346
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 2196,
+          "p50": 2228,
+          "p95": 2252,
+          "max": 2252
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 13032,
+          "p50": 13084,
+          "p95": 13096,
+          "max": 13096
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 13032,
+          "p50": 13084,
+          "p95": 13096,
+          "max": 13096
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 524278,
+          "p50": 524278,
+          "p95": 524278,
+          "max": 524278
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 67348095,
+          "p50": 104575535,
+          "p95": 247581970,
+          "max": 410828795
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 17588083,
+          "p50": 28414885,
+          "p95": 85613490,
+          "max": 280459056
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 14478981,
+          "p50": 23604400,
+          "p95": 82920638,
+          "max": 94112941
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 14259064,
+          "p50": 23463305,
+          "p95": 53325740,
+          "max": 83070477
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 13667199,
+          "p50": 24068400,
+          "p95": 116492501,
+          "max": 127118075
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 14345831,
+          "p50": 23851995,
+          "p95": 72606231,
+          "max": 80825174
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 56937,
+          "p50": 65813,
+          "p95": 121187,
+          "max": 126727
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 2712,
+          "p50": 2756,
+          "p95": 2768,
+          "max": 2768
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 12500,
+          "p50": 12548,
+          "p95": 12564,
+          "max": 12568
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 12500,
+          "p50": 12548,
+          "p95": 12564,
+          "max": 12568
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 524278,
+          "p50": 524278,
+          "p95": 524278,
+          "max": 524278
+        },
+        "segments": {
+          "count": 30,
+          "min": 129,
+          "p50": 129,
+          "p95": 129,
+          "max": 129
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 127,
+          "p50": 127,
+          "p95": 127,
+          "max": 127
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 520184,
+          "p50": 520184,
+          "p95": 520184,
+          "max": 520184
+        }
+      }
+    },
+    "editMedianPairedRatio": 1.0988727034256787,
+    "editMedianBootstrap95": [
+      1.0213988848253113,
+      1.2883354785838896
+    ],
+    "indexP95Ratio": 0.787647106102549,
+    "exportP95Ratio": 0.27094335066781733,
+    "processRssAfterP50Ratio": 0.959033934576582,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  },
+  {
+    "size": 524280,
+    "profile": "mixed",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 39008051,
+          "p50": 52785981,
+          "p95": 111883165,
+          "max": 113625982
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 8353195,
+          "p50": 13655346,
+          "p95": 34471487,
+          "max": 43883468
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 7289812,
+          "p50": 12399189,
+          "p95": 23763628,
+          "max": 33495188
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 8550746,
+          "p50": 12787436,
+          "p95": 28876576,
+          "max": 29019580
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 7622156,
+          "p50": 12748596,
+          "p95": 28391021,
+          "max": 30529499
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 7747070,
+          "p50": 12609783,
+          "p95": 25475239,
+          "max": 31967408
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 36929,
+          "p50": 55044,
+          "p95": 87784,
+          "max": 158447
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 2188,
+          "p50": 2236,
+          "p95": 2252,
+          "max": 2256
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 6044,
+          "p50": 6092,
+          "p95": 6108,
+          "max": 6112
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 6044,
+          "p50": 6092,
+          "p95": 6108,
+          "max": 6112
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 524278,
+          "p50": 524278,
+          "p95": 524278,
+          "max": 524278
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 37196776,
+          "p50": 52887933,
+          "p95": 155675981,
+          "max": 179730840
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 8261574,
+          "p50": 14142737,
+          "p95": 42842387,
+          "max": 122393286
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 8049156,
+          "p50": 13042835,
+          "p95": 36425234,
+          "max": 38102483
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 8831573,
+          "p50": 13112759,
+          "p95": 33976501,
+          "max": 107450348
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 7987972,
+          "p50": 12467107,
+          "p95": 24749198,
+          "max": 27163049
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 8193920,
+          "p50": 12596137,
+          "p95": 32609677,
+          "max": 38043697
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 46336,
+          "p50": 69491,
+          "p95": 525184,
+          "max": 4783546
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 2704,
+          "p50": 2752,
+          "p95": 2772,
+          "max": 2772
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 6352,
+          "p50": 6400,
+          "p95": 6420,
+          "max": 6420
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 6352,
+          "p50": 6400,
+          "p95": 6420,
+          "max": 6420
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 524278,
+          "p50": 524278,
+          "p95": 524278,
+          "max": 524278
+        },
+        "segments": {
+          "count": 30,
+          "min": 131,
+          "p50": 131,
+          "p95": 131,
+          "max": 131
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 128,
+          "p50": 128,
+          "p95": 128,
+          "max": 128
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 520185,
+          "p50": 520185,
+          "p95": 520185,
+          "max": 520185
+        }
+      }
+    },
+    "editMedianPairedRatio": 1.0448691023402552,
+    "editMedianBootstrap95": [
+      0.9400448079386627,
+      1.0960885286397644
+    ],
+    "indexP95Ratio": 1.280053820103513,
+    "exportP95Ratio": 5.9826847717123846,
+    "processRssAfterP50Ratio": 1.050558108995404,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  },
+  {
+    "size": 1048560,
+    "profile": "ascii",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 133266273,
+          "p50": 206426732,
+          "p95": 370100605,
+          "max": 424257507
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 39607493,
+          "p50": 57776916,
+          "p95": 111532297,
+          "max": 129749883
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 30440350,
+          "p50": 47580626,
+          "p95": 109826521,
+          "max": 123660207
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 29509768,
+          "p50": 47762745,
+          "p95": 181813802,
+          "max": 286028085
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 31475387,
+          "p50": 47681516,
+          "p95": 79755801,
+          "max": 83442278
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 32603476,
+          "p50": 47671525,
+          "p95": 89131843,
+          "max": 218415396
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 113593,
+          "p50": 128220,
+          "p95": 1471979,
+          "max": 1655163
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 4108,
+          "p50": 4140,
+          "p95": 4164,
+          "max": 4164
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 24744,
+          "p50": 24796,
+          "p95": 24808,
+          "max": 24812
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 24744,
+          "p50": 24796,
+          "p95": 24808,
+          "max": 24812
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 1048558,
+          "p50": 1048558,
+          "p95": 1048558,
+          "max": 1048558
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 134511480,
+          "p50": 204991208,
+          "p95": 404023772,
+          "max": 423858798
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 36736022,
+          "p50": 58877306,
+          "p95": 144828841,
+          "max": 226912135
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 29025989,
+          "p50": 46759497,
+          "p95": 140875456,
+          "max": 155615421
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 30072621,
+          "p50": 46866077,
+          "p95": 132614798,
+          "max": 235427336
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 27936894,
+          "p50": 46727998,
+          "p95": 95433217,
+          "max": 162137876
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 32046513,
+          "p50": 46450168,
+          "p95": 71885039,
+          "max": 72732658
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 112531,
+          "p50": 135604,
+          "p95": 362369,
+          "max": 61752105
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 5148,
+          "p50": 5176,
+          "p95": 5204,
+          "max": 5204
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 23836,
+          "p50": 23888,
+          "p95": 23900,
+          "max": 23904
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 23836,
+          "p50": 23888,
+          "p95": 23900,
+          "max": 23904
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 1048558,
+          "p50": 1048558,
+          "p95": 1048558,
+          "max": 1048558
+        },
+        "segments": {
+          "count": 30,
+          "min": 258,
+          "p50": 258,
+          "p95": 258,
+          "max": 258
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 255,
+          "p50": 255,
+          "p95": 255,
+          "max": 255
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 1044464,
+          "p50": 1044464,
+          "p95": 1044464,
+          "max": 1044464
+        }
+      }
+    },
+    "editMedianPairedRatio": 1.0347686245387895,
+    "editMedianBootstrap95": [
+      0.9015469647145741,
+      1.0617020985024337
+    ],
+    "indexP95Ratio": 0.8065023293639288,
+    "exportP95Ratio": 0.2461781044430661,
+    "processRssAfterP50Ratio": 0.9633811905145991,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  },
+  {
+    "size": 1048560,
+    "profile": "mixed",
+    "scheduledPairs": 30,
+    "validPairs": 30,
+    "status": "Pass",
+    "arms": {
+      "simple": {
+        "edit_ns": {
+          "count": 30,
+          "min": 74106623,
+          "p50": 115302142,
+          "p95": 355107164,
+          "max": 358432675
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 20065246,
+          "p50": 28404125,
+          "p95": 120923594,
+          "max": 294776618
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 18104441,
+          "p50": 25450210,
+          "p95": 64888667,
+          "max": 81995752
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 18947957,
+          "p50": 25479154,
+          "p95": 118267934,
+          "max": 133995840
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 14973063,
+          "p50": 24898344,
+          "p95": 93171421,
+          "max": 272262274
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 14217266,
+          "p50": 24601528,
+          "p95": 50941015,
+          "max": 54224111
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 111349,
+          "p50": 126788,
+          "p95": 586650,
+          "max": 1659342
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 3644,
+          "p50": 3696,
+          "p95": 3712,
+          "max": 3712
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 10692,
+          "p50": 10744,
+          "p95": 10760,
+          "max": 10760
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 10692,
+          "p50": 10744,
+          "p95": 10760,
+          "max": 10760
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 1048558,
+          "p50": 1048558,
+          "p95": 1048558,
+          "max": 1048558
+        },
+        "segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "segmented": {
+        "edit_ns": {
+          "count": 30,
+          "min": 80474069,
+          "p50": 104610567,
+          "p95": 146987743,
+          "max": 481920315
+        },
+        "insert_ns": {
+          "count": 30,
+          "min": 17073359,
+          "p50": 28379633,
+          "p95": 46340661,
+          "max": 59435858
+        },
+        "replace_ns": {
+          "count": 30,
+          "min": 14238716,
+          "p50": 24705940,
+          "p95": 37888824,
+          "max": 63428730
+        },
+        "combining_ns": {
+          "count": 30,
+          "min": 17785731,
+          "p50": 25644764,
+          "p95": 41175624,
+          "max": 41977533
+        },
+        "delete_ns": {
+          "count": 30,
+          "min": 15026162,
+          "p50": 24614070,
+          "p95": 46832325,
+          "max": 401477232
+        },
+        "index_ns": {
+          "count": 30,
+          "min": 19714855,
+          "p50": 25447242,
+          "p95": 46294420,
+          "max": 58743972
+        },
+        "export_ns": {
+          "count": 30,
+          "min": 120766,
+          "p50": 141215,
+          "p95": 458189,
+          "max": 690805
+        },
+        "rss_before_kib": {
+          "count": 30,
+          "min": 4252,
+          "p50": 4300,
+          "p95": 4316,
+          "max": 4320
+        },
+        "rss_after_kib": {
+          "count": 30,
+          "min": 8784,
+          "p50": 8832,
+          "p95": 8848,
+          "max": 8852
+        },
+        "hwm_kib": {
+          "count": 30,
+          "min": 8784,
+          "p50": 8832,
+          "p95": 8848,
+          "max": 8852
+        },
+        "final_bytes": {
+          "count": 30,
+          "min": 1048558,
+          "p50": 1048558,
+          "p95": 1048558,
+          "max": 1048558
+        },
+        "segments": {
+          "count": 30,
+          "min": 259,
+          "p50": 259,
+          "p95": 259,
+          "max": 259
+        },
+        "shared_segments": {
+          "count": 30,
+          "min": 256,
+          "p50": 256,
+          "p95": 256,
+          "max": 256
+        },
+        "shared_payload_bytes": {
+          "count": 30,
+          "min": 1044465,
+          "p50": 1044465,
+          "p95": 1044465,
+          "max": 1044465
+        }
+      }
+    },
+    "editMedianPairedRatio": 0.8989293112353618,
+    "editMedianBootstrap95": [
+      0.7723294849164779,
+      1.0180829707855175
+    ],
+    "indexP95Ratio": 0.9087847974760613,
+    "exportP95Ratio": 0.7810261655160659,
+    "processRssAfterP50Ratio": 0.8220402084884587,
+    "decision": "keep simple; no complete scoped adoption advantage"
+  }
+]
