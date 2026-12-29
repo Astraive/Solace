@@ -47,8 +47,15 @@ has SHA-256
 `a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f`.
 A generic Ubuntu compiler, unpinned tool substitute, architecture shift or
 unavailable repository package is not admitted as the same producer.
-Actual hosted CI execution: **Not run** until an exact job receipt is
-observed. A local equivalent verification run is not a hosted job receipt.
+The original local evidence did not claim hosted execution. The first
+observed pull request and main push verification runs both completed
+**failure** before dependency seeding; see the
+[hosted checkout follow-up](evidence/rel-002-hosted-checkout/README.md).
+The workflow now precreates a fresh worker-owned checkout subdirectory,
+retains Git ownership protection without a safe-directory grant, and
+requires the actual event checkout SHA before dependency seeding. The
+correction has scoped local source/checkout evidence; hosted requalification
+requires an actual successful job receipt.
 
 ## Replay from a clean source checkout
 
@@ -95,7 +102,12 @@ the contributor. Offline verification sees only the verified fresh caches.
 
 The verifier checks source commit, tree, root Cargo and Bun manifests,
 both lockfiles, toolchain configuration, repository cleanliness and local Git
-configuration before and after. It uses disposable exact clones. It never
+configuration before and after. Hosted verification additionally passes
+the full expected triggering checkout revision via
+`--expected-source-revision`; a mismatch refuses before dependency seeding.
+Initial Git source-query failures retain a finite diagnostic without raw
+machine-specific output, and cannot claim unestablished source/configuration
+preservation. It uses disposable exact clones. It never
 edits the original checkout, lockfiles or Git configuration. A cold
 dependency seed starts empty. The lane deliberately edits dependency metadata
 in a *different* disposable source clone (removes the locked Unicode crate
@@ -162,5 +174,8 @@ Each deliberate mismatched dependency manifest was refused without rewriting
 the committed lock or admitting an artifact. The exact actual output is
 recorded separately from the reusable commands.
 
-Hosted CI, browser runtime, deployment and publishing are **Not run**.
-No broader platform, performance, release or production claim follows.
+The original local receipt did not qualify hosted CI. The subsequent
+initial actual hosted runs failed; the narrowly scoped checkout correction
+requires its own actual hosted rerun before a hosted Pass. Browser runtime,
+deployment and publishing remain **Not run** in this release-engineering
+scope. No broader platform, performance, release or production claim follows.

@@ -1,0 +1,136 @@
+{
+  "artifacts": [],
+  "browserRuntimeStatus": "Not run",
+  "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+  "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+  "cargoLockSha256": "1d5f2e2085b80934b73644ab35c3276e03050cbb9bda36b44957271a35dfa375",
+  "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+  "dependencyCacheIdentity": {
+    "fileAndLinkCount": 1591,
+    "treeSha256": "16234ae411d8a14204ac193e830a876d91d7313791e2efb7ca2c9bd6c91c9397"
+  },
+  "dependencyCacheIdentityBeforeScope": {
+    "fileAndLinkCount": 1591,
+    "treeSha256": "16234ae411d8a14204ac193e830a876d91d7313791e2efb7ca2c9bd6c91c9397"
+  },
+  "emptyDependencyCacheAtStart": true,
+  "expectedScopedCacheInput": {
+    "entries": 1591,
+    "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+    "scope": "exact copied local cache identity; not independent registry-package qualification"
+  },
+  "expectedSourceRevision": "c6dd1ea928eaa87ddc73d78071e76c14c402881d",
+  "host": {
+    "architecture": "x86_64",
+    "distribution": "debian",
+    "distributionVersion": "13",
+    "git": "git version 2.47.3",
+    "kernel": "6.18.64",
+    "os": "Linux",
+    "python": "3.13.5"
+  },
+  "lane": "bun",
+  "originalLocalGitConfigUnchanged": true,
+  "originalSourceAndLocksUnchanged": true,
+  "receiptVerifierSha256": "8024b8d045d1ef57d5da934d01cba003caaaaac21dcc4e199be691d10f9bbcf4",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "schema": "solace.locked-verification-lane.v1",
+  "scopedReceiptSha256": "b1d140c8aca0a6a2171e8675f271cc364c69e8a437b2ec688b891dd13f679bdd",
+  "scopedVerification": {
+    "artifacts": [],
+    "cacheInput": {
+      "entries": 1591,
+      "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+      "scope": "exact copied local cache identity; not independent registry-package qualification"
+    },
+    "rowId": "bun",
+    "status": "Pass",
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "bun-frozen-install",
+        "logSha256": "b89656e369fd8b6c770ca40a1062715cdfc4840bb9c80f90d52a1d2a7fe54c79"
+      },
+      {
+        "exitCode": 0,
+        "id": "bun-root-check",
+        "logSha256": "cceba0de58955666509c01fa88b8a9f076151ea8f91243605f715d15b0cf62a6"
+      },
+      {
+        "exitCode": 0,
+        "id": "bun-bootstrap",
+        "logSha256": "c804aa5625d30dff60c98408495c17e16e518e536e0686cdd4c0f635615c40d7",
+        "testObservations": {
+          "failed": 0,
+          "passed": 15
+        }
+      }
+    ]
+  },
+  "seedTransport": "standard network proxy transport only",
+  "sourceRevision": "c6dd1ea928eaa87ddc73d78071e76c14c402881d",
+  "sourceTree": "030156640cc0f39b1ca948a8f616775cf69e5885",
+  "status": "Pass",
+  "steps": [
+    {
+      "exitCode": 0,
+      "id": "seed-bun-frozen",
+      "log": "seed-bun-frozen.log",
+      "logBytes": 81,
+      "logSha256": "4781310fdee4bbb3a98e0a73a80ff37581d6c1e33dd1a0e8e780b5dab961df85"
+    },
+    {
+      "artifactPaths": [],
+      "exitCode": 1,
+      "id": "bun-lock-drift",
+      "log": "bun-lock-drift.log",
+      "logBytes": 254,
+      "logSha256": "353c364f3ecbdbd4c9c44a95b225586fef035a44cb739b4665222b149dd09990",
+      "verdict": "Expected refusal"
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-testkit-types",
+      "log": "bun-testkit-types.log",
+      "logBytes": 43,
+      "logSha256": "d645c28ac0d5a423d2e7c5774238663124693ac04b84502f7d12996540045ad8"
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-testkit-tests",
+      "log": "bun-testkit-tests.log",
+      "logBytes": 5851,
+      "logSha256": "a06fef3fb1ffba7a7931fe8d1c81aef1e1b3ecebe80662d3fadafb1a562d76a8",
+      "testObservations": {
+        "failed": 0,
+        "passed": 57
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-editor-receipt-tests",
+      "log": "bun-editor-receipt-tests.log",
+      "logBytes": 1626,
+      "logSha256": "0987aed01862d09b51d1737f0c5a7d04f35c8f8db39885d9bf267d030499ac15",
+      "testObservations": {
+        "failed": 0,
+        "passed": 16
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "scoped-preflight",
+      "log": "scoped-preflight.log",
+      "logBytes": 482,
+      "logSha256": "80971547c9b16697fc7a8e05595d9c1eb193a2b6abfa8c18f4d1ddff003e935c"
+    }
+  ],
+  "toolchainPinsSha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e",
+  "toolchainReceiptSha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464",
+  "verificationProcedureSha256": "45fbfd3390555b21e01107ff0e47ba1ab46f0b73fee9c230b0899d901654f4b1",
+  "verifiedToolchain": {
+    "archiveCount": 8,
+    "binaryCount": 9,
+    "scope": "browser"
+  }
+}
