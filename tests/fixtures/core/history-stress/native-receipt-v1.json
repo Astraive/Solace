@@ -1,0 +1,197 @@
+{
+  "actualCommittedRevisions": 536,
+  "actualCreatedGroups": 224,
+  "actualPrefixStops": [
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 0,
+      "id": "prefix-before-first"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 1,
+      "id": "prefix-first-accepted"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 99,
+      "id": "prefix-99-groups"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 100,
+      "id": "prefix-100-groups"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 101,
+      "id": "prefix-first-count-eviction"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 112,
+      "id": "prefix-fill-112"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 212,
+      "id": "prefix-all-retained-undone"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 213,
+      "id": "prefix-empty-undo"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 313,
+      "id": "prefix-all-retained-redone"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 322,
+      "id": "prefix-interrupted-cycle-00"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 359,
+      "id": "prefix-interrupted-cycle-04"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 388,
+      "id": "prefix-cycle-07-end"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 396,
+      "id": "prefix-interrupted-cycle-08"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 433,
+      "id": "prefix-interrupted-cycle-12"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 462,
+      "id": "prefix-cycle-15-end"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 470,
+      "id": "prefix-interrupted-cycle-16"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 507,
+      "id": "prefix-interrupted-cycle-20"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 544,
+      "id": "prefix-interrupted-cycle-24"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 581,
+      "id": "prefix-interrupted-cycle-28"
+    },
+    {
+      "captureOutcome": "Incomplete",
+      "completedSteps": 610,
+      "id": "prefix-cycle-31-end"
+    }
+  ],
+  "baseCommit": "93fbf5e1d8c8845b16fe82e3b0896a2046f795d1",
+  "exactCommands": [
+    "cargo test --locked --offline -p solace-core --lib native_long_history_exact_fixture -- --nocapture --test-threads=1",
+    "cargo test --locked --offline -p solace-core --release --lib native_long_history_exact_fixture -- --nocapture --test-threads=1"
+  ],
+  "excluded": "No stale historical receipt reused; no product support or host timing claim. Fresh exact native source run, only scoped 1/1 unit per profile; no full-workspace test claim on this candidate.",
+  "fixtureRevision": 1,
+  "measuredSourceCommit": "a9bbfa85fbc9d33313d0c43e9b96f84644eb6b1b",
+  "measuredSourceTree": "0b256ad8d4f45b4cee8197588a74004fbcb969f2",
+  "nativeStrictChecks": {
+    "cargoFmt": "Pass",
+    "clippyWorkspaceAllTargetsDenyWarnings": "Pass",
+    "declaredWorkspaceGraph": "Pass",
+    "gitDiffCheck": "Pass",
+    "lockedMetadata": "Pass",
+    "repositoryChecks": "Pass"
+  },
+  "nativeToolchain": "Rust/Cargo 1.101.0 x86_64-unknown-linux-gnu",
+  "normalizedWitness": {
+    "bytes": 53773,
+    "meaning": "Actual debug and release log witness lines identical after removing ordinary test-harness path/format output. Each operation line emitted after actual typed equality and group/queue/retirement assertions; phase/outcome labels matched literal expectations. Actual group logical charge observed. No raw pointer or full private payload. Prefix checkpoints exact actual capture and incomplete status; final Complete only after separate final validation.",
+    "path": "tests/fixtures/core/history-stress/native-observations-v1.log",
+    "sha256": "d89356a6b8e60c56dfbf8d9cc4a9051c793eaf13da217a190b5936fbe366c447"
+  },
+  "observations": [
+    {
+      "actualFailedTests": 0,
+      "actualFinalLogicalBytes": 30300,
+      "actualMaximumMetadataLogicalCharge": 282,
+      "actualOutcomeCounts": {
+        "Changed": 536,
+        "EmptyHistory": 2,
+        "InterruptedBeforeSubmit": 8,
+        "NoChange": 32,
+        "Rejected": 32
+      },
+      "actualPassedNativeTests": 1,
+      "actualPeakLogicalBytes": 30492,
+      "actualPeakRetainedGroups": 100,
+      "actualPrefixStops": 20,
+      "actualRows": 610,
+      "binaryBytes": 19129864,
+      "binarySha256": "be87a11882a204deec63e73ffc3b0ff71f1993c7bf5176392fb322038aba8e36",
+      "fullLogSha256": "8466b16a4180309a85f47647c67e7e723c57a0edf28057a89a1a74c57f2fdd0a",
+      "normalizedWitnessSha256": "d89356a6b8e60c56dfbf8d9cc4a9051c793eaf13da217a190b5936fbe366c447",
+      "profile": "debug",
+      "status": "Pass"
+    },
+    {
+      "actualFailedTests": 0,
+      "actualFinalLogicalBytes": 30300,
+      "actualMaximumMetadataLogicalCharge": 282,
+      "actualOutcomeCounts": {
+        "Changed": 536,
+        "EmptyHistory": 2,
+        "InterruptedBeforeSubmit": 8,
+        "NoChange": 32,
+        "Rejected": 32
+      },
+      "actualPassedNativeTests": 1,
+      "actualPeakLogicalBytes": 30492,
+      "actualPeakRetainedGroups": 100,
+      "actualPrefixStops": 20,
+      "actualRows": 610,
+      "binaryBytes": 2065944,
+      "binarySha256": "232c8c6cde403dd7e141dea423c07c0c8801fe0e5ee6af3bbb9928fc03d54484",
+      "fullLogSha256": "8d3749bf71e303e36b13f0499f2592e86162ead2b20029284bd3fa6f42c9762c",
+      "normalizedWitnessSha256": "d89356a6b8e60c56dfbf8d9cc4a9051c793eaf13da217a190b5936fbe366c447",
+      "profile": "release",
+      "status": "Pass"
+    }
+  ],
+  "receiptId": "core031-native-history-stress-run",
+  "review": "Independent DOC exact fixture/source/proof review PASS before final receipt; original measured source exact paths retained separately from later metadata-only amendment.",
+  "scope": "Actual same-session local native typed state/history/selection/capture invariant verification. No persistence crash/restart, delivery acknowledgement, host timing, browser/WASM, product/benchmark claim.",
+  "sourcePins": {
+    "Cargo.lock": "da28a454c237e0fc5ee403524108081428e57533fc0a0a1ee9db09144be0181d",
+    "crates/solace-core/src/transactions.rs": "5874191c6d51fd5cd49fab3c6c4da8a9c6d275b87abdd76dba20e1c2399e6777",
+    "crates/solace-core/src/transactions/history_stress_fixture.rs": "7d897dcab6699e329d3ff4b4e6cd03ffa6a689ef2af85fcf05ae8f8d407c3ddc",
+    "crates/solace-core/src/undo.rs": "9a5a4d55d58c40727f9bef5ff32e2bff31744dca05bd966ea89d15729b63a850",
+    "tests/fixtures/core/history-stress/generate-sequence-v1.py": "becb81a8562036131098ffb6284106da9cb9404516136eef89c22b1446e10ad9",
+    "tests/fixtures/core/history-stress/history-stress-literals-v1.tsv": "3b1368001d4bffe7d4c9147a37641057ede648958daeb1832e5be8457d696c15"
+  },
+  "target": {
+    "architecture": "x86_64",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "kernelRelease": "6.18.64",
+    "logicalCpuCount": 9,
+    "modality": "native local Linux Rust tests",
+    "visibleMemory": "10206448 kB"
+  }
+}

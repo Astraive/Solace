@@ -785,3 +785,6 @@ fn apply_operation(
     };
     Ok(Some((effect, supplement)))
 }
+
+#[cfg(test)]
+mod history_stress_fixture;
