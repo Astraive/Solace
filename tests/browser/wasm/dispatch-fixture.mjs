@@ -30,6 +30,10 @@ async function trustedWrapper(approved,base){
   const blob=URL.createObjectURL(new Blob([all],{type:"text/javascript"}));
   try{return await import(blob);}finally{URL.revokeObjectURL(blob);}
 }
+async function frameWitness(frame){
+  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",frame)),x=>x.toString(16).padStart(2,"0")).join("");
+  return {bytes:frame.byteLength,sha256};
+}
 function bound(frame,context){
   const data=new Uint8Array(frame);
   new DataView(data.buffer).setBigUint64(12,BigInt(context.stamp),true);
@@ -92,12 +96,13 @@ window.runDispatchCase=async({mode,approved,inputs,inspectionBase64})=>{
     inspect(b,a,AFTER);const afterB=inspect(b,other,B);
     refused(b.readText(a,"P2"),"missing-block","removed-p2");refused(b.readText(a,"P4"),"missing-block","removed-p4");
     count(b,2);closed(b.teardown(),"teardown");count(b,0);
-    return {before,beforeB,after,afterB,accepted,late,stale,oversized,noChange:safeContext(no.context),commandBytes:[mix.byteLength,lateFrame.byteLength,countFrame.byteLength,noFrame.byteLength],counts};
+    return {before,beforeB,after,afterB,accepted,late,stale,oversized,noChange:safeContext(no.context),commands:await Promise.all([mix,lateFrame,countFrame,noFrame].map(frameWitness)),counts};
   }
   if(mode==="lineage-lifecycle"){
     const b=await init(),a=open(b.openKnownPortable(source("a.json")),"open-a"),other=open(b.openKnownPortable(source("b.json")),"open-b");
     const ca=context(b,a,"1","0"),cb=context(b,other,"2","0");count(b,2);
-    const wrong=diagnosed(b.dispatch(a,cb.lineage,bound(source("mixed-command.bin"),cb)),"core","invalid-target","wrong-document","core-validation-v1",undefined,undefined,"wrong-lineage");
+    const foreignFrame=bound(source("mixed-command.bin"),cb);
+    const wrong=diagnosed(b.dispatch(a,cb.lineage,foreignFrame),"core","invalid-target","wrong-document","core-validation-v1",undefined,undefined,"wrong-lineage");
     const foreign=await init(),fh=open(foreign.openKnownPortable(source("b.json")),"foreign-open"),fc=context(foreign,fh,"1","0");
     const foreignLineage=invalid(b.dispatch(a,fc.lineage,new Uint8Array([0])),"foreign-lineage-first");
     const foreignHandle=invalid(b.dispatch(fh,ca.lineage,new Uint8Array([0])),"foreign-handle-first");
@@ -109,23 +114,25 @@ window.runDispatchCase=async({mode,approved,inputs,inspectionBase64})=>{
     const closedLineage=invalid(b.dispatch(c,ca.lineage,new Uint8Array([0])),"closed-lineage");
     const oldStamp=diagnosed(b.dispatch(c,cc.lineage,source("mixed-command.bin")),"wire","invalid-target","wrong-document","wasm-bridge-v1",undefined,undefined,"old-stamp");
     inspect(b,c,A);
-    const newAccepted=changed(b.dispatch(c,cc.lineage,bound(source("mixed-command.bin"),cc)),cc,"0","1");
+    const rebound=bound(source("mixed-command.bin"),cc);
+    const newAccepted=changed(b.dispatch(c,cc.lineage,rebound),cc,"0","1");
     const reopened=inspect(b,c,AFTER),survivor=inspect(b,other,B),foreignSurvivor=inspect(foreign,fh,B);
     closed(b.teardown(),"teardown-local");closed(foreign.teardown(),"teardown-foreign");count(b,0);count(foreign,0);
-    return {wrong,foreignLineage,foreignHandle,closedKey,closedLineage,oldStamp,newAccepted,reopened,survivor,foreignSurvivor,counts};
+    return {wrong,foreignLineage,foreignHandle,closedKey,closedLineage,oldStamp,newAccepted,reopened,survivor,foreignSurvivor,commands:await Promise.all([foreignFrame,source("mixed-command.bin"),rebound].map(frameWitness)),counts};
   }
   if(mode==="bounded-and-opaque"){
     const b=await init(),a=open(b.openKnownPortable(source("a.json")),"open-a"),ca=context(b,a,"1","0");count(b,1);
     const opaque=refused(b.openKnownPortable(bytes(inspectionBase64)),"inspection-only","opaque-no-admission");
     const invalidPortable=refused(b.openKnownPortable(new Uint8Array([123])),"portable-rejected","invalid-portable");
-    const raw=diagnosed(b.dispatch(a,ca.lineage,new Uint8Array(67108865)),"wire","quota-rejected","limit-exceeded","wasm-bridge-v1",undefined,{id:"bridge-command-bytes",maximum:67108864},"raw-cap");
+    const oversizedRaw=new Uint8Array(67108865);
+    const raw=diagnosed(b.dispatch(a,ca.lineage,oversizedRaw),"wire","quota-rejected","limit-exceeded","wasm-bridge-v1",undefined,{id:"bridge-command-bytes",maximum:67108864},"raw-cap");
     const over=bound(source("over-count-command.bin"),ca);new DataView(over.buffer).setBigUint64(over.byteLength-12,0n,true);
     const oversized=diagnosed(b.dispatch(a,ca.lineage,over),"wire","quota-rejected","limit-exceeded","core-validation-v1",undefined,{id:"batch-operations",maximum:1024},"operation-cap");
     const malformed=source("mixed-command.bin").slice(0,23);
     const bad=diagnosed(b.dispatch(a,ca.lineage,malformed),"wire","malformed-data","invalid-field-shape","wasm-bridge-v1",undefined,undefined,"extent");
     context(b,a,"1","0");inspect(b,a,A);count(b,1);
     const accepted=changed(b.dispatch(a,ca.lineage,bound(source("mixed-command.bin"),ca)),ca,"0","1");inspect(b,a,AFTER);
-    closed(b.teardown(),"teardown");count(b,0);return {opaque,invalidPortable,raw,oversized,bad,accepted,counts};
+    closed(b.teardown(),"teardown");count(b,0);return {opaque,invalidPortable,raw,oversized,bad,accepted,oversizedRawBytes:oversizedRaw.byteLength,commands:await Promise.all([over,malformed].map(frameWitness)),counts};
   }
   if(mode==="exact-leading-identity"){
     const b=await init(),sourceDoc=document("bom-leading-doc.json"),h=open(b.openKnownPortable(source("bom-leading-doc.json")),"open-leading-id");
@@ -134,7 +141,7 @@ window.runDispatchCase=async({mode,approved,inputs,inspectionBase64})=>{
     const command=bound(source("bom-command.bin"),held);equal(command.byteLength,327,"leading-frame-length");
     const accepted=changed(b.dispatch(h,held.lineage,command),held,"0","1");
     const after=inspect(b,h,{...AFTER,documentId:wanted});const current=context(b,h,"1","1",wanted);
-    closed(b.teardown(),"teardown-leading-id");count(b,0);return {accepted,current:safeContext(current),after,counts};
+    closed(b.teardown(),"teardown-leading-id");count(b,0);return {accepted,current:safeContext(current),after,command:await frameWitness(command),counts};
   }
   if(mode==="profile-mismatch"){
     const bootstrap=refused(await mod.initializeBootstrap(options()),"unsupported-bootstrap-family","bootstrap-refused");
