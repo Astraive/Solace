@@ -1,12 +1,16 @@
 //! Explicit canonical portable v1 export of the currently admitted review-core
 //! schema, not an engine struct serialization, snapshot revision or authority.
 //! CODEC001 permits inert optional sidecars only when the caller can preserve
-//! them exactly. This known-core-only entry point has no sidecar carrier;
-//! refuse such targets instead of silently discarding unrepresented data.
-use crate::canonical_writer::CanonicalWriter;
+//! them exactly. The ordinary public encoder remains known-core-only and
+//! rejects such targets; only the separate guarded carrier uses the private
+//! shared opaque emission path, never silently discarding retained data.
+use crate::{
+    canonical_writer::CanonicalWriter, decode::OpaqueEntry, opaque_extensions::OpaqueBags,
+};
 use solace_core::{
     block_schema::{CORE_VALIDATION_PROFILE, SchemaBoundSnapshot, SchemaIdentity},
-    model::{Block, BlockId, BlockProperties, BlockType},
+    guarded_session::GuardedSnapshotView,
+    model::{Block, BlockId, BlockProperties, BlockType, DocumentSnapshot},
     rich_text::Mark,
 };
 
@@ -167,15 +171,36 @@ fn check_target(target: EncodeTarget<'_>) -> Result<(), EncodeError> {
     }
     Ok(())
 }
-fn preflight(snapshot: &SchemaBoundSnapshot, target: EncodeTarget<'_>) -> Result<(), EncodeError> {
-    check_target(target)?;
-    check_schema(snapshot.schema_identity(), snapshot.validation_profile())?;
-    identity(snapshot.model().document_id().as_str())?;
-    for id in snapshot.root_child_ids() {
+#[derive(Clone, Copy)]
+struct KnownView<'a> {
+    schema: &'a SchemaIdentity,
+    profile: &'static str,
+    model: &'a DocumentSnapshot,
+}
+impl<'a> KnownView<'a> {
+    fn known(snapshot: &'a SchemaBoundSnapshot) -> Self {
+        Self {
+            schema: snapshot.schema_identity(),
+            profile: snapshot.validation_profile(),
+            model: snapshot.model(),
+        }
+    }
+    fn guarded(snapshot: &'a GuardedSnapshotView) -> Self {
+        Self {
+            schema: snapshot.schema_identity(),
+            profile: snapshot.validation_profile(),
+            model: snapshot.model(),
+        }
+    }
+}
+fn preflight(view: KnownView<'_>) -> Result<(), EncodeError> {
+    check_schema(view.schema, view.profile)?;
+    identity(view.model.document_id().as_str())?;
+    for id in view.model.root_child_ids() {
         identity(id.as_str())?;
     }
     let mut run_count = 0;
-    for block in snapshot.blocks() {
+    for block in view.model.blocks() {
         identity(block.id().as_str())?;
         for id in block.child_ids() {
             identity(id.as_str())?;
@@ -197,7 +222,27 @@ fn ids(writer: &mut CanonicalWriter, values: &[BlockId]) -> Result<(), EncodeErr
     }
     writer.raw(b"]")
 }
-fn write_block(writer: &mut CanonicalWriter, block: &Block) -> Result<(), EncodeError> {
+fn write_bag(writer: &mut CanonicalWriter, entries: &[OpaqueEntry]) -> Result<(), EncodeError> {
+    if entries.is_empty() {
+        return Ok(());
+    }
+    writer.raw(br#","extensionData":{"#)?;
+    for (index, entry) in entries.iter().enumerate() {
+        if index != 0 {
+            writer.raw(b",")?;
+        }
+        writer.string(entry.feature_token())?;
+        writer.raw(b":")?;
+        // Only immutable canonical values retained by actual bounded decode.
+        writer.raw(entry.canonical_value_bytes())?;
+    }
+    writer.raw(b"}")
+}
+fn write_block(
+    writer: &mut CanonicalWriter,
+    block: &Block,
+    entries: &[OpaqueEntry],
+) -> Result<(), EncodeError> {
     // All known field names are ASCII, so literal UTF-16 lexical key order
     // is identical to ASCII lexical order. The core already guarantees
     // semantic root/children/preorder, canonical coalesced runs and exact
@@ -206,6 +251,7 @@ fn write_block(writer: &mut CanonicalWriter, block: &Block) -> Result<(), Encode
     writer.string(block.id().as_str())?;
     writer.raw(br#","childIds":"#)?;
     ids(writer, block.child_ids())?;
+    write_bag(writer, entries)?;
     if let Some(text) = block.rich_text() {
         writer.raw(br#","markRuns":["#)?;
         for (index, run) in text.runs().iter().enumerate() {
@@ -251,33 +297,49 @@ fn write_block(writer: &mut CanonicalWriter, block: &Block) -> Result<(), Encode
 }
 fn write_snapshot(
     writer: &mut CanonicalWriter,
-    snapshot: &SchemaBoundSnapshot,
+    view: KnownView<'_>,
+    optional: &[String],
+    bags: Option<&OpaqueBags>,
 ) -> Result<(), EncodeError> {
     writer.raw(br#"{"blocks":["#)?;
-    for (index, block) in snapshot.blocks().iter().enumerate() {
+    for (index, block) in view.model.blocks().iter().enumerate() {
         if index != 0 {
             writer.raw(b",")?;
         }
-        write_block(writer, block)?;
+        write_block(
+            writer,
+            block,
+            bags.map_or(&[], |bags| bags.for_block(block.id())),
+        )?;
     }
     writer.raw(br#"],"documentId":"#)?;
-    writer.string(snapshot.model().document_id().as_str())?;
+    writer.string(view.model.document_id().as_str())?;
     writer.raw(br#","encoding":"#)?;
     writer.string(ENCODING)?;
+    if let Some(bags) = bags {
+        write_bag(writer, bags.document())?;
+    }
     writer.raw(br#","format":"#)?;
     writer.string(FORMAT)?;
     writer.raw(br#","formatVersion":"#)?;
     writer.unsigned(FORMAT_VERSION as usize)?;
-    writer.raw(br#","optionalFeatures":[],"requiredFeatures":[],"rootChildIds":"#)?;
-    ids(writer, snapshot.root_child_ids())?;
+    writer.raw(br#","optionalFeatures":["#)?;
+    for (index, feature) in optional.iter().enumerate() {
+        if index != 0 {
+            writer.raw(b",")?;
+        }
+        writer.string(feature)?;
+    }
+    writer.raw(br#"],"requiredFeatures":[],"rootChildIds":"#)?;
+    ids(writer, view.model.root_child_ids())?;
     writer.raw(br#","schema":{"id":"#)?;
-    writer.string(snapshot.schema_identity().id())?;
+    writer.string(view.schema.id())?;
     writer.raw(br#","version":"#)?;
-    writer.unsigned(snapshot.schema_identity().version() as usize)?;
+    writer.unsigned(view.schema.version() as usize)?;
     writer.raw(br#"},"segmentationProfile":"#)?;
     writer.string(SEGMENTATION_PROFILE)?;
     writer.raw(br#","validationProfile":"#)?;
-    writer.string(snapshot.validation_profile())?;
+    writer.string(view.profile)?;
     writer.raw(b"}")
 }
 
@@ -290,12 +352,39 @@ pub fn encode_snapshot(
     snapshot: &SchemaBoundSnapshot,
     target: EncodeTarget<'_>,
 ) -> Result<Vec<u8>, EncodeError> {
-    preflight(snapshot, target)?;
+    check_target(target)?;
+    let view = KnownView::known(snapshot);
+    preflight(view)?;
+    write_checked(view, &[], None)
+}
+/// Only the actual codec carrier can supply the checked immutable opaque
+/// bag set alongside a restricted guard view; no public plain target flag.
+pub(crate) fn encode_opaque_view(
+    snapshot: &GuardedSnapshotView,
+    optional: &[String],
+    bags: &OpaqueBags,
+) -> Result<Vec<u8>, EncodeError> {
+    checked_add(0, optional.len(), PortableLimit::Features)?;
+    for feature in optional {
+        identity(feature)?;
+    }
+    if !bags.valid_for(snapshot, optional) || optional.windows(2).any(|pair| pair[0] >= pair[1]) {
+        return Err(EncodeError::OpaqueExtensionPreservationRequired);
+    }
+    let view = KnownView::guarded(snapshot);
+    preflight(view)?;
+    write_checked(view, optional, Some(bags))
+}
+fn write_checked(
+    view: KnownView<'_>,
+    optional: &[String],
+    bags: Option<&OpaqueBags>,
+) -> Result<Vec<u8>, EncodeError> {
     let maximum = PortableLimit::EnvelopeBytes.maximum();
     let mut measure = CanonicalWriter::measure(maximum);
-    write_snapshot(&mut measure, snapshot)?;
+    write_snapshot(&mut measure, view, optional, bags)?;
     let mut writer = CanonicalWriter::output(measure.len(), maximum)?;
-    write_snapshot(&mut writer, snapshot)?;
+    write_snapshot(&mut writer, view, optional, bags)?;
     writer.finish()
 }
 

@@ -105,6 +105,18 @@ impl<'a> InspectedDocument<'a> {
     pub fn snapshot(&self) -> InspectionView<'_> {
         InspectionView(&self.snapshot)
     }
+    // Only the codec-owned guarded carrier consumes opaque admitted parts.
+    // This never exposes the schema-bound Arc through the public inspection API.
+    pub(crate) fn into_carrier_parts(
+        self,
+    ) -> (
+        &'a [u8],
+        Arc<SchemaBoundSnapshot>,
+        Vec<String>,
+        Vec<OpaqueEntry>,
+    ) {
+        (self.source, self.snapshot, self.optional, self.opaque)
+    }
 }
 /// Read-only inspection, not a raw schema-bound snapshot or Arc extraction.
 pub struct InspectionView<'a>(&'a SchemaBoundSnapshot);
@@ -592,7 +604,8 @@ fn block(
         text,
     })
 }
-/// Full validated decode, no host mutation, migration or editable opaque carrier.
+/// Full validated decode, no host mutation or migration. Optional material
+/// is inspection-only until explicitly consumed by the guarded carrier.
 pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
     let [
         format,
