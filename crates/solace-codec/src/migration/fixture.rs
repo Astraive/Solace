@@ -12,9 +12,7 @@ use crate::{
     encode::{EncodeError, EncodeTarget, encode_snapshot},
 };
 use sha2::{Digest, Sha256};
-use solace_core::{
-    block_schema::SchemaBoundSnapshot, model::DocumentId, public_errors::PublicClass,
-};
+use solace_core::{block_schema::SchemaBoundSnapshot, model::DocumentId};
 
 pub(crate) const FIXTURE_ROUTE: MigrationRoute = MigrationRoute {
     id: "fixture-legacy-v0-to-v1",
@@ -50,8 +48,22 @@ impl MigrationFailure {
     pub(crate) fn disposition(self) -> FailureDisposition {
         match self {
             Self::MissingRoute | Self::UnsupportedLegacyField => FailureDisposition::Unsupported,
+            // Unsupported identity/meaning is distinct from an invalid
+            // value of a known property (both may share SchemaMismatch).
             Self::Decode(DecodeError::Rejected(diagnostic))
-                if diagnostic.class() == PublicClass::SchemaMismatch =>
+                if matches!(
+                    diagnostic.reason(),
+                    "unsupported-format"
+                        | "unsupported-format-version"
+                        | "unsupported-format-encoding"
+                        | "unsupported-schema"
+                        | "unsupported-validation-profile"
+                        | "unsupported-segmentation-profile"
+                        | "unsupported-required-feature"
+                        | "unsupported-format-field"
+                        | "unknown-block-type"
+                        | "unknown-mark"
+                ) =>
             {
                 FailureDisposition::Unsupported
             }

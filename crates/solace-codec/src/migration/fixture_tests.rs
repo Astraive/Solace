@@ -318,3 +318,17 @@ fn pending_denied_cancelled_and_changed_binding_offer_no_approved_bytes() {
     }
     assert_eq!(SOURCE, original);
 }
+
+#[test]
+fn understood_invalid_property_is_not_an_unsupported_meaning() {
+    let original = std::str::from_utf8(SOURCE).unwrap();
+    assert_eq!(original.matches("\"level\": 2").count(), 1);
+    let invalid = original.replace("\"level\": 2", "\"level\": 7");
+    let actual = failure(invalid.as_bytes());
+    let MigrationFailure::Decode(crate::decode_error::DecodeError::Rejected(diagnostic)) = actual
+    else {
+        panic!("expected actual core property refusal");
+    };
+    assert_eq!(diagnostic.reason(), "invalid-property");
+    assert_eq!(actual.disposition(), FailureDisposition::Invalid);
+}
