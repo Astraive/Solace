@@ -1,8 +1,8 @@
-"""Candidate actual product fixture runner. REFUSES until real artifacts supplied.
+"""Actual narrow product browser fixture; no mocked binding.
 
-No fabricated/mocked binding: static approved-byte verifier first, then
-sandboxed real browser actual intentional wrapper and actual codec fixtures.
-Names are private proposed test contract, to review with accepted #112.
+Static independently approved byte verification first, then sandboxed
+real browser intentional wrapper and actual accepted codec fixtures.
+Refuses unavailable prerequisites, not an inferred browser Pass.
 """
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -31,6 +31,12 @@ def main():
     if out.exists() or out==a.artifact_root.resolve() or a.artifact_root.resolve() in out.parents:raise SystemExit("fresh receipt-dir outside artifact root required")
     out.mkdir(parents=False)
     receipt={"schema":"solace.wasm-bootstrap-browser-run-receipt.v1","actualStatus":"Not run","productStatus":"Not run","observations":[]}
+    # Browser source/fixture/actual runtime checks are assertions. Never
+    # allow Python optimization to silently remove those evidence gates.
+    if not __debug__:
+        receipt["failureCode"]="optimized-python-refused"
+        (out/"browser-run-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        return 4
     try:
         # Does not accept the previous scratch artifact manifest.
         evidence=V.verify(a.artifact_root.resolve(),a.approved_record.resolve())

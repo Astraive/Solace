@@ -1,5 +1,6 @@
-"""Recovered private static schema calibration only. No product WASM."""
+"""Static schema and invalid artifact calibration only; no browser pass."""
 from pathlib import Path
+if not __debug__:raise SystemExit("optimized-python-refused")
 import copy,hashlib,importlib.util,json,tempfile,os
 p=Path(__file__).resolve().parents[3]/"scripts/verify-wasm-bootstrap-artifacts.py"
 spec=importlib.util.spec_from_file_location("bootstrap_verifier",p);v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)

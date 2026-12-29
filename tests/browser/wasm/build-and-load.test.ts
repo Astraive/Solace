@@ -1,5 +1,5 @@
-// Private candidate actual integration test, not run before real accepted
-// product artifact/decoder fixture. No mock, skip, or synthetic product pass.
+// Actual sandboxed browser integration test; requires a real emitted
+// approved artifact and accepted decoder fixtures. No mock or vacuous skip.
 import {expect,test} from "bun:test";
 const required = [
   "SOLACE_BROWSER_ARTIFACT_ROOT","SOLACE_BROWSER_APPROVED_RECORD",

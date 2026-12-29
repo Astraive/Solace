@@ -1,5 +1,5 @@
-// Private test-first consumer contract. No product binding or mock exists.
-// Review exact method names with actual #112/#126 owner before publication.
+// Independent literal browser consumer fixture against the actual narrow
+// intentional bootstrap wrapper. No mock document, binding or replay.
 const literal = {
   "roots": [
     "H1",
