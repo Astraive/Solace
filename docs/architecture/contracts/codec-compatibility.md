@@ -5,6 +5,8 @@ Review through [CODEC-002](https://github.com/Astraive/Solace/issues/42)
 after [CODEC-001](portable-format.md) is accepted. This is a proposed
 support matrix and importer decision boundary, not a released
 compatibility promise, existing migrator or third-party import claim.
+The scoped [CODEC-007 migration registry and synthetic qualification](codec-migration.md)
+retains the production v1-only window and does not establish real history.
 
 ## Initial format-version support matrix
 
