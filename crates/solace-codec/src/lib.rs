@@ -7,3 +7,4 @@ pub mod encode;
 mod strict_json;
 
 pub mod decode;
+mod decode_limits;

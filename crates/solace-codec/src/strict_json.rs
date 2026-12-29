@@ -59,25 +59,18 @@ impl<'a> Span<'a> {
             _ => Err(DecodeError::field()),
         }
     }
+    #[cfg(test)]
     pub(crate) fn string_len(self) -> Result<usize> {
+        self.string_len_bounded(usize::MAX, DecodeError::field())
+    }
+    pub(crate) fn string_len_bounded(self, maximum: usize, overflow: DecodeError) -> Result<usize> {
         if self.kind() != Kind::String {
             return Err(DecodeError::field());
         }
-        let mut cursor = Cursor::new(self.0);
-        let mut size = 0usize;
-        cursor.string(|bytes| {
-            size = size
-                .checked_add(bytes.len())
-                .ok_or_else(DecodeError::field)?;
-            Ok(())
-        })?;
-        Ok(size)
+        Cursor::new(self.0).string_checked(Some((maximum, overflow)), |_| Ok(()))
     }
     pub(crate) fn string(self, max: usize, overflow: DecodeError) -> Result<String> {
-        let size = self.string_len()?;
-        if size > max {
-            return Err(overflow);
-        }
+        let size = self.string_len_bounded(max, overflow)?;
         let mut output = String::new();
         output
             .try_reserve_exact(size)
@@ -94,6 +87,17 @@ impl<'a> Span<'a> {
         self,
         mut consume: impl FnMut(Span<'a>, Span<'a>) -> Result<()>,
     ) -> Result<()> {
+        self.object_guarded(&mut (), |_| Ok(()), |_, key, value| consume(key, value))
+    }
+    // Guards are semantic budget checks on an already lexically validated
+    // source. They run before scanning the next semantic entry span, not
+    // before the initial bounded raw grammar pass.
+    pub(crate) fn object_guarded<T>(
+        self,
+        state: &mut T,
+        mut before: impl FnMut(&mut T) -> Result<()>,
+        mut consume: impl FnMut(&mut T, Span<'a>, Span<'a>) -> Result<()>,
+    ) -> Result<()> {
         if self.kind() != Kind::Record {
             return Err(DecodeError::field());
         }
@@ -104,6 +108,7 @@ impl<'a> Span<'a> {
             return Ok(());
         }
         loop {
+            before(state)?;
             cursor.ws();
             let start = cursor.at;
             cursor.string(|_| Ok(()))?;
@@ -111,7 +116,7 @@ impl<'a> Span<'a> {
             cursor.ws();
             cursor.take(b':')?;
             let value = cursor.span()?;
-            consume(key, value)?;
+            consume(state, key, value)?;
             cursor.ws();
             if cursor.eat(b'}') {
                 return Ok(());
@@ -120,6 +125,14 @@ impl<'a> Span<'a> {
         }
     }
     pub(crate) fn array(self, mut consume: impl FnMut(Span<'a>) -> Result<()>) -> Result<()> {
+        self.array_guarded(&mut (), |_| Ok(()), |_, span| consume(span))
+    }
+    pub(crate) fn array_guarded<T>(
+        self,
+        state: &mut T,
+        mut before: impl FnMut(&mut T) -> Result<()>,
+        mut consume: impl FnMut(&mut T, Span<'a>) -> Result<()>,
+    ) -> Result<()> {
         if self.kind() != Kind::Array {
             return Err(DecodeError::field());
         }
@@ -130,7 +143,8 @@ impl<'a> Span<'a> {
             return Ok(());
         }
         loop {
-            consume(cursor.span()?)?;
+            before(state)?;
+            consume(state, cursor.span()?)?;
             cursor.ws();
             if cursor.eat(b']') {
                 return Ok(());
@@ -277,15 +291,32 @@ impl<'a> Cursor<'a> {
     }
     // All spans originate from global UTF-8 validation. Raw regions end only
     // at ASCII quote/escape/control bytes, so delivered chunks are scalar-safe.
-    fn string(&mut self, mut emit: impl FnMut(&[u8]) -> Result<()>) -> Result<()> {
+    fn string(&mut self, emit: impl FnMut(&[u8]) -> Result<()>) -> Result<()> {
+        self.string_checked(None, emit).map(|_| ())
+    }
+    fn string_checked(
+        &mut self,
+        bound: Option<(usize, DecodeError)>,
+        mut emit: impl FnMut(&[u8]) -> Result<()>,
+    ) -> Result<usize> {
         self.take(b'"')?;
         let mut start = self.at;
+        let mut decoded = 0usize;
+        let mut charge = |n: usize| -> Result<()> {
+            decoded = decoded.checked_add(n).ok_or_else(DecodeError::field)?;
+            if let Some((maximum, overflow)) = bound
+                && decoded > maximum
+            {
+                return Err(overflow);
+            }
+            Ok(())
+        };
         loop {
             let byte = self.next()?;
             match byte {
                 b'"' => {
                     emit(&self.input[start..self.at - 1])?;
-                    return Ok(());
+                    return Ok(decoded);
                 }
                 b'\\' => {
                     emit(&self.input[start..self.at - 1])?;
@@ -302,11 +333,13 @@ impl<'a> Cursor<'a> {
                         _ => return Err(DecodeError::field()),
                     };
                     let mut buf = [0; 4];
-                    emit(scalar.encode_utf8(&mut buf).as_bytes())?;
+                    let bytes = scalar.encode_utf8(&mut buf).as_bytes();
+                    charge(bytes.len())?;
+                    emit(bytes)?;
                     start = self.at;
                 }
                 0..=31 => return Err(DecodeError::field()),
-                _ => {}
+                _ => charge(1)?,
             }
         }
     }
@@ -366,5 +399,32 @@ mod tests {
         ] {
             assert!(matches!(lex(input.as_bytes()), Err(error) if error == DecodeError::number()));
         }
+    }
+}
+
+#[cfg(test)]
+mod preflight_controls {
+    use super::*;
+    #[test]
+    fn guard_precedes_next_semantic_array_span() {
+        let span = Span(b"[not-json]");
+        let mut count = 0;
+        let quota = DecodeError::portable_limit(PortableLimit::Features);
+        let result = span.array_guarded(
+            &mut count,
+            |n| {
+                *n += 1;
+                Err(quota)
+            },
+            |_, _| panic!("must not inspect an over-limit semantic span"),
+        );
+        assert_eq!(result, Err(quota));
+        assert_eq!(count, 1);
+    }
+    #[test]
+    fn bounded_string_measurement_stops_before_later_unlexed_error() {
+        let span = Span(br#""abcd\q""#);
+        let quota = DecodeError::portable_limit(PortableLimit::IdentityBytes);
+        assert_eq!(span.string_len_bounded(3, quota), Err(quota));
     }
 }

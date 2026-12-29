@@ -2,7 +2,10 @@
 //! inspection-only, not silently stripped into a known editable snapshot.
 use crate::{
     canonical_writer::CanonicalWriter,
-    decode_error::{DecodeError, DecodeFault, DecodeLimit, PortableReason},
+    decode_error::{DecodeError, DecodeFault, PortableReason},
+    decode_limits::{
+        Budget, Meter, add, claim_reference, core_limit, measure_text, portable_limit,
+    },
     encode::{ENCODING, EncodeError, FORMAT, FORMAT_VERSION, PortableLimit, SEGMENTATION_PROFILE},
     strict_json::{Kind, Span, lex},
 };
@@ -164,19 +167,6 @@ fn identity(span: Span<'_>) -> Result<String> {
     }
     Ok(value)
 }
-fn add(total: &mut usize, amount: usize, limit: DecodeLimit) -> Result<()> {
-    *total = total
-        .checked_add(amount)
-        .filter(|n| *n <= limit.maximum())
-        .ok_or_else(|| DecodeError::quota(limit))?;
-    Ok(())
-}
-fn core_limit(limit: PublicLimit) -> DecodeLimit {
-    DecodeLimit::Core(limit)
-}
-fn portable_limit(limit: PortableLimit) -> DecodeLimit {
-    DecodeLimit::Portable(limit)
-}
 fn feature_token(token: &str) -> bool {
     let Some((path, revision)) = token.split_once('@') else {
         return false;
@@ -209,48 +199,28 @@ fn feature_token(token: &str) -> bool {
 }
 fn features(span: Span<'_>, count: &mut usize) -> Result<Vec<String>> {
     let mut output = Vec::new();
-    span.array(|entry| {
-        add(count, 1, portable_limit(PortableLimit::Features))?;
-        let token = identity(entry)?;
-        if !feature_token(&token) || output.contains(&token) {
-            return Err(DecodeError::field());
-        }
-        output.push(token);
-        Ok(())
-    })?;
+    span.array_guarded(
+        count,
+        |count| add(count, 1, portable_limit(PortableLimit::Features)),
+        |_, entry| {
+            let token = identity(entry)?;
+            if !feature_token(&token) || output.contains(&token) {
+                return Err(DecodeError::field());
+            }
+            output.push(token);
+            Ok(())
+        },
+    )?;
     output.sort();
     Ok(output)
 }
 fn id_list(span: Span<'_>, references: &mut usize) -> Result<Vec<BlockId>> {
     let mut output = Vec::new();
-    span.array(|entry| {
-        *references = references
-            .checked_add(1)
-            .filter(|n| *n <= PublicLimit::BlockCount.maximum() as usize)
-            .ok_or_else(|| DecodeError::core(PublicReason::InvalidParent))?;
+    span.array_guarded(references, claim_reference, |_, entry| {
         output.push(BlockId::new(&identity(entry)?).map_err(model_error)?);
         Ok(())
     })?;
     Ok(output)
-}
-// Logical local and aggregate charges are checked before decoded allocation.
-struct Meter<'a> {
-    local: usize,
-    local_limit: DecodeLimit,
-    total: &'a mut usize,
-    total_limit: DecodeLimit,
-}
-impl Meter<'_> {
-    fn charge(&mut self, n: usize) -> Result<()> {
-        add(&mut self.local, n, self.local_limit)?;
-        add(self.total, n, self.total_limit)
-    }
-    fn key(&mut self, span: Span<'_>) -> Result<String> {
-        let size = span.string_len()?;
-        self.charge(1)?;
-        self.charge(size)?;
-        span.string(size, DecodeError::quota(self.local_limit))
-    }
 }
 fn value(
     span: Span<'_>,
@@ -271,14 +241,7 @@ fn value(
             meter.charge(9)?;
             Ok(PropertyValue::Integer(span.integer()?))
         }
-        Kind::String => {
-            let size = span.string_len()?;
-            meter.charge(1)?;
-            meter.charge(size)?;
-            Ok(PropertyValue::Text(
-                span.string(size, DecodeError::quota(meter.local_limit))?,
-            ))
-        }
+        Kind::String => Ok(PropertyValue::Text(meter.scalar_string(span)?)),
         Kind::Array | Kind::Record => {
             let depth = depth + 1;
             if property && depth > PublicLimit::PropertyDepth.maximum() as usize {
@@ -287,21 +250,29 @@ fn value(
             meter.charge(1)?;
             if span.kind() == Kind::Array {
                 let mut items = Vec::new();
-                span.array(|entry| {
-                    items.push(value(entry, meter, depth, property)?);
-                    Ok(())
-                })?;
+                span.array_guarded(
+                    meter,
+                    |meter| meter.minimum(1),
+                    |meter, entry| {
+                        items.push(value(entry, meter, depth, property)?);
+                        Ok(())
+                    },
+                )?;
                 Ok(PropertyValue::Array(items))
             } else {
                 let mut record = BTreeMap::new();
-                span.object(|key, entry| {
-                    let key = meter.key(key)?;
-                    if record.contains_key(&key) {
-                        return Err(DecodeError::duplicate());
-                    }
-                    record.insert(key, value(entry, meter, depth, property)?);
-                    Ok(())
-                })?;
+                span.object_guarded(
+                    meter,
+                    |meter| meter.minimum(2),
+                    |meter, key, entry| {
+                        let key = meter.scalar_string(key)?;
+                        if record.contains_key(&key) {
+                            return Err(DecodeError::duplicate());
+                        }
+                        record.insert(key, value(entry, meter, depth, property)?);
+                        Ok(())
+                    },
+                )?;
                 Ok(PropertyValue::Record(record.into_iter().collect()))
             }
         }
@@ -311,12 +282,11 @@ fn properties(span: Span<'_>, total: &mut usize) -> Result<PropertyRecord> {
     if span.kind() != Kind::Record {
         return Err(DecodeError::field());
     }
-    let mut meter = Meter {
-        local: 0,
-        local_limit: core_limit(PublicLimit::BlockPropertyBytes),
+    let mut meter = Meter::new(
+        core_limit(PublicLimit::BlockPropertyBytes),
         total,
-        total_limit: core_limit(PublicLimit::DocumentPropertyBytes),
-    };
+        core_limit(PublicLimit::DocumentPropertyBytes),
+    );
     match value(span, &mut meter, 0, true)? {
         PropertyValue::Record(record) => Ok(record),
         _ => Err(DecodeError::Internal(DecodeFault::InconsistentAdmission)),
@@ -397,30 +367,33 @@ fn opaque_bag(
     total: &mut usize,
     output: &mut Vec<OpaqueEntry>,
 ) -> Result<()> {
-    let mut meter = Meter {
-        local: 0,
-        local_limit: portable_limit(PortableLimit::ExtensionBagBytes),
+    let mut meter = Meter::new(
+        portable_limit(PortableLimit::ExtensionBagBytes),
         total,
-        total_limit: portable_limit(PortableLimit::ExtensionTotalBytes),
-    };
+        portable_limit(PortableLimit::ExtensionTotalBytes),
+    );
     meter.charge(1)?;
     let mut entries = BTreeMap::new();
-    span.object(|key, entry| {
-        let size = key.string_len()?;
-        if size > PortableLimit::IdentityBytes.maximum() {
-            return Err(DecodeError::portable_limit(PortableLimit::IdentityBytes));
-        }
-        let key = meter.key(key)?;
-        if entries.contains_key(&key) {
-            return Err(DecodeError::duplicate());
-        }
-        if optional.binary_search(&key).is_err() {
-            return Err(DecodeError::field());
-        }
-        let node = value(entry, &mut meter, 1, false)?;
-        entries.insert(key, canonical_value(&node)?);
-        Ok(())
-    })?;
+    span.object_guarded(
+        &mut meter,
+        |meter| meter.minimum(2),
+        |meter, key, entry| {
+            key.string_len_bounded(
+                PortableLimit::IdentityBytes.maximum(),
+                DecodeError::portable_limit(PortableLimit::IdentityBytes),
+            )?;
+            let key = meter.scalar_string(key)?;
+            if entries.contains_key(&key) {
+                return Err(DecodeError::duplicate());
+            }
+            if optional.binary_search(&key).is_err() {
+                return Err(DecodeError::field());
+            }
+            let node = value(entry, meter, 1, false)?;
+            entries.insert(key, canonical_value(&node)?);
+            Ok(())
+        },
+    )?;
     output.extend(entries.into_iter().map(|(feature, canonical)| OpaqueEntry {
         association: association.clone(),
         feature,
@@ -527,37 +500,32 @@ fn mark_bits(span: Span<'_>) -> Result<u8> {
     Ok(bits)
 }
 fn rich_text(text: Span<'_>, runs: Span<'_>, budget: &mut Budget) -> Result<RichText> {
-    let size = text.string_len()?;
-    if size > PublicLimit::BlockTextBytes.maximum() as usize {
-        return Err(DecodeError::core_limit(PublicLimit::BlockTextBytes));
-    }
-    add(
-        &mut budget.text,
-        size,
-        core_limit(PublicLimit::DocumentTextBytes),
-    )?;
+    let size = measure_text(text, &mut budget.text)?;
     let text = text.string(size, DecodeError::core_limit(PublicLimit::BlockTextBytes))?;
     let mut decoded = Vec::new();
-    runs.array(|entry| {
-        add(&mut budget.runs, 1, portable_limit(PortableLimit::MarkRuns))?;
-        let [start, end, marks] = fields(entry, ["startByte", "endByte", "marks"])?;
-        let start = required(start)?.integer()?;
-        let end = required(end)?.integer()?;
-        let marks = mark_bits(required(marks)?)?;
-        if start >= end {
-            return Err(DecodeError::core(PublicReason::InvalidInterval));
-        }
-        if start < 0 || end > size as i64 {
-            return Err(DecodeError::core(PublicReason::OffsetOutsideText));
-        }
-        // Text bound makes these conversions architecture-independent.
-        decoded.push(Run {
-            start: start as usize,
-            end: end as usize,
-            marks,
-        });
-        Ok(())
-    })?;
+    runs.array_guarded(
+        &mut budget.runs,
+        |count| add(count, 1, portable_limit(PortableLimit::MarkRuns)),
+        |_, entry| {
+            let [start, end, marks] = fields(entry, ["startByte", "endByte", "marks"])?;
+            let start = required(start)?.integer()?;
+            let end = required(end)?.integer()?;
+            let marks = mark_bits(required(marks)?)?;
+            if start >= end {
+                return Err(DecodeError::core(PublicReason::InvalidInterval));
+            }
+            if start < 0 || end > size as i64 {
+                return Err(DecodeError::core(PublicReason::OffsetOutsideText));
+            }
+            // Text bound makes these conversions architecture-independent.
+            decoded.push(Run {
+                start: start as usize,
+                end: end as usize,
+                marks,
+            });
+            Ok(())
+        },
+    )?;
     decoded.sort_unstable_by_key(|run| run.start);
     if decoded.windows(2).any(|pair| pair[0].end > pair[1].start) {
         return Err(DecodeError::core(PublicReason::InvalidInterval));
@@ -571,14 +539,6 @@ fn rich_text(text: Span<'_>, runs: Span<'_>, budget: &mut Budget) -> Result<Rich
         }
     }
     RichText::try_new(text, spans).map_err(rich_error)
-}
-#[derive(Default)]
-struct Budget {
-    references: usize,
-    text: usize,
-    properties: usize,
-    runs: usize,
-    opaque: usize,
 }
 fn block(
     span: Span<'_>,
@@ -704,7 +664,11 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
     let blocks = required(blocks)?;
     // Count actual rows without retaining spans or constructing models.
     let mut count = 0;
-    blocks.array(|_| add(&mut count, 1, core_limit(PublicLimit::BlockCount)))?;
+    blocks.array_guarded(
+        &mut count,
+        |count| add(count, 1, core_limit(PublicLimit::BlockCount)),
+        |_, _| Ok(()),
+    )?;
     let mut budget = Budget::default();
     let roots = id_list(required(roots)?, &mut budget.references)?;
     let mut opaque = Vec::new();
