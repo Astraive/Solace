@@ -111,7 +111,7 @@ For contributor troubleshooting, the following focused native setup checks repro
 )
 ```
 
-In a fresh shell with no user Cargo/Git build overrides, these are diagnostic commands against the clean checkout. The full REL lane is preferred for audited clean source, actual registry archive identities and intentional frozen/locked metadata-drift refusal; focused commands alone do not provide that entire admission chain.
+In a fresh shell with no user compiler/linker overrides (including `RUSTC` or `RUSTFLAGS`) or ambient `CARGO_*`, `RUSTUP_*`, `BUN_*` or `GIT_*` configuration overrides, these are diagnostic commands against the clean checkout. The full REL lane is preferred for audited clean source, actual registry archive identities and intentional frozen/locked metadata-drift refusal; focused commands alone do not provide that entire admission chain.
 
 ## Hooks, actual browser and parity are distinct checks
 
@@ -162,10 +162,13 @@ PATH="$base/tools/bun/bin:/usr/bin:/bin" "$BUN" scripts/check-bun-workspace.ts
 
 The expected failure is `Bun pin mismatch: use the exact version declared in packageManager.`, not a generic process error. Compare lock and manifest hashes before/after; the safe correction is the exact pinned binary. A mismatch does not justify modifying `packageManager` or generating another lock.
 
-When the browser generator/target is unavailable, report the actual scope that cannot run. To check the missing generator boundary without modifying the installed tool or original source, omit the explicit generator from the already verified dependency seed in a new scoped output:
+When the browser generator/target is unavailable, report the actual scope that cannot run. To check the missing generator boundary without modifying the installed tool or original source, omit the explicit generator from the already verified dependency seed in a new scoped output. The direct scoped preflight also refuses ambient overrides, even an inherited `GIT_PAGER`, before checking tools. Its `ambient-overrides` diagnostic lists variable names, not values. Correct that condition by starting a clean dedicated invocation with the approved tool paths, never by disabling the guard:
 
 ```sh
-if python3 scripts/run-scoped-preflight.py --scope browser \
+mkdir "$base/clean-preflight-home"
+if env -i PATH=/usr/bin:/bin HOME="$base/clean-preflight-home" \
+  LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 \
+  python3 scripts/run-scoped-preflight.py --scope browser \
   --receipt-dir "$base/missing-generator" \
   --toolchain-dir "$RUST_BIN" \
   --cargo-cache-dir "$base/browser/dependency-cache" \
