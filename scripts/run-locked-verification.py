@@ -236,7 +236,7 @@ def main():
     receipt['steps'].append(r);require_step(r)
     receipt['artifacts']=cargo_build_artifacts(out,out/r['log'],target,seed)
     if a.native_profile=='release':
-     for crate,test in [('solace-wasm','build_and_load'),('solace-codec','opaque_extensions')]:
+     for crate,test in [('solace-wasm','build_and_load'),('solace-wasm','handles'),('solace-codec','opaque_extensions')]:
       r=step(out,'native-debug-'+test,[str(rust/'cargo'),'test','-p',crate,'--test',test,'--locked','--offline','--jobs','2','--message-format=json'],seed,rust_env(base,rust,cache,target))
       receipt['steps'].append(r);require_step(r)
       r['testObservations']=native_test_observations(out/r['log'])

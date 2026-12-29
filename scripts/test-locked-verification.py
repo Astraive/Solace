@@ -12,10 +12,11 @@ def synthetic_lock(repo):
 def row(root,kind,path):
  p=root/path
  return {'kind':kind,'path':path,'sizeBytes':p.stat().st_size,'sha256':rel.hfile(p)}
-def fixture(root,repo):
+def fixture(root,repo,alternate_static=None):
  plan=rel.strict_json(PLAN_SOURCE)
  synthetic_lock(repo)
  p=repo/'crates/solace-wasm/browser/bootstrap-contract.json';p.parent.mkdir(parents=True);rel.write(p,plan)
+ if alternate_static is not None:plan={**plan,'staticManifest':alternate_static}
  build=root/'browser-build';dist=build/'dist';dist.mkdir(parents=True)
  for kind,path in plan['artifactPaths'].items():
   f=dist/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b'\x00asm\x01\x00\x00\x00' if kind=='wasm-module' else ('original synthetic checker calibration '+kind).encode())
@@ -25,7 +26,7 @@ def fixture(root,repo):
  pair=hashlib.sha256(rel.canonical(inputs)).hexdigest()
  manifest={**static,'buildPairId':pair,'buildInputs':inputs,'artifacts':[row(dist,k,p)for k,p in plan['artifactPaths'].items()]}
  mf=dist/'artifact-manifest.json';mf.write_bytes(rel.canonical(manifest))
- approved={'schema':'solace.wasm-bootstrap-approved-build.v1','manifest':manifest,'manifestSha256':rel.hfile(mf),'manifestSizeBytes':mf.stat().st_size}
+ approved={'schema':'solace.wasm-handles-approved-build.v1' if alternate_static is not None else 'solace.wasm-bootstrap-approved-build.v1','manifest':manifest,'manifestSha256':rel.hfile(mf),'manifestSizeBytes':mf.stat().st_size}
  ap=build/'approved-build-candidate.json';ap.write_bytes(rel.canonical(approved))
  for name in ('cargo-build.log','wasm-bindgen.log'):(build/name).write_text('synthetic receipt-admission calibration only\n')
  independent={'status':'Pass','browserRuntimeStatus':'Not run','sourceRevision':identity['sourceRevision'],'buildPairId':pair,'manifestSha256':rel.hfile(mf),'artifacts':[{k:v for k,v in r.items() if k!='path'} for r in manifest['artifacts']]}
@@ -59,6 +60,18 @@ class ArtifactAdmission(unittest.TestCase):
    lambda r,s:s.update(browserRuntimeStatus='Pass'),
    lambda r,s:rel.write(r/'browser-build-receipt.json',{'status':'Pass','browserRuntimeStatus':'Pass'}),
   ]:attempt(mutate)
+ def test_default_bootstrap_refuses_coherent_handles_family(self):
+  # Original synthetic bytes calibrated against two actual reviewed static
+  # contracts. All alternative receipt digests agree; this must fail scope,
+  # not merely fail a missing/mismatched byte check. No product runtime.
+  alternate=rel.strict_json(PLAN_SOURCE.with_name('handles-contract.json'))
+  self.assertEqual(alternate['scope'],'wasm004-handles-v1')
+  self.assertEqual(alternate['abiRevision'],2)
+  with tempfile.TemporaryDirectory() as tmp:
+   root=pathlib.Path(tmp)/'receipt';root.mkdir();repo=pathlib.Path(tmp)/'repo';repo.mkdir()
+   row=fixture(root,repo,alternate)
+   with self.assertRaisesRegex(RuntimeError,'^manifest-scope$'):
+    rel.verify_browser(root,identity,repo,row)
  def test_scoped_bun_summary_requires_complete_steps_and_source(self):
   with tempfile.TemporaryDirectory() as tmp:
    root=pathlib.Path(tmp)

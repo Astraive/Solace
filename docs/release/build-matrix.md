@@ -10,10 +10,10 @@ dispatch. A nonzero lane result is not a verified artifact.
 |---|---|---|---|
 | Bun | Bun 1.5.0 revision `1.5.0+9749a871a` | Cold frozen install, independent frozen lock drift control, strict test-kit project check and checked test execution; editor receipt runtime tests; FND-006 frozen offline install, root checks and bootstrap tests | Exact scoped test counts and log hashes; no package publishing |
 | Native | Rust/Cargo 1.101.0, rustfmt/clippy at the same toolchain revision, Debian x86_64 GCC 14.2.0-19 | Cold locked registry fetch with exact crate checksums; independent locked metadata drift control; offline locked workspace build; FND-006 formatter, strict Clippy, default both debug and release tests, metadata, workspace graph and repository checks | Real workspace compiler output and test executables, per-profile actual test observations, exact log and artifact hashes |
-| Browser artifact | Same Rust/Cargo and matching `wasm32-unknown-unknown` standard library, wasm-bindgen crate/CLI 0.2.131, Bun, exact host compiler | Cold locked registry fetch and drift control; FND-006 invokes the actual WASM bootstrap producer and independent artifact verification | Exact paired manifest and wrapper, raw Rust WASM, generated WASM module, glue, generated declarations and wrapper declaration; eight recorded artifacts; runtime **Not run** |
+| Browser artifact | Same Rust/Cargo and matching `wasm32-unknown-unknown` standard library, wasm-bindgen crate/CLI 0.2.131, Bun, exact host compiler | Cold locked registry fetch and drift control; FND-006 invokes the actual default WASM003 bootstrap (ABI 1) producer and independent artifact verification | Exact paired manifest and wrapper, raw Rust WASM, generated WASM module, glue, generated declarations and wrapper declaration; eight recorded artifacts; runtime **Not run** |
 
 The browser lane does not depend on a native build output, a previously loaded
-browser, the Bun lane output or a mocked module. Its own dependency seed is
+browser, the Bun lane output or a mocked module. A coherent separately approved WASM004 handles (ABI 2) artifact is not a substitute for the default WASM003 profile; the independent receipt verifier refuses the alternate scope. Its own dependency seed is
 cold. The lanes share source identities and tool pins, never a generated build
 tree. All three are required independently for the workflow's scoped
 verification. They do not establish native support beyond the actual host,
@@ -77,7 +77,7 @@ The default native lane requests both full debug and full release test
 profiles. For an explicitly narrowed **local** replay, when a long full-debug
 run is interrupted by the environment, use `--lane native --native-profile
 release` and a new receipt directory. This still performs the real debug
-workspace build, named debug `solace-wasm/build_and_load` and
+workspace build, named debug `solace-wasm/build_and_load`, `solace-wasm/handles` and
 `solace-codec/opaque_extensions` tests, and the full optimized workspace
 tests. Its full debug test status remains Not run and cannot satisfy the
 default both-profile admission check. The hosted workflow does not use this
