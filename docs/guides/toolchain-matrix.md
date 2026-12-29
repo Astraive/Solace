@@ -1,5 +1,11 @@
 # Toolchain and target inventory
 
+The original S0 candidate rows and dated tool availability observations
+below are historical design evidence. For current runnable pinned local
+contributor lanes and their observed scope, see [Build from source](build-from-source.md)
+and the [locked verification matrix](../release/build-matrix.md). These scoped
+setup results do not declare released platform support.
+
 **Status: provisional design for [FND-002](https://github.com/Astraive/Solace/issues/45).**
 This is a version-capture and qualification policy, not a supported-platform
 or minimum-version declaration. Review after the prerequisite

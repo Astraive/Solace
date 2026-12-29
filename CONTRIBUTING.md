@@ -7,6 +7,9 @@ Follow the [project management guide](docs/project/management/README.md)
 for dependencies and verification, and the [naming conventions](docs/standards/naming-conventions.md)
 for paths and identifiers.
 
+For a clean local setup and exact pinned build/check commands, follow
+[Build from source](docs/guides/build-from-source.md).
+
 ## Changes and review
 
 1. Work on a topic branch and open a focused pull request against `main`.

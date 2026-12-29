@@ -1,0 +1,492 @@
+{
+  "actualToolProvision": {
+    "archiveInput": "explicit approved immutable tool archive cache, every archive rehashed and installed anew; each dependency lane starts empty",
+    "archives": 8,
+    "bytes": 4586,
+    "installedBinaries": 9,
+    "scope": "browser",
+    "sha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464",
+    "status": "Pass",
+    "targetStdFileCount": 54,
+    "targetStdTreeSha256": "0edfd5017b06d8257cde913ee7f4a9040d4df2c66d22587e620819dfd593ac13"
+  },
+  "browserArtifact": {
+    "actualDrift": {
+      "artifactPaths": [],
+      "exitCode": 101,
+      "lockUnchanged": true
+    },
+    "artifactRoles": [
+      {
+        "bytes": 319033,
+        "kind": "wasm-module",
+        "sha256": "d694038deb8ab24c2c9833de715c5ea5bcbbc16381d5b24f327ab30493532a6f"
+      },
+      {
+        "bytes": 27748,
+        "kind": "generated-glue",
+        "sha256": "f4a3dd7b01e11d6ea1f638cb49457006beec00474d4dddcc847b5112f0e2efb8"
+      },
+      {
+        "bytes": 7419,
+        "kind": "generated-js-types",
+        "sha256": "34caff9a05f500f1281440d0114efd8fa426e1a672043f739f83444232a469cb"
+      },
+      {
+        "bytes": 4309,
+        "kind": "generated-wasm-types",
+        "sha256": "e54b93389951187513eb9e28d00705b579104dd7440b03db249769f5e9c19503"
+      },
+      {
+        "bytes": 24613,
+        "kind": "js-wrapper",
+        "sha256": "5578c5bcd187c8429a4695d0c4b38f0a80f488a2ef36e8ef8ae7ff3ed89d0676"
+      },
+      {
+        "bytes": 2917,
+        "kind": "js-wrapper-types",
+        "sha256": "808e698ba830bf2bfb9525d57c01a5be6fa4770b6ae72b84656057ce1269b2f1"
+      },
+      {
+        "bytes": 4089,
+        "kind": "artifact-manifest",
+        "sha256": "6a4b448ad0cbee35a90425249116eabcad1380c3552c3d3f5cba6d82de7d8b08"
+      },
+      {
+        "bytes": 352311,
+        "kind": "raw-rust-wasm",
+        "sha256": "674e6ec87fc69536fa9809c7accb6ec31e1004ad54093d5b965f1beadaae5006"
+      }
+    ],
+    "browserRuntimeStatus": "Not run in this artifact lane",
+    "bytes": 12211,
+    "coldSeed": true,
+    "lockedArchives": 12,
+    "manifestSha256": "6a4b448ad0cbee35a90425249116eabcad1380c3552c3d3f5cba6d82de7d8b08",
+    "pairSha256": "c1d104b33402e3c76b986681baac2e58f5666a51bbd7fcb556acca2161f8afdd",
+    "producerReceiptSha256": "21a0fe7ac7cb4881bdd81c186ea33df38407e90af785880481df158191674869",
+    "profile": "wasm003-bootstrap-v1 ABI1",
+    "scopedReceiptSha256": "3cf4005020ab036698d7dd6018a60a7227016e66fe8d80cb6cf3af74c50b7274",
+    "sha256": "6c331b9351c44409c986a75db27457d68418efbd292f7eaaf6bdb4e9abb7d6be",
+    "status": "Pass"
+  },
+  "bun": {
+    "actualDrift": {
+      "artifactPaths": [],
+      "exitCode": 1,
+      "lockUnchanged": true
+    },
+    "actualTestObservations": {
+      "bun-bootstrap": {
+        "failed": 0,
+        "passed": 15
+      },
+      "bun-editor-receipt-tests": {
+        "failed": 0,
+        "passed": 16
+      },
+      "bun-testkit-tests": {
+        "failed": 0,
+        "passed": 57
+      }
+    },
+    "bytes": 4727,
+    "coldSeed": true,
+    "normalizedCopiedCache": {
+      "entries": 1591,
+      "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+      "scope": "exact copied local cache identity; not independent registry-package qualification"
+    },
+    "originalSourceAndLocksUnchanged": true,
+    "scopedReceiptSha256": "2610ce5d72592b5a6e43b097b1b0b07916141a6f02fe7fe7294e6374a9ed37e0",
+    "sha256": "b8020402b1b06ef6fe709e76c02b8cd34694297ae0ebf2365f0b5b030a5fa4c8",
+    "status": "Pass"
+  },
+  "correctedGuideSource": {
+    "documentationOnlyDelta": true,
+    "guideSha256": "980644cd6e13ce4f1c3891e93907e8909f431babca413d25cd7f2e05d69cd9a3",
+    "revision": "bb3ee1130cd7ffb6e8e530d2f9d50fbbc1397bfc",
+    "scope": "exact corrected clean-shell missing-generator example separately replayed; other selected lane/runtime receipts remain measured at the earlier source",
+    "tree": "0b9f5bf80e5c68c80f33deb5f1054c7d19412696"
+  },
+  "host": {
+    "architecture": "x86_64",
+    "compiler": {
+      "resolvedVersion": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "distribution": "debian",
+    "distributionVersion": "13",
+    "git": "git version 2.47.3",
+    "kernel": "6.18.64",
+    "linker": {
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version": "GNU ld (GNU Binutils for Debian) 2.44"
+    },
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "measuredSource": {
+    "acceptedParent": "805995be626271ae478bb86fff477ff87a0b2ffc",
+    "cleanBeforeAndAfter": true,
+    "guideSha256": "c237b66f4feb90989b6d2285bbc62782cb804ede8449a055820a02ece326eceb",
+    "localGitConfigUnchanged": true,
+    "revision": "ac58e57f19ed9b735f78b79a51515c49cd1eb4ce",
+    "rootFileSha256": {
+      "Cargo.lock": "1d5f2e2085b80934b73644ab35c3276e03050cbb9bda36b44957271a35dfa375",
+      "Cargo.toml": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+      "bun.lock": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+      "package.json": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+      "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+    },
+    "tree": "489872b110202c2d24b5002e5ee841cc48f85b16"
+  },
+  "missingGenerator": {
+    "cleanCorrectedGuideSource": {
+      "artifacts": 0,
+      "builderStarted": false,
+      "bytes": 1775,
+      "exitCode": 4,
+      "reason": "browser-toolchain-or-generator-prerequisite",
+      "sha256": "7a3f40bab2cc32951379fc762cfe7a4203a728ef0e90ed95790035a4bf73f175",
+      "sourceAndLocksUnchanged": true,
+      "sourceRevision": "bb3ee1130cd7ffb6e8e530d2f9d50fbbc1397bfc",
+      "status": "Not run",
+      "steps": 0
+    },
+    "cleanMeasuredSource": {
+      "artifacts": 0,
+      "builderStarted": false,
+      "bytes": 1775,
+      "exitCode": 4,
+      "reason": "browser-toolchain-or-generator-prerequisite",
+      "sha256": "e0bd9d2cfbfe2b1f9011460a7ac9ec07b989baa7c94a7c90beca03c40cd730ef",
+      "sourceAndLocksUnchanged": true,
+      "sourceRevision": "ac58e57f19ed9b735f78b79a51515c49cd1eb4ce",
+      "status": "Not run",
+      "steps": 0
+    },
+    "inheritedShell": {
+      "bytes": 372,
+      "exitCode": 2,
+      "overrideNames": [
+        "GIT_PAGER"
+      ],
+      "reason": "ambient-overrides",
+      "rows": 0,
+      "scope": "not a missing-generator result",
+      "sha256": "bf255ce3fe6a254a4d341ff8708e28f55ebd0963b6363e7ddf02e9fa80b1fef4",
+      "sourceRevision": null,
+      "status": "Fail"
+    }
+  },
+  "nativeFocus": {
+    "actualSteps": [
+      {
+        "exitCode": 0,
+        "id": "rustc-identity",
+        "logBytes": 198,
+        "logSha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770"
+      },
+      {
+        "exitCode": 0,
+        "id": "cargo-identity",
+        "logBytes": 338,
+        "logSha256": "f7bbfc8a642a26789d8793c37fd0187d0812e25d0d1216cc9d18c4a077ddc717"
+      },
+      {
+        "exitCode": 0,
+        "id": "cc-identity",
+        "logBytes": 231,
+        "logSha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc"
+      },
+      {
+        "exitCode": 0,
+        "id": "python-identity",
+        "logBytes": 14,
+        "logSha256": "01870de7caca112afeefd77b3c3b4c5e263cf5539a33af3f3411100727fad7d3"
+      },
+      {
+        "exitCode": 0,
+        "id": "cold-fetch",
+        "logBytes": 472,
+        "logSha256": "0f6c171a7d1b1022caed3a34a4ea2edf9c45de9d9bfe9463308338c01129324e"
+      },
+      {
+        "exitCode": 0,
+        "id": "native-build",
+        "logBytes": 434,
+        "logSha256": "6a814a9872ea8ac966afecba274709f94a97fd5c94f5766e366e9c908b8be2f1"
+      },
+      {
+        "exitCode": 0,
+        "id": "fmt",
+        "logBytes": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exitCode": 0,
+        "id": "clippy",
+        "logBytes": 434,
+        "logSha256": "d5510d6081c75375beda1c92273d8a514b82e0f1e46f1dbe6ae89f55a56ce897"
+      },
+      {
+        "actualTests": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 3,
+          "suites": 1
+        },
+        "exitCode": 0,
+        "id": "debug-build_and_load",
+        "logBytes": 706,
+        "logSha256": "05d60a91d8ff0a1ab9f2a744cf0922628a364153c41c9e13b1ddf572fd106014"
+      },
+      {
+        "actualTests": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 3,
+          "suites": 1
+        },
+        "exitCode": 0,
+        "id": "debug-handles",
+        "logBytes": 737,
+        "logSha256": "fddb0ffd17f0d1d13d3e2ed04fa37555691f426c5489cdb7530ab8c8a9df73da"
+      },
+      {
+        "actualTests": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 7,
+          "suites": 1
+        },
+        "exitCode": 0,
+        "id": "debug-opaque_extensions",
+        "logBytes": 1087,
+        "logSha256": "0db971b04099922400653caa831da2f3931aa2f7c49c63cc3183a9cdc2b749d8"
+      },
+      {
+        "exitCode": 0,
+        "id": "metadata",
+        "logBytes": 13739,
+        "logSha256": "75f8e768b3467fbe6f0d93c7b8d022c3b92eaeca57e1828c44cb8b63e4058ac9"
+      },
+      {
+        "exitCode": 0,
+        "id": "graph",
+        "logBytes": 2485,
+        "logSha256": "4625b337b1a6076b128bba73b6d55d2e81f71e7c7129e7e86dac0e9dd79cd510"
+      },
+      {
+        "exitCode": 0,
+        "id": "drift-clone",
+        "logBytes": 590,
+        "logSha256": "ad31ec1f30604001c4e2d83be21964d7ac79355e9a097a40919f98f8979b213e"
+      },
+      {
+        "exitCode": 0,
+        "id": "drift-checkout",
+        "logBytes": 96,
+        "logSha256": "cba9750bb9c05a161e709473ce4d9c492d58e0c1a7f2c274076c1c7b8abca9b7"
+      },
+      {
+        "exitCode": 0,
+        "id": "drift-no-remote",
+        "logBytes": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exitCode": 101,
+        "id": "actual-locked-drift",
+        "logBytes": 289,
+        "logSha256": "b5860de678b18aca06987cbe88c03ce21b385abaf0354ec9af71c8d561313730"
+      }
+    ],
+    "actualToolVersions": {
+      "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "python": "Python 3.13.5",
+      "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)"
+    },
+    "builtLibraries": [
+      {
+        "bytes": 6769450,
+        "path": "native-focus-target/debug/libsolace_codec.rlib",
+        "sha256": "c5836c374e58fcb108ed0feccb5bb14e663908fcac67a8cc0fbd62a35f3904fe"
+      },
+      {
+        "bytes": 19804858,
+        "path": "native-focus-target/debug/libsolace_core.rlib",
+        "sha256": "10343f369b02d8ba1d116204a7d0a1517efa6dbb1b52b468723c4ebe8350d337"
+      },
+      {
+        "bytes": 1380076,
+        "path": "native-focus-target/debug/libsolace_wasm.rlib",
+        "sha256": "7f8a3868b7beabca2a9b40ef32e23b8f431deed07564709bb76a0d1fd67fbe99"
+      },
+      {
+        "bytes": 13508696,
+        "path": "native-focus-target/debug/libsolace_wasm.so",
+        "sha256": "f73d77e740aa11354e936f3df3b35104d7151d2de246dbc19c42a6254cd34904"
+      }
+    ],
+    "bytes": 9640,
+    "coldSeed": true,
+    "drift": {
+      "actualRefusal": true,
+      "changedPath": "crates/solace-core/Cargo.toml",
+      "exitCode": 101,
+      "lockUnchanged": true,
+      "logSha256": "b5860de678b18aca06987cbe88c03ce21b385abaf0354ec9af71c8d561313730",
+      "noArtifactTarget": true
+    },
+    "fullNativeDebugTestsStatus": "Not run",
+    "fullNativeReleaseTestsStatus": "Not run",
+    "lockedArchives": 12,
+    "scope": "focused native contributor setup and actual lock refusal only",
+    "sha256": "2d70a6b861decdd1e774c696314b770387962e31dbda6ffbabdf20da375dc887",
+    "status": "Pass",
+    "workspaceMembers": [
+      "solace-core",
+      "solace-codec",
+      "solace-wasm"
+    ]
+  },
+  "notQualified": {
+    "fullBridgeDispatchSnapshot": "Not run",
+    "fullNativeBrowserParity": "Not run",
+    "hostedCI": "Fail on the separately observed PR/main hosted runs; no hosted qualification",
+    "independentFullNativeDebug": "Not run",
+    "independentFullNativeRelease": "Not run",
+    "productReleaseDeploymentDevices": "Not run"
+  },
+  "observedDate": "2026-12-29",
+  "observedHostedCI": {
+    "checkoutAndHostUtilities": "Pass in both observed runs",
+    "failedStep": "Fresh exact toolchain and cold locked verification",
+    "followUp": "https://github.com/Astraive/Solace/pull/902#issuecomment-8173200118",
+    "observedDate": "2026-12-29",
+    "qualification": "No hosted lane artifact or CI qualification; actual cause not established by this local replay.",
+    "runs": [
+      {
+        "event": "pull_request",
+        "jobs": {
+          "browser locked verification": "Fail",
+          "bun locked verification": "Fail",
+          "native locked verification": "Fail"
+        },
+        "runId": 52442168721,
+        "url": "https://github.com/Astraive/Solace/actions/runs/52442168721"
+      },
+      {
+        "event": "push",
+        "jobs": {
+          "browser locked verification": "Fail",
+          "bun locked verification": "Fail",
+          "native locked verification": "Fail"
+        },
+        "runId": 52442211653,
+        "url": "https://github.com/Astraive/Solace/actions/runs/52442211653"
+      }
+    ],
+    "scope": "separate actual hosted verification attempts, not part of the local DOC-002 replay",
+    "status": "Fail"
+  },
+  "optionalActualBootstrapRuntime": {
+    "actualBrowserBinarySha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+    "actualBrowserVersion": "156.0.8078.159",
+    "allRequestsLocal": true,
+    "bytes": 15136,
+    "cases": [
+      "positive",
+      "missing-module",
+      "wrong-module",
+      "wrong-glue",
+      "wrong-wrapper",
+      "invalid-manifest",
+      "full-host-required",
+      "mutable-expected-record",
+      "shared-spoof",
+      "intrinsic-getter-read",
+      "open-negative-recovery"
+    ],
+    "expectedMissingResourceConsoleOnly": true,
+    "harnessVersion": "1.62.0",
+    "manifestSha256": "6a4b448ad0cbee35a90425249116eabcad1380c3552c3d3f5cba6d82de7d8b08",
+    "pageErrors": 0,
+    "pairSha256": "c1d104b33402e3c76b986681baac2e58f5666a51bbd7fcb556acca2161f8afdd",
+    "sandboxVerified": true,
+    "scope": "narrow known-portable ABI1 open/read/cleanup and refusal cases only",
+    "sha256": "038126fb47ee2d30eb4d52384e4c13c756b071dab6831a533d1b5e1f78acf9de",
+    "sourceRevision": "ac58e57f19ed9b735f78b79a51515c49cd1eb4ce",
+    "status": "Pass"
+  },
+  "schema": "solace.doc002-clean-setup-replay.v1",
+  "scope": "actual independent contributor clean setup, selected verification commands and refusal controls only, no release qualification",
+  "separateChecks": {
+    "hooks": {
+      "actualTests": 19,
+      "log": {
+        "bytes": 2667,
+        "sha256": "65420609a615302565ef92f0b70004bab86a9ad49ac34ae3b3c9e86aa270c9f2"
+      },
+      "status": "Pass"
+    },
+    "rightBunCorrection": {
+      "binarySha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63",
+      "exitCode": 0,
+      "log": {
+        "bytes": 138,
+        "sha256": "e78254f683d6f7819b5e541199959f1b0d70dfee61777646280a5178103ffaa7"
+      },
+      "revision": "1.5.0+9749a871a",
+      "sourceAndLocksUnchanged": true,
+      "status": "Pass"
+    },
+    "syntheticReceiptAdmissionCalibration": {
+      "actualTests": 5,
+      "log": {
+        "bytes": 103,
+        "sha256": "1c33b988a8b3d102ea731b198deb5d78db3c5a556f573fc1367d85ba03897b12"
+      },
+      "scope": "not product runtime",
+      "status": "Pass"
+    },
+    "wrongBun": {
+      "diagnostic": "Bun pin mismatch: use the exact version declared in packageManager.",
+      "exitCode": 1,
+      "log": {
+        "bytes": 68,
+        "sha256": "5fd993a476928a23de74a0425c31386082d5430f8ab59d0dfb9a67512eb5647f"
+      },
+      "sourceAndLocksUnchanged": true,
+      "status": "Expected refusal",
+      "tool": {
+        "archiveSha256": "94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
+        "binarySha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+        "release": "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5",
+        "revision": "1.4.5+a7733435c",
+        "signatureStatusSha256": "b15383fca992e9b68b0453d21ca12050f3847c0559fafa83015ad29ace9273ca",
+        "signatureVerified": true,
+        "signedManifestSha256": "2091113b267a5a7d5c9859820e91425d37418855f65886d25a785dea27774976",
+        "signerFingerprint": "F3DCC08A8572C0749B3E18888EAB4D40A7B22B59",
+        "verificationScope": "previous exact signed release manifest verification; current archived and executable bytes rehashed, no wrong-version install",
+        "verifiedManifestSha256": "053d98f007e34b1697ef5feacf5ae49c6467bbfbcc9301024a5135c814a411ab",
+        "version": "1.4.5"
+      }
+    }
+  },
+  "separatelyAttributedREL002": {
+    "fullDebugTests": "Not run",
+    "fullOptimizedTests": 311,
+    "manifestSha256": "b4b0b7704ef9b191c28fb90c037eef100ee709ac46c35a9ca7548b0295ca7c64",
+    "record": "docs/release/evidence/rel-002/README.md",
+    "scope": "separate accepted owner native evidence; not executed as part of this independent DOC-002 focus",
+    "sourceRevision": "43db7e7a845b3ce408515d31815e955e71eb5d03",
+    "sourceTree": "8a21af7410773ac68942d36c78edf96e93b63a54",
+    "suites": 44
+  },
+  "status": "Pass"
+}
