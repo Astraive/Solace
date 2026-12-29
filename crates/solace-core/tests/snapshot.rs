@@ -5,15 +5,17 @@ use solace_core::{
     Revision,
     block_deletion::DeletionTarget,
     block_moves::MoveTarget,
-    block_schema::{CORE_VALIDATION_PROFILE, SchemaBlockInput, SchemaDefinition, SchemaRegistry},
+    block_schema::{
+        CORE_VALIDATION_PROFILE, PropertyValue, SchemaBlockInput, SchemaDefinition, SchemaRegistry,
+    },
     block_store::Parent,
     change_sets::{ChangeContinuityError, ChangeRecord, ChangeSetUnavailable},
-    model::{BlockId, BlockProperties, BlockType, DocumentId},
-    rich_text::RichText,
+    model::{BlockId, BlockProperties, BlockType, DocumentId, HeadingLevel},
+    rich_text::{Mark, MarkSpan, RichText},
     snapshot::RevisionedSnapshot,
     transactions::{
-        CommittedTransition, Operation, TransactionBatch, TransactionContext, TransactionOutcome,
-        TransactionSession,
+        CommittedTransition, Operation, TransactionBatch, TransactionContext, TransactionError,
+        TransactionOutcome, TransactionSession,
     },
 };
 use std::{collections::BTreeMap, sync::Arc};
@@ -461,5 +463,244 @@ fn actual_doc_d_recovers_missed_revision_then_applies_next_current_delta() {
     assert_eq!(
         r14.view().model().lookup(&id("B")).unwrap().text(),
         Some("note")
+    );
+}
+
+#[test]
+fn failed_late_quota_never_exposes_staged_view_or_changes_history() {
+    let mut s = doc_d();
+    let base = s.revisioned_snapshot();
+    changed(&mut s, vec![replace("A", 3, 3, "!")]);
+    changed(
+        &mut s,
+        vec![
+            move_to("B", "H", 0),
+            Operation::Delete {
+                target: DeletionTarget::Block(id("C")),
+            },
+        ],
+    );
+    let before = s.revisioned_snapshot();
+    let state = Projection::capture(&before);
+    let history = s.history_summary();
+    let undo = s.undo_top();
+    let redo = s.redo_top();
+    let history_entries = s.history_handoffs().entries().clone();
+    let outbound_entries = s.outbound_handoffs().entries().clone();
+    let history_charge = s.history_handoffs().byte_charge();
+    let outbound_charge = s.outbound_handoffs().byte_charge();
+    let barrier = s.history_handoffs().barrier();
+    let evicted = s.history_handoffs().evicted_through();
+    let gap = s.outbound_handoffs().gap();
+    let payload = "x".repeat(1_048_573);
+    let result = s.apply(TransactionBatch {
+        context: s.context(),
+        operations: vec![move_to("B", "G", 0), replace("A", 4, 4, &payload)],
+    });
+    let Err(TransactionError::Rejected(error)) = result else {
+        panic!("expected late typed quota rejection");
+    };
+    assert_eq!(error.class(), "quota-rejected");
+    assert_eq!(error.reason(), "limit-exceeded");
+    assert_eq!(error.operation_index(), Some(1));
+    assert_eq!(error.limit(), Some(("block-text-bytes", 1_048_576)));
+    let after = s.revisioned_snapshot();
+    assert_eq!(after.revision(), revision(14));
+    assert!(before.context().same_lineage(after.context()));
+    assert!(Arc::ptr_eq(before.view(), after.view()));
+    assert_eq!(Projection::capture(&after), state);
+    assert_eq!(s.history_summary(), history);
+    assert_eq!(s.undo_top(), undo);
+    assert_eq!(s.redo_top(), redo);
+    assert_eq!(s.history_handoffs().byte_charge(), history_charge);
+    assert_eq!(s.outbound_handoffs().byte_charge(), outbound_charge);
+    assert_eq!(s.history_handoffs().barrier(), barrier);
+    assert_eq!(s.history_handoffs().evicted_through(), evicted);
+    assert_eq!(s.outbound_handoffs().gap(), gap);
+    assert_eq!(s.history_handoffs().entries().len(), history_entries.len());
+    assert_eq!(
+        s.outbound_handoffs().entries().len(),
+        outbound_entries.len()
+    );
+    assert!(
+        s.history_handoffs()
+            .entries()
+            .iter()
+            .zip(&history_entries)
+            .all(|(a, b)| Arc::ptr_eq(a, b))
+    );
+    assert!(
+        s.outbound_handoffs()
+            .entries()
+            .iter()
+            .zip(&outbound_entries)
+            .all(|(a, b)| Arc::ptr_eq(a, b))
+    );
+    assert!(s.is_retired_id(&id("C")));
+    trace_fixture("rejected14", 14, &base, &after);
+}
+
+#[test]
+fn real_pending_gap_capture_preserves_intake_and_replays_direct_next_event() {
+    let mut s = session("gap", 0, &["P"], vec![para("P", "a")]);
+    let base = s.revisioned_snapshot();
+    let mut held = ReferenceConsumer::from_capture(&base);
+    for n in 0..101 {
+        changed(
+            &mut s,
+            vec![replace("P", 0, 1, if n % 2 == 0 { "b" } else { "a" })],
+        );
+    }
+    let gap = s.outbound_handoffs().gap().expect("real retention gap");
+    assert_eq!(gap.from_revision(), revision(0));
+    assert_eq!(gap.latest_revision(), revision(101));
+    assert!(s.outbound_handoffs().entries().is_empty());
+    let history = s.history_summary();
+    let undo = s.undo_top();
+    let redo = s.redo_top();
+    let entries = s.history_handoffs().entries().clone();
+    let charge = s.history_handoffs().byte_charge();
+    let capture = s.revisioned_snapshot();
+    assert_eq!(capture.revision(), revision(101));
+    assert_eq!(s.outbound_handoffs().gap(), Some(gap));
+    assert_eq!(s.history_summary(), history);
+    assert_eq!(s.undo_top(), undo);
+    assert_eq!(s.redo_top(), redo);
+    assert_eq!(s.history_handoffs().byte_charge(), charge);
+    assert_eq!(s.history_handoffs().entries().len(), entries.len());
+    assert!(
+        s.history_handoffs()
+            .entries()
+            .iter()
+            .zip(&entries)
+            .all(|(a, b)| Arc::ptr_eq(a, b))
+    );
+    held.adopt(&capture);
+    let next = changed(&mut s, vec![replace("P", 0, 1, "c")]);
+    held.observe(&next).unwrap();
+    assert_eq!(held.held.base_revision, revision(102));
+    assert_eq!(held.model, Projection::capture(&s.revisioned_snapshot()));
+    assert_eq!(
+        capture.view().model().lookup(&id("P")).unwrap().text(),
+        Some("b")
+    );
+    assert_eq!(
+        s.outbound_handoffs().gap().unwrap().latest_revision(),
+        revision(102)
+    );
+}
+
+#[test]
+fn captures_exact_typing_schema_lineage_and_deterministic_preorder() {
+    let rich = "e\u{301}👩‍💻";
+    let len = rich.len();
+    let heading = SchemaBlockInput {
+        id: id("H"),
+        block_type: "heading".into(),
+        properties: vec![("level".into(), PropertyValue::Integer(2))],
+        child_ids: vec![],
+        text: Some(
+            RichText::try_new(
+                rich.into(),
+                vec![
+                    MarkSpan::new(0, 3, Mark::Bold),
+                    MarkSpan::new(3, len, Mark::Emphasis),
+                ],
+            )
+            .unwrap(),
+        ),
+    };
+    let mut s = session(
+        "typed",
+        3,
+        &["root", "P"],
+        vec![para("P", "plain"), heading, group("root", &["H"])],
+    );
+    let initial = s.revisioned_snapshot();
+    assert_eq!(initial.context().document_id.as_str(), "typed");
+    assert_eq!(initial.context().base_revision, revision(3));
+    assert_eq!(
+        initial.context().schema_identity,
+        *initial.view().schema_identity()
+    );
+    assert_eq!(
+        initial.context().validation_profile,
+        initial.view().validation_profile()
+    );
+    assert!(Arc::ptr_eq(initial.view(), &s.snapshot()));
+    assert_eq!(initial.view().root_child_ids(), ids(&["root", "P"]));
+    assert_eq!(
+        initial
+            .view()
+            .blocks()
+            .iter()
+            .map(|block| block.id().as_str())
+            .collect::<Vec<_>>(),
+        ["root", "H", "P"]
+    );
+    let h = initial.view().model().lookup(&id("H")).unwrap();
+    assert_eq!(h.block_type(), BlockType::Heading);
+    assert_eq!(
+        h.properties(),
+        BlockProperties::Heading {
+            level: HeadingLevel::new(2).unwrap()
+        }
+    );
+    assert_eq!(h.text(), Some(rich));
+    assert_eq!(h.rich_text().unwrap().runs().len(), 2);
+    assert_eq!(h.rich_text().unwrap().runs()[0].start_byte(), 0);
+    assert_eq!(h.rich_text().unwrap().runs()[0].end_byte(), 3);
+    assert_eq!(h.rich_text().unwrap().runs()[1].start_byte(), 3);
+    assert_eq!(h.rich_text().unwrap().runs()[1].end_byte(), len);
+    assert_eq!(
+        h.rich_text().unwrap().runs()[0]
+            .marks()
+            .iter()
+            .collect::<Vec<_>>(),
+        [Mark::Bold]
+    );
+    assert_eq!(
+        h.rich_text().unwrap().runs()[1]
+            .marks()
+            .iter()
+            .collect::<Vec<_>>(),
+        [Mark::Emphasis]
+    );
+    assert_eq!(
+        initial.view().model().parent_of(&id("root")),
+        Ok(&Parent::Root)
+    );
+    assert_eq!(
+        initial.view().model().parent_of(&id("H")),
+        Ok(&Parent::Block(id("root")))
+    );
+    let foreign = TransactionSession::new(Arc::clone(initial.view())).revisioned_snapshot();
+    let delta = changed(&mut s, vec![replace("P", 5, 5, "!")]);
+    assert_eq!(
+        delta
+            .change_set()
+            .unwrap()
+            .check_continuity(initial.context()),
+        Ok(())
+    );
+    assert_eq!(
+        delta
+            .change_set()
+            .unwrap()
+            .check_continuity(foreign.context()),
+        Err(ChangeContinuityError::WrongScope)
+    );
+    assert_eq!(
+        initial.view().model().lookup(&id("P")).unwrap().text(),
+        Some("plain")
+    );
+    assert_eq!(
+        s.revisioned_snapshot()
+            .view()
+            .model()
+            .lookup(&id("P"))
+            .unwrap()
+            .text(),
+        Some("plain!")
     );
 }
