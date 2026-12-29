@@ -189,6 +189,28 @@ class ReceiptControls(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "native-test-observations-unavailable"):
             P.actual_test_observations(log)
 
+    def test_native_profile_plan_preserves_default_both_and_real_release_scope(self):
+        commands, outcomes = P.native_test_plan("/pinned/cargo", "both")
+        self.assertEqual([key for key, _ in commands], ["native-debug", "native-release"])
+        self.assertEqual(outcomes, {"debug":{"status":"Not run","reason":"not-started"},
+                                    "release":{"status":"Not run","reason":"not-started"}})
+        for label, argv in commands:
+            self.assertEqual(argv[:3], ["/pinned/cargo","test","--workspace"])
+            self.assertIn("--locked",argv)
+            self.assertIn("--offline",argv)
+            self.assertEqual("--release" in argv,label=="native-release")
+        commands, outcomes = P.native_test_plan("/pinned/cargo", "release")
+        self.assertEqual([key for key,_ in commands], ["native-release"])
+        self.assertIn("--release",commands[0][1])
+        self.assertEqual(outcomes["debug"], {"status":"Not run","reason":"not-selected"})
+        self.assertEqual(outcomes["release"], {"status":"Not run","reason":"not-started"})
+        commands, outcomes = P.native_test_plan("/pinned/cargo", "debug")
+        self.assertEqual([key for key,_ in commands], ["native-debug"])
+        self.assertNotIn("--release",commands[0][1])
+        self.assertEqual(outcomes["release"], {"status":"Not run","reason":"not-selected"})
+        with self.assertRaisesRegex(RuntimeError,"native-profile-selection"):
+            P.native_test_plan("/pinned/cargo", "pretend")
+
     def test_environment_overrides_names_only(self):
         names = P.ambient_names({"PATH": "normal", "RUSTC": "bad", "CARGO_TARGET_DIR": "bad",
                                   "CC": "bad", "LD_PRELOAD": "bad", "SOLACE_BOOTSTRAP_SOURCE_REVISION": "bad",
