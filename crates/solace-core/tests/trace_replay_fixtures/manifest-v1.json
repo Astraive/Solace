@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "fixture": {
+    "id": "native-mixed-engine-trace",
+    "revision": 1,
+    "class": "synthetic-trace",
+    "issue": "CORE-026",
+    "criterion": "deterministic-native-engine-trace",
+    "purpose": "native-engine-semantic-reference",
+    "targets": [
+      "rust-native-debug",
+      "rust-native-release"
+    ],
+    "inputs": [
+      {
+        "label": "inputs",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/inputs.rs",
+        "byteLength": 5824,
+        "sha256": "6dcf6add189d12b79513a2014b537a1107b14b8f416fd7baec61a3ea03c049bf"
+      },
+      {
+        "label": "oracle",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/mod.rs",
+        "byteLength": 9341,
+        "sha256": "fc0ee0dc35a6295608605751862c84530b79a48f89906948a9a3b7393dcc0941"
+      }
+    ],
+    "provenance": {
+      "kind": "original-synthetic",
+      "creator": "Solace CORE-026 authorized contributor",
+      "source": "Original independently authored commands and literal before/result/after checkpoints; no engine output recorded as expectation, no user content or external assets.",
+      "originRef": "https://github.com/Astraive/Solace/issues/107",
+      "permissionRef": "Authorized original Solace synthetic fixture and repository contribution; no external content or broader license claim.",
+      "permittedPurpose": "native-engine-semantic-reference",
+      "permittedTargets": [
+        "rust-native-debug",
+        "rust-native-release"
+      ],
+      "redistributionPermitted": true,
+      "generation": {
+        "method": "authored-literal",
+        "encoding": "utf-8",
+        "lineEndings": "LF"
+      },
+      "retention": "preserve-historical-revisions"
+    },
+    "expectation": {
+      "checkpoint": "21 ordered checkpoints: exact committed document/root/preorder/stable IDs/type/properties/children/text/sparse marks; context and selection endpoint roles/units/affinities; history depths, top group original revision and logical charge; result, typed error, actual ordinary compact records ordered and history replay explicit unavailable. NoChange/rejection/empty/selection-only leave current immutable view and metadata queues untouched. Seven actual specialized HistoryReplay results refuse ordinary compact access and use separately adopted exact CORE025 revisioned snapshot context and immutable view; compare the captured document against the same authored successor, preserve previous immutable captures, queues and history, verify subsequent ordinary continuity and stale/reapplied wrong-base refusal.",
+      "contrast": "Change expected P3 character or undo successor revision and refuse exactly the operation and first mismatched field; other exact refusal/record/selection/history contrasts; omit final checkpoint and refuse. Refuse altered expected recovered text at redo-format, and falsely succeeding unrecovered predecessor continuity at divergent-property.",
+      "limitation": "Native Rust only. ASCII selection fixture is not a broader Unicode, browser/WASM, DOM, actual device, network, timing or performance qualification."
+    }
+  }
+}
