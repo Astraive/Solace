@@ -2,11 +2,21 @@
 // wasm-bridge-v1 dispatch/snapshot ABI. Generated key classes stay private.
 declare const liveHandleBrand: unique symbol;
 export interface DocumentHandle {readonly [liveHandleBrand]:never}
-export interface HandleDiagnostic {
-  readonly code:string;
-  readonly class?:string; readonly reason?:string; readonly profile?:string;
-  readonly limit?:{readonly id:string;readonly maximum:number};
-}
+export type HandleLocalCode =
+  | "unsupported-bootstrap-family" | "expected-record-shape" | "expected-record-mismatch"
+  | "manifest-shape" | "manifest-scope-or-version" | "manifest-integrity-mismatch"
+  | "metadata-limit" | "metadata-shape" | "metadata-number" | "metadata-token" | "malformed-metadata"
+  | "build-input-shape" | "source-revision" | "lock-identity" | "toolchain-or-target-mismatch"
+  | "build-flags" | "build-pair-mismatch" | "artifact-inventory" | "artifact-shape" | "artifact-path-or-kind"
+  | "artifact-extent-or-digest" | "artifact-aggregate-limit" | "resource-location"
+  | "artifact-missing" | "artifact-mismatch" | "module-metadata-mismatch" | "initialization-failed"
+  | "invalid-transfer" | "transfer-limit" | "portable-rejected" | "inspection-only"
+  | "internal-bootstrap" | "invalid-identity" | "missing-block" | "invalid-index"
+  | "wrong-kind" | "bootstrap-not-configured" | "handle-generation-exhausted" | "handle-registry-fault";
+export type HandleDiagnostic =
+  | {readonly code:"invalid-handle";readonly class:"invalid-target";readonly reason:"invalid-handle";readonly profile:"wasm-bridge-v1"}
+  | {readonly code:"live-handle-limit";readonly class:"quota-rejected";readonly reason:"limit-exceeded";readonly profile:"wasm-bridge-v1";readonly limit:{readonly id:"bridge-live-handles";readonly maximum:16}}
+  | {readonly code:HandleLocalCode;readonly class?:string;readonly reason?:string;readonly profile?:string;readonly limit?:{readonly id:string;readonly maximum:number}};
 export type HandleRefused={readonly kind:"refused";readonly diagnostic:HandleDiagnostic};
 export type HandleRead<T>={readonly kind:"ok";readonly value:T}|HandleRefused;
 export type HandleClosed={readonly kind:"closed"}|HandleRefused;

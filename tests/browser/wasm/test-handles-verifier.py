@@ -2,6 +2,9 @@
 import importlib.util,hashlib
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit("optimized-python-refused")
+
 root=Path(__file__).resolve().parents[3]
 spec=importlib.util.spec_from_file_location("v",root/"scripts/verify-wasm-bootstrap-artifacts.py")
 v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)

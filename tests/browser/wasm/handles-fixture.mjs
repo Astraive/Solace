@@ -77,7 +77,9 @@ window.runHandlesCase=async({mode,approved,inputs,inspectionBase64})=>{
   if(mode==="capacity-failed-open"){
     const b=await init(),keys=[];
     const survivor=opened(b.openKnownPortable(source(A)),"seed-a");
-    const failed=b.openKnownPortable(source(BAD));refused(failed,"portable-rejected","failed-open");count(b,1);read(b,survivor,"ink");closed(b.close(survivor),"close-seed");
+    const failed=b.openKnownPortable(source(BAD));refused(failed,"portable-rejected","failed-open");
+    equal(failed.diagnostic,{code:"portable-rejected",class:"invalid-target",reason:"missing-block",profile:"core-validation-v1"},"failed-open-diagnostic");
+    count(b,1);read(b,survivor,"ink");closed(b.close(survivor),"close-seed");count(b,0);
     for(let i=0;i<16;i++){const n=String(i).padStart(2,"0");keys.push(opened(b.openKnownPortable(source("capacity-"+n+".json")),"open-slot"));}
     count(b,16);const slotReads=[];for(let i=0;i<16;i++)slotReads.push(read(b,keys[i],"slot-"+String(i).padStart(2,"0")));
     const full=cap(b.openKnownPortable(source(C)),"full-valid");cap(b.openKnownPortable(new Uint8Array(1048577)),"full-before-transfer");
