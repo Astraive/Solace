@@ -1,0 +1,150 @@
+{
+  "fixtureId": "wasm008-normal-diagnostics-original",
+  "fixtureRevision": 1,
+  "origin": "Original Solace contribution on behalf of NeerajCodz. Seven exact prior original synthetic dispatch/compact literals reused; one known A envelope changed only at the single formatVersion value (1 to 2). Empty ordinary command is the explicit zero-byte case. No user, workspace, external source, or third-party asset data.",
+  "creator": "NeerajCodz-authorized Solace WASM-008 #134 contributor; exact prior original literal source and independent QA review retained.",
+  "permission": "Owner-authorized repository contribution for https://github.com/Astraive/Solace/issues/134, limited to exact original synthetic native and verified ABI4 ordinary diagnostic cases and separate local pure calibration. No external or blanket license claim.",
+  "reviewDisposition": "Independent QA original synthetic scoped admission desk review 2026-12-29; exact current source/procedure/actual receipt and independent final admission recheck before acceptance. No wider target/runtime qualification.",
+  "allowedTargets": [
+    "Locked Rust native typed diagnostic tests",
+    "Verified emitted wasm006-compact-patches-v1 ABI4 actual sandboxed browser ordinary diagnostic cases",
+    "Separate local pure tracked-wrapper normalizer calibration (Bun and sandboxed browser; not product runtime)"
+  ],
+  "fixtureClass": "original synthetic semantic and typed reference input; no private or third-party assets",
+  "retention": "Retain exact small original bytes, source/procedure pins and actual scoped outcome/receipt digests. Recheck admission on any bytes, source, procedure, ownership, target or usage change; no raw arbitrary exception or browser stack capture.",
+  "scope": "Actual ordinary open/dispatch/read/close/loader diagnostic distinction only. No synthetic internal fault in product, no external runtime probe, no new public diagnostic export, no full bridge/snapshot/opaque/migration authority.",
+  "fixtures": [
+    {
+      "name": "a.json",
+      "path": "tests/fixtures/wasm/dispatch-v1/a.json",
+      "bytes": 785,
+      "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb",
+      "expectation": "original known A baseline"
+    },
+    {
+      "name": "b.json",
+      "path": "tests/fixtures/wasm/dispatch-v1/b.json",
+      "bytes": 686,
+      "sha256": "1aa7bc290951df0067bbf81f4506f026822a9dab844a56ed9b32ec44645c8f61",
+      "expectation": "original independent known B survivor"
+    },
+    {
+      "name": "after.json",
+      "path": "tests/fixtures/wasm/dispatch-v1/after.json",
+      "bytes": 785,
+      "sha256": "49e8e24368abb885c004c58410385b2769a65e18163d4ce7e0e4b746b1646ab4",
+      "expectation": "independent exact expected mixed model"
+    },
+    {
+      "name": "mixed-command.bin",
+      "path": "tests/fixtures/wasm/dispatch-v1/mixed-command.bin",
+      "bytes": 324,
+      "sha256": "b7aabfa15dd4ed75dd736acc294b1b351fb07ae37c4989e182b139761841de5a",
+      "expectation": "original actual accepted compact mixed request then stale repeat"
+    },
+    {
+      "name": "late-invalid-command.bin",
+      "path": "tests/fixtures/wasm/dispatch-v1/late-invalid-command.bin",
+      "bytes": 183,
+      "sha256": "20c6621830be4a21a8dd939efa69162b8f43d9beffaf916b3ee9588332799cba",
+      "expectation": "original late scalar rejection at actual operation 1"
+    },
+    {
+      "name": "over-count-command.bin",
+      "path": "tests/fixtures/wasm/dispatch-v1/over-count-command.bin",
+      "bytes": 123,
+      "sha256": "d73c40d4147f80b36edb3dc361613284d78cdd496d9be83dc39c8c3971c29faa",
+      "expectation": "original actual quota refusal batch-operations 1024"
+    },
+    {
+      "name": "no-change-command.bin",
+      "path": "tests/fixtures/wasm/dispatch-v1/no-change-command.bin",
+      "bytes": 123,
+      "sha256": "c1d4301beb6bd9ed897937fe1c30ea35af582aeb86e600baa75d2b9e62e0daeb",
+      "expectation": "original actual no-change at revision 1"
+    },
+    {
+      "name": "unsupported-format-v2.json",
+      "path": "tests/fixtures/wasm/diagnostics-v1/unsupported-format-v2.json",
+      "bytes": 785,
+      "sha256": "59a77a906dbef23f45f24666613631edd7228cedfc043f78c57b7acb0f9aae78",
+      "expectation": "original known A exact one-byte formatVersion 1 to 2 derivative, unsupported codec version; no new handle"
+    }
+  ],
+  "ordinaryEmptyCommand": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expectation": "actual ordinary malformed-data / invalid-field-shape; no revision change"
+  },
+  "acceptedSourcePins": [
+    {
+      "path": "docs/architecture/contracts/wasm-boundary.md",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 23051,
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-versioning.md",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 18741,
+      "sha256": "17ee53faae9dd51aae9f7153b0e9cb9615e9d3d6c1ed898cad34c2d14411c7df"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-dispatch.md",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 9847,
+      "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-patches.md",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 10211,
+      "sha256": "c99b642c895a822f12273d46dca45e54ce7ed467e41a1d75411a28d4fa6f846e"
+    },
+    {
+      "path": "crates/solace-core/src/public_errors.rs",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 27401,
+      "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+    },
+    {
+      "path": "tests/fixtures/wasm/dispatch-v1/provenance.json",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 8058,
+      "sha256": "2fd0c7fde1af5832b94d5415bf2d8c3d132efd5ac35fd8507c6a2d10fa648514"
+    },
+    {
+      "path": "tests/fixtures/wasm/compact-v1/provenance.json",
+      "base": "3294b8372e1436971d2d1b960e9968589563e7af",
+      "bytes": 18118,
+      "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "tests/browser/wasm/bridge-errors-fixture.mjs",
+      "bytes": 10013,
+      "sha256": "d2694dd03870d527d432270a7bc14e716ce2815d867516da335c0cbc052ac506"
+    },
+    {
+      "path": "tests/browser/wasm/run-bridge-errors-browser.py",
+      "bytes": 12268,
+      "sha256": "ffec0b5e4e43d3f96c0a856d916d4d078505f3b07a58e3feb34fe47447eebc7e"
+    },
+    {
+      "path": "tests/browser/wasm/bridge-errors.test.ts",
+      "bytes": 4107,
+      "sha256": "0b1765b7e0db91340e686296ccf924c34313af65fcf651837228c815d1084b7b"
+    },
+    {
+      "path": "tests/browser/wasm/bridge-error-normalizer.test.ts",
+      "bytes": 14195,
+      "sha256": "e5d77a423fc8cf0d34711aab7f4ae5b8a9abe65601ed1f8e6333b56d6d279d37"
+    },
+    {
+      "path": "tests/browser/wasm/run-bridge-errors-pure-browser.py",
+      "bytes": 6365,
+      "sha256": "7b0b5593ed654e6039b5f03d6c8265e0050269701b239efb917ca8c67926846f"
+    }
+  ]
+}
