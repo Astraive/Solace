@@ -28,6 +28,7 @@ struct Trace {
     affected_ids: usize,
     emitted_supplied_text_bytes: usize,
     emitted_adjustment_runs: usize,
+    recovery_snapshot_reads: usize,
 }
 thread_local! {
     static ACTIVE:RefCell<Option<Trace>>=const{RefCell::new(None)};
@@ -66,6 +67,9 @@ pub(crate) fn block_cloned(block: &Block) {
             copies.mark_runs += text.runs().len();
         }
     });
+}
+pub(crate) fn recovery_snapshot_read() {
+    observe(|trace| trace.recovery_snapshot_reads += 1);
 }
 pub(crate) fn stage_model_copied(actual_root_refs: usize) {
     observe(|trace| {
@@ -287,4 +291,71 @@ fn actual_qa006_matched_one_block_compact_payload_and_copy_witness() {
     assert_eq!(measured[0], measured[1]);
     assert_eq!((measured[0].0, measured[0].1, measured[0].2), (1, 7, 1));
     eprintln!("actual matched compact shape + retained logical charge: {measured:?}");
+}
+
+#[test]
+fn explicit_recovery_capture_is_distinct_from_ordinary_borrowed_delta_read() {
+    use crate::{
+        Revision,
+        block_schema::{
+            CORE_VALIDATION_PROFILE, SchemaBlockInput, SchemaDefinition, SchemaRegistry,
+        },
+        model::{BlockId, DocumentId},
+        rich_text::RichText,
+        transactions::{Operation, TransactionBatch, TransactionOutcome, TransactionSession},
+    };
+    let definition = SchemaDefinition::review_core();
+    let identity = definition.identity.clone();
+    let registry = SchemaRegistry::new(vec![definition]).unwrap();
+    let schema = registry.bind(&identity, CORE_VALIDATION_PROFILE).unwrap();
+    let id = BlockId::new("p").unwrap();
+    let initial = schema
+        .admit_document(
+            DocumentId::new("recovery-calibration").unwrap(),
+            Revision::initial(),
+            vec![id.clone()],
+            vec![SchemaBlockInput {
+                id: id.clone(),
+                block_type: "paragraph".into(),
+                properties: vec![],
+                child_ids: vec![],
+                text: Some(RichText::try_new("ink".into(), vec![]).unwrap()),
+            }],
+        )
+        .unwrap()
+        .snapshot();
+    let mut s = TransactionSession::new(initial);
+    let original = s.context();
+    let TransactionOutcome::Changed(event) = s
+        .apply(TransactionBatch {
+            context: original.clone(),
+            operations: vec![Operation::ReplaceText {
+                target: id,
+                start_byte: 3,
+                end_byte: 3,
+                text: "!".into(),
+            }],
+        })
+        .unwrap()
+    else {
+        panic!("expected accepted edit");
+    };
+    let (captured, explicit) = capture(|| s.revisioned_snapshot());
+    assert_eq!(captured.revision(), event.revision());
+    assert_eq!(explicit.recovery_snapshot_reads, 1);
+    let (records, ordinary) = capture(|| {
+        let delta = event.change_set().unwrap();
+        assert_eq!(delta.check_continuity(&original), Ok(()));
+        delta.records().count()
+    });
+    assert_eq!(records, 1);
+    assert_eq!(ordinary.recovery_snapshot_reads, 0);
+    for trace in [explicit, ordinary] {
+        assert_eq!(trace.stage_models, 0);
+        assert_eq!(trace.stage.records, 0);
+        assert_eq!(trace.emitter.records, 0);
+        assert_eq!(trace.history_capture.records, 0);
+        assert_eq!(trace.history_replay.records, 0);
+        assert_eq!(trace.other.records, 0);
+    }
 }

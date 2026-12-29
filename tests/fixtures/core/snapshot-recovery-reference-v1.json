@@ -1,0 +1,373 @@
+{
+  "fixtureId": "core-snapshot-recovery-reference",
+  "fixtureRevision": 1,
+  "provenance": "Original curated synthetic model from the accepted Solace CORE005 contract and a separately predeclared next ordinary edit. No private user data, third-party assets or external retrieval.",
+  "scope": "Original synthetic native CORE005 doc-d projection oracle for CORE025, independently declared. Lineage is a test-only label for an asserted opaque same-lineage capture. No wire format or target qualification.",
+  "sourceContract": {
+    "blob": "ad8763eac1d1dc6e8e418286861b292f0ac96141",
+    "commit": "1bab644a04c5051ade181d221b44cc17275f31f3",
+    "path": "docs/architecture/contracts/change-sets.md",
+    "sha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6"
+  },
+  "views": {
+    "accepted13": {
+      "projection": {
+        "document": "doc-d",
+        "lineage": "fixture-lineage-d",
+        "preorder": [
+          {
+            "children": [
+              "A",
+              "B"
+            ],
+            "id": "G",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "A",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "ink!",
+            "type": "paragraph"
+          },
+          {
+            "children": [],
+            "id": "B",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "note",
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              "C"
+            ],
+            "id": "H",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "C",
+            "marks": [],
+            "parent": {
+              "block": "H"
+            },
+            "properties": {},
+            "text": "other",
+            "type": "paragraph"
+          }
+        ],
+        "profile": "core-validation-v1",
+        "revision": 13,
+        "root_children": [
+          "G",
+          "H"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        }
+      },
+      "sha256": "77bca9696f637254c5fe3828d7873ce05f3e7a0697d4e567f57c1655f4372db3"
+    },
+    "authoritative14": {
+      "projection": {
+        "document": "doc-d",
+        "lineage": "fixture-lineage-d",
+        "preorder": [
+          {
+            "children": [
+              "A"
+            ],
+            "id": "G",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "A",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "ink!",
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              "B"
+            ],
+            "id": "H",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "B",
+            "marks": [],
+            "parent": {
+              "block": "H"
+            },
+            "properties": {},
+            "text": "note",
+            "type": "paragraph"
+          }
+        ],
+        "profile": "core-validation-v1",
+        "revision": 14,
+        "root_children": [
+          "G",
+          "H"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        }
+      },
+      "sha256": "9eeccae2db31cde63a18fdf1fcdabc3fd5f53dc7069bcec16e9d22604e7071e9"
+    },
+    "base12": {
+      "projection": {
+        "document": "doc-d",
+        "lineage": "fixture-lineage-d",
+        "preorder": [
+          {
+            "children": [
+              "A",
+              "B"
+            ],
+            "id": "G",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "A",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "ink",
+            "type": "paragraph"
+          },
+          {
+            "children": [],
+            "id": "B",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "note",
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              "C"
+            ],
+            "id": "H",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "C",
+            "marks": [],
+            "parent": {
+              "block": "H"
+            },
+            "properties": {},
+            "text": "other",
+            "type": "paragraph"
+          }
+        ],
+        "profile": "core-validation-v1",
+        "revision": 12,
+        "root_children": [
+          "G",
+          "H"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        }
+      },
+      "sha256": "c0aec8be49b91cb18756e86ce66de15d645668ab2ef1e09aa182e93348d7e8aa"
+    },
+    "next15": {
+      "projection": {
+        "document": "doc-d",
+        "lineage": "fixture-lineage-d",
+        "preorder": [
+          {
+            "children": [
+              "A"
+            ],
+            "id": "G",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "A",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "ink!",
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              "B"
+            ],
+            "id": "H",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "B",
+            "marks": [],
+            "parent": {
+              "block": "H"
+            },
+            "properties": {},
+            "text": "note?",
+            "type": "paragraph"
+          }
+        ],
+        "profile": "core-validation-v1",
+        "revision": 15,
+        "root_children": [
+          "G",
+          "H"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        }
+      },
+      "sha256": "8c27634aa838d6c74838ef57411e1d7985fdc9692ae61c356002136ffcc34287"
+    },
+    "rejected14": {
+      "projection": {
+        "document": "doc-d",
+        "lineage": "fixture-lineage-d",
+        "preorder": [
+          {
+            "children": [
+              "A"
+            ],
+            "id": "G",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "A",
+            "marks": [],
+            "parent": {
+              "block": "G"
+            },
+            "properties": {},
+            "text": "ink!",
+            "type": "paragraph"
+          },
+          {
+            "children": [
+              "B"
+            ],
+            "id": "H",
+            "marks": [],
+            "parent": {
+              "virtual_root": true
+            },
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          {
+            "children": [],
+            "id": "B",
+            "marks": [],
+            "parent": {
+              "block": "H"
+            },
+            "properties": {},
+            "text": "note",
+            "type": "paragraph"
+          }
+        ],
+        "profile": "core-validation-v1",
+        "revision": 14,
+        "root_children": [
+          "G",
+          "H"
+        ],
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1
+        }
+      },
+      "sha256": "9eeccae2db31cde63a18fdf1fcdabc3fd5f53dc7069bcec16e9d22604e7071e9"
+    }
+  }
+}
