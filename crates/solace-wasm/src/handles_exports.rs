@@ -99,6 +99,12 @@ fn dispatch_error(error: DispatchHandleError) -> JsValue {
     }
 }
 #[wasm_bindgen]
+pub fn solace_patches_build_metadata() -> String {
+    format!(
+        "wasm006-compact-patches-v1|4|wasm006-bounded-compact-patch-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,close-handle-v1,teardown-handles-v1"
+    )
+}
+#[wasm_bindgen]
 pub fn solace_dispatch_build_metadata() -> String {
     format!(
         "wasm005-revisioned-dispatch-v1|3|wasm005-bounded-dispatch-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-control-v1,close-handle-v1,teardown-handles-v1"
@@ -120,6 +126,7 @@ pub struct WasmHandleKey {
 pub struct WasmHandleRegistry {
     registry: HandleRegistry,
     dispatch_profile: bool,
+    compact_profile: bool,
 }
 
 #[wasm_bindgen]
@@ -133,6 +140,7 @@ pub fn solace_handles_registry() -> Result<WasmHandleRegistry, JsValue> {
     Ok(WasmHandleRegistry {
         registry: HandleRegistry::new(),
         dispatch_profile: false,
+        compact_profile: false,
     })
 }
 #[wasm_bindgen]
@@ -146,6 +154,21 @@ pub fn solace_dispatch_registry() -> Result<WasmHandleRegistry, JsValue> {
     Ok(WasmHandleRegistry {
         registry: HandleRegistry::new(),
         dispatch_profile: true,
+        compact_profile: false,
+    })
+}
+#[wasm_bindgen]
+pub fn solace_patches_registry() -> Result<WasmHandleRegistry, JsValue> {
+    if !configured_identity() || SCOPE != "wasm006-compact-patches-v1" {
+        return Err(JsValue::from_str("bootstrap-not-configured"));
+    }
+    if ISSUED.with(|issued| issued.replace(true)) {
+        return Err(JsValue::from_str("handle-registry-fault"));
+    }
+    Ok(WasmHandleRegistry {
+        registry: HandleRegistry::new(),
+        dispatch_profile: true,
+        compact_profile: true,
     })
 }
 
@@ -187,12 +210,26 @@ impl WasmHandleRegistry {
         lineage: &WasmHandleKey,
         source: &[u8],
     ) -> Result<Vec<u8>, JsValue> {
-        if !self.dispatch_profile {
+        if !self.dispatch_profile || self.compact_profile {
             return Err(JsValue::from_str("invalid-handle"));
         }
         self.registry
             .dispatch(&key.key, &lineage.key, source)
             .and_then(|receipt| receipt.into_control_bytes())
+            .map_err(dispatch_error)
+    }
+    pub fn dispatch_compact(
+        &mut self,
+        key: &WasmHandleKey,
+        lineage: &WasmHandleKey,
+        source: &[u8],
+    ) -> Result<Vec<u8>, JsValue> {
+        if !self.compact_profile {
+            return Err(JsValue::from_str("invalid-handle"));
+        }
+        self.registry
+            .dispatch(&key.key, &lineage.key, source)
+            .and_then(|receipt| receipt.into_compact_bytes())
             .map_err(dispatch_error)
     }
     pub fn check_handle(&self, key: &WasmHandleKey) -> Result<(), JsValue> {

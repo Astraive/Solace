@@ -22,12 +22,19 @@ def refused(case,reason):
     except v.Refusal as e:
         assert e.code==reason,e.code;return
     raise AssertionError("wrong scope accepted")
-old,new=[v.plan_for_scope(scope) for scope in v.SCOPES]
-m0,m1=manifest(old),manifest(new)
-assert v.approved_schema(old)!=v.approved_schema(new)
-assert m0["limits"]["bootstrapLiveSessions"]==1 and m1["limits"]["bridgeLiveHandles"]==16
-v.validate_manifest(m0);v.validate_manifest(m1,new)
-refused(lambda:v.validate_manifest(m1),"manifest-scope-or-version")
-refused(lambda:v.validate_manifest(m0,new),"manifest-scope-or-version")
+plans=[v.plan_for_scope(scope) for scope in v.SCOPES]
+assert len(plans)==4
+manifests=[manifest(plan) for plan in plans]
+assert len({v.approved_schema(plan) for plan in plans})==len(plans)
+assert manifests[0]["limits"]["bootstrapLiveSessions"]==1
+assert all(m["limits"]["bridgeLiveHandles"]==16 for m in manifests[1:])
+assert manifests[3]["limits"]["bridgeDeltaBytes"]==16_777_216
+count=0
+for i,plan in enumerate(plans):
+    v.validate_manifest(manifests[i],plan)
+    for j,other in enumerate(manifests):
+        if j!=i:
+            refused(lambda:v.validate_manifest(other,plan),"manifest-scope-or-version")
+            count+=1
 refused(lambda:v.plan_for_scope("full-abi"),"unsupported-bootstrap-family")
-print("PASS explicit native verifier profile shapes and three classified scope negatives; actual artifact/browser Not run")
+print(f"PASS four explicit native verifier profile shapes and {count+1} classified scope negatives; actual artifact/browser Not run")
