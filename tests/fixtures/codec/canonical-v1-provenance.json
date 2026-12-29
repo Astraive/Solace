@@ -1,0 +1,50 @@
+{
+  "expectedScope": "Native known-schema encoder reference bytes only; no opaque carrier, parser, product browser/target support, release or generic fixture registry qualification.",
+  "fixtureId": "codec-known-core-native-v1",
+  "fixtureRevision": 1,
+  "fixtures": [
+    {
+      "bytes": 939,
+      "expectedCheckpoint": "initial and restored equal semantic content",
+      "path": "tests/fixtures/codec/canonical-v1-expected.json",
+      "sha256": "f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4"
+    },
+    {
+      "bytes": 939,
+      "expectedCheckpoint": "intervening actual P2 solar to lunar edit",
+      "path": "tests/fixtures/codec/canonical-v1-middle.json",
+      "sha256": "3b176a48d602f4856d305369978881f6358c027bb6db5c30d33b93d6a48b7f4e"
+    }
+  ],
+  "permissionDisposition": "Reviewed for admission in the authorized Solace contribution; scoped to these exact original synthetic bytes. No broader license or fixture class approval.",
+  "provenance": "Original independently authored synthetic known-model literals derived from accepted Solace document and portable-format contracts. No private user data, third-party assets or protected external content.",
+  "sourceCommit": "1bab644a04c5051ade181d221b44cc17275f31f3",
+  "sourcePins": [
+    {
+      "bytes": 20417,
+      "path": "docs/architecture/contracts/portable-format.md",
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    {
+      "bytes": 24264,
+      "path": "docs/architecture/contracts/codec-compatibility.md",
+      "sha256": "0f407d1316a5431e6fc3009bfaa42a724b602282576adde39d89c29a1dc589fc"
+    },
+    {
+      "bytes": 19976,
+      "path": "docs/architecture/contracts/change-sets.md",
+      "sha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6"
+    },
+    {
+      "bytes": 13676,
+      "path": "docs/architecture/contracts/selection-offsets.md",
+      "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+    },
+    {
+      "bytes": 9729,
+      "path": "docs/architecture/contracts/document-semantics.md",
+      "sha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d"
+    }
+  ],
+  "verificationCommand": "cargo test -p solace-codec --locked --offline -- --nocapture --test-threads=1"
+}
