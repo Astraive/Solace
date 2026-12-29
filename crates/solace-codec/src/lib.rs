@@ -8,3 +8,5 @@ mod strict_json;
 
 pub mod decode;
 mod decode_limits;
+
+pub mod opaque_extensions;
