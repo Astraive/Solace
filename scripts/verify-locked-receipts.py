@@ -191,7 +191,7 @@ def verify_preflight(root,scope,expected,repo,native_profile='both'):
  if scope=='native':
   verify(row['artifacts'],'missing-native-artifacts')
   cc=row.get('tools',{}).get('hostCc',{});c=PINS['browserHostCandidate']
-  verify(cc.get('version')==c['hostCcVersion'] and cc.get('sha256')==c['hostCcBinarySha256'],'native-host-cc-identity')
+  verify(pathlib.Path(cc.get('path','')).name==c['resolvedHostCcName'] and cc.get('version')==c['resolvedHostCcVersion'] and cc.get('sha256')==c['hostCcBinarySha256'],'native-host-cc-identity')
   verify(native_profile in ('both','release') and row.get('nativeProfileSelection')==native_profile and set(row.get('testProfiles',{}))=={'debug','release'},'native-profile-selection-mismatch')
   if native_profile=='release':verify(row['testProfiles']['debug']=={'status':'Not run','reason':'not-selected'},'native-unselected-debug-not-run')
   verify_locked_archive_records(repo,row.get('lockedArchives'))
@@ -211,4 +211,4 @@ def verify_preflight(root,scope,expected,repo,native_profile='both'):
  if scope=='bun':
   step=next(s for s in row['steps'] if s['id']=='bun-bootstrap')
   step['testObservations']=bun_test_observations(exact_file(root,step['log']))
- return {'status':'Pass','rowId':scope,'artifacts':row.get('artifacts',[]),**({'lockedArchives':row['lockedArchives'],'nativeProfileSelection':native_profile,'testProfiles':row['testProfiles'],'hostCompiler':{'version':cc['version'],'sha256':cc['sha256']}} if scope=='native' else {'cacheInput':row.get('cacheInput')} if scope=='bun' else {}),'steps':[{'id':s['id'],'exitCode':s['exitCode'],'logSha256':s['logSha256'],**({'testObservations':s['testObservations']} if 'testObservations' in s else {})} for s in row['steps']]}
+ return {'status':'Pass','rowId':scope,'artifacts':row.get('artifacts',[]),**({'lockedArchives':row['lockedArchives'],'nativeProfileSelection':native_profile,'testProfiles':row['testProfiles'],'hostCompiler':{'version':c['hostCcVersion'],'resolvedVersion':cc['version'],'sha256':cc['sha256']}} if scope=='native' else {'cacheInput':row.get('cacheInput')} if scope=='bun' else {}),'steps':[{'id':s['id'],'exitCode':s['exitCode'],'logSha256':s['logSha256'],**({'testObservations':s['testObservations']} if 'testObservations' in s else {})} for s in row['steps']]}

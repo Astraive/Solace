@@ -91,7 +91,7 @@ class ArtifactAdmission(unittest.TestCase):
      step['logSha256']=rel.hfile(log)
      artifacts.append({'profile':label.removeprefix('native-'),'path':f.relative_to(root).as_posix(),'sizeBytes':f.stat().st_size,'sha256':rel.hfile(f),'kinds':['test-executable']})
     steps.append(step)
-   native={'id':'native','status':'Pass','steps':steps,'artifacts':artifacts,'lockedArchives':SYNTHETIC_ARCHIVES,'nativeProfileSelection':'both','tools':{'hostCc':{'version':rel.PINS['browserHostCandidate']['hostCcVersion'],'sha256':rel.PINS['browserHostCandidate']['hostCcBinarySha256']}},'testProfiles':{x['id'].removeprefix('native-'):{'status':'Pass','testObservations':x['testObservations'].copy()} for x in steps if 'testObservations' in x}}
+   native={'id':'native','status':'Pass','steps':steps,'artifacts':artifacts,'lockedArchives':SYNTHETIC_ARCHIVES,'nativeProfileSelection':'both','tools':{'hostCc':{'path':'/usr/bin/'+rel.PINS['browserHostCandidate']['resolvedHostCcName'],'version':rel.PINS['browserHostCandidate']['resolvedHostCcVersion'],'sha256':rel.PINS['browserHostCandidate']['hostCcBinarySha256']}},'testProfiles':{x['id'].removeprefix('native-'):{'status':'Pass','testObservations':x['testObservations'].copy()} for x in steps if 'testObservations' in x}}
    summary={**source_identity,'cleanStatusSha256':hashlib.sha256(b'').hexdigest(),'schema':'solace.scoped-preflight.v1','scope':'native','status':'Pass','originalGitAndSourceUnchanged':True,'disposableGitAndSourceUnchanged':True,'rows':[native]}
    p=root/'preflight-summary.json';rel.write(p,summary)
    self.assertEqual(rel.verify_preflight(root,'native',source_identity,root)['status'],'Pass')
@@ -99,6 +99,7 @@ class ArtifactAdmission(unittest.TestCase):
     lambda n:n.update(artifacts=n['artifacts'][:1]),
     lambda n:n.update(nativeProfileSelection='debug'),
     lambda n:n['tools']['hostCc'].update(sha256='0'*64),
+    lambda n:n['tools']['hostCc'].update(version=rel.PINS['browserHostCandidate']['hostCcVersion']),
     lambda n:n['testProfiles']['release'].update(status='Not run'),
     lambda n:n['artifacts'][1].update(profile='debug'),
     lambda n:n['artifacts'].append(n['artifacts'][0]),

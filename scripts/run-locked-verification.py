@@ -192,9 +192,9 @@ def main():
   receipt['host']={'os':platform.system(),'architecture':platform.machine(),'kernel':platform.release(),'python':platform.python_version(),'distribution':release.get('ID','unknown'),'distributionVersion':release.get('VERSION_ID','unknown'),'git':command(['/usr/bin/git','--version'],repo,base)}
   if a.lane in ('native','browser'):
    cc=pathlib.Path('/usr/bin/cc').resolve();ld=pathlib.Path('/usr/bin/ld').resolve();pins=PINS['browserHostCandidate']
-   receipt['host']['compiler']={'version':command(['/usr/bin/cc','--version'],repo,base).splitlines()[0],'sha256':hfile(cc)}
+   receipt['host']['compiler']={'version':command(['/usr/bin/cc','--version'],repo,base).splitlines()[0],'resolvedVersion':command([str(cc),'--version'],repo,base).splitlines()[0],'sha256':hfile(cc)}
    receipt['host']['linker']={'version':command(['/usr/bin/ld','--version'],repo,base).splitlines()[0],'sha256':hfile(ld)}
-   verify(receipt['host']['compiler']=={'version':pins['hostCcVersion'],'sha256':pins['hostCcBinarySha256']},'lane-host-cc-identity')
+   verify(cc.name==pins['resolvedHostCcName'] and receipt['host']['compiler']=={'version':pins['hostCcVersion'],'resolvedVersion':pins['resolvedHostCcVersion'],'sha256':pins['hostCcBinarySha256']},'lane-host-cc-identity')
   seed=out/'seed';clone(repo,seed,original,base)
   cache=out/'dependency-cache';cache.mkdir()
   receipt['emptyDependencyCacheAtStart']=not bool(list(cache.iterdir()))
