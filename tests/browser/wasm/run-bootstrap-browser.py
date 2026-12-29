@@ -7,7 +7,7 @@ Refuses unavailable prerequisites, not an inferred browser Pass.
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
-import argparse,ast,base64,hashlib,importlib.util,importlib.metadata,json,threading,os,re,subprocess
+import argparse,ast,base64,hashlib,importlib.util,importlib.metadata,json,threading,os,re,subprocess,runpy
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 MOD=importlib.util.spec_from_file_location("bootstrap_artifact_check",HERE.parents[2]/"scripts/verify-wasm-bootstrap-artifacts.py")
@@ -15,6 +15,7 @@ V=importlib.util.module_from_spec(MOD);MOD.loader.exec_module(V)
 CASES=("positive","missing-module","wrong-module","wrong-glue","wrong-wrapper","invalid-manifest","full-host-required","mutable-expected-record","shared-spoof","intrinsic-getter-read","open-negative-recovery")
 HANDLE_CASES=("same-identity-disposal-reuse","foreign-forged","capacity-failed-open","teardown-no-revival","profile-mismatch","opaque-and-transfer")
 DISPATCH_CASES=("mixed-revision-and-rollback","lineage-lifecycle","bounded-and-opaque","exact-leading-identity","profile-mismatch")
+PATCH_CASES=("locality-gap-ownership","mixed-and-refusal","selection-and-leading-scalar","actual-dense-limit-and-recovery","profile-mismatch")
 KNOWN_SHA="f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4"
 INSPECTION_SHA="50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5"
 BROWSER_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
@@ -30,10 +31,10 @@ def main():
     for name in ("artifact-root","approved-record","browser-executable","receipt-dir"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
-    a=p.parse_args();plan=V.plan_for_scope(a.scope);handles=a.scope==V.SCOPES[1];dispatch=a.scope==V.SCOPES[2];cases=DISPATCH_CASES if dispatch else HANDLE_CASES if handles else CASES;out=a.receipt_dir.resolve()
+    a=p.parse_args();plan=V.plan_for_scope(a.scope);handles=a.scope==V.SCOPES[1];dispatch=a.scope==V.SCOPES[2];patches=a.scope==V.SCOPES[3];cases=PATCH_CASES if patches else DISPATCH_CASES if dispatch else HANDLE_CASES if handles else CASES;out=a.receipt_dir.resolve()
     if out.exists() or out==a.artifact_root.resolve() or a.artifact_root.resolve() in out.parents:raise SystemExit("fresh receipt-dir outside artifact root required")
     out.mkdir(parents=False)
-    receipt={"schema":"solace.wasm-dispatch-browser-run-receipt.v1" if dispatch else "solace.wasm-handles-browser-run-receipt.v1" if handles else "solace.wasm-bootstrap-browser-run-receipt.v1","scope":a.scope,"actualStatus":"Not run","productStatus":"Not run","observations":[]}
+    receipt={"schema":"solace.wasm-patches-browser-run-receipt.v1" if patches else "solace.wasm-dispatch-browser-run-receipt.v1" if dispatch else "solace.wasm-handles-browser-run-receipt.v1" if handles else "solace.wasm-bootstrap-browser-run-receipt.v1","scope":a.scope,"actualStatus":"Not run","productStatus":"Not run","observations":[]}
     # Browser source/fixture/actual runtime checks are assertions. Never
     # allow Python optimization to silently remove those evidence gates.
     if not __debug__:
@@ -58,7 +59,7 @@ def main():
         inspection=ast.literal_eval(match.group(1))
         assert len(inspection)==973 and hashlib.sha256(inspection).hexdigest()==INSPECTION_SHA
         assert json.loads(inspection)["optionalFeatures"],"actual inspection fixture prerequisite"
-        inputs={}
+        inputs={};dense=None
         if handles:
             fixture_root=ROOT/"tests/fixtures/wasm/handles-v1"
             provenance=V.bounded_file(fixture_root/"provenance.json",65536)
@@ -71,7 +72,7 @@ def main():
                 inputs[name]=base64.b64encode(data).decode()
             receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
             receipt["fixtureDigests"]={r["path"]:r["sha256"] for r in records}
-        if dispatch:
+        if dispatch or patches:
             fixture_root=ROOT/"tests/fixtures/wasm/dispatch-v1"
             provenance=V.bounded_file(fixture_root/"provenance.json",65536)
             records=json.loads(provenance)["fixtures"]
@@ -83,13 +84,41 @@ def main():
                 inputs[name]=base64.b64encode(data).decode()
             receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
             receipt["fixtureDigests"]={r["path"]:r["sha256"] for r in records}
+        if patches:
+            source_digests=dict(receipt["fixtureDigests"])
+            receipt["sourceFixtureManifestSha256"]=receipt["fixtureManifestSha256"]
+            fixture_root=ROOT/"tests/fixtures/wasm/compact-v1"
+            provenance=V.bounded_file(fixture_root/"provenance.json",65536)
+            compact=json.loads(provenance)
+            generated=runpy.run_path(str(fixture_root/"fixture_recipe.py"))["generate"]()
+            records=compact["generated"]
+            assert set(generated)=={r["name"] for r in records} and len(records)==16
+            all_rows=[]
+            for row in records:
+                blob=generated[row["name"]]
+                assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
+                inputs[row["name"]]=base64.b64encode(blob).decode();all_rows.append(row)
+            assert len(compact["expectedResponses"])==8
+            for row in compact["expectedResponses"]:
+                blob=bytes.fromhex(row["hex"])
+                assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
+                inputs[row["name"]]=base64.b64encode(blob).decode();all_rows.append(row)
+            assert len(compact["selectionFiles"])==15
+            for row in compact["selectionFiles"]:
+                blob=V.bounded_file(V.safe_file(ROOT,row["path"]),row["bytes"])
+                assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
+                inputs[row["name"]]=base64.b64encode(blob).decode();all_rows.append(row)
+            assert len({r["name"] for r in all_rows})==len(all_rows)
+            receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
+            receipt["fixtureDigests"]={**source_digests,**{r["name"]:r["sha256"] for r in all_rows}}
+            dense=compact["dense"]
         assert h(a.browser_executable)==BROWSER_SHA and importlib.metadata.version("playwright")=="1.62.0"
         home=out/"home";cache=out/"xdg-cache";home.mkdir();cache.mkdir()
         os.environ["HOME"]=str(home);os.environ["XDG_CACHE_HOME"]=str(cache)
         root=a.artifact_root.resolve()
         extents={x["path"]:x["sizeBytes"] for x in approved["manifest"]["artifacts"]};extents["artifact-manifest.json"]=approved["manifestSizeBytes"]
         files=set(extents)
-        fixture_js=(HERE/("dispatch-fixture.mjs" if dispatch else "handles-fixture.mjs" if handles else "bootstrap-fixture.mjs")).read_bytes()
+        fixture_js=(HERE/("patches-fixture.mjs" if patches else "dispatch-fixture.mjs" if dispatch else "handles-fixture.mjs" if handles else "bootstrap-fixture.mjs")).read_bytes()
         html=b'<!doctype html><meta charset=utf-8><title>Solace bootstrap test fixture</title><script type=module src="/fixture.mjs"></script>'
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -128,10 +157,17 @@ def main():
                             page.on("console",lambda e:console.append({"type":e.type,"text":e.text[:512]}))
                             page.on("request",lambda e:requests.append(e.url))
                             page.goto(origin+"/",wait_until="load",timeout=60000)
-                            entry="runDispatchCase" if dispatch else "runHandlesCase" if handles else "runBootstrapCase"
+                            entry="runPatchesCase" if patches else "runDispatchCase" if dispatch else "runHandlesCase" if handles else "runBootstrapCase"
                             page.wait_for_function(f"typeof window.{entry} === 'function'",timeout=30000)
+                            selected_inputs=inputs
+                            if patches:
+                                if mode=="locality-gap-ownership":selected_inputs={k:v for k,v in inputs.items() if k.startswith(("small-","large-"))}
+                                elif mode=="mixed-and-refusal":selected_inputs={k:inputs[k] for k in ("a.json","b.json","after.json","mixed-command.bin","mixed.scp1","late-invalid-command.bin","over-count-command.bin")}
+                                elif mode=="selection-and-leading-scalar":selected_inputs={k:v for k,v in inputs.items() if k=="a.json" or k.startswith(("sel-","bom-text"))}
+                                elif mode=="actual-dense-limit-and-recovery":selected_inputs={k:inputs[k] for k in ("dense-empty.json","small-before.json","small-first.bin")}
+                                else:selected_inputs={}
                             observed=page.evaluate(f"input=>window.{entry}(input)",{"mode":mode,"approved":approved,
-                                "knownBase64":base64.b64encode(known).decode(),"inspectionBase64":base64.b64encode(inspection).decode(),"inputs":inputs})
+                                "knownBase64":base64.b64encode(known).decode(),"inspectionBase64":base64.b64encode(inspection).decode(),"inputs":selected_inputs,"dense":dense})
                             assert not errors and all(x.startswith((origin+"/","blob:"+origin+"/")) for x in requests)
                             receipt["observations"].append({"case":mode,"actual":observed,"console":console,"pageErrors":errors,"allRequestsLocal":True})
                         except Exception as error:
@@ -141,7 +177,7 @@ def main():
                     assert len(receipt["observations"])==len(cases)
                     if any(x.get("actualStatus")=="Fail" for x in receipt["observations"]):
                         raise AssertionError("one or more actual browser cases failed")
-                    receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped bounded dispatch control only" if dispatch else "Pass scoped handle lifecycle only" if handles else "Pass scoped bootstrap only"
+                    receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped compact patch and held-context continuity only" if patches else "Pass scoped bounded dispatch control only" if dispatch else "Pass scoped handle lifecycle only" if handles else "Pass scoped bootstrap only"
                 finally:browser.close()
         finally:srv.shutdown();srv.server_close();thread.join(5)
     except Exception as e:

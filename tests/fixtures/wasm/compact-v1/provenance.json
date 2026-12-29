@@ -1,0 +1,357 @@
+{
+  "fixtureId": "wasm-006-compact-v1",
+  "fixtureRevision": 1,
+  "origin": "Original deterministic synthetic known review-core documents and independently authored expected response literals; no production encoder generated the expected data.",
+  "source": "Accepted #131 normal main6be143deeded1f3094bbfd418bdbe420d5fbd07c; actual accepted known A mixed commands reused from dispatch-v1 manifest. Native original locale/selection/reference literals independently executed, real browser proof separate.",
+  "generated": [
+    {
+      "name": "bom-text-after.json",
+      "bytes": 419,
+      "sha256": "7dc837b54948d7e030cd29ec808157e24db7e436af0f28dbbb17da06dc1fcded"
+    },
+    {
+      "name": "bom-text-before.json",
+      "bytes": 416,
+      "sha256": "80d5cd1ad9a4792383a4c4649e1b5a8b4ff7f4395fb8f02147e6bad196179225"
+    },
+    {
+      "name": "bom-text-command.bin",
+      "bytes": 169,
+      "sha256": "6fe6ed740934e64d62450c42da18847b2a21e393d5c292108d964a6f4d1db966"
+    },
+    {
+      "name": "dense-empty.json",
+      "bytes": 311,
+      "sha256": "f0cb5bbf51b2728572d7a4deaf48c6754011fc72daefcdffdf6aeb72a5152105"
+    },
+    {
+      "name": "large-after.json",
+      "bytes": 655310,
+      "sha256": "3c3de8e2c78b207344bbef9f3d6c9b102a10f08fdb862fc8e36d974aa17b7fba"
+    },
+    {
+      "name": "large-before.json",
+      "bytes": 655309,
+      "sha256": "29648c687a9c4ff33d9512a7238a31482dfec2846bba341cff8ee03c66239788"
+    },
+    {
+      "name": "large-first.bin",
+      "bytes": 171,
+      "sha256": "eb9d0cda0091b29082e4376f1f9002d62010ccb9b09175bded5a8b25d3b70a94"
+    },
+    {
+      "name": "large-same.bin",
+      "bytes": 136,
+      "sha256": "aab20789edcb837a958a15b33253aa03e0f323e5231a32b8ee59fee5d6c5cbf8"
+    },
+    {
+      "name": "large-second.bin",
+      "bytes": 171,
+      "sha256": "8ad08f486599b17f10da3a42301ea46308d20678a03c67f6da1e9973f7a347b3"
+    },
+    {
+      "name": "large-second.json",
+      "bytes": 655311,
+      "sha256": "daa6365a2db7ae61a4b1bbf16dad3ac9102ee258ffd6f21a9f42bebcb3fb7adf"
+    },
+    {
+      "name": "small-after.json",
+      "bytes": 131310,
+      "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+    },
+    {
+      "name": "small-before.json",
+      "bytes": 131309,
+      "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+    },
+    {
+      "name": "small-first.bin",
+      "bytes": 171,
+      "sha256": "9916e3808e224f1e08d17cdc62282949f5963770528551a3d527cb6548eb5f70"
+    },
+    {
+      "name": "small-same.bin",
+      "bytes": 136,
+      "sha256": "e3a72dfda103121f2218ca8eb8f4e0238c705401ebe9e8f0b8bdf514e2f94e6f"
+    },
+    {
+      "name": "small-second.bin",
+      "bytes": 171,
+      "sha256": "ef0c83a7d7b0876ef0f81f0c11c0eff10a7c807296109a7dcf5f5ad4ff5f9c3d"
+    },
+    {
+      "name": "small-second.json",
+      "bytes": 131311,
+      "sha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5"
+    }
+  ],
+  "expectedResponses": [
+    {
+      "name": "bom-text.scp1",
+      "bytes": 195,
+      "sha256": "38223deaac88876ea54b3666ac7ddb62c75dfc075f6a8dc97451263ff4815f72",
+      "hex": "5343503101000000c30000000101000000000000000d00646f632d70617463682d626f6d1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d6567630000000000000000010000000000000000010000000500efbbbf5031010500efbbbf503106000000020000000200000001000600000001000000041a0000000500efbbbf5031030000000300000003000000efbbbf00000000"
+    },
+    {
+      "name": "large-first.scp1",
+      "bytes": 199,
+      "sha256": "f72c4be069a69af759d02a731329ce0f9c547f5ff6d2a422c0318aba1a89278e",
+      "hex": "5343503101000000c70000000101000000000000000d00646f632d70617463682d30356b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000001000000000000000001000000070070303032353030010700703030323530301b0000001b0000001b00000001001b00000001000000041a0000000700703030323530301a0000001a000000010000002100000000"
+    },
+    {
+      "name": "large-same.scp1",
+      "bytes": 159,
+      "sha256": "6c5664d0a48a2be5871a272842b3d9d6ff63b29e87d92da82c81e21bf08aa7bd",
+      "hex": "53435031010000009f0000000001000000000000000d00646f632d70617463682d30356b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000001000000000000000000000000010700703030323530301b0000001b0000001b00000001001b00000000000000"
+    },
+    {
+      "name": "large-second.scp1",
+      "bytes": 199,
+      "sha256": "0ca29f9631125c720a048ea2e4674f3b3d38422aa5f06dfa74634ec669b56fe6",
+      "hex": "5343503101000000c70000000101000000000000000d00646f632d70617463682d30356b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000002000000000000000001000000070070303032353030010700703030323530301c0000001c0000001c00000001001c00000001000000041a0000000700703030323530301b0000001b000000010000003f00000000"
+    },
+    {
+      "name": "mixed.scp1",
+      "bytes": 447,
+      "sha256": "5ca6b849c237941c0dd8bc907695d7d6c5a84736b64e7792b15569a97498666a",
+      "hex": "5343503101000000bf010000010100000000000000130071612d7761736d2d64697370617463682d76311200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000100000000000000010600000002005031020048310200503302004730020050320200503401020050310900000006000000040000000100090000000800000004150000000200503108000000090000000100000021000000000519000000020050310100000004000000010000000100000004000000010618000000020048310100000005006c6576656c030400000000000000011a000000020050330102004730010000000100030000006e657700000000021200000002005032010200473002000000000200000007290000000200503302005034010200473002000000010000000300000000000000010002000000657700000000083300000002005033020050340200503301020047300100000001000000020050340200000001000000010000000200000065770000000003110000000200503200020000000100000002005032"
+    },
+    {
+      "name": "small-first.scp1",
+      "bytes": 199,
+      "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468",
+      "hex": "5343503101000000c70000000101000000000000000d00646f632d70617463682d30316b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000001000000000000000001000000070070303030353030010700703030303530301b0000001b0000001b00000001001b00000001000000041a0000000700703030303530301a0000001a000000010000002100000000"
+    },
+    {
+      "name": "small-same.scp1",
+      "bytes": 159,
+      "sha256": "0cba922d994158da04190e61badc7fdfafade5df524788071a67f9460056eb0f",
+      "hex": "53435031010000009f0000000001000000000000000d00646f632d70617463682d30316b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000001000000000000000000000000010700703030303530301b0000001b0000001b00000001001b00000000000000"
+    },
+    {
+      "name": "small-second.scp1",
+      "bytes": 199,
+      "sha256": "83f84800d842f74fc7bdf453c20b4abd9cd830bf96ad3f2f14f03338d9e0230e",
+      "hex": "5343503101000000c70000000101000000000000000d00646f632d70617463682d30316b1200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000002000000000000000001000000070070303030353030010700703030303530301c0000001c0000001c00000001001c00000001000000041a0000000700703030303530301b0000001b000000010000003f00000000"
+    }
+  ],
+  "selectionFiles": [
+    {
+      "name": "sel-combine-adjust.bin",
+      "bytes": 182,
+      "sha256": "3aa51f4caf62f9025471bababaaf79252a15a90c6baa83feb7e39a7ec4a8b2eb",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/combine-adjust.bin"
+    },
+    {
+      "name": "sel-combine-after.bin",
+      "bytes": 168,
+      "sha256": "19901680f32856ac82d775228a7bd52d9247a34c65d2064ae78cc4e0132b3285",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/combine-after.bin"
+    },
+    {
+      "name": "sel-combine-before.bin",
+      "bytes": 168,
+      "sha256": "0a1f306c6a22f2822bd0012fac255ff7c9c9f7986d4314f6d509d02d4e94e807",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/combine-before.bin"
+    },
+    {
+      "name": "sel-delete-ancestor.bin",
+      "bytes": 161,
+      "sha256": "c9d85ee4ec855af6a666bd86d49078d9fdd1274608b30ae461ae94a98388a9d0",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/delete-ancestor.bin"
+    },
+    {
+      "name": "sel-delete-both.bin",
+      "bytes": 161,
+      "sha256": "63773396f60b8bab693056870b16a84e2e1bae710c2026e822d2d21a4a714166",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/delete-both.bin"
+    },
+    {
+      "name": "sel-delete-direct.bin",
+      "bytes": 161,
+      "sha256": "64493256fda03ccdbf79de3a744784b47a19bfe8eb3697625230ea859e7af543",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/delete-direct.bin"
+    },
+    {
+      "name": "sel-combine-after.scp1",
+      "bytes": 212,
+      "sha256": "c78ff3757892f3609f5b66562a66eeb2f5cd470a3b61225373339b2cbdc8ea22",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/combine-after.scp1"
+    },
+    {
+      "name": "sel-combine-before.scp1",
+      "bytes": 212,
+      "sha256": "2126a03cf3523b92c94a4f1d6d7f4a3904c689e0ed728f6bf56663296025cb9f",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/combine-before.scp1"
+    },
+    {
+      "name": "sel-delete-ancestor.scp1",
+      "bytes": 207,
+      "sha256": "b38296724e9d21b3567a8c1c2db8bd03280297b1de0558f11169a8c683fc9ebb",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/delete-ancestor.scp1"
+    },
+    {
+      "name": "sel-delete-both.scp1",
+      "bytes": 186,
+      "sha256": "8d67bcf1ce651fbf375123665476c00915bd0168c24fb35955df9ea8d4357b87",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/delete-both.scp1"
+    },
+    {
+      "name": "sel-delete-direct.scp1",
+      "bytes": 199,
+      "sha256": "984858b45f535cd33ba32b7899c16d6d08f9824d7ee7acfd5ee4776070878742",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/delete-direct.scp1"
+    },
+    {
+      "name": "sel-nochange-backward.scp1",
+      "bytes": 183,
+      "sha256": "98a104ab83d3d7ceb9660a252cc0af1a3dfeff35a5cff80d010debe33f9f37ee",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/nochange-backward.scp1"
+    },
+    {
+      "name": "sel-split-specialized.scp1",
+      "bytes": 235,
+      "sha256": "9dc96096db1e659ba81256227417c98bb941a86350d28197df4baf6c479521a5",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/split-specialized.scp1"
+    },
+    {
+      "name": "sel-nochange-backward.bin",
+      "bytes": 151,
+      "sha256": "ffd46de43ca5560a32468de174e2a302a72464bbcc75e27db38c823a2fccce79",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/nochange-backward.bin"
+    },
+    {
+      "name": "sel-split-specialized.bin",
+      "bytes": 173,
+      "sha256": "f7f81d6fdb6a0badcdc80e56687bc5d27d96d4530d5437e654ab4bab3fc8b363",
+      "path": "crates/solace-wasm/tests/independent_selection_fixtures/split-specialized.bin"
+    }
+  ],
+  "dense": {
+    "empty": {
+      "name": "dense-empty.json",
+      "bytes": 311,
+      "sha256": "f0cb5bbf51b2728572d7a4deaf48c6754011fc72daefcdffdf6aeb72a5152105"
+    },
+    "commandAtCap": {
+      "bytes": 16777193,
+      "sha256": "9f10a0f7994a842fc9b469e36bcd2e24809eb2cc303e4d6dbfeecfbffb1377b3"
+    },
+    "commandPlusOne": {
+      "bytes": 16777194,
+      "sha256": "bc885a169b59c780c9cb127e40c0ce8c18cf16556b96f0fb2919d54ada106751"
+    },
+    "expectedDelta": {
+      "bytes": 16777216,
+      "sha256": "c3b9bf00e3e23f455f57c9e28a47e5e57b582c680f8d83b63360b97c3e908e3a"
+    },
+    "expectedRecovery": {
+      "bytes": 118,
+      "sha256": "8ff0a7acaad449afdc721d1b99849a90b62df8148651fa97f76294f3ea17d04c"
+    },
+    "recipe": "Two root paragraph inserts pA text ASCII a length1048576 with 1048576 alternating one-byte marks, pB text length1048552 with 582524 alternating runs, plus-one adds one unmarked ASCII byte in pB. Stamp1, base0, Command, Unrequested. Independent exact response extent arithmetic; actual above-cap complete bytes are not emitted."
+  },
+  "scope": "Synthetic known documents; no actual browser, renderer, codec migration or market performance claimed by this manifest. Native and runtime receipts identify actual evaluated revision/artifacts.",
+  "creator": "Original Solace synthetic fixture contributors, on behalf of repository owner NeerajCodz. Independently authored and reviewed literal reference expectations; no customer, private or copied third-party document data.",
+  "permission": "Authorized original synthetic test and expected-output fixtures for public contribution to Astraive/Solace under its contribution and license policy, scoped to WASM-006 issue #132.",
+  "allowedTargets": [
+    "native Rust 1.101.0 isolated fixture/encoder tests; optimized native dense resource boundary",
+    "actual verified emitted wasm006-compact-patches-v1 sandboxed Chromium 156.0.8078.159 browser fixture; actual per-scope artifact/runtime proof separate",
+    "static deterministic regeneration/check only, not browser/runtime evidence"
+  ],
+  "reviewDisposition": "Original synthetic recipe, bytes and literal semantics independently reviewed on 2026-12-29; separately retain actual evaluated source/native/browser receipts, no runtime or phase qualification inferred solely from this manifest.",
+  "retention": "Keep deterministic source recipe, small independent command/response bytes and fixed digests; regenerate large known inputs and dense output in-memory for authorized local tests only. Recheck exact fixture/source/recipe/procedure digests when changing source schema/profile/Unicode, response framing, command semantics or runtime. Preserve actual receipt source/artifact identity separately. No private data or generated multi-megabyte model/output files tracked.",
+  "acceptedSourcePins": [
+    {
+      "path": "docs/architecture/contracts/wasm-boundary.md",
+      "bytes": 23051,
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-dispatch.md",
+      "bytes": 9847,
+      "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "docs/architecture/contracts/change-sets.md",
+      "bytes": 19976,
+      "sha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "docs/quality/fixture-provenance.md",
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "crates/solace-core/src/change_sets.rs",
+      "bytes": 26335,
+      "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "crates/solace-core/src/selection_mapping.rs",
+      "bytes": 31016,
+      "sha256": "57751266b46fa75ee36aeb454e167945efdf45e21fb9dfccd9ac06a243dd6848",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "crates/solace-wasm/src/dispatch.rs",
+      "bytes": 23408,
+      "sha256": "70ed59ba6507e041cbd32e9a14f8ef8524a31eace589cf4191c8299085a82bf2",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    },
+    {
+      "path": "tests/fixtures/wasm/dispatch-v1/provenance.json",
+      "bytes": 8058,
+      "sha256": "2fd0c7fde1af5832b94d5415bf2d8c3d132efd5ac35fd8507c6a2d10fa648514",
+      "base": "6be143deeded1f3094bbfd418bdbe420d5fbd07c"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "tests/fixtures/wasm/compact-v1/fixture_recipe.py",
+      "bytes": 2615,
+      "sha256": "c476ca1aead6ef41d474c36c6bfa6d1d9f64a4a6739af666b4aadc42d42301e5"
+    },
+    {
+      "path": "crates/solace-wasm/tests/bridge_patches.rs",
+      "bytes": 10706,
+      "sha256": "19a38aa51a9a43a51275485044d423f31fff2a3b3867dd1d701e3b510707cbef"
+    },
+    {
+      "path": "crates/solace-wasm/tests/independent_scp1_literals.rs",
+      "bytes": 3023,
+      "sha256": "08f397c0fde5690e1d6fa625d9798b75646347d0d9a48baffcaa9c99d9a34b19"
+    },
+    {
+      "path": "crates/solace-wasm/tests/compact_limit.rs",
+      "bytes": 5360,
+      "sha256": "cb9ee778e4deaaf8c1baaa672474e40f6d3d8eebcbcc2693bb8e8236caea4c2f"
+    },
+    {
+      "path": "tests/browser/wasm/patches-fixture.mjs",
+      "bytes": 26054,
+      "sha256": "c0dc3decbe662eac79cd2a12de687ca3fd31bebec676b87ca6ccbf235a6b9167"
+    },
+    {
+      "path": "tests/browser/wasm/bridge-patches.test.ts",
+      "bytes": 1587,
+      "sha256": "de3382417dcf5f0f46a41683d974f54d37c5f45050d3551c51650adcd0a544ee"
+    },
+    {
+      "path": "tests/browser/wasm/run-bootstrap-browser.py",
+      "bytes": 15786,
+      "sha256": "5a1c33b90a5412ddade09f0d75671aa795d0cf11d0b9d353b6911f49484b674c"
+    }
+  ]
+}
