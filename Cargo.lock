@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "solace-codec"
+version = "0.0.0"
+dependencies = [
+ "solace-core",
+]
+
+[[package]]
 name = "solace-core"
 version = "0.0.0"
 dependencies = [
