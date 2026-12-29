@@ -29,18 +29,21 @@ class Refusal(Exception):
     def __init__(self,code:str):super().__init__(code);self.code=code
 
 
-SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1")
+SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1")
 def plan_for_scope(scope: str) -> dict[str, Any]:
     # Caller selects reviewed explicit scope, never the untrusted manifest.
     if scope==SCOPES[0]:
         return PLAN
-    if scope==SCOPES[1]:
-        static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser/handles-contract.json").read_text())
+    if scope in SCOPES[1:]:
+        name="handles-contract.json" if scope==SCOPES[1] else "dispatch-contract.json"
+        static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser"/name).read_text())
         return {**PLAN,"staticManifest":static}
     raise Refusal("unsupported-bootstrap-family")
 
 def approved_schema(plan: dict[str,Any]) -> str:
-    return ("solace.wasm-handles-approved-build.v1" if plan["staticManifest"]["scope"]==SCOPES[1]
+    scope=plan["staticManifest"]["scope"]
+    if scope==SCOPES[2]:return "solace.wasm-dispatch-approved-build.v1"
+    return ("solace.wasm-handles-approved-build.v1" if scope==SCOPES[1]
             else "solace.wasm-bootstrap-approved-build.v1")
 
 def require(condition:bool,code:str)->None:

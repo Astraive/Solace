@@ -14,6 +14,7 @@ MOD=importlib.util.spec_from_file_location("bootstrap_artifact_check",HERE.paren
 V=importlib.util.module_from_spec(MOD);MOD.loader.exec_module(V)
 CASES=("positive","missing-module","wrong-module","wrong-glue","wrong-wrapper","invalid-manifest","full-host-required","mutable-expected-record","shared-spoof","intrinsic-getter-read","open-negative-recovery")
 HANDLE_CASES=("same-identity-disposal-reuse","foreign-forged","capacity-failed-open","teardown-no-revival","profile-mismatch","opaque-and-transfer")
+DISPATCH_CASES=("mixed-revision-and-rollback","lineage-lifecycle","bounded-and-opaque","exact-leading-identity","profile-mismatch")
 KNOWN_SHA="f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4"
 INSPECTION_SHA="50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5"
 BROWSER_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
@@ -29,10 +30,10 @@ def main():
     for name in ("artifact-root","approved-record","browser-executable","receipt-dir"):
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
-    a=p.parse_args();plan=V.plan_for_scope(a.scope);handles=a.scope==V.SCOPES[1];cases=HANDLE_CASES if handles else CASES;out=a.receipt_dir.resolve()
+    a=p.parse_args();plan=V.plan_for_scope(a.scope);handles=a.scope==V.SCOPES[1];dispatch=a.scope==V.SCOPES[2];cases=DISPATCH_CASES if dispatch else HANDLE_CASES if handles else CASES;out=a.receipt_dir.resolve()
     if out.exists() or out==a.artifact_root.resolve() or a.artifact_root.resolve() in out.parents:raise SystemExit("fresh receipt-dir outside artifact root required")
     out.mkdir(parents=False)
-    receipt={"schema":"solace.wasm-handles-browser-run-receipt.v1" if handles else "solace.wasm-bootstrap-browser-run-receipt.v1","scope":a.scope,"actualStatus":"Not run","productStatus":"Not run","observations":[]}
+    receipt={"schema":"solace.wasm-dispatch-browser-run-receipt.v1" if dispatch else "solace.wasm-handles-browser-run-receipt.v1" if handles else "solace.wasm-bootstrap-browser-run-receipt.v1","scope":a.scope,"actualStatus":"Not run","productStatus":"Not run","observations":[]}
     # Browser source/fixture/actual runtime checks are assertions. Never
     # allow Python optimization to silently remove those evidence gates.
     if not __debug__:
@@ -70,13 +71,25 @@ def main():
                 inputs[name]=base64.b64encode(data).decode()
             receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
             receipt["fixtureDigests"]={r["path"]:r["sha256"] for r in records}
+        if dispatch:
+            fixture_root=ROOT/"tests/fixtures/wasm/dispatch-v1"
+            provenance=V.bounded_file(fixture_root/"provenance.json",65536)
+            records=json.loads(provenance)["fixtures"]
+            expected={"a.json","b.json","after.json","mixed-command.bin","late-invalid-command.bin","no-change-command.bin","over-count-command.bin","bom-leading-doc.json","bom-command.bin"}
+            assert len(records)==9 and {r["path"] for r in records}==expected
+            for row in records:
+                name=row["path"];data=V.bounded_file(fixture_root/name,row["bytes"])
+                assert len(data)==row["bytes"] and hashlib.sha256(data).hexdigest()==row["sha256"]
+                inputs[name]=base64.b64encode(data).decode()
+            receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
+            receipt["fixtureDigests"]={r["path"]:r["sha256"] for r in records}
         assert h(a.browser_executable)==BROWSER_SHA and importlib.metadata.version("playwright")=="1.62.0"
         home=out/"home";cache=out/"xdg-cache";home.mkdir();cache.mkdir()
         os.environ["HOME"]=str(home);os.environ["XDG_CACHE_HOME"]=str(cache)
         root=a.artifact_root.resolve()
         extents={x["path"]:x["sizeBytes"] for x in approved["manifest"]["artifacts"]};extents["artifact-manifest.json"]=approved["manifestSizeBytes"]
         files=set(extents)
-        fixture_js=(HERE/("handles-fixture.mjs" if handles else "bootstrap-fixture.mjs")).read_bytes()
+        fixture_js=(HERE/("dispatch-fixture.mjs" if dispatch else "handles-fixture.mjs" if handles else "bootstrap-fixture.mjs")).read_bytes()
         html=b'<!doctype html><meta charset=utf-8><title>Solace bootstrap test fixture</title><script type=module src="/fixture.mjs"></script>'
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*args):pass
@@ -115,7 +128,7 @@ def main():
                             page.on("console",lambda e:console.append({"type":e.type,"text":e.text[:512]}))
                             page.on("request",lambda e:requests.append(e.url))
                             page.goto(origin+"/",wait_until="load",timeout=60000)
-                            entry="runHandlesCase" if handles else "runBootstrapCase"
+                            entry="runDispatchCase" if dispatch else "runHandlesCase" if handles else "runBootstrapCase"
                             page.wait_for_function(f"typeof window.{entry} === 'function'",timeout=30000)
                             observed=page.evaluate(f"input=>window.{entry}(input)",{"mode":mode,"approved":approved,
                                 "knownBase64":base64.b64encode(known).decode(),"inspectionBase64":base64.b64encode(inspection).decode(),"inputs":inputs})
@@ -128,7 +141,7 @@ def main():
                     assert len(receipt["observations"])==len(cases)
                     if any(x.get("actualStatus")=="Fail" for x in receipt["observations"]):
                         raise AssertionError("one or more actual browser cases failed")
-                    receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped handle lifecycle only" if handles else "Pass scoped bootstrap only"
+                    receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped bounded dispatch control only" if dispatch else "Pass scoped handle lifecycle only" if handles else "Pass scoped bootstrap only"
                 finally:browser.close()
         finally:srv.shutdown();srv.server_close();thread.join(5)
     except Exception as e:

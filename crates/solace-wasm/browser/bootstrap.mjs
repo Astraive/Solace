@@ -2,22 +2,28 @@
 // literal identity tokens; generated glue is private and always paired.
 const BUILD_PAIR="__SOLACE_BUILD_PAIR__";
 const SOURCE_REVISION="__SOLACE_SOURCE_REVISION__";
-const MAX_METADATA=16384, MAX_TOTAL=134217728, MAX_CHUNK=1048576;
-// Unexpanded source template defaults to the existing narrow bootstrap for
-// its static tests. The clean producer replaces this exact profile token.
-const HANDLE_PROFILE="__SOLACE_HANDLE_PROFILE__"==="handles";
-const FAMILIES=HANDLE_PROFILE
+const MAX_METADATA=16384, MAX_TOTAL=134217728, MAX_CHUNK=1048576, MAX_COMMAND=67108864;
+// Unexpanded source template defaults to the original bootstrap. The
+// clean producer replaces this exact profile token.
+const PROFILE="__SOLACE_HANDLE_PROFILE__";
+const DISPATCH_PROFILE=PROFILE==="dispatch";
+const HANDLE_PROFILE=PROFILE==="handles"||DISPATCH_PROFILE;
+const FAMILIES=DISPATCH_PROFILE
+  ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-control-v1","close-handle-v1","teardown-handles-v1"]
+  :HANDLE_PROFILE
   ?["open-known-portable-handles-v1","read-known-handle-state-v1","close-handle-v1","teardown-handles-v1"]
   :["open-known-portable-v1","read-known-state-v1","cleanup-bootstrap-v1"];
 const STATIC={
-  schema:HANDLE_PROFILE?"solace.wasm-handles-artifact.v1":"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,scope:HANDLE_PROFILE?"wasm004-handles-v1":"wasm003-bootstrap-v1",
-  bridgeDesign:"wasm-bridge-v1",abiRevision:HANDLE_PROFILE?2:1,wireKind:HANDLE_PROFILE?"wasm004-known-handle-read-close-v1":"wasm003-known-portable-read-v1",wireRevision:1,
+  schema:DISPATCH_PROFILE?"solace.wasm-dispatch-artifact.v1":HANDLE_PROFILE?"solace.wasm-handles-artifact.v1":"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,
+  scope:DISPATCH_PROFILE?"wasm005-revisioned-dispatch-v1":HANDLE_PROFILE?"wasm004-handles-v1":"wasm003-bootstrap-v1",
+  bridgeDesign:"wasm-bridge-v1",abiRevision:DISPATCH_PROFILE?3:HANDLE_PROFILE?2:1,
+  wireKind:DISPATCH_PROFILE?"wasm005-bounded-dispatch-v1":HANDLE_PROFILE?"wasm004-known-handle-read-close-v1":"wasm003-known-portable-read-v1",wireRevision:1,
   actualFamilies:FAMILIES,unavailableFullFamilies:HANDLE_PROFILE?["dispatch","explicit-snapshot"]:["dispatch","explicit-snapshot","close"],
   validationProfile:"core-validation-v1",segmentationProfile:"uax29-17.0.0-default-egc",
   portableReader:{format:"solace.document",formatVersion:1,encoding:"utf8-json",editableScope:"known compatible schema with no opaque feature declarations"},
   initializationModes:["explicit-verified-local-resource-bytes"],
   limits:{metadataBytes:16384,artifactEntries:32,identityUtf8Bytes:256,initializationAggregateBinaryBytes:MAX_TOTAL,
-    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,...(HANDLE_PROFILE?{bridgeLiveHandles:16}:{bootstrapLiveSessions:1})}
+    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,...(HANDLE_PROFILE?{bridgeLiveHandles:16}:{bootstrapLiveSessions:1}),...(DISPATCH_PROFILE?{bridgeCommandBytes:MAX_COMMAND,bridgeBulkProjectionBytes:MAX_TOTAL}:{})}
 };
 const PATHS={
   "wasm-module":"generated/solace_wasm_bg.wasm","generated-glue":"generated/solace_wasm.js",
@@ -152,7 +158,7 @@ const typedOffset=Object.getOwnPropertyDescriptor(typedPrototype,"byteOffset").g
 const typedBuffer=Object.getOwnPropertyDescriptor(typedPrototype,"buffer").get;
 const arrayBufferLength=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get;
 const typedSet=Bytes.prototype.set;
-function captureOwned(input){
+function captureOwned(input,maximum=MAX_CHUNK){
   try{
     if(typedTag.call(input)!=="Uint8Array")return refused("invalid-transfer");
     const n=typedLength.call(input),offset=typedOffset.call(input),buffer=typedBuffer.call(input);
@@ -160,7 +166,7 @@ function captureOwned(input){
     // proxies even when a caller shadows input.buffer.
     const capacity=arrayBufferLength.call(buffer);
     if(!Number.isSafeInteger(n)||!Number.isSafeInteger(offset)||n<0||offset<0||offset+n>capacity)return refused("invalid-transfer");
-    if(n>MAX_CHUNK)return refused("transfer-limit");
+    if(n>maximum)return refused("transfer-limit");
     const view=new Bytes(buffer,offset,n),owned=new Bytes(n);
     typedSet.call(owned,view);
     return typedLength.call(owned)===n?ok(owned):refused("internal-bootstrap");
@@ -230,10 +236,53 @@ function handleError(error){
   if(error==="handle-registry-fault")return registryFault();
   return mappedError(error);
 }
+function dispatchRefused(phase,cls,reason,profile,index,limit){
+  const diagnostic={code:"dispatch-rejected",phase,class:cls,reason,profile};
+  if(index!==undefined)diagnostic.operationIndex=index;
+  if(limit!==undefined)diagnostic.limit=limit;
+  require(encoder.encode(JSON.stringify(diagnostic)).byteLength<=1024,"dispatch-diagnostic");
+  return {kind:"refused",diagnostic};
+}
+function nativeDispatchFailure(error){
+  if(typeof error!=="string"||error.length>1024)return null;
+  const parts=error.split("|"),finite=s=>/^[a-z0-9-]{1,128}$/u.test(s);
+  const index=s=>s===""?undefined:/^\d{1,4}$/u.test(s)&&Number(s)<1024?Number(s):null;
+  if(parts.length===2&&parts[0]==="dispatch-not-committed"){
+    const at=index(parts[1]);if(at===null)return null;
+    return {kind:"not-committed",diagnostic:{code:"internal-dispatch",...(at===undefined?{}:{operationIndex:at})}};
+  }
+  if(parts.length!==8||parts[0]!=="dispatch-rejected"||!["wire","core","projection"].includes(parts[1])||!parts.slice(2,5).every(finite))return null;
+  const at=index(parts[5]);if(at===null)return null;
+  let limit;
+  if(parts[6]!==""||parts[7]!==""){
+    if(!finite(parts[6])||!/^\d{1,16}$/u.test(parts[7]))return null;
+    const maximum=Number(parts[7]);if(!Number.isSafeInteger(maximum)||maximum<=0)return null;
+    limit={id:parts[6],maximum};
+  }
+  try{return dispatchRefused(parts[1],parts[2],parts[3],parts[4],at,limit);}catch{return null;}
+}
+// Semantic identity bytes are not a UTF-8 document BOM. Preserve an
+// explicitly supplied leading U+FEFF scalar exactly.
+const controlDecoder=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
+function decodeControl(bytes){
+  require(bytes instanceof Bytes&&bytes.byteLength<=4096,"dispatch-control");
+  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let p=0;
+  function take(n){require(n>=0&&p+n<=v.byteLength,"dispatch-control");const start=p;p+=n;return start;}
+  const u8=()=>v.getUint8(take(1)),u16=()=>v.getUint16(take(2),true),u32=()=>v.getUint32(take(4),true),u64=()=>v.getBigUint64(take(8),true);
+  function token(){const n=u16();require(n>0&&n<=256,"dispatch-control");return controlDecoder.decode(bytes.subarray(take(n),p));}
+  require(u8()===83&&u8()===68&&u8()===65&&u8()===49&&u8()===1,"dispatch-control");
+  const tag=u8();require(tag<=2&&u16()===v.byteLength,"dispatch-control");
+  const stamp=u64(),documentId=token(),schemaId=token(),schemaVersion=u32(),validationProfile=token(),segmentationProfile=token(),base=u64(),next=u64();
+  require(p===v.byteLength&&stamp>0n&&schemaId==="solace.review-core"&&schemaVersion===1&&validationProfile===STATIC.validationProfile&&segmentationProfile===STATIC.segmentationProfile,"dispatch-control");
+  require(tag===1?next===base+1n:next===base,"dispatch-control");
+  return {tag,context:{stamp:stamp.toString(),documentId,schemaId,schemaVersion,validationProfile,segmentationProfile,baseRevision:base.toString(),revision:next.toString()}};
+}
 function makeHandleBinding(registry){
-  const keys=new Map();
+  const keys=new Map(),lineageKeys=new Map(),lineageTokens=new Map();
   let state="live";
   function failure(error){
+    const dispatchFailure=DISPATCH_PROFILE?nativeDispatchFailure(error):null;
+    if(dispatchFailure!==null)return dispatchFailure;
     const result=handleError(error);
     // Raw traps and internal faults are not proof of successful release or
     // a usable instance. Stop any later operation rather than retargeting.
@@ -250,11 +299,20 @@ function makeHandleBinding(registry){
     try{registry.check_handle(key);return ok(key);}
     catch(e){return failure(e);}
   }
+  function lookupLineage(token){
+    if(state==="poisoned")return registryFault();
+    if(state!=="live")return invalidHandle();
+    const key=mapGet.call(lineageKeys,token);
+    if(key===undefined)return invalidHandle();
+    try{registry.check_handle(key);return ok(key);}
+    catch(e){return failure(e);}
+  }
+  function uncertain(){state="poisoned";return {kind:"outcome-uncertain",diagnostic:{code:"dispatch-outcome-uncertain"}};}
   // Check the exact live handle before even validating a body/id/index
   // or invoking a generated data getter. No coercion of foreign tokens.
   function read(token,fn){
     const checked=lookup(token);
-    if(checked.kind==="refused")return checked;
+    if(checked.kind!=="ok")return checked;
     try{return fn(checked.value);}catch(e){return failure(e);}
   }
   function idRead(token,id,fn){
@@ -293,6 +351,11 @@ function makeHandleBinding(registry){
         freezeHandleObject(token);
         if(mapHas.call(keys,token))throw new Refusal("handle-registry-fault");
         mapSet.call(keys,token,key);
+        if(DISPATCH_PROFILE){
+          const lineage={__proto__:null};freezeHandleObject(lineage);
+          if(mapHas.call(lineageKeys,lineage))throw new Refusal("handle-registry-fault");
+          mapSet.call(lineageKeys,lineage,key);mapSet.call(lineageTokens,token,lineage);
+        }
         return {kind:"opened",handle:token};
       }catch{
         // No token was published. Release the real slot and generated key;
@@ -318,11 +381,12 @@ function makeHandleBinding(registry){
     }),
     close(token){
       const checked=lookup(token);
-      if(checked.kind==="refused")return checked;
+      if(checked.kind!=="ok")return checked;
       const key=checked.value;
       // Public identity is no longer live before the Rust registry invalidates
       // its generation and drops its owned session. Never release twice.
       mapDelete.call(keys,token);
+      if(DISPATCH_PROFILE){const lineage=mapGet.call(lineageTokens,token);mapDelete.call(lineageTokens,token);mapDelete.call(lineageKeys,lineage);}
       try{registry.close(key);key.free();return {kind:"closed"};}
       catch{state="poisoned";return registryFault();}
     },
@@ -333,11 +397,44 @@ function makeHandleBinding(registry){
       // Bounded by 16 live slots. Invalidate all host tokens before any
       // native session is released; successful teardown frees generated
       // keys and registry exactly once and keeps no borrowed state.
-      try{const retained=Array.from(mapValues.call(keys));mapClear.call(keys);
+      try{const retained=Array.from(mapValues.call(keys));mapClear.call(keys);mapClear.call(lineageTokens);mapClear.call(lineageKeys);
         registry.teardown();for(const key of retained)key.free();registry.free();state="closed";return {kind:"closed"};}
       catch{state="poisoned";return registryFault();}
     }
   };
+  if(DISPATCH_PROFILE){
+    binding.readContext=token=>read(token,key=>{
+      const result=decodeControl(registry.dispatch_context(key));
+      require(result.tag===2,"dispatch-control");
+      const lineage=mapGet.call(lineageTokens,token);require(lineage!==undefined,"dispatch-control");
+      return ok({...result.context,lineage});
+    });
+    binding.dispatch=(token,lineage,input)=>{
+      const checked=lookup(token);if(checked.kind!=="ok")return checked;
+      const asserted=lookupLineage(lineage);if(asserted.kind!=="ok")return asserted;
+      const captured=captureOwned(input,MAX_COMMAND);
+      if(captured.kind==="refused"){
+        if(captured.diagnostic.code==="transfer-limit")return dispatchRefused("wire","quota-rejected","limit-exceeded","wasm-bridge-v1",undefined,{id:"bridge-command-bytes",maximum:MAX_COMMAND});
+        if(captured.diagnostic.code==="internal-bootstrap")return {kind:"not-committed",diagnostic:{code:"internal-dispatch"}};
+        return dispatchRefused("wire","malformed-data","invalid-field-shape","wasm-bridge-v1");
+      }
+      let raw;
+      try{raw=registry.dispatch(checked.value,asserted.value,captured.value);}
+      catch(error){
+        const known=nativeDispatchFailure(error);
+        if(known!==null)return known;
+        // Only a definite native refusal can establish no mutation.
+        if(error==="invalid-handle")return invalidHandle();
+        return uncertain();
+      }
+      try{
+        const result=decodeControl(raw);
+        require((result.tag===0||result.tag===1)&&mapGet.call(lineageTokens,token)===lineage,"dispatch-control");
+        const context={...result.context,lineage};
+        return result.tag===1?{kind:"accepted",projection:"snapshot-required",context}:{kind:"no-change",context};
+      }catch{return uncertain();}
+    };
+  }
   freezeHandleObject(binding);
   return binding;
 }
@@ -349,7 +446,11 @@ export async function initializeBootstrap(options){
   return initialize(options);
 }
 export async function initializeHandles(options){
-  if(!HANDLE_PROFILE)return refused("unsupported-bootstrap-family");
+  if(!HANDLE_PROFILE||DISPATCH_PROFILE)return refused("unsupported-bootstrap-family");
+  return initialize(options);
+}
+export async function initializeDispatch(options){
+  if(!DISPATCH_PROFILE)return refused("unsupported-bootstrap-family");
   return initialize(options);
 }
 async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={}){
@@ -361,7 +462,7 @@ async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={})
     // first await. Later changes to any caller row/array cannot replace
     // resource paths, extents or digests during async loading.
     const stable=JSON.parse(canonical(approvedRecord,MAX_METADATA*2));
-    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema===(HANDLE_PROFILE?"solace.wasm-handles-approved-build.v1":"solace.wasm-bootstrap-approved-build.v1"),"expected-record-shape");
+    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema===(DISPATCH_PROFILE?"solace.wasm-dispatch-approved-build.v1":HANDLE_PROFILE?"solace.wasm-handles-approved-build.v1":"solace.wasm-bootstrap-approved-build.v1"),"expected-record-shape");
     const m=stable.manifest,rows=metadataShape(m);
     const expected=encoder.encode(canonical(m));
     require(Number.isSafeInteger(stable.manifestSizeBytes)&&stable.manifestSizeBytes===expected.byteLength&&typeof stable.manifestSha256==="string"&&HEX64.test(stable.manifestSha256)&&await sha256(expected)===stable.manifestSha256,"expected-record-mismatch");
@@ -382,6 +483,11 @@ async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={})
     const glue=await import(blob);
     await glue.default({module_or_path:wasmBytes});
     const identity=`${STATIC.scope}|${STATIC.abiRevision}|${STATIC.wireKind}|${STATIC.wireRevision}|${BUILD_PAIR}|${SOURCE_REVISION}|${FAMILIES.join(",")}`;
+    if(DISPATCH_PROFILE){
+      require(typeof glue.solace_dispatch_build_metadata==="function"&&typeof glue.solace_dispatch_registry==="function","module-metadata-mismatch");
+      require(glue.solace_dispatch_build_metadata()===identity,"module-metadata-mismatch");
+      return {kind:"ready",binding:makeHandleBinding(glue.solace_dispatch_registry())};
+    }
     if(HANDLE_PROFILE){
       require(typeof glue.solace_handles_build_metadata==="function"&&typeof glue.solace_handles_registry==="function","module-metadata-mismatch");
       require(glue.solace_handles_build_metadata()===identity,"module-metadata-mismatch");

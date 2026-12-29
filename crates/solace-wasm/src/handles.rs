@@ -1,8 +1,14 @@
 //! Actual bounded local handle ownership for WASM-004. This registry owns
 //! fully admitted core sessions through BootstrapDocument. A portable ID,
 //! a revision, a pointer or a serialized value is never a live handle.
-use crate::build_and_load::{BootstrapDocument, BootstrapError};
-use solace_core::transactions::TransactionContext;
+use crate::{
+    build_and_load::{BootstrapDocument, BootstrapError},
+    dispatch::{CONTROL_BYTES, DispatchError, write_control},
+};
+use solace_core::{
+    selection_mapping::SelectionTransactionOutcome,
+    transactions::{TransactionContext, TransactionOutcome},
+};
 use std::rc::{Rc, Weak};
 
 pub const LIVE_HANDLE_LIMIT: usize = 16;
@@ -13,6 +19,63 @@ pub enum HandleError {
     LiveLimit,
     GenerationExhausted,
     Open(BootstrapError),
+}
+
+/// Distinct from a core rejection and from an interrupted handoff.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum DispatchHandleError {
+    Handle(HandleError),
+    Dispatch(DispatchError),
+    NotCommitted,
+    OutcomeUncertain,
+}
+impl From<HandleError> for DispatchHandleError {
+    fn from(value: HandleError) -> Self {
+        Self::Handle(value)
+    }
+}
+pub struct DispatchContext {
+    stamp: u64,
+    context: TransactionContext,
+}
+impl DispatchContext {
+    pub fn stamp(&self) -> u64 {
+        self.stamp
+    }
+    pub fn context(&self) -> &TransactionContext {
+        &self.context
+    }
+}
+/// One actual native outcome and already reserved bounded control space.
+/// Future compact-response adapters consume this same outcome, not a
+/// replay or a second snapshot-derived edit.
+pub struct DispatchReceipt {
+    outcome: SelectionTransactionOutcome,
+    stamp: u64,
+    control: Vec<u8>,
+}
+impl DispatchReceipt {
+    pub fn outcome(&self) -> &SelectionTransactionOutcome {
+        &self.outcome
+    }
+    pub fn into_control_bytes(mut self) -> Result<Vec<u8>, DispatchHandleError> {
+        let (tag, context, next) = match self.outcome.transaction() {
+            TransactionOutcome::Changed(transition) => {
+                (1, transition.context(), transition.revision())
+            }
+            TransactionOutcome::NoChange { context, revision } => (0, context, *revision),
+        };
+        write_control(&mut self.control, tag, self.stamp, context, next)
+            .ok_or(DispatchHandleError::OutcomeUncertain)?;
+        Ok(self.control)
+    }
+}
+fn reserve_control() -> Result<Vec<u8>, DispatchHandleError> {
+    let mut bytes = Vec::new();
+    bytes
+        .try_reserve_exact(CONTROL_BYTES)
+        .map_err(|_| DispatchHandleError::NotCommitted)?;
+    Ok(bytes)
 }
 
 /// An internal typed identity. Its private fields cannot be reconstructed
@@ -28,6 +91,7 @@ struct Slot {
     generation: u32,
     retired: bool,
     document: Option<BootstrapDocument>,
+    lineage_stamp: Option<u64>,
 }
 impl Slot {
     fn vacant() -> Self {
@@ -35,6 +99,7 @@ impl Slot {
             generation: 1,
             retired: false,
             document: None,
+            lineage_stamp: None,
         }
     }
     fn invalidate(&mut self) -> Option<BootstrapDocument> {
@@ -43,6 +108,7 @@ impl Slot {
             Some(next) => self.generation = next,
             None => self.retired = true,
         }
+        self.lineage_stamp = None;
         self.document.take()
     }
 }
@@ -54,6 +120,7 @@ pub struct HandleRegistry {
     owner: Rc<()>,
     slots: [Slot; LIVE_HANDLE_LIMIT],
     disposed: bool,
+    next_stamp: Option<u64>,
 }
 impl Default for HandleRegistry {
     fn default() -> Self {
@@ -66,6 +133,7 @@ impl HandleRegistry {
             owner: Rc::new(()),
             slots: std::array::from_fn(|_| Slot::vacant()),
             disposed: false,
+            next_stamp: Some(1),
         }
     }
 
@@ -101,14 +169,92 @@ impl HandleRegistry {
         // Only publish the actual slot after complete bounded codec + core
         // admission succeeds. Failed input cannot consume a slot.
         let document = BootstrapDocument::open_known_portable(source).map_err(HandleError::Open)?;
+        Ok(self.publish(index, document, None))
+    }
+    fn publish(
+        &mut self,
+        index: usize,
+        document: BootstrapDocument,
+        stamp: Option<u64>,
+    ) -> HandleKey {
         let slot = &mut self.slots[index];
         let key = HandleKey {
             owner: Rc::downgrade(&self.owner),
             slot: index,
             generation: slot.generation,
         };
+        slot.lineage_stamp = stamp;
         slot.document = Some(document);
+        key
+    }
+    pub fn check_dispatch_open(&self) -> Result<(), DispatchHandleError> {
+        self.available()?;
+        self.next_stamp.ok_or(HandleError::GenerationExhausted)?;
+        Ok(())
+    }
+    pub fn open_dispatch_known_portable(
+        &mut self,
+        source: &[u8],
+    ) -> Result<HandleKey, DispatchHandleError> {
+        let index = self.available()?;
+        let stamp = self.next_stamp.ok_or(HandleError::GenerationExhausted)?;
+        let document = BootstrapDocument::open_projected(source)?;
+        // No stamp or slot consumed by failed codec/projection admission.
+        let key = self.publish(index, document, Some(stamp));
+        self.next_stamp = stamp.checked_add(1);
         Ok(key)
+    }
+    fn dispatch_stamp(&self, index: usize) -> Result<u64, DispatchHandleError> {
+        self.slots[index]
+            .lineage_stamp
+            .ok_or(HandleError::InvalidHandle.into())
+    }
+    pub fn dispatch_context(
+        &self,
+        key: &HandleKey,
+    ) -> Result<DispatchContext, DispatchHandleError> {
+        let index = self.checked_slot(key)?;
+        let stamp = self.dispatch_stamp(index)?;
+        Ok(DispatchContext {
+            stamp,
+            context: self.context(key)?,
+        })
+    }
+    pub fn context_control(&self, key: &HandleKey) -> Result<Vec<u8>, DispatchHandleError> {
+        let context = self.dispatch_context(key)?;
+        let mut control = reserve_control()?;
+        write_control(
+            &mut control,
+            2,
+            context.stamp,
+            &context.context,
+            context.context.base_revision,
+        )
+        .ok_or(DispatchHandleError::NotCommitted)?;
+        Ok(control)
+    }
+    pub fn dispatch(
+        &mut self,
+        key: &HandleKey,
+        lineage: &HandleKey,
+        source: &[u8],
+    ) -> Result<DispatchReceipt, DispatchHandleError> {
+        // Both opaque capabilities and dispatch eligibility are checked
+        // before reading a body or allocating a control response.
+        let index = self.checked_slot(key)?;
+        let stamp = self.dispatch_stamp(index)?;
+        let asserted = self.dispatch_context(lineage)?;
+        let control = reserve_control()?;
+        let document = self.slots[index]
+            .document
+            .as_mut()
+            .ok_or(HandleError::InvalidHandle)?;
+        let outcome = document.dispatch(asserted.context, asserted.stamp, source)?;
+        Ok(DispatchReceipt {
+            outcome,
+            stamp,
+            control,
+        })
     }
 
     fn checked_slot(&self, key: &HandleKey) -> Result<usize, HandleError> {
@@ -175,6 +321,24 @@ mod tests {
     use super::*;
     const A: &[u8] = include_bytes!("../../../tests/fixtures/wasm/handles-v1/A-ink.json");
 
+    #[test]
+    fn projected_lineage_stamp_never_wraps_or_revives() {
+        let mut r = HandleRegistry::new();
+        let first = r.open_dispatch_known_portable(A).unwrap();
+        r.next_stamp = Some(u64::MAX);
+        let last = r.open_dispatch_known_portable(A).unwrap();
+        assert_eq!(r.dispatch_context(&last).unwrap().stamp(), u64::MAX);
+        assert_eq!(r.dispatch_context(&first).unwrap().stamp(), 1);
+        r.close(&last).unwrap();
+        assert!(matches!(
+            r.open_dispatch_known_portable(A),
+            Err(DispatchHandleError::Handle(
+                HandleError::GenerationExhausted
+            ))
+        ));
+        assert_eq!(r.live_count(), 1);
+        assert_eq!(r.dispatch_context(&first).unwrap().stamp(), 1);
+    }
     #[test]
     fn generation_exhaustion_retires_slot_without_revival() {
         let mut r = HandleRegistry::new();

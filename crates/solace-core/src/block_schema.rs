@@ -99,7 +99,7 @@ impl SchemaIdentity {
         self.version
     }
 
-    fn is_review(&self) -> bool {
+    pub(crate) fn is_review(&self) -> bool {
         self.id == REVIEW_SCHEMA_ID && self.version == REVIEW_SCHEMA_VERSION
     }
 }

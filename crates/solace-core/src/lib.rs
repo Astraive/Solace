@@ -16,6 +16,7 @@ pub mod change_sets;
 pub mod guarded_session;
 pub mod mark_edits;
 pub mod model;
+pub mod projection_budget;
 pub mod property_edits;
 pub mod public_errors;
 pub mod redo;
@@ -43,6 +44,18 @@ impl Revision {
     /// Begin an independently managed document lineage.
     pub const fn initial() -> Self {
         Self(0)
+    }
+
+    /// Exact little-endian counter representation for the reviewed v1
+    /// bridge context. These bytes identify no lineage or authority.
+    pub const fn bridge_v1_bytes(self) -> [u8; 8] {
+        self.0.to_le_bytes()
+    }
+
+    /// Decode only the declared expected revision; the actual transaction
+    /// still validates its independently bound document/lineage context.
+    pub const fn from_bridge_v1_bytes(bytes: [u8; 8]) -> Self {
+        Self(u64::from_le_bytes(bytes))
     }
 
     /// Obtain the next revision, or refuse if the internal range is exhausted.

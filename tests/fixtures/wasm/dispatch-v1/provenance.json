@@ -1,0 +1,156 @@
+{
+  "fixtureId": "wasm005-revisioned-dispatch-original",
+  "fixtureRevision": 1,
+  "origin": "Original Solace contribution authored on behalf of NeerajCodz; independent synthetic literal model, commands and expected semantic rows. No user, workspace or external source data. Two leading-scalar variants derived only from the original exact A/mixed bytes by prefixing U+FEFF to the document ID and updating explicit frame widths.",
+  "permission": "Original synthetic Solace issue WASM-005 #131 contribution authorized for the repository and the named native/verified browser dispatch checks; no third-party asset or blanket package license claim.",
+  "reviewDisposition": "Independent QA desk review 2026-12-29: exact nine original literal bytes eligible for scoped public admission (native dispatch/projection and verified ABI3 browser only); final immutable source/procedure recheck, actual evidence and maintainer acceptance required before publication. No broader scope or runtime qualification.",
+  "allowedTargets": [
+    "locked Rust native dispatch/projection tests",
+    "verified emitted WASM-005 ABI3 actual sandboxed browser fixture"
+  ],
+  "retention": "Keep these small original exact bytes, their explicit provenance and approved public scoped receipts in Solace; recheck any byte/procedure/profile/target/ownership change. No private source, raw browser traces or identifying data.",
+  "scope": "Known projected control only, no compact response, public snapshot/capture, opaque editing, runtime on other platforms or broad release support. Stamp1 literal calibration for a fresh first handle; actual browser uses actual returned opaque lineage and exact stamp, not an inferred capability.",
+  "fixtures": [
+    {
+      "path": "a.json",
+      "bytes": 785,
+      "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb",
+      "expectation": "known same lexical A, Unicode sparse marks"
+    },
+    {
+      "path": "b.json",
+      "bytes": 686,
+      "sha256": "1aa7bc290951df0067bbf81f4506f026822a9dab844a56ed9b32ec44645c8f61",
+      "expectation": "known sibling B separate actual lineage"
+    },
+    {
+      "path": "after.json",
+      "bytes": 785,
+      "sha256": "49e8e24368abb885c004c58410385b2769a65e18163d4ce7e0e4b746b1646ab4",
+      "expectation": "independent mixed final semantic model, not exported by product"
+    },
+    {
+      "path": "mixed-command.bin",
+      "bytes": 324,
+      "sha256": "b7aabfa15dd4ed75dd736acc294b1b351fb07ae37c4989e182b139761841de5a",
+      "expectation": "324-byte original SDP1 mixed 8 ordered operations, stamp1 calibration, revision0"
+    },
+    {
+      "path": "late-invalid-command.bin",
+      "bytes": 183,
+      "sha256": "20c6621830be4a21a8dd939efa69162b8f43d9beffaf916b3ee9588332799cba",
+      "expectation": "183-byte original late invalid scalar operation 1 after valid earlier append, expected revision1"
+    },
+    {
+      "path": "no-change-command.bin",
+      "bytes": 123,
+      "sha256": "c1d4301beb6bd9ed897937fe1c30ea35af582aeb86e600baa75d2b9e62e0daeb",
+      "expectation": "123-byte actual no-change zero operations, revision1"
+    },
+    {
+      "path": "over-count-command.bin",
+      "bytes": 123,
+      "sha256": "d73c40d4147f80b36edb3dc361613284d78cdd496d9be83dc39c8c3971c29faa",
+      "expectation": "123-byte count-only declared 1025, refuse known quota before missing later frames"
+    },
+    {
+      "path": "bom-leading-doc.json",
+      "bytes": 788,
+      "sha256": "06f4f607de5767ffa8d7f56f6e1d886adb85ff599f37c853201f4c32fb2feb2e",
+      "expectation": "original A valid logical document ID prefixed U+FEFF (not an envelope BOM)"
+    },
+    {
+      "path": "bom-command.bin",
+      "bytes": 327,
+      "sha256": "f4f9360cd9ef42e77a1ad9de6f35db28830c9b21b4cc2cb137b713ffb72ed759",
+      "expectation": "original mixed frame exact new leading ID token +3 bytes, fresh stamp1 calibration"
+    }
+  ],
+  "acceptedSourcePins": [
+    {
+      "path": "docs/architecture/contracts/wasm-boundary.md",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 23051,
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-versioning.md",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 18741,
+      "sha256": "17ee53faae9dd51aae9f7153b0e9cb9615e9d3d6c1ed898cad34c2d14411c7df"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    {
+      "path": "docs/architecture/contracts/change-sets.md",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 19976,
+      "sha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6"
+    },
+    {
+      "path": "docs/quality/fixture-provenance.md",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416"
+    },
+    {
+      "path": "crates/solace-core/src/transactions.rs",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 29729,
+      "sha256": "7e026a1f532f6e6ad363981cd19d8e8b906f66b86bc93d9ac2f86ee80de2f095"
+    },
+    {
+      "path": "crates/solace-core/src/public_errors.rs",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 27401,
+      "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+    },
+    {
+      "path": "crates/solace-wasm/src/handles.rs",
+      "base": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+      "bytes": 7429,
+      "sha256": "ef90a70cb7f0777b163299fe6f05747c85f1de8d0ccda791213be694a2f8e4de"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "crates/solace-core/tests/projection_budget.rs",
+      "bytes": 9026,
+      "sha256": "4159114a42bdaf464396c24a82616d094cecd8e51b081d35c8ada59cefe0aa4a"
+    },
+    {
+      "path": "crates/solace-wasm/tests/dispatch.rs",
+      "bytes": 18797,
+      "sha256": "9f1ecb2fd8f3d2edd478e2fd4501720b4988466269ac1ee8471fefcd39911559"
+    },
+    {
+      "path": "crates/solace-wasm/tests/dispatch_handles.rs",
+      "bytes": 6405,
+      "sha256": "3b9198254cadaea3f7a731ad454616ac9053d58c3eca5c28341e4305eca6a34e"
+    },
+    {
+      "path": "tests/browser/wasm/dispatch-fixture.mjs",
+      "bytes": 12728,
+      "sha256": "2b72ad897394657d2a97125522e311d46881200be3b426d37bd6f205c7e3ec39"
+    },
+    {
+      "path": "tests/browser/wasm/dispatch.test.ts",
+      "bytes": 1552,
+      "sha256": "f289c16e0cd66704e0b04fa5864229b9bfb055ccb35715667cc4bf89311bd0d6"
+    },
+    {
+      "path": "tests/browser/wasm/run-bootstrap-browser.py",
+      "bytes": 12605,
+      "sha256": "7d11c539b2b678f6731e51d632184eae45a56f215c288b846b3bc5fd8e94e040"
+    }
+  ],
+  "generatedControls": {
+    "native": "Deterministic original test-only frame generation in dispatch.rs test helper: actual raw64MiB valid extent but malformed trailing bytes and +1, operation count1024 equality and 1025 declared bound, seven full 1MiB insert texts plus 1048568-byte tail and 8 empty-record bytes inclusive 8MiB, plus one more byte; exact fixture inputs and typed outcomes, not producer-generated reference.",
+    "projection": "Small native actual projected cap252 calibration with independently fixed header/row cost, mixed final equal and valid +1 text/new mark run refusal preserving previous actual Arc/history/outbound. Production fixed known-profile formula is independent of the test calibration. Independent native test-only SPS1 field writer on actual A, B, mixed final and valid leading-scalar model verifies actual complete projected extent, not a public capture implementation.",
+    "browser": "Use actual copied owned command bytes, exact field comparison via bounded independent read-only small-model fixture, actual stale/late/refusal/count/transfer/lineage/opaque/leading identity; no full capture or host cursor claim."
+  }
+}
