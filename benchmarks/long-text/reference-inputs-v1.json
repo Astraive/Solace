@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "scope": "original CORE029 authored literal unmarked reference; generated pre-execution by motif and scalar/UTF16/independent EGC arithmetic, no captured engine output",
+  "records": [
+    {
+      "size": 65520,
+      "profile": "ascii",
+      "seed": "fixed original literal motifs",
+      "count": 3276,
+      "selectedRecord": 1638,
+      "baseByte": 32760,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "0123456789abcdefghij",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 20,
+          "expectedByteLength": 65520,
+          "expectedUtf16Length": 65520,
+          "expectedEGCCount": 65520,
+          "expectedTextSha256": "dce50f0739523b85fe10783ad738d0a4ed817d123928364e92ffae9acfaaf92c"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "0!123456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 21,
+          "changedRecordEGC": 21,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 65521,
+          "expectedEGCCount": 65521,
+          "expectedTextSha256": "aea53beeec628b085762a78064648c2b66addc9e3169324e95986cb2caeef586"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "0!Q456789abcdefghij",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 19,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 65519,
+          "expectedUtf16Length": 65519,
+          "expectedEGCCount": 65519,
+          "expectedTextSha256": "b7ef7621716724f84d3a1d7fa2c9a34b75e17ae09719733c29b36a3adfd9ecc1"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 65520,
+          "expectedEGCCount": 65519,
+          "expectedTextSha256": "14388bd4b5c5737652ea35b5f0cc8cd650aa6bd4bd854126f6cbf9f4c9cc3bb0"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 65520,
+          "expectedEGCCount": 65519,
+          "expectedTextSha256": "14388bd4b5c5737652ea35b5f0cc8cd650aa6bd4bd854126f6cbf9f4c9cc3bb0"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "0!456789abcdefghij",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 18,
+          "changedRecordEGC": 18,
+          "expectedByteLength": 65518,
+          "expectedUtf16Length": 65518,
+          "expectedEGCCount": 65518,
+          "expectedTextSha256": "a53411d4b499720767c22cd2b76c6bee462ff3b70a8472497f48c4e01d86080a"
+        }
+      ]
+    },
+    {
+      "size": 65520,
+      "profile": "mixed",
+      "seed": "fixed original literal motifs",
+      "count": 3276,
+      "selectedRecord": 1638,
+      "baseByte": 32760,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "Aé👩‍💻אבZ",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 65520,
+          "expectedUtf16Length": 36036,
+          "expectedEGCCount": 19656,
+          "expectedTextSha256": "8793c48e5ca8d4bf796545cfb51964aaaffead02b51353e6a75199b5a3bf5894"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "A!é👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 36037,
+          "expectedEGCCount": 19657,
+          "expectedTextSha256": "94b9a01ead3a68adfc79dcf5279e741d6539615f67fac93a5a5df3c833de79c5"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "A!Q👩‍💻אבZ",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 65519,
+          "expectedUtf16Length": 36036,
+          "expectedEGCCount": 19657,
+          "expectedTextSha256": "6979a60e30bdc475c67a04159e45770a63350cdd2ebe70b535159da04f8ca7b7"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 36037,
+          "expectedEGCCount": 19657,
+          "expectedTextSha256": "6ee9fb80871063ba11bba011470c28052e0888888d0d5620d1f144298d0cf6ba"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 65521,
+          "expectedUtf16Length": 36037,
+          "expectedEGCCount": 19657,
+          "expectedTextSha256": "6ee9fb80871063ba11bba011470c28052e0888888d0d5620d1f144298d0cf6ba"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "A!👩‍💻אבZ",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 10,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 65518,
+          "expectedUtf16Length": 36035,
+          "expectedEGCCount": 19656,
+          "expectedTextSha256": "5ba1bc0219199d39b5b973f82249d2a003e6410e1a8f3487614bdbc2f1505efd"
+        }
+      ]
+    },
+    {
+      "size": 524280,
+      "profile": "ascii",
+      "seed": "fixed original literal motifs",
+      "count": 26214,
+      "selectedRecord": 13107,
+      "baseByte": 262140,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "0123456789abcdefghij",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 20,
+          "expectedByteLength": 524280,
+          "expectedUtf16Length": 524280,
+          "expectedEGCCount": 524280,
+          "expectedTextSha256": "ee3896e75ebf2fed62565df7e2aabe16daecf4f69aaff41a1713c24be5d4b3a3"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "0!123456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 21,
+          "changedRecordEGC": 21,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 524281,
+          "expectedEGCCount": 524281,
+          "expectedTextSha256": "047c7dd85cd82b0d5c327237289ab12524a7a1dea0fb50fa109f9df3d263254d"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "0!Q456789abcdefghij",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 19,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 524279,
+          "expectedUtf16Length": 524279,
+          "expectedEGCCount": 524279,
+          "expectedTextSha256": "5da6664ec53e5efc83e3aa2c673bbb4fa78ca2474fda71493be165436e7e0c86"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 524280,
+          "expectedEGCCount": 524279,
+          "expectedTextSha256": "e152d802c637afa441fd3e80c7833611efd1e03dfa075eba4ab07b7a2d96c71b"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 524280,
+          "expectedEGCCount": 524279,
+          "expectedTextSha256": "e152d802c637afa441fd3e80c7833611efd1e03dfa075eba4ab07b7a2d96c71b"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "0!456789abcdefghij",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 18,
+          "changedRecordEGC": 18,
+          "expectedByteLength": 524278,
+          "expectedUtf16Length": 524278,
+          "expectedEGCCount": 524278,
+          "expectedTextSha256": "cd5ce0e4a43c79163632128c24267433cd405beda09f46ae0dab1105c7f6f1cc"
+        }
+      ]
+    },
+    {
+      "size": 524280,
+      "profile": "mixed",
+      "seed": "fixed original literal motifs",
+      "count": 26214,
+      "selectedRecord": 13107,
+      "baseByte": 262140,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "Aé👩‍💻אבZ",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 524280,
+          "expectedUtf16Length": 288354,
+          "expectedEGCCount": 157284,
+          "expectedTextSha256": "4e34e5e498a97da1aa45fc90043f39f53f035715969331526dd8416a37db5829"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "A!é👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 288355,
+          "expectedEGCCount": 157285,
+          "expectedTextSha256": "9c60d03448ae1da7af5a4ab1dc8995337bf17b79660553e7a88583a8beff086b"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "A!Q👩‍💻אבZ",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 524279,
+          "expectedUtf16Length": 288354,
+          "expectedEGCCount": 157285,
+          "expectedTextSha256": "a056ed30290d5a3fbfe24b4388e82332cac7d7b292746202dcbbd48be9a268fb"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 288355,
+          "expectedEGCCount": 157285,
+          "expectedTextSha256": "c760e3385ea97fe01865e04b6ade3b1422c7e41b8f4486b58bcbc3010f72a392"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 524281,
+          "expectedUtf16Length": 288355,
+          "expectedEGCCount": 157285,
+          "expectedTextSha256": "c760e3385ea97fe01865e04b6ade3b1422c7e41b8f4486b58bcbc3010f72a392"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "A!👩‍💻אבZ",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 10,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 524278,
+          "expectedUtf16Length": 288353,
+          "expectedEGCCount": 157284,
+          "expectedTextSha256": "bfeddac200f7d680a15d5bb30d9020095b44c6fc5bd6db6a279ed78c3f561c1c"
+        }
+      ]
+    },
+    {
+      "size": 1048560,
+      "profile": "ascii",
+      "seed": "fixed original literal motifs",
+      "count": 52428,
+      "selectedRecord": 26214,
+      "baseByte": 524280,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "0123456789abcdefghij",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 20,
+          "expectedByteLength": 1048560,
+          "expectedUtf16Length": 1048560,
+          "expectedEGCCount": 1048560,
+          "expectedTextSha256": "0deb276798988fcc5806f02cf7ca7f72b50cc293afcf1990621b496843837084"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "0!123456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 21,
+          "changedRecordEGC": 21,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 1048561,
+          "expectedEGCCount": 1048561,
+          "expectedTextSha256": "28645c51118a96e032169c722d495b541133b83ce31bd7966478f95aab854df8"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "0!Q456789abcdefghij",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 19,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 1048559,
+          "expectedUtf16Length": 1048559,
+          "expectedEGCCount": 1048559,
+          "expectedTextSha256": "0a60c3dbea7a8e7b3e669ecc9fcd3f0bf7397754bef646c5869a89e17d868a4b"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 1048560,
+          "expectedEGCCount": 1048559,
+          "expectedTextSha256": "dd5335b7ab10a883fcacf6eccf9f1309b1f7ffba0b66efea77a8d6c7798d2ec9"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "0!Q́456789abcdefghij",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 20,
+          "changedRecordEGC": 19,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 1048560,
+          "expectedEGCCount": 1048559,
+          "expectedTextSha256": "dd5335b7ab10a883fcacf6eccf9f1309b1f7ffba0b66efea77a8d6c7798d2ec9"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "0!456789abcdefghij",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 18,
+          "changedRecordEGC": 18,
+          "expectedByteLength": 1048558,
+          "expectedUtf16Length": 1048558,
+          "expectedEGCCount": 1048558,
+          "expectedTextSha256": "188c9d6fb5ca3fca9b500c5991ba45538e26f60dd703ed46e5c65fb6c81ff503"
+        }
+      ]
+    },
+    {
+      "size": 1048560,
+      "profile": "mixed",
+      "seed": "fixed original literal motifs",
+      "count": 52428,
+      "selectedRecord": 26214,
+      "baseByte": 524280,
+      "expected": [
+        {
+          "step": "initial",
+          "literalChangedRecord": "Aé👩‍💻אבZ",
+          "changedRecordBytes": 20,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 1048560,
+          "expectedUtf16Length": 576708,
+          "expectedEGCCount": 314568,
+          "expectedTextSha256": "786ad79fca1ba3a71bf2e0fd2e8b4f83981ee149591e7fbf93be0e0af6ecfec9"
+        },
+        {
+          "step": "insert-bang",
+          "literalChangedRecord": "A!é👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 576709,
+          "expectedEGCCount": 314569,
+          "expectedTextSha256": "ed59dfe02666e0cc269d22c1b94b10c38233d6036139de482fba2debc3beaaa4"
+        },
+        {
+          "step": "replace-three",
+          "literalChangedRecord": "A!Q👩‍💻אבZ",
+          "changedRecordBytes": 19,
+          "changedRecordUtf16": 11,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 1048559,
+          "expectedUtf16Length": 576708,
+          "expectedEGCCount": 314569,
+          "expectedTextSha256": "4ac191ae06d6f48908bc3a96e66cc24e132ed3592f95c48938a1213dbdc93e63"
+        },
+        {
+          "step": "append-combining",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 576709,
+          "expectedEGCCount": 314569,
+          "expectedTextSha256": "b0c824627170e82b5b774e025d8aa945b1cd6f54086b8d1fceca020c1f5023e9"
+        },
+        {
+          "step": "invalid-inside-cluster",
+          "literalChangedRecord": "A!Q́👩‍💻אבZ",
+          "changedRecordBytes": 21,
+          "changedRecordUtf16": 12,
+          "changedRecordEGC": 7,
+          "expectedByteLength": 1048561,
+          "expectedUtf16Length": 576709,
+          "expectedEGCCount": 314569,
+          "expectedTextSha256": "b0c824627170e82b5b774e025d8aa945b1cd6f54086b8d1fceca020c1f5023e9"
+        },
+        {
+          "step": "delete-cluster",
+          "literalChangedRecord": "A!👩‍💻אבZ",
+          "changedRecordBytes": 18,
+          "changedRecordUtf16": 10,
+          "changedRecordEGC": 6,
+          "expectedByteLength": 1048558,
+          "expectedUtf16Length": 576707,
+          "expectedEGCCount": 314568,
+          "expectedTextSha256": "22d10b86789353ca77885c8492af90ecd92ad6d0ca1d3627d221b6186153a1c8"
+        }
+      ]
+    }
+  ]
+}
