@@ -6,14 +6,15 @@ mod trace_inputs;
 mod trace_replay_fixtures;
 use solace_core::{
     Revision,
-    block_schema::PropertyValue,
+    block_schema::{PropertyValue, SchemaBoundSnapshot},
     block_store::Parent,
-    change_sets::{ChangeRecord, ChangeSetUnavailable, MarkAdjustment},
+    change_sets::{ChangeContinuityError, ChangeRecord, ChangeSetUnavailable, MarkAdjustment},
     model::{Block, BlockId, BlockProperties, BlockType},
     rich_text::Mark,
     selection_mapping::{
         AnchorRequest, MappedEndpoint, SelectionMapping, SelectionProjection, SelectionRequest,
     },
+    snapshot::RevisionedSnapshot,
     text_offsets::{Affinity, OffsetUnit, TextOffset},
     transactions::{
         CommittedTransition, TransactionBatch, TransactionContext, TransactionError,
@@ -234,15 +235,8 @@ fn expected_top(groups: &[fixture::Group]) -> String {
         |g| format!("{}:{}:1:{}", g.revision, g.revision, g.bytes),
     )
 }
-fn checkpoint(
-    s: &TransactionSession,
-    select: &SelectionProjection,
-    origin: &TransactionContext,
-) -> Fields {
+fn document_fields(snapshot: &SchemaBoundSnapshot) -> Fields {
     let mut fields = Fields::new();
-    let snapshot = s.snapshot();
-    context_fields(&mut fields, "context", &s.context(), origin);
-    context_fields(&mut fields, "selection.context", select.context(), origin);
     add(
         &mut fields,
         "document.revision",
@@ -298,6 +292,18 @@ fn checkpoint(
             Some(b.child_ids())
         );
     }
+    fields
+}
+fn checkpoint(
+    s: &TransactionSession,
+    select: &SelectionProjection,
+    origin: &TransactionContext,
+) -> Fields {
+    let mut fields = Fields::new();
+    let snapshot = s.snapshot();
+    context_fields(&mut fields, "context", &s.context(), origin);
+    context_fields(&mut fields, "selection.context", select.context(), origin);
+    fields.extend(document_fields(&snapshot));
     add(
         &mut fields,
         "document.retired",
@@ -585,6 +591,13 @@ fn expected_result(step: fixture::Step, before: fixture::Checkpoint) -> Fields {
             add(&mut result, "changes.affected", affected);
             add(&mut result, "changes.root-list", false);
             add(&mut result, "changes.continuity", "Ok(())");
+            add(&mut result, "consumer.mode", "ordinary-contiguous");
+            add(&mut result, "consumer.before", before.revision);
+            add(&mut result, "consumer.after", step.after.revision);
+            add(&mut result, "consumer.reapply", "Err(WrongBase)");
+            if matches!(step.id, "delete-anchored" | "divergent-property") {
+                add(&mut result, "consumer.unrecovered-base", "Err(WrongBase)");
+            }
             for (i, rec) in records.iter().enumerate() {
                 add(&mut result, &format!("changes.record.{i}"), rec);
             }
@@ -613,6 +626,16 @@ fn expected_result(step: fixture::Step, before: fixture::Checkpoint) -> Fields {
             add(&mut result, "changes.root-list", false);
             add(&mut result, "changes.ordinary-effects", 0);
             add(&mut result, "changes.compact-unavailable", true);
+            add(&mut result, "consumer.mode", "explicit-resnapshot");
+            add(&mut result, "consumer.before", before.revision);
+            add(&mut result, "consumer.after", step.after.revision);
+            expected_context(&mut result, "recovery.context", step.after.revision);
+            add(&mut result, "recovery.revision", step.after.revision);
+            for (key, value) in expected_checkpoint(step.after) {
+                if key.starts_with("document.") && key != "document.retired" {
+                    add(&mut result, &format!("recovery.{key}"), value);
+                }
+            }
         }
     }
     result
@@ -689,9 +712,146 @@ fn check_queue(s: &TransactionSession, accepted: &[Arc<CommittedTransition>], id
     }
 }
 
+// Tracks receipt continuity separately from the authoritative model and
+// the caller selection. It is deliberately not a renderer, portable
+// consumer/replay implementation, ACK cursor, or production delta API.
+// A history transition does not advance the held context until an explicit
+// real CORE025 capture is available. Retained old views are checked again.
+struct TestConsumer {
+    held: TransactionContext,
+    captures: Vec<(RevisionedSnapshot, Fields)>,
+    unrecovered_base: Option<TransactionContext>,
+}
+impl TestConsumer {
+    fn new(s: &TransactionSession) -> Self {
+        let actual = s.revisioned_snapshot();
+        assert!(Arc::ptr_eq(actual.view(), &s.snapshot()));
+        let held = actual.context().clone();
+        let fields = document_fields(actual.view());
+        Self {
+            held,
+            captures: vec![(actual, fields)],
+            unrecovered_base: None,
+        }
+    }
+    fn receive(
+        &mut self,
+        session: &TransactionSession,
+        select: &SelectionProjection,
+        event: &CommittedTransition,
+        fields: &mut Fields,
+        accepted: &[Arc<CommittedTransition>],
+        step: &str,
+    ) {
+        let origin = self.captures[0].0.context();
+        add(
+            fields,
+            "consumer.before",
+            revision_label(self.held.base_revision),
+        );
+        assert!(
+            self.held.same_lineage(event.context()),
+            "{step}: held lineage"
+        );
+        assert_eq!(
+            self.held.base_revision,
+            event.base_revision(),
+            "{step}: held base"
+        );
+        match event.change_set() {
+            Ok(delta) => {
+                add(fields, "consumer.mode", "ordinary-contiguous");
+                assert_eq!(
+                    delta.check_continuity(&self.held),
+                    Ok(()),
+                    "{step}: actual reader continuity"
+                );
+                if let Some(unrecovered) = self.unrecovered_base.take() {
+                    let refusal = delta.check_continuity(&unrecovered);
+                    assert_eq!(
+                        refusal,
+                        Err(ChangeContinuityError::WrongBase),
+                        "{step}: missing explicit recovery cannot advance"
+                    );
+                    add(fields, "consumer.unrecovered-base", format!("{refusal:?}"));
+                }
+                // Direct real records are observed and compared to the
+                // independent oracle; only their exact contiguous context
+                // is advanced here. No claim of full consumer replay.
+                self.held = session.context();
+                let refusal = delta.check_continuity(&self.held);
+                assert_eq!(
+                    refusal,
+                    Err(ChangeContinuityError::WrongBase),
+                    "{step}: duplicate actual delta"
+                );
+                add(fields, "consumer.reapply", format!("{refusal:?}"));
+            }
+            Err(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot) => {
+                add(fields, "consumer.mode", "explicit-resnapshot");
+                let stale = self.held.clone();
+                let model_before = session.snapshot();
+                let before = checkpoint(session, select, origin);
+                check_queue(session, accepted, step);
+                let actual = session.revisioned_snapshot();
+                assert!(
+                    Arc::ptr_eq(actual.view(), &model_before),
+                    "{step}: exact current immutable view"
+                );
+                assert_eq!(
+                    actual.revision(),
+                    event.revision(),
+                    "{step}: recovered successor"
+                );
+                // Capture must not drain either metadata intake, alter
+                // authoritative revision/history, retire IDs or selection.
+                assert_eq!(
+                    checkpoint(session, select, origin),
+                    before,
+                    "{step}: read changed session"
+                );
+                check_queue(session, accepted, step);
+                assert!(Arc::ptr_eq(&model_before, &session.snapshot()));
+                assert_eq!(
+                    self.held.base_revision, stale.base_revision,
+                    "{step}: capture is not automatic adoption"
+                );
+                context_fields(fields, "recovery.context", actual.context(), origin);
+                add(
+                    fields,
+                    "recovery.revision",
+                    revision_label(actual.revision()),
+                );
+                let document = document_fields(actual.view());
+                for (key, value) in &document {
+                    add(fields, &format!("recovery.{key}"), value);
+                }
+                self.unrecovered_base = Some(stale);
+                self.held = actual.context().clone(); // explicit test reader adoption
+                self.captures.push((actual, document));
+            }
+        }
+        add(
+            fields,
+            "consumer.after",
+            revision_label(self.held.base_revision),
+        );
+    }
+    fn assert_old_views(&self, step: &str) {
+        for (capture, expected) in &self.captures {
+            assert_eq!(
+                &document_fields(capture.view()),
+                expected,
+                "{step}: prior recovery view changed"
+            );
+        }
+    }
+}
+
 fn observe_trace() -> Vec<Observation> {
     let mut session = initial_session();
     let origin = session.context();
+    let mut consumer = TestConsumer::new(&session);
     let mut selected = session
         .resolve_selection(SelectionRequest::Caret(anchor(
             &origin,
@@ -797,7 +957,8 @@ fn observe_trace() -> Vec<Observation> {
                 step_id
             );
             assert_eq!(before_snapshot.revision(), before_context.base_revision);
-            accepted.push(event);
+            accepted.push(Arc::clone(&event));
+            consumer.receive(&session, &selected, &event, &mut result, &accepted, step_id);
         } else {
             assert!(
                 Arc::ptr_eq(&before_snapshot, &session.snapshot()),
@@ -806,6 +967,12 @@ fn observe_trace() -> Vec<Observation> {
             );
         }
         check_queue(&session, &accepted, step_id);
+        consumer.assert_old_views(step_id);
+        assert_eq!(
+            consumer.held.base_revision,
+            session.context().base_revision,
+            "{step_id}: exact attached revision after actual observation"
+        );
         let after = checkpoint(&session, &selected, &origin);
         observations.push(Observation {
             id: step_id,
@@ -821,6 +988,11 @@ fn observe_trace() -> Vec<Observation> {
             .filter(|e| e.history_replay().is_some())
             .count(),
         7
+    );
+    assert_eq!(
+        consumer.captures.len(),
+        8,
+        "initial + seven explicit actual recovery captures"
     );
     observations
 }
@@ -913,7 +1085,7 @@ fn native_mixed_trace_matches_frozen_independent_oracle() {
     let observations = observe_trace();
     compare(&observations, None).unwrap();
     println!(
-        "{}@{}: native semantic checkpoints {}/{}; specialized recovery Not run (pre-CORE025 basis)",
+        "{}@{}: native semantic checkpoints {}/{}; seven specialized replays explicitly recovered by real CORE025 captures; actual ordinary continuity checked",
         fixture::FIXTURE_ID,
         fixture::REVISION,
         observations.len(),
@@ -961,6 +1133,18 @@ fn calibrated_oracle_refuses_exact_mismatch_and_incomplete_trace() {
             "result",
             "changes.record.0",
             "move|G3|G1|1|G2|1",
+        ),
+        (
+            "redo-format",
+            "result",
+            "recovery.document.blocks.P3.text",
+            "solar bind",
+        ),
+        (
+            "divergent-property",
+            "result",
+            "consumer.unrecovered-base",
+            "Ok(())",
         ),
     ] {
         let mismatch = compare(&actual, Some((id, boundary, field, mutated)))

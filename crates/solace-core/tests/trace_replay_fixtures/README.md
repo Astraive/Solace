@@ -66,4 +66,14 @@ contents/order through each real undo/redo result.
 
 Seven specialized history transitions provide real replay metadata but no
 successful ordinary compact records; explicit snapshot recovery is a separate
-CORE-025 scope. A native trace must not fabricate missing record payloads.
+CORE-025 scope. The actual native test obtains one initial immutable
+capture and one explicit fresh capture after each specialized transition.
+It compares the full captured document and scope/revision against the
+same original successor oracle, proves previously held views unchanged,
+and verifies the read leaves local undo/redo, receipt queues, and current
+revision untouched. The test reader uses actual contiguous compact
+receipt contexts after explicit adoption, refuses an unrecovered stale
+base and refuses duplicate deltas; it is not a complete renderer/portable
+consumer implementation. A native trace must not fabricate missing records.
+The two additional mismatch controls alter expected recovered text and
+the expected wrong-base refusal at the exact named operation.

@@ -45,8 +45,8 @@
       "retention": "preserve-historical-revisions"
     },
     "expectation": {
-      "checkpoint": "21 ordered checkpoints: exact committed document/root/preorder/stable IDs/type/properties/children/text/sparse marks; context and selection endpoint roles/units/affinities; history depths, top group original revision and logical charge; result, typed error, actual ordinary compact records ordered and history replay explicit unavailable. NoChange/rejection/empty/selection-only leave current immutable view and metadata queues untouched.",
-      "contrast": "Change expected P3 character or undo successor revision and refuse exactly the operation and first mismatched field; other exact refusal/record/selection/history contrasts; omit final checkpoint and refuse.",
+      "checkpoint": "21 ordered checkpoints: exact committed document/root/preorder/stable IDs/type/properties/children/text/sparse marks; context and selection endpoint roles/units/affinities; history depths, top group original revision and logical charge; result, typed error, actual ordinary compact records ordered and history replay explicit unavailable. NoChange/rejection/empty/selection-only leave current immutable view and metadata queues untouched. Seven actual specialized HistoryReplay results refuse ordinary compact access and use separately adopted exact CORE025 revisioned snapshot context and immutable view; compare the captured document against the same authored successor, preserve previous immutable captures, queues and history, verify subsequent ordinary continuity and stale/reapplied wrong-base refusal.",
+      "contrast": "Change expected P3 character or undo successor revision and refuse exactly the operation and first mismatched field; other exact refusal/record/selection/history contrasts; omit final checkpoint and refuse. Refuse altered expected recovered text at redo-format, and falsely succeeding unrecovered predecessor continuity at divergent-property.",
       "limitation": "Native Rust only. ASCII selection fixture is not a broader Unicode, browser/WASM, DOM, actual device, network, timing or performance qualification."
     }
   }
