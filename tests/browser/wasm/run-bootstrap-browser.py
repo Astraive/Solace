@@ -26,6 +26,34 @@ def h(p:Path)->str:
         while chunk:=f.read(1048576):d.update(chunk)
     return d.hexdigest()
 
+def selection_inputs(compact):
+    # Exact tracked synthetic source fixture inventory; intentionally not
+    # the distinct manifest artifact PATHS allowlist. No arbitrary source
+    # file path or symlink is admitted.
+    names=("combine-adjust","combine-after","combine-before","delete-ancestor","delete-both",
+           "delete-direct","nochange-backward","split-specialized")
+    prefix="crates/solace-wasm/tests/independent_selection_fixtures/"
+    allowed={"sel-"+name+".bin":prefix+name+".bin" for name in names}
+    allowed.update({"sel-"+name+".scp1":prefix+"expected-scp1/"+name+".scp1"
+                    for name in names if name!="combine-adjust"})
+    records=compact["selectionFiles"]
+    assert isinstance(records,list) and len(records)==len(allowed)==15
+    assert {row["name"] for row in records}==set(allowed)
+    result={}
+    for row in records:
+        assert set(row)=={"name","path","bytes","sha256"}
+        name=row["name"]
+        assert row["path"]==allowed[name] and type(row["bytes"]) is int and 0<row["bytes"]<=4096
+        candidate=ROOT
+        for component in allowed[name].split("/"):
+            candidate=candidate/component
+            assert not candidate.is_symlink()
+        assert candidate.is_file() and ROOT.resolve() in candidate.resolve().parents
+        blob=V.bounded_file(candidate,row["bytes"])
+        assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
+        result[name]=blob
+    return result
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("artifact-root","approved-record","browser-executable","receipt-dir"):
@@ -103,11 +131,9 @@ def main():
                 blob=bytes.fromhex(row["hex"])
                 assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
                 inputs[row["name"]]=base64.b64encode(blob).decode();all_rows.append(row)
-            assert len(compact["selectionFiles"])==15
-            for row in compact["selectionFiles"]:
-                blob=V.bounded_file(V.safe_file(ROOT,row["path"]),row["bytes"])
-                assert len(blob)==row["bytes"] and hashlib.sha256(blob).hexdigest()==row["sha256"]
-                inputs[row["name"]]=base64.b64encode(blob).decode();all_rows.append(row)
+            for name,blob in selection_inputs(compact).items():
+                inputs[name]=base64.b64encode(blob).decode()
+            all_rows.extend(compact["selectionFiles"])
             assert len({r["name"] for r in all_rows})==len(all_rows)
             receipt["fixtureManifestSha256"]=hashlib.sha256(provenance).hexdigest()
             receipt["fixtureDigests"]={**source_digests,**{r["name"]:r["sha256"] for r in all_rows}}
