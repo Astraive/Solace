@@ -103,6 +103,22 @@ def target_artifacts(out:Path,target:Path,step:dict[str,Any],profile:str)->list[
         raise RuntimeError("native-artifacts-unavailable")
     return result
 
+def native_test_plan(cargo: str, selection: str) -> tuple[list[tuple[str, list[str]]], dict[str, Any]]:
+    profiles = ("debug", "release") if selection == "both" else (selection,)
+    if any(p not in ("debug", "release") for p in profiles):
+        raise RuntimeError("native-profile-selection")
+    outcomes = {p: {"status": "Not run", "reason": "not-started" if p in profiles else "not-selected"}
+                for p in ("debug", "release")}
+    commands = []
+    for profile in profiles:
+        argv = [cargo, "test", "--workspace", "--locked", "--offline"]
+        if profile == "release":
+            argv.append("--release")
+        argv.extend(["--jobs", "2", "--message-format=json", "--", "--test-threads=2"])
+        commands.append(("native-" + profile, argv))
+    return commands, outcomes
+
+
 def actual_test_observations(log: Path) -> dict[str, int]:
     rows = {"suites": 0, "passed": 0, "failed": 0, "ignored": 0}
     pattern = re.compile(r"^test result: ok\. (\d+) passed; (\d+) failed; (\d+) ignored;")
@@ -325,11 +341,15 @@ def browser_lane(a: argparse.Namespace, src: Path, out: Path, env: dict[str, str
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scope",choices=["native","bun","browser","all"],required=True)
+    p.add_argument("--native-profile",choices=["both","debug","release"],default="both",
+                   help="Select full workspace test profile(s); default both. Unselected profiles remain Not run.")
     p.add_argument("--receipt-dir",type=Path,required=True);p.add_argument("--repo",type=Path,default=Path.cwd())
     p.add_argument("--toolchain-dir",type=Path);p.add_argument("--wasm-toolchain-dir",type=Path)
     p.add_argument("--cargo-cache-dir",type=Path);p.add_argument("--bun-bin",type=Path)
     p.add_argument("--wasm-bindgen-bin",type=Path);p.add_argument("--bun-cache-dir",type=Path)
     a=p.parse_args()
+    if a.native_profile!="both" and a.scope not in ("native","all"):
+        p.error("--native-profile requires native or all scope")
     repo=a.repo.resolve();out=a.receipt_dir.resolve()
     if out.exists() or repo in out.parents or out==repo: raise SystemExit("fresh outside-source receipt-dir required")
     out.mkdir(parents=False,exist_ok=False)
@@ -373,7 +393,10 @@ def main()->int:
         env=dict(base_env)
         held=False;failed=False
         if a.scope in ("native","all"):
-            row={"id":"native","status":"Not run","steps":[],"artifacts":[]};summary["rows"].append(row)
+            _, profiles=native_test_plan("cargo",a.native_profile)
+            row={"id":"native","status":"Not run","steps":[],"artifacts":[],
+                 "nativeProfileSelection":a.native_profile,"testProfiles":profiles}
+            summary["rows"].append(row)
             if not a.toolchain_dir or not a.cargo_cache_dir:
                 row["reason"]="native-toolchain-or-cache-prerequisite";held=True
             else:
@@ -396,22 +419,32 @@ def main()->int:
                     env.update({"PATH":str(bin_dir)+os.pathsep+env.get("PATH",""),"CARGO_HOME":str(ch),"CARGO_TARGET_DIR":str(target),
                                 "RUSTC":str(bin_dir/"rustc"),"RUSTDOC":str(bin_dir/"rustdoc"),"CARGO_TERM_COLOR":"never"})
                     cargo=str(bin_dir/"cargo")
+                    test_steps,_=native_test_plan(cargo,a.native_profile)
                     cmds=[
                         ("native-fmt",[cargo,"fmt","--all","--check"]),
                         ("native-clippy",[cargo,"clippy","--workspace","--all-targets","--locked","--offline","--jobs","2","--","-D","warnings"]),
-                        ("native-debug",[cargo,"test","--workspace","--locked","--offline","--jobs","2","--message-format=json","--","--test-threads=2"]),
-                        ("native-release",[cargo,"test","--workspace","--locked","--offline","--release","--jobs","2","--message-format=json","--","--test-threads=2"]),
+                        *test_steps,
                         ("native-metadata",[cargo,"metadata","--no-deps","--locked","--offline","--format-version","1"]),
                         ("manifest-graph",[sys.executable,"scripts/check-workspace-boundaries.py"]),
                         ("repository-check",[sys.executable,"scripts/check-repository.py"])]
                     for label,argv in cmds:
                         step=run_step(out,label,argv,src,env);row["steps"].append(step)
-                        if step["status"]!="Pass":row["status"]="Fail";failed=True;break
-                        if label in ("native-debug","native-release"):
-                            row["artifacts"].extend(target_artifacts(out,target,step,label.removeprefix("native-")))
-                            step["testObservations"]=actual_test_observations(out/step["log"])
+                        profile=label.removeprefix("native-") if label in ("native-debug","native-release") else None
+                        if step["status"]!="Pass":
+                            if profile:
+                                row["testProfiles"][profile]={"status":step["status"],"reason":"test-step-not-passed"}
+                            row["status"]="Fail";failed=True;break
+                        if profile:
+                            try:
+                                artifacts=target_artifacts(out,target,step,profile)
+                                step["testObservations"]=actual_test_observations(out/step["log"])
+                            except (RuntimeError,OSError,ValueError,KeyError):
+                                row["testProfiles"][profile]={"status":"Fail","reason":"artifact-or-observation"}
+                                raise
+                            row["artifacts"].extend(artifacts)
+                            row["testProfiles"][profile]={"status":"Pass","testObservations":step["testObservations"]}
                     else:row["status"]="Pass"
-                except (RuntimeError,OSError,subprocess.SubprocessError) as e:
+                except (RuntimeError,OSError,ValueError,KeyError,subprocess.SubprocessError) as e:
                     row["status"]="Fail";row["reason"]="native-prerequisite-or-artifact-failure";failed=True
         if a.scope in ("bun","all"):
             row={"id":"bun","status":"Not run","steps":[]};summary["rows"].append(row)
@@ -459,6 +492,10 @@ def main()->int:
                     row.update(status="Fail",reason="source-preservation",observedStatus="Pass")
                     if "artifacts" in row:
                         row["artifacts"]=[]
+                    if row["id"]=="native":
+                        for profile in row["testProfiles"].values():
+                            if profile["status"]=="Pass":
+                                profile.update(status="Fail",reason="source-preservation",observedStatus="Pass")
                     if row["id"]=="browser":
                         summary["browserArtifactBuildStatus"]="Fail"
                         invalid={"schema":"solace.browser-build-receipt.v1","mode":"browser-artifact-build",

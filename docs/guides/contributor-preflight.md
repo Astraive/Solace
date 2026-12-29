@@ -243,8 +243,15 @@ not values, are recorded. Invoke it from a reviewed clean shell; do not
 disable safety checks or use Python optimized mode.
 
 The native lane runs fmt, strict all-target workspace Clippy, locked offline
-debug and optimized workspace tests (with explicit build jobs and test-thread
-limits), metadata, manifest graph and repository checks. It records actual
+workspace tests (with explicit build jobs and test-thread limits), metadata,
+manifest graph and repository checks. The default `--native-profile both`
+executes debug and optimized tests. Select `--native-profile debug` or
+`--native-profile release` only when reviewing that explicit full-workspace
+test profile (with `--scope native` or `--scope all`). The native row records
+the selected profile(s) and individual outcomes; an unselected profile stays
+`Not run` with reason `not-selected`. A scoped optimized Pass never claims
+the debug suite passed or substitutes for a later verification lane that
+requires both. It records actual
 test suite counts and Cargo compiler-artifact output identities, including
 nonempty test executables, paths relative to the fresh receipt directory,
 exact extents and SHA-256. A filename without an actual compiler-artifact
