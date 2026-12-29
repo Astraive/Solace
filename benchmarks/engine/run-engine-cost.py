@@ -18,6 +18,10 @@ ARMS=("compact","full-copy")
 SEED=20261228
 FIELDS=("size","scenario","arm","cache_state","tx_ns","copy_ns","snapshot_ns","rss_before_kib","rss_after_kib","hwm_kib","records","affected","changed_blocks","supplied_bytes","adjustment_runs","handoff_logical_bytes","history_logical_bytes","extra_blocks","extra_text_bytes","extra_roots","verdict")
 META=("pair","order","sample","start_unix_ns","wall_ns","exit_code","failure_kind","load1")
+# Actual semantic correctness is necessary but not sufficient evidence of
+# completed measurement. Missing required memory or other numeric observation
+# must invalidate both samples in that pair, not yield a blanket cell pass.
+MEASUREMENT_FIELDS=FIELDS[4:-1]
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -80,7 +84,10 @@ def summarize(rows,smoke):
     for row in rows:by.setdefault((int(row["size"]),row["scenario"],row["cache_state"],row["pair"]),[]).append(row)
     groups={}
     for (n,s,m,_),pair in by.items():
-        valid=len(pair)==2 and {x["arm"] for x in pair}==set(ARMS) and all(x["verdict"]=="Pass" for x in pair)
+        valid=len(pair)==2 and {x["arm"] for x in pair}==set(ARMS) and all(
+            x["verdict"]=="Pass" and all(str(x.get(field,"NA")).isdigit() for field in MEASUREMENT_FIELDS)
+            for x in pair
+        )
         g=groups.setdefault((n,s,m),{"scheduled":0,"valid":0,"samples":[]})
         g["scheduled"]+=1
         if valid:g["valid"]+=1;g["samples"].extend(pair)

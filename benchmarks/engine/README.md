@@ -73,6 +73,27 @@ interval, effect size or other product superiority from this internal
 descriptive measurement. Actual machine/cgroup/toolchain/build identity
 and uncontrolled shared-host contention/thermal limits are recorded.
 
+A correct child with missing RSS or another required numeric metric is
+still an incomplete measurement; preserve its raw record and withhold
+the entire paired cell's measurement pass if fewer than 30 valid pairs.
+The synthetic receipt-admission negative test is `python3
+benchmarks/engine/test-run-engine-cost.py` and does not execute the engine.
+
+## Fixture admission
+
+The rich recipe is original synthetic input approved under [SQA-S0
+#84](https://github.com/Astraive/Solace/issues/84) and [QA-003
+#50](https://github.com/Astraive/Solace/issues/50), deterministically
+reconstructed for [CORE-028 #109](https://github.com/Astraive/Solace/issues/109).
+The new original command recipe is authored by the authorized Solace
+CORE-028 contributor for this repository's native engine cost study.
+Explicit permitted use: native Linux debug/release clone-site instrumentation
+and native Linux optimized reset-process timing, plus repository publication
+of these original synthetic inputs and sanitized receipts. No external
+or user data or broader asset license/target claim. Pin all fixture/procedure
+source digests, exact build/source/target, and retain historic raw observations;
+new source, recipe or target requires re-evaluation, not silent replacement.
+
 No benchmark output is accepted until actual correctness, the distinct
 full-copy counter, raw schedule and identity are verified. Use sanitized
 synthetic measurement output only. Production metrics and full gates
