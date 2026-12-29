@@ -7,3 +7,7 @@ publish = false
 [dependencies]
 # CORE-002 pins Unicode 17.0.0; 1.14.0 has Unicode 18 data.
 unicode-segmentation = "=1.13.3"
+
+[[bench]]
+name = "engine_cost"
+harness = false
