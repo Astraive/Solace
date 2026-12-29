@@ -19,15 +19,28 @@ verify_locked_archive_records=R.verify_locked_archive_records
 verify_browser=R.verify_browser;verify_preflight=R.verify_preflight
 def command(argv,cwd,env):
  return subprocess.check_output(argv,cwd=cwd,env=env,stderr=subprocess.STDOUT,timeout=120).decode().strip()
+def source_git_bytes(root,base,*args):
+ # Source observation is deliberately independent of user/system Git trust.
+ # Preserve Git's ownership protection; classify only finite failure
+ # classes without returning its raw diagnostic, command, or machine path.
+ env={**base,'GIT_OPTIONAL_LOCKS':'0','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull}
+ try:
+  return subprocess.check_output(['/usr/bin/git','-c','core.fsmonitor=false','-c','core.untrackedCache=false',*args],cwd=root,env=env,stderr=subprocess.STDOUT,timeout=120)
+ except subprocess.CalledProcessError as error:
+  if b'detected dubious ownership' in (error.output or b''):
+   raise RuntimeError('source-git-ownership') from None
+  raise RuntimeError('source-git-query') from None
+ except (OSError,subprocess.TimeoutExpired):
+  raise RuntimeError('source-git-query') from None
 def source_state(root,base):
- def git(*args):return command(['/usr/bin/git','-c','core.fsmonitor=false','-c','core.untrackedCache=false',*args],root,{**base,'GIT_OPTIONAL_LOCKS':'0'})
+ def git(*args):return source_git_bytes(root,base,*args).decode().strip()
  top=pathlib.Path(git('rev-parse','--show-toplevel')).resolve()
  verify(top==root.resolve() and not git('status','--porcelain=v1','--untracked-files=all'),'dirty-or-wrong-source')
  return {'sourceRevision':git('rev-parse','HEAD'),'sourceTree':git('rev-parse','HEAD^{tree}'),
  'cargoLockSha256':hfile(root/'Cargo.lock'),'bunLockSha256':hfile(root/'bun.lock'),'rustToolchainConfigSha256':hfile(root/'rust-toolchain.toml'),
  'cargoManifestSha256':hfile(root/'Cargo.toml'),'bunManifestSha256':hfile(root/'package.json')}
 def git_config_identity(root,env):
- return hashlib.sha256(subprocess.check_output(['/usr/bin/git','-c','core.fsmonitor=false','-c','core.untrackedCache=false','config','--local','--null','--list'],cwd=root,env={**env,'GIT_OPTIONAL_LOCKS':'0'},timeout=60)).hexdigest()
+ return hashlib.sha256(source_git_bytes(root,env,'config','--local','--null','--list')).hexdigest()
 def clone(root,dst,expected,env):
  git=['/usr/bin/git','-c','core.hooksPath='+os.devnull,'-c','core.fsmonitor=false','-c','core.untrackedCache=false']
  isolated={**env,'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull}
@@ -169,17 +182,23 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--lane',choices=['bun','native','browser'],required=True);p.add_argument('--repo',type=pathlib.Path,default=pathlib.Path.cwd());p.add_argument('--tools-dir',type=pathlib.Path,required=True);p.add_argument('--receipt-dir',type=pathlib.Path,required=True)
  p.add_argument('--native-profile',choices=['both','release'],default='both',help='Default full debug + release; explicit local release-only fallback retains full debug Not run, with named debug tests')
+ p.add_argument('--expected-source-revision',help='Exact expected checked-out Git revision; hosted verification passes the triggering GITHUB_SHA')
  a=p.parse_args()
  if a.native_profile!='both' and a.lane!='native':p.error('--native-profile requires native lane')
+ if a.expected_source_revision is not None and re.fullmatch(r'[0-9a-f]{40}',a.expected_source_revision) is None:p.error('expected source revision must be a full lowercase Git SHA')
  repo=a.repo.resolve();out=a.receipt_dir.resolve();tools=a.tools_dir.resolve()
  if out.exists() or repo==out or repo in out.parents:p.error('fresh output outside checkout required')
  out.mkdir()
- receipt={'schema':'solace.locked-verification-lane.v1','lane':a.lane,'status':'Fail','browserRuntimeStatus':'Not run','steps':[],'artifacts':[]}
+ receipt={'schema':'solace.locked-verification-lane.v1','lane':a.lane,'status':'Fail','browserRuntimeStatus':'Not run','steps':[],'artifacts':[],
+          'originalSourceAndLocksUnchanged':False,'originalLocalGitConfigUnchanged':False}
  original=None;original_config=None
  try:
   # No user Cargo/Bun/Git config or credential passed into tools.
   base=fresh_env(out,'seed');original=source_state(repo,base);receipt.update(original)
   original_config=git_config_identity(repo,base)
+  if a.expected_source_revision is not None:
+   receipt['expectedSourceRevision']=a.expected_source_revision
+   verify(original['sourceRevision']==a.expected_source_revision,'source-revision-mismatch')
   procedure_sha=hfile(pathlib.Path(__file__).resolve())
   receipt['verificationProcedureSha256']=procedure_sha
   verifier_sha=hfile(VERIFIER);receipt['receiptVerifierSha256']=verifier_sha

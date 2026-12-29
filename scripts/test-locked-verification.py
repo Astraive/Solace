@@ -1,5 +1,5 @@
 """Synthetic fixture admission calibration only; never a valid product artifact."""
-import copy,hashlib,importlib.util,json,pathlib,sys,tempfile,unittest
+import copy,hashlib,importlib.util,json,os,pathlib,subprocess,sys,tempfile,unittest
 HERE=pathlib.Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('rel',HERE/'run-locked-verification.py')
 rel=importlib.util.module_from_spec(spec);spec.loader.exec_module(rel)
@@ -148,4 +148,86 @@ class ArtifactAdmission(unittest.TestCase):
   self.assertEqual(actual['artifacts'],[])
   self.assertNotIn('scopedVerification',actual)
   self.assertEqual(actual['steps'],before['steps'])
+class SourceCheckoutAdmission(unittest.TestCase):
+ def fixture_repo(self,root):
+  repo=root/'verified-source';repo.mkdir()
+  env=rel.fresh_env(root,'fixture')
+  def git(*args):
+   return subprocess.check_output(['/usr/bin/git',*args],cwd=repo,env=env,stderr=subprocess.STDOUT).decode().strip()
+  git('init','--quiet')
+  git('config','user.name','Solace synthetic test')
+  git('config','user.email','fixture@example.invalid')
+  for name in ('Cargo.lock','bun.lock','rust-toolchain.toml','Cargo.toml','package.json'):
+   (repo/name).write_text('original synthetic source-admission calibration\n')
+  git('add','.')
+  git('commit','--quiet','-m','Synthetic preflight fixture')
+  return repo
+ def test_actual_git_ownership_refusal_is_finite_and_not_trusted(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=pathlib.Path(tmp);repo=self.fixture_repo(root)
+   fresh=rel.fresh_env(root,'independent')
+   legacy=rel.fresh_env(root,'checkout')
+   expected=rel.source_state(repo,fresh);config=rel.git_config_identity(repo,fresh)
+   # Git's own test-only different-owner switch simulates the ownership
+   # check without changing any inode ownership or trusting arbitrary repos.
+   legacy={**legacy,'GIT_CONFIG_NOSYSTEM':'1'}
+   subprocess.run(['/usr/bin/git','config','--global','--add','safe.directory',str(repo)],cwd=repo,env=legacy,check=True)
+   assumed={**legacy,'GIT_TEST_ASSUME_DIFFERENT_OWNER':'1'}
+   legacy_result=subprocess.run(['/usr/bin/git','rev-parse','HEAD'],cwd=repo,env=assumed,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+   self.assertEqual(legacy_result.returncode,0)
+   self.assertEqual(legacy_result.stdout.decode().strip(),expected['sourceRevision'])
+   independent={**fresh,'GIT_TEST_ASSUME_DIFFERENT_OWNER':'1','GIT_CONFIG_NOSYSTEM':'1'}
+   failed=subprocess.run(['/usr/bin/git','rev-parse','HEAD'],cwd=repo,env=independent,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+   self.assertEqual(failed.returncode,128)
+   self.assertIn(b'detected dubious ownership',failed.stderr)
+   with self.assertRaisesRegex(RuntimeError,'^source-git-ownership$'):
+    rel.source_state(repo,independent)
+   # An unrelated or previously safe-configured HOME is not trusted by
+   # source verification either; no wildcard or ambient trust fallback.
+   with self.assertRaisesRegex(RuntimeError,'^source-git-ownership$'):
+    rel.source_state(repo,assumed)
+   self.assertEqual(rel.source_state(repo,fresh),expected)
+   self.assertEqual(rel.git_config_identity(repo,fresh),config)
+ def test_owned_checkout_and_exact_expected_revision_before_seed(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=pathlib.Path(tmp);repo=self.fixture_repo(root)
+   env=rel.fresh_env(root,'independent')
+   before=rel.source_state(repo,env);config=rel.git_config_identity(repo,env)
+   self.assertEqual(repo.stat().st_uid,os.geteuid())
+   self.assertEqual((repo/'.git').stat().st_uid,os.geteuid())
+   out=root/'wrong-revision'
+   result=subprocess.run([sys.executable,str(HERE/'run-locked-verification.py'),'--repo',str(repo),
+    '--lane','bun','--tools-dir',str(root/'not-required'),'--receipt-dir',str(out),
+    '--expected-source-revision','0'*40],cwd=repo,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+   self.assertEqual(result.returncode,2)
+   self.assertTrue((out/'lane-receipt.json').is_file(),'source-gate refusal needs finite receipt')
+   receipt=rel.strict_json(out/'lane-receipt.json')
+   self.assertEqual(receipt['reason'],'source-revision-mismatch')
+   self.assertEqual(receipt['sourceRevision'],before['sourceRevision'])
+   self.assertEqual(receipt['expectedSourceRevision'],'0'*40)
+   self.assertEqual(receipt['steps'],[])
+   self.assertEqual(receipt['artifacts'],[])
+   self.assertFalse((out/'dependency-cache').exists())
+   self.assertIs(receipt['originalSourceAndLocksUnchanged'],True)
+   self.assertIs(receipt['originalLocalGitConfigUnchanged'],True)
+   (repo/'untracked.txt').write_text('original dirty-checkout calibration')
+   with self.assertRaisesRegex(RuntimeError,'^dirty-or-wrong-source$'):
+    rel.source_state(repo,env)
+   (repo/'untracked.txt').unlink()
+   self.assertEqual(rel.source_state(repo,env),before)
+   self.assertEqual(rel.git_config_identity(repo,env),config)
+ def test_unestablished_source_refusal_does_not_claim_preservation(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   root=pathlib.Path(tmp);repo=root/'not-a-repo';repo.mkdir()
+   env=rel.fresh_env(root,'independent');out=root/'receipt'
+   result=subprocess.run([sys.executable,str(HERE/'run-locked-verification.py'),'--repo',str(repo),
+    '--lane','bun','--tools-dir',str(root/'not-required'),'--receipt-dir',str(out)],cwd=repo,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+   self.assertEqual(result.returncode,2)
+   receipt=rel.strict_json(out/'lane-receipt.json')
+   self.assertEqual(receipt['reason'],'source-git-query')
+   self.assertNotIn('sourceRevision',receipt)
+   self.assertIs(receipt['originalSourceAndLocksUnchanged'],False)
+   self.assertIs(receipt['originalLocalGitConfigUnchanged'],False)
+   self.assertEqual(receipt['steps'],[])
+   self.assertEqual(receipt['artifacts'],[])
 if __name__=='__main__':unittest.main()

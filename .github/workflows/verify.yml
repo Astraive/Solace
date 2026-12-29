@@ -48,10 +48,30 @@ jobs:
           ld --version | head -1
           /usr/bin/cc --version | head -1
           sha256sum "$(readlink -f /usr/bin/cc)"
+      - name: Prepare fresh worker-owned checkout location
+        shell: sh
+        run: |
+          set -eu
+          # The job container may mount a workspace owned by the runner.
+          # Create a new directory as the actual job user, not a checkout
+          # at that mount root that needs a separate Git trust grant.
+          workspace="$(cd "$GITHUB_WORKSPACE" && pwd -P)"
+          source="$workspace/verified-source"
+          if [ -e "$source" ] || [ -L "$source" ]; then
+            echo '::error::Verification checkout location is not fresh'
+            exit 2
+          fi
+          mkdir "$source"
+          if [ -L "$source" ] || [ "$(stat -c '%u' "$source")" != "$(id -u)" ]; then
+            echo '::error::Verification checkout location is not worker-owned'
+            exit 2
+          fi
       - name: Checkout exact source revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, already reviewed CORE-027
         with:
+          path: verified-source
           persist-credentials: false
+          set-safe-directory: false
       - name: Fresh exact toolchain and cold locked verification
         shell: sh
         env:
@@ -59,6 +79,16 @@ jobs:
           TOOL_SCOPE: ${{ matrix.tools }}
         run: |
           set -eu
+          workspace="$(cd "$GITHUB_WORKSPACE" && pwd -P)"
+          source="$workspace/verified-source"
+          if [ ! -d "$source" ] || [ -L "$source" ] || \
+            [ ! -d "$source/.git" ] || [ -L "$source/.git" ] || \
+            [ "$(stat -c '%u' "$source")" != "$(id -u)" ] || \
+            [ "$(stat -c '%u' "$source/.git")" != "$(id -u)" ]; then
+            echo '::error::Verification checkout is not a normal worker-owned repository'
+            exit 2
+          fi
+          cd "$source"
           # Separate fresh child dirs, no cache-restore shortcut, no user
           # config or build overrides passed to the independent verifier.
           base="$(mktemp -d "${RUNNER_TEMP:-/tmp}/solace-verify.XXXXXX")"
@@ -75,4 +105,5 @@ jobs:
             PYTHONDONTWRITEBYTECODE=1 \
             python3 scripts/run-locked-verification.py \
               --repo "$PWD" --lane "$LANE" --tools-dir "$base/tools" \
+              --expected-source-revision "${GITHUB_SHA:?}" \
               --receipt-dir "$base/receipt"
