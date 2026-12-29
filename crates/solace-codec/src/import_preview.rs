@@ -190,6 +190,11 @@ pub enum SourceDigestStatus {
 
 /// Holds an exact immutable source borrow for caller-local name resolution.
 /// No public snapshot, target bytes, accepted import, or modifying API.
+/// ```compile_fail
+/// use solace_codec::import_preview::preview_import;
+/// let preview = preview_import(b"{}");
+/// let _ = preview.into_snapshot();
+/// ```
 pub struct ImportPreview<'a> {
     source: &'a [u8],
     outcome: PreviewOutcome,
@@ -234,6 +239,8 @@ impl ImportPreview<'_> {
     pub fn validated_current_identity(&self) -> Option<ValidatedCurrentIdentity> {
         self.identity
     }
+    /// Number of retained report rows, not all encountered source records.
+    /// Partial or report-limited assessments are not a complete scan.
     pub fn finding_count(&self) -> usize {
         self.findings.len()
     }
@@ -308,6 +315,12 @@ pub(crate) struct Observer<'a> {
     limit: Option<PreviewReportLimit>,
 }
 
+fn next_report_charge(current: usize) -> Option<usize> {
+    current
+        .checked_add(REPORT_FINDING_CHARGE)
+        .filter(|n| *n <= REPORT_MAX_BYTES)
+}
+
 fn unavailable() -> DecodeError {
     DecodeError::Internal(DecodeFault::Unavailable)
 }
@@ -328,8 +341,7 @@ impl<'a> Observer<'a> {
             // this exact recorded budget to its separate report refusal.
             return Err(unavailable());
         }
-        let next = self.logical_charge.checked_add(REPORT_FINDING_CHARGE);
-        let Some(next) = next.filter(|n| *n <= REPORT_MAX_BYTES) else {
+        let Some(next) = next_report_charge(self.logical_charge) else {
             self.limit = Some(PreviewReportLimit::Bytes);
             return Err(unavailable());
         };
@@ -521,3 +533,32 @@ mod synthetic_tests;
 
 #[cfg(test)]
 mod synthetic;
+
+#[cfg(test)]
+mod report_charge_tests {
+    use super::*;
+    #[test]
+    fn fixed_report_accounting_has_checked_byte_bound_and_smaller_record_maximum() {
+        // Arithmetic calibration only: real 10k/+1 fixture separately
+        // verifies the actual record boundary. No fabricated 8MiB input.
+        assert_eq!(
+            REPORT_HEADER_CHARGE + REPORT_MAX_RECORDS * REPORT_FINDING_CHARGE,
+            1_280_256
+        );
+        const {
+            assert!(
+                REPORT_HEADER_CHARGE + REPORT_MAX_RECORDS * REPORT_FINDING_CHARGE
+                    < REPORT_MAX_BYTES
+            );
+        }
+        assert_eq!(
+            next_report_charge(REPORT_MAX_BYTES - REPORT_FINDING_CHARGE),
+            Some(REPORT_MAX_BYTES)
+        );
+        assert_eq!(
+            next_report_charge(REPORT_MAX_BYTES - REPORT_FINDING_CHARGE + 1),
+            None
+        );
+        assert_eq!(next_report_charge(usize::MAX), None);
+    }
+}

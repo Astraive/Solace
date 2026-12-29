@@ -187,3 +187,39 @@ fn failed_synthetic_preview_is_partial_and_cannot_emit_target() {
         assert_eq!(source, original);
     }
 }
+
+#[test]
+fn known_invalid_synthetic_value_and_pending_or_denied_do_not_adopt() {
+    let source = std::str::from_utf8(SOURCE).unwrap();
+    assert_eq!(source.matches("\"level\": 2").count(), 1);
+    let invalid = source.replace("\"level\": 2", "\"level\": 7");
+    let original = invalid.clone();
+    prior_session::with_existing_session_unchanged(prior_snapshot(), || {
+        let SyntheticPreviewResult::Rejected(report) =
+            prepare_synthetic_preview(invalid.as_bytes())
+        else {
+            panic!("invalid known property cannot give a candidate")
+        };
+        assert_eq!(report.outcome(), SyntheticOutcome::RejectedInvalid);
+        assert_eq!(report.coverage(), Coverage::Partial);
+        let MigrationFailure::Decode(DecodeError::Rejected(diagnostic)) = report.failure() else {
+            panic!("actual known property refusal")
+        };
+        assert_eq!(diagnostic.reason(), "invalid-property");
+    });
+    assert_eq!(invalid, original);
+    for (decision, expected) in [
+        (Approval::Pending, ApprovalFailure::NotGranted),
+        (Approval::Denied, ApprovalFailure::Denied),
+    ] {
+        let SyntheticPreviewResult::Prepared(preview) = prepare_synthetic_preview(COMPACT) else {
+            panic!("reviewed fixture")
+        };
+        prior_session::with_existing_session_unchanged(prior_snapshot(), || {
+            let Err(error) = preview.approve(decision) else {
+                panic!("pending or denial cannot expose target bytes")
+            };
+            assert_eq!(error, expected);
+        });
+    }
+}

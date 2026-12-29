@@ -3,8 +3,8 @@
 use solace_codec::{
     decode::{DecodedEnvelope, decode_snapshot},
     import_preview::{
-        Coverage, FindingKind, NameResolutionError, PreviewOutcome, PreviewReportLimit, Subject,
-        TokenRole, preview_import,
+        Coverage, FindingKind, NameResolutionError, PreviewOutcome, PreviewReportLimit,
+        SourceDigestStatus, Subject, TokenRole, preview_import,
     },
 };
 use std::ops::Range;
@@ -58,6 +58,24 @@ fn actual_current_known_only_and_opaque_dispositions_are_not_adoption() {
     assert_eq!(known.coverage(), Coverage::Complete);
     assert_eq!(known.finding_count(), 0);
     assert_eq!(known.diagnostic(), None);
+    assert_eq!(known.source_byte_length(), A.len());
+    assert_eq!(
+        known.source_digest_status(),
+        SourceDigestStatus::NotComputed
+    );
+    let identity = known.validated_current_identity().unwrap();
+    assert_eq!(
+        (identity.format, identity.format_version, identity.encoding),
+        ("solace.document", 1, "utf8-json")
+    );
+    assert_eq!(
+        (identity.schema_id, identity.schema_version),
+        ("solace.review-core", 1)
+    );
+    assert_eq!(
+        (identity.required_features, identity.optional_features),
+        (0, 0)
+    );
     assert!(matches!(
         decode_snapshot(A),
         Ok(DecodedEnvelope::Editable(_))
@@ -67,6 +85,18 @@ fn actual_current_known_only_and_opaque_dispositions_are_not_adoption() {
     assert_eq!(opaque.outcome(), PreviewOutcome::InspectionOnlyPreserved);
     assert_eq!(opaque.coverage(), Coverage::Complete);
     assert_eq!(opaque.diagnostic(), None);
+    assert_eq!(opaque.source_byte_length(), E.len());
+    assert_eq!(
+        opaque.source_digest_status(),
+        SourceDigestStatus::NotComputed
+    );
+    assert_eq!(
+        opaque
+            .validated_current_identity()
+            .unwrap()
+            .optional_features,
+        1
+    );
     assert_eq!(opaque.finding_count(), 1);
     let finding = opaque.finding(0).expect("retained opaque association");
     assert_eq!(finding.kind(), FindingKind::PreservedOpaque);
@@ -311,4 +341,42 @@ fn report_record_bound_and_pages_do_not_redefine_decoder_admission() {
         None,
         "report budget is not a fabricated codec failure"
     );
+}
+
+#[test]
+fn production_preview_does_not_accept_a_synthetic_or_real_noncurrent_route() {
+    for (source, reason, role) in [
+        (
+            include_bytes!("../../../tests/fixtures/codec/migration-v1/real-version-0.json")
+                .as_slice(),
+            "unsupported-format-version",
+            TokenRole::Number,
+        ),
+        (
+            include_bytes!("../../../tests/fixtures/codec/migration-v1/real-version-2.json")
+                .as_slice(),
+            "unsupported-format-version",
+            TokenRole::Number,
+        ),
+        (
+            include_bytes!("../../../tests/fixtures/codec/migration-v1/source-synthetic-v0.json")
+                .as_slice(),
+            "unsupported-format",
+            TokenRole::StringValue,
+        ),
+    ] {
+        let p = preview_import(source);
+        assert_eq!(p.outcome(), PreviewOutcome::RejectedUnsupported);
+        assert_eq!(p.coverage(), Coverage::Partial);
+        assert!(p.validated_current_identity().is_none());
+        assert_eq!(p.source_digest_status(), SourceDigestStatus::NotComputed);
+        assert_eq!(p.diagnostic(), decode_snapshot(source).err());
+        let finding = p.finding(0).unwrap();
+        assert_eq!(finding.reason(), reason);
+        assert_eq!(finding.token_role(), Some(role));
+        assert!(finding.token_range().is_some());
+        if role == TokenRole::Number {
+            assert_eq!(p.resolve_name(0), Err(NameResolutionError::NotName));
+        }
+    }
 }
