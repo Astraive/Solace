@@ -1,0 +1,517 @@
+{
+  "fixtureId": "codec-decode-resource-boundaries-v1",
+  "fixtureRevision": 1,
+  "fixtureClass": "original synthetic generated native resource-boundary contrasts",
+  "sourceCommit": "34fd00fbd6e6481f1e2405ad3c3e201eea03ccf7",
+  "productTestTree": "760783f1535c78c18fe7e10085e2207457edb928",
+  "sourcePins": [
+    {
+      "path": "docs/architecture/contracts/portable-format.md",
+      "bytes": 20417,
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    {
+      "path": "docs/architecture/contracts/validation-contract.md",
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    {
+      "path": "docs/quality/fixture-provenance.md",
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416"
+    },
+    {
+      "path": "crates/solace-codec/src/decode_error.rs",
+      "bytes": 5910,
+      "sha256": "358919b0e42b8b461926afe0919c8d06362b235874d111b33db07b751d3aa358"
+    },
+    {
+      "path": "crates/solace-codec/src/encode.rs",
+      "bytes": 11851,
+      "sha256": "6baa72650a8e1efcc2eff9e8a804a1741baf7e2d4e80d7477347a2637c05d4de"
+    }
+  ],
+  "generatorPins": [
+    {
+      "path": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs",
+      "bytes": 7223,
+      "sha256": "bd1b008f1e9c5d2bcaecb8a8e75ce8b28931bd448e4b076883692d4eada2e455"
+    },
+    {
+      "path": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs",
+      "bytes": 2994,
+      "sha256": "127455f0b8b43975275c403035a4b511005604e4fc7bf153d6f18f7edc8b6a45"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "crates/solace-codec/tests/decode_limits.rs",
+      "bytes": 10598,
+      "sha256": "7425c211451ff6d138ec3e0562f2ce09b0a7822fc06e1bc924b3c06a07a72950"
+    },
+    {
+      "path": "scripts/measure-decode-limits.py",
+      "bytes": 6052,
+      "sha256": "d327430ed263d90d710a303a4342d342bd0f6561d3c0007eeed7683305e50357"
+    }
+  ],
+  "generation": "Deterministic exact ASCII/UTF-8 JSON literals and repeated bytes, no random seed, no external dependencies or product encoder used for input creation. Arguments and exact input length/SHA-256 listed for each case; generator order explicit in committed source. Independently streamed expected recipes vs committed Rust generator verified 28/28 exact byte identities.",
+  "fixtures": [
+    {
+      "id": "portable-envelope-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-envelope-bytes",
+        "above": false
+      },
+      "limit": "portable-envelope-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 134217728,
+      "observed": 134217728,
+      "expected": "editable",
+      "bytes": 134217728,
+      "sha256": "6e397a3daccb40eee4a56697b023c5f99a0ba021a3ecfd2e7990d043bd417168"
+    },
+    {
+      "id": "portable-envelope-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-envelope-bytes",
+        "above": true
+      },
+      "limit": "portable-envelope-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 134217728,
+      "observed": 134217729,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 134217729,
+      "sha256": "9d3bc5cdf6eff21156dee49088598b0ce741b25aa46f3dce601840eecdf0f9e7"
+    },
+    {
+      "id": "block-count-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-count",
+        "above": false
+      },
+      "limit": "block-count",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 100000,
+      "observed": 100000,
+      "expected": "editable",
+      "bytes": 10278085,
+      "sha256": "66636971b994b2c37e81e246795ded7a642e3484a437425c13bd724dd6a2aa2d"
+    },
+    {
+      "id": "block-count-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-count",
+        "above": true
+      },
+      "limit": "block-count",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 100000,
+      "observed": 100001,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 10278190,
+      "sha256": "1c65e9e1c261bfdf8563d7a00e25eab2598026ab58397b36863659397f87676f"
+    },
+    {
+      "id": "portable-mark-runs-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-mark-runs",
+        "above": false
+      },
+      "limit": "portable-mark-runs",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 262144,
+      "observed": 262144,
+      "expected": "editable",
+      "bytes": 14982536,
+      "sha256": "c40292555b447325887901ca665642ab896b328a7f694a7dc660bb9e08c16595"
+    },
+    {
+      "id": "portable-mark-runs-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-mark-runs",
+        "above": true
+      },
+      "limit": "portable-mark-runs",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 262144,
+      "observed": 262145,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 14982592,
+      "sha256": "99ee3e8ed67a6952c6d848a7c4328f7d0e249f6ad0fa605fe6cb49431ee954e7"
+    },
+    {
+      "id": "portable-extension-total-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-extension-total-bytes",
+        "above": false
+      },
+      "limit": "portable-extension-total-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 8388608,
+      "observed": 8388608,
+      "expected": "inspection-only",
+      "bytes": 8404070,
+      "sha256": "f4b3d2396560174ba15b3aada7cd9a9ed6f96bb2b06fec733c6b6c4e8ecd4eef"
+    },
+    {
+      "id": "portable-extension-total-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-extension-total-bytes",
+        "above": true
+      },
+      "limit": "portable-extension-total-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 8388608,
+      "observed": 8388609,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 8404094,
+      "sha256": "1cbbe7b1cef71399f248460341896f4b1868ef0428f530c8c6f38be443bcf81f"
+    },
+    {
+      "id": "document-text-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "document-text-bytes",
+        "above": false
+      },
+      "limit": "document-text-bytes",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 67108864,
+      "observed": 67108864,
+      "expected": "editable",
+      "bytes": 67115357,
+      "sha256": "e14d6a667973ec0a78f259af1c00db5a2e160b0625a8ea434a1b99a5e23886e0"
+    },
+    {
+      "id": "document-text-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "document-text-bytes",
+        "above": true
+      },
+      "limit": "document-text-bytes",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 67108864,
+      "observed": 67108865,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 67115455,
+      "sha256": "0b361b1d8ca71163a2283864cef06a9851ea76276af9ccf4c07daa05dd775070"
+    },
+    {
+      "id": "tree-depth-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "tree-depth",
+        "above": false
+      },
+      "limit": "tree-depth",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 128,
+      "observed": 128,
+      "expected": "editable",
+      "bytes": 9046,
+      "sha256": "b3a5982edff3ada3f5e3ec7ce309f4a4da3190471378d571085813cb6ce4f50c"
+    },
+    {
+      "id": "tree-depth-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "tree-depth",
+        "above": true
+      },
+      "limit": "tree-depth",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 128,
+      "observed": 129,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 9116,
+      "sha256": "e9c78859c5159f3cda0afa8cbea9fbb19019e0b9ef1bcdb52f407f697e476fcb"
+    },
+    {
+      "id": "portable-json-depth-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-json-depth",
+        "above": false
+      },
+      "limit": "portable-json-depth",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 48,
+      "observed": 48,
+      "expected": "inspection-only",
+      "bytes": 457,
+      "sha256": "52ff7df8d7eddcfd505089541ceb92c831f91c7077239a2a024acdb734874d52"
+    },
+    {
+      "id": "portable-json-depth-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-json-depth",
+        "above": true
+      },
+      "limit": "portable-json-depth",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 48,
+      "observed": 49,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 459,
+      "sha256": "1933b136486e1c5d56024a877ce11e779aa33389425fe75939edb26ba7e9d8e9"
+    },
+    {
+      "id": "portable-extension-bag-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-extension-bag-bytes",
+        "above": false
+      },
+      "limit": "portable-extension-bag-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 65536,
+      "observed": 65536,
+      "expected": "inspection-only",
+      "bytes": 65881,
+      "sha256": "6500af7bceabda9cd53fa904219e05fbb09e8bf6258dd76dae302eb3428a32eb"
+    },
+    {
+      "id": "portable-extension-bag-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-extension-bag-bytes",
+        "above": true
+      },
+      "limit": "portable-extension-bag-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 65536,
+      "observed": 65537,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 65882,
+      "sha256": "c78c4bc229e122db08e9cb1935d9f2a848cf1b3912ebe54eb9861691d18645d4"
+    },
+    {
+      "id": "block-text-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-text-bytes",
+        "above": false
+      },
+      "limit": "block-text-bytes",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 1048576,
+      "observed": 1048576,
+      "expected": "editable",
+      "bytes": 1048976,
+      "sha256": "0a0e224cc79f08eaaa85a5ba6d496deea8dc0a0c2b489f9204b45d4497153023"
+    },
+    {
+      "id": "block-text-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-text-bytes",
+        "above": true
+      },
+      "limit": "block-text-bytes",
+      "profile": "core-validation-v1",
+      "inclusiveMaximum": 1048576,
+      "observed": 1048577,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 1048977,
+      "sha256": "cd30741a914db5a87e639a05fdd1fc5b506444d9d38b52b9fe8cb71561055c73"
+    },
+    {
+      "id": "portable-identity-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-identity-bytes",
+        "above": false
+      },
+      "limit": "portable-identity-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 256,
+      "observed": 256,
+      "expected": "editable",
+      "bytes": 554,
+      "sha256": "5c01c5c0b5798df9ea35e8cac0418ef1d8add504a5f155badc33c9c3ac313720"
+    },
+    {
+      "id": "portable-identity-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-identity-bytes",
+        "above": true
+      },
+      "limit": "portable-identity-bytes",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 256,
+      "observed": 257,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 555,
+      "sha256": "79f912576eb9a99aeb59c2b9430ec1274073d023255e8e279a6c84f3dfd758f8"
+    },
+    {
+      "id": "portable-features-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-features",
+        "above": false
+      },
+      "limit": "portable-features",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 256,
+      "observed": 256,
+      "expected": "inspection-only",
+      "bytes": 4548,
+      "sha256": "a572b79a1346af2329ecd957308f4649f06124cd4ea46a25d8805690f69d440d"
+    },
+    {
+      "id": "portable-features-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs#write_case",
+      "arguments": {
+        "kind": "portable-features",
+        "above": true
+      },
+      "limit": "portable-features",
+      "profile": "portable-format-v1",
+      "inclusiveMaximum": 256,
+      "observed": 257,
+      "expected": "quota-rejected/limit-exceeded",
+      "bytes": 4565,
+      "sha256": "4bb5a5f4779fbc3fe281855f24e4eb899725a848b5ab8d3cd92d112b94f015b1"
+    },
+    {
+      "id": "block-property-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-property-bytes",
+        "above": false
+      },
+      "bytes": 65938,
+      "sha256": "a1ff0b44d353e5b9633ac4b7f353cae7d572d74098d666fb7abd51b583abe2ab",
+      "logicalChargeOrDepth": 65536,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "schema-mismatch",
+        "reason": "invalid-property"
+      }
+    },
+    {
+      "id": "block-property-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_case",
+      "arguments": {
+        "kind": "block-property-bytes",
+        "above": true
+      },
+      "bytes": 65939,
+      "sha256": "ce131419944189b8319597a43ee769e3d198d20a8c7dc88e0e350b3746310cfe",
+      "logicalChargeOrDepth": 65537,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "quota-rejected",
+        "reason": "limit-exceeded",
+        "limit": {
+          "id": "block-property-bytes",
+          "maximum": 65536
+        }
+      }
+    },
+    {
+      "id": "property-depth-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_case",
+      "arguments": {
+        "kind": "property-depth",
+        "above": false
+      },
+      "bytes": 475,
+      "sha256": "8c7be3595ae91d97bf0d6938842fdf40bf53d7b2a3bf490417eae87fd6059a4b",
+      "logicalChargeOrDepth": 32,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "schema-mismatch",
+        "reason": "invalid-property"
+      }
+    },
+    {
+      "id": "property-depth-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_case",
+      "arguments": {
+        "kind": "property-depth",
+        "above": true
+      },
+      "bytes": 477,
+      "sha256": "df310f9319e89ee105e4d0106eab3df1049c2ce43723762b5ea0a596da32fa95",
+      "logicalChargeOrDepth": 33,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "quota-rejected",
+        "reason": "limit-exceeded",
+        "limit": {
+          "id": "property-depth",
+          "maximum": 32
+        }
+      }
+    },
+    {
+      "id": "document-property-bytes-at",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_aggregate_case",
+      "arguments": {
+        "above": false
+      },
+      "bytes": 16803157,
+      "sha256": "82ef9577a2d11d592b2950e4a57ed22857e2bb25c33a206bb44befab4a61b3c1",
+      "logicalChargeOrDepth": 16777216,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "schema-mismatch",
+        "reason": "invalid-property"
+      }
+    },
+    {
+      "id": "document-property-bytes-above",
+      "generatorLocator": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs#write_aggregate_case",
+      "arguments": {
+        "above": true
+      },
+      "bytes": 16803256,
+      "sha256": "b0d6b998b616d5ac88ae7ef10d07e01e2dc72115b776f2b2bbc2acda1e9d6acb",
+      "logicalChargeOrDepth": 16777217,
+      "expected": {
+        "profile": "core-validation-v1",
+        "class": "quota-rejected",
+        "reason": "limit-exceeded",
+        "limit": {
+          "id": "document-property-bytes",
+          "maximum": 16777216
+        }
+      }
+    }
+  ],
+  "sourcePermission": "Original synthetic inputs authored for authorized CODEC-005 Solace repository contribution, derived solely from accepted public contracts; no external protected assets/user exports/credentials.",
+  "responsibleSource": "Authorized Solace CODEC-005 contributor on behalf of responsible NeerajCodz account.",
+  "permissionReference": "CODEC-005 #113 (https://github.com/Astraive/Solace/issues/113), exact original synthetic native resource verification and public repository contribution only.",
+  "permissionDisposition": "Exact generated original synthetic bytes and documented generator/procedure permitted for scoped native resource verification and public source distribution. No broader license, private data or target approval.",
+  "permittedTargetModes": [
+    "native Rust x86_64-unknown-linux-gnu debug",
+    "native Rust x86_64-unknown-linux-gnu release"
+  ],
+  "retention": "Preserve fixture revision, exact generator sources/parameters/input digests and source references. Recheck changes to bytes, origin, permissions, procedure, use or targets; new revision for material change.",
+  "reviewDate": "2026-12-29",
+  "reviewDisposition": "Exact source/formula and resource evidence independently reviewed; eligible for exact original synthetic native fixture admission subject to final owning QA/maintainer verification.",
+  "comparison": "Each max/max+1 pair exercises actual decoder in a single native case. Known valid maxima admit the exact committed semantic model, opaque valid maxima only retained inspection; excess returns intended typed limit, no partial view, redacted finite diagnostic. Custom property limits at inclusive max remain schema-invalid (unsupported property), above limit independently quota-rejected. Input-only resident control does not invoke decoder. No universal capacity claim.",
+  "rawEnvelopePriorityContrast": "The above-cap envelope input is separately mutated at byte zero to invalid UTF-8; still portable-envelope-bytes rejection before UTF-8. This is a deliberate independent priority mutation, not the pinned above fixture identity.",
+  "actualResourceReceipt": {
+    "path": "tests/fixtures/codec/decode-limit-native-receipt.json",
+    "bytes": 4134,
+    "sha256": "01978ed0701b723649253b8eaf958b618614a4192dc9d4042360aa66989e3577"
+  },
+  "verificationCommand": "cargo test --locked --offline -p solace-codec --test decode_limits -- --test-threads=1; cargo test --release --locked --offline -p solace-codec --test decode_limits -- --test-threads=1; build native release decode_limits test executable and run scripts/measure-decode-limits.py with exact public source tree/base commit and verified native compiler (see --help).",
+  "limitations": "Native finite process observations only, not browser/WASM runtime, general performance, allocator certification, opaque editing/export, migration, property registry or release support. Cgroup memory max not available on observed target; receipt records null."
+}

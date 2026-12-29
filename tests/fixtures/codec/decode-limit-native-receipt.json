@@ -1,0 +1,141 @@
+{
+  "version": "solace.codec005-native-process-observations.v1",
+  "sourceTree": "760783f1535c78c18fe7e10085e2207457edb928",
+  "baseCommit": "34fd00fbd6e6481f1e2405ad3c3e201eea03ccf7",
+  "nativeToolchain": {
+    "commit-hash": "4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25",
+    "commit-date": "2026-12-22",
+    "host": "x86_64-unknown-linux-gnu",
+    "release": "1.101.0",
+    "LLVM version": "23.1.8"
+  },
+  "target": "Linux x86_64 native release test process",
+  "targetDetails": {
+    "machine": "x86_64",
+    "kernelRelease": "6.18.64",
+    "logicalCpuCount": 9,
+    "affinityCpuCount": 9,
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "visibleMemTotalKiB": 10206448,
+    "visibleCgroupV2MemoryMaxBytes": null
+  },
+  "binarySha256": "d47dcf05e4972b48f01ab993b7abe7e4e9b238285ee5ed49543170b7315c8ec4",
+  "procedureSha256": "d327430ed263d90d710a303a4342d342bd0f6561d3c0007eeed7683305e50357",
+  "cargoLockSha256": "da28a454c237e0fc5ee403524108081428e57533fc0a0a1ee9db09144be0181d",
+  "procedure": "Each exact named test in a separate process, Linux wait4 ru_maxrss KiB; trusted fixture input allocated inside process, max and above sequential. Input-only reference measured separately.",
+  "observations": [
+    {
+      "test": "resident_raw_input_reference",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 132732,
+      "wallSeconds": 0.395
+    },
+    {
+      "test": "envelope_exact_bytes_and_one_above_before_utf8",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 132908,
+      "wallSeconds": 0.604
+    },
+    {
+      "test": "block_count_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 52888,
+      "wallSeconds": 0.612
+    },
+    {
+      "test": "mark_run_count_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 29080,
+      "wallSeconds": 1.087
+    },
+    {
+      "test": "opaque_total_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 18252,
+      "wallSeconds": 0.657
+    },
+    {
+      "test": "document_text_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 133060,
+      "wallSeconds": 2.791
+    },
+    {
+      "test": "tree_depth_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.003
+    },
+    {
+      "test": "json_depth_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.003
+    },
+    {
+      "test": "opaque_bag_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.004
+    },
+    {
+      "test": "block_text_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.035
+    },
+    {
+      "test": "identity_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.002
+    },
+    {
+      "test": "declarations_exact_and_above",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.003
+    },
+    {
+      "test": "property_budgets_do_not_admit_unregistered_schema",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 12672,
+      "wallSeconds": 0.004
+    },
+    {
+      "test": "aggregate_decoded_property_charge_exact_and_above_without_custom_admission",
+      "status": "Pass",
+      "exitCode": 0,
+      "passedTests": 1,
+      "peakRssKiB": 34628,
+      "wallSeconds": 0.462
+    }
+  ],
+  "limitations": "Peak resident memory includes fixture input, runtime, allocator, model and process mappings. No subtraction, exact allocation count, guaranteed capacity, device qualification, browser/WASM runtime or latency comparison; input-only calibration is not a decoder result."
+}
