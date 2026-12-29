@@ -1,0 +1,885 @@
+{
+  "artifacts": [
+    {
+      "path": "seed-target/debug/build/solace-codec/17acaac4417c7058/out/libsolace_codec-17acaac4417c7058.rmeta",
+      "sha256": "57279540e857c9f3e9d6089aba8cfa4e798838057e235390d9fea8cd6e14cbf2",
+      "sizeBytes": 204734
+    },
+    {
+      "path": "seed-target/debug/build/solace-core/da74146fef075b4c/out/libsolace_core-da74146fef075b4c.rmeta",
+      "sha256": "17732acf74bcbe0ec35f7e93e23a274c379d1057bd4cb5b4899bbc3019b3c731",
+      "sizeBytes": 944656
+    },
+    {
+      "path": "seed-target/debug/libsolace_codec.rlib",
+      "sha256": "536866406f16984adaedef3f58326d1771fba4a0896ae2279a7cd0ca8bcb9b2b",
+      "sizeBytes": 6771258
+    },
+    {
+      "path": "seed-target/debug/libsolace_core.rlib",
+      "sha256": "b9e05bc8a5a45be87d67af395152b79de07c0a269a68a48db48e3d1a5c992870",
+      "sizeBytes": 19808794
+    },
+    {
+      "path": "seed-target/debug/libsolace_wasm.rlib",
+      "sha256": "93181e3359dd0e616c85c87d044f5d56e02f006a69ac4611637a5e69688f5ba8",
+      "sizeBytes": 1380724
+    },
+    {
+      "path": "seed-target/debug/libsolace_wasm.so",
+      "sha256": "f7bf60c9b872516721b454145f6dd85d9ac32668f19d035de25c556d74437aaa",
+      "sizeBytes": 13508648
+    }
+  ],
+  "browserRuntimeStatus": "Not run",
+  "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+  "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+  "cargoLockSha256": "1d5f2e2085b80934b73644ab35c3276e03050cbb9bda36b44957271a35dfa375",
+  "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+  "dependencyCacheIdentity": {
+    "archiveManifestSha256": "ac9eeb1b6405010ab44e398d0b8cae919dfeb80f753e2f9a44eddcc8089645e7",
+    "archives": [
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ]
+  },
+  "dependencyCacheIdentityBeforeScope": {
+    "archives": [
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ]
+  },
+  "emptyDependencyCacheAtStart": true,
+  "fullNativeDebugTestsStatus": "Not run",
+  "fullNativeReleaseTestsStatus": "Pass",
+  "host": {
+    "architecture": "x86_64",
+    "compiler": {
+      "resolvedVersion": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "distribution": "debian",
+    "distributionVersion": "13",
+    "git": "git version 2.47.3",
+    "kernel": "6.18.64",
+    "linker": {
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version": "GNU ld (GNU Binutils for Debian) 2.44"
+    },
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "lane": "native",
+  "nativeProfileSelection": "release",
+  "originalLocalGitConfigUnchanged": true,
+  "originalSourceAndLocksUnchanged": true,
+  "receiptVerifierSha256": "8024b8d045d1ef57d5da934d01cba003caaaaac21dcc4e199be691d10f9bbcf4",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "schema": "solace.locked-verification-lane.v1",
+  "scopedDebugTestsAdmissionStatus": "Pass",
+  "scopedReceiptSha256": "a9b0cd1eee23602dbfe767c2b25f9c48fd53df812a375ba8f3cfa993a399c106",
+  "scopedVerification": {
+    "artifacts": [
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-codec/03e4f90deaf5207b/out/decode-03e4f90deaf5207b",
+        "profile": "release",
+        "sha256": "94cfa2c6b795dd873674fa90fd903bc5fb4ec095cda21626c459026d9608fef8",
+        "sizeBytes": 1515368
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-codec/43a42086afb91f02/out/decode_limits-43a42086afb91f02",
+        "profile": "release",
+        "sha256": "3659f0a2780fba18f06ec1b26ad0af139c5de8db064b8d3101ad9b3d597f3b66",
+        "sizeBytes": 1450080
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-codec/44dcbed57e88217b/out/encode-44dcbed57e88217b",
+        "profile": "release",
+        "sha256": "1f9955a2cbed0960e0a8d327e257673cc1257710a3fbb70fb2fbc3d54e2fea89",
+        "sizeBytes": 1686200
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-codec/8aa4b1a79a2e2a4d/out/opaque_extensions-8aa4b1a79a2e2a4d",
+        "profile": "release",
+        "sha256": "3c1a9676cb8cbedb687655f74320aacb42d3f0895f1f202e89fa0cd5a3b92552",
+        "sizeBytes": 1913240
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-codec/90174163ffc2d455/out/libsolace_codec-90174163ffc2d455.rlib",
+        "profile": "release",
+        "sha256": "d3865f5961f48e79e3ef9ea9877d00024343f62af086e857ee3f2341080f5503",
+        "sizeBytes": 677418
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-codec/90174163ffc2d455/out/libsolace_codec-90174163ffc2d455.rmeta",
+        "profile": "release",
+        "sha256": "05f4447a1e0a1d98e97c616c288139bd794882bf7cad51c56f72acea59881035",
+        "sizeBytes": 207432
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-codec/f64145a5c5607954/out/solace_codec-f64145a5c5607954",
+        "profile": "release",
+        "sha256": "2e9f7e950c1344d60d7edc9b32cb4fd5e9134256c61a27063c51ce29ab3c6678",
+        "sizeBytes": 1140936
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/0b9ff4cf76210f37/out/undo-0b9ff4cf76210f37",
+        "profile": "release",
+        "sha256": "a7abe89f65fb191c03698c9ebebb6693255c66aabd6cdf60d5844108ce85a0c9",
+        "sizeBytes": 1773024
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/137d830db35a777e/out/undo_group_extension_independent-137d830db35a777e",
+        "profile": "release",
+        "sha256": "6c515bfbb40a8568c101aa63e0c5605176691cdaa91bcb6b5a546da12a5e5126",
+        "sizeBytes": 1663576
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/1bf84bc2c6583b75/out/transactions_structural_independent-1bf84bc2c6583b75",
+        "profile": "release",
+        "sha256": "c7777a5654491f9ef36be98ea7e7f2a9606f28ed286594438b2a3bf5ca406458",
+        "sizeBytes": 1710640
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/1e5058e3efdbcd06/out/text_offsets-1e5058e3efdbcd06",
+        "profile": "release",
+        "sha256": "46973b4041b3c763c9e4432c450c21edec249951e93b4b58133dfa1f17267043",
+        "sizeBytes": 1190120
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/23ec22d941a63f51/out/redo-23ec22d941a63f51",
+        "profile": "release",
+        "sha256": "a3baaca8f9b37fea2bd6bb83b9e08ad56f51a3f6a0322e029dfa998b93c1b0aa",
+        "sizeBytes": 1841616
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/33dbcc68848a95ee/out/change_sets-33dbcc68848a95ee",
+        "profile": "release",
+        "sha256": "833fb3292236fc72644daf1c3522859e24f4d3d1479194b02553bf5f3c407e67",
+        "sizeBytes": 1708432
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/37094659169b237b/out/block_store-37094659169b237b",
+        "profile": "release",
+        "sha256": "7abfaffed106f32ae2fe86b3e6ba28bc6ea72fe092001da114b1d1903e1285fb",
+        "sizeBytes": 1203360
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/3f706930d1f20f67/out/guarded_session-3f706930d1f20f67",
+        "profile": "release",
+        "sha256": "85132982d936b910165154ba6e43034a003aefad4fad259d177262a3893bcadd",
+        "sizeBytes": 1696480
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/58a5b30daf6384b7/out/block_deletion-58a5b30daf6384b7",
+        "profile": "release",
+        "sha256": "a4705a6781add6ba717266ee0071d963c4e0d200abab93e555d51d0a4fbb96ec",
+        "sizeBytes": 1438048
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/5f98d9d0c4c06419/out/transactions_independent-5f98d9d0c4c06419",
+        "profile": "release",
+        "sha256": "d6c87ea1288c32d5cc84a6fa1914f6f1a3651d39ee8176c4c94a15b017f11472",
+        "sizeBytes": 1738448
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/93f3a9b189a153b3/out/malformed_input-93f3a9b189a153b3",
+        "profile": "release",
+        "sha256": "0c9a187e1944e43ed51ec3f8d7e068f0dfc55bfe3dcf325f244761767220c33f",
+        "sizeBytes": 1790616
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/9714fa3753536433/out/text_storage_study-9714fa3753536433",
+        "profile": "release",
+        "sha256": "ef15dd981cc95e349fec6ed7f6b1c0ef652bc2cae8261940c24c81d3ee20affd",
+        "sizeBytes": 1234504
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/996b073f00b47a43/out/block_schema-996b073f00b47a43",
+        "profile": "release",
+        "sha256": "430e27cced4e5d3170866bc656609e1e3c6103a20e1dee4c93e00d2c2b302ab1",
+        "sizeBytes": 1384296
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/a15b934b1cc36e85/out/tree_validation-a15b934b1cc36e85",
+        "profile": "release",
+        "sha256": "cd02ddd4174e34d58185217de12609d9726717d24cbc5eca00df2d297baae6cd",
+        "sizeBytes": 1181200
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/a695b0b533da4ead/out/solace_core-a695b0b533da4ead",
+        "profile": "release",
+        "sha256": "240adfb304ce06f892970e4863a7073cf45fefbff6c005021ecfb8f7426cefd6",
+        "sizeBytes": 2069128
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/ad4d3abcf0ae4388/out/block_insertion-ad4d3abcf0ae4388",
+        "profile": "release",
+        "sha256": "b975aec2a4552c4855b692667850fed8779126831794635bb7c85e67fd1a08c9",
+        "sizeBytes": 1378984
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/afd68bf3a26b280c/out/snapshot_history_recovery_independent-afd68bf3a26b280c",
+        "profile": "release",
+        "sha256": "c8fd73409ae87d566e094c8c68c2c51f086a29bc07e9e4a80647c2e16aeadebe",
+        "sizeBytes": 1739560
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/afda395fe46e9f51/out/selection_oracle-afda395fe46e9f51",
+        "profile": "release",
+        "sha256": "be5df48815a7d60d3a91a36ee84332ae4ccc6702c5b05466e000b4ae3a05bb5b",
+        "sizeBytes": 1799296
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/b5455824349830c8/out/transaction_input-b5455824349830c8",
+        "profile": "release",
+        "sha256": "401a9febf2d4e1830a3aab99109c10bb7830441df2b17d57459c58f0d2adaa7e",
+        "sizeBytes": 1154768
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/b85f787a7cc85fbc/out/rich_text-b85f787a7cc85fbc",
+        "profile": "release",
+        "sha256": "88bd8bfa8f2cad7bfbfabce48afff363a1e0d4d59aa1a4664cb54b431d02854a",
+        "sizeBytes": 1233720
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/bc0738b6e18f32c7/out/selection_mapping-bc0738b6e18f32c7",
+        "profile": "release",
+        "sha256": "87738057a12737a6b8391f14ec3baec493cd9d3beae6f444b0eee11b54f7625d",
+        "sizeBytes": 1666224
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/ca05c4a1365e27b4/out/block_split-ca05c4a1365e27b4",
+        "profile": "release",
+        "sha256": "a364ff6de4e0b6f050b30220c328f0ef4a5086e38af2afedf4fea2ddab100135",
+        "sizeBytes": 1481240
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/cb1dec5ae878e060/out/transaction_handoff_retention-cb1dec5ae878e060",
+        "profile": "release",
+        "sha256": "4d994444d844f9d9d51fd967d63ded0cce6fb11d2642f8ebf88983d78028136c",
+        "sizeBytes": 1640128
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/cc1331717b92627f/out/mark_edits-cc1331717b92627f",
+        "profile": "release",
+        "sha256": "b5668e19c95531a146b4d0e953dc1055c6df174bde7b8a32d74bd6bb0d360aaf",
+        "sizeBytes": 1345584
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/cdc5aaa12864baa0/out/snapshot-cdc5aaa12864baa0",
+        "profile": "release",
+        "sha256": "7e5322ca29ceecf90bf905b104a14ac38946b98de3e04ab02c0e11328d359312",
+        "sizeBytes": 1784464
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/d0c56a6d71b623a3/out/text_edits-d0c56a6d71b623a3",
+        "profile": "release",
+        "sha256": "94b00360a692059471ff2fca9b1b5e3339522e901b2fd3ea0ab30403e6935571",
+        "sizeBytes": 1284792
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/d343d265bff5397b/out/block_join-d343d265bff5397b",
+        "profile": "release",
+        "sha256": "ece786ec9237b0f2505b279bd565e0de2dc08d4944b323a6b8237b79952fc221",
+        "sizeBytes": 1531904
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/d69ce835870fde42/out/transactions-d69ce835870fde42",
+        "profile": "release",
+        "sha256": "e1c7fb167247a081d7ecd179e3943370df5dcd9605dd70a0b48fecbf0815d9e0",
+        "sizeBytes": 1742752
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/df1d0d444371f8de/out/model-df1d0d444371f8de",
+        "profile": "release",
+        "sha256": "5770e1906294078ef852df4cf241b5e70ae37239b246d2460ef5056c619f191f",
+        "sizeBytes": 1193816
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/e4d1e528b335ef4e/out/block_moves-e4d1e528b335ef4e",
+        "profile": "release",
+        "sha256": "b1af917157c8bd32aaaca6aff608e25d5480c6b7ed961fc9a2b844a90a0e65c4",
+        "sizeBytes": 1457600
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/eaf22ae225389631/out/property_edits-eaf22ae225389631",
+        "profile": "release",
+        "sha256": "83169a91b2b9af4298493261a7f408d3e3b4ba0e118b52bc43ec5b1b93bda369",
+        "sizeBytes": 1361144
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-core/f4a9a8e3a6ef68be/out/libsolace_core-f4a9a8e3a6ef68be.rlib",
+        "profile": "release",
+        "sha256": "d7a5137ece597adebd943385c517f494219a64824f0870887c03490c1fbc354e",
+        "sizeBytes": 2328660
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-core/f4a9a8e3a6ef68be/out/libsolace_core-f4a9a8e3a6ef68be.rmeta",
+        "profile": "release",
+        "sha256": "1a1f52bdb93ba674da7dfc517ec78347758f8bd71fb49f5c8853fea8174ab608",
+        "sizeBytes": 1027564
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/f5416b2fc56bf23a/out/public_errors-f5416b2fc56bf23a",
+        "profile": "release",
+        "sha256": "dd4262a9571c370737f4504a0b37fee9794411bf75d187ebd450f6ba7a9174b9",
+        "sizeBytes": 1728064
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-core/fa34ee2213a6ac00/out/trace_replay-fa34ee2213a6ac00",
+        "profile": "release",
+        "sha256": "c3fea394c7d4734fb7abfdaf9fb425f371d8ddf049185261de438c6b72c410d1",
+        "sizeBytes": 1841960
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-wasm/60f59b8d4357503e/out/solace_wasm-60f59b8d4357503e",
+        "profile": "release",
+        "sha256": "bdee7a1f555d2aab1b6c459ea12f674c4b204bc88876dfd7d77f223e4efc1ca3",
+        "sizeBytes": 1414056
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-wasm/7cc43f939b868b3a/out/build_and_load-7cc43f939b868b3a",
+        "profile": "release",
+        "sha256": "c3471ca4d0618b67b931499dae4d678cf117b5a8681f0cc0d8aff8d780b220c0",
+        "sizeBytes": 1434464
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-wasm/7f32b04eff279640/out/libsolace_wasm.rlib",
+        "profile": "release",
+        "sha256": "3aee5721905b98b4b39cd33c96352b4d480e972a7b558ac0c839e21af48f219d",
+        "sizeBytes": 84986
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/solace-wasm/7f32b04eff279640/out/libsolace_wasm.so",
+        "profile": "release",
+        "sha256": "7040c9c787cb4d7cc6c9e4a157143c11b313244f3b65ea1f2b5daf5062695e5d",
+        "sizeBytes": 445008
+      },
+      {
+        "kinds": [
+          "test-executable"
+        ],
+        "path": "cargo-target/release/build/solace-wasm/d5ed6c01c2b8a3fb/out/handles-d5ed6c01c2b8a3fb",
+        "profile": "release",
+        "sha256": "b234d15bfa2b89c847ae6423165b6c8f36e0d3330c1c54ad78fff42abfdd7e6f",
+        "sizeBytes": 1445528
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/unicode-segmentation/563e740a050ced2a/out/libunicode_segmentation-563e740a050ced2a.rlib",
+        "profile": "release",
+        "sha256": "c5f6d8afd059754620a21bf0afac08d044f7db0069514b3c9301083e4e15bf72",
+        "sizeBytes": 1228870
+      },
+      {
+        "kinds": [
+          "compiler-output"
+        ],
+        "path": "cargo-target/release/build/unicode-segmentation/563e740a050ced2a/out/libunicode_segmentation-563e740a050ced2a.rmeta",
+        "profile": "release",
+        "sha256": "d4a7dcf55d64db89a8b5fa9ce065a44c2db493b0a46528f724500be8dd359de1",
+        "sizeBytes": 1116377
+      }
+    ],
+    "hostCompiler": {
+      "resolvedVersion": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "lockedArchives": [
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ],
+    "nativeProfileSelection": "release",
+    "rowId": "native",
+    "status": "Pass",
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "native-fmt",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exitCode": 0,
+        "id": "native-clippy",
+        "logSha256": "82d6b274fb91f082bc7be35f5d1adba943594b7ff18142aba10ecd8bb8d28aab"
+      },
+      {
+        "exitCode": 0,
+        "id": "native-release",
+        "logSha256": "48237b3e7511d8217bb8923fb59059f52b7afad9d6fe2236bf4ee9d5a204fd4c",
+        "testObservations": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 311,
+          "suites": 44
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "native-metadata",
+        "logSha256": "76577a550ba7e61b6f57f0d1cbe997c853bed18e99ea966a1f57c082f2fc278e"
+      },
+      {
+        "exitCode": 0,
+        "id": "manifest-graph",
+        "logSha256": "4625b337b1a6076b128bba73b6d55d2e81f71e7c7129e7e86dac0e9dd79cd510"
+      },
+      {
+        "exitCode": 0,
+        "id": "repository-check",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "testProfiles": {
+      "debug": {
+        "reason": "not-selected",
+        "status": "Not run"
+      },
+      "release": {
+        "status": "Pass",
+        "testObservations": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 311,
+          "suites": 44
+        }
+      }
+    }
+  },
+  "seedTransport": "standard network proxy transport only",
+  "sourceRevision": "43db7e7a845b3ce408515d31815e955e71eb5d03",
+  "sourceTree": "8a21af7410773ac68942d36c78edf96e93b63a54",
+  "status": "Pass",
+  "steps": [
+    {
+      "exitCode": 0,
+      "id": "seed-cargo-fetch",
+      "log": "seed-cargo-fetch.log",
+      "logBytes": 472,
+      "logSha256": "b16441b9ae9aec6223f2c99ee54288d26c3b58c3aa0d405fcf10ab6d29fcb7c0"
+    },
+    {
+      "artifactPaths": [],
+      "exitCode": 101,
+      "id": "cargo-lock-drift",
+      "log": "cargo-lock-drift.log",
+      "logBytes": 283,
+      "logSha256": "0b8e79673909bb93566f3e609052aacf1696fbb1df8d090631996be830257946",
+      "verdict": "Expected refusal"
+    },
+    {
+      "exitCode": 0,
+      "id": "native-cargo-build",
+      "log": "native-cargo-build.log",
+      "logBytes": 4454,
+      "logSha256": "0f0b8ea7cfa9399cee6680716525ca12f6df247a2dafef07a78148b468b63737"
+    },
+    {
+      "exitCode": 0,
+      "id": "native-debug-build_and_load",
+      "log": "native-debug-build_and_load.log",
+      "logBytes": 5860,
+      "logSha256": "8406f9988aa9f9c50526be34abe77777e6508344633b6a455c09d1c9edd07b77",
+      "testObservations": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3,
+        "suites": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "native-debug-handles",
+      "log": "native-debug-handles.log",
+      "logBytes": 5863,
+      "logSha256": "f594e244c4a3d37879f15fce19e47ce654cb54923c8e44b1628dd9ab4645678e",
+      "testObservations": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3,
+        "suites": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "native-debug-opaque_extensions",
+      "log": "native-debug-opaque_extensions.log",
+      "logBytes": 5283,
+      "logSha256": "38ea37ed4863abcf0f23a1554937743278faa2bb6764cfb658c54b4f4040f724",
+      "testObservations": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7,
+        "suites": 1
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "scoped-preflight",
+      "log": "scoped-preflight.log",
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "toolchainPinsSha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e",
+  "toolchainReceiptSha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464",
+  "verificationProcedureSha256": "ad639774ec80e9731f9dd6d67a72a2c0650a18eb85ff9ab9942779f5f9f2f694",
+  "verifiedToolchain": {
+    "archiveCount": 8,
+    "binaryCount": 9,
+    "scope": "browser"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "artifacts": [],
+  "browserRuntimeStatus": "Not run",
+  "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+  "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+  "cargoLockSha256": "1d5f2e2085b80934b73644ab35c3276e03050cbb9bda36b44957271a35dfa375",
+  "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+  "dependencyCacheIdentity": {
+    "fileAndLinkCount": 1591,
+    "treeSha256": "16234ae411d8a14204ac193e830a876d91d7313791e2efb7ca2c9bd6c91c9397"
+  },
+  "dependencyCacheIdentityBeforeScope": {
+    "fileAndLinkCount": 1591,
+    "treeSha256": "16234ae411d8a14204ac193e830a876d91d7313791e2efb7ca2c9bd6c91c9397"
+  },
+  "emptyDependencyCacheAtStart": true,
+  "expectedScopedCacheInput": {
+    "entries": 1591,
+    "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+    "scope": "exact copied local cache identity; not independent registry-package qualification"
+  },
+  "host": {
+    "architecture": "x86_64",
+    "distribution": "debian",
+    "distributionVersion": "13",
+    "git": "git version 2.47.3",
+    "kernel": "6.18.64",
+    "os": "Linux",
+    "python": "3.12.16"
+  },
+  "lane": "bun",
+  "originalLocalGitConfigUnchanged": true,
+  "originalSourceAndLocksUnchanged": true,
+  "receiptVerifierSha256": "8024b8d045d1ef57d5da934d01cba003caaaaac21dcc4e199be691d10f9bbcf4",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "schema": "solace.locked-verification-lane.v1",
+  "scopedReceiptSha256": "59784fce0537114cf68528c3337e63dd81cde8a8a2f95b730a3e497565244955",
+  "scopedVerification": {
+    "artifacts": [],
+    "cacheInput": {
+      "entries": 1591,
+      "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+      "scope": "exact copied local cache identity; not independent registry-package qualification"
+    },
+    "rowId": "bun",
+    "status": "Pass",
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "bun-frozen-install",
+        "logSha256": "57aa7238c0320b9b397cf8d8a8821cb7b06c63d45ee99e7f2352dac2f894d3ce"
+      },
+      {
+        "exitCode": 0,
+        "id": "bun-root-check",
+        "logSha256": "cceba0de58955666509c01fa88b8a9f076151ea8f91243605f715d15b0cf62a6"
+      },
+      {
+        "exitCode": 0,
+        "id": "bun-bootstrap",
+        "logSha256": "c08959efb7afc4ad50dff181ec871d74ef8472327b156f2b467d082d9ec3eece",
+        "testObservations": {
+          "failed": 0,
+          "passed": 15
+        }
+      }
+    ]
+  },
+  "seedTransport": "standard network proxy transport only",
+  "sourceRevision": "43db7e7a845b3ce408515d31815e955e71eb5d03",
+  "sourceTree": "8a21af7410773ac68942d36c78edf96e93b63a54",
+  "status": "Pass",
+  "steps": [
+    {
+      "exitCode": 0,
+      "id": "seed-bun-frozen",
+      "log": "seed-bun-frozen.log",
+      "logBytes": 81,
+      "logSha256": "94330f22f585b72a8e360513189158607cb30060e958f187999f8b21fb1e548d"
+    },
+    {
+      "artifactPaths": [],
+      "exitCode": 1,
+      "id": "bun-lock-drift",
+      "log": "bun-lock-drift.log",
+      "logBytes": 254,
+      "logSha256": "353c364f3ecbdbd4c9c44a95b225586fef035a44cb739b4665222b149dd09990",
+      "verdict": "Expected refusal"
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-testkit-types",
+      "log": "bun-testkit-types.log",
+      "logBytes": 43,
+      "logSha256": "8b8e7e5f787d884c8c0f93723efb4e4041a1669a4b86f09fe27d3fed92a6b7e3"
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-testkit-tests",
+      "log": "bun-testkit-tests.log",
+      "logBytes": 5838,
+      "logSha256": "9a3d1eaed970e99ff7408a2bd3dc37d72792803bd0a197de260306ad33c02949",
+      "testObservations": {
+        "failed": 0,
+        "passed": 57
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "bun-editor-receipt-tests",
+      "log": "bun-editor-receipt-tests.log",
+      "logBytes": 1624,
+      "logSha256": "6b888acfcd1a903eaf2a3050ce46dd470e8bbf5d32f56b21fc3cbd0ab7afa272",
+      "testObservations": {
+        "failed": 0,
+        "passed": 16
+      }
+    },
+    {
+      "exitCode": 0,
+      "id": "scoped-preflight",
+      "log": "scoped-preflight.log",
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "toolchainPinsSha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e",
+  "toolchainReceiptSha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464",
+  "verificationProcedureSha256": "ad639774ec80e9731f9dd6d67a72a2c0650a18eb85ff9ab9942779f5f9f2f694",
+  "verifiedToolchain": {
+    "archiveCount": 8,
+    "binaryCount": 9,
+    "scope": "browser"
+  }
+}

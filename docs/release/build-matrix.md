@@ -149,5 +149,18 @@ benchmarking, deployment or publishing are separate work.
 
 ## Current evidence
 
-Local locked verification evidence for the final accepted source is pending.
-No hosted execution, deployment, runtime or release qualification is implied.
+The [local evidence record](evidence/rel-002/README.md) retains exact
+actual receipts and the evaluated source tree. On the reviewed Linux
+amd64 worker, all three independent cold local dependency-cache lanes
+passed: Bun 57 checked package + 16 editor receipt + 15 bootstrap tests;
+native real debug workspace build and 13 named debug tests plus 311
+optimized workspace tests across 44 suites; and the actual default ABI 1
+WASM bootstrap artifact build with eight verified artifact roles. The
+explicit local release-selected native proof leaves full debug workspace
+tests Not run; it cannot satisfy the default both-profile CI receipt.
+Each deliberate mismatched dependency manifest was refused without rewriting
+the committed lock or admitting an artifact. The exact actual output is
+recorded separately from the reusable commands.
+
+Hosted CI, browser runtime, deployment and publishing are **Not run**.
+No broader platform, performance, release or production claim follows.

@@ -1,0 +1,55 @@
+{
+  "browserRuntime": "Not run",
+  "deployment": "Not run",
+  "hostedCI": "Not run",
+  "lanes": [
+    {
+      "bytes": 4725,
+      "lane": "bun",
+      "path": "bun-lane-receipt.json",
+      "scope": "local verification only",
+      "scopedReceiptSha256": "59784fce0537114cf68528c3337e63dd81cde8a8a2f95b730a3e497565244955",
+      "sha256": "8605ab11a9cd26c9820f318ba694560531f9452e1d4418596df40d8369732536",
+      "status": "Pass"
+    },
+    {
+      "bytes": 30692,
+      "lane": "native",
+      "path": "native-lane-receipt.json",
+      "scope": "local verification only",
+      "scopedReceiptSha256": "a9b0cd1eee23602dbfe767c2b25f9c48fd53df812a375ba8f3cfa993a399c106",
+      "sha256": "9d8ecd6130b9099a7e12b83a0292ef1c0a15434b65ded09a81a0c8ad072730c1",
+      "status": "Pass"
+    },
+    {
+      "bytes": 12209,
+      "lane": "browser",
+      "path": "browser-lane-receipt.json",
+      "scope": "local verification only",
+      "scopedReceiptSha256": "fa4ed93528dc4d82dc75eae04afda2207b31315b798a4b3506914ade88b571b7",
+      "sha256": "79df57f220a0371f04f343f92a70c57c3fd12180bd2d1ffbcf3d1a1bda88a305",
+      "status": "Pass"
+    }
+  ],
+  "publishing": "Not run",
+  "schema": "solace.rel002-local-evidence.v1",
+  "scope": "actual local clean locked verification, exact source tree and receipt hashes",
+  "source": {
+    "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "1d5f2e2085b80934b73644ab35c3276e03050cbb9bda36b44957271a35dfa375",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "receiptVerifierSha256": "8024b8d045d1ef57d5da934d01cba003caaaaac21dcc4e199be691d10f9bbcf4",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "43db7e7a845b3ce408515d31815e955e71eb5d03",
+    "sourceTree": "8a21af7410773ac68942d36c78edf96e93b63a54",
+    "toolchainPinsSha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e",
+    "verificationProcedureSha256": "ad639774ec80e9731f9dd6d67a72a2c0650a18eb85ff9ab9942779f5f9f2f694"
+  },
+  "status": "Pass",
+  "toolchainReceipt": {
+    "bytes": 4586,
+    "path": "toolchain-receipt.json",
+    "sha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464"
+  }
+}
