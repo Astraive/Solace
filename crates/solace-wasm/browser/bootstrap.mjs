@@ -10,7 +10,7 @@ const PATCH_PROFILE=PROFILE==="patches";
 const DISPATCH_PROFILE=PROFILE==="dispatch"||PATCH_PROFILE;
 const HANDLE_PROFILE=PROFILE==="handles"||DISPATCH_PROFILE;
 const FAMILIES=PATCH_PROFILE
-  ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-compact-v1","read-compact-result-v1","check-patch-continuity-v1","close-handle-v1","teardown-handles-v1"]
+  ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-compact-v1","read-compact-result-v1","check-patch-continuity-v1","carry-held-context-v1","close-handle-v1","teardown-handles-v1"]
   :DISPATCH_PROFILE
   ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-control-v1","close-handle-v1","teardown-handles-v1"]
   :HANDLE_PROFILE
@@ -396,7 +396,7 @@ function patchRecord(r,collect){
     if(collect)result={kind:"Split",firstId,secondId,parent,secondIndex,splitByte,trimEndByte,firstAdjustments,second};
   }else if(tag===8){
     const left=body.identity(),right=body.identity(),survivor=body.identity(),parent=patchParent(body),survivorIndex=body.u32(),oldLeftByteExtent=body.u32(),removed=body.identity(),removedIndex=body.u32(),startByte=body.u32(),endByte=body.u32(),insertedText=body.text(1048576).text,markAdjustments=patchAdjustments(body,collect);
-    patchRequire(left!==right&&((survivor===left&&removed===right)||(survivor===right&&removed===left))&&startByte<=endByte);
+    patchRequire(left!==right&&((survivor===left&&removed===right&&removedIndex===survivorIndex+1&&startByte===oldLeftByteExtent&&endByte===oldLeftByteExtent)||(survivor===right&&removed===left&&removedIndex===survivorIndex&&startByte===0&&endByte===0)));
     if(collect)result={kind:"Join",left,right,survivor,parent,survivorIndex,oldLeftByteExtent,removed,removedIndex,startByte,endByte,insertedText,markAdjustments};
   }else throw new Refusal(patchFault);
   body.done();return result;
@@ -463,8 +463,9 @@ export function decodeCompactPatch(input){
 
 function makeHandleBinding(registry){
   const keys=new Map(),lineageKeys=new Map(),lineageTokens=new Map();
-  const issuedResults=new WeakMap(),issuedContexts=new WeakMap();
+  const issuedResults=new WeakMap(),issuedContexts=new WeakMap(),recoveryFences=new WeakSet();
   const weakGet=WeakMap.prototype.get,weakSet=WeakMap.prototype.set;
+  const weakHas=WeakSet.prototype.has,weakAdd=WeakSet.prototype.add;
   function mintContext(fields,lineage,heldEligible){
     const privateContext={...fields,lineage},publicContext={...privateContext};
     freezeHandleObject(publicContext);
@@ -474,7 +475,11 @@ function makeHandleBinding(registry){
   function issuePatch(raw,token,lineage){
     const meta=decodePatchBytes(raw,false);
     require(mapGet.call(lineageTokens,token)===lineage,patchFault);
-    const context=mintContext(meta.context,lineage,meta.kind!=="snapshot-required"),byteLength=typedLength.call(raw);
+    if(meta.kind==="snapshot-required")weakAdd.call(recoveryFences,lineage);
+    // The result is an actual observation, not an adopted projection.
+    // Only an initial known context or an explicit carry after
+    // caller-applied contiguous records is eligible as held.
+    const context=mintContext(meta.context,lineage,false),byteLength=typedLength.call(raw);
     const result=meta.kind==="changed"?{kind:"accepted",projection:"compact",context,byteLength}
       :meta.kind==="no-change"?{kind:"no-change",context,byteLength}
       :{kind:"accepted",projection:"snapshot-required",reason:meta.reason,context,byteLength};
@@ -655,7 +660,7 @@ function makeHandleBinding(registry){
       try{return ok({...decodePatchBytes(issued.raw),context:issued.context});}
       catch{return refused("compact-output-unavailable");}
     };
-    binding.checkPatchContinuity=(held,result)=>{
+    function continuityCheck(held,result){
       const source=weakGet.call(issuedContexts,held),issued=weakGet.call(issuedResults,result);
       if(source===undefined||issued===undefined)return refused("invalid-patch-receipt");
       const actual=weakGet.call(issuedContexts,issued.context);
@@ -667,8 +672,20 @@ function makeHandleBinding(registry){
       // capture/adoption authority exists in this scope.
       if(!source.heldEligible)return {kind:"snapshot-required"};
       if(source.revision!==actual.baseRevision)return {kind:"gap",reason:"wrong-base"};
-      if(issued.meta.kind==="snapshot-required")return {kind:"snapshot-required"};
+      if(issued.meta.kind==="snapshot-required"||weakHas.call(recoveryFences,actual.lineage))return {kind:"snapshot-required"};
       return {kind:issued.meta.kind==="no-change"?"no-change":"contiguous-to-stage"};
+    }
+    binding.checkPatchContinuity=continuityCheck;
+    // Call only after the caller has completely staged and atomically
+    // installed the authentic records. This carries stated held metadata
+    // without changing native authority or claiming a host-state proof.
+    binding.carryPatchContext=(held,result)=>{
+      const checked=continuityCheck(held,result);
+      if(checked.kind==="no-change")return ok(held);
+      if(checked.kind!=="contiguous-to-stage")return checked;
+      const issued=weakGet.call(issuedResults,result);
+      const actual=weakGet.call(issuedContexts,issued.context);
+      return ok(mintContext(issued.meta.context,actual.lineage,true));
     };
   }
   freezeHandleObject(binding);

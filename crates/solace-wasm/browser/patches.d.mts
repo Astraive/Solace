@@ -75,6 +75,8 @@ export interface PatchesBinding {
   readPatch(result:IssuedPatchResult):Read<DecodedCompact<DispatchContext>>;
   /** Pure check of authentic result and stated held context; not an adoption or current-state acknowledgement. */
   checkPatchContinuity(held:DispatchContext,result:IssuedPatchResult):Continuity;
+  /** Explicit caller acknowledgement after complete contiguous staging/install; no native or synchronized-state proof. Returns the same held context on NoChange. */
+  carryPatchContext(held:DispatchContext,result:IssuedPatchResult):{readonly kind:"ok";readonly value:DispatchContext}|{readonly kind:"gap";readonly reason:"wrong-base"|"wrong-scope"}|{readonly kind:"snapshot-required"}|DispatchRefused;
   readRootId(handle:DocumentHandle,index:number):Read<string>;
   readBlockType(handle:DocumentHandle,id:string):Read<"group"|"paragraph"|"heading">;
   readChildCount(handle:DocumentHandle,id:string):Read<number>;

@@ -101,7 +101,7 @@ fn dispatch_error(error: DispatchHandleError) -> JsValue {
 #[wasm_bindgen]
 pub fn solace_patches_build_metadata() -> String {
     format!(
-        "wasm006-compact-patches-v1|4|wasm006-bounded-compact-patch-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,close-handle-v1,teardown-handles-v1"
+        "wasm006-compact-patches-v1|4|wasm006-bounded-compact-patch-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,carry-held-context-v1,close-handle-v1,teardown-handles-v1"
     )
 }
 #[wasm_bindgen]
