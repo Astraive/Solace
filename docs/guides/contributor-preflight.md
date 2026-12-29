@@ -283,8 +283,10 @@ qualified browser or combined command: the browser row must not fall through
 to native success. A present but wrong tool or invalid actual artifact is
 a failure, never a substitute build. For an absent prerequisite, the browser
 receipt has no artifact rows. An incomplete source preservation check invalidates every otherwise
-successful row's attribution (the actual step logs are retained as historical
-observations), and cannot produce an accepted root browser-build receipt.
+successful row's attribution, including a previously passed native profile
+when a later native check failed. Actual step logs and historical observed
+statuses remain, but inadmissible artifact rows are cleared, and there can
+be no accepted root browser-build receipt.
 
 Keep the original logs and exact file identities locally. Share concise,
 sanitized receipt evidence and the intended limits, not machine paths,

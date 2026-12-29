@@ -338,6 +338,16 @@ def browser_lane(a: argparse.Namespace, src: Path, out: Path, env: dict[str, str
     return row
 
 
+def invalidate_native_attribution(row: dict[str, Any]) -> None:
+    """Invalid source preservation defeats attribution, even after a later failure."""
+    if row.get("id") != "native":
+        return
+    row["artifacts"] = []
+    for profile in row["testProfiles"].values():
+        if profile["status"] == "Pass":
+            profile.update(status="Fail", reason="source-preservation", observedStatus="Pass")
+
+
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--scope",choices=["native","bun","browser","all"],required=True)
@@ -487,15 +497,12 @@ def main()->int:
             # not an admissible root Pass if end-of-run source checks failed.
             if not summary["originalGitAndSourceUnchanged"] or not summary.get("disposableGitAndSourceUnchanged",False):
                 for row in summary["rows"]:
+                    invalidate_native_attribution(row)
                     if row["status"]!="Pass":
                         continue
                     row.update(status="Fail",reason="source-preservation",observedStatus="Pass")
                     if "artifacts" in row:
                         row["artifacts"]=[]
-                    if row["id"]=="native":
-                        for profile in row["testProfiles"].values():
-                            if profile["status"]=="Pass":
-                                profile.update(status="Fail",reason="source-preservation",observedStatus="Pass")
                     if row["id"]=="browser":
                         summary["browserArtifactBuildStatus"]="Fail"
                         invalid={"schema":"solace.browser-build-receipt.v1","mode":"browser-artifact-build",

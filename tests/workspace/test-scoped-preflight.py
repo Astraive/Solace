@@ -211,6 +211,22 @@ class ReceiptControls(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,"native-profile-selection"):
             P.native_test_plan("/pinned/cargo", "pretend")
 
+    def test_source_preservation_demotes_profile_even_on_outer_failure(self):
+        row={"id":"native","status":"Fail","reason":"later-metadata-failed",
+             "artifacts":[{"path":"synthetic-observation"}],
+             "testProfiles":{"debug":{"status":"Not run","reason":"not-selected"},
+                             "release":{"status":"Pass","testObservations":{"passed":3}}}}
+        P.invalidate_native_attribution(row)
+        self.assertEqual(row["status"],"Fail")
+        self.assertEqual(row["reason"],"later-metadata-failed")
+        self.assertEqual(row["artifacts"],[])
+        self.assertEqual(row["testProfiles"]["debug"],{"status":"Not run","reason":"not-selected"})
+        self.assertEqual(row["testProfiles"]["release"],{"status":"Fail","reason":"source-preservation",
+                         "observedStatus":"Pass","testObservations":{"passed":3}})
+        other={"id":"browser","status":"Pass","artifacts":[{"path":"fixture"}]}
+        P.invalidate_native_attribution(other)
+        self.assertEqual(other,{"id":"browser","status":"Pass","artifacts":[{"path":"fixture"}]})
+
     def test_environment_overrides_names_only(self):
         names = P.ambient_names({"PATH": "normal", "RUSTC": "bad", "CARGO_TARGET_DIR": "bad",
                                   "CC": "bad", "LD_PRELOAD": "bad", "SOLACE_BOOTSTRAP_SOURCE_REVISION": "bad",
