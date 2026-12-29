@@ -28,6 +28,21 @@ class Refusal(Exception):
     """Finite classified refusal; never echo untrusted values."""
     def __init__(self,code:str):super().__init__(code);self.code=code
 
+
+SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1")
+def plan_for_scope(scope: str) -> dict[str, Any]:
+    # Caller selects reviewed explicit scope, never the untrusted manifest.
+    if scope==SCOPES[0]:
+        return PLAN
+    if scope==SCOPES[1]:
+        static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser/handles-contract.json").read_text())
+        return {**PLAN,"staticManifest":static}
+    raise Refusal("unsupported-bootstrap-family")
+
+def approved_schema(plan: dict[str,Any]) -> str:
+    return ("solace.wasm-handles-approved-build.v1" if plan["staticManifest"]["scope"]==SCOPES[1]
+            else "solace.wasm-bootstrap-approved-build.v1")
+
 def require(condition:bool,code:str)->None:
     if not condition:raise Refusal(code)
 
@@ -59,7 +74,8 @@ def token(v:Any)->bool:
     try:return type(v) is str and 0<len(v.encode("utf-8"))<=MAX_TOKEN
     except UnicodeEncodeError:return False
 
-def validate_inputs(inputs:Any)->None:
+def validate_inputs(inputs:Any,plan:dict[str,Any]=PLAN)->None:
+    static=plan["staticManifest"]
     require(type(inputs) is dict and set(inputs)==BUILD_KEYS,"build-input-shape")
     require(all(type(inputs[k]) is str and HEX40.fullmatch(inputs[k]) is not None for k in ("sourceRevision","sourceTree")),"source-revision")
     for key in ("cargoLockSha256","bunLockSha256","rustToolchainConfigSha256"):
@@ -68,16 +84,17 @@ def validate_inputs(inputs:Any)->None:
     # Other producer hosts/versions require separately reviewed scope.
     for key in ("rustcExact","cargoExact","bunExact","wasmBindgenCrate","wasmBindgenCLI","targetTriple","profile","rustcBinarySha256","cargoBinarySha256","bunBinarySha256","wasmBindgenBinarySha256","hostCcVersion","hostCcBinarySha256","targetStdTreeSha256"):
         require(canonical(inputs[key])==canonical(OBS_TOOL[key]),"toolchain-or-target-mismatch")
-    require(inputs["cargoFlags"]==PLAN["cargoFlags"],"cargo-flags")
+    require(inputs["cargoFlags"]==plan["cargoFlags"],"cargo-flags")
     require(inputs["generatorMode"]=="web" and inputs["generatorFlags"]==["--target","web","--out-name","solace_wasm"],"generator-flags")
-    for key,expected in (("bootstrapScope",STATIC["scope"]),("abiRevision",STATIC["abiRevision"]),("wireKind",STATIC["wireKind"]),("wireRevision",STATIC["wireRevision"]),("actualFamilies",STATIC["actualFamilies"])):
+    for key,expected in (("bootstrapScope",static["scope"]),("abiRevision",static["abiRevision"]),("wireKind",static["wireKind"]),("wireRevision",static["wireRevision"]),("actualFamilies",static["actualFamilies"])):
         require(canonical(inputs[key])==canonical(expected),"unsupported-bootstrap-family")
 
-def validate_manifest(m:Any)->None:
-    require(type(m) is dict and set(m)==MANIFEST_KEYS,"manifest-shape")
-    for key,value in STATIC.items():
+def validate_manifest(m:Any,plan:dict[str,Any]=PLAN)->None:
+    static=plan["staticManifest"]
+    require(type(m) is dict and set(m)==set(static)|{"buildPairId","buildInputs","artifacts"},"manifest-shape")
+    for key,value in static.items():
         require(canonical(m[key])==canonical(value),"manifest-scope-or-version")
-    validate_inputs(m["buildInputs"])
+    validate_inputs(m["buildInputs"],plan)
     pair=hashlib.sha256(canonical(m["buildInputs"])).hexdigest()
     require(sha(m["buildPairId"]) and m["buildPairId"]==pair,"build-pair-mismatch")
     rows=m["artifacts"]
@@ -110,18 +127,18 @@ def safe_file(root:Path,relative:str)->Path:
         p=p/segment;require(not p.is_symlink(),"artifact-path")
     return p
 
-def verify(root:Path,approved_path:Path)->dict[str,Any]:
+def verify(root:Path,approved_path:Path,plan:dict[str,Any]=PLAN)->dict[str,Any]:
     require(root.is_dir() and not root.is_symlink(),"artifact-root")
     require(root.resolve() not in approved_path.resolve().parents,"expected-record-not-independent")
     approved=exact_json(bounded_file(approved_path,MAX_METADATA*2),MAX_METADATA*2)
-    require(type(approved) is dict and set(approved)==APPROVED_KEYS and approved["schema"]=="solace.wasm-bootstrap-approved-build.v1","expected-record-shape")
-    validate_manifest(approved["manifest"])
+    require(type(approved) is dict and set(approved)==APPROVED_KEYS and approved["schema"]==approved_schema(plan),"expected-record-shape")
+    validate_manifest(approved["manifest"],plan)
     expected=canonical(approved["manifest"])
     require(positive_integer(approved["manifestSizeBytes"],MAX_METADATA) and approved["manifestSizeBytes"]==len(expected) and
             sha(approved["manifestSha256"]) and approved["manifestSha256"]==hashlib.sha256(expected).hexdigest(),"expected-record-mismatch")
     actual=bounded_file(safe_file(root,"artifact-manifest.json"),len(expected))
     require(actual==expected,"manifest-integrity-mismatch")
-    manifest=exact_json(actual,MAX_METADATA);validate_manifest(manifest)
+    manifest=exact_json(actual,MAX_METADATA);validate_manifest(manifest,plan)
     disk={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() or p.is_symlink()}
     require(disk==set(PATHS.values())|{"artifact-manifest.json"},"undisclosed-artifact")
     observed=[]
@@ -146,9 +163,9 @@ def verify(root:Path,approved_path:Path)->dict[str,Any]:
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--artifact-root",required=True,type=Path);p.add_argument("--approved-record",required=True,type=Path)
+    p.add_argument("--artifact-root",required=True,type=Path);p.add_argument("--approved-record",required=True,type=Path);p.add_argument("--scope",choices=SCOPES,default=SCOPES[0])
     a=p.parse_args()
-    try:result=verify(a.artifact_root,a.approved_record)
+    try:result=verify(a.artifact_root,a.approved_record,plan_for_scope(a.scope))
     except Refusal as e:
         print(json.dumps({"status":"Refused","class":e.code,"browserRuntimeStatus":"Not run"}));return 2
     print(json.dumps(result,sort_keys=True));return 0

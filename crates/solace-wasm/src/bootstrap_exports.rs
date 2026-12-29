@@ -3,16 +3,21 @@
 use crate::build_and_load::{BootstrapDocument, BootstrapError, BootstrapMarkRun};
 use wasm_bindgen::prelude::*;
 
-const PAIR: &str = match option_env!("SOLACE_BOOTSTRAP_BUILD_PAIR") {
+pub(crate) const PAIR: &str = match option_env!("SOLACE_BOOTSTRAP_BUILD_PAIR") {
     Some(value) => value,
     None => "unconfigured",
 };
-const SOURCE: &str = match option_env!("SOLACE_BOOTSTRAP_SOURCE_REVISION") {
+pub(crate) const SOURCE: &str = match option_env!("SOLACE_BOOTSTRAP_SOURCE_REVISION") {
     Some(value) => value,
     None => "unconfigured",
 };
 
-fn configured() -> bool {
+pub(crate) const SCOPE: &str = match option_env!("SOLACE_BOOTSTRAP_SCOPE") {
+    Some(value) => value,
+    None => "unconfigured",
+};
+
+pub(crate) fn configured_identity() -> bool {
     PAIR.len() == 64
         && SOURCE.len() == 40
         && PAIR
@@ -28,7 +33,7 @@ pub fn solace_bootstrap_build_metadata() -> String {
     )
 }
 
-fn js_error(error: BootstrapError) -> JsValue {
+pub(crate) fn js_error(error: BootstrapError) -> JsValue {
     if let BootstrapError::PortableRejected(diagnostic) = error {
         // The private adapter encoding contains only actual finite codec
         // discriminators and, when present, the reviewed limit ID/maximum.
@@ -57,7 +62,7 @@ pub struct BootstrapDocumentHandle {
 
 #[wasm_bindgen]
 pub fn solace_bootstrap_open(source: &[u8]) -> Result<BootstrapDocumentHandle, JsValue> {
-    if !configured() {
+    if !configured_identity() || SCOPE != "wasm003-bootstrap-v1" {
         return Err(JsValue::from_str("bootstrap-not-configured"));
     }
     Ok(BootstrapDocumentHandle {
@@ -109,7 +114,7 @@ impl BootstrapDocumentHandle {
 
 #[wasm_bindgen]
 pub struct BootstrapMarkObservation {
-    run: BootstrapMarkRun,
+    pub(crate) run: BootstrapMarkRun,
 }
 #[wasm_bindgen]
 impl BootstrapMarkObservation {
