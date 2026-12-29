@@ -6,6 +6,12 @@ pub mod build_and_load;
 pub mod dispatch;
 pub mod handles;
 
+#[cfg(any(test, target_arch = "wasm32"))]
+mod bridge_errors;
+
+#[cfg(test)]
+mod bridge_error_tests;
+
 #[cfg(target_arch = "wasm32")]
 mod bootstrap_exports;
 

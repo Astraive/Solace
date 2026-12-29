@@ -1,6 +1,9 @@
 //! Generated glue is private to the intentional JavaScript wrapper, never
 //! an independently stable ABI or raw pointer/handle API.
-use crate::build_and_load::{BootstrapDocument, BootstrapError, BootstrapMarkRun};
+use crate::{
+    bridge_errors::encode_bootstrap,
+    build_and_load::{BootstrapDocument, BootstrapError, BootstrapMarkRun},
+};
 use wasm_bindgen::prelude::*;
 
 pub(crate) const PAIR: &str = match option_env!("SOLACE_BOOTSTRAP_BUILD_PAIR") {
@@ -34,25 +37,7 @@ pub fn solace_bootstrap_build_metadata() -> String {
 }
 
 pub(crate) fn js_error(error: BootstrapError) -> JsValue {
-    if let BootstrapError::PortableRejected(diagnostic) = error {
-        // The private adapter encoding contains only actual finite codec
-        // discriminators and, when present, the reviewed limit ID/maximum.
-        // No source bytes, keys, caller offsets, or arbitrary error display.
-        let mut value = format!(
-            "portable-rejected|{}|{}|{}",
-            diagnostic.class().id(),
-            diagnostic.reason(),
-            diagnostic.profile()
-        );
-        if let Some(limit) = diagnostic.limit() {
-            value.push_str(&format!("|{}|{}", limit.id(), limit.maximum()));
-        }
-        if value.len() > 1024 {
-            return JsValue::from_str("internal-bootstrap");
-        }
-        return JsValue::from_str(&value);
-    }
-    JsValue::from_str(error.code())
+    JsValue::from_str(&encode_bootstrap(error))
 }
 
 #[wasm_bindgen]

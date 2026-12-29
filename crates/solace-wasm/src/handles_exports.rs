@@ -5,10 +5,9 @@ use crate::{
     bootstrap_exports::{
         BootstrapMarkObservation, PAIR, SCOPE, SOURCE, configured_identity, js_error,
     },
-    dispatch::{BRIDGE_PROFILE, DispatchError},
+    bridge_errors::{encode_dispatch, encode_handle},
     handles::{DispatchHandleError, HandleError, HandleKey, HandleRegistry},
 };
-use solace_core::{projection_budget::ProjectionAdmissionError, public_errors::PublicError};
 use std::cell::Cell;
 use wasm_bindgen::prelude::*;
 
@@ -19,84 +18,11 @@ thread_local! {
 }
 
 fn handle_error(error: HandleError) -> JsValue {
-    match error {
-        HandleError::Open(error) => js_error(error),
-        HandleError::InvalidHandle => JsValue::from_str("invalid-handle"),
-        HandleError::LiveLimit => JsValue::from_str("live-handle-limit"),
-        HandleError::GenerationExhausted => JsValue::from_str("handle-generation-exhausted"),
-    }
+    JsValue::from_str(&encode_handle(error))
 }
 
-fn rejected(
-    phase: &str,
-    class: &str,
-    reason: &str,
-    profile: &str,
-    index: Option<usize>,
-    limit: Option<(&str, u64)>,
-) -> JsValue {
-    let index = index.map(|v| v.to_string()).unwrap_or_default();
-    let (limit_id, maximum) = limit
-        .map(|(id, max)| (id, max.to_string()))
-        .unwrap_or(("", String::new()));
-    let value = format!(
-        "dispatch-rejected|{phase}|{class}|{reason}|{profile}|{index}|{limit_id}|{maximum}"
-    );
-    if value.len() > 1024 {
-        return JsValue::from_str("dispatch-not-committed|");
-    }
-    JsValue::from_str(&value)
-}
 fn dispatch_error(error: DispatchHandleError) -> JsValue {
-    match error {
-        DispatchHandleError::Handle(error) => handle_error(error),
-        DispatchHandleError::NotCommitted => JsValue::from_str("dispatch-not-committed|"),
-        DispatchHandleError::OutcomeUncertain => JsValue::from_str("dispatch-outcome-uncertain"),
-        DispatchHandleError::Dispatch(DispatchError::Wire(d)) => rejected(
-            "wire",
-            d.class(),
-            d.reason(),
-            d.profile(),
-            d.operation_index(),
-            d.limit(),
-        ),
-        DispatchHandleError::Dispatch(DispatchError::Core(PublicError::Rejected(d))) => rejected(
-            "core",
-            d.class(),
-            d.reason(),
-            d.profile(),
-            d.operation_index(),
-            d.limit().map(|l| (l.id(), u64::from(l.maximum()))),
-        ),
-        DispatchHandleError::Dispatch(DispatchError::Core(PublicError::Fault(f))) => {
-            JsValue::from_str(&format!(
-                "dispatch-not-committed|{}",
-                f.operation_index()
-                    .map(|i| i.to_string())
-                    .unwrap_or_default()
-            ))
-        }
-        DispatchHandleError::Dispatch(DispatchError::Projection(
-            ProjectionAdmissionError::LimitExceeded { maximum },
-        )) => rejected(
-            "projection",
-            "quota-rejected",
-            "limit-exceeded",
-            BRIDGE_PROFILE,
-            None,
-            Some(("bridge-bulk-bytes", maximum)),
-        ),
-        DispatchHandleError::Dispatch(DispatchError::Projection(
-            ProjectionAdmissionError::UnsupportedProjection,
-        )) => rejected(
-            "projection",
-            "schema-mismatch",
-            "unsupported-bridge-projection",
-            BRIDGE_PROFILE,
-            None,
-            None,
-        ),
-    }
+    JsValue::from_str(&encode_dispatch(error))
 }
 #[wasm_bindgen]
 pub fn solace_patches_build_metadata() -> String {

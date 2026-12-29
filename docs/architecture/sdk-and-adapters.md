@@ -85,7 +85,7 @@ base SDK/native/browser edit paths remain unchanged.
 
 ## Engine and edit flow
 
-The [browser bridge contract](contracts/wasm-boundary.md) defines opaque handles, bounded transport, ownership and explicit snapshot recovery separately from the public SDK surface.
+The [browser bridge contract](contracts/wasm-boundary.md) defines opaque handles, bounded transport, ownership and explicit snapshot recovery separately from the public SDK surface. The [bounded typed bridge diagnostics](contracts/wasm-errors.md) distinguish ordinary refusal, definite noncommit, loader failure and uncertain handoff without changing the scoped ABI families.
 
 1. A host creates or opens a document using the SDK. The SDK takes an
    engine binding: `solace-wasm` in the browser or `solace-native` on a
