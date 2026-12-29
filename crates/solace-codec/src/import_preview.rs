@@ -515,3 +515,9 @@ pub fn preview_import(source: &[u8]) -> ImportPreview<'_> {
         findings: observer.findings,
     }
 }
+
+#[cfg(test)]
+mod synthetic_tests;
+
+#[cfg(test)]
+mod synthetic;
