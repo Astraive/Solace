@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 pub mod build_and_load;
+pub mod dispatch;
 pub mod handles;
 
 #[cfg(target_arch = "wasm32")]
