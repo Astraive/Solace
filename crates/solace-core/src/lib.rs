@@ -20,6 +20,7 @@ pub mod public_errors;
 pub mod redo;
 pub mod rich_text;
 pub mod selection_mapping;
+pub mod snapshot;
 pub mod text_edits;
 pub mod text_offsets;
 mod transaction_error;
