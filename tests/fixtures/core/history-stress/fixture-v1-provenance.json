@@ -1,0 +1,688 @@
+{
+  "comparison": "Actual typed complete model, context, logical selection, group identity/order and independently accounted logical charge at each row; ordinary and specialized real receipts, exact non-mutating failures and no-submission, all prefix stops incomplete until separate final validation. Prefix semantic/stack digests are independent expected literals; Rust test compares typed actual equality, not runtime-generated golden SHA.",
+  "countPathPrecondition": "Actual complete history logical charge may not exceed 8 MiB at any boundary. Check actual charge and whole-group policy; this small count-only independent oracle expects capacity 100 when actual observed charge fits. Never invent measured bytes or reinterpret product drift.",
+  "expectedCounts": {
+    "changed": 536,
+    "createdGroups": 224,
+    "emptyHistory": 2,
+    "finalLogicalBytes": 30300,
+    "incompletePrefixes": 20,
+    "noChange": 32,
+    "notSubmitted": 8,
+    "peakLogicalBytes": 30492,
+    "peakRetainedGroups": 100,
+    "rows": 610,
+    "typedRejected": 32
+  },
+  "expectedScope": "Same-session native actual local transaction/history/selection and capture invariants only. No persistence crash/restart, host composition, delivery acknowledgement, codec, browser/WASM, device, performance or S1 gate.",
+  "finalExpected": {
+    "evictedThroughGroup": "C0108",
+    "modelSha256": "31a90a22e9baa5bb5cae879cf91b15e75dd1b74c06840ede098b2ad93770e9ed",
+    "modelState": {
+      "bold": false,
+      "char": "z",
+      "headingLevel": 5,
+      "parent": "G1"
+    },
+    "redoCount": 0,
+    "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "redoOldest": null,
+    "redoTop": null,
+    "revisionOrdinalFromInitial": 536,
+    "undoCount": 100,
+    "undoIdsSha256": "9191f5413d64bc23e4613b0d75a3cf0bb429713bb57c41b475c911f4052d61dd",
+    "undoOldest": "C0109",
+    "undoTop": "C0224"
+  },
+  "fixture": {
+    "bytes": 81777,
+    "fields": [
+      "step",
+      "phase",
+      "outcome",
+      "input",
+      "revision",
+      "char",
+      "bold",
+      "heading_level",
+      "parent",
+      "selection_block",
+      "selection_byte",
+      "selection_affinity",
+      "undo_count",
+      "redo_count",
+      "combined_count",
+      "undo_oldest",
+      "undo_top",
+      "redo_oldest",
+      "redo_top",
+      "evicted_through",
+      "created",
+      "transferred",
+      "redo_cleared",
+      "whole_groups_evicted",
+      "diagnostic_class",
+      "diagnostic_reason",
+      "diagnostic_index",
+      "accepted_transitions",
+      "unchanged_checkpoint",
+      "same_group_and_charge_required",
+      "prefix_stop_ids",
+      "observer_stop_after_accept"
+    ],
+    "path": "tests/fixtures/core/history-stress/history-stress-literals-v1.tsv",
+    "rows": 610,
+    "sha256": "3b1368001d4bffe7d4c9147a37641057ede648958daeb1832e5be8457d696c15"
+  },
+  "fixtureClass": "original synthetic native history stress input and independently authored expected sequence",
+  "fixtureId": "core031-native-history-stress",
+  "fixtureRevision": 1,
+  "generator": {
+    "bytes": 7775,
+    "command": "python3 tests/fixtures/core/history-stress/generate-sequence-v1.py | cmp - tests/fixtures/core/history-stress/history-stress-literals-v1.tsv",
+    "path": "tests/fixtures/core/history-stress/generate-sequence-v1.py",
+    "prng": "LCG32 x=(1664525*x+1013904223) mod 2^32",
+    "seed": 20261228,
+    "sha256": "becb81a8562036131098ffb6284106da9cb9404516136eef89c22b1446e10ad9"
+  },
+  "initialModel": {
+    "documentId": "qa-history-long-doc",
+    "groups": {
+      "G1": [
+        "P1"
+      ],
+      "G2": [
+        "P2"
+      ]
+    },
+    "logicalSelection": {
+      "affinity": "after",
+      "blockId": "P1",
+      "byteOffset": 1,
+      "kind": "caret"
+    },
+    "markRuns": {
+      "H1": [],
+      "P1": [
+        {
+          "endByte": 1,
+          "marks": [
+            "emphasis"
+          ],
+          "startByte": 0
+        }
+      ],
+      "P2": [
+        {
+          "endByte": 4,
+          "marks": [
+            "emphasis"
+          ],
+          "startByte": 0
+        }
+      ]
+    },
+    "properties": {
+      "G1": {},
+      "G2": {},
+      "H1": {
+        "level": 2
+      },
+      "P1": {},
+      "P2": {}
+    },
+    "rootChildIds": [
+      "G1",
+      "G2",
+      "H1"
+    ],
+    "schema": "solace.review-core@1",
+    "text": {
+      "H1": "heading",
+      "P1": "a",
+      "P2": "keep"
+    }
+  },
+  "initialState": {
+    "bold": false,
+    "char": "a",
+    "headingLevel": 2,
+    "parent": "G1"
+  },
+  "permissionDisposition": "Exact original synthetic generated input/expected TSV and procedure intended for scoped public Solace repository and native Rust test use; independent QA admission recorded separately. No broader license or future target claim.",
+  "permissionReference": "CORE-031 #119 (https://github.com/Astraive/Solace/issues/119) original synthetic authorized repository contribution and QA-004 fixture policy.",
+  "permittedTargetModes": [
+    "native Rust x86_64-unknown-linux-gnu debug",
+    "native Rust x86_64-unknown-linux-gnu release"
+  ],
+  "postObserverStopAfterStepIndex": 111,
+  "prefixStops": [
+    {
+      "completedSteps": 0,
+      "expected": {
+        "evictedThroughGroup": null,
+        "modelSha256": "36b5310acab045601b79000fac7fbe09c6f0e4d9a4349e930907b1efef69d955",
+        "modelState": {
+          "bold": false,
+          "char": "a",
+          "headingLevel": 2,
+          "parent": "G1"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 0,
+        "undoCount": 0,
+        "undoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "undoOldest": null,
+        "undoTop": null
+      },
+      "id": "prefix-before-first",
+      "lastStepIndex": null,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 1,
+      "expected": {
+        "evictedThroughGroup": null,
+        "modelSha256": "acb0a59dfcfd26ad87df0216648c4b6fc30a42fb6cd875aba1b7158327c6345f",
+        "modelState": {
+          "bold": false,
+          "char": "a",
+          "headingLevel": 6,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 1,
+        "undoCount": 1,
+        "undoIdsSha256": "e93d3d162f0ffd5fd0fed5050f49af2c1b78d5d967116e1521c05d2624fcfae4",
+        "undoOldest": "C0001",
+        "undoTop": "C0001"
+      },
+      "id": "prefix-first-accepted",
+      "lastStepIndex": 0,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 99,
+      "expected": {
+        "evictedThroughGroup": null,
+        "modelSha256": "d7d5a09603d36fb41e107f80a8e3ed9e54652730080ae19ca5df874216db5199",
+        "modelState": {
+          "bold": false,
+          "char": "v",
+          "headingLevel": 1,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 99,
+        "undoCount": 99,
+        "undoIdsSha256": "944481f984ebe9661c3cee052bc474c7ba0a4e6c62e344317f3034dd6bd23f77",
+        "undoOldest": "C0001",
+        "undoTop": "C0099"
+      },
+      "id": "prefix-99-groups",
+      "lastStepIndex": 98,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 100,
+      "expected": {
+        "evictedThroughGroup": null,
+        "modelSha256": "408f2df5a08af170afd9d955735a94dd0ab544eb1344caf04287f92bb24ecba5",
+        "modelState": {
+          "bold": true,
+          "char": "v",
+          "headingLevel": 1,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 100,
+        "undoCount": 100,
+        "undoIdsSha256": "7d74a66407587366af38bd38628a1c1886f49d79a59dd78aebc475280504705c",
+        "undoOldest": "C0001",
+        "undoTop": "C0100"
+      },
+      "id": "prefix-100-groups",
+      "lastStepIndex": 99,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 101,
+      "expected": {
+        "evictedThroughGroup": "C0001",
+        "modelSha256": "cf970d2e2ca7c7c914096e2d79d5d1e7d8fcd69abdffd8e067d57b8828746388",
+        "modelState": {
+          "bold": true,
+          "char": "n",
+          "headingLevel": 1,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 101,
+        "undoCount": 100,
+        "undoIdsSha256": "b2b0f13f64f402a85203859e18c655eb59a9690fd528138163bbf4355d133df0",
+        "undoOldest": "C0002",
+        "undoTop": "C0101"
+      },
+      "id": "prefix-first-count-eviction",
+      "lastStepIndex": 100,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 112,
+      "expected": {
+        "evictedThroughGroup": "C0012",
+        "modelSha256": "9521342a98d8f0297e864ca9bf064a883986abcdcd52468c8c0687177c3f97be",
+        "modelState": {
+          "bold": false,
+          "char": "j",
+          "headingLevel": 4,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 112,
+        "undoCount": 100,
+        "undoIdsSha256": "f4f582b8e4643224db90f2809cf0cc3e8b986a461c98fc449b939a5377e0a01f",
+        "undoOldest": "C0013",
+        "undoTop": "C0112"
+      },
+      "id": "prefix-fill-112",
+      "lastStepIndex": 111,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 212,
+      "expected": {
+        "evictedThroughGroup": "C0012",
+        "modelSha256": "842d1c0d2e9b07f8c4af5dbcbff31c4f8c574243d0bab5f3937ed5cac2530299",
+        "modelState": {
+          "bold": false,
+          "char": "v",
+          "headingLevel": 5,
+          "parent": "G2"
+        },
+        "redoCount": 100,
+        "redoIdsSha256": "51e4bec6d34b0c0237d8ec58c2193d06204035ad6516ef19bafb43c4af5659ae",
+        "redoOldest": "C0112",
+        "redoTop": "C0013",
+        "revisionOrdinalFromInitial": 212,
+        "undoCount": 0,
+        "undoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "undoOldest": null,
+        "undoTop": null
+      },
+      "id": "prefix-all-retained-undone",
+      "lastStepIndex": 211,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 213,
+      "expected": {
+        "evictedThroughGroup": "C0012",
+        "modelSha256": "842d1c0d2e9b07f8c4af5dbcbff31c4f8c574243d0bab5f3937ed5cac2530299",
+        "modelState": {
+          "bold": false,
+          "char": "v",
+          "headingLevel": 5,
+          "parent": "G2"
+        },
+        "redoCount": 100,
+        "redoIdsSha256": "51e4bec6d34b0c0237d8ec58c2193d06204035ad6516ef19bafb43c4af5659ae",
+        "redoOldest": "C0112",
+        "redoTop": "C0013",
+        "revisionOrdinalFromInitial": 212,
+        "undoCount": 0,
+        "undoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "undoOldest": null,
+        "undoTop": null
+      },
+      "id": "prefix-empty-undo",
+      "lastStepIndex": 212,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 313,
+      "expected": {
+        "evictedThroughGroup": "C0012",
+        "modelSha256": "9521342a98d8f0297e864ca9bf064a883986abcdcd52468c8c0687177c3f97be",
+        "modelState": {
+          "bold": false,
+          "char": "j",
+          "headingLevel": 4,
+          "parent": "G2"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 312,
+        "undoCount": 100,
+        "undoIdsSha256": "f4f582b8e4643224db90f2809cf0cc3e8b986a461c98fc449b939a5377e0a01f",
+        "undoOldest": "C0013",
+        "undoTop": "C0112"
+      },
+      "id": "prefix-all-retained-redone",
+      "lastStepIndex": 312,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 322,
+      "expected": {
+        "evictedThroughGroup": "C0015",
+        "modelSha256": "8122fb653bfb21df20bfd57950bc3ea0d2c635a3f8950019fe179f339fad9c35",
+        "modelState": {
+          "bold": false,
+          "char": "x",
+          "headingLevel": 3,
+          "parent": "G2"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "05a7e8363dbcbaf8cc1aa3a6e293cb8cd0e6b1a2a44bb5e642ee631148837a0b",
+        "redoOldest": "C0115",
+        "redoTop": "C0114",
+        "revisionOrdinalFromInitial": 317,
+        "undoCount": 98,
+        "undoIdsSha256": "07d7811c5fa9720a67fd16757791060f7202da6a3f82a4267db390963387c2b6",
+        "undoOldest": "C0016",
+        "undoTop": "C0113"
+      },
+      "id": "prefix-interrupted-cycle-00",
+      "lastStepIndex": 321,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 359,
+      "expected": {
+        "evictedThroughGroup": "C0027",
+        "modelSha256": "72abe5ae4d3e2580d1d22291c4576f0f8f61347d7923a1afc63b91211b361982",
+        "modelState": {
+          "bold": true,
+          "char": "l",
+          "headingLevel": 2,
+          "parent": "G2"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "a3da8ab5e56db4c8585bf1dcb4e95c6c9e0f95a43e92e7531f4a265cc7b63d89",
+        "redoOldest": "C0129",
+        "redoTop": "C0128",
+        "revisionOrdinalFromInitial": 345,
+        "undoCount": 98,
+        "undoIdsSha256": "3d4160ec5538e089d273caadc5bec26c8737bfb9b5a152bc33eee19f29be4749",
+        "undoOldest": "C0028",
+        "undoTop": "C0127"
+      },
+      "id": "prefix-interrupted-cycle-04",
+      "lastStepIndex": 358,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 388,
+      "expected": {
+        "evictedThroughGroup": "C0036",
+        "modelSha256": "c6d547829def4b401dee9d8ce5086f9ee0da529a07fa9296a77fef75918bd4d3",
+        "modelState": {
+          "bold": false,
+          "char": "g",
+          "headingLevel": 3,
+          "parent": "G1"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 368,
+        "undoCount": 100,
+        "undoIdsSha256": "7c2ea376a4d2e9d0cfb8c6bc336e1d1e5ebdf821c5fea0a23514278ce9dde4a0",
+        "undoOldest": "C0037",
+        "undoTop": "C0140"
+      },
+      "id": "prefix-cycle-07-end",
+      "lastStepIndex": 387,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 396,
+      "expected": {
+        "evictedThroughGroup": "C0039",
+        "modelSha256": "d3bf94063640e4a1a560a3268fd52c0ef06a7a1d7e301d9b2d15c4dd20fe2cd6",
+        "modelState": {
+          "bold": false,
+          "char": "e",
+          "headingLevel": 3,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "c48e76e335816abc54c284cd7a2d8a3bec740a8e69b773944e01d0559bb36615",
+        "redoOldest": "C0143",
+        "redoTop": "C0142",
+        "revisionOrdinalFromInitial": 373,
+        "undoCount": 98,
+        "undoIdsSha256": "5215c40fada09e48bd8561eca24aa301c983cad1adbcd2ad7e08a75a89d574cd",
+        "undoOldest": "C0040",
+        "undoTop": "C0141"
+      },
+      "id": "prefix-interrupted-cycle-08",
+      "lastStepIndex": 395,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 433,
+      "expected": {
+        "evictedThroughGroup": "C0051",
+        "modelSha256": "b1cdd056707159f916b8352fe07f16d1e643a53e779ce4b2e6d03e815b3f2ef9",
+        "modelState": {
+          "bold": true,
+          "char": "q",
+          "headingLevel": 2,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "57e4e231ff26d6ab69e21bcdd8c4bcce435944af6aae1a0d6836043999553de6",
+        "redoOldest": "C0157",
+        "redoTop": "C0156",
+        "revisionOrdinalFromInitial": 401,
+        "undoCount": 98,
+        "undoIdsSha256": "968c866ff7760c892146f13e74e1a741a69d2fa40783f6efc86880fda8d1830d",
+        "undoOldest": "C0052",
+        "undoTop": "C0155"
+      },
+      "id": "prefix-interrupted-cycle-12",
+      "lastStepIndex": 432,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 462,
+      "expected": {
+        "evictedThroughGroup": "C0060",
+        "modelSha256": "3e6f9f6915c1ba537fe8ac67200ccc80e19a4ecb0e987e3ddaebee0ce71f0342",
+        "modelState": {
+          "bold": false,
+          "char": "s",
+          "headingLevel": 5,
+          "parent": "G1"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 424,
+        "undoCount": 100,
+        "undoIdsSha256": "87926022962e1cd74b45686c6cef2b431851115a146bfeb91c97fc7a7108925d",
+        "undoOldest": "C0061",
+        "undoTop": "C0168"
+      },
+      "id": "prefix-cycle-15-end",
+      "lastStepIndex": 461,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 470,
+      "expected": {
+        "evictedThroughGroup": "C0063",
+        "modelSha256": "78859bbda596a5e12305f278839355f04d640cab6d50b18789c0d2455ee3e1bc",
+        "modelState": {
+          "bold": false,
+          "char": "c",
+          "headingLevel": 5,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "459149fa8ce3ae74ab6f7eaebbc3b09629a0f784dfc6d96c30782360bc043bba",
+        "redoOldest": "C0171",
+        "redoTop": "C0170",
+        "revisionOrdinalFromInitial": 429,
+        "undoCount": 98,
+        "undoIdsSha256": "5478a082c67d619b5135628546a10df65f38f169346c04963c7f7429103d98a2",
+        "undoOldest": "C0064",
+        "undoTop": "C0169"
+      },
+      "id": "prefix-interrupted-cycle-16",
+      "lastStepIndex": 469,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 507,
+      "expected": {
+        "evictedThroughGroup": "C0075",
+        "modelSha256": "492783b648f20808dca98ce3c8bf049815baefbb196b460b0553ee11b94fb973",
+        "modelState": {
+          "bold": true,
+          "char": "z",
+          "headingLevel": 5,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "c23b56ba6a69cb1391afd1b56f5a4f0589dfb6fd2f92cfa9f11a7df77eefa18a",
+        "redoOldest": "C0185",
+        "redoTop": "C0184",
+        "revisionOrdinalFromInitial": 457,
+        "undoCount": 98,
+        "undoIdsSha256": "427b03cc0cf1aa329a61529cd95de0c4acde8b2ddd2cf776c4b27b8448d8c233",
+        "undoOldest": "C0076",
+        "undoTop": "C0183"
+      },
+      "id": "prefix-interrupted-cycle-20",
+      "lastStepIndex": 506,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 544,
+      "expected": {
+        "evictedThroughGroup": "C0087",
+        "modelSha256": "cd69d8a4afc14931d6a1a32fb1847c84250c41e13ac9abcbb141b8103b5945f3",
+        "modelState": {
+          "bold": false,
+          "char": "c",
+          "headingLevel": 1,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "c1e4ab26564baf624dcd08b93b032cb241a8ce8cc0453ee760fc2ff1bad8a40a",
+        "redoOldest": "C0199",
+        "redoTop": "C0198",
+        "revisionOrdinalFromInitial": 485,
+        "undoCount": 98,
+        "undoIdsSha256": "094092cbf70d51cc12ca999e25b00f6a3b442c1f6329c79984e33816bdcc74ec",
+        "undoOldest": "C0088",
+        "undoTop": "C0197"
+      },
+      "id": "prefix-interrupted-cycle-24",
+      "lastStepIndex": 543,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 581,
+      "expected": {
+        "evictedThroughGroup": "C0099",
+        "modelSha256": "2d51bfa59da0740c531e3d18d9cbae8fa2aafa9ad8fcca11f0108d322d563f90",
+        "modelState": {
+          "bold": true,
+          "char": "x",
+          "headingLevel": 4,
+          "parent": "G1"
+        },
+        "redoCount": 2,
+        "redoIdsSha256": "8f4358f442a678f9c79f2a8d58ae167ed24e7fa01167659a3bbbd537b7569e2c",
+        "redoOldest": "C0213",
+        "redoTop": "C0212",
+        "revisionOrdinalFromInitial": 513,
+        "undoCount": 98,
+        "undoIdsSha256": "8d8ff8a0b58c29f564ef23ae545e98bff881464ec2b7cb3602668f563b03c7a4",
+        "undoOldest": "C0100",
+        "undoTop": "C0211"
+      },
+      "id": "prefix-interrupted-cycle-28",
+      "lastStepIndex": 580,
+      "status": "InterruptedPrefixNotComplete"
+    },
+    {
+      "completedSteps": 610,
+      "expected": {
+        "evictedThroughGroup": "C0108",
+        "modelSha256": "31a90a22e9baa5bb5cae879cf91b15e75dd1b74c06840ede098b2ad93770e9ed",
+        "modelState": {
+          "bold": false,
+          "char": "z",
+          "headingLevel": 5,
+          "parent": "G1"
+        },
+        "redoCount": 0,
+        "redoIdsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "redoOldest": null,
+        "redoTop": null,
+        "revisionOrdinalFromInitial": 536,
+        "undoCount": 100,
+        "undoIdsSha256": "9191f5413d64bc23e4613b0d75a3cf0bb429713bb57c41b475c911f4052d61dd",
+        "undoOldest": "C0109",
+        "undoTop": "C0224"
+      },
+      "id": "prefix-cycle-31-end",
+      "lastStepIndex": 609,
+      "status": "InterruptedPrefixNotComplete"
+    }
+  ],
+  "provenance": "Independent original synthetic five-row review-core reference and fixed deterministic command/undo/redo sequence derived solely from listed accepted Solace contracts. No private data, external content, or product-generated expected content.",
+  "responsibleSource": "Original Solace CORE-031 quality contributor on behalf of NeerajCodz; independent reviewer verifies final exact native scope.",
+  "retention": "Keep immutable fixture revision, exact reference generator and source pins, actual scoped receipts. Recheck on changes to data, origin, permission, procedure, intended use, target or retained policies. Material fixture change uses new revision.",
+  "sourceContractCommit": "1bab644a04c5051ade181d221b44cc17275f31f3",
+  "sourcePins": {
+    "docs/architecture/contracts/change-sets.md": {
+      "bytes": 19976,
+      "sha256": "f7b77dc5917676b84a750aaa019428c4d74656f82262615ba34e154676c603f6"
+    },
+    "docs/architecture/contracts/history-contract.md": {
+      "bytes": 15740,
+      "sha256": "5ea116ae41a0e93fb74cf8316b0ca2f1352577c77aa25a40eefadafdb1596bc0"
+    },
+    "docs/architecture/contracts/history-record-accounting.md": {
+      "bytes": 6914,
+      "sha256": "3caef24bdd699cddcd23f526ca5f837b6af352f6bb4f3115d14b8d5336c78aa3"
+    },
+    "docs/architecture/contracts/selection-offsets.md": {
+      "bytes": 13676,
+      "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+    },
+    "docs/architecture/contracts/validation-contract.md": {
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    }
+  },
+  "verificationCommand": "cargo test --locked --offline -p solace-core --lib native_long_history_exact_fixture -- --nocapture --test-threads=1"
+}
