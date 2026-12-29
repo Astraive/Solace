@@ -216,11 +216,26 @@ window.runBootstrapCase=async function(input){
     check(opened&&opened.kind==="opened"&&opened.document,"actual-known-opened");
     equal(await binding.liveDocumentCount(),1,"one-live-document");
     const doc=opened.document;
+    if(mode==="positive"){
+      const second=finiteDiagnostic(await binding.openKnownPortable(bytes(knownBase64)),"bootstrap-live-limit");
+      equal(await binding.liveDocumentCount(),1,"single-live-boundary");
+      controls.push({name:"second-open-refused",...second,liveDocuments:1});
+    }
     const observed=await readKnown(doc);
     const cleaned=await doc.cleanupBootstrap();
     check(cleaned&&cleaned.kind==="closed","actual-owned-cleanup");
     equal(await binding.liveDocumentCount(),0,"no-retained-document");
     const disposed=finiteDiagnostic(await doc.readMetadata(),"disposed-bootstrap");
+    if(mode==="positive"){
+      const next=await binding.openKnownPortable(bytes(knownBase64));
+      check(next&&next.kind==="opened"&&next.document,"sequential-reopen");
+      equal(await binding.liveDocumentCount(),1,"sequential-one-live");
+      finiteDiagnostic(await doc.readMetadata(),"disposed-bootstrap");
+      equal(ok(await next.document.readMetadata(),"reopened-metadata"),observed.meta,"reopened-known-state");
+      check((await next.document.cleanupBootstrap()).kind==="closed","reopened-cleanup");
+      equal(await binding.liveDocumentCount(),0,"reopened-no-retained-document");
+      controls.push({name:"cleanup-reopen-no-old-object-revival",observed:true,liveDocuments:0});
+    }
     return {case:mode,wrapperImported,kind:"known-open-read-cleanup",observed,controls,actualDisposed:disposed,liveDocuments:0};
   }finally{URL.revokeObjectURL(url);}
 };
