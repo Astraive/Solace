@@ -163,6 +163,10 @@ impl OpaqueBags {
 /// committed guarded model rather than a separate reducer. Keeping the
 /// opaque carrier is mandatory; inspection still has no plain editable
 /// extraction. No mutable underlying session is exposed.
+/// Compact transitions and history/outbound handoffs are known semantic
+/// metadata only, not a standalone opaque-portable export, persistence or
+/// adoption route. The carrier must retain the sidecars; a host must not
+/// use those handoffs as permission to discard them.
 ///
 /// No consuming known-only snapshot or accidental plain exporter:
 ///
