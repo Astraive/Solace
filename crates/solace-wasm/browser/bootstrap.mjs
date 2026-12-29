@@ -131,23 +131,231 @@ async function checkedRead(url,size,digest){
   const bytes=new Uint8Array(n);let at=0;for(const x of chunks){bytes.set(x,at);at+=x.byteLength;}
   require(await sha256(bytes)===digest,"artifact-mismatch");return bytes;
 }
-const LOCAL_CODES=new Set(["transfer-limit","portable-rejected","inspection-only","internal-bootstrap","invalid-identity","missing-block","invalid-index","wrong-kind","bootstrap-not-configured"]);
-function mappedError(e){
-  if(typeof e==="string"&&e.length<=1024&&e.startsWith("portable-rejected|")){
-    const fields=e.split("|");
-    const finite=s=>/^[a-z0-9-]{1,128}$/u.test(s);
-    if((fields.length===4||fields.length===6)&&fields.slice(1,4).every(finite)){
-      const diagnostic={code:"portable-rejected",class:fields[1],reason:fields[2],profile:fields[3]};
-      if(fields.length===6){
-        const maximum=Number(fields[5]);
-        if(!finite(fields[4])||!/^\d{1,12}$/u.test(fields[5])||!Number.isSafeInteger(maximum)||maximum<=0)return refused("internal-bootstrap");
-        diagnostic.limit={id:fields[4],maximum};
-      }
-      if(encoder.encode(JSON.stringify(diagnostic)).byteLength<=1024)return {kind:"refused",diagnostic};
-    }
-    return refused("internal-bootstrap");
+// Closed diagnostic vocabulary projects actual versioned native owner
+// codes, applicable fields and named bounds. Existing result/profile shapes remain.
+const MAX_DIAGNOSTIC_BYTES = 1024;
+const CORE = "core-validation-v1";
+const PORTABLE = "portable-format-v1";
+const BRIDGE = "wasm-bridge-v1";
+const reasonMap = groups => new Map(groups.flatMap(([category, reasons]) =>
+  reasons.map(reason => [reason, category])));
+const CORE_REASONS = reasonMap([
+  ["stale-revision", ["base-revision-mismatch"]],
+  ["malformed-data", ["invalid-scalar-encoding","invalid-field-shape","duplicate-property-key"]],
+  ["schema-mismatch", ["unsupported-schema","unsupported-validation-profile","unknown-block-type","invalid-property","unknown-mark","incompatible-block-type","incompatible-block-properties"]],
+  ["invalid-target", ["wrong-document","missing-block","deleted-block","duplicate-block-id","root-misuse","invalid-parent","cycle","non-text-target","same-block","invalid-survivor","different-parent","nonadjacent-blocks"]],
+  ["invalid-range", ["invalid-index","invalid-offset-unit","offset-outside-text","offset-not-integer","offset-overflow","not-scalar-boundary","not-grapheme-boundary","invalid-interval","conflicting-affinity"]],
+  ["quota-rejected", ["limit-exceeded"]],
+]);
+const CORE_LIMITS = new Map([
+  ["tree-depth",128],["block-count",100000],["block-text-bytes",1048576],
+  ["document-text-bytes",67108864],["block-property-bytes",65536],
+  ["document-property-bytes",16777216],["property-depth",32],
+  ["batch-operations",1024],["batch-payload-bytes",8388608],
+]);
+const PORTABLE_REASONS = reasonMap([
+  ["malformed-data", ["invalid-field-shape","invalid-scalar-encoding","invalid-number-encoding","duplicate-property-key"]],
+  ["schema-mismatch", ["unsupported-format","unsupported-format-version","unsupported-format-encoding","unsupported-schema","unsupported-validation-profile","unsupported-segmentation-profile","unsupported-required-feature","unsupported-format-field"]],
+  ["quota-rejected", ["limit-exceeded"]],
+]);
+const PORTABLE_LIMITS = new Map([
+  ["portable-envelope-bytes",134217728],["portable-identity-bytes",256],
+  ["portable-features",256],["portable-mark-runs",262144],
+  ["portable-json-depth",48],["portable-extension-bag-bytes",65536],
+  ["portable-extension-total-bytes",8388608],
+]);
+// Actual codec whole-document core diagnostic call sites; no transaction
+// stale/base/revision, selection, or operation-position diagnostics here.
+const CODEC_CORE_REASONS = new Set([
+  "unsupported-schema","unsupported-validation-profile","unknown-block-type",
+  "invalid-property","duplicate-property-key","invalid-field-shape",
+  "duplicate-block-id","missing-block","invalid-parent","cycle","invalid-interval",
+  "offset-outside-text","not-scalar-boundary","not-grapheme-boundary","unknown-mark",
+  "limit-exceeded",
+]);
+const CODEC_CORE_LIMITS = new Set([
+  "tree-depth","block-count","block-text-bytes","document-text-bytes",
+  "block-property-bytes","document-property-bytes","property-depth",
+]);
+const WIRE_CORE_REASONS = new Set([
+  "invalid-interval","invalid-offset-unit","not-grapheme-boundary",
+  "not-scalar-boundary","offset-outside-text","duplicate-property-key",
+  "invalid-field-shape","invalid-property","unknown-block-type","limit-exceeded",
+]);
+const WIRE_CORE_LIMITS = new Set([
+  "batch-operations","batch-payload-bytes","block-text-bytes","property-depth",
+]);
+const WIRE_BRIDGE_REASONS = reasonMap([
+  ["invalid-target", ["wrong-document"]],
+  ["malformed-data", ["invalid-field-shape","invalid-scalar-encoding"]],
+  ["schema-mismatch", ["unsupported-bridge-command","unsupported-bridge-contract"]],
+  ["quota-rejected", ["limit-exceeded"]],
+]);
+const WIRE_BRIDGE_LIMITS = new Map([
+  ["bridge-identity-bytes",256],["bridge-command-bytes",67108864],
+]);
+const PROJECTION_REASONS = new Map([
+  ["unsupported-bridge-projection","schema-mismatch"],["limit-exceeded","quota-rejected"],
+]);
+const PROJECTION_LIMITS = new Map([["bridge-bulk-bytes",134217728]]);
+const ENVELOPE_LIMITS = new Set([
+  "batch-operations","batch-payload-bytes","bridge-command-bytes","bridge-bulk-bytes",
+]);
+// Exact current owner envelope-only context/selection checks. The
+// generic wire malformed-data shape may occur before or within an op.
+const CORE_ENVELOPE_REASONS = new Set([
+  "base-revision-mismatch","wrong-document","unsupported-schema",
+  "unsupported-validation-profile","conflicting-affinity",
+]);
+const WIRE_ENVELOPE_REASONS = new Set([
+  "wrong-document","unsupported-bridge-contract","invalid-offset-unit",
+]);
+const LOCAL_NATIVE = new Set([
+  "transfer-limit","inspection-only","internal-bootstrap","invalid-identity",
+  "missing-block","invalid-index","wrong-kind","bootstrap-not-configured",
+  "handle-generation-exhausted","handle-registry-fault",
+]);
+const LOADER_CODES = new Set([
+  "unsupported-bootstrap-family","expected-record-shape","expected-record-mismatch",
+  "manifest-shape","manifest-scope-or-version","manifest-integrity-mismatch",
+  "metadata-limit","metadata-shape","metadata-number","metadata-token","malformed-metadata",
+  "build-input-shape","source-revision","lock-identity","toolchain-or-target-mismatch",
+  "build-flags","build-pair-mismatch","artifact-inventory","artifact-shape",
+  "artifact-path-or-kind","artifact-extent-or-digest","artifact-aggregate-limit",
+  "resource-location","artifact-missing","artifact-mismatch","module-metadata-mismatch",
+  "initialization-failed",
+]);
+
+const diagnosticResult = diagnostic => ({kind:"refused",diagnostic});
+const local = code => refused(code);
+const notCommitted = index => ({kind:"not-committed",diagnostic:{
+  code:"internal-dispatch",...(index===undefined?{}:{operationIndex:index}),
+}});
+const uncertainDiagnostic = () => ({kind:"outcome-uncertain",diagnostic:{code:"dispatch-outcome-uncertain"}});
+
+function rawBounded(value) {
+  // Inspect primitive strings only, never the properties, message, stack,
+  // string coercion or serialization of an arbitrary thrown object.
+  return typeof value==="string" && value.length<=MAX_DIAGNOSTIC_BYTES &&
+    encoder.encode(value).byteLength<=MAX_DIAGNOSTIC_BYTES;
+}
+function checked(result) {
+  // Only serialize the finite newly constructed diagnostic value, not any
+  // original exception or caller-controlled object.
+  return encoder.encode(JSON.stringify(result.diagnostic)).byteLength<=MAX_DIAGNOSTIC_BYTES
+    ? result : null;
+}
+function indexOf(raw) {
+  if(raw==="")return undefined;
+  if(!/^(?:0|[1-9][0-9]{0,3})$/u.test(raw))return null;
+  const index=Number(raw);
+  return index<1024 && String(index)===raw ? index : null;
+}
+function exactLimit(category, reason, id, maximum, limits, permitted) {
+  if(reason!=="limit-exceeded") {
+    return category!=="quota-rejected" && id==="" && maximum==="" ? undefined : null;
   }
-  return refused(typeof e==="string"&&LOCAL_CODES.has(e)?e:"internal-bootstrap");
+  if(category!=="quota-rejected" || (permitted && !permitted.has(id)))return null;
+  const expected=limits.get(id);
+  return expected!==undefined && maximum===String(expected) ? {id,maximum:expected} : null;
+}
+function portableFailure(parts) {
+  if(parts.length!==4 && parts.length!==6)return null;
+  const [,category,reason,profile]=parts;
+  let reasons,limits,permitted;
+  if(profile===PORTABLE){reasons=PORTABLE_REASONS;limits=PORTABLE_LIMITS;}
+  else if(profile===CORE && CODEC_CORE_REASONS.has(reason)){
+    reasons=CORE_REASONS;limits=CORE_LIMITS;permitted=CODEC_CORE_LIMITS;
+  }else return null;
+  if(reasons.get(reason)!==category)return null;
+  const hasLimit=reason==="limit-exceeded";
+  if(parts.length!==(hasLimit?6:4))return null;
+  const limit=exactLimit(category,reason,parts[4]??"",parts[5]??"",limits,permitted);
+  if(limit===null)return null;
+  return checked(diagnosticResult({code:"portable-rejected",class:category,reason,profile,
+    ...(limit===undefined?{}:{limit}),
+  }));
+}
+function dispatchFailure(parts) {
+  if(parts[0]==="dispatch-not-committed" && parts.length===2) {
+    const index=indexOf(parts[1]);
+    return index===null ? null : checked(notCommitted(index));
+  }
+  if(parts[0]!=="dispatch-rejected" || parts.length!==8)return null;
+  const [,phase,category,reason,profile,observedIndex,id,maximum]=parts;
+  let reasons,limits,permitted;
+  if(phase==="core" && profile===CORE) {reasons=CORE_REASONS;limits=CORE_LIMITS;}
+  else if(phase==="wire" && profile===CORE && WIRE_CORE_REASONS.has(reason)){
+    reasons=CORE_REASONS;limits=CORE_LIMITS;permitted=WIRE_CORE_LIMITS;
+  }else if(phase==="wire" && profile===BRIDGE){
+    reasons=WIRE_BRIDGE_REASONS;limits=WIRE_BRIDGE_LIMITS;
+  }else if(phase==="projection" && profile===BRIDGE){
+    reasons=PROJECTION_REASONS;limits=PROJECTION_LIMITS;
+  }else return null;
+  if(reasons.get(reason)!==category)return null;
+  const index=indexOf(observedIndex);
+  const limit=exactLimit(category,reason,id,maximum,limits,permitted);
+  if(index===null || limit===null)return null;
+  const envelopeOnly=phase==="projection" ||
+    (phase==="core" && CORE_ENVELOPE_REASONS.has(reason)) ||
+    (phase==="wire" && WIRE_ENVELOPE_REASONS.has(reason)) ||
+    (limit && ENVELOPE_LIMITS.has(limit.id));
+  if(index!==undefined && envelopeOnly)return null;
+  if(phase==="wire" && reason==="unsupported-bridge-command" && index===undefined)return null;
+  return checked(diagnosticResult({code:"dispatch-rejected",phase,class:category,reason,profile,
+    ...(index===undefined?{}:{operationIndex:index}),...(limit===undefined?{}:{limit}),
+  }));
+}
+
+// Private normalization only. Actual callers own the hold/poison
+// transition on uncertain calls; no diagnostic injection is exported.
+function normalizeNativeFailure(value, context) {
+  const afterPossibleCommit=context==="dispatch";
+  const readOrOpen=context==="open-or-read";
+  const fallback=()=>afterPossibleCommit || !readOrOpen ? uncertainDiagnostic() : local("internal-bootstrap");
+  if((!afterPossibleCommit && !readOrOpen) || !rawBounded(value))return fallback();
+  if(value==="dispatch-outcome-uncertain")return afterPossibleCommit?uncertainDiagnostic():fallback();
+  if(value==="invalid-handle")return invalidHandle();
+  const parts=value.split("|");
+  const nativeDispatch=dispatchFailure(parts);
+  if(nativeDispatch!==null) {
+    if(afterPossibleCommit || nativeDispatch.diagnostic.phase==="projection")return nativeDispatch;
+    if(nativeDispatch.kind==="not-committed" && nativeDispatch.diagnostic.operationIndex===undefined)return nativeDispatch;
+    return fallback();
+  }
+  // A codec/read/open-only code is not proof of a failed edit after a
+  // dispatch might have committed. Keep the held projection uncertain.
+  if(afterPossibleCommit)return uncertainDiagnostic();
+  if(parts[0]==="portable-rejected")return portableFailure(parts)??fallback();
+  if(value==="live-handle-limit")return liveLimit();
+  if(LOCAL_NATIVE.has(value))return local(value);
+  return fallback();
+}
+
+function normalizeLoaderCode(code) {
+  return rawBounded(code) && LOADER_CODES.has(code)
+    ? local(code) : local("initialization-failed");
+}
+
+function normalizeCaptureFailure(code) {
+  // The caller has already proved no native dispatch was invoked.
+  // A local availability problem is not a malformed user command.
+  if(code==="transfer-limit")return diagnosticResult({
+    code:"dispatch-rejected",phase:"wire",class:"quota-rejected",reason:"limit-exceeded",profile:BRIDGE,
+    limit:{id:"bridge-command-bytes",maximum:67108864},
+  });
+  if(code==="invalid-transfer")return diagnosticResult({
+    code:"dispatch-rejected",phase:"wire",class:"malformed-data",reason:"invalid-field-shape",profile:BRIDGE,
+  });
+  return notCommitted(undefined);
+}
+// ABI1 owns one known-only session: dispatch/registry outcomes are not
+// part of this profile even when the shared private decoder recognizes them.
+const BOOTSTRAP_NATIVE_CODES=new Set(["transfer-limit","portable-rejected","inspection-only","internal-bootstrap","invalid-identity","missing-block","invalid-index","wrong-kind","bootstrap-not-configured"]);
+function mappedError(error){
+  const result=normalizeNativeFailure(error,"open-or-read");
+  return result.kind==="refused"&&BOOTSTRAP_NATIVE_CODES.has(result.diagnostic.code)
+    ?result:refused("internal-bootstrap");
 }
 function validId(id){return typeof id==="string"&&id.length>0&&id.length<=256&&wellFormed(id)&&encoder.encode(id).byteLength<=256;}
 function validIndex(n){return Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff;}
@@ -162,18 +370,23 @@ const typedBuffer=Object.getOwnPropertyDescriptor(typedPrototype,"buffer").get;
 const arrayBufferLength=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get;
 const typedSet=Bytes.prototype.set;
 function captureOwned(input,maximum=MAX_CHUNK){
+  let n,view;
   try{
     if(typedTag.call(input)!=="Uint8Array")return refused("invalid-transfer");
-    const n=typedLength.call(input),offset=typedOffset.call(input),buffer=typedBuffer.call(input);
+    n=typedLength.call(input);const offset=typedOffset.call(input),buffer=typedBuffer.call(input);
     // The actual non-shared ArrayBuffer getter rejects shared buffers and
     // proxies even when a caller shadows input.buffer.
     const capacity=arrayBufferLength.call(buffer);
     if(!Number.isSafeInteger(n)||!Number.isSafeInteger(offset)||n<0||offset<0||offset+n>capacity)return refused("invalid-transfer");
     if(n>maximum)return refused("transfer-limit");
-    const view=new Bytes(buffer,offset,n),owned=new Bytes(n);
-    typedSet.call(owned,view);
-    return typedLength.call(owned)===n?ok(owned):refused("internal-bootstrap");
+    view=new Bytes(buffer,offset,n);
   }catch{return refused("invalid-transfer");}
+  // A validated view can still be unavailable to copy locally. No native
+  // command has been invoked; this is not a malformed user command.
+  try{
+    const owned=new Bytes(n);typedSet.call(owned,view);
+    return typedLength.call(owned)===n?ok(owned):refused("internal-bootstrap");
+  }catch{return refused("internal-bootstrap");}
 }
 function makeBinding(glue){
   let active=null, poisoned=false;
@@ -232,38 +445,6 @@ const liveLimit=()=>({kind:"refused",diagnostic:{code:"live-handle-limit",class:
 const registryFault=()=>refused("handle-registry-fault");
 const mapGet=Map.prototype.get,mapHas=Map.prototype.has,mapSet=Map.prototype.set,mapDelete=Map.prototype.delete,mapValues=Map.prototype.values,mapClear=Map.prototype.clear;
 const freezeHandleObject=Object.freeze;
-function handleError(error){
-  if(error==="invalid-handle")return invalidHandle();
-  if(error==="live-handle-limit")return liveLimit();
-  if(error==="handle-generation-exhausted")return refused(error);
-  if(error==="handle-registry-fault")return registryFault();
-  return mappedError(error);
-}
-function dispatchRefused(phase,cls,reason,profile,index,limit){
-  const diagnostic={code:"dispatch-rejected",phase,class:cls,reason,profile};
-  if(index!==undefined)diagnostic.operationIndex=index;
-  if(limit!==undefined)diagnostic.limit=limit;
-  require(encoder.encode(JSON.stringify(diagnostic)).byteLength<=1024,"dispatch-diagnostic");
-  return {kind:"refused",diagnostic};
-}
-function nativeDispatchFailure(error){
-  if(typeof error!=="string"||error.length>1024)return null;
-  const parts=error.split("|"),finite=s=>/^[a-z0-9-]{1,128}$/u.test(s);
-  const index=s=>s===""?undefined:/^\d{1,4}$/u.test(s)&&Number(s)<1024?Number(s):null;
-  if(parts.length===2&&parts[0]==="dispatch-not-committed"){
-    const at=index(parts[1]);if(at===null)return null;
-    return {kind:"not-committed",diagnostic:{code:"internal-dispatch",...(at===undefined?{}:{operationIndex:at})}};
-  }
-  if(parts.length!==8||parts[0]!=="dispatch-rejected"||!["wire","core","projection"].includes(parts[1])||!parts.slice(2,5).every(finite))return null;
-  const at=index(parts[5]);if(at===null)return null;
-  let limit;
-  if(parts[6]!==""||parts[7]!==""){
-    if(!finite(parts[6])||!/^\d{1,16}$/u.test(parts[7]))return null;
-    const maximum=Number(parts[7]);if(!Number.isSafeInteger(maximum)||maximum<=0)return null;
-    limit={id:parts[6],maximum};
-  }
-  try{return dispatchRefused(parts[1],parts[2],parts[3],parts[4],at,limit);}catch{return null;}
-}
 // Semantic identity bytes are not a UTF-8 document BOM. Preserve an
 // explicitly supplied leading U+FEFF scalar exactly.
 const controlDecoder=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true});
@@ -489,12 +670,11 @@ function makeHandleBinding(registry){
   }
   let state="live";
   function failure(error){
-    const dispatchFailure=DISPATCH_PROFILE?nativeDispatchFailure(error):null;
-    if(dispatchFailure!==null)return dispatchFailure;
-    const result=handleError(error);
+    const result=normalizeNativeFailure(error,"open-or-read");
     // Raw traps and internal faults are not proof of successful release or
     // a usable instance. Stop any later operation rather than retargeting.
-    if(result.diagnostic.code==="internal-bootstrap"||result.diagnostic.code==="handle-registry-fault"){
+    if(result.diagnostic.code==="internal-bootstrap"||result.diagnostic.code==="handle-registry-fault"||
+      (!DISPATCH_PROFILE&&(result.kind!=="refused"||result.diagnostic.code==="dispatch-rejected"))){
       state="poisoned";return registryFault();
     }
     return result;
@@ -621,19 +801,14 @@ function makeHandleBinding(registry){
       const checked=lookup(token);if(checked.kind!=="ok")return checked;
       const asserted=lookupLineage(lineage);if(asserted.kind!=="ok")return asserted;
       const captured=captureOwned(input,MAX_COMMAND);
-      if(captured.kind==="refused"){
-        if(captured.diagnostic.code==="transfer-limit")return dispatchRefused("wire","quota-rejected","limit-exceeded","wasm-bridge-v1",undefined,{id:"bridge-command-bytes",maximum:MAX_COMMAND});
-        if(captured.diagnostic.code==="internal-bootstrap")return {kind:"not-committed",diagnostic:{code:"internal-dispatch"}};
-        return dispatchRefused("wire","malformed-data","invalid-field-shape","wasm-bridge-v1");
-      }
+      if(captured.kind==="refused")return normalizeCaptureFailure(captured.diagnostic.code);
       let raw;
       try{raw=PATCH_PROFILE?registry.dispatch_compact(checked.value,asserted.value,captured.value):registry.dispatch(checked.value,asserted.value,captured.value);}
       catch(error){
-        const known=nativeDispatchFailure(error);
-        if(known!==null)return known;
-        // Only a definite native refusal can establish no mutation.
-        if(error==="invalid-handle")return invalidHandle();
-        return uncertain();
+        const result=normalizeNativeFailure(error,"dispatch");
+        // Only a definite native refusal establishes no mutation. A
+        // possible committed handoff remains uncertain and poisons the binding.
+        return result.kind==="outcome-uncertain"?uncertain():result;
       }
       try{
         if(PATCH_PROFILE)return issuePatch(raw,token,lineage);
@@ -758,6 +933,6 @@ async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={})
     require(typeof glue.solace_bootstrap_build_metadata==="function"&&typeof glue.solace_bootstrap_open==="function","module-metadata-mismatch");
     require(glue.solace_bootstrap_build_metadata()===identity,"module-metadata-mismatch");
     return {kind:"ready",binding:makeBinding(glue)};
-  }catch(e){return refused(e instanceof Refusal?e.code:"initialization-failed");}
+  }catch(e){return normalizeLoaderCode(e instanceof Refusal?e.code:undefined);}
   finally{if(blob)URL.revokeObjectURL(blob);}
 }
