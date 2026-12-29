@@ -1,0 +1,45 @@
+name: Native malformed corpus
+
+on:
+  schedule:
+    - cron: '37 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/solace-core/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - 'tests/fixtures/core/core027/**'
+      - 'scripts/run-native-malformed-corpus.py'
+      - '.github/workflows/native-malformed-corpus.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-corpus:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [debug, release]
+    env:
+      RUSTUP_TOOLCHAIN: '1.101.0'
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.101.0 --profile minimal
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Execute fixed native verification corpus offline
+        env:
+          CARGO_NET_OFFLINE: 'true'
+          CORPUS_PROFILE: ${{ matrix.profile }}
+        run: python3 scripts/run-native-malformed-corpus.py --profile "$CORPUS_PROFILE"
