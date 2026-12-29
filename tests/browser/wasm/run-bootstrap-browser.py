@@ -1,0 +1,127 @@
+"""Actual narrow product browser fixture; no mocked binding.
+
+Static independently approved byte verification first, then sandboxed
+real browser intentional wrapper and actual accepted codec fixtures.
+Refuses unavailable prerequisites, not an inferred browser Pass.
+"""
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+import argparse,ast,base64,hashlib,importlib.util,importlib.metadata,json,threading,os,re,subprocess
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+MOD=importlib.util.spec_from_file_location("bootstrap_artifact_check",HERE.parents[2]/"scripts/verify-wasm-bootstrap-artifacts.py")
+V=importlib.util.module_from_spec(MOD);MOD.loader.exec_module(V)
+CASES=("positive","missing-module","wrong-module","wrong-glue","wrong-wrapper","invalid-manifest","full-host-required","mutable-expected-record","shared-spoof","intrinsic-getter-read","open-negative-recovery")
+KNOWN_SHA="f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4"
+INSPECTION_SHA="50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5"
+BROWSER_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+
+def h(p:Path)->str:
+    d=hashlib.sha256()
+    with p.open("rb") as f:
+        while chunk:=f.read(1048576):d.update(chunk)
+    return d.hexdigest()
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("artifact-root","approved-record","browser-executable","receipt-dir"):
+        p.add_argument("--"+name,type=Path,required=True)
+    a=p.parse_args();out=a.receipt_dir.resolve()
+    if out.exists() or out==a.artifact_root.resolve() or a.artifact_root.resolve() in out.parents:raise SystemExit("fresh receipt-dir outside artifact root required")
+    out.mkdir(parents=False)
+    receipt={"schema":"solace.wasm-bootstrap-browser-run-receipt.v1","actualStatus":"Not run","productStatus":"Not run","observations":[]}
+    # Browser source/fixture/actual runtime checks are assertions. Never
+    # allow Python optimization to silently remove those evidence gates.
+    if not __debug__:
+        receipt["failureCode"]="optimized-python-refused"
+        (out/"browser-run-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        return 4
+    try:
+        # Does not accept the previous scratch artifact manifest.
+        evidence=V.verify(a.artifact_root.resolve(),a.approved_record.resolve())
+        approved=V.exact_json(V.bounded_file(a.approved_record,V.MAX_METADATA*2),V.MAX_METADATA*2)
+        assert evidence["status"]=="Pass"
+        actual_revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+        assert evidence["sourceRevision"]==actual_revision
+        assert not subprocess.check_output(["git","status","--porcelain=v1","--untracked-files=all"],cwd=ROOT)
+        known=V.bounded_file(ROOT/"tests/fixtures/codec/canonical-v1-expected.json",939)
+        assert len(known)==939 and hashlib.sha256(known).hexdigest()==KNOWN_SHA
+        # Reuse the accepted independent native InspectionOnly fixture at its
+        # actual source, not a second guessed or modified opaque document.
+        frozen=V.bounded_file(ROOT/"crates/solace-codec/tests/fixtures/decode-frozen-cases.rs",131072).decode("utf-8")
+        match=re.search(r'^pub const OPAQUE_CONTRACT_EXACT: &\[u8\] = (b".*");$',frozen,re.M)
+        assert match
+        inspection=ast.literal_eval(match.group(1))
+        assert len(inspection)==973 and hashlib.sha256(inspection).hexdigest()==INSPECTION_SHA
+        assert json.loads(inspection)["optionalFeatures"],"actual inspection fixture prerequisite"
+        assert h(a.browser_executable)==BROWSER_SHA and importlib.metadata.version("playwright")=="1.62.0"
+        home=out/"home";cache=out/"xdg-cache";home.mkdir();cache.mkdir()
+        os.environ["HOME"]=str(home);os.environ["XDG_CACHE_HOME"]=str(cache)
+        root=a.artifact_root.resolve()
+        extents={x["path"]:x["sizeBytes"] for x in approved["manifest"]["artifacts"]};extents["artifact-manifest.json"]=approved["manifestSizeBytes"]
+        files=set(extents)
+        fixture_js=(HERE/"bootstrap-fixture.mjs").read_bytes()
+        html=b'<!doctype html><meta charset=utf-8><title>Solace bootstrap test fixture</title><script type=module src="/fixture.mjs"></script>'
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self,*args):pass
+            def do_GET(self):
+                if self.path=="/":data=html;typ="text/html; charset=utf-8"
+                elif self.path=="/fixture.mjs":data=fixture_js;typ="text/javascript"
+                else:
+                    parts=self.path.lstrip("/").split("/",3)
+                    if len(parts)!=4 or parts[0]!="case" or parts[1] not in CASES or parts[2]!="dist" or parts[3] not in files:
+                        self.send_error(404);return
+                    mode,rel=parts[1],parts[3]
+                    if mode=="missing-module" and rel=="generated/solace_wasm_bg.wasm":self.send_error(404);return
+                    data=V.bounded_file(V.safe_file(root,rel),extents[rel]);assert len(data)==extents[rel]
+                    flip={"wrong-module":"generated/solace_wasm_bg.wasm","wrong-glue":"generated/solace_wasm.js","wrong-wrapper":"solace-bootstrap.mjs","invalid-manifest":"artifact-manifest.json"}
+                    if flip.get(mode)==rel:data=bytes([data[0]^1])+data[1:]
+                    typ="application/wasm" if rel.endswith(".wasm") else "text/javascript" if rel.endswith((".js",".mjs")) else "application/json"
+                self.send_response(200);self.send_header("Content-Type",typ);self.send_header("Content-Length",str(len(data)));self.send_header("Cross-Origin-Opener-Policy","same-origin");self.send_header("Cross-Origin-Embedder-Policy","require-corp");self.end_headers();self.wfile.write(data)
+        srv=ThreadingHTTPServer(("127.0.0.1",0),Handler);thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+        origin=f"http://127.0.0.1:{srv.server_address[1]}"
+        try:
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(executable_path=str(a.browser_executable),headless=True,chromium_sandbox=True,timeout=60000,args=["--enable-automation"])
+                try:
+                    args=browser.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"]
+                    assert not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in args)
+                    assert browser.version=="156.0.8078.159"
+                    receipt.update({"actualStatus":"Fail","browserVersion":browser.version,"playwrightVersion":"1.62.0","sandboxActualArgsVerified":True,
+                                    "browserSha256":BROWSER_SHA,"sourceRevision":evidence["sourceRevision"],"manifestSha256":evidence["manifestSha256"],
+                                    "buildPairId":evidence["buildPairId"],"knownFixtureSha256":KNOWN_SHA,"inspectionFixtureSha256":INSPECTION_SHA})
+                    for mode in CASES:
+                        ctx=browser.new_context()
+                        try:
+                            ctx.route("**/*",lambda route:route.continue_() if route.request.url.startswith((origin+"/","blob:"+origin+"/")) else route.abort())
+                            page=ctx.new_page();errors=[];console=[];requests=[]
+                            page.on("pageerror",lambda e:errors.append(str(e)[:512]))
+                            page.on("console",lambda e:console.append({"type":e.type,"text":e.text[:512]}))
+                            page.on("request",lambda e:requests.append(e.url))
+                            page.goto(origin+"/",wait_until="load",timeout=60000)
+                            page.wait_for_function("typeof window.runBootstrapCase === 'function'",timeout=30000)
+                            observed=page.evaluate("input=>window.runBootstrapCase(input)",{"mode":mode,"approved":approved,
+                                "knownBase64":base64.b64encode(known).decode(),"inspectionBase64":base64.b64encode(inspection).decode()})
+                            assert not errors and all(x.startswith((origin+"/","blob:"+origin+"/")) for x in requests)
+                            receipt["observations"].append({"case":mode,"actual":observed,"console":console,"pageErrors":errors,"allRequestsLocal":True})
+                        except Exception as error:
+                            labels=re.findall(r"fixture-[a-zA-Z0-9-]+|caller-getter-was-read",str(error))
+                            receipt["observations"].append({"case":mode,"actualStatus":"Fail","failureClass":type(error).__name__,"fixtureLabel":labels[0] if labels else None})
+                        finally:ctx.close()
+                    assert len(receipt["observations"])==len(CASES)
+                    if any(x.get("actualStatus")=="Fail" for x in receipt["observations"]):
+                        raise AssertionError("one or more actual browser cases failed")
+                    receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped bootstrap only"
+                finally:browser.close()
+        finally:srv.shutdown();srv.server_close();thread.join(5)
+    except Exception as e:
+        # No caller strings/digests or private paths reflected in refusal.
+        # Preserve finite stage classification; actual runner remains unpassed.
+        receipt["failureClass"]=type(e).__name__
+        if isinstance(e,V.Refusal):receipt["failureCode"]=e.code
+        (out/"browser-run-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        return 4 if receipt["actualStatus"]=="Not run" else 2
+    (out/"browser-run-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+    return 0
+if __name__=="__main__":raise SystemExit(main())

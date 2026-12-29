@@ -1,0 +1,15 @@
+[package]
+name = "solace-wasm"
+version = "0.0.0"
+edition.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+solace-core = { path = "../solace-core" }
+solace-codec = { path = "../solace-codec" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.131"

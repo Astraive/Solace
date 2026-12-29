@@ -1,0 +1,252 @@
+// Intentional, narrow WASM-003 wrapper template. Build replaces the two
+// literal identity tokens; generated glue is private and always paired.
+const BUILD_PAIR="__SOLACE_BUILD_PAIR__";
+const SOURCE_REVISION="__SOLACE_SOURCE_REVISION__";
+const MAX_METADATA=16384, MAX_TOTAL=134217728, MAX_CHUNK=1048576;
+const FAMILIES=["open-known-portable-v1","read-known-state-v1","cleanup-bootstrap-v1"];
+const STATIC={
+  schema:"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,scope:"wasm003-bootstrap-v1",
+  bridgeDesign:"wasm-bridge-v1",abiRevision:1,wireKind:"wasm003-known-portable-read-v1",wireRevision:1,
+  actualFamilies:FAMILIES,unavailableFullFamilies:["dispatch","explicit-snapshot","close"],
+  validationProfile:"core-validation-v1",segmentationProfile:"uax29-17.0.0-default-egc",
+  portableReader:{format:"solace.document",formatVersion:1,encoding:"utf8-json",editableScope:"known compatible schema with no opaque feature declarations"},
+  initializationModes:["explicit-verified-local-resource-bytes"],
+  limits:{metadataBytes:16384,artifactEntries:32,identityUtf8Bytes:256,initializationAggregateBinaryBytes:MAX_TOTAL,
+    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,bootstrapLiveSessions:1}
+};
+const PATHS={
+  "wasm-module":"generated/solace_wasm_bg.wasm","generated-glue":"generated/solace_wasm.js",
+  "generated-js-types":"generated/solace_wasm.d.ts","generated-wasm-types":"generated/solace_wasm_bg.wasm.d.ts",
+  "js-wrapper":"solace-bootstrap.mjs","js-wrapper-types":"solace-bootstrap.d.mts"
+};
+const INPUT_KEYS=["sourceRevision","sourceTree","cargoLockSha256","bunLockSha256","rustToolchainConfigSha256","rustcExact","cargoExact","bunExact",
+ "wasmBindgenCrate","wasmBindgenCLI","targetTriple","profile","rustcBinarySha256","cargoBinarySha256","bunBinarySha256","wasmBindgenBinarySha256","hostCcVersion","hostCcBinarySha256","targetStdTreeSha256","cargoFlags","generatorMode","generatorFlags","bootstrapScope","abiRevision","wireKind","wireRevision","actualFamilies"];
+const HEX64=/^[0-9a-f]{64}$/u, HEX40=/^[0-9a-f]{40}$/u;
+const encoder=new TextEncoder(),decoder=new TextDecoder("utf-8",{fatal:true});
+const ok=value=>({kind:"ok",value});
+const refused=code=>({kind:"refused",diagnostic:{code}});
+class Refusal extends Error{constructor(code){super(code);this.code=code;}}
+function require(condition,code){if(!condition)throw new Refusal(code);}
+function plain(value){return value!==null&&typeof value==="object"&&!Array.isArray(value)&&(Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null);}
+function exactKeys(value,keys){
+  if(!plain(value))return false;
+  const actual=Object.keys(value);
+  return actual.length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+}
+function wellFormed(s){
+  for(let i=0;i<s.length;i++){
+    const n=s.charCodeAt(i);
+    if(n>=0xd800&&n<=0xdbff){
+      const next=s.charCodeAt(++i);if(!(next>=0xdc00&&next<=0xdfff))return false;
+    }else if(n>=0xdc00&&n<=0xdfff)return false;
+  }
+  return true;
+}
+function canonical(value,maximum=MAX_METADATA){
+  const chunks=[];let bytes=0,nodes=0;
+  function emit(s){bytes+=encoder.encode(s).byteLength;require(bytes<=maximum,"metadata-limit");chunks.push(s);}
+  function walk(v,depth){
+    require(depth<=8&&++nodes<=512,"metadata-shape");
+    if(v===null||typeof v==="boolean"){emit(String(v));return;}
+    if(typeof v==="number"){require(Number.isSafeInteger(v),"metadata-number");emit(String(v));return;}
+    if(typeof v==="string"){
+      require(v.length<=2048&&wellFormed(v),"metadata-token");
+      emit(JSON.stringify(v));return;
+    }
+    if(Array.isArray(v)){
+      require(v.length<=32&&Object.keys(v).length===v.length,"metadata-shape");emit("[");
+      for(let i=0;i<v.length;i++){
+        const d=Object.getOwnPropertyDescriptor(v,String(i));
+        require(d&&Object.hasOwn(d,"value"),"metadata-shape");
+        if(i)emit(",");walk(d.value,depth+1);
+      }
+      emit("]");return;
+    }
+    require(plain(v),"metadata-shape");const keys=Object.keys(v).sort();
+    require(keys.length<=32,"metadata-shape");emit("{");
+    keys.forEach((k,i)=>{if(i)emit(",");require(k.length<=256&&wellFormed(k),"metadata-token");
+      const d=Object.getOwnPropertyDescriptor(v,k);require(d&&Object.hasOwn(d,"value"),"metadata-shape");
+      emit(JSON.stringify(k));emit(":");walk(d.value,depth+1);});emit("}");
+  }
+  walk(value,0);emit("\n");return chunks.join("");
+}
+const exact=(a,b)=>canonical(a)===canonical(b);
+async function sha256(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");}
+function metadataShape(m){
+  require(exactKeys(m,[...Object.keys(STATIC),"buildPairId","buildInputs","artifacts"]),"manifest-shape");
+  for(const [key,value] of Object.entries(STATIC))require(exact(m[key],value),"manifest-scope-or-version");
+  const input=m.buildInputs;
+  require(exactKeys(input,INPUT_KEYS),"build-input-shape");
+  require(typeof input.sourceRevision==="string"&&HEX40.test(input.sourceRevision)&&typeof input.sourceTree==="string"&&HEX40.test(input.sourceTree),"source-revision");
+  for(const key of ["cargoLockSha256","bunLockSha256","rustToolchainConfigSha256","rustcBinarySha256","cargoBinarySha256","bunBinarySha256","wasmBindgenBinarySha256","hostCcBinarySha256","targetStdTreeSha256"])require(typeof input[key]==="string"&&HEX64.test(input[key]),"lock-identity");
+  require(typeof input.rustcExact==="string"&&input.rustcExact.startsWith("rustc 1.101.0 (4fe83d837 ")&&typeof input.cargoExact==="string"&&input.cargoExact.startsWith("cargo 1.101.0 (6b5fa4792 ")&&input.bunExact==="1.5.0+9749a871a"&&
+    input.wasmBindgenCrate==="0.2.131"&&input.wasmBindgenCLI==="0.2.131"&&input.targetTriple==="wasm32-unknown-unknown"&&input.profile==="release","toolchain-or-target-mismatch");
+  require(exact(input.cargoFlags,["--locked","--offline","--release","--target","wasm32-unknown-unknown","-p","solace-wasm","--jobs","2"])&&input.generatorMode==="web"&&exact(input.generatorFlags,["--target","web","--out-name","solace_wasm"]),"build-flags");
+  require(input.bootstrapScope===STATIC.scope&&input.abiRevision===1&&input.wireKind===STATIC.wireKind&&input.wireRevision===1&&exact(input.actualFamilies,FAMILIES),"unsupported-bootstrap-family");
+  require(typeof m.buildPairId==="string"&&HEX64.test(m.buildPairId),"build-pair-mismatch");
+  require(Array.isArray(m.artifacts)&&m.artifacts.length===Object.keys(PATHS).length,"artifact-inventory");
+  const rows=new Map();let total=0;
+  for(const row of m.artifacts){
+    require(exactKeys(row,["kind","path","sizeBytes","sha256"]),"artifact-shape");
+    require(typeof row.kind==="string"&&Object.hasOwn(PATHS,row.kind)&&row.path===PATHS[row.kind]&&!rows.has(row.kind),"artifact-path-or-kind");
+    require(Number.isSafeInteger(row.sizeBytes)&&row.sizeBytes>0&&row.sizeBytes<=MAX_TOTAL&&typeof row.sha256==="string"&&HEX64.test(row.sha256),"artifact-extent-or-digest");
+    total+=row.sizeBytes;require(total<=MAX_TOTAL,"artifact-aggregate-limit");rows.set(row.kind,row);
+  }
+  return rows;
+}
+function baseUrl(value){
+  require(typeof value==="string"&&value.length<=2048,"resource-location");
+  let url;
+  try{url=new URL(value);}catch{throw new Refusal("resource-location");}
+  // Initial same-origin explicit local host resource path, no redirects,
+  // arbitrary origins, query/auth or implicit default module URL.
+  require(typeof location!=="undefined"&&url.origin===location.origin&&["http:","https:"].includes(url.protocol)&&
+    url.pathname.endsWith("/")&&!url.username&&!url.password&&!url.search&&!url.hash,"resource-location");
+  return url;
+}
+async function checkedRead(url,size,digest){
+  const response=await fetch(url,{redirect:"error",cache:"no-store"}).catch(()=>{throw new Refusal("artifact-missing");});
+  require(response.ok&&response.body,"artifact-missing");
+  const reader=response.body.getReader(),chunks=[];let n=0;
+  try{
+    while(true){const x=await reader.read();if(x.done)break;n+=x.value.byteLength;
+      if(n>size){await reader.cancel();throw new Refusal("artifact-mismatch");}
+      chunks.push(x.value);}
+  }finally{reader.releaseLock();}
+  require(n===size,"artifact-mismatch");
+  const bytes=new Uint8Array(n);let at=0;for(const x of chunks){bytes.set(x,at);at+=x.byteLength;}
+  require(await sha256(bytes)===digest,"artifact-mismatch");return bytes;
+}
+const LOCAL_CODES=new Set(["transfer-limit","portable-rejected","inspection-only","internal-bootstrap","invalid-identity","missing-block","invalid-index","wrong-kind","bootstrap-not-configured"]);
+function mappedError(e){
+  if(typeof e==="string"&&e.length<=1024&&e.startsWith("portable-rejected|")){
+    const fields=e.split("|");
+    const finite=s=>/^[a-z0-9-]{1,128}$/u.test(s);
+    if((fields.length===4||fields.length===6)&&fields.slice(1,4).every(finite)){
+      const diagnostic={code:"portable-rejected",class:fields[1],reason:fields[2],profile:fields[3]};
+      if(fields.length===6){
+        const maximum=Number(fields[5]);
+        if(!finite(fields[4])||!/^\d{1,12}$/u.test(fields[5])||!Number.isSafeInteger(maximum)||maximum<=0)return refused("internal-bootstrap");
+        diagnostic.limit={id:fields[4],maximum};
+      }
+      if(encoder.encode(JSON.stringify(diagnostic)).byteLength<=1024)return {kind:"refused",diagnostic};
+    }
+    return refused("internal-bootstrap");
+  }
+  return refused(typeof e==="string"&&LOCAL_CODES.has(e)?e:"internal-bootstrap");
+}
+function validId(id){return typeof id==="string"&&id.length>0&&id.length<=256&&wellFormed(id)&&encoder.encode(id).byteLength<=256;}
+function validIndex(n){return Number.isSafeInteger(n)&&n>=0&&n<=0xffffffff;}
+// Capture actual TypedArray/ArrayBuffer intrinsics, not overridable own
+// properties or subclass getters. No shared or detached input is copied.
+const Bytes=Uint8Array;
+const typedPrototype=Object.getPrototypeOf(Bytes.prototype);
+const typedTag=Object.getOwnPropertyDescriptor(typedPrototype,Symbol.toStringTag).get;
+const typedLength=Object.getOwnPropertyDescriptor(typedPrototype,"byteLength").get;
+const typedOffset=Object.getOwnPropertyDescriptor(typedPrototype,"byteOffset").get;
+const typedBuffer=Object.getOwnPropertyDescriptor(typedPrototype,"buffer").get;
+const arrayBufferLength=Object.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get;
+const typedSet=Bytes.prototype.set;
+function captureOwned(input){
+  try{
+    if(typedTag.call(input)!=="Uint8Array")return refused("invalid-transfer");
+    const n=typedLength.call(input),offset=typedOffset.call(input),buffer=typedBuffer.call(input);
+    // The actual non-shared ArrayBuffer getter rejects shared buffers and
+    // proxies even when a caller shadows input.buffer.
+    const capacity=arrayBufferLength.call(buffer);
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(offset)||n<0||offset<0||offset+n>capacity)return refused("invalid-transfer");
+    if(n>MAX_CHUNK)return refused("transfer-limit");
+    const view=new Bytes(buffer,offset,n),owned=new Bytes(n);
+    typedSet.call(owned,view);
+    return typedLength.call(owned)===n?ok(owned):refused("internal-bootstrap");
+  }catch{return refused("invalid-transfer");}
+}
+function makeBinding(glue){
+  let active=null, poisoned=false;
+  return Object.freeze({
+    liveDocumentCount:()=>active===null?0:1,
+    openKnownPortable(input){
+      if(poisoned)return refused("internal-bootstrap");
+      if(active!==null)return refused("bootstrap-live-limit");
+      const captured=captureOwned(input);
+      if(captured.kind==="refused")return captured;
+      let raw;
+      try{raw=glue.solace_bootstrap_open(captured.value);}catch(e){return mappedError(e);}
+      const state={raw};active=state;
+      function guarded(read){
+        if(active!==state||state.raw===null)return refused("disposed-bootstrap");
+        try{return ok(read(state.raw));}catch(e){return mappedError(e);}
+      }
+      function idRead(id,read){if(!validId(id))return refused("invalid-identity");return guarded(raw=>read(raw,id));}
+      function indexRead(index,read){if(!validIndex(index))return refused("invalid-index");return guarded(raw=>read(raw,index));}
+      function idIndexRead(id,index,read){
+        if(!validId(id))return refused("invalid-identity");
+        if(!validIndex(index))return refused("invalid-index");
+        return guarded(raw=>read(raw,id,index));
+      }
+      const document=Object.freeze({
+        readMetadata:()=>guarded(raw=>({documentId:raw.document_id(),initialRevision:raw.is_initial_revision(),rootCount:raw.root_count()})),
+        readRootId:index=>indexRead(index,(raw,i)=>raw.root_id(i)),
+        readBlockType:id=>idRead(id,(raw,x)=>raw.block_type(x)),
+        readChildCount:id=>idRead(id,(raw,x)=>raw.child_count(x)),
+        readChildId:(id,index)=>idIndexRead(id,index,(raw,x,i)=>raw.child_id(x,i)),
+        readText:id=>idRead(id,(raw,x)=>raw.text(x)),
+        readHeadingLevel:id=>idRead(id,(raw,x)=>raw.heading_level(x)),
+        readMarkRunCount:id=>idRead(id,(raw,x)=>raw.mark_run_count(x)),
+        readMarkRun:(id,index)=>idIndexRead(id,index,(raw,x,i)=>{
+          const run=raw.mark_run(x,i);
+          try{
+            const marks=[];if(run.bold)marks.push("bold");if(run.emphasis)marks.push("emphasis");
+            return {startByte:run.start_byte,endByte:run.end_byte,marks};
+          }finally{run.free();}
+        }),
+        cleanupBootstrap(){
+          if(active!==state||state.raw===null)return refused("disposed-bootstrap");
+          const current=state.raw;state.raw=null;active=null;
+          try{current.free();return {kind:"closed"};}
+          catch{poisoned=true;return refused("internal-bootstrap");}
+        }
+      });
+      return {kind:"opened",document};
+    }
+  });
+}
+/** Intentional bootstrap boundary, not the full bridge ABI. The host must
+ * already have verified this intentional wrapper byte and independently
+ * authorized the expected build record. No live document at initialization. */
+export async function initializeBootstrap({artifactBaseUrl,approvedRecord,requestedFamilies}={}){
+  let blob;
+  try{
+    require(Array.isArray(requestedFamilies)&&requestedFamilies.length===FAMILIES.length&&FAMILIES.every((x,i)=>requestedFamilies[i]===x),"unsupported-bootstrap-family");
+    require(exactKeys(approvedRecord,["schema","manifestSha256","manifestSizeBytes","manifest"]),"expected-record-shape");
+    // Own the complete bounded expected record synchronously before the
+    // first await. Later changes to any caller row/array cannot replace
+    // resource paths, extents or digests during async loading.
+    const stable=JSON.parse(canonical(approvedRecord,MAX_METADATA*2));
+    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema==="solace.wasm-bootstrap-approved-build.v1","expected-record-shape");
+    const m=stable.manifest,rows=metadataShape(m);
+    const expected=encoder.encode(canonical(m));
+    require(Number.isSafeInteger(stable.manifestSizeBytes)&&stable.manifestSizeBytes===expected.byteLength&&typeof stable.manifestSha256==="string"&&HEX64.test(stable.manifestSha256)&&await sha256(expected)===stable.manifestSha256,"expected-record-mismatch");
+    require(m.buildPairId===BUILD_PAIR&&m.buildInputs.sourceRevision===SOURCE_REVISION&&await sha256(encoder.encode(canonical(m.buildInputs)))===BUILD_PAIR,"build-pair-mismatch");
+    const base=baseUrl(artifactBaseUrl);
+    let actual;
+    try{actual=await checkedRead(new URL("artifact-manifest.json",base),expected.byteLength,stable.manifestSha256);}
+    catch(e){throw new Refusal(e instanceof Refusal&&e.code==="artifact-missing"?"artifact-missing":"manifest-integrity-mismatch");}
+    let parsed;
+    try{parsed=JSON.parse(decoder.decode(actual));}catch{throw new Refusal("malformed-metadata");}
+    require(canonical(parsed)===decoder.decode(actual)&&exact(parsed,m),"manifest-integrity-mismatch");
+    const wasm=rows.get("wasm-module"),glueRow=rows.get("generated-glue");
+    const [wasmBytes,glueBytes]=await Promise.all([
+      checkedRead(new URL(wasm.path,base),wasm.sizeBytes,wasm.sha256),
+      checkedRead(new URL(glueRow.path,base),glueRow.sizeBytes,glueRow.sha256)
+    ]);
+    blob=URL.createObjectURL(new Blob([glueBytes],{type:"text/javascript"}));
+    const glue=await import(blob);
+    await glue.default({module_or_path:wasmBytes});
+    require(typeof glue.solace_bootstrap_build_metadata==="function"&&typeof glue.solace_bootstrap_open==="function","module-metadata-mismatch");
+    const identity=`${STATIC.scope}|1|${STATIC.wireKind}|1|${BUILD_PAIR}|${SOURCE_REVISION}|${FAMILIES.join(",")}`;
+    require(glue.solace_bootstrap_build_metadata()===identity,"module-metadata-mismatch");
+    return {kind:"ready",binding:makeBinding(glue)};
+  }catch(e){return refused(e instanceof Refusal?e.code:"initialization-failed");}
+  finally{if(blob)URL.revokeObjectURL(blob);}
+}

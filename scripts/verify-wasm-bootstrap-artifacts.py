@@ -1,0 +1,155 @@
+"""WASM003 independent metadata/byte verifier; no product build or runtime acceptance.
+
+Caller supplies independently approved expected record, not self-declared
+manifest from the distribution. This local verifier checks exact identities
+and bounded files; actual runtime module metadata/open/read remain separate.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+PLAN=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser/bootstrap-contract.json").read_text())
+STATIC=PLAN["staticManifest"]
+PATHS=PLAN["artifactPaths"]
+BUILD_KEYS=set(PLAN["buildInputKeys"])
+MANIFEST_KEYS=set(STATIC)|{"buildPairId","buildInputs","artifacts"}
+APPROVED_KEYS={"schema","manifestSha256","manifestSizeBytes","manifest"}
+MAX_METADATA=STATIC["limits"]["metadataBytes"]
+MAX_BYTES=STATIC["limits"]["initializationAggregateBinaryBytes"]
+MAX_TOKEN=STATIC["limits"]["identityUtf8Bytes"]
+HEX64=re.compile(r"[0-9a-f]{64}\Z")
+HEX40=re.compile(r"[0-9a-f]{40}\Z")
+OBS_TOOL=PLAN["expectedToolIdentity"]
+
+class Refusal(Exception):
+    """Finite classified refusal; never echo untrusted values."""
+    def __init__(self,code:str):super().__init__(code);self.code=code
+
+def require(condition:bool,code:str)->None:
+    if not condition:raise Refusal(code)
+
+def canonical(value:Any)->bytes:
+    try:
+        return (json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode("utf-8")
+    except (TypeError,ValueError,UnicodeEncodeError,RecursionError):
+        raise Refusal("malformed-metadata") from None
+
+def exact_json(raw:bytes,limit:int)->Any:
+    require(len(raw)<=limit,"metadata-limit")
+    def pairs(items:list[tuple[str,Any]])->dict[str,Any]:
+        out={}
+        for k,v in items:
+            require(k not in out,"duplicate-metadata-key")
+            out[k]=v
+        return out
+    def nonfinite(_:str)->Any:raise Refusal("metadata-number")
+    try:
+        value=json.loads(raw.decode("utf-8",errors="strict"),object_pairs_hook=pairs,parse_constant=nonfinite)
+    except (UnicodeDecodeError,ValueError,RecursionError):
+        raise Refusal("malformed-metadata") from None
+    require(canonical(value)==raw,"noncanonical-metadata")
+    return value
+
+def positive_integer(v:Any,maximum:int)->bool:return type(v) is int and 0<v<=maximum
+def sha(v:Any)->bool:return type(v) is str and HEX64.fullmatch(v) is not None
+def token(v:Any)->bool:
+    try:return type(v) is str and 0<len(v.encode("utf-8"))<=MAX_TOKEN
+    except UnicodeEncodeError:return False
+
+def validate_inputs(inputs:Any)->None:
+    require(type(inputs) is dict and set(inputs)==BUILD_KEYS,"build-input-shape")
+    require(all(type(inputs[k]) is str and HEX40.fullmatch(inputs[k]) is not None for k in ("sourceRevision","sourceTree")),"source-revision")
+    for key in ("cargoLockSha256","bunLockSha256","rustToolchainConfigSha256"):
+        require(sha(inputs[key]),"lock-identity")
+    # Exact freshly observed local tool identities, not just version prefix.
+    # Other producer hosts/versions require separately reviewed scope.
+    for key in ("rustcExact","cargoExact","bunExact","wasmBindgenCrate","wasmBindgenCLI","targetTriple","profile","rustcBinarySha256","cargoBinarySha256","bunBinarySha256","wasmBindgenBinarySha256","hostCcVersion","hostCcBinarySha256","targetStdTreeSha256"):
+        require(canonical(inputs[key])==canonical(OBS_TOOL[key]),"toolchain-or-target-mismatch")
+    require(inputs["cargoFlags"]==PLAN["cargoFlags"],"cargo-flags")
+    require(inputs["generatorMode"]=="web" and inputs["generatorFlags"]==["--target","web","--out-name","solace_wasm"],"generator-flags")
+    for key,expected in (("bootstrapScope",STATIC["scope"]),("abiRevision",STATIC["abiRevision"]),("wireKind",STATIC["wireKind"]),("wireRevision",STATIC["wireRevision"]),("actualFamilies",STATIC["actualFamilies"])):
+        require(canonical(inputs[key])==canonical(expected),"unsupported-bootstrap-family")
+
+def validate_manifest(m:Any)->None:
+    require(type(m) is dict and set(m)==MANIFEST_KEYS,"manifest-shape")
+    for key,value in STATIC.items():
+        require(canonical(m[key])==canonical(value),"manifest-scope-or-version")
+    validate_inputs(m["buildInputs"])
+    pair=hashlib.sha256(canonical(m["buildInputs"])).hexdigest()
+    require(sha(m["buildPairId"]) and m["buildPairId"]==pair,"build-pair-mismatch")
+    rows=m["artifacts"]
+    require(type(rows) is list and len(rows)==len(PATHS),"artifact-inventory")
+    keys=set();paths=set();total=0
+    for row in rows:
+        require(type(row) is dict and set(row)=={"kind","path","sizeBytes","sha256"},"artifact-shape")
+        kind,path=row["kind"],row["path"]
+        require(token(kind) and token(path),"artifact-token")
+        require(kind in PATHS and path==PATHS[kind],"artifact-path-or-kind")
+        require(kind not in keys and path not in paths,"duplicate-artifact")
+        require(positive_integer(row["sizeBytes"],MAX_BYTES) and sha(row["sha256"]),"artifact-extent-or-digest")
+        keys.add(kind);paths.add(path);total+=row["sizeBytes"]
+        require(total<=MAX_BYTES,"artifact-aggregate-limit")
+    require(keys==set(PATHS),"artifact-inventory")
+
+def bounded_file(path:Path,maximum:int)->bytes:
+    try:
+        require(path.is_file() and not path.is_symlink(),"artifact-missing")
+        require(path.stat().st_size<=maximum,"artifact-extent")
+        with path.open("rb") as f: data=f.read(maximum+1)
+        require(len(data)<=maximum,"artifact-extent")
+        return data
+    except OSError:raise Refusal("artifact-missing") from None
+
+def safe_file(root:Path,relative:str)->Path:
+    require(relative in set(PATHS.values())|{"artifact-manifest.json"},"artifact-path-or-kind")
+    p=root
+    for segment in relative.split("/"):
+        p=p/segment;require(not p.is_symlink(),"artifact-path")
+    return p
+
+def verify(root:Path,approved_path:Path)->dict[str,Any]:
+    require(root.is_dir() and not root.is_symlink(),"artifact-root")
+    require(root.resolve() not in approved_path.resolve().parents,"expected-record-not-independent")
+    approved=exact_json(bounded_file(approved_path,MAX_METADATA*2),MAX_METADATA*2)
+    require(type(approved) is dict and set(approved)==APPROVED_KEYS and approved["schema"]=="solace.wasm-bootstrap-approved-build.v1","expected-record-shape")
+    validate_manifest(approved["manifest"])
+    expected=canonical(approved["manifest"])
+    require(positive_integer(approved["manifestSizeBytes"],MAX_METADATA) and approved["manifestSizeBytes"]==len(expected) and
+            sha(approved["manifestSha256"]) and approved["manifestSha256"]==hashlib.sha256(expected).hexdigest(),"expected-record-mismatch")
+    actual=bounded_file(safe_file(root,"artifact-manifest.json"),len(expected))
+    require(actual==expected,"manifest-integrity-mismatch")
+    manifest=exact_json(actual,MAX_METADATA);validate_manifest(manifest)
+    disk={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() or p.is_symlink()}
+    require(disk==set(PATHS.values())|{"artifact-manifest.json"},"undisclosed-artifact")
+    observed=[]
+    for row in manifest["artifacts"]:
+        p=safe_file(root,row["path"])
+        try:
+            require(p.is_file(),"artifact-missing")
+            require(p.stat().st_size==row["sizeBytes"],"artifact-extent")
+            digest=hashlib.sha256();count=0;first=b""
+            with p.open("rb") as f:
+                while chunk:=f.read(1024*1024):
+                    if count==0:first=chunk[:8]
+                    count+=len(chunk);require(count<=row["sizeBytes"],"artifact-extent")
+                    digest.update(chunk)
+        except OSError:raise Refusal("artifact-missing") from None
+        require(count==row["sizeBytes"] and digest.hexdigest()==row["sha256"],"artifact-integrity-mismatch")
+        if row["kind"]=="wasm-module":require(first==b"\x00asm\x01\x00\x00\x00","wasm-magic")
+        observed.append({"kind":row["kind"],"sizeBytes":count,"sha256":digest.hexdigest()})
+    return {"scope":"static byte/metadata integrity only; no product build or runtime acceptance",
+            "status":"Pass","sourceRevision":manifest["buildInputs"]["sourceRevision"],"manifestSha256":approved["manifestSha256"],
+            "buildPairId":manifest["buildPairId"],"artifacts":observed,"browserRuntimeStatus":"Not run"}
+
+def main()->int:
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--artifact-root",required=True,type=Path);p.add_argument("--approved-record",required=True,type=Path)
+    a=p.parse_args()
+    try:result=verify(a.artifact_root,a.approved_record)
+    except Refusal as e:
+        print(json.dumps({"status":"Refused","class":e.code,"browserRuntimeStatus":"Not run"}));return 2
+    print(json.dumps(result,sort_keys=True));return 0
+if __name__=="__main__":raise SystemExit(main())
