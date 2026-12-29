@@ -558,7 +558,7 @@ fn block(
     budget: &mut Budget,
     opaque: &mut Vec<OpaqueEntry>,
 ) -> Result<SchemaBlockInput> {
-    let [id, kind, props, children, text, runs, extension] = fields(
+    let parts = fields(
         span,
         [
             "blockId",
@@ -570,6 +570,17 @@ fn block(
             "extensionData",
         ],
     )?;
+    block_parts(parts, optional, budget, opaque)
+}
+
+// Source grammars select their exact named fields before using the same
+// bounded typed block materialization and actual semantic admission.
+fn block_parts(
+    [id, kind, props, children, text, runs, extension]: [Option<Span<'_>>; 7],
+    optional: &[String],
+    budget: &mut Budget,
+    opaque: &mut Vec<OpaqueEntry>,
+) -> Result<SchemaBlockInput> {
     let id = BlockId::new(&identity(required(id)?)?).map_err(model_error)?;
     let block_type = identity(required(kind)?)?;
     let is_text = match block_type.as_str() {
@@ -699,13 +710,7 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
         inputs.push(block(span, &optional, &mut budget, &mut opaque)?);
         Ok(())
     })?;
-    let snapshot = schema
-        .admit_document(id, Revision::initial(), roots, inputs)
-        .map_err(|error| match error {
-            DocumentAdmissionError::Schema(error) => schema_error(error),
-            DocumentAdmissionError::Model(error) => model_error(error),
-        })?
-        .snapshot();
+    let snapshot = admit_snapshot(schema, id, roots, inputs)?;
     if optional.is_empty() {
         if !opaque.is_empty() {
             return Err(DecodeError::Internal(DecodeFault::InconsistentAdmission));
@@ -723,3 +728,23 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
         }))
     }
 }
+
+// The actual core schema admission remains common to both the normal v1
+// reader and separately qualified fixture-only source grammar.
+fn admit_snapshot(
+    schema: BoundSchema,
+    id: DocumentId,
+    roots: Vec<BlockId>,
+    inputs: Vec<SchemaBlockInput>,
+) -> Result<Arc<SchemaBoundSnapshot>> {
+    Ok(schema
+        .admit_document(id, Revision::initial(), roots, inputs)
+        .map_err(|error| match error {
+            DocumentAdmissionError::Schema(error) => schema_error(error),
+            DocumentAdmissionError::Model(error) => model_error(error),
+        })?
+        .snapshot())
+}
+
+#[cfg(test)]
+pub(crate) mod fixture_migration;

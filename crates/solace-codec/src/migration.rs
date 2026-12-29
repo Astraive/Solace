@@ -59,3 +59,10 @@ pub fn registered_migration(
         .iter()
         .find(|route| route.source == *source && route.target == *target)
 }
+
+// The owner's approved fixture qualification is not part of production,
+// including the public empty registry above. No feature switch enables it.
+#[cfg(test)]
+pub(crate) mod fixture;
+#[cfg(test)]
+mod fixture_tests;
