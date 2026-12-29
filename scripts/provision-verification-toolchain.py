@@ -4,7 +4,7 @@ Install into a fresh external directory only. No settings, global install,
 cache fallback or unverified archive execution.
 """
 from __future__ import annotations
-import argparse,hashlib,json,os,pathlib,shutil,subprocess,tarfile,urllib.request,zipfile
+import argparse,hashlib,json,os,pathlib,platform,shutil,subprocess,sys,tarfile,urllib.request,zipfile
 from typing import Any
 ROOT=pathlib.Path(__file__).resolve().parent
 PINS=json.loads((ROOT/'toolchain-pins-v1.json').read_text())
@@ -54,6 +54,7 @@ def main():
  p.add_argument('--plan-only',action='store_true')
  a=p.parse_args()
  if a.plan_only:print(json.dumps(PINS,indent=2));return
+ if sys.version_info<(3,12) or platform.system()!='Linux' or platform.machine()!='x86_64':p.error('reviewed Linux x86_64 and Python 3.12+ required')
  # Never install into source or any preexisting output. The CI checkout and its allowed invocation path are explicit.
  out=a.output.resolve()
  if out.exists() or out.is_relative_to(pathlib.Path.cwd().resolve()):
@@ -74,16 +75,16 @@ def main():
     pth=prefix/'bin'/name;binary(pth,sha);receipt['binaries'][name]={'path':str(pth.relative_to(out)),'sha256':sha}
    receipt['rustcExact']=exec_bytes([str(prefix/'bin/rustc'),'-Vv'])
    receipt['cargoExact']=exec_bytes([str(prefix/'bin/cargo'),'-Vv'])
+   host=PINS['browserHostCandidate']
+   cc=pathlib.Path('/usr/bin/cc').resolve()
+   if hfile(cc)!=host['hostCcBinarySha256'] or exec_bytes(['/usr/bin/cc','--version']).splitlines()[0]!=host['hostCcVersion']:raise RuntimeError('exact-host-cc-mismatch')
+   receipt['hostCcBinarySha256']=hfile(cc);receipt['hostCcVersion']=host['hostCcVersion']
    if a.scope=='browser':
     std=pathlib.Path(exec_bytes([str(prefix/'bin/rustc'),'--print','target-libdir','--target','wasm32-unknown-unknown']))
     rows=[{'name':f.name,'bytes':f.stat().st_size,'sha256':hfile(f)} for f in sorted(std.iterdir()) if f.is_file()]
     digest=hashlib.sha256((json.dumps(rows,sort_keys=True,separators=(',',':'))+'\n').encode()).hexdigest()
-    host=PINS['browserHostCandidate']
     if digest!=host['targetStdTreeSha256'] or len(rows)!=host['targetStdFileCount']:raise RuntimeError('exact-target-std-mismatch')
-    cc=pathlib.Path('/usr/bin/cc').resolve()
-    if hfile(cc)!=host['hostCcBinarySha256'] or exec_bytes(['/usr/bin/cc','--version']).splitlines()[0]!=host['hostCcVersion']:raise RuntimeError('exact-host-cc-mismatch')
     receipt['targetStdTreeSha256']=digest;receipt['targetStdFileCount']=len(rows)
-    receipt['hostCcBinarySha256']=hfile(cc);receipt['hostCcVersion']=host['hostCcVersion']
   if a.scope in ('bun','browser'):
    b=PINS['bun'];archive=acquire(b['url'],b['archiveSha256'],b['archiveBytes'],dl,a.archive_cache)
    dest=out/'bun/bin/bun';dest.parent.mkdir(parents=True)

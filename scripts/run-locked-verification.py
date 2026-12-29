@@ -190,6 +190,11 @@ def main():
   receipt['toolchainReceiptSha256']=hfile(toolreceipt)
   release=platform.freedesktop_os_release()
   receipt['host']={'os':platform.system(),'architecture':platform.machine(),'kernel':platform.release(),'python':platform.python_version(),'distribution':release.get('ID','unknown'),'distributionVersion':release.get('VERSION_ID','unknown'),'git':command(['/usr/bin/git','--version'],repo,base)}
+  if a.lane in ('native','browser'):
+   cc=pathlib.Path('/usr/bin/cc').resolve();ld=pathlib.Path('/usr/bin/ld').resolve();pins=PINS['browserHostCandidate']
+   receipt['host']['compiler']={'version':command(['/usr/bin/cc','--version'],repo,base).splitlines()[0],'sha256':hfile(cc)}
+   receipt['host']['linker']={'version':command(['/usr/bin/ld','--version'],repo,base).splitlines()[0],'sha256':hfile(ld)}
+   verify(receipt['host']['compiler']=={'version':pins['hostCcVersion'],'sha256':pins['hostCcBinarySha256']},'lane-host-cc-identity')
   seed=out/'seed';clone(repo,seed,original,base)
   cache=out/'dependency-cache';cache.mkdir()
   receipt['emptyDependencyCacheAtStart']=not bool(list(cache.iterdir()))
@@ -262,6 +267,7 @@ def main():
   if a.lane=='native':
    receipt['fullNativeDebugTestsStatus']=receipt['scopedVerification']['testProfiles']['debug']['status']
    receipt['fullNativeReleaseTestsStatus']=receipt['scopedVerification']['testProfiles']['release']['status']
+   verify(receipt['scopedVerification']['hostCompiler']==receipt['host']['compiler'],'scoped-host-cc-identity')
   if a.lane!='bun':verify(receipt['scopedVerification']['lockedArchives']==receipt['dependencyCacheIdentity']['archives'],'scoped-registry-archive-changed')
   else:verify(receipt['scopedVerification']['cacheInput']==receipt['expectedScopedCacheInput'],'scoped-bun-cache-input-mismatch')
   verify(source_state(repo,base)==original and git_config_identity(repo,base)==original_config,'original-lock-or-source-changed')
