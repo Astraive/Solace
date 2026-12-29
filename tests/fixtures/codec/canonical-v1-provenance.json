@@ -1,5 +1,7 @@
 {
+  "comparison": "Compare exact UTF-8 canonical byte strings (including no final newline) of initial, middle and restored captures; unknown framing/feature requests or reached portable bound returns typed refusal and no bytes.",
   "expectedScope": "Native known-schema encoder reference bytes only; no opaque carrier, parser, product browser/target support, release or generic fixture registry qualification.",
+  "fixtureClass": "original synthetic known-model reference",
   "fixtureId": "codec-known-core-native-v1",
   "fixtureRevision": 1,
   "fixtures": [
@@ -17,7 +19,16 @@
     }
   ],
   "permissionDisposition": "Reviewed for admission in the authorized Solace contribution; scoped to these exact original synthetic bytes. No broader license or fixture class approval.",
+  "permissionReference": "CODEC-003 issue #106 (https://github.com/Astraive/Solace/issues/106); independent QA admission under the authorized Solace repository contribution for exact digest-identified synthetic bytes only.",
+  "permittedTargetModes": [
+    "native Rust x86_64-unknown-linux-gnu debug",
+    "native Rust x86_64-unknown-linux-gnu release"
+  ],
   "provenance": "Original independently authored synthetic known-model literals derived from accepted Solace document and portable-format contracts. No private user data, third-party assets or protected external content.",
+  "responsibleSource": "Independent Solace documentation fixture author, producing original synthetic fixture on behalf of the responsible NeerajCodz contributor; exact public contract pins below.",
+  "retention": "Retain exact fixture revision, explicit expected checkpoints and source references in the owning repository. Recheck on changes to bytes, origin, permission, procedure, intended use or target; new fixture revision required for materially altered identity.",
+  "reviewDate": "2026-12-29",
+  "reviewDisposition": "eligible for public admission (native synthetic reference scope only)",
   "sourceCommit": "1bab644a04c5051ade181d221b44cc17275f31f3",
   "sourcePins": [
     {
