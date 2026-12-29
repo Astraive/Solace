@@ -322,6 +322,24 @@ mod tests {
     const A: &[u8] = include_bytes!("../../../tests/fixtures/wasm/handles-v1/A-ink.json");
 
     #[test]
+    fn projected_lineage_stamp_never_wraps_or_revives() {
+        let mut r = HandleRegistry::new();
+        let first = r.open_dispatch_known_portable(A).unwrap();
+        r.next_stamp = Some(u64::MAX);
+        let last = r.open_dispatch_known_portable(A).unwrap();
+        assert_eq!(r.dispatch_context(&last).unwrap().stamp(), u64::MAX);
+        assert_eq!(r.dispatch_context(&first).unwrap().stamp(), 1);
+        r.close(&last).unwrap();
+        assert!(matches!(
+            r.open_dispatch_known_portable(A),
+            Err(DispatchHandleError::Handle(
+                HandleError::GenerationExhausted
+            ))
+        ));
+        assert_eq!(r.live_count(), 1);
+        assert_eq!(r.dispatch_context(&first).unwrap().stamp(), 1);
+    }
+    #[test]
     fn generation_exhaustion_retires_slot_without_revival() {
         let mut r = HandleRegistry::new();
         r.slots[0].generation = u32::MAX - 1;
