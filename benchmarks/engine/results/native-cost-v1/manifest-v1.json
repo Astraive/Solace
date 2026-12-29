@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "fixtureRevision": "CORE028-rich-native-cost@1",
+  "sourceTree": "1e17d416b5f2f3f2ab116e169bfbd8e89d8fc341",
+  "measurementScope": "native engineered transaction cost with separate explicit snapshot and copy; not platform or product qualification",
+  "rawObservations": {
+    "rowCount": 1080,
+    "completePairs": 540,
+    "cells": 18,
+    "unpartitionedByteLength": 191917,
+    "unpartitionedSha256": "6f8d7280563acb7ce4eb19feb69b1204d8f1b57b65345929967fe1418cea2be2",
+    "reconstruct": "identical header once followed by all six partition rows in numeric sample order, preserving literal UTF8/LF bytes"
+  },
+  "derivedSummaryJsonSha256": "7cfe73c0c82b1041a0442d14f42d27078005cef927d14ff9345abae474a17bae",
+  "copyObservationRows": 9,
+  "files": [
+    {
+      "path": "copy-observations.tsv",
+      "byteLength": 1209,
+      "sha256": "de42d6895977466ef1c1705110c3f629c2b6fb1406bf72c16a88399407a98b9a"
+    },
+    {
+      "path": "identity.json",
+      "byteLength": 3233,
+      "sha256": "21b5513e083520126438e61b9f8160179adb15557c79f319e7f5deb1b69f5345"
+    },
+    {
+      "path": "observations-1000-cold.tsv",
+      "byteLength": 30940,
+      "sha256": "cdf335b5323ec1b3968c7f8de4ada76ce15345c265356a1a5fb6efe5c68e1ea7"
+    },
+    {
+      "path": "observations-1000-warm.tsv",
+      "byteLength": 30898,
+      "sha256": "21f5d5ea8a2ff228405e4d50b8a58859cc26670c63e769276d9a2d8dd240f53a"
+    },
+    {
+      "path": "observations-10000-cold.tsv",
+      "byteLength": 32605,
+      "sha256": "36bb2b79780814366192b5d1f5987648fee39f8c92a9fe4b80ca1bac73b85729"
+    },
+    {
+      "path": "observations-10000-warm.tsv",
+      "byteLength": 32709,
+      "sha256": "b2e67c34ce03080a9b4edadbd0875a9b9b08d62ea87878f15f71cc1a117bce96"
+    },
+    {
+      "path": "observations-50000-cold.tsv",
+      "byteLength": 33145,
+      "sha256": "8fcf9f4fa2447fd8178e3cdd180dd9d674ab4ff3179190f797d42bd1c868a54d"
+    },
+    {
+      "path": "observations-50000-warm.tsv",
+      "byteLength": 33215,
+      "sha256": "8da392a128cae4fe0c413c2aa37086e7aced84e1a839fde79e20291cbb0c1a63"
+    },
+    {
+      "path": "summary.tsv",
+      "byteLength": 12390,
+      "sha256": "e88bffaa26c74aad58e26b510e6b315129f8dda0657ae1ccd9d3e18117a1ee89"
+    }
+  ]
+}

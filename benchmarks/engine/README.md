@@ -98,3 +98,10 @@ No benchmark output is accepted until actual correctness, the distinct
 full-copy counter, raw schedule and identity are verified. Use sanitized
 synthetic measurement output only. Production metrics and full gates
 remain separate.
+
+## Recorded result
+
+[Native mixed workload observation r1](results/native-cost-v1/README.md):
+exact source/artifact/target identity, 18 scoped cells, raw schedule and
+independent compact/full-copy instrumentation. The source pin is the
+measured tree, not a blanket result for later workspace artifacts.
