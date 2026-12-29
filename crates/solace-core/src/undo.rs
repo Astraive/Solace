@@ -978,6 +978,33 @@ pub(crate) fn replay_candidate(
     })
 }
 
+// CORE-031 test-only read observer. Never return owning replay Arcs,
+// expose production API, or clone retained payload to count it.
+#[cfg(test)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct FixtureRetainedGroup {
+    pub(crate) info: HistoryGroupInfo,
+    pub(crate) nonowning_identity: usize,
+}
+
+#[cfg(test)]
+impl UndoHistory {
+    pub(crate) fn fixture_retained_views(
+        &self,
+    ) -> (Vec<FixtureRetainedGroup>, Vec<FixtureRetainedGroup>) {
+        fn view(group: &Arc<UndoGroup>) -> FixtureRetainedGroup {
+            FixtureRetainedGroup {
+                info: group.info(),
+                nonowning_identity: Arc::as_ptr(group) as usize,
+            }
+        }
+        (
+            self.undo.iter().map(view).collect(),
+            self.redo.iter().map(view).collect(),
+        )
+    }
+}
+
 #[cfg(test)]
 mod capture_controls {
     use super::*;
