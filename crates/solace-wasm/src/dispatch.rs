@@ -632,3 +632,53 @@ pub fn execute_dispatch(
             ProjectedTransactionError::Projection(error) => DispatchError::Projection(error),
         })
 }
+
+pub(crate) const CONTROL_BYTES: usize = 4096;
+/// Narrow SDA1 control: tag0 NoChange, 1 accepted requiring explicit
+/// recovery, 2 current context read. Never an ordinary delta or capture.
+/// All variable field extents are measured before writing into reserved
+/// bounded space; after an actual commit a failure is uncertain, not a
+/// false rejection of the committed transition.
+pub(crate) fn write_control(
+    out: &mut Vec<u8>,
+    tag: u8,
+    stamp: u64,
+    context: &TransactionContext,
+    next: Revision,
+) -> Option<()> {
+    let fields = [
+        context.document_id.as_str(),
+        context.schema_identity.id(),
+        context.validation_profile.as_str(),
+        SEGMENTATION,
+    ];
+    let mut total = 8usize + 8 + 4 + 8 + 8;
+    for s in fields {
+        if s.is_empty() || s.len() > IDENTITY_BYTES {
+            return None;
+        }
+        total = total.checked_add(2)?.checked_add(s.len())?;
+    }
+    if total > CONTROL_BYTES || out.capacity() < CONTROL_BYTES || !out.is_empty() {
+        return None;
+    }
+    out.extend_from_slice(b"SDA1");
+    out.extend([1, tag]);
+    out.extend_from_slice(&u16::try_from(total).ok()?.to_le_bytes());
+    out.extend_from_slice(&stamp.to_le_bytes());
+    let field = |out: &mut Vec<u8>, s: &str| {
+        out.extend_from_slice(&(s.len() as u16).to_le_bytes());
+        out.extend_from_slice(s.as_bytes());
+    };
+    field(out, fields[0]);
+    field(out, fields[1]);
+    out.extend_from_slice(&context.schema_identity.version().to_le_bytes());
+    field(out, fields[2]);
+    field(out, fields[3]);
+    out.extend_from_slice(&context.base_revision.bridge_v1_bytes());
+    out.extend_from_slice(&next.bridge_v1_bytes());
+    if out.len() != total {
+        return None;
+    }
+    Some(())
+}

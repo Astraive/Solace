@@ -1,16 +1,25 @@
 //! Narrow WASM-003 known-document bootstrap. Actual core and codec admission
 //! are authoritative; this is not the full WASM-001 dispatch/snapshot/close
 //! contract, a durable document, or an opaque-extension editing route.
+use crate::{
+    dispatch::{DispatchError, execute_dispatch, projection_budget_for},
+    handles::{DispatchHandleError, HandleError},
+};
 use solace_codec::{
     decode::{DecodedEnvelope, decode_snapshot},
     decode_error::{DecodeDiagnostic, DecodeError},
 };
 use solace_core::{
     Revision,
+    block_schema::SchemaBoundSnapshot,
     model::{Block, BlockId, BlockProperties, BlockType},
+    projection_budget::ProjectedTransactionSession,
     rich_text::Mark,
-    transactions::TransactionSession,
+    selection_mapping::SelectionTransactionOutcome,
+    snapshot::RevisionedSnapshot,
+    transactions::{TransactionContext, TransactionSession},
 };
+use std::sync::Arc;
 
 /// Initial single owned chunk subset, intentionally narrower than the
 /// complete bridge's 128 MiB bulk transfer limit.
@@ -58,59 +67,88 @@ pub struct BootstrapMarkRun {
 /// method or portable-ID-as-handle in the bootstrap API. Dropping this
 /// owner releases its session; multi-handle lifecycle belongs to WASM-004.
 pub struct BootstrapDocument {
-    session: TransactionSession,
+    session: OwnedSession,
 }
-
+enum OwnedSession {
+    Read(TransactionSession),
+    Projected(ProjectedTransactionSession),
+}
+fn known_snapshot(source: &[u8]) -> Result<Arc<SchemaBoundSnapshot>, BootstrapError> {
+    if source.len() > BOOTSTRAP_CHUNK_BYTES {
+        return Err(BootstrapError::TransferLimit);
+    }
+    match decode_snapshot(source) {
+        Ok(DecodedEnvelope::Editable(document)) => {
+            let snapshot = document.into_snapshot();
+            if snapshot.revision() != Revision::initial() {
+                return Err(BootstrapError::Internal);
+            }
+            Ok(snapshot)
+        }
+        // The known-only profile never strips or bypasses opaque payload.
+        Ok(DecodedEnvelope::InspectionOnly(_)) => Err(BootstrapError::InspectionOnly),
+        Err(DecodeError::Rejected(diagnostic)) => Err(BootstrapError::PortableRejected(diagnostic)),
+        Err(DecodeError::Internal(_)) => Err(BootstrapError::Internal),
+    }
+}
 impl BootstrapDocument {
     pub fn open_known_portable(source: &[u8]) -> Result<Self, BootstrapError> {
-        if source.len() > BOOTSTRAP_CHUNK_BYTES {
-            return Err(BootstrapError::TransferLimit);
-        }
-        match decode_snapshot(source) {
-            Ok(DecodedEnvelope::Editable(document)) => {
-                let session = TransactionSession::new(document.into_snapshot());
-                // Actual decoder assigns the fresh core initial revision.
-                if session.context().base_revision != Revision::initial() {
-                    return Err(BootstrapError::Internal);
-                }
-                Ok(Self { session })
-            }
-            // Unknown optional data is not discarded to manufacture an
-            // editable document. The actual decoded object is not retained.
-            Ok(DecodedEnvelope::InspectionOnly(_)) => Err(BootstrapError::InspectionOnly),
-            Err(DecodeError::Rejected(diagnostic)) => {
-                Err(BootstrapError::PortableRejected(diagnostic))
-            }
-            Err(DecodeError::Internal(_)) => Err(BootstrapError::Internal),
+        Ok(Self {
+            session: OwnedSession::Read(TransactionSession::new(known_snapshot(source)?)),
+        })
+    }
+    pub(crate) fn open_projected(source: &[u8]) -> Result<Self, DispatchHandleError> {
+        let snapshot = known_snapshot(source)
+            .map_err(|e| DispatchHandleError::Handle(HandleError::Open(e)))?;
+        let budget = projection_budget_for(&snapshot).map_err(DispatchHandleError::Dispatch)?;
+        let session = ProjectedTransactionSession::new(snapshot, budget)
+            .map_err(|e| DispatchHandleError::Dispatch(DispatchError::Projection(e)))?;
+        Ok(Self {
+            session: OwnedSession::Projected(session),
+        })
+    }
+    pub(crate) fn context(&self) -> TransactionContext {
+        match &self.session {
+            OwnedSession::Read(session) => session.context(),
+            OwnedSession::Projected(session) => session.context(),
         }
     }
-
-    pub(crate) fn context(&self) -> solace_core::transactions::TransactionContext {
-        self.session.context()
+    fn revisioned_snapshot(&self) -> RevisionedSnapshot {
+        match &self.session {
+            OwnedSession::Read(session) => session.revisioned_snapshot(),
+            OwnedSession::Projected(session) => session.revisioned_snapshot(),
+        }
+    }
+    pub(crate) fn dispatch(
+        &mut self,
+        context: TransactionContext,
+        stamp: u64,
+        bytes: &[u8],
+    ) -> Result<SelectionTransactionOutcome, DispatchHandleError> {
+        match &mut self.session {
+            OwnedSession::Read(_) => Err(DispatchHandleError::Handle(HandleError::InvalidHandle)),
+            OwnedSession::Projected(session) => execute_dispatch(session, context, stamp, bytes)
+                .map_err(DispatchHandleError::Dispatch),
+        }
     }
 
     pub fn document_id(&self) -> String {
-        let view = self.session.revisioned_snapshot();
+        let view = self.revisioned_snapshot();
         view.context().document_id.as_str().to_owned()
     }
 
     pub fn is_initial_revision(&self) -> bool {
-        self.session.revisioned_snapshot().revision() == Revision::initial()
+        self.revisioned_snapshot().revision() == Revision::initial()
     }
 
     pub fn root_count(&self) -> u32 {
         // The admitted CORE-003 model caps all blocks at 100,000, so this
         // actual root count is always an exact u32, not an unbounded cast.
-        self.session
-            .revisioned_snapshot()
-            .view()
-            .root_child_ids()
-            .len() as u32
+        self.revisioned_snapshot().view().root_child_ids().len() as u32
     }
 
     pub fn root_id(&self, index: u32) -> Result<String, BootstrapError> {
-        self.session
-            .revisioned_snapshot()
+        self.revisioned_snapshot()
             .view()
             .root_child_ids()
             .get(index as usize)
@@ -124,7 +162,7 @@ impl BootstrapDocument {
         read: impl FnOnce(&Block) -> Result<T, BootstrapError>,
     ) -> Result<T, BootstrapError> {
         let id = BlockId::new(id).map_err(|_| BootstrapError::InvalidIdentity)?;
-        let view = self.session.revisioned_snapshot();
+        let view = self.revisioned_snapshot();
         let block = view
             .view()
             .model()
