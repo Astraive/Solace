@@ -42,6 +42,8 @@ impl TransactionSession {
     /// Does not drain a handoff, acknowledge delivery, alter history or
     /// establish a selection. Callers adopt this capture separately.
     pub fn revisioned_snapshot(&self) -> RevisionedSnapshot {
+        #[cfg(test)]
+        crate::change_sets::fixture_trace::recovery_snapshot_read();
         RevisionedSnapshot {
             context: self.context(),
             view: self.snapshot(),
