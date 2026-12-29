@@ -1,0 +1,255 @@
+//! Optional local projected-session admission. The semantic footprint is
+//! measured from actual known admitted rows; a trusted adapter supplies a
+//! fixed, reviewed complete-projection cost function. This is neither an
+//! encoder nor a new semantic schema/validation profile.
+use crate::{
+    block_schema::{CORE_VALIDATION_PROFILE, SchemaBoundSnapshot},
+    block_store::LookupError,
+    model::{Block, BlockId, BlockProperties, BlockType},
+    selection_mapping::{SelectionRequest, SelectionTransactionOutcome},
+    snapshot::RevisionedSnapshot,
+    transactions::{
+        DriverError, HistoryTransitionIntake, PendingOutboundTransitions, TransactionBatch,
+        TransactionContext, TransactionError, TransactionOutcome, TransactionSession,
+    },
+    undo::{HistoryIntent, HistorySummary},
+};
+use std::sync::Arc;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ProjectionAdmissionError {
+    UnsupportedProjection,
+    LimitExceeded { maximum: u64 },
+}
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ProjectedTransactionError {
+    Core(TransactionError),
+    Projection(ProjectionAdmissionError),
+}
+
+#[derive(Clone, Copy)]
+pub struct ProjectionBudget {
+    maximum: u64,
+    fixed: u64,
+    per_row: u64,
+    per_identity_byte: u64,
+    per_text_byte: u64,
+    per_mark_run: u64,
+}
+impl ProjectionBudget {
+    /// Trusted native adapter configuration. Not a public host-supplied
+    /// quota or an independent guarantee about any unknown wire grammar.
+    pub const fn new(
+        maximum: u64,
+        fixed: u64,
+        per_row: u64,
+        per_identity_byte: u64,
+        per_text_byte: u64,
+        per_mark_run: u64,
+    ) -> Self {
+        Self {
+            maximum,
+            fixed,
+            per_row,
+            per_identity_byte,
+            per_text_byte,
+            per_mark_run,
+        }
+    }
+    fn measure(self, f: Footprint) -> Result<u64, ProjectionAdmissionError> {
+        let bytes = f
+            .rows
+            .checked_mul(self.per_row)
+            .and_then(|x| x.checked_add(f.identity_bytes.checked_mul(self.per_identity_byte)?))
+            .and_then(|x| x.checked_add(f.text_bytes.checked_mul(self.per_text_byte)?))
+            .and_then(|x| x.checked_add(f.mark_runs.checked_mul(self.per_mark_run)?))
+            .and_then(|x| x.checked_add(self.fixed))
+            .ok_or(ProjectionAdmissionError::UnsupportedProjection)?;
+        if bytes > self.maximum {
+            return Err(ProjectionAdmissionError::LimitExceeded {
+                maximum: self.maximum,
+            });
+        }
+        Ok(bytes)
+    }
+}
+#[derive(Clone, Copy, Default)]
+struct Footprint {
+    rows: u64,
+    identity_bytes: u64,
+    text_bytes: u64,
+    mark_runs: u64,
+}
+impl Footprint {
+    fn row(block: &Block) -> Result<Self, ProjectionAdmissionError> {
+        let (text_bytes, mark_runs) =
+            match (block.block_type(), block.properties(), block.rich_text()) {
+                (BlockType::Group, BlockProperties::Empty, None) => (0, 0),
+                (BlockType::Paragraph, BlockProperties::Empty, Some(text))
+                | (BlockType::Heading, BlockProperties::Heading { .. }, Some(text)) => {
+                    (text.text().len(), text.runs().len())
+                }
+                _ => return Err(ProjectionAdmissionError::UnsupportedProjection),
+            };
+        let exact = |v: usize| {
+            u64::try_from(v).map_err(|_| ProjectionAdmissionError::UnsupportedProjection)
+        };
+        Ok(Self {
+            rows: 1,
+            identity_bytes: exact(block.id().as_str().len())?,
+            text_bytes: exact(text_bytes)?,
+            mark_runs: exact(mark_runs)?,
+        })
+    }
+    fn combine(
+        self,
+        other: Self,
+        combine: impl Fn(u64, u64) -> Option<u64>,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        let bad = ProjectionAdmissionError::UnsupportedProjection;
+        Ok(Self {
+            rows: combine(self.rows, other.rows).ok_or(bad)?,
+            identity_bytes: combine(self.identity_bytes, other.identity_bytes).ok_or(bad)?,
+            text_bytes: combine(self.text_bytes, other.text_bytes).ok_or(bad)?,
+            mark_runs: combine(self.mark_runs, other.mark_runs).ok_or(bad)?,
+        })
+    }
+    fn add(self, other: Self) -> Result<Self, ProjectionAdmissionError> {
+        self.combine(other, u64::checked_add)
+    }
+    fn subtract(self, other: Self) -> Result<Self, ProjectionAdmissionError> {
+        self.combine(other, u64::checked_sub)
+    }
+    fn lookup(
+        snapshot: &SchemaBoundSnapshot,
+        id: &BlockId,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        match snapshot.model().lookup(id) {
+            Ok(row) => Self::row(row),
+            Err(LookupError::UnknownBlock) => Ok(Self::default()),
+            Err(_) => Err(ProjectionAdmissionError::UnsupportedProjection),
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(crate) struct ProjectionState {
+    budget: ProjectionBudget,
+    footprint: Footprint,
+    bytes: u64,
+}
+impl ProjectionState {
+    fn new(
+        snapshot: &SchemaBoundSnapshot,
+        budget: ProjectionBudget,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        if !snapshot.schema_identity().is_review()
+            || snapshot.validation_profile() != CORE_VALIDATION_PROFILE
+        {
+            return Err(ProjectionAdmissionError::UnsupportedProjection);
+        }
+        let mut footprint = Footprint::default();
+        for row in snapshot.blocks() {
+            footprint = footprint.add(Footprint::row(row)?)?;
+        }
+        let bytes = budget.measure(footprint)?;
+        Ok(Self {
+            budget,
+            footprint,
+            bytes,
+        })
+    }
+    /// Actual unique touched IDs are obtained only from the native compact
+    /// summary, not from caller-provided IDs, projected counts or replays.
+    /// Each incoming edge's cost can be attributed to its one live row;
+    /// thus the adapter's exact shape does not require a sibling-list scan.
+    pub(crate) fn propose(
+        self,
+        old: &SchemaBoundSnapshot,
+        new: &SchemaBoundSnapshot,
+        affected: &[BlockId],
+    ) -> Result<Self, ProjectionAdmissionError> {
+        if old.schema_identity() != new.schema_identity()
+            || old.validation_profile() != new.validation_profile()
+            || old.model().document_id() != new.model().document_id()
+        {
+            return Err(ProjectionAdmissionError::UnsupportedProjection);
+        }
+        let mut before = Footprint::default();
+        let mut after = Footprint::default();
+        for id in affected {
+            before = before.add(Footprint::lookup(old, id)?)?;
+            after = after.add(Footprint::lookup(new, id)?)?;
+        }
+        let footprint = self.footprint.subtract(before)?.add(after)?;
+        let bytes = self.budget.measure(footprint)?;
+        Ok(Self {
+            footprint,
+            bytes,
+            ..self
+        })
+    }
+}
+
+/// Fresh projected authority. No mutable underlying session, arbitrary
+/// precommit callback, or unguarded history replay is exposed.
+pub struct ProjectedTransactionSession {
+    session: TransactionSession,
+    projection: ProjectionState,
+}
+impl ProjectedTransactionSession {
+    pub fn new(
+        snapshot: Arc<SchemaBoundSnapshot>,
+        budget: ProjectionBudget,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        let projection = ProjectionState::new(&snapshot, budget)?;
+        Ok(Self {
+            session: TransactionSession::new(snapshot),
+            projection,
+        })
+    }
+    pub fn projection_bytes(&self) -> u64 {
+        self.projection.bytes
+    }
+    pub fn context(&self) -> TransactionContext {
+        self.session.context()
+    }
+    pub fn validate_context(&self, context: &TransactionContext) -> Result<(), TransactionError> {
+        self.session.check_context(context)
+    }
+    pub fn revisioned_snapshot(&self) -> RevisionedSnapshot {
+        self.session.revisioned_snapshot()
+    }
+    pub fn history_summary(&self) -> HistorySummary {
+        self.session.history_summary()
+    }
+    pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
+        self.session.history_handoffs()
+    }
+    pub fn outbound_handoffs(&self) -> &PendingOutboundTransitions {
+        self.session.outbound_handoffs()
+    }
+    pub fn is_retired_id(&self, id: &BlockId) -> bool {
+        self.session.is_retired_id(id)
+    }
+    pub fn apply(
+        &mut self,
+        batch: TransactionBatch,
+    ) -> Result<TransactionOutcome, ProjectedTransactionError> {
+        self.apply_with_history(batch, SelectionRequest::Unrequested, HistoryIntent::Command)
+            .map(|result| result.into_parts().0)
+    }
+    pub fn apply_with_history(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+        intent: HistoryIntent,
+    ) -> Result<SelectionTransactionOutcome, ProjectedTransactionError> {
+        self.session
+            .apply_checked(batch, selection, intent, None, Some(&mut self.projection))
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
+                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+            })
+    }
+}

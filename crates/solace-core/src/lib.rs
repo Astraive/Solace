@@ -16,6 +16,7 @@ pub mod change_sets;
 pub mod guarded_session;
 pub mod mark_edits;
 pub mod model;
+pub mod projection_budget;
 pub mod property_edits;
 pub mod public_errors;
 pub mod redo;

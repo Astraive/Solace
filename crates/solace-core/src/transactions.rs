@@ -23,6 +23,7 @@ use crate::{
     guarded_session::{GuardedError, ProtectionGuard},
     mark_edits::{MarkEditAction, checked_mark},
     model::{Block, BlockId, BlockType, DocumentId},
+    projection_budget::{ProjectionAdmissionError, ProjectionState},
     property_edits::PropertyChange,
     rich_text::Mark,
     selection_mapping::{
@@ -277,6 +278,33 @@ pub enum TransactionOutcome {
     },
 }
 
+// Private shared driver outcome. Existing ordinary and opaque public
+// error boundaries retain their exact types and semantics.
+pub(crate) enum DriverError {
+    Guarded(GuardedError),
+    Projection(ProjectionAdmissionError),
+}
+impl From<GuardedError> for DriverError {
+    fn from(error: GuardedError) -> Self {
+        Self::Guarded(error)
+    }
+}
+impl From<TransactionError> for DriverError {
+    fn from(error: TransactionError) -> Self {
+        Self::Guarded(error.into())
+    }
+}
+impl From<BatchInputError> for DriverError {
+    fn from(error: BatchInputError) -> Self {
+        Self::Guarded(error.into())
+    }
+}
+impl From<ProjectionAdmissionError> for DriverError {
+    fn from(error: ProjectionAdmissionError) -> Self {
+        Self::Projection(error)
+    }
+}
+
 /// Sole owner of the current committed semantic view for one local
 /// in-process lineage. New ordinary edits cannot recycle retired IDs in
 /// this lineage; history restoration and persisted identity allocation
@@ -322,7 +350,10 @@ impl TransactionSession {
         &self.outbound
     }
 
-    fn check_context(&self, context: &TransactionContext) -> Result<(), TransactionError> {
+    pub(crate) fn check_context(
+        &self,
+        context: &TransactionContext,
+    ) -> Result<(), TransactionError> {
         if &context.schema_identity != self.current.schema_identity() {
             return Err(envelope("schema-mismatch", "unsupported-schema"));
         }
@@ -381,6 +412,21 @@ impl TransactionSession {
         intent: HistoryIntent,
         guard: Option<&ProtectionGuard>,
     ) -> Result<SelectionTransactionOutcome, GuardedError> {
+        self.apply_checked(batch, selection, intent, guard, None)
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => error,
+                DriverError::Projection(_) => internal(InternalFault::InconsistentStage).into(),
+            })
+    }
+
+    pub(crate) fn apply_checked(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+        intent: HistoryIntent,
+        guard: Option<&ProtectionGuard>,
+        projection: Option<&mut ProjectionState>,
+    ) -> Result<SelectionTransactionOutcome, DriverError> {
         let TransactionBatch {
             context,
             operations,
@@ -488,6 +534,13 @@ impl TransactionSession {
                 &effects,
             )
             .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        // Check the actual final candidate using only the native unique
+        // touched IDs. A projection refusal publishes no native state,
+        // retirement, history, selection handoff or cached charge.
+        let next_projection = projection
+            .as_deref()
+            .map(|state| state.propose(&self.current, &snapshot, &compact_summary.affected))
+            .transpose()?;
         let mut record = CommittedTransition {
             context,
             revision,
@@ -508,6 +561,9 @@ impl TransactionSession {
         self.undo_history.record(proposal, revision);
         self.history.record(Arc::clone(&transition));
         self.outbound.record(Arc::clone(&transition));
+        if let (Some(state), Some(next)) = (projection, next_projection) {
+            *state = next;
+        }
         Ok(SelectionTransactionOutcome::new(
             TransactionOutcome::Changed(transition),
             selection,
