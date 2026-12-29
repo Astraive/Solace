@@ -155,6 +155,16 @@ def cargo_build_artifacts(out,log,target,seed):
  verify(found,'native-compiler-artifacts-unavailable')
  return [found[k] for k in sorted(found)]
 class ScopedUnavailable(Exception):pass
+def demote_unadmitted_outcome(receipt):
+ # Preserve actual step observations, but a lane whose final identity
+ # admission fails cannot retain promoted profile or artifact claims.
+ if receipt['status']=='Pass':return
+ receipt['artifacts']=[]
+ receipt.pop('scopedVerification',None)
+ for key in ('fullNativeDebugTestsStatus','fullNativeReleaseTestsStatus','scopedDebugTestsAdmissionStatus'):
+  if receipt.get(key)=='Pass':
+   receipt['observed'+key[0].upper()+key[1:]]='Pass'
+   receipt[key]='Fail'
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--lane',choices=['bun','native','browser'],required=True);p.add_argument('--repo',type=pathlib.Path,default=pathlib.Path.cwd());p.add_argument('--tools-dir',type=pathlib.Path,required=True);p.add_argument('--receipt-dir',type=pathlib.Path,required=True)
@@ -214,6 +224,7 @@ def main():
     receipt['nativeProfileSelection']=a.native_profile
     receipt['fullNativeDebugTestsStatus']='Not run'
     receipt['fullNativeReleaseTestsStatus']='Not run'
+    receipt['scopedDebugTestsAdmissionStatus']='Not run'
     args+=['--native-profile',a.native_profile]
     target=out/'seed-target'
     r=step(out,'native-cargo-build',[str(rust/'cargo'),'build','--workspace','--locked','--offline','--jobs','2','--message-format=json'],seed,rust_env(base,rust,cache,target))
@@ -224,7 +235,7 @@ def main():
       r=step(out,'native-debug-'+test,[str(rust/'cargo'),'test','-p',crate,'--test',test,'--locked','--offline','--jobs','2','--message-format=json'],seed,rust_env(base,rust,cache,target))
       receipt['steps'].append(r);require_step(r)
       r['testObservations']=native_test_observations(out/r['log'])
-     receipt['explicitScopedDebugTests']=True
+     receipt['scopedDebugTestsAdmissionStatus']='Pass'
    else:
     args+=['--wasm-bindgen-bin',str(bindgen_tool(tools)),'--bun-bin',str(bun_tool(tools))]
   verify(source_state(seed,base)==original,'seed-lock-or-source-changed')
@@ -271,6 +282,7 @@ def main():
     receipt['originalSourceAndLocksUnchanged']=False;receipt['originalLocalGitConfigUnchanged']=False
    if not receipt['originalSourceAndLocksUnchanged'] or not receipt['originalLocalGitConfigUnchanged']:
     receipt['status']='Fail';receipt['artifacts']=[];receipt.pop('scopedVerification',None)
+  demote_unadmitted_outcome(receipt)
   write(out/'lane-receipt.json',receipt)
  # Public-safe scoped summary only: relative artifact/log names, exact
  # digests/counts/status; no raw commands, captured logs, auth or private paths.

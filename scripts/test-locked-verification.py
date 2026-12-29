@@ -116,4 +116,21 @@ class ArtifactAdmission(unittest.TestCase):
    self.assertEqual(explicit['testProfiles']['debug']['status'],'Not run')
    self.assertEqual(explicit['testProfiles']['release']['status'],'Pass')
    with self.assertRaises(RuntimeError):rel.verify_preflight(root,'native',source_identity,root)
+ def test_late_source_failure_demotes_promoted_profile_claims(self):
+  actual={'status':'Pass','artifacts':[{'path':'synthetic'}],'scopedVerification':{'status':'Pass'},
+          'fullNativeDebugTestsStatus':'Not run','fullNativeReleaseTestsStatus':'Pass','scopedDebugTestsAdmissionStatus':'Pass',
+          'steps':[{'id':'synthetic-observed-test','exitCode':0}]}
+  before=copy.deepcopy(actual)
+  rel.demote_unadmitted_outcome(actual)
+  self.assertEqual(actual,before)
+  actual['status']='Fail'
+  rel.demote_unadmitted_outcome(actual)
+  self.assertEqual(actual['fullNativeDebugTestsStatus'],'Not run')
+  self.assertEqual(actual['fullNativeReleaseTestsStatus'],'Fail')
+  self.assertEqual(actual['observedFullNativeReleaseTestsStatus'],'Pass')
+  self.assertEqual(actual['scopedDebugTestsAdmissionStatus'],'Fail')
+  self.assertEqual(actual['observedScopedDebugTestsAdmissionStatus'],'Pass')
+  self.assertEqual(actual['artifacts'],[])
+  self.assertNotIn('scopedVerification',actual)
+  self.assertEqual(actual['steps'],before['steps'])
 if __name__=='__main__':unittest.main()
