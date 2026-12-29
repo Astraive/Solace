@@ -863,10 +863,25 @@ fn observe_trace() -> Vec<Observation> {
     let mut accepted = Vec::new();
     let mut observations = Vec::new();
     let mut stale = None;
-    for (step_id, action) in trace_inputs::commands() {
+    let mut expected_before = fixture::INITIAL;
+    for (index, (step_id, action)) in trace_inputs::commands().enumerate() {
+        let expected_step = fixture::STEPS
+            .get(index)
+            .expect("input without authored checkpoint");
+        assert_eq!(
+            step_id, expected_step.id,
+            "independent input/expected step ordering"
+        );
         let before_context = session.context();
         let before_snapshot = session.snapshot();
         let before = checkpoint(&session, &selected, &origin);
+        compare_fields(
+            step_id,
+            "before",
+            &expected_checkpoint(expected_before),
+            &before,
+        )
+        .unwrap();
         let mut event = None;
         let mut result = Fields::new();
         if step_id == "replace-and-format" {
@@ -974,6 +989,24 @@ fn observe_trace() -> Vec<Observation> {
             "{step_id}: exact attached revision after actual observation"
         );
         let after = checkpoint(&session, &selected, &origin);
+        // Stop at the first wrong real boundary before any subsequent
+        // operation can obscure it; calibration revisits the captured
+        // observations against deliberately altered expectations.
+        compare_fields(
+            step_id,
+            "result",
+            &expected_result(*expected_step, expected_before),
+            &result,
+        )
+        .unwrap();
+        compare_fields(
+            step_id,
+            "after",
+            &expected_checkpoint(expected_step.after),
+            &after,
+        )
+        .unwrap();
+        expected_before = expected_step.after;
         observations.push(Observation {
             id: step_id,
             before,
@@ -981,6 +1014,11 @@ fn observe_trace() -> Vec<Observation> {
             after,
         });
     }
+    assert_eq!(
+        observations.len(),
+        fixture::STEPS.len(),
+        "missing actual input operation"
+    );
     assert_eq!(accepted.len(), 12);
     assert_eq!(
         accepted
