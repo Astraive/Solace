@@ -5,7 +5,7 @@
   },
   "actualChecks": {
     "bootstrap": "17 passed, 0 failed, 125 expectations",
-    "bootstrapLogRetention": "Exact raw log is not embedded because it includes an executor-local path. Digest and observed counts are retained, no rewritten raw log.",
+    "bootstrapLogRetention": "Exact original raw digest and observed counts retained; raw omitted to avoid a redundant log. No rewritten raw log.",
     "bootstrapOriginalLog": {
       "bytes": 1442,
       "sha256": "2eadb6d79525b71a430b991fc9307f1d66a9010984d04baf53f3328783ce791e"
