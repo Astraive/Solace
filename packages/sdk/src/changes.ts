@@ -332,6 +332,9 @@ export async function attachChanges(session: ProjectedSession): Promise<ChangeSt
     if (event.kind === "resnapshot-required") {
       if (sub.noticedGap) return;
       sub.noticedGap = true;
+      // The stream's installed cursor may be newer than this subscriber's
+      // last delivered value if an earlier listener interrupted dispatch.
+      event = Object.freeze({ ...event, heldContext: sub.cursor });
     } else if (event.kind === "snapshot") sub.noticedGap = false;
     let failed = false;
     try {

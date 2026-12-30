@@ -304,3 +304,39 @@ test("revision identities remain exact opaque strings, and scalar-interior or un
   expect(notifications.map(e=>e.kind)).toEqual(["snapshot","snapshot","resnapshot-required","snapshot","delta","resnapshot-required"]);
   await session.dispose();
 });
+test("global gap reports each subscriber's last delivered cursor, not another subscriber's newer cursor",async()=>{
+  const {port,session,stream}=await setup();
+  const first:ChangeNotification[]=[], second:ChangeNotification[]=[];
+  stream.subscribe(e=>{first.push(e);if(e.kind==="delta")port.emit(delivery("missing","tail",changed));});
+  stream.subscribe(e=>second.push(e));
+  port.emit(delivery("a","b",changed));
+  expect(first.map(e=>e.kind)).toEqual(["snapshot","delta","resnapshot-required"]);
+  expect(second.map(e=>e.kind)).toEqual(["snapshot","resnapshot-required"]);
+  expect(first.at(-1)).toEqual({kind:"resnapshot-required",heldContext:ctx("b"),reason:"session-gap"});
+  expect(second.at(-1)).toEqual({kind:"resnapshot-required",heldContext:ctx("a"),reason:"session-gap"});
+  expect(stream.context).toEqual(ctx("b"));expect(stream.state).toBe("needs-snapshot");
+  const newListener:ChangeNotification[]=[];
+  stream.subscribe(e=>newListener.push(e));
+  expect(newListener).toEqual([{kind:"resnapshot-required",heldContext:null,reason:"session-gap"}]);
+  await session.dispose();
+});
+test("delete preorder, heading property and explicit empty mark adjustment are mechanical, not inferred",async()=>{
+  const {port,session,stream}=await setup();
+  port.emit(delivery("a","b",{...empty,affectedIds:["P1"],records:[
+    {kind:"MarkRuns",id:"P1",adjustment:{startByte:1,endByte:3,runs:[{startByte:1,endByte:3,marks:[]}]}},
+  ]}));
+  expect(stream.view!.blocks.find(b=>b.id==="P1")!.markRuns).toEqual([]);
+  port.emit(delivery("b","c",{...empty,rootListChanged:true,affectedIds:["H"],records:[
+    {kind:"Insert",id:"H",parent:null,index:2,block:{type:"heading",headingLevel:2,text:"title",markRuns:[]}},
+  ]}));
+  port.emit(delivery("c","d",{...empty,affectedIds:["H"],records:[
+    {kind:"Properties",id:"H",entries:[["level",3]]},
+  ]}));
+  expect(stream.view!.blocks.find(b=>b.id==="H")).toMatchObject({headingLevel:3,properties:[["level",3]]});
+  port.emit(delivery("d","e",{...empty,rootListChanged:true,affectedIds:["G","P1"],records:[
+    {kind:"Delete",rootId:"G",parent:null,index:0,removedPreorder:["G","P1"]},
+  ]}));
+  expect(stream.view!.rootChildIds).toEqual(["Q","H"]);
+  expect(stream.view!.blocks.map(b=>b.id)).toEqual(["Q","H"]);
+  expect(port.captures).toBe(1);await session.dispose();
+});
