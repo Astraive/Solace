@@ -79,14 +79,17 @@ in scope. The [approved branding](../../docs/branding/README.md) remains
 separate.
 
 Reproduce focused checks with the exact workspace-pinned Bun and the
-reviewed local Chromium and Playwright:
+reviewed local Chromium and Playwright. Set `PYTHON_WITH_PLAYWRIGHT`,
+`BROWSER_EXECUTABLE` and `RECEIPT_DIR` to the verified interpreter,
+verified executable and a fresh external output directory respectively.
+The system Python is not assumed to contain Playwright.
 
 ```sh
 bun run --cwd packages/ui test
 bun packages/ui/tests/token-observations.ts
-python3 packages/ui/tests/run-theme-browser.py \
-  --browser-executable <verified-chromium-executable> \
-  --receipt-dir <fresh-external-receipt-directory>
+"$PYTHON_WITH_PLAYWRIGHT" packages/ui/tests/run-theme-browser.py \
+  --browser-executable "$BROWSER_EXECUTABLE" \
+  --receipt-dir "$RECEIPT_DIR"
 ```
 
 The actual qualification receipt records the reviewed source identity,

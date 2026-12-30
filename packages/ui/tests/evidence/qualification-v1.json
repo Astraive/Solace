@@ -90,7 +90,7 @@
     "bootstrap": "bun run test:bootstrap",
     "repository": "python3 scripts/check-repository.py",
     "graph": "python3 scripts/check-workspace-boundaries.py (pinned Rust/Cargo, offline)",
-    "browser": "python3 packages/ui/tests/run-theme-browser.py --browser-executable <verified Chromium> --receipt-dir <fresh external output> (verified interpreter with Playwright 1.62.0)"
+    "browser": "\"$PYTHON_WITH_PLAYWRIGHT\" packages/ui/tests/run-theme-browser.py --browser-executable \"$BROWSER_EXECUTABLE\" --receipt-dir \"$RECEIPT_DIR\" (verified interpreter with Playwright 1.62.0)"
   },
   "tools": {
     "bun": {
@@ -257,5 +257,17 @@
     "runtime theme persistence and branding/palette migration not in scope",
     "no public package publication or support claim"
   ],
-  "attribution": "Measured source before this evidence-only slice; retained raw export/contrast and browser scope snapshots are actual outputs, not subsequent runtime."
+  "attribution": "Measured source before this evidence-only slice; retained raw export/contrast and browser scope snapshots are actual outputs, not subsequent runtime.",
+  "postMeasurementDocumentationCorrection": {
+    "path": "packages/ui/README.md",
+    "measuredPin": {
+      "bytes": 4269,
+      "sha256": "65b2ab0adcea86267abe3ffab7a0819c9f1e4815734a59ebc53b4fc2ad34ee8a"
+    },
+    "finalDocumentationPin": {
+      "bytes": 4484,
+      "sha256": "d7aa70572a6933571aea329b0b98e39737e89f0df8dc739860f6a59127219f95"
+    },
+    "scope": "Correct shell syntax and explicitly choose verified Python interpreter with Playwright. The measured source pin above remains historical; no product, fixture, lock or actual receipt changed. No runtime rerun for prose-only correction."
+  }
 }
