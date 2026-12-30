@@ -345,8 +345,30 @@ fn actual_opaque_nested_canonical_round_trip_and_reopened_known_edit() {
     changed(&mut reopened, vec![edit("P1", 10, 11, "")]);
     assert_semantics(&reopened.view(), true, false);
     assert_sidecars(&reopened);
-    assert_eq!(reopened.encode().unwrap(), REOPENED_DELETE);
+    let removed_bytes = reopened.encode().unwrap();
+    assert_eq!(compare_literal(&removed_bytes, REOPENED_DELETE), Ok(()));
+    let removed_view = reopened.view();
+    let removed_context = reopened.context();
+    // O2 is also a declared model, not merely an intermediate export.
+    // Re-open its exact bytes in a fresh guarded authority and edit it.
+    let mut removed_reopened = open(&removed_bytes);
+    assert_eq!(removed_reopened.view().revision(), Revision::initial());
+    assert!(!removed_reopened.context().same_lineage(&removed_context));
+    assert!(!removed_reopened.context().same_lineage(&ctx));
+    assert_semantics(&removed_reopened.view(), true, false);
+    assert_sidecars(&removed_reopened);
+    assert_eq!(removed_reopened.encode().unwrap(), REOPENED_DELETE);
+    let old_removed = removed_reopened.view();
+    changed(&mut removed_reopened, vec![edit("P1", 10, 10, "!")]);
+    assert_semantics(&removed_reopened.view(), true, true);
+    assert_sidecars(&removed_reopened);
+    assert_eq!(removed_reopened.encode().unwrap(), EDITED);
+    assert_eq!(removed_reopened.source_bytes(), REOPENED_DELETE);
+    assert_semantics(&old_removed, true, false);
+    assert_eq!(old_removed.revision(), Revision::initial());
+    assert_eq!(removed_bytes, REOPENED_DELETE);
     changed(&mut reopened, vec![edit("P1", 10, 10, "!")]);
+    assert_semantics(&removed_view, true, false);
     assert_semantics(&reopened.view(), true, true);
     assert_sidecars(&reopened);
     assert_eq!(reopened.encode().unwrap(), EDITED);
