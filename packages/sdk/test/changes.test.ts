@@ -351,3 +351,35 @@ test("known heading projection refuses impossible levels without installing part
   await expect(stream.recover()).rejects.toThrow("baseline-refused");
   expect(stream.context).toEqual(ctx("a"));await session.dispose();
 });
+test("notification after authority reply but before outer operation settles cannot disappear",async()=>{
+  const {port,session,stream,notifications}=await setup();
+  const tail={...empty,affectedIds:["P1"],records:[{kind:"TextSplice",id:"P1",startByte:5,endByte:5,insertedText:"!",markAdjustments:[]}]} as const;
+  port.invoke=()=>{
+    port.calls++;
+    // First microtask precedes the awaiting authority continuation; the
+    // second follows staged reply publication but precedes outer cleanup.
+    queueMicrotask(()=>queueMicrotask(()=>port.emit(delivery("b","c",tail))));
+    return {kind:"changed",context:ctx("b"),baseRevision:"a",changes:changed};
+  };
+  expect((await submitBatch(session,batch("a"))).kind).toBe("changed");
+  expect(stream.context).toEqual(ctx("c"));
+  expect(stream.view!.blocks.find(b=>b.id==="P1")?.text).toBe("a🌱!z");
+  expect(notifications.map(e=>e.kind)).toEqual(["snapshot","delta","delta"]);
+  expect(port.calls).toBe(1);expect(port.captures).toBe(1);
+  await session.dispose();
+});
+test("post-reply exact duplicate is ignored; post-reply wrong base explicitly fences",async()=>{
+  const {port,session,stream,notifications}=await setup();
+  port.invoke=()=>{
+    port.calls++;
+    queueMicrotask(()=>queueMicrotask(()=>{
+      port.emit(delivery("a","b",changed));
+      port.emit(delivery("missing","tail",changed));
+    }));
+    return {kind:"changed",context:ctx("b"),baseRevision:"a",changes:changed};
+  };
+  expect((await submitBatch(session,batch("a"))).kind).toBe("changed");
+  expect(stream.context).toEqual(ctx("b"));expect(stream.state).toBe("needs-snapshot");
+  expect(notifications.map(e=>e.kind)).toEqual(["snapshot","delta","resnapshot-required"]);
+  expect(port.captures).toBe(1);await session.dispose();
+});

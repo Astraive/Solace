@@ -75,7 +75,7 @@ type Runtime<Command, Reply, View, Event> = {
   baseline: BindingContext | null;
   state: SessionLifecycleState;
   active: Promise<unknown> | null;
-  activeKind: "capture" | "operation" | null;
+  activeKind: "capture" | "operation" | "projection-settled" | null;
   captureInterrupted: boolean;
   cleanup: Promise<void> | null;
   detach: (() => void) | null;
@@ -157,7 +157,8 @@ function receive<C, R, V, E>(runtime: Runtime<C, R, V, E>, delivery: BindingDeli
   if (runtime.state === "fenced-needs-snapshot") return;
   if (runtime.projection) {
     try {
-      if (runtime.delivering || (runtime.active && runtime.activeKind !== "operation")) {
+      if (runtime.delivering || (runtime.active && runtime.activeKind !== "operation"
+          && runtime.activeKind !== "projection-settled")) {
         fence(runtime);
         return;
       }
@@ -455,6 +456,9 @@ export function captureProjectedBaseline<C, R, V, E>(session: EditingSession<C, 
     if (r.captureInterrupted) fail("baseline-refused");
     if (!sameScope(context, staged.context) || context.revision !== staged.context.revision) fail("baseline-refused");
     publishProjection(r, staged);
+    // The admitted baseline is now public. A later microtask is an ordinary
+    // versioned notice, not an event crossing the actual capture.
+    r.activeKind = "projection-settled";
     return context;
   });
 }
@@ -499,6 +503,14 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
     // An admitted projection may advance only on a complete staged successor.
     // The authority result is preserved even when projection needs recovery.
     r.pending.length = 0;
+    if (r.projection) {
+      r.projectedPending.length = 0;
+      r.projectedPendingCharge = 0;
+      // No more authority reply exists to reconcile with queued notices.
+      // A microtask before outer promise cleanup must be treated as a new
+      // versioned delivery (or explicit gap), never silently discarded.
+      r.activeKind = "projection-settled";
+    }
     return result.value;
   }, "checked");
 }
