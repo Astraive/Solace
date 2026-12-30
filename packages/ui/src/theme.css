@@ -1,0 +1,32 @@
+/* Opt-in scoped UI variables only. Nothing is styled or recolored by this file. */
+[data-solace-theme="light"] {
+  --solace-canvas: #ffffff;
+  --solace-surface: #f5f5f5;
+  --solace-surface-raised: #ebebeb;
+  --solace-text: #171717;
+  --solace-text-secondary: #525252;
+  --solace-border: #666666;
+  --solace-focus: #171717;
+  --solace-hover: #e5e5e5;
+  --solace-pressed: #d4d4d4;
+  --solace-selection: #d4d4d4;
+  --solace-selection-mark: #171717;
+  --solace-solid-surface: #171717;
+  --solace-solid-text: #ffffff;
+}
+
+[data-solace-theme="dark"] {
+  --solace-canvas: #111111;
+  --solace-surface: #1d1d1d;
+  --solace-surface-raised: #2a2a2a;
+  --solace-text: #f5f5f5;
+  --solace-text-secondary: #c7c7c7;
+  --solace-border: #a0a0a0;
+  --solace-focus: #f5f5f5;
+  --solace-hover: #333333;
+  --solace-pressed: #414141;
+  --solace-selection: #414141;
+  --solace-selection-mark: #f5f5f5;
+  --solace-solid-surface: #f5f5f5;
+  --solace-solid-text: #111111;
+}
