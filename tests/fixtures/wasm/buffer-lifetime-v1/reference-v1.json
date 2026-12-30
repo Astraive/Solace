@@ -1,0 +1,166 @@
+{
+  "fixtureId": "wasm009-buffer-lifetime-independent-reference-v1",
+  "fixtureRevision": 1,
+  "origin": "Original independent synthetic reference from accepted WASM-006 and WASM-007 fixture recipes, no production-generated expected bytes.",
+  "creator": "NeerajCodz-authorized Solace QA contributor",
+  "permission": "Owner-authorized WASM-009 (#135) scoped actual emitted ABI5 sandbox browser verification of these exact original synthetic input/oracle identities and the isolated memory-length probe. No actual memory contents, private data, new public borrow API, blanket license or further target qualification.",
+  "allowedTargets": [
+    "Actual independently verified emitted ABI5 sandbox Chromium, exact source/artifact/browser identities",
+    "Static independent deterministic fixture/receipt checks"
+  ],
+  "acceptedBase": "987d07be228816c95ce0ea731398d4afc4e8682b",
+  "acceptedTree": "bafddba1bd42dcbb92b79402be0ce06b58cc207b",
+  "acceptedSourcePins": [
+    {
+      "path": "tests/fixtures/wasm/compact-v1/provenance.json",
+      "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f"
+    },
+    {
+      "path": "tests/fixtures/wasm/compact-v1/fixture_recipe.py",
+      "sha256": "c476ca1aead6ef41d474c36c6bfa6d1d9f64a4a6739af666b4aadc42d42301e5"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/provenance.json",
+      "sha256": "accb6913679baa370715b0fb14c5aab081aff3816f19f4d3656350de7db527f7"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/fixture_recipe.py",
+      "sha256": "e22c26bb1a9d000409136fd0ceab13efe2577fc28d6176e15b3c1bfb330d4f03"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qualification-v1.json",
+      "sha256": "378f08e063d55257f1db65fa586e2359e068a572b218604c53a6b9482a417a95"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-boundary.md",
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-exchange.md",
+      "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+    }
+  ],
+  "referenceMethod": "Use exact existing original recipe to independently construct 1k canonical known input/after/second states, verify generated SHA/extent against accepted pinned manifest. Independently write fixed SPS1 little-endian fields from canonical semantic rows (no product codec/bridge); plain paragraphs have exact UTF-8, no child/mark runs; original root order retained. Rebind command and expected compact result for second actual stamp only by one-byte offset (12 command, 13 result) verified exact. No actual production encoder or browser invocation.",
+  "acceptedExactCompact": {
+    "first": {
+      "bytes": 199,
+      "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468"
+    },
+    "second": {
+      "bytes": 199,
+      "sha256": "83f84800d842f74fc7bdf453c20b4abd9cd830bf96ad3f2f14f03338d9e0230e"
+    }
+  },
+  "deskExpected": [
+    {
+      "portable": "small-before.json",
+      "portableBytes": 131309,
+      "portableSha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+      "stamp": 1,
+      "revision": 0,
+      "sps1Bytes": 58121,
+      "sps1Sha256": "8f2826b90cf812e5c94a01a8380f5622e5b182e9f0cab400d93d1c1313f061d7"
+    },
+    {
+      "portable": "small-after.json",
+      "portableBytes": 131310,
+      "portableSha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+      "stamp": 1,
+      "revision": 1,
+      "sps1Bytes": 58122,
+      "sps1Sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e"
+    },
+    {
+      "portable": "small-second.json",
+      "portableBytes": 131311,
+      "portableSha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5",
+      "stamp": 1,
+      "revision": 2,
+      "sps1Bytes": 58123,
+      "sps1Sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+    },
+    {
+      "portable": "small-before.json",
+      "portableBytes": 131309,
+      "portableSha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+      "stamp": 2,
+      "revision": 0,
+      "sps1Bytes": 58121,
+      "sps1Sha256": "3fa2303951fcd7a8519850c87ec7c549208fecaa6c9b98fe20d9217bc94261ac"
+    },
+    {
+      "portable": "small-after.json",
+      "portableBytes": 131310,
+      "portableSha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+      "stamp": 2,
+      "revision": 1,
+      "sps1Bytes": 58122,
+      "sps1Sha256": "9e61f8eb46e4048c13d60a48df40d6709e0a67ab0589f15a6b030cff3fdc83e5"
+    },
+    {
+      "source": "small-first.bin",
+      "stamp2ReboundBytes": 171,
+      "stamp2ReboundSha256": "ceb4e6c2e49e0345c5eb8736e1ca7cee415ac1f4f0c5057176dd8dc8474c0d53",
+      "oneChangedByteOffset": 12
+    },
+    {
+      "source": "small-first.scp1",
+      "stamp2ReboundBytes": 199,
+      "stamp2ReboundSha256": "21e332ec0638ca12c9b50134212373cfa8af7b1b98ede364a92591503c8efcec",
+      "oneChangedByteOffset": 13
+    }
+  ],
+  "largeC": {
+    "portable": {
+      "bytes": 2620308,
+      "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f",
+      "chunks": [
+        {
+          "bytes": 1048576,
+          "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+        },
+        {
+          "bytes": 1048576,
+          "sha256": "8adac0cd2754d2f961bfbbce390ceb255cb756e76c8a05a1dc69096b3105a449"
+        },
+        {
+          "bytes": 523156,
+          "sha256": "9ce1ad3af6b51735b0a1a060c7ea1e30e994e3d1de19eb6fe2d7e1d2346c2eb4"
+        }
+      ]
+    },
+    "stamp3revision0": {
+      "bytes": 1160120,
+      "sha256": "f1c66a8595b9c29e986241532eff585bbdd958e4f3a80b251cd9604f0b97eceb",
+      "chunks": [
+        {
+          "bytes": 1048576,
+          "sha256": "122cf8fc47b2a1ac64e6be6f6238400189dc47eebfc8ff0f3bde7f985077a1a1"
+        },
+        {
+          "bytes": 111544,
+          "sha256": "6c724fd875270c24f0b53a140ede9a6a1a7408eda440ba69f7d83c054ec97fd8"
+        }
+      ]
+    }
+  },
+  "probePolicy": {
+    "matchedActualModule": true,
+    "temporaryForwarding": true,
+    "memoryContents": "never read or write",
+    "intentionalProductMemoryExport": "none",
+    "growth": "natural exact accepted 20k known bulk transfer first; if no positive observed page increase, one predeclared private harness-only memory.grow(1) on same actual matched module (not product API)",
+    "oldView": "observe private length-only one-byte pre-growth temporary view and actual invalidation after real growth; never pass it to public API"
+  },
+  "retention": "Exact deterministic synthetic bytes, no tracked large generated fixtures, exact accepted source/procedure/artifact/runtime pins, raw lengths/digests and finite diagnostic only. Re-review new source/fixture/target/probe/scope. No expected byte generation from runtime outputs.",
+  "scope": "Owned patch/snapshot/export bytes and detached-input refusal in known-only explicit ABI5, actual memory growth only within measured sandbox. No general browser conformance, hardware/heap/performance, persistence, opaque edit, native device, history replay, full bridge or S1 qualification.",
+  "reopenedD": {
+    "portable": "small-before.json",
+    "portableBytes": 131309,
+    "portableSha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+    "stamp": 4,
+    "revision": 0,
+    "sps1Bytes": 58121,
+    "sps1Sha256": "5bb082fc1d2a5a4459f7a8398058b4f238d456ebcff4bd815e41f0fbfa73325b"
+  }
+}
