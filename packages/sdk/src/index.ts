@@ -1,2 +1,16 @@
-export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;
-export type SdkSessionContract = typeof SDK_SESSION_CONTRACT;
+export {
+  SDK_SESSION_CONTRACT,
+  SessionLifecycleError,
+  openSession,
+  type SdkSessionContract,
+  type BindingContext,
+  type SessionOpenRequest,
+  type BindingSnapshot,
+  type BindingDelivery,
+  type BindingOperation,
+  type ScopedSessionBinding,
+  type BindingFactory,
+  type SessionLifecycleState,
+  type SessionLifecycleCode,
+  type EditingSession,
+} from "./session.js";

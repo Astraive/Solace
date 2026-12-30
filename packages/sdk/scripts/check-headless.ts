@@ -35,13 +35,19 @@ const compiler = {
     noUncheckedIndexedAccess: true,
     skipLibCheck: false,
   },
-  include: ["src/index.ts"],
+  include: ["src/index.ts", "src/session.ts"],
 };
 
-// This first entry is deliberately a closed bootstrap grammar, not a generic
-// TypeScript dependency analyzer. Expanding it requires a reviewed source
-// boundary and actual import-fence controls alongside the next SDK ticket.
-const bootstrap = 'export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;\nexport type SdkSessionContract = typeof SDK_SESSION_CONTRACT;';
+// Closed package entry and one owned, dependency-free module. The runtime
+// scan sees actual value edges; the conservative source-token refusal also
+// covers erased type references and unscanned dependency syntax. This is a
+// scoped source/package fence, not a general hostile-code sandbox.
+const publicEntry = "export {\n  SDK_SESSION_CONTRACT,\n  SessionLifecycleError,\n  openSession,\n  type SdkSessionContract,\n  type BindingContext,\n  type SessionOpenRequest,\n  type BindingSnapshot,\n  type BindingDelivery,\n  type BindingOperation,\n  type ScopedSessionBinding,\n  type BindingFactory,\n  type SessionLifecycleState,\n  type SessionLifecycleCode,\n  type EditingSession,\n} from \"./session.js\";";
+const publicValues = ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession"];
+const ownedValues = [
+  "SDK_SESSION_CONTRACT", "SessionLifecycleError", "captureSessionBaseline",
+  "openSession", "runSessionOperation", "subscribeSessionBinding",
+];
 
 function fail(code: string): never {
   throw new Error(`headless:${code}`);
@@ -74,31 +80,38 @@ export function verifyHeadless(root: string): void {
   const src = join(root, "src");
   try {
     if (!lstatSync(root).isDirectory() || !lstatSync(src).isDirectory()
-      || !isDeepStrictEqual(readdirSync(src), ["index.ts"])) fail("sources");
+      || !isDeepStrictEqual(readdirSync(src).sort(), ["index.ts", "session.ts"])) fail("sources");
   } catch {
     fail("sources");
   }
   checkJson(join(root, "package.json"), manifest, "manifest");
   checkJson(join(root, "tsconfig.json"), compiler, "compiler");
   const source = readRegular(join(src, "index.ts"), "sources");
+  const owned = readRegular(join(src, "session.ts"), "sources");
   let scan: ReturnType<Bun.Transpiler["scan"]>;
+  let ownedScan: ReturnType<Bun.Transpiler["scan"]>;
   try {
-    scan = new Bun.Transpiler({ loader: "ts" }).scan(source);
+    const transpiler = new Bun.Transpiler({ loader: "ts" });
+    scan = transpiler.scan(source);
+    ownedScan = transpiler.scan(owned);
   } catch {
     return fail("source-parse");
   }
-  if (scan.imports.length !== 0) fail("source-import");
-  // Bun's runtime import scan intentionally omits type-only references.
-  // The complete admitted entry grammar rejects those and every other
-  // source/host surface, even when the transpiler erases it.
-  if (source.trim() !== bootstrap
-    || !isDeepStrictEqual(scan.exports, ["SDK_SESSION_CONTRACT"])) fail("source-shape");
+  if (!isDeepStrictEqual(scan.imports, [{ kind: "import-statement", path: "./session.js" }])
+    || ownedScan.imports.length !== 0) fail("source-import");
+  if (source.trim() !== publicEntry || !isDeepStrictEqual(scan.exports.sort(), publicValues))
+    fail("source-shape");
+  // The owned module admits no dependency syntax at all, including erased
+  // declarations, ambient references, dynamic loaders, or escaped tokens.
+  // The ES-only strict library compiler is an independent positive check.
+  if (/\b(?:import|require|from|eval|Function|globalThis|window|document|navigator|fetch|WebSocket|process|Bun|Deno|Buffer)\b|\\u|<reference\b/.test(owned)
+    || !isDeepStrictEqual(ownedScan.exports.sort(), ownedValues)) fail("source-shape");
 }
 
 if (import.meta.main) {
   try {
     verifyHeadless(fileURLToPath(new URL("../", import.meta.url)));
-    console.log("SDK headless boundary: private dependency-free bootstrap entry");
+    console.log("SDK headless boundary: private dependency-free entry and lifecycle module");
   } catch (error) {
     console.error(error instanceof Error ? error.message : "headless:invalid");
     process.exitCode = 1;
