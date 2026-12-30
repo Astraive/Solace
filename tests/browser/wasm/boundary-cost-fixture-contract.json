@@ -1,0 +1,63 @@
+{
+  "schema": "solace.wasm-boundary-cost-fixture-artifact.v1",
+  "metadataVersion": 1,
+  "scope": "wasm011-boundary-cost-fixture-v1",
+  "bridgeDesign": "solace-boundary-cost-verification-v1",
+  "abiRevision": 1,
+  "wireKind": "wasm011-boundary-cost-observation-v1",
+  "wireRevision": 1,
+  "actualFamilies": [
+    "open-projected-known-portable-v1",
+    "read-known-handle-state-v1",
+    "read-dispatch-context-v1",
+    "dispatch-compact-v1",
+    "read-compact-result-v1",
+    "check-patch-continuity-v1",
+    "carry-held-context-v1",
+    "close-handle-v1",
+    "teardown-handles-v1",
+    "begin-snapshot-v1",
+    "begin-portable-export-v1",
+    "read-exchange-chunk-v1",
+    "complete-exchange-transfer-v1",
+    "adopt-completed-snapshot-v1",
+    "begin-portable-import-v1",
+    "write-import-chunk-v1",
+    "preview-import-v1",
+    "accept-known-import-v1",
+    "cancel-exchange-transfer-v1",
+    "measure-boundary-cost-v1"
+  ],
+  "unavailableFullFamilies": [
+    "dispatch"
+  ],
+  "validationProfile": "core-validation-v1",
+  "segmentationProfile": "uax29-17.0.0-default-egc",
+  "portableReader": {
+    "format": "solace.document",
+    "formatVersion": 1,
+    "encoding": "utf8-json",
+    "editableScope": "known compatible schema with no opaque feature declarations"
+  },
+  "initializationModes": [
+    "explicit-verified-local-resource-bytes"
+  ],
+  "limits": {
+    "metadataBytes": 16384,
+    "artifactEntries": 32,
+    "identityUtf8Bytes": 256,
+    "initializationAggregateBinaryBytes": 134217728,
+    "singleChunkPortableOpenBytes": 1048576,
+    "singleReadBodyBytes": 1048576,
+    "controlBytes": 4096,
+    "typedDiagnosticBytes": 1024,
+    "bridgeLiveHandles": 16,
+    "bridgeCommandBytes": 67108864,
+    "bridgeBulkProjectionBytes": 134217728,
+    "bridgeDeltaBytes": 16777216,
+    "bridgeBulkTransferBytes": 134217728,
+    "bridgeChunkBytes": 1048576,
+    "activeBulkTransfers": 1,
+    "boundaryMeasurementIntervalsPerDrain": 128
+  }
+}
