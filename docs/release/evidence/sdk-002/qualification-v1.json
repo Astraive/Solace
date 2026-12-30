@@ -1,0 +1,113 @@
+{
+  "additionalActualChecks": [
+    {
+      "actual": "15 passed, 0 failed",
+      "id": "sdk-fence",
+      "sha256": "f1a9fa019c3579588f27e8d94eaaa9bd11e0f48d76a77ff7831c4958dfe53413",
+      "sizeBytes": 1562
+    },
+    {
+      "actual": "17 passed, 0 failed",
+      "id": "root-bootstrap",
+      "sha256": "c78602da87d0fb3d18982ab97d63ab4f66a44c51c7ca4833d97bc260e0820831",
+      "sizeBytes": 1442
+    },
+    {
+      "actual": "19 passed, 0 failed",
+      "id": "root-hooks",
+      "sha256": "3b2e3f21c1364af0c933f06323a3cfe5bbb02f0f4dc5c4615b5a071740d0bbb1",
+      "sizeBytes": 2666
+    },
+    {
+      "actual": "265 files, no type errors",
+      "id": "test-kit-types",
+      "sha256": "ff3c8517af8e08ed1152112962b4dbdb1d6781c2bcc6cd8deeed674f8d7f22aa",
+      "sizeBytes": 43
+    }
+  ],
+  "exclusions": [
+    "browser runtime Not run",
+    "SDK session lifecycle Not run",
+    "engine binding/operations Not run",
+    "registry publication Not run",
+    "general platform or product support Not run"
+  ],
+  "issue": 168,
+  "observations": [
+    {
+      "actual": "frozen install, strict TypeScript, root dependency graph, 3 regular tar members and installed byte equality",
+      "criterion": "private workspace registration and packed artifact",
+      "status": "Pass"
+    },
+    {
+      "actual": "local tarball install, Node v24.24.0 and Bun 1.5.0, built ESM resolved from node_modules; only sdk-session-v1 literal",
+      "criterion": "DOM-free actual package import",
+      "status": "Pass"
+    },
+    {
+      "actual": "actual prepack exit 1 headless:source-import; no tarball and no dist; root source checker and type/dependency controls",
+      "criterion": "presentation import refusal before artifact",
+      "status": "Pass"
+    }
+  ],
+  "packetFiles": [
+    {
+      "path": "packed-consumer-receipt.json",
+      "sha256": "8ec01fb1d4e37bb35a065026fbd80bbb34f2d599732901ea1c879d8a089b13e7",
+      "sizeBytes": 8086
+    },
+    {
+      "path": "declared-graph.json",
+      "sha256": "f28e4517d3de684c43da916b9f02cb20045679eb601792183069c16836001329",
+      "sizeBytes": 2586
+    }
+  ],
+  "rootLock": {
+    "afterSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "beforeSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+    "change": "only packages/sdk workspace and solace-sdk workspace resolution; all previous rows and registry pins unchanged"
+  },
+  "schema": "solace.sdk002-qualification.v1",
+  "scope": "SDK-002 private dependency-free headless bootstrap, local packed Node and Bun ESM/type qualification only",
+  "sourceRevision": "eb1d6616451e3b2c2d84c8f4f3e09968c1bfb375",
+  "sourceTree": "9dd3f68e421c9136bd92cd81b69630ff553cfeba",
+  "status": "Pass",
+  "testFirstContrasts": [
+    {
+      "exitCode": 1,
+      "id": "initial-boundary-missing",
+      "observed": "missing SDK checker",
+      "sha256": "8dcc7159f5165ad60b0ac087d80b76e137b2332d53d662e46b9a45df653bc681",
+      "sizeBytes": 379
+    },
+    {
+      "exitCode": 1,
+      "id": "duplicate-manifest",
+      "observed": "initial JSON checker accepted duplicate fields; expected rejection failed",
+      "sha256": "3ddd400d91230fe654f30b724bf50dd6bcf7b07fe05da30025462c6bd74b440c",
+      "sizeBytes": 2278
+    },
+    {
+      "exitCode": 1,
+      "id": "root-fence-not-invoked",
+      "observed": "root checker did not invoke SDK boundary",
+      "sha256": "e50487a8024e4d79ab25360d9f5e7c3a69001ee82485ef7ec3fd1329ce78d8cc",
+      "sizeBytes": 998
+    },
+    {
+      "exitCode": 1,
+      "id": "root-linked-checker",
+      "observed": "root checker admitted linked tooling directory before ordinary directory guard",
+      "sha256": "8be83e11b5eb003a31f94c3f2ac9fe4f0eeb91fce6d968028ac9fb86a3e777a4",
+      "sizeBytes": 825
+    },
+    {
+      "exitCode": 1,
+      "id": "initial-fresh-installed-inventory",
+      "observed": "installed-file-inventory: actual pinned Bun installer creates .bun-tag; corrected inventory explicitly separates tag from tarball",
+      "sha256": "8c9795a240307bdb4227255e500f9987b15136eaed04e6833108ded7a83460b0",
+      "sizeBytes": 577,
+      "sourceRevision": "c2fbd60245c5202c05af6ad8b36f3e0a0ae672b6"
+    }
+  ]
+}
