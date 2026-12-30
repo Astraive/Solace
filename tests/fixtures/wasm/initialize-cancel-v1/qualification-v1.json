@@ -1,0 +1,434 @@
+{
+  "schema": "solace.wasm013-scoped-initialize-cancel-qualification.v1",
+  "issue": "WASM-013 #258",
+  "scope": "Actual ordinary known-only ABI5, deterministic host-owned cancellation before and after real handle, stale publication refusal, repeated fresh opens and exact cleanup. No new product API, route/framework policy, memory/performance, broad platform or release claim.",
+  "attribution": "Fresh actual ordinary accepted product source; consumer test procedure measured separately at exact source with unchanged product/producer/locks. This later documentation/evidence slice was not the executed consumer tree.",
+  "actualProducer": {
+    "sourceRevision": "8f7d2e4d2576cacc38de720390a21dd9d9128021",
+    "sourceTree": "23b497594f8f5d928020c786f2b303b0f389144e",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "bunLockSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "scope": "wasm007-explicit-exchange-v1",
+    "buildPairId": "c5b3f3953a45c2ce7fe8911ecffcdf8c207c9d60b3580c4bf53eeba94ef326fb",
+    "manifestSha256": "9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651",
+    "approvedRecordSha256": "cabe00b096924fc7b33ad3da1b62ac3e2e1d90bf861143bbb637c8c003f1a8db",
+    "producerReceipt": {
+      "bytes": 8891,
+      "sha256": "a63d7809f1a8e75b4562afb3de1908df9546aeb09313980b2c16c1be78c984c7"
+    },
+    "producerArtifactRows": [
+      {
+        "kind": "wasm-module",
+        "path": "dist/generated/solace_wasm_bg.wasm",
+        "sha256": "4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697",
+        "sizeBytes": 682768
+      },
+      {
+        "kind": "generated-glue",
+        "path": "dist/generated/solace_wasm.js",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+        "sizeBytes": 42955
+      },
+      {
+        "kind": "generated-js-types",
+        "path": "dist/generated/solace_wasm.d.ts",
+        "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+        "sizeBytes": 12383
+      },
+      {
+        "kind": "generated-wasm-types",
+        "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+        "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+        "sizeBytes": 7316
+      },
+      {
+        "kind": "js-wrapper",
+        "path": "dist/solace-bootstrap.mjs",
+        "sha256": "7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba",
+        "sizeBytes": 75742
+      },
+      {
+        "kind": "js-wrapper-types",
+        "path": "dist/solace-bootstrap.d.mts",
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+        "sizeBytes": 11058
+      },
+      {
+        "kind": "artifact-manifest",
+        "path": "dist/artifact-manifest.json",
+        "sha256": "9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651",
+        "sizeBytes": 5110
+      },
+      {
+        "kind": "raw-rust-wasm",
+        "path": "producer/raw-solace-wasm.wasm",
+        "sha256": "edf63886a3c09d780f02580959e81dae188f0f1f716a064e3b41324c392d920e",
+        "sizeBytes": 734607
+      }
+    ]
+  },
+  "actualProducerDetails": {
+    "status": "Pass",
+    "browserRuntimeStatus": "Not run",
+    "buildTools": {
+      "bun": "1.5.0",
+      "cargo": "1.101.0",
+      "rustc": "1.101.0",
+      "wasmBindgenCli": "0.2.131"
+    },
+    "lockedArchives": [
+      {
+        "name": "block-buffer",
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+        "sizeBytes": 16321,
+        "version": "0.12.3"
+      },
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "cpufeatures",
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+        "sizeBytes": 26299,
+        "version": "0.3.2"
+      },
+      {
+        "name": "crypto-common",
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+        "sizeBytes": 15449,
+        "version": "0.2.2"
+      },
+      {
+        "name": "digest",
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+        "sizeBytes": 28955,
+        "version": "0.11.3"
+      },
+      {
+        "name": "hybrid-array",
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+        "sizeBytes": 37092,
+        "version": "0.4.16"
+      },
+      {
+        "name": "libc",
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "sizeBytes": 866801,
+        "version": "0.2.192"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "sha2",
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+        "sizeBytes": 33999,
+        "version": "0.11.3"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "typenum",
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "sizeBytes": 105479,
+        "version": "1.20.1"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ],
+    "targetStdFileCount": 54,
+    "targetTriple": "wasm32-unknown-unknown",
+    "independentByteCheck": {
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "sha256": "4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697",
+          "sizeBytes": 682768
+        },
+        {
+          "kind": "generated-glue",
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+          "sizeBytes": 42955
+        },
+        {
+          "kind": "generated-js-types",
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+          "sizeBytes": 12383
+        },
+        {
+          "kind": "generated-wasm-types",
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+          "sizeBytes": 7316
+        },
+        {
+          "kind": "js-wrapper",
+          "sha256": "7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba",
+          "sizeBytes": 75742
+        },
+        {
+          "kind": "js-wrapper-types",
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+          "sizeBytes": 11058
+        }
+      ],
+      "browserRuntimeStatus": "Not run",
+      "buildPairId": "c5b3f3953a45c2ce7fe8911ecffcdf8c207c9d60b3580c4bf53eeba94ef326fb",
+      "manifestSha256": "9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651",
+      "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+      "sourceRevision": "8f7d2e4d2576cacc38de720390a21dd9d9128021",
+      "status": "Pass"
+    },
+    "steps": [
+      {
+        "log": "cargo-build.log",
+        "exitCode": 0,
+        "logSha256": "e9fa15f890712f9c74250eeb1c4aac4b35d02db8053f091ae11c850d838b5d48"
+      },
+      {
+        "log": "wasm-bindgen.log",
+        "exitCode": 0,
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "actualConsumerSource": {
+    "sourceRevision": "29e3b93a13b57603bfc14fc21c3cae123457bdd9",
+    "sourceTree": "d0af81be2df5623cd2c6de4e6657d634ef7d4697",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "bunLockSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+  },
+  "fixtureManifestSha256": "cb44a3ea6f6e8cc653bd7abecddbdb0dcd406dc1aa43146e139f82716ab38bd7",
+  "inputPins": {
+    "A": {
+      "bytes": 399,
+      "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+    },
+    "B": {
+      "bytes": 399,
+      "sha256": "28052c155a315d62801ccbaab54c91933fa754580c72d5573c0bfd01795f1639"
+    },
+    "C": {
+      "bytes": 399,
+      "sha256": "dc3297dfb01256481110c1d8ec5882424613f76c7c04df5b57ef64c41c1131c4"
+    }
+  },
+  "observedScopedResourceTotals": {
+    "actualReadyBindings": 7,
+    "actualOpenedHandles": 6,
+    "actualCloseAcks": 6,
+    "actualTeardownAcks": 7
+  },
+  "actualFinal": {
+    "receipt": {
+      "bytes": 43555,
+      "sha256": "8b07058844d453c16dec2fc23a2b0c3b014fcc6a6a8fc6925badc85852a2f696"
+    },
+    "rawUtf8": "{\n  \"schema\": \"solace.wasm013-initialize-cancel-receipt.v1\",\n  \"actualStatus\": \"Pass\",\n  \"productStatus\": \"Pass scoped actual ordinary binding cancellation and cleanup, with explicit test caller ownership\",\n  \"scope\": \"Real ordinary known-only ABI5 binding lifecycle; test-only caller publication/cancellation owner, not a new product API\",\n  \"browserExecuted\": true,\n  \"observations\": [\n    {\n      \"case\": \"cancel-before-handle\",\n      \"allRequestsLocal\": true,\n      \"requestCounts\": {\n        \"/\": 1,\n        \"/fixture.mjs\": 1,\n        \"/dist/solace-bootstrap.mjs\": 1,\n        \"/control/arrived\": 1,\n        \"/attempt/1/dist/artifact-manifest.json\": 1,\n        \"/attempt/1/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/1/dist/generated/solace_wasm.js\": 1,\n        \"/attempt/2/dist/artifact-manifest.json\": 1,\n        \"/attempt/2/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/2/dist/generated/solace_wasm.js\": 1,\n        \"/control/release\": 1\n      },\n      \"actualHttp\": [\n        {\n          \"path\": \"/\",\n          \"status\": 200,\n          \"mime\": \"text/html\",\n          \"bytes\": 141,\n          \"sha256\": \"d7b2574508a2c7bbb118fa4fd686b4b933c8ff895382f3e42e7cc50fbda1088f\"\n        },\n        {\n          \"path\": \"/fixture.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 13940,\n          \"sha256\": \"0a23005adc61b8a4cd78b4da44f6729d96b4f1fc8a4591e41fe43c534bede40b\"\n        },\n        {\n          \"path\": \"/dist/solace-bootstrap.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 75742,\n          \"sha256\": \"7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        },\n        {\n          \"path\": \"/control/arrived\",\n          \"status\": 200,\n          \"mime\": \"text/plain\",\n          \"bytes\": 7,\n          \"sha256\": \"4d1109bf78a883b5eef820ad1e0bd66615f508105368d6c6b1ce415ca4c1333e\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        },\n        {\n          \"path\": \"/control/release\",\n          \"status\": 200,\n          \"mime\": \"text/plain\",\n          \"bytes\": 8,\n          \"sha256\": \"d29eae1372c396247daf62745d10c3513eb46f9f232b4527e0f5298e5dca5cd0\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        }\n      ],\n      \"actualHttpGateEvents\": [\n        {\n          \"sequence\": 1,\n          \"event\": \"actual-wasm-request-blocked\"\n        },\n        {\n          \"sequence\": 2,\n          \"event\": \"arrival-observed\"\n        },\n        {\n          \"sequence\": 3,\n          \"event\": \"host-release-command\"\n        },\n        {\n          \"sequence\": 4,\n          \"event\": \"actual-wasm-response-released\"\n        }\n      ],\n      \"console\": [],\n      \"pageErrorCount\": 0,\n      \"actual\": {\n        \"canceledOpenCount\": 0,\n        \"currentTextAfterLateCompletion\": \"new\",\n        \"freshBefore\": {\n          \"metadata\": {\n            \"documentId\": \"doc-w\",\n            \"initialRevision\": true,\n            \"rootCount\": 1\n          },\n          \"root\": \"P1\",\n          \"blockType\": \"paragraph\",\n          \"text\": \"new\",\n          \"context\": {\n            \"stamp\": \"1\",\n            \"documentId\": \"doc-w\",\n            \"schemaId\": \"solace.review-core\",\n            \"schemaVersion\": 1,\n            \"validationProfile\": \"core-validation-v1\",\n            \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n            \"baseRevision\": \"0\",\n            \"revision\": \"0\"\n          }\n        },\n        \"freshAfter\": {\n          \"metadata\": {\n            \"documentId\": \"doc-w\",\n            \"initialRevision\": true,\n            \"rootCount\": 1\n          },\n          \"root\": \"P1\",\n          \"blockType\": \"paragraph\",\n          \"text\": \"new\",\n          \"context\": {\n            \"stamp\": \"1\",\n            \"documentId\": \"doc-w\",\n            \"schemaId\": \"solace.review-core\",\n            \"schemaVersion\": 1,\n            \"validationProfile\": \"core-validation-v1\",\n            \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n            \"baseRevision\": \"0\",\n            \"revision\": \"0\"\n          }\n        },\n        \"sameCurrentHandleAndLineage\": true,\n        \"oldCompletion\": \"canceled\",\n        \"oldPublished\": false,\n        \"events\": [\n          {\n            \"sequence\": 1,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 2,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 3,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 4,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 5,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 6,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"new\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 7,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 8,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"published\"\n          },\n          {\n            \"sequence\": 9,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 10,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 11,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"native-live-without-open\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 12,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"late-ready\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 13,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          },\n          {\n            \"sequence\": 14,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"late-completion-ignored\",\n            \"stage\": \"before-open\"\n          },\n          {\n            \"sequence\": 15,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 16,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 17,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 18,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 19,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 20,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 21,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          }\n        ],\n        \"actualReadyBindings\": 2,\n        \"actualOpenedHandles\": 1,\n        \"actualCloseAcks\": 1,\n        \"actualTeardownAcks\": 2,\n        \"currentSlotEmpty\": true\n      }\n    },\n    {\n      \"case\": \"cancel-after-handle\",\n      \"allRequestsLocal\": true,\n      \"requestCounts\": {\n        \"/\": 1,\n        \"/fixture.mjs\": 1,\n        \"/dist/solace-bootstrap.mjs\": 1,\n        \"/attempt/1/dist/artifact-manifest.json\": 1,\n        \"/attempt/1/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/1/dist/generated/solace_wasm.js\": 1,\n        \"/attempt/2/dist/artifact-manifest.json\": 1,\n        \"/attempt/2/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/2/dist/generated/solace_wasm.js\": 1\n      },\n      \"actualHttp\": [\n        {\n          \"path\": \"/\",\n          \"status\": 200,\n          \"mime\": \"text/html\",\n          \"bytes\": 141,\n          \"sha256\": \"d7b2574508a2c7bbb118fa4fd686b4b933c8ff895382f3e42e7cc50fbda1088f\"\n        },\n        {\n          \"path\": \"/fixture.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 13940,\n          \"sha256\": \"0a23005adc61b8a4cd78b4da44f6729d96b4f1fc8a4591e41fe43c534bede40b\"\n        },\n        {\n          \"path\": \"/dist/solace-bootstrap.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 75742,\n          \"sha256\": \"7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        }\n      ],\n      \"actualHttpGateEvents\": [],\n      \"console\": [],\n      \"pageErrorCount\": 0,\n      \"actual\": {\n        \"canceledOpenCount\": 1,\n        \"canceledNativeLiveAfterClose\": 0,\n        \"currentTextAfterLateCompletion\": \"new\",\n        \"canceledEmittedRead\": {\n          \"metadata\": {\n            \"documentId\": \"doc-w\",\n            \"initialRevision\": true,\n            \"rootCount\": 1\n          },\n          \"root\": \"P1\",\n          \"blockType\": \"paragraph\",\n          \"text\": \"sun\",\n          \"context\": {\n            \"stamp\": \"1\",\n            \"documentId\": \"doc-w\",\n            \"schemaId\": \"solace.review-core\",\n            \"schemaVersion\": 1,\n            \"validationProfile\": \"core-validation-v1\",\n            \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n            \"baseRevision\": \"0\",\n            \"revision\": \"0\"\n          }\n        },\n        \"freshBefore\": {\n          \"metadata\": {\n            \"documentId\": \"doc-w\",\n            \"initialRevision\": true,\n            \"rootCount\": 1\n          },\n          \"root\": \"P1\",\n          \"blockType\": \"paragraph\",\n          \"text\": \"new\",\n          \"context\": {\n            \"stamp\": \"1\",\n            \"documentId\": \"doc-w\",\n            \"schemaId\": \"solace.review-core\",\n            \"schemaVersion\": 1,\n            \"validationProfile\": \"core-validation-v1\",\n            \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n            \"baseRevision\": \"0\",\n            \"revision\": \"0\"\n          }\n        },\n        \"freshAfter\": {\n          \"metadata\": {\n            \"documentId\": \"doc-w\",\n            \"initialRevision\": true,\n            \"rootCount\": 1\n          },\n          \"root\": \"P1\",\n          \"blockType\": \"paragraph\",\n          \"text\": \"new\",\n          \"context\": {\n            \"stamp\": \"1\",\n            \"documentId\": \"doc-w\",\n            \"schemaId\": \"solace.review-core\",\n            \"schemaVersion\": 1,\n            \"validationProfile\": \"core-validation-v1\",\n            \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n            \"baseRevision\": \"0\",\n            \"revision\": \"0\"\n          }\n        },\n        \"retired\": {\n          \"kind\": \"refused\",\n          \"diagnostic\": {\n            \"code\": \"invalid-handle\",\n            \"class\": \"invalid-target\",\n            \"reason\": \"invalid-handle\",\n            \"profile\": \"wasm-bridge-v1\"\n          }\n        },\n        \"foreign\": {\n          \"kind\": \"refused\",\n          \"diagnostic\": {\n            \"code\": \"invalid-handle\",\n            \"class\": \"invalid-target\",\n            \"reason\": \"invalid-handle\",\n            \"profile\": \"wasm-bridge-v1\"\n          }\n        },\n        \"sameCurrentHandleAndLineage\": true,\n        \"distinctOwnerAuthority\": true,\n        \"oldCompletion\": \"canceled\",\n        \"oldPublished\": false,\n        \"events\": [\n          {\n            \"sequence\": 1,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 2,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 3,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 4,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"sun\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 5,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 6,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 7,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 8,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 9,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 10,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 11,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 12,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          },\n          {\n            \"sequence\": 13,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 14,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 15,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 16,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"new\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 17,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 18,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"published\"\n          },\n          {\n            \"sequence\": 19,\n            \"attempt\": 1,\n            \"input\": \"B\",\n            \"event\": \"late-completion-ignored\",\n            \"stage\": \"after-open\"\n          },\n          {\n            \"sequence\": 20,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 21,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 22,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 23,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 24,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 25,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 26,\n            \"attempt\": 2,\n            \"input\": \"C\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          }\n        ],\n        \"actualReadyBindings\": 2,\n        \"actualOpenedHandles\": 2,\n        \"actualCloseAcks\": 2,\n        \"actualTeardownAcks\": 2,\n        \"currentSlotEmpty\": true\n      }\n    },\n    {\n      \"case\": \"fresh-repeat\",\n      \"allRequestsLocal\": true,\n      \"requestCounts\": {\n        \"/\": 1,\n        \"/fixture.mjs\": 1,\n        \"/dist/solace-bootstrap.mjs\": 1,\n        \"/attempt/1/dist/artifact-manifest.json\": 1,\n        \"/attempt/1/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/1/dist/generated/solace_wasm.js\": 1,\n        \"/attempt/2/dist/artifact-manifest.json\": 1,\n        \"/attempt/2/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/2/dist/generated/solace_wasm.js\": 1,\n        \"/attempt/3/dist/artifact-manifest.json\": 1,\n        \"/attempt/3/dist/generated/solace_wasm_bg.wasm\": 1,\n        \"/attempt/3/dist/generated/solace_wasm.js\": 1\n      },\n      \"actualHttp\": [\n        {\n          \"path\": \"/\",\n          \"status\": 200,\n          \"mime\": \"text/html\",\n          \"bytes\": 141,\n          \"sha256\": \"d7b2574508a2c7bbb118fa4fd686b4b933c8ff895382f3e42e7cc50fbda1088f\"\n        },\n        {\n          \"path\": \"/fixture.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 13940,\n          \"sha256\": \"0a23005adc61b8a4cd78b4da44f6729d96b4f1fc8a4591e41fe43c534bede40b\"\n        },\n        {\n          \"path\": \"/dist/solace-bootstrap.mjs\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 75742,\n          \"sha256\": \"7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/1/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/2/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        },\n        {\n          \"path\": \"/attempt/3/dist/artifact-manifest.json\",\n          \"status\": 200,\n          \"mime\": \"application/json\",\n          \"bytes\": 5110,\n          \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\"\n        },\n        {\n          \"path\": \"/attempt/3/dist/generated/solace_wasm_bg.wasm\",\n          \"status\": 200,\n          \"mime\": \"application/wasm\",\n          \"bytes\": 682768,\n          \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\"\n        },\n        {\n          \"path\": \"/attempt/3/dist/generated/solace_wasm.js\",\n          \"status\": 200,\n          \"mime\": \"text/javascript\",\n          \"bytes\": 42955,\n          \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\"\n        }\n      ],\n      \"actualHttpGateEvents\": [],\n      \"console\": [],\n      \"pageErrorCount\": 0,\n      \"actual\": {\n        \"closedAttempts\": 3,\n        \"reads\": [\n          {\n            \"metadata\": {\n              \"documentId\": \"doc-w\",\n              \"initialRevision\": true,\n              \"rootCount\": 1\n            },\n            \"root\": \"P1\",\n            \"blockType\": \"paragraph\",\n            \"text\": \"ink\",\n            \"context\": {\n              \"stamp\": \"1\",\n              \"documentId\": \"doc-w\",\n              \"schemaId\": \"solace.review-core\",\n              \"schemaVersion\": 1,\n              \"validationProfile\": \"core-validation-v1\",\n              \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n              \"baseRevision\": \"0\",\n              \"revision\": \"0\"\n            }\n          },\n          {\n            \"metadata\": {\n              \"documentId\": \"doc-w\",\n              \"initialRevision\": true,\n              \"rootCount\": 1\n            },\n            \"root\": \"P1\",\n            \"blockType\": \"paragraph\",\n            \"text\": \"sun\",\n            \"context\": {\n              \"stamp\": \"1\",\n              \"documentId\": \"doc-w\",\n              \"schemaId\": \"solace.review-core\",\n              \"schemaVersion\": 1,\n              \"validationProfile\": \"core-validation-v1\",\n              \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n              \"baseRevision\": \"0\",\n              \"revision\": \"0\"\n            }\n          },\n          {\n            \"metadata\": {\n              \"documentId\": \"doc-w\",\n              \"initialRevision\": true,\n              \"rootCount\": 1\n            },\n            \"root\": \"P1\",\n            \"blockType\": \"paragraph\",\n            \"text\": \"new\",\n            \"context\": {\n              \"stamp\": \"1\",\n              \"documentId\": \"doc-w\",\n              \"schemaId\": \"solace.review-core\",\n              \"schemaVersion\": 1,\n              \"validationProfile\": \"core-validation-v1\",\n              \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n              \"baseRevision\": \"0\",\n              \"revision\": \"0\"\n            }\n          }\n        ],\n        \"distinctHandlesAndLineages\": true,\n        \"events\": [\n          {\n            \"sequence\": 1,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 2,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 3,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 4,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"ink\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 5,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 6,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"published\"\n          },\n          {\n            \"sequence\": 7,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 8,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 9,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 10,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 11,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 12,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 13,\n            \"attempt\": 1,\n            \"input\": \"A\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          },\n          {\n            \"sequence\": 14,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 15,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 16,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 17,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"sun\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 18,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 19,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"published\"\n          },\n          {\n            \"sequence\": 20,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 21,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 22,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 23,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 24,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 25,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 26,\n            \"attempt\": 2,\n            \"input\": \"B\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          },\n          {\n            \"sequence\": 27,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"initialize-start\"\n          },\n          {\n            \"sequence\": 28,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"ready\",\n            \"actualKind\": \"ready\"\n          },\n          {\n            \"sequence\": 29,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-ready\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 30,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"handle-emitted\",\n            \"actualKind\": \"opened\",\n            \"read\": {\n              \"metadata\": {\n                \"documentId\": \"doc-w\",\n                \"initialRevision\": true,\n                \"rootCount\": 1\n              },\n              \"root\": \"P1\",\n              \"blockType\": \"paragraph\",\n              \"text\": \"new\",\n              \"context\": {\n                \"stamp\": \"1\",\n                \"documentId\": \"doc-w\",\n                \"schemaId\": \"solace.review-core\",\n                \"schemaVersion\": 1,\n                \"validationProfile\": \"core-validation-v1\",\n                \"segmentationProfile\": \"uax29-17.0.0-default-egc\",\n                \"baseRevision\": \"0\",\n                \"revision\": \"0\"\n              }\n            }\n          },\n          {\n            \"sequence\": 31,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-open\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 32,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"published\"\n          },\n          {\n            \"sequence\": 33,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"canceled\"\n          },\n          {\n            \"sequence\": 34,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"before-close\",\n            \"actualNativeLive\": 1\n          },\n          {\n            \"sequence\": 35,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"close-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 36,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"native-live-after-close\",\n            \"actualNativeLive\": 0\n          },\n          {\n            \"sequence\": 37,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"retired-before-teardown\",\n            \"result\": {\n              \"kind\": \"refused\",\n              \"diagnostic\": {\n                \"code\": \"invalid-handle\",\n                \"class\": \"invalid-target\",\n                \"reason\": \"invalid-handle\",\n                \"profile\": \"wasm-bridge-v1\"\n              }\n            }\n          },\n          {\n            \"sequence\": 38,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"teardown-ack\",\n            \"cause\": \"cancel\",\n            \"result\": {\n              \"kind\": \"closed\"\n            }\n          },\n          {\n            \"sequence\": 39,\n            \"attempt\": 3,\n            \"input\": \"C\",\n            \"event\": \"closed-facade-count\",\n            \"value\": 0\n          }\n        ],\n        \"actualReadyBindings\": 3,\n        \"actualOpenedHandles\": 3,\n        \"actualCloseAcks\": 3,\n        \"actualTeardownAcks\": 3,\n        \"currentSlotEmpty\": true\n      }\n    }\n  ],\n  \"producer\": {\n    \"sourceRevision\": \"8f7d2e4d2576cacc38de720390a21dd9d9128021\",\n    \"sourceTree\": \"23b497594f8f5d928020c786f2b303b0f389144e\",\n    \"cargoLockSha256\": \"c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6\",\n    \"bunLockSha256\": \"5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da\",\n    \"rustToolchainConfigSha256\": \"b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15\",\n    \"scope\": \"wasm007-explicit-exchange-v1\",\n    \"buildPairId\": \"c5b3f3953a45c2ce7fe8911ecffcdf8c207c9d60b3580c4bf53eeba94ef326fb\",\n    \"manifestSha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\",\n    \"approvedRecordSha256\": \"cabe00b096924fc7b33ad3da1b62ac3e2e1d90bf861143bbb637c8c003f1a8db\",\n    \"producerReceipt\": {\n      \"bytes\": 8891,\n      \"sha256\": \"a63d7809f1a8e75b4562afb3de1908df9546aeb09313980b2c16c1be78c984c7\"\n    },\n    \"producerArtifactRows\": [\n      {\n        \"kind\": \"wasm-module\",\n        \"path\": \"dist/generated/solace_wasm_bg.wasm\",\n        \"sha256\": \"4fa331ecb8c72badee1222525ff6a96ea7a55e0bf8897355853d06c78d58d697\",\n        \"sizeBytes\": 682768\n      },\n      {\n        \"kind\": \"generated-glue\",\n        \"path\": \"dist/generated/solace_wasm.js\",\n        \"sha256\": \"5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84\",\n        \"sizeBytes\": 42955\n      },\n      {\n        \"kind\": \"generated-js-types\",\n        \"path\": \"dist/generated/solace_wasm.d.ts\",\n        \"sha256\": \"ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9\",\n        \"sizeBytes\": 12383\n      },\n      {\n        \"kind\": \"generated-wasm-types\",\n        \"path\": \"dist/generated/solace_wasm_bg.wasm.d.ts\",\n        \"sha256\": \"d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6\",\n        \"sizeBytes\": 7316\n      },\n      {\n        \"kind\": \"js-wrapper\",\n        \"path\": \"dist/solace-bootstrap.mjs\",\n        \"sha256\": \"7a950edb8c41f7ae38edfaaa321638115dcaa177e0080f98de49c7918c04a5ba\",\n        \"sizeBytes\": 75742\n      },\n      {\n        \"kind\": \"js-wrapper-types\",\n        \"path\": \"dist/solace-bootstrap.d.mts\",\n        \"sha256\": \"2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2\",\n        \"sizeBytes\": 11058\n      },\n      {\n        \"kind\": \"artifact-manifest\",\n        \"path\": \"dist/artifact-manifest.json\",\n        \"sha256\": \"9dfff3f6007075a542b67dd4160ffbddd3b0ed02e3713506217d5daa079fe651\",\n        \"sizeBytes\": 5110\n      },\n      {\n        \"kind\": \"raw-rust-wasm\",\n        \"path\": \"producer/raw-solace-wasm.wasm\",\n        \"sha256\": \"edf63886a3c09d780f02580959e81dae188f0f1f716a064e3b41324c392d920e\",\n        \"sizeBytes\": 734607\n      }\n    ]\n  },\n  \"consumerSource\": {\n    \"sourceRevision\": \"29e3b93a13b57603bfc14fc21c3cae123457bdd9\",\n    \"sourceTree\": \"d0af81be2df5623cd2c6de4e6657d634ef7d4697\",\n    \"cargoLockSha256\": \"c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6\",\n    \"bunLockSha256\": \"5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da\",\n    \"rustToolchainConfigSha256\": \"b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15\"\n  },\n  \"fixtureId\": \"wasm013-initialize-cancel-original-handles\",\n  \"fixtureRevision\": 1,\n  \"fixtureManifestSha256\": \"cb44a3ea6f6e8cc653bd7abecddbdb0dcd406dc1aa43146e139f82716ab38bd7\",\n  \"inputPins\": {\n    \"A\": {\n      \"bytes\": 399,\n      \"sha256\": \"22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937\"\n    },\n    \"B\": {\n      \"bytes\": 399,\n      \"sha256\": \"28052c155a315d62801ccbaab54c91933fa754580c72d5573c0bfd01795f1639\"\n    },\n    \"C\": {\n      \"bytes\": 399,\n      \"sha256\": \"dc3297dfb01256481110c1d8ec5882424613f76c7c04df5b57ef64c41c1131c4\"\n    }\n  },\n  \"procedurePins\": [\n    {\n      \"path\": \"tests/browser/wasm/initialize-cancel-fixture.mjs\",\n      \"bytes\": 13940,\n      \"sha256\": \"0a23005adc61b8a4cd78b4da44f6729d96b4f1fc8a4591e41fe43c534bede40b\"\n    },\n    {\n      \"path\": \"tests/browser/wasm/run-initialize-cancel-browser.py\",\n      \"bytes\": 18127,\n      \"sha256\": \"d2e0f79f6841c1b1ff9d5c67c179a8f45b6c4740121352242705bcf1433a7e5e\"\n    },\n    {\n      \"path\": \"tests/browser/wasm/initialize-cancel.test.ts\",\n      \"bytes\": 1999,\n      \"sha256\": \"13b92960c2873703e7fc7cc8a4372aaeec946e6efd41a97c4c32559d270b47fd\"\n    },\n    {\n      \"path\": \"tests/browser/wasm/packaged-consumer-support.py\",\n      \"bytes\": 12190,\n      \"sha256\": \"ae86d7d9e99c7db0c03e98df1916a4e2afde138816446643b21b6ca4f2635482\"\n    },\n    {\n      \"path\": \"tests/fixtures/wasm/initialize-cancel-v1/fixture-v1.json\",\n      \"bytes\": 9050,\n      \"sha256\": \"cb44a3ea6f6e8cc653bd7abecddbdb0dcd406dc1aa43146e139f82716ab38bd7\"\n    }\n  ],\n  \"browserSha256\": \"fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11\",\n  \"playwrightVersion\": \"1.62.0\",\n  \"browserVersion\": \"156.0.8078.159\",\n  \"sandboxActualArgsVerified\": true,\n  \"identityUnchanged\": true\n}\n"
+  },
+  "actualPreRuntimeRefusals": [
+    {
+      "contrast": "Older accepted e43d product pair with named current producer source: artifact-source-identity; zero browser work.",
+      "actual": {
+        "receipt": {
+          "bytes": 379,
+          "sha256": "eb1b943fc241135ec74725b5079782b33cfee08c2bb6ee903ca0f470569966a5"
+        },
+        "rawUtf8": "{\n  \"schema\": \"solace.wasm013-initialize-cancel-receipt.v1\",\n  \"actualStatus\": \"Not run\",\n  \"productStatus\": \"Not run\",\n  \"scope\": \"Real ordinary known-only ABI5 binding lifecycle; test-only caller publication/cancellation owner, not a new product API\",\n  \"browserExecuted\": false,\n  \"observations\": [],\n  \"failureClass\": \"Refusal\",\n  \"failureCode\": \"artifact-source-identity\"\n}\n"
+      }
+    },
+    {
+      "contrast": "Optimized Python would remove verifier assertions: optimized-python-refused; zero browser work.",
+      "actual": {
+        "receipt": {
+          "bytes": 350,
+          "sha256": "6555e1d30d9e1ba57d5c27f0371f5609d12a7eb931b4cd6a24e4918bb90129e2"
+        },
+        "rawUtf8": "{\n  \"schema\": \"solace.wasm013-initialize-cancel-receipt.v1\",\n  \"actualStatus\": \"Not run\",\n  \"productStatus\": \"Not run\",\n  \"scope\": \"Real ordinary known-only ABI5 binding lifecycle; test-only caller publication/cancellation owner, not a new product API\",\n  \"browserExecuted\": false,\n  \"observations\": [],\n  \"failureCode\": \"optimized-python-refused\"\n}\n"
+      }
+    }
+  ],
+  "verification": [
+    {
+      "log": "actual-attempt1.log",
+      "status": "Pass",
+      "scope": "Actual scoped real browser Bun integration, 1/1 and 13 assertions, three actual cancellation/reopen cases.",
+      "pin": {
+        "bytes": 245,
+        "sha256": "2c03f15b5102ba1adbb1dc3c09f5c5fa8586c2b242f9fe5ec9e8c98178e35a1b"
+      }
+    },
+    {
+      "log": "red.log",
+      "status": "Fail",
+      "scope": "Test-first missing runner, actual exit2; no browser.",
+      "pin": {
+        "bytes": 958,
+        "sha256": "8cb9a29b63e1ecc7f1d0d583462e0985b211bd7100334e9cab63e730aa467869"
+      }
+    },
+    {
+      "log": "dev-frozen.log",
+      "status": "Pass",
+      "scope": "Pinned separate offline frozen development install; root lock unchanged.",
+      "pin": {
+        "bytes": 83,
+        "sha256": "45910ddd712973831069474cc1f0a0c88a1c3cace1d3dced8d91170a2e8af416"
+      }
+    },
+    {
+      "log": "strict.log",
+      "status": "Pass",
+      "scope": "Pinned Bun strict check of scoped integration source, one file, no runtime.",
+      "pin": {
+        "bytes": 39,
+        "sha256": "97ffa30659eef44872e931ac1064736756bdc7247b9df4035c8916127a49a26a"
+      }
+    },
+    {
+      "log": "graph.log",
+      "status": "Pass",
+      "scope": "Current SDK headless workspace boundary and exact new root Bun lock.",
+      "pin": {
+        "bytes": 201,
+        "sha256": "c73de5b11539239f1c09596f9b06107054f71fd1f86b9ca31ec0b551651f1b36"
+      }
+    },
+    {
+      "log": "declared-graph.log",
+      "status": "Pass",
+      "scope": "Complete actual current declared graph, three internal edges, no violations. Initial ambient Cargo metadata invocation failed unavailable; corrected invocation-local exact pinned native Cargo/Rust and offline cache.",
+      "pin": {
+        "bytes": 2586,
+        "sha256": "f28e4517d3de684c43da916b9f02cb20045679eb601792183069c16836001329"
+      }
+    },
+    {
+      "log": "repository.log",
+      "status": "Pass",
+      "scope": "Current structural repository check.",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "log": "test-bootstrap-verifier.log",
+      "status": "Pass",
+      "scope": "Existing static bootstrap shape and 31 negative classification controls.",
+      "pin": {
+        "bytes": 134,
+        "sha256": "5d4831bb8d28614f6c2f35e324c4d28c7285a63abf721467c9fcfc1b714d6f6b"
+      }
+    },
+    {
+      "log": "test-handles-verifier.log",
+      "status": "Pass",
+      "scope": "Existing five explicit profile shapes and 21 static negative controls.",
+      "pin": {
+        "bytes": 117,
+        "sha256": "4d3cd012ec6143f98d0eb7ea28c3c87199d1134c47900cffa516ee70fe0e8936"
+      }
+    },
+    {
+      "log": "test-parity-fixture-artifacts.log",
+      "status": "Pass",
+      "scope": "Four existing static sealed fixture artifact controls.",
+      "pin": {
+        "bytes": 102,
+        "sha256": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1"
+      }
+    },
+    {
+      "log": "test-boundary-cost-artifacts.log",
+      "status": "Pass",
+      "scope": "Three existing static boundary-cost artifact controls.",
+      "pin": {
+        "bytes": 101,
+        "sha256": "2c37d50a88147ca2ebd5197d74ee37d462dab650d793512e849814c28d5a38f0"
+      }
+    },
+    {
+      "log": "test-packaged-consumer.log",
+      "status": "Pass",
+      "scope": "Five existing scoped package-verification controls.",
+      "pin": {
+        "bytes": 103,
+        "sha256": "38bf320bde0206302c1e57a1b42621b895232f0c74ebfec8c7b81ec6681fa5a0"
+      }
+    },
+    {
+      "log": "producer-command.log",
+      "status": "Pass",
+      "scope": "Actual fresh ordinary ABI5 producer; browser runtime separately measured.",
+      "pin": {
+        "bytes": 152,
+        "sha256": "dc14fa9fe0a939450006c14afcbb7b573a110328ab41ee7d7e55fad4c6deabf9"
+      }
+    }
+  ],
+  "retention": "Exact actual browser and both pre-runtime receipt UTF-8 bytes retained with size/SHA; producer artifact roles, approval and receipt/log hashes and non-private projected step facts retained. Local actual emitted binaries and machine-local invocation paths are not distributed. A changed selected source/target or procedure requires reviewed new evidence, not reattribution."
+}
