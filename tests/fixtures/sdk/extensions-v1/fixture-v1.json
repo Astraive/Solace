@@ -1,0 +1,216 @@
+{
+  "abiRevision": 5,
+  "acceptedSource": {
+    "revision": "662c464b857d91cf712d838ab7ee4f79d23a8b51",
+    "tree": "71c485b0f523b9e2c6508f2823887a3c961a1aa7"
+  },
+  "artifactScope": "wasm007-explicit-exchange-v1",
+  "descriptorSource": {
+    "bytes": 3181,
+    "path": "tests/fixtures/sdk/extensions-v1/descriptors-v1.json",
+    "sha256": "833aea7c357e5d1b9ac77f023e413ad131625f47a12af5e642c62baa2b214cb2"
+  },
+  "expected": {
+    "final": {
+      "canonicalAfterStale": "expected",
+      "detached": 1,
+      "factoryOpens": 1,
+      "invokes": 1,
+      "nativeLive": 0,
+      "presentations": 0,
+      "proposals": 1,
+      "releases": 1,
+      "sdkNotificationCount": 0
+    },
+    "foreignPresentation": {
+      "kind": "extension-refused",
+      "reason": "presentation-owner-mismatch"
+    },
+    "positive": {
+      "affectedIds": [
+        "G3",
+        "G1",
+        "P3"
+      ],
+      "baseRevision": "0",
+      "baselineA": {
+        "bytes": 248,
+        "sha256": "d6938dfe2e2b14d52f243443bc00a6a18ca70c06a1a489efc4e781ea6f0b3e74"
+      },
+      "baselineB": {
+        "bytes": 301,
+        "sha256": "96ab46c0b75c1046dc10db79d50e8c2f33687b8190146a22558250148ab0cce0"
+      },
+      "bindingInvocations": 1,
+      "canonicalAfter": "expected",
+      "caret": {
+        "adjusted": false,
+        "affinity": "after",
+        "blockId": "P1",
+        "graphemeOrdinal": 5,
+        "lastMechanicalByte": 5,
+        "utf16CodeUnit": 5,
+        "utf8Byte": 5
+      },
+      "command": "command",
+      "commandId": "fixture.structure.insert",
+      "compact": "compact",
+      "proposalCalls": 1,
+      "revision": "1",
+      "rootListChanged": false,
+      "stamp": "1"
+    },
+    "registrationRefusals": {
+      "duplicate": "duplicate-extension-id",
+      "duplicate-descriptor": "duplicate-descriptor-id",
+      "incompatible-major": "incompatible-api-version",
+      "incompatible-minor": "incompatible-api-version",
+      "requiredLedger": {
+        "factoryOpens": 0,
+        "invokes": 0,
+        "nativeLive": 0,
+        "presentations": 0,
+        "proposals": 0
+      },
+      "unsupported-custom": "unsupported-capability"
+    },
+    "registry": {
+      "contract": "sdk-extension-v1",
+      "orderScope": "declared host order, not lexical reorder; repeated identical ordered input remains stable",
+      "presentationResolvedOnly": true,
+      "registeredOrder": [
+        "fixture.structure",
+        "fixture.text"
+      ],
+      "registrationsOpenNothing": true,
+      "selectedApi": {
+        "major": 1,
+        "minor": 0
+      }
+    },
+    "stale": {
+      "kind": "extension-refused",
+      "reason": "wrong-revision"
+    },
+    "unready": {
+      "kind": "extension-refused",
+      "reason": "not-ready"
+    }
+  },
+  "fixtureId": "sdk009-explicit-known-extension-command@1",
+  "fixtureRevision": 1,
+  "inputs": {
+    "command": {
+      "bytes": 199,
+      "path": "examples/portable-exchange/insert-nested.bin",
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    "compact": {
+      "bytes": 234,
+      "path": "examples/portable-exchange/evidence/browser-actual-patch.scp1",
+      "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+    },
+    "expected": {
+      "bytes": 920,
+      "path": "examples/portable-exchange/expected-edited.solace.json",
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "seed": {
+      "bytes": 750,
+      "path": "examples/portable-exchange/example.solace.json",
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    }
+  },
+  "issue": 192,
+  "limitations": [
+    "No new custom semantic block admission; unknown custom refused",
+    "No actual renderer execution, no public history/projection or generalized platform/binding claim",
+    "No security sandbox for third-party code; approved sandbox only actual local test browser"
+  ],
+  "productSource": {
+    "approvedRecordSha256": "ffaf293c4b501ceb1ff35d98dd41a6c85bb189df152393876b8ee025d49ff5ea",
+    "buildPairId": "75db6caea107817371a3ade427b888b4625abb5a0dd6a23fb30a90ac31d5fc0e",
+    "manifestSha256": "1393d66880cfba1b41738d80b87522a0a875503b5c6d5aefcab3102633108bd0",
+    "producerReceiptSha256": "db2851dd70857fb880bd602ef5e50cf24100cb7c16246b3e652c5e859c657fdc",
+    "qualification": "Previously actual verified #170 ordinary ABI5 producer; reuse only matched historical product identity; new SDK009 consumer source separately measured.",
+    "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+    "tree": "4cf917b000f2088984ac591e807fd5f3c1925323"
+  },
+  "provenance": {
+    "origin": "Four exact accepted original synthetic #170/#161 fixtures, re-admitted for this SDK009 specific target only. New original declarative descriptor source authored independently to pin sourceSha256 and explicit host registration order; no imported third-party code or user material.",
+    "permission": "Owner-authorized scoped original synthetic SDK009 recording and actual matched ordinary ABI5 browser, no generic license, custom block runtime, sandbox or renderer authority.",
+    "retention": "Retain exact metadata, source digests, original literals, actual producer/consumer attribution and scoped actual observations; re-admit any changed bytes, purpose, target or authority."
+  },
+  "schema": "solace.sdk009-fixture-admission.v1",
+  "sourcePins": [
+    {
+      "bytes": 11032,
+      "path": "tests/fixtures/sdk/commands-v1/fixture-v1.json",
+      "sha256": "31698c6031e02596f7dc2f8cbc64be49a034c697260382366d70c4136dd093e8"
+    },
+    {
+      "bytes": 7915,
+      "path": "docs/release/evidence/sdk-004/qualification-v1.json",
+      "sha256": "e9698fb97cdd9ff8719277ba496d9e007f8e7319fb20cda170bfb2ac3d548810"
+    },
+    {
+      "bytes": 10903,
+      "path": "docs/release/evidence/sdk-004/browser-receipt.json",
+      "sha256": "184aaf3a51d25a3d491af34ee25036397bf62e13f929171d83329f555fcd1eb6"
+    },
+    {
+      "bytes": 8540,
+      "path": "docs/release/evidence/sdk-004/browser-actual-observation.json",
+      "sha256": "f9450daaf05570c04dc1836a63d1c99f420de73869f9a43480e17bbbb854eddf"
+    },
+    {
+      "bytes": 28111,
+      "path": "packages/sdk/src/commands.ts",
+      "sha256": "6854f8c63b6836914b9b7cec829251575d60e4448340235570851a122dce19ee"
+    },
+    {
+      "bytes": 15865,
+      "path": "packages/sdk/src/session.ts",
+      "sha256": "8913b7de2c77d9100a510b9347ec2948fe3cf63474eb167e2b6d0b4e6be4feff"
+    },
+    {
+      "bytes": 996,
+      "path": "packages/sdk/src/index.ts",
+      "sha256": "003c013a6bdd96fe6a9afa8220b4e30b18caed84bb18c6db1a10da9540eb3e4a"
+    },
+    {
+      "bytes": 777,
+      "path": "packages/sdk/package.json",
+      "sha256": "286ecb21943004ac9b53f4d6df62c5b0ea4887c8466740c3ee67c2f793661aea"
+    },
+    {
+      "bytes": 1429,
+      "path": "bun.lock",
+      "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+    },
+    {
+      "bytes": 4996,
+      "path": "Cargo.lock",
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    {
+      "bytes": 87,
+      "path": "rust-toolchain.toml",
+      "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+    },
+    {
+      "bytes": 14293,
+      "path": "scripts/build-wasm-bootstrap.py",
+      "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+    },
+    {
+      "bytes": 11555,
+      "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+      "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+    }
+  ],
+  "targets": [
+    "bun-recording-sdk009-extension-registration",
+    "sandboxed-chromium-abi5-real-registered-known-command"
+  ]
+}

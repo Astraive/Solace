@@ -1,0 +1,134 @@
+{
+  "knownCommand": {
+    "intent": "nest",
+    "operations": [
+      {
+        "block": {
+          "type": "group"
+        },
+        "id": "G3",
+        "index": 1,
+        "kind": "insert",
+        "parent": {
+          "id": "G1",
+          "kind": "block"
+        }
+      },
+      {
+        "block": {
+          "markRuns": [],
+          "text": "solar ink",
+          "type": "paragraph"
+        },
+        "id": "P3",
+        "index": 0,
+        "kind": "insert",
+        "parent": {
+          "id": "G3",
+          "kind": "block"
+        }
+      }
+    ]
+  },
+  "orderedManifests": [
+    {
+      "api": {
+        "major": 1,
+        "maximumMinor": 0,
+        "minimumMinor": 0
+      },
+      "blocks": [
+        {
+          "blockType": "group",
+          "id": "fixture.structure.group"
+        }
+      ],
+      "codecs": [
+        {
+          "direction": "read",
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1,
+          "id": "fixture.structure.read"
+        }
+      ],
+      "commands": [
+        {
+          "id": "fixture.structure.insert",
+          "operations": [
+            "insert"
+          ]
+        }
+      ],
+      "compatibility": {
+        "bindingProfile": "sdk009-recorded-ordinary-abi5",
+        "optionalFeatures": [],
+        "portable": {
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1
+        },
+        "requiredFeatures": [],
+        "schema": {
+          "id": "solace.review-core",
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "validationProfile": "core-validation-v1",
+          "version": 1
+        }
+      },
+      "id": "fixture.structure",
+      "renderers": [
+        {
+          "blockType": "group",
+          "id": "fixture.structure.present",
+          "target": "fixture.web"
+        }
+      ],
+      "revision": 1
+    },
+    {
+      "api": {
+        "major": 1,
+        "maximumMinor": 0,
+        "minimumMinor": 0
+      },
+      "blocks": [
+        {
+          "blockType": "paragraph",
+          "id": "fixture.text.paragraph"
+        }
+      ],
+      "codecs": [
+        {
+          "direction": "write",
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1,
+          "id": "fixture.text.write"
+        }
+      ],
+      "commands": [],
+      "compatibility": {
+        "bindingProfile": "sdk009-recorded-ordinary-abi5",
+        "optionalFeatures": [],
+        "portable": {
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1
+        },
+        "requiredFeatures": [],
+        "schema": {
+          "id": "solace.review-core",
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "validationProfile": "core-validation-v1",
+          "version": 1
+        }
+      },
+      "id": "fixture.text",
+      "renderers": [],
+      "revision": 2
+    }
+  ],
+  "origin": "Independent original synthetic declarative host metadata; not third-party executable extension. Known existing Solace standard capabilities only.",
+  "schema": "solace.sdk009-original-descriptor-source.v1"
+}
