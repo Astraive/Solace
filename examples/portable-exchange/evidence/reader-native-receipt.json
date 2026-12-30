@@ -1,0 +1,229 @@
+{
+  "schema": "solace.codec011-native-standalone.v1",
+  "actualStatus": "Pass",
+  "scope": "Original fixed known-only synthetic standalone local-source Rust consumer; not packaged SDK or release.",
+  "steps": [
+    {
+      "procedure": "cargo generate-lockfile --offline (external project only)",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 68,
+        "sha256": "f77363073b5f8a698049173c3326d94943b11789ac721419d98cdd09709e5260"
+      }
+    },
+    {
+      "procedure": "cargo run --locked --offline --target x86_64-unknown-linux-gnu -- <fixtures> <fresh-export>",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": {
+        "bytes": 834,
+        "sha256": "9f7fe2ec72c1cc86b0f90aa0771ee87af91d6898d334f9a35f44ad043b84ee2e"
+      },
+      "stderr": {
+        "bytes": 824,
+        "sha256": "ee95f5cb20755608e18c9fe13110289d2be905b69ea72e8b5633cba19ffbe898"
+      }
+    }
+  ],
+  "source": {
+    "consumerRevision": "50da4d7516d041e4f872fd1c8608ac8fc07c0616",
+    "consumerTree": "b7be05d9a4338e2e4146ed6f1b74780618c59b04",
+    "productSource": {
+      "revision": "e43d980d8a05007ebe9092ec4a4c1a9841c0880d",
+      "tree": "1d190aaaf2e913e652cccf28f121e245867916a2"
+    },
+    "rootPins": {
+      "Cargo.toml": {
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "bun.lock": {
+        "bytes": 1152,
+        "sha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      }
+    },
+    "procedurePins": {
+      "fixture-pins-v1.json": {
+        "bytes": 8606,
+        "sha256": "cd7eca4bae6690d9256e2619dbccc97ae00dc67a94cadba16ff1be08f2ed8b8b"
+      },
+      "admit-fixtures.ts": {
+        "bytes": 2548,
+        "sha256": "51d81da947a6a6ea6c4582adbb38d7c6fb9c9c2a89ce7838d8ac8d7e3ab72b5b"
+      },
+      "common.py": {
+        "bytes": 4522,
+        "sha256": "36de3bdc21f856dbf26fc80e72da51c96c593a65bf307437746e9bb096ea5025"
+      },
+      "main.rs": {
+        "bytes": 11940,
+        "sha256": "db6960f07b133d9a3df551e5bfe19cab04f19497a8c24e5693c5dd56cd7a9bf3"
+      },
+      "run-native.py": {
+        "bytes": 9592,
+        "sha256": "0e95cf28c46896abcbb251ad80ff5277e81a553a3bd06ad1aa30bad42d1e03a1"
+      },
+      "browser.mjs": {
+        "bytes": 12310,
+        "sha256": "dc4e40aa65502c9283bf8d7806cc57cc51eccb282cc19cb77ee15ef06936a594"
+      },
+      "run-browser.py": {
+        "bytes": 14608,
+        "sha256": "3e6d403e71810dd75a48a5bef93b9ac7d603e03284c04ccc2f50bb08723b392a"
+      }
+    }
+  },
+  "fixtureManifest": {
+    "bytes": 8606,
+    "sha256": "cd7eca4bae6690d9256e2619dbccc97ae00dc67a94cadba16ff1be08f2ed8b8b"
+  },
+  "inputPins": {
+    "seed": {
+      "bytes": 750,
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    },
+    "command": {
+      "bytes": 199,
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    "expected": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "unsupported": {
+      "bytes": 426,
+      "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+    }
+  },
+  "toolBinaries": {
+    "cargo": {
+      "bytes": 36719680,
+      "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+    },
+    "rustc": {
+      "bytes": 646312,
+      "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+    },
+    "rustdoc": {
+      "bytes": 12645816,
+      "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+    }
+  },
+  "toolchain": "1.101.0",
+  "runtimeArchive": {
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "bytes": 112325,
+    "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+  },
+  "environment": "fresh external HOME/CARGO_HOME and target, pinned executables, offline, no inherited overrides",
+  "externalConsumerLock": {
+    "identity": {
+      "bytes": 604,
+      "sha256": "0b158ba31358f97b3a075bd1b0cb3b17198e68f0f971b030bf9b637cacd74f14"
+    },
+    "packages": [
+      {
+        "name": "codec011-standalone",
+        "version": "0.0.0",
+        "dependencies": [
+          "solace-codec",
+          "solace-core"
+        ]
+      },
+      {
+        "name": "solace-codec",
+        "version": "0.0.0",
+        "dependencies": [
+          "solace-core"
+        ]
+      },
+      {
+        "name": "solace-core",
+        "version": "0.0.0",
+        "dependencies": [
+          "unicode-segmentation"
+        ]
+      },
+      {
+        "name": "unicode-segmentation",
+        "version": "1.13.3",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "checksum": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+      }
+    ]
+  },
+  "actualExecutable": {
+    "bytes": 16664072,
+    "sha256": "cd6377da9f8a1fb96dfb14e9ea8ffa564cb387edb684ec7da7d79d1586dec92f"
+  },
+  "actualObservation": {
+    "initialRevision": "0",
+    "editedRevision": "1",
+    "freshRevision": "0",
+    "distinctFreshLineage": true,
+    "actualOrderedInserts": 2,
+    "caret": {
+      "blockId": "P1",
+      "utf8Byte": 5,
+      "utf16CodeUnit": 5,
+      "graphemeOrdinal": 5,
+      "affinity": "after",
+      "adjusted": false,
+      "lastMechanicalByte": 5
+    },
+    "editedBytes": 920,
+    "reimportedBytes": 920,
+    "freshUndoGroups": 0,
+    "freshRedoGroups": 0,
+    "priorHistoryPreserved": true,
+    "sourcePreserved": true,
+    "unsupportedPreserved": true,
+    "unsupported": {
+      "outcome": "rejected-unsupported",
+      "coverage": "partial",
+      "sourceByteLength": 426,
+      "digestStatus": "not-computed",
+      "findingCount": 1,
+      "identity": null,
+      "reportLimit": null,
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format-version",
+        "profile": "portable-format-v1"
+      },
+      "newSessionOpened": false
+    },
+    "warning": "This walkthrough supports v1; keep the original file. Unsupported version; no new document opened."
+  },
+  "actualExports": {
+    "edited.solace.json": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "reimported.solace.json": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    }
+  },
+  "sourceAndInputsUnchanged": true,
+  "externalConsumerLockUnchanged": true,
+  "accountOrServerRequired": false
+}

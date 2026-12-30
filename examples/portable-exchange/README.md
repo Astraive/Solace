@@ -13,6 +13,7 @@ Run the [step-by-step guide](../../docs/guides/portable-exchange.md) from a clea
 | `browser.mjs`, `run-browser.py` | Actual ordinary ABI5 embedding and verified local static transport/browser runner. |
 | `common.py` | Shared source, fixture, output directory and digest checks. |
 | `evidence/owner-qualification-v1.json` | Scope, actual original runtime receipts, archived observations and strict artifact provenance. |
+| `evidence/reader-qualification-v1.json` | Separately executed independent reader, actual receipts and exact matching observations. |
 
 The runners deliberately require this exact fixture inventory and the reviewed product source with unchanged core, codec, WASM, relevant tool/producer inputs and locks; they are not arbitrary-file import tools. Supply verified prerequisites as described in the guide. Use a new external receipt directory for every attempt. A missing prerequisite or stale artifact is not Pass, and a refused unsupported source must remain untouched. Do not edit a format version to enable import, silently remove unknown features, or pass a rejected preview into session creation. There is no implicit conversion or replacement of an existing document.
 
