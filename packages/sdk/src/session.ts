@@ -56,6 +56,18 @@ export interface EditingSession<Command, Reply, View, Event> {
   dispose(): Promise<void>;
 }
 
+// Private opt-in reconciliation hook. Preparation is side-effect free;
+// the session installs the exact cursor before publishing staged values.
+type ProjectionCommit = Readonly<{ context: BindingContext; publish: () => void }>;
+type ProjectionHooks<View> = {
+  prepareCapture(snapshot: BindingSnapshot<View>): ProjectionCommit;
+  checkDelivery(delivery: BindingDelivery<unknown>): Readonly<{ value: unknown; charge: number }>;
+  prepareDelivery(value: unknown, baseline: BindingContext): ProjectionCommit | null;
+  prepareResult(value: unknown, pending: readonly unknown[], baseline: BindingContext,
+    disposition: "keep" | "snapshot"): ProjectionCommit | null;
+  gap(): void;
+  stop(): void;
+};
 type Subscription<Event> = { listener: (event: BindingDelivery<Event>) => void };
 type Runtime<Command, Reply, View, Event> = {
   port: ScopedSessionBinding<Command, Reply, View, Event>;
@@ -70,15 +82,23 @@ type Runtime<Command, Reply, View, Event> = {
   unregister: (() => void) | null;
   subscribers: Set<Subscription<Event>>;
   pending: BindingDelivery<Event>[];
+  projection: ProjectionHooks<View> | null;
+  projectedPending: unknown[];
+  projectedPendingCharge: number;
+  projectionGapPending: boolean;
+  delivering: boolean;
 };
 
 const runtimes = new WeakMap<object, unknown>();
 const claimedPorts = new WeakSet<object>();
 const liveLineages = new WeakMap<object, Set<string>>();
-// These count bounds apply only to this internal lifecycle delivery seam.
-// They are not the future reconciled editing observer protocol or byte caps.
+// Count bounds for internal recording and opt-in observation delivery.
+// Projected callbacks are synchronous; only the in-flight binding queue
+// retains undelivered values.
 const MAX_LISTENERS = 16;
 const MAX_PENDING = 16;
+// Local retained-observation logical units, not encoded transport bytes.
+const MAX_PROJECTED_PENDING_CHARGE = 16 * 1024 * 1024;
 
 function fail(code: SessionLifecycleCode): never {
   throw new SessionLifecycleError(code);
@@ -108,6 +128,22 @@ function closed(runtime: { state: SessionLifecycleState }): boolean {
 function fence<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
   if (!closed(runtime)) runtime.state = "fenced-needs-snapshot";
   runtime.pending.length = 0;
+  runtime.projectedPending.length = 0;
+  runtime.projectedPendingCharge = 0;
+  if (!closed(runtime) && runtime.projection) {
+    // A binding may synchronously report a notice before invoke/capture
+    // has returned. Fence immediately, but never call observers on that stack.
+    if (runtime.active && !runtime.delivering) runtime.projectionGapPending = true;
+    else notifyProjectionGap(runtime);
+  }
+}
+function notifyProjectionGap<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
+  runtime.projectionGapPending = false;
+  if (closed(runtime) || !runtime.projection) return;
+  const prior = runtime.delivering;
+  runtime.delivering = true;
+  try { runtime.projection.gap(); }
+  finally { runtime.delivering = prior; }
 }
 function receive<C, R, V, E>(runtime: Runtime<C, R, V, E>, delivery: BindingDelivery<E>): void {
   if (closed(runtime)) return;
@@ -119,6 +155,28 @@ function receive<C, R, V, E>(runtime: Runtime<C, R, V, E>, delivery: BindingDeli
   // Before the explicit baseline, no session event authority is admitted.
   if (runtime.state === "open-needs-snapshot" && runtime.activeKind !== "operation") return;
   if (runtime.state === "fenced-needs-snapshot") return;
+  if (runtime.projection) {
+    try {
+      if (runtime.delivering || (runtime.active && runtime.activeKind !== "operation")) {
+        fence(runtime);
+        return;
+      }
+      const parsed = runtime.projection.checkDelivery(delivery);
+      if (runtime.activeKind === "operation") {
+        if (runtime.projectedPending.length >= MAX_PENDING
+            || parsed.charge > MAX_PROJECTED_PENDING_CHARGE - runtime.projectedPendingCharge) fail("baseline-refused");
+        runtime.projectedPending.push(parsed.value);
+        runtime.projectedPendingCharge += parsed.charge;
+        return;
+      }
+      if (!runtime.baseline || runtime.state !== "ready") fail("baseline-refused");
+      const staged = runtime.projection.prepareDelivery(parsed.value, runtime.baseline);
+      if (!closed(runtime) && runtime.state === "ready" && staged) publishProjection(runtime, staged);
+    } catch {
+      fence(runtime);
+    }
+    return;
+  }
   try {
     const context = checkedContext(delivery.context);
     if (!sameScope(runtime.context, context) || runtime.activeKind !== "operation"
@@ -132,6 +190,13 @@ function receive<C, R, V, E>(runtime: Runtime<C, R, V, E>, delivery: BindingDeli
   } catch {
     fence(runtime);
   }
+}
+function publishProjection<C, R, V, E>(runtime: Runtime<C, R, V, E>, staged: ProjectionCommit): void {
+  runtime.baseline = staged.context;
+  runtime.state = "ready";
+  runtime.delivering = true;
+  try { staged.publish(); }
+  finally { runtime.delivering = false; }
 }
 function deliveryStopped(runtime: { state: SessionLifecycleState }): boolean {
   return closed(runtime) || runtime.state === "fenced-needs-snapshot";
@@ -155,6 +220,10 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void>
   runtime.state = "disposing";
   runtime.subscribers.clear();
   runtime.pending.length = 0;
+  runtime.projectedPending.length = 0;
+  runtime.projectedPendingCharge = 0;
+  runtime.projectionGapPending = false;
+  runtime.projection?.stop();
   // Install the unique cleanup promise before any host-supplied callback.
   const active = runtime.active;
   let resolve!: () => void;
@@ -233,7 +302,7 @@ export async function openSession<Input, C, R, V, E>(
   const runtime: Runtime<C, R, V, E> = {
     port, context, baseline: null, state: "open-needs-snapshot", active: null,
     activeKind: null, captureInterrupted: false, cleanup: null, detach: null, unregister,
-    subscribers: new Set(), pending: [],
+    subscribers: new Set(), pending: [], projection: null, projectedPending: [], projectedPendingCharge: 0, projectionGapPending: false, delivering: false,
   };
   try {
     const detach = port.subscribe(event => receive(runtime, event));
@@ -260,7 +329,7 @@ function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
   mode: "recording" | "checked" = "recording",
 ): Promise<T> {
   if (closed(runtime)) return Promise.reject(new SessionLifecycleError("disposed"));
-  if (runtime.active) return Promise.reject(new SessionLifecycleError("busy"));
+  if (runtime.active || runtime.delivering) return Promise.reject(new SessionLifecycleError("busy"));
   if (kind === "operation" && runtime.state !== "ready")
     return Promise.reject(new SessionLifecycleError("not-ready"));
   const work = Promise.resolve().then(async () => {
@@ -282,7 +351,12 @@ function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
       runtime.activeKind = null;
       // The active gate remains set during callback delivery; no reentry.
       if (kind === "operation" && mode === "recording") flush(runtime);
-      else if (kind === "operation") runtime.pending.length = 0;
+      else if (kind === "operation") {
+        runtime.pending.length = 0;
+        runtime.projectedPending.length = 0;
+        runtime.projectedPendingCharge = 0;
+      }
+      if (runtime.projectionGapPending) notifyProjectionGap(runtime);
       runtime.active = null;
     }
   });
@@ -290,13 +364,13 @@ function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
   return work;
 }
 
-// Source-internal lifecycle seams. The package entry does not expose an
-// arbitrary command, capture, or reconciled notification API. SDK-004 and
-// later reconciliation work own those reviewed interfaces.
+// Source-internal recording seams, not public arbitrary authority access.
+// Opt-in reconciliation uses a separate checked capture path.
 export function captureSessionBaseline<C, R, V, E>(session: EditingSession<C, R, V, E>,
   validateAndInstall: (snapshot: BindingSnapshot<V>) => boolean,
 ): Promise<BindingContext> {
   const r = runtimeFor(session);
+  if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "capture", async () => {
     const captured = await r.port.capture();
     if (closed(r)) fail("disposed");
@@ -316,6 +390,7 @@ export function runSessionOperation<C, R, V, E>(
   session: EditingSession<C, R, V, E>, command: C,
 ): Promise<R> {
   const r = runtimeFor(session);
+  if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "operation", async () => {
     if (r.state !== "ready" || !r.baseline) fail("not-ready");
     return await r.port.invoke(Object.freeze({ context: r.baseline, command }));
@@ -327,11 +402,61 @@ export function subscribeSessionBinding<C, R, V, E>(
 ): () => void {
   const r = runtimeFor(session);
   if (closed(r)) fail("disposed");
-  if (r.state !== "ready") fail("not-ready");
+  if (r.state !== "ready" || r.projection) fail("not-ready");
   if (r.subscribers.size >= MAX_LISTENERS) fail("listener-limit");
   const subscription = { listener };
   r.subscribers.add(subscription);
   return () => { r.subscribers.delete(subscription); };
+}
+
+// A single opt-in reconciler uses the already-installed binding subscription.
+// Capture and preparation happen inside the same gate; any crossing delivery
+// interrupts and prevents publication of the candidate baseline.
+export function registerSessionProjection<C, R, V, E>(
+  session: EditingSession<C, R, V, E>, projection: ProjectionHooks<V>,
+): void {
+  const r = runtimeFor(session);
+  if (closed(r)) fail("disposed");
+  if (r.active || r.delivering) fail("busy");
+  if (r.projection) fail("invalid-binding");
+  r.subscribers.clear();
+  r.pending.length = 0;
+  r.projection = projection;
+  r.state = "open-needs-snapshot";
+}
+
+// Synchronous initial subscription delivery shares the same reentry guard.
+export function deliverProjectionNotice<C, R, V, E>(session: EditingSession<C, R, V, E>, action: () => void): void {
+  const r = runtimeFor(session);
+  if (closed(r)) fail("disposed");
+  if (!r.projection) fail("not-ready");
+  if (r.active && !r.delivering) fail("busy");
+  const prior = r.delivering;
+  r.delivering = true;
+  try { action(); }
+  finally { r.delivering = prior; }
+}
+
+export function captureProjectedBaseline<C, R, V, E>(session: EditingSession<C, R, V, E>): Promise<BindingContext> {
+  const r = runtimeFor(session);
+  return start(r, "capture", async () => {
+    let captured: BindingSnapshot<V>;
+    try { captured = await r.port.capture(); }
+    catch { return fail("baseline-refused"); }
+    if (closed(r)) fail("disposed");
+    if (r.captureInterrupted) fail("baseline-refused");
+    const context = checkedContext(captured.context);
+    if (!sameScope(r.context, context)) fail("scope-mismatch");
+    if (!r.projection) fail("not-ready");
+    let staged: ProjectionCommit;
+    try { staged = r.projection.prepareCapture(Object.freeze({ context, value: captured.value })); }
+    catch { return fail("baseline-refused"); }
+    if (closed(r)) fail("disposed");
+    if (r.captureInterrupted) fail("baseline-refused");
+    if (!sameScope(context, staged.context) || context.revision !== staged.context.revision) fail("baseline-refused");
+    publishProjection(r, staged);
+    return context;
+  });
 }
 
 // Checked command facade's private authority bridge. Classification belongs
@@ -361,11 +486,18 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
       fail("binding-outcome-uncertain");
     }
     if (!closed(r) && !deliveryStopped(r)) {
-      if (result.disposition === "fence" || (result.disposition === "keep" && r.pending.length !== 0)) fence(r);
+      if (result.disposition === "fence") fence(r);
+      else if (r.projection) {
+        try {
+          const staged = r.projection.prepareResult(result.value, r.projectedPending, r.baseline, result.disposition);
+          if (staged && !deliveryStopped(r)) publishProjection(r, staged);
+          else if (result.disposition === "snapshot") fence(r);
+        } catch { fence(r); }
+      } else if (result.disposition === "keep" && r.pending.length !== 0) fence(r);
       else if (result.disposition === "snapshot") r.state = "open-needs-snapshot";
     }
-    // SDK-004 does not install or publish a projected state. Keep the
-    // authority result but deliver no optimistic change notification.
+    // An admitted projection may advance only on a complete staged successor.
+    // The authority result is preserved even when projection needs recovery.
     r.pending.length = 0;
     return result.value;
   }, "checked");

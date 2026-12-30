@@ -335,6 +335,22 @@ function compactRecord(value: unknown, b: Budget): CompactRecord {
     default: return bad();
   }
 }
+// Source-internal snapshot shape copy for the opt-in reconciler. This
+// checks only host representation; the authority owns model admission.
+export function readProjectionSnapshot(value: unknown) {
+  const v = row(value, ["rootChildIds", "blocks"]);
+  const b = { left: MAX_FIELDS };
+  return Object.freeze({
+    rootChildIds: array(v.rootChildIds, b, id),
+    blocks: array(v.blocks, b, x => {
+      const r = row(x, ["id", "type", "headingLevel", "text", "markRuns", "properties", "childIds"]);
+      const block = compactBlock({ type: r.type, headingLevel: r.headingLevel, text: r.text, markRuns: r.markRuns }, b);
+      return Object.freeze({ id: id(r.id), ...block, properties: array(r.properties, b, x => propertyPair(x, b)),
+        childIds: array(r.childIds, b, id) });
+    }),
+  });
+}
+
 function mappedEndpoint(value: unknown): MappedEndpoint {
   const v = row(value, ["blockId", "utf8Byte", "utf16CodeUnit", "graphemeOrdinal", "affinity", "adjusted", "lastMechanicalByte"]);
   return Object.freeze({ blockId: id(v.blockId), utf8Byte: index(v.utf8Byte), utf16CodeUnit: index(v.utf16CodeUnit),
@@ -369,11 +385,19 @@ function compactSelection(value: unknown, b: Budget): CompactSelection {
     default: return bad();
   }
 }
-function changes(value: unknown): CompactChangeSet {
+export function readCompactChanges(value: unknown): CompactChangeSet {
   const v = row(value, ["rootListChanged", "affectedIds", "records", "selection"]);
   const b = { left: MAX_FIELDS };
   return Object.freeze({ rootListChanged: boolean(v.rootListChanged), affectedIds: array(v.affectedIds, b, id),
     records: array(v.records, b, x => compactRecord(x, b)), selection: compactSelection(v.selection, b) });
+}
+export function readCompactDelivery(value: unknown) {
+  const v = row(value, ["context", "value"]);
+  const d = row(v.value, ["version", "baseRevision", "changes"]);
+  return Object.freeze({ context: context(v.context), value: Object.freeze({
+    version: one(d.version, ["sdk-compact-v1"]), baseRevision: id(d.baseRevision),
+    changes: readCompactChanges(d.changes),
+  }) });
 }
 function sameScope(a: BindingContext, b: BindingContext): boolean {
   return a.documentId === b.documentId && a.lineageId === b.lineageId;
@@ -399,7 +423,7 @@ function evaluate(value: BindingCommandReply, expected: BindingContext): Evaluat
     switch (tag) {
       case "changed":
       case "no-change": {
-        const result = changes(v.changes);
+        const result = readCompactChanges(v.changes);
         if (tag === "changed" ? same || !result.records.length
           : !same || result.records.length || result.affectedIds.length || result.rootListChanged) return bad();
         return { value: Object.freeze({ kind: tag, context: c, baseRevision, changes: result }),
