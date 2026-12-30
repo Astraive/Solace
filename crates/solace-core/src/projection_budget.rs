@@ -290,3 +290,98 @@ impl ProjectedTransactionSession {
             })
     }
 }
+
+// Deliberately artificial internal lower-budget calibration, separate from
+// the real sealed browser owner whose trusted budget never changes.
+#[cfg(all(test, feature = "parity-verification"))]
+mod verification_refusal {
+    use super::*;
+    use crate::{
+        Revision,
+        block_deletion::DeletionTarget,
+        block_schema::{SchemaBlockInput, SchemaDefinition, SchemaRegistry},
+        model::DocumentId,
+        rich_text::RichText,
+        transactions::Operation,
+        undo::HistoryDirection,
+    };
+
+    #[test]
+    fn actual_replay_candidate_refused_before_any_publication() {
+        let definition = SchemaDefinition::review_core();
+        let identity = definition.identity.clone();
+        let schema = SchemaRegistry::new(vec![definition])
+            .unwrap()
+            .bind(&identity, CORE_VALIDATION_PROFILE)
+            .unwrap();
+        let id = BlockId::new("P1").unwrap();
+        let snapshot = schema
+            .admit_document(
+                DocumentId::new("qa-projection-refusal-calibration").unwrap(),
+                Revision::initial(),
+                vec![id.clone()],
+                vec![SchemaBlockInput {
+                    id: id.clone(),
+                    block_type: "paragraph".into(),
+                    properties: vec![],
+                    child_ids: vec![],
+                    text: Some(RichText::try_new("ink".into(), vec![]).unwrap()),
+                }],
+            )
+            .unwrap()
+            .snapshot();
+        let mut session = TransactionSession::new(snapshot);
+        let context = session.context();
+        assert!(matches!(
+            session
+                .apply(TransactionBatch {
+                    context,
+                    operations: vec![Operation::Delete {
+                        target: DeletionTarget::Block(id.clone())
+                    }]
+                })
+                .unwrap(),
+            TransactionOutcome::Changed(_)
+        ));
+        let old = session.revisioned_snapshot();
+        let context = session.context();
+        let history = session.verification_history().unwrap();
+        let old_history = session.history_handoffs().entries().back().unwrap().clone();
+        let old_outbound = session
+            .outbound_handoffs()
+            .entries()
+            .back()
+            .unwrap()
+            .clone();
+        let history_charge = session.history_handoffs().byte_charge();
+        let outbound_charge = session.outbound_handoffs().byte_charge();
+        let mut lower =
+            ProjectionState::new(old.view(), ProjectionBudget::new(0, 0, 18, 2, 1, 9)).unwrap();
+        assert!(matches!(
+            session.replay_checked(context, HistoryDirection::Undo, None, Some(&mut lower)),
+            Err(DriverError::Projection(
+                ProjectionAdmissionError::LimitExceeded { maximum: 0 }
+            ))
+        ));
+        assert_eq!(lower.bytes, 0);
+        assert!(Arc::ptr_eq(
+            session.revisioned_snapshot().view(),
+            old.view()
+        ));
+        assert_eq!(session.verification_history().unwrap(), history);
+        assert!(session.is_retired_id(&id));
+        assert_eq!(session.history_handoffs().entries().len(), 1);
+        assert_eq!(session.outbound_handoffs().entries().len(), 1);
+        assert!(Arc::ptr_eq(
+            session.history_handoffs().entries().back().unwrap(),
+            &old_history
+        ));
+        assert!(Arc::ptr_eq(
+            session.outbound_handoffs().entries().back().unwrap(),
+            &old_outbound
+        ));
+        assert_eq!(session.history_handoffs().byte_charge(), history_charge);
+        assert_eq!(session.outbound_handoffs().byte_charge(), outbound_charge);
+        assert_eq!(session.outbound_handoffs().gap(), None);
+    }
+}
