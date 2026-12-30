@@ -54,8 +54,17 @@
 [data-solace-notification-dismiss]:hover { background-color: var(--solace-hover); }
 [data-solace-notification-dismiss]:active { background-color: var(--solace-pressed); }
 [data-solace-notification-dismiss]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+  outline: 2px solid var(--solace-focus);
+  outline-offset: 2px;
+}
+[data-solace-notification-item][data-solace-status-urgency="urgent"]
+  [data-solace-notification-dismiss]:focus-visible {
+  outline-color: var(--solace-solid-text);
+}
+@media (forced-colors: active) {
+  [data-solace-notification-dismiss]:focus-visible,
+  [data-solace-notification-item][data-solace-status-urgency="urgent"]
+    [data-solace-notification-dismiss]:focus-visible { outline-color: Highlight; }
 }
 /* Persistent live nodes remain exposed to accessibility APIs but not painted. */
 [data-solace-announcement] {

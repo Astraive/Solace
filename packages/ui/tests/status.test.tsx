@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { StatusMessage } from "../src/StatusMessage";
-import { NotificationRegion } from "../src/NotificationRegion";
-import { createNotificationQueue, upsertNotification, dismissNotification } from "../src/notification-state";
+import { readFileSync } from "node:fs";
+import * as status from "solace-ui/status";
+import { StatusMessage, NotificationRegion, createNotificationQueue, upsertNotification, dismissNotification } from "solace-ui/status";
 
 const add = upsertNotification;
 
@@ -53,4 +53,12 @@ test("queue visuals are not live; exact replay and dismissal retain single indep
   expect(dismissed.match(/data-solace-notification-item=""/g)).toHaveLength(1);
   expect(dismissed).toContain('data-solace-announcement-sequence="1">Success: Saved</span>');
   expect(dismissed).not.toContain('aria-label="Dismiss Success: Saved"');
+});
+
+
+test("status entry exposes only the public controlled API and outside focus rules are explicitly scoped", () => {
+  expect(Object.keys(status).sort()).toEqual(["NotificationRegion", "StatusMessage", "createNotificationQueue", "dismissNotification", "upsertNotification"]);
+  const css = readFileSync(new URL("../src/status.css", import.meta.url), "utf8");
+  expect(css).toMatch(/\[data-solace-notification-dismiss\]:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--solace-focus\);[^}]*outline-offset:\s*2px;/);
+  expect(css).toMatch(/\[data-solace-notification-item\]\[data-solace-status-urgency="urgent"\]\s*\[data-solace-notification-dismiss\]:focus-visible\s*\{[^}]*outline-color:\s*var\(--solace-solid-text\);/);
 });
