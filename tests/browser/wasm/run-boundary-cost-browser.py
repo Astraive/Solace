@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import threading
+from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -259,7 +260,24 @@ def main():
                         observed = page.evaluate("arg=>window.runBoundaryCostAttempt(arg)", {"approved": approved, "pin": pin, "profile": a.profile,
                             "scenario": a.scenario, "attemptId": a.attempt_id})
                         exact_local = all(local(url) for url in requests) and not errors and not console
-                        receipt.update({"allRequestsLocal": all(local(url) for url in requests), "pageErrorCount": len(errors), "consoleCount": len(console)})
+                        # Preserve actual sanitized request inventory, not
+                        # host addresses or untrusted URL strings. Browser
+                        # PerformanceResourceTiming is separately captured
+                        # after the selected intervals by the fixed fixture.
+                        expected_paths = {"/", "/fixture.mjs", "/intervals.mjs", "/inputs/portable", "/inputs/command"} | {
+                            "/dist/" + rel for rel in extents}
+                        request_counts = {}
+                        for url in requests:
+                            if url.startswith("blob:" + origin + "/"):
+                                role = "local-blob-module"
+                            elif local(url) and urlparse(url).path in expected_paths:
+                                role = urlparse(url).path
+                            else:
+                                role = "other"
+                            request_counts[role] = request_counts.get(role, 0) + 1
+                        receipt.update({"allRequestsLocal": all(local(url) for url in requests), "pageErrorCount": len(errors),
+                                        "consoleCount": len(console), "actualRequestCounts": request_counts,
+                                        "cachePolicy": "Explicit no-store fetch and loopback response; actual resource fields, not inferred cache hits."})
                     finally: ctx.close()
                 finally: browser.close()
         finally:
@@ -282,7 +300,8 @@ def main():
             if a.scenario == "edit":
                 outputs["response"] = {key: actual["patch"]["raw"][key] for key in ("bytes", "sha256")}
                 require(outputs["response"] == {key: pin["response"][key] for key in ("bytes", "sha256")}, "output-oracle")
-            require(actual["liveAfterTeardown"] == 0, "output-cleanup")
+            require(actual["liveAfterTeardown"] == 0 and actual["open"]["liveBeforeAccept"] == 0 and actual["open"]["liveAfterAccept"] == 1, "output-cleanup")
+            require(actual["crossOriginIsolated"] is True, "clock-context")
             receipt["outputs"] = outputs
             receipt["selectedSummary"] = observed["selected"]
         # Actual proof cannot be attributed to changed source, fixture or

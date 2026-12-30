@@ -126,10 +126,14 @@ async function open(m,b,phase,source,pin){
   check(preview.kind==="previewed"&&preview.pending===start.transfer,"preview-not-pending");
   const {identity,...summary}=preview.summary;
   equal(summary,pin.preview,"preview-summary");equal(identity,IDENTITY,"preview-identity");
+  const liveBeforeAccept=ok(m.call("correctness","live-count-before-accept",[18],()=>b.liveDocumentCount()),"preview-live-count");
+  check(liveBeforeAccept===0,"preview-admission-unchanged");
   const accepted=m.call(phase,"accept-import",[14],()=>b.acceptImport(preview.pending));
   check(accepted.kind==="opened","accept-import");
+  const liveAfterAccept=ok(m.call("correctness","live-count-after-accept",[18],()=>b.liveDocumentCount()),"accept-live-count");
+  check(liveAfterAccept===1,"accept-live-count");
   const initial=current(ok(m.call("correctness","read-context",[2,3],()=>b.readContext(accepted.handle)),"context-read"),pin,0);
-  return {handle:accepted.handle,context:initial,upload,preview:preview.summary};
+  return {handle:accepted.handle,context:initial,upload,preview:preview.summary,liveBeforeAccept,liveAfterAccept};
 }
 async function transfer(m,b,h,context,phase,kind,pin,pinDoc,rev){
   const start=kind==="snapshot"
@@ -197,6 +201,29 @@ function totals(rows,measured){
     residualOwnerCallsMs:measured?sum(native,"residualMs"):null,hostOnlyMs:measured?sum(host,"outerMs"):null,
     resolutionLimitedCalls:selected.filter(x=>x.resolutionLimited).length};
 }
+// Read actual resource timing only AFTER the selected intervals. These
+// observed lengths/statuses are a separate browser network observation,
+// not an inference of cache hits, nor quantities added to API timings.
+function resourceEvidence(approved){
+  const allowed=new Set(["/fixture.mjs","/intervals.mjs","/inputs/portable","/inputs/command","/dist/artifact-manifest.json",
+    ...approved.manifest.artifacts.map(x=>"/dist/"+x.path)]);
+  const list=performance.getEntriesByType("resource");
+  check(list.length<=128,"resource-observation-limit");
+  const numeric=value=>typeof value==="number"&&Number.isFinite(value)&&value>=0?value:null;
+  const records=list.map(entry=>{
+    let label="other";
+    try{const url=new URL(entry.name);if(url.protocol==="blob:"&&url.origin===location.origin)label="local-blob-module";
+      else if(url.origin===location.origin&&allowed.has(url.pathname))label=url.pathname;}catch{}
+    const initiator=typeof entry.initiatorType==="string"&&/^[a-zA-Z0-9-]{1,32}$/.test(entry.initiatorType)?entry.initiatorType:null;
+    const delivery=typeof entry.deliveryType==="string"&&/^[a-zA-Z0-9-]{0,32}$/.test(entry.deliveryType)?entry.deliveryType:null;
+    return {path:label,initiatorType:initiator,transferSize:numeric(entry.transferSize),
+      encodedBodySize:numeric(entry.encodedBodySize),decodedBodySize:numeric(entry.decodedBodySize),
+      responseStatus:numeric(entry.responseStatus),deliveryType:delivery,durationMs:numeric(entry.duration)};
+  });
+  const counts={};
+  for(const row of records)counts[row.path]=(counts[row.path]||0)+1;
+  return {entries:records,counts,interpretation:"actual resource observations; no cache-hit inference"};
+}
 window.runBoundaryCostAttempt=async({approved,pin,profile,scenario,attemptId})=>{
   const rows=new Meter(profile),observations={};let b=null,h=null;let calibrated=null;
   try{
@@ -209,12 +236,14 @@ window.runBoundaryCostAttempt=async({approved,pin,profile,scenario,attemptId})=>
     const command=await readExact(new URL("/inputs/command",location.origin),pin.command);
     equal(hex(command),pin.command.hex,"command-literal");
     observations.inputs={portable:await witness(source),command:await witness(command)};
+    observations.crossOriginIsolated=globalThis.crossOriginIsolated===true;
+    check(observations.crossOriginIsolated,"clock-context-unavailable");
     const samples=Array.from({length:513},()=>performance.now());calibrated=clockCalibration(samples);
     check(calibrated.kind==="ok",calibrated.reason||"clock-unavailable");
     if(scenario==="warm-open"){
       b=await rows.initialize("warm-up",approved,base);
       const warm=await open(rows,b,"warm-up",source,pin);h=warm.handle;
-      observations.warmup={upload:warm.upload,preview:warm.preview,context:plainContext(warm.context)};
+      observations.warmup={upload:warm.upload,preview:warm.preview,context:plainContext(warm.context),liveBeforeAccept:warm.liveBeforeAccept,liveAfterAccept:warm.liveAfterAccept};
       close(rows,b,h,"warm-up");b=null;h=null;
       // Fresh verified module/registry in the same process warmed by the
       // disposable actual opening. No cache-hit or reused-session claim.
@@ -223,7 +252,7 @@ window.runBoundaryCostAttempt=async({approved,pin,profile,scenario,attemptId})=>
     b=await rows.initialize(phase,approved,base);
     const opened=await open(rows,b,phase,source,pin);h=opened.handle;
     let context=opened.context,rev=0;
-    observations.open={upload:opened.upload,preview:opened.preview,context:plainContext(context)};
+    observations.open={upload:opened.upload,preview:opened.preview,context:plainContext(context),liveBeforeAccept:opened.liveBeforeAccept,liveAfterAccept:opened.liveAfterAccept};
     if(scenario==="edit"){
       const edited=await edit(rows,b,h,context,command,pin);context=edited.context;rev=1;
       observations.patch={raw:edited.raw,selection:edited.selection,records:edited.records,affectedIds:edited.affectedIds,rootListChanged:edited.rootListChanged};
@@ -239,7 +268,8 @@ window.runBoundaryCostAttempt=async({approved,pin,profile,scenario,attemptId})=>
     observations.liveAfterTeardown=0;
     const selected=totals(rows.rows,rows.measured);
     selected.binaryOutputBodies=scenario==="edit"?[observations.patch.raw.bytes]:scenario==="snapshot"?observations.snapshot.chunks.map(x=>x.bytes):[];
-    selected.binaryInputBodies=opening?observations.open.upload.map(x=>x.bytes):scenario==="edit"?[pin.command.bytes]:[];
+    selected.binaryInputBodies=opening?observations.open.upload.map(x=>x.bytes):scenario==="edit"?[observations.inputs.command.bytes]:[];
+    observations.resources=resourceEvidence(approved);
     return {status:"Pass",profile,scenario,size:pin.size,attemptId,clock:calibrated,intervals:rows.rows,selected,
       observations,cache:{freshBrowserProcess:true,freshSelectedModule:true,explicitNoStore:true,
         warmupDisposableOpening:scenario==="warm-open",cacheHitClaim:false}};
