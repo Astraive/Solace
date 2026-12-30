@@ -215,17 +215,17 @@ export async function openSession<Input, C, R, V, E>(
       mayRelease = false;
       fail("binding-in-use");
     }
+    lineages.add(context.lineageId);
+    unregister = () => { lineages.delete(context.lineageId); };
     if (context.documentId !== requested.documentId) fail("scope-mismatch");
     if (typeof port.capture !== "function" || typeof port.invoke !== "function"
         || typeof port.subscribe !== "function") fail("invalid-binding");
-    lineages.add(context.lineageId);
-    unregister = () => { lineages.delete(context.lineageId); };
     if (cancelled()) fail("cancelled");
   } catch (error) {
-    unregister?.();
     if (mayRelease) {
       try { await port.release(); }
       catch { fail("cleanup-failed"); }
+      unregister?.();
     }
     throw error;
   }

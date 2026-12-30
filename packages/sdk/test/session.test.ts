@@ -390,3 +390,23 @@ test("failed release reserves its ambiguous lineage while another session remain
   expect(pb.released).toBe(0);
   await b.dispose();
 });
+
+test("cleanup failure on undelivered opening also reserves the known ambiguous lineage", async () => {
+  const factory = new RecordingFactory();
+  let cancelled = false;
+  const original = factory.open.bind(factory);
+  factory.open = async req => {
+    const port = await original(req);
+    port.releaseFailure = true;
+    cancelled = true;
+    return port;
+  };
+  await refuses(openSession(factory, A, () => cancelled), "cleanup-failed");
+  const originalPort = factory.ports[0]!;
+  expect(originalPort.released).toBe(1);
+  const alias = new RecordingPort(A, originalPort.identity.lineageId);
+  alias.release = () => originalPort.release();
+  factory.open = async () => alias;
+  await refuses(openSession(factory, A), "binding-in-use");
+  expect(originalPort.released).toBe(1);
+});
