@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "wasm010-core026-portable-history",
+  "fixtureRevision": 1,
+  "class": "synthetic-trace",
+  "issue": "WASM-010",
+  "purpose": "sealed-native-browser-engine-observation-comparison",
+  "provenance": {
+    "kind": "original-synthetic",
+    "creator": "Solace WASM-010 authorized QA contributor",
+    "source": "Independent literal translation of approved CORE-026 synthetic native checkpoints to current portable revision 0; no engine output used as expected, no external/user material. Supplemental fresh import/version contrast uses accepted WASM-007/CODEC-009 rules and fixture.",
+    "originRef": "https://github.com/Astraive/Solace/issues/136",
+    "permissionRef": "Authorized original synthetic test-only Solace contribution and narrow sealed paired verification.",
+    "permittedPurpose": "exact sealed native and separately emitted real browser verification only",
+    "permittedTargets": [
+      "rust-native-debug",
+      "rust-native-release",
+      "sandboxed-chromium-wasm010-sealed-verification"
+    ],
+    "redistributionPermitted": true,
+    "retention": "Preserve historical fixture revision and actual measured receipts; recheck on source/profile change; no general public replay, broader target or S1 claim."
+  },
+  "sourceRevision": "61852f4ee193f3b6e5f9b9afbb4718ab1f3b4316",
+  "sourceTree": "578ad87c44bea0da33b2f732644e593e278d3fcf",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3390,
+      "sha256": "e780e47a1d6d5356b51f2434140a06ff5b76f3fa332e67eab3aadbb4b4ef6c84"
+    },
+    {
+      "path": "calibrate.ts",
+      "bytes": 4754,
+      "sha256": "9ed0df359f8a1cff75ba1a619c09cc81427cff8c2542aa9c758c44c6750085e2"
+    },
+    {
+      "path": "compare.ts",
+      "bytes": 23502,
+      "sha256": "1a67ccd7402dfbee2bd82c6ed1cd75b23e577a0da8fa9940a5306d67f55160c7"
+    },
+    {
+      "path": "expected-v1.json",
+      "bytes": 64307,
+      "sha256": "32f4b818a94803dc1e8f439bedb77491fe503a79175d2a635e6badfd811ab7ca"
+    },
+    {
+      "path": "portable-B.json",
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    {
+      "path": "portable-C.json",
+      "bytes": 920,
+      "sha256": "53c0e076f983be04e40f9cda8f9ed26fdd8620791d25c201fca609f4cd1793f3"
+    },
+    {
+      "path": "portable-D.json",
+      "bytes": 1026,
+      "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+    },
+    {
+      "path": "portable-F.json",
+      "bytes": 1026,
+      "sha256": "a3fbd5be9740e5198528880d447ed148b8876cc0bbff1f2e32a2e67bf2dbda12"
+    },
+    {
+      "path": "wire.ts",
+      "bytes": 15050,
+      "sha256": "fdac8efb91582d8ebc11824a7db9b2904162d479d7d1ac4d76c86175012dc93a"
+    }
+  ],
+  "independentPreexecutionExpandedReferenceSha256": "2808260ee3d15629d7cc6ead38f7a617b44466689090e71d147527c8eb794b9f",
+  "acceptedInputs": "expected-v1.json records exact owner input manifest and accepted source pins; no duplicate seed or observed runtime files in comparator slice."
+}
