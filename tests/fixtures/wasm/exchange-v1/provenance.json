@@ -1,0 +1,204 @@
+{
+  "fixtureId": "wasm007-known-exchange-v1",
+  "fixtureRevision": 1,
+  "origin": "Original Solace synthetic independent source and exact accepted #117 known/#116 opaque-preview/#132 compact fixtures; no user document data.",
+  "creator": "Solace independent fixture contributors",
+  "permission": "WASM-007 scope authorized original synthetic public fixtures only",
+  "allowedTargets": [
+    "native known read-only/explicit import and scoped actual emitted ABI5 sandbox browser"
+  ],
+  "reviewDisposition": "Independent literal source and desk expected bytes; actual product proof separately recorded against exact source/artifact/runtime.",
+  "retention": "Retain small original fixture source, deterministic recipe and digest; regenerate large bytes from pinned recipe, recheck all on any scope/procedure change.",
+  "source": "Accepted normal #117 main 7a27df1afa1c6406d6d7565c91169ca5809f50cd; source codec v1 known-only. Opaque fixture is inert preview/refusal only.",
+  "sourceFiles": [
+    {
+      "name": "nested-canonical.json",
+      "bytes": 1189,
+      "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+      "path": "tests/fixtures/codec/round-trip-v1/known/nested-canonical.json"
+    },
+    {
+      "name": "nested-input.json",
+      "bytes": 1305,
+      "sha256": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef",
+      "path": "tests/fixtures/codec/round-trip-v1/known/nested-input.json"
+    },
+    {
+      "name": "unsupported-version-input.json",
+      "bytes": 426,
+      "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21",
+      "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json"
+    },
+    {
+      "name": "opaque-nested-noncanonical-input.json",
+      "bytes": 3165,
+      "sha256": "b1abae13297bd6aac3c695b419e28ffd1159ed7cb038cdcb9d55fa366ab260b5",
+      "path": "tests/fixtures/codec/import-preview-v1/qa-independent/opaque-nested-noncanonical-input.json"
+    }
+  ],
+  "generated": [
+    {
+      "name": "dense-empty.json",
+      "bytes": 311,
+      "sha256": "f0cb5bbf51b2728572d7a4deaf48c6754011fc72daefcdffdf6aeb72a5152105"
+    },
+    {
+      "name": "multi.json",
+      "bytes": 2620308,
+      "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f"
+    },
+    {
+      "name": "small-after.json",
+      "bytes": 131310,
+      "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+    },
+    {
+      "name": "small-before.json",
+      "bytes": 131309,
+      "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+    },
+    {
+      "name": "small-first.bin",
+      "bytes": 171,
+      "sha256": "9916e3808e224f1e08d17cdc62282949f5963770528551a3d527cb6548eb5f70"
+    },
+    {
+      "name": "small-fourth.bin",
+      "bytes": 171,
+      "sha256": "aa9645e762a1cc2ba138d5ae95fefba2bdb87603ef87a7466f7aa893e210ce96"
+    },
+    {
+      "name": "small-second.bin",
+      "bytes": 171,
+      "sha256": "ef0c83a7d7b0876ef0f81f0c11c0eff10a7c807296109a7dcf5f5ad4ff5f9c3d"
+    },
+    {
+      "name": "small-second.json",
+      "bytes": 131311,
+      "sha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5"
+    },
+    {
+      "name": "small-third.bin",
+      "bytes": 171,
+      "sha256": "12d90da3ebeb2e0828fe149f90164127ecaa2e9c4d243f1492f8b47f058c798e"
+    }
+  ],
+  "expected": [
+    {
+      "name": "dense-r1.sps1",
+      "bytes": 16777194,
+      "sha256": "b4ade21d55289be08dbccaf10121fa2b7b1723bc4d77f17e536904abe39eea4c"
+    },
+    {
+      "name": "multi-r0.sps1",
+      "bytes": 1160120,
+      "sha256": "cd56b8b287f4dd10f709fef629bb6abe29b38ab893900578ac57e5d2a1f03238"
+    },
+    {
+      "name": "nested-fresh-r0.sps1",
+      "bytes": 370,
+      "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990"
+    },
+    {
+      "name": "nested-r0.sps1",
+      "bytes": 370,
+      "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646"
+    },
+    {
+      "name": "small-r2.sps1",
+      "bytes": 58123,
+      "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+    },
+    {
+      "name": "small-r3.json",
+      "bytes": 131312,
+      "sha256": "33c882452cb3fadfaf42d57dcae2ddaa4e9c5e136ddb040afcec288facedcac6"
+    },
+    {
+      "name": "small-r3.sps1",
+      "bytes": 58124,
+      "sha256": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4"
+    },
+    {
+      "name": "small-r4.json",
+      "bytes": 131313,
+      "sha256": "10719bc40009c6fc637caad76071e13bdbf3752c00de343d2ec127cc4720fc8f"
+    },
+    {
+      "name": "small-r4.sps1",
+      "bytes": 58125,
+      "sha256": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3"
+    }
+  ],
+  "acceptedSourcePins": [
+    {
+      "name": "provenance.json",
+      "bytes": 23979,
+      "sha256": "21040eab1e4867ac44cf67d7992fa04b1ddec8a805b1516662e56d720682645f",
+      "path": "tests/fixtures/codec/round-trip-v1/provenance.json"
+    },
+    {
+      "name": "semantic-reference-v1.json",
+      "bytes": 13551,
+      "sha256": "80d7964a04c18aabfadbab9173a637fb548d971a049ec8331e27a8391360f720",
+      "path": "tests/fixtures/codec/round-trip-v1/semantic-reference-v1.json"
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 18118,
+      "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f",
+      "path": "tests/fixtures/wasm/compact-v1/provenance.json"
+    },
+    {
+      "name": "fixture_recipe.py",
+      "bytes": 2615,
+      "sha256": "c476ca1aead6ef41d474c36c6bfa6d1d9f64a4a6739af666b4aadc42d42301e5",
+      "path": "tests/fixtures/wasm/compact-v1/fixture_recipe.py"
+    },
+    {
+      "name": "wasm-dispatch.md",
+      "bytes": 9847,
+      "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2",
+      "path": "docs/architecture/contracts/wasm-dispatch.md"
+    }
+  ],
+  "procedurePins": [
+    {
+      "name": "fixture_recipe.py",
+      "bytes": 3945,
+      "sha256": "e22c26bb1a9d000409136fd0ceab13efe2577fc28d6176e15b3c1bfb330d4f03",
+      "path": "tests/fixtures/wasm/exchange-v1/fixture_recipe.py"
+    },
+    {
+      "name": "exchange-fixture.mjs",
+      "bytes": 21326,
+      "sha256": "a550bcfbd28ba6b9070800a5e0eac6178bd2d37d56b5650d7ee10c1774ed4067",
+      "path": "tests/browser/wasm/exchange-fixture.mjs"
+    },
+    {
+      "name": "run-bootstrap-browser.py",
+      "bytes": 22571,
+      "sha256": "a63518aef7422c4345dc3fd698eb2f9b0097703f84f7b1586cf9bdc16a1905b7",
+      "path": "tests/browser/wasm/run-bootstrap-browser.py"
+    },
+    {
+      "name": "bridge-exchange.test.ts",
+      "bytes": 1522,
+      "sha256": "e7cef7d589bed51af3c745762deeaa02ca32eb1f5f41163db9b3ab8e37f3fcdf",
+      "path": "tests/browser/wasm/bridge-exchange.test.ts"
+    },
+    {
+      "name": "bridge_exchange.rs",
+      "bytes": 12082,
+      "sha256": "05a2425852cda0e63fcf698039b11cb7add5bf95a44c62c7115434ae4c8b7d83",
+      "path": "crates/solace-wasm/tests/bridge_exchange.rs"
+    },
+    {
+      "name": "bridge_exchange_tests.rs",
+      "bytes": 2882,
+      "sha256": "84bc944cdbd799149c6c3d95751ac98cb04877b50716d3c1c457f4ed98c73f73",
+      "path": "crates/solace-wasm/src/bridge_exchange_tests.rs"
+    }
+  ],
+  "scope": "SPS1 and portable bytes explicit separate from dispatch; exact known roundtrip, missed compact recovery, stale/foreign/cancel, actual dense SCR1 and verified recovery; not browser/device memory or performance qualification."
+}
