@@ -77,6 +77,26 @@ enum Reason {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct DecodeDiagnostic(Reason);
 impl DecodeDiagnostic {
+    pub(crate) const fn is_unsupported_meaning(self) -> bool {
+        matches!(
+            self.0,
+            Reason::Portable(
+                PortableReason::UnsupportedFormat
+                    | PortableReason::UnsupportedFormatVersion
+                    | PortableReason::UnsupportedEncoding
+                    | PortableReason::UnsupportedSchema
+                    | PortableReason::UnsupportedValidationProfile
+                    | PortableReason::UnsupportedSegmentationProfile
+                    | PortableReason::UnsupportedRequiredFeature
+                    | PortableReason::UnsupportedFormatField
+            ) | Reason::Core(
+                PublicReason::UnsupportedSchema
+                    | PublicReason::UnsupportedValidationProfile
+                    | PublicReason::UnknownBlockType
+                    | PublicReason::UnknownMark
+            )
+        )
+    }
     pub const fn class(self) -> PublicClass {
         match self.0 {
             Reason::Portable(value) => value.class(),
