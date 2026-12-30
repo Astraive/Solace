@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "codec011-standalone-known-exchange",
+  "fixtureRevision": 1,
+  "productSource": {
+    "revision": "e43d980d8a05007ebe9092ec4a4c1a9841c0880d",
+    "tree": "1d190aaaf2e913e652cccf28f121e245867916a2"
+  },
+  "originAccepted": [
+    "https://github.com/Astraive/Solace/pull/916",
+    "https://github.com/Astraive/Solace/pull/912",
+    "https://github.com/Astraive/Solace/pull/919"
+  ],
+  "originals": [
+    {
+      "label": "seed",
+      "path": "examples/portable-exchange/example.solace.json",
+      "originalPath": "tests/fixtures/wasm/parity-v1/portable-A.json",
+      "bytes": 750,
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    },
+    {
+      "label": "command",
+      "path": "examples/portable-exchange/insert-nested.bin",
+      "originalPath": "tests/fixtures/wasm/parity-v1/insert-nested.bin",
+      "bytes": 199,
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    {
+      "label": "expected",
+      "path": "examples/portable-exchange/expected-edited.solace.json",
+      "originalPath": "tests/editor/wasm010-parity/portable-b.json",
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    {
+      "label": "unsupported",
+      "path": "examples/portable-exchange/unsupported-version.solace.json",
+      "originalPath": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+      "bytes": 426,
+      "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+    }
+  ],
+  "expected": {
+    "compact": {
+      "bytes": 234,
+      "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+    },
+    "selection": {
+      "blockId": "P1",
+      "utf8Byte": 5,
+      "utf16CodeUnit": 5,
+      "graphemeOrdinal": 5,
+      "affinity": "after",
+      "adjusted": false,
+      "lastMechanicalByte": 5
+    },
+    "baseRevision": "0",
+    "editedRevision": "1",
+    "freshRevision": "0",
+    "affectedIds": [
+      "G3",
+      "G1",
+      "P3"
+    ],
+    "rootListChanged": false,
+    "warning": "This walkthrough supports v1; keep the original file. Unsupported version; no new document opened.",
+    "unsupported": {
+      "outcome": "rejected-unsupported",
+      "coverage": "partial",
+      "sourceByteLength": 426,
+      "digestStatus": "not-computed",
+      "findingCount": 1,
+      "identity": null,
+      "reportLimit": null,
+      "diagnostic": {
+        "class": "schema-mismatch",
+        "reason": "unsupported-format-version",
+        "profile": "portable-format-v1"
+      }
+    }
+  },
+  "registryManifest": {
+    "schemaVersion": 1,
+    "fixtures": [
+      {
+        "revision": 1,
+        "class": "synthetic-trace",
+        "issue": "CODEC-011",
+        "criterion": "standalone-nondestructive-exchange",
+        "purpose": "standalone-portable-exchange-reference",
+        "targets": [
+          "rust-native-standalone",
+          "sandboxed-chromium-abi5-standalone"
+        ],
+        "id": "codec011-standalone-known-exchange",
+        "inputs": [
+          {
+            "label": "seed",
+            "path": "examples/portable-exchange/example.solace.json",
+            "byteLength": 750,
+            "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+          },
+          {
+            "label": "expected",
+            "path": "examples/portable-exchange/expected-edited.solace.json",
+            "byteLength": 920,
+            "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+          },
+          {
+            "label": "unsupported",
+            "path": "examples/portable-exchange/unsupported-version.solace.json",
+            "byteLength": 426,
+            "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Exact copies of accepted original synthetic CORE-026 translated known portable A/B and supported transport command plus the independent accepted CODEC-009 version-2 refusal. New exact lower-case example locators and narrow CODEC-011 purpose; no old QA005 lookup alias or policy widening.",
+          "creator": "Authorized original Solace fixture contributors and independent QA reference",
+          "originRef": "https://github.com/Astraive/Solace/issues/161",
+          "permissionRef": "Project-authorized CODEC-011 standalone synthetic native and ordinary browser example verification, existing approved original synthetic material only.",
+          "permittedPurpose": "standalone-portable-exchange-reference",
+          "permittedTargets": [
+            "rust-native-standalone",
+            "sandboxed-chromium-abi5-standalone"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "authored-literal",
+            "encoding": "utf-8",
+            "lineEndings": "LF"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Known A open at r0; one actual batch inserts nested G3 and P3; mapped caret P1 byte/code unit/EGC 5 After; r1 canonical B 920 bytes; separate known preview/accept opens fresh lineage r0 and exact reexport.",
+          "contrast": "Unsupported version 2 read-only preview returns actual finite schema-mismatch/unsupported-format-version/portable-format-v1, original bytes and prior working state unchanged, no new admitted document.",
+          "limitation": "Source-checkout standalone known-only original synthetic example; no installed package, external format, general browser history, host storage or release claim."
+        }
+      },
+      {
+        "revision": 1,
+        "class": "synthetic-trace",
+        "issue": "CODEC-011",
+        "criterion": "standalone-nondestructive-exchange",
+        "purpose": "standalone-portable-exchange-reference",
+        "targets": [
+          "rust-native-standalone",
+          "sandboxed-chromium-abi5-standalone"
+        ],
+        "id": "codec011-standalone-command-frame",
+        "inputs": [
+          {
+            "label": "command",
+            "path": "examples/portable-exchange/insert-nested.bin",
+            "byteLength": 199,
+            "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+          }
+        ],
+        "provenance": {
+          "kind": "original-synthetic",
+          "source": "Exact copies of accepted original synthetic CORE-026 translated known portable A/B and supported transport command plus the independent accepted CODEC-009 version-2 refusal. New exact lower-case example locators and narrow CODEC-011 purpose; no old QA005 lookup alias or policy widening.",
+          "creator": "Authorized original Solace fixture contributors and independent QA reference",
+          "originRef": "https://github.com/Astraive/Solace/issues/161",
+          "permissionRef": "Project-authorized CODEC-011 standalone synthetic native and ordinary browser example verification, existing approved original synthetic material only.",
+          "permittedPurpose": "standalone-portable-exchange-reference",
+          "permittedTargets": [
+            "rust-native-standalone",
+            "sandboxed-chromium-abi5-standalone"
+          ],
+          "redistributionPermitted": true,
+          "generation": {
+            "method": "deterministic-generator",
+            "generatorId": "wasm010-core026-fixed-command-frames",
+            "sourceRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+            "version": "1",
+            "seed": 0,
+            "parametersSha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b",
+            "encoding": "binary",
+            "lineEndings": "none"
+          },
+          "retention": "preserve-historical-revisions"
+        },
+        "expectation": {
+          "checkpoint": "Known A open at r0; one actual batch inserts nested G3 and P3; mapped caret P1 byte/code unit/EGC 5 After; r1 canonical B 920 bytes; separate known preview/accept opens fresh lineage r0 and exact reexport.",
+          "contrast": "Unsupported version 2 read-only preview returns actual finite schema-mismatch/unsupported-format-version/portable-format-v1, original bytes and prior working state unchanged, no new admitted document.",
+          "limitation": "Source-checkout standalone known-only original synthetic example; no installed package, external format, general browser history, host storage or release claim."
+        }
+      }
+    ]
+  }
+}
