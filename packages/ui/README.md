@@ -49,7 +49,10 @@ or explicitly decline the invalid input. A document's user-authored
 colors are not part of this validation.
 
 The original UI-003 fixture builds a single local JavaScript artifact
-from the actual token entry using the pinned Bun. Separate synthetic
+from the actual token entry using the pinned Bun. The actual emitted
+entrypoint manifest records its direct and transitive module closure
+and confirms a single JavaScript output without external imports.
+Separate synthetic
 native-style and actual browser CSSOM resolvers load those same bytes.
 They resolve both themes and compare all 26 role names, canonical values
 and numerical sRGB relative luminance (absolute tolerance 1e-12).

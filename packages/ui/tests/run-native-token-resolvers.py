@@ -113,6 +113,33 @@ def verify(actual, schema):
                 and negative["acceptedSnapshotUnchanged"] is True, "missing-role-fallback")
 
 
+def verify_packed_manifest(metafile, artifact):
+    actual = json.loads(metafile.read_bytes())
+    entry = "packages/ui/src/tokens.ts"
+    data = "packages/ui/src/token-data.ts"
+    inputs = actual["inputs"]
+    require(set(inputs) == {entry, data}, "packed-input-closure")
+    direct = inputs[entry]["imports"]
+    require(len(direct) == 2 and all(edge == {
+        "path": data, "kind": "import-statement", "original": "./token-data",
+    } for edge in direct), "packed-direct-imports")
+    require(inputs[data]["imports"] == [], "packed-transitive-imports")
+    require(all(inputs[name]["format"] == "esm" and inputs[name]["bytes"] == (ROOT / name).stat().st_size
+                for name in (entry, data)), "packed-source-inputs")
+    outputs = actual["outputs"]
+    require(len(outputs) == 1 and set(outputs) == {"./packed-tokens.mjs"}, "packed-single-output")
+    output = outputs["./packed-tokens.mjs"]
+    require(output["bytes"] == artifact.stat().st_size and output["entryPoint"] == entry
+            and output["imports"] == [] and set(output["inputs"]) == {entry, data}
+            and sorted(output["exports"]) == ["SEMANTIC_THEMES", "SEMANTIC_TOKEN_ROLES", "validateSemanticTokens"],
+            "packed-output-imports")
+    return {"pin": pin(metafile), "entryPoint": entry, "directImportStatements": len(direct),
+            "directModulePaths": sorted({edge["path"] for edge in direct}),
+            "transitiveImportsBeyondDirect": inputs[data]["imports"],
+            "moduleClosure": sorted(inputs), "emittedImports": output["imports"],
+            "emittedExports": output["exports"], "outputs": len(outputs)}
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--bun-executable", type=Path, required=True)
@@ -147,18 +174,22 @@ def main():
         receipt["bun"] = {"version": "1.5.0", **pin(bun)}
         stage = "packed-artifact"
         artifact = out / "packed-tokens.mjs"
+        metafile = out / "packed-entrypoint-manifest.json"
         receipt["packCommand"] = ["pinned bun", "build", "packages/ui/src/tokens.ts",
                                   "--target=browser", "--format=esm", "--packages=external",
-                                  "--outfile", "packed-tokens.mjs (external output)"]
+                                  "--outfile", "packed-tokens.mjs (external output)",
+                                  "--metafile=packed-entrypoint-manifest.json (external output)"]
         receipt["actualPackProcess"] = run([
             bun, "build", ROOT / "packages/ui/src/tokens.ts", "--target=browser",
             "--format=esm", "--packages=external", "--outfile", artifact,
+            "--metafile=" + str(metafile),
         ], out, "pack", 60, env)
         require(receipt["actualPackProcess"]["exitCode"] == 0
                 and not receipt["actualPackProcess"]["timedOut"] and artifact.is_file(),
                 "pack-failed")
         require(0 < artifact.stat().st_size <= 131072, "artifact-extent")
         receipt["packedArtifact"] = pin(artifact)
+        receipt["packedEntrypointManifest"] = verify_packed_manifest(metafile, artifact)
         receipt["status"] = "Fail"
 
         stage = "native-runtime"
@@ -264,6 +295,7 @@ def main():
         require(native["negative"] == observed["negative"], "paired-missing-role")
         stage = "post-source-and-artifact"
         require(source_identity() == source and pin(artifact) == receipt["packedArtifact"]
+                and verify_packed_manifest(metafile, artifact) == receipt["packedEntrypointManifest"]
                 and pin(bun) == {k: receipt["bun"][k] for k in ("bytes", "sha256")}
                 and pin(browser_bin) == receipt["browserArtifact"], stage)
         receipt.update({"status": "Pass", "sourceAndPackedArtifactUnchanged": True,
