@@ -31,7 +31,11 @@ Cancellation first invalidates the exact attempt in the caller slot:
   cancellation belonging to an old attempt cannot replace or close the
   newer current binding. A successful close/teardown is an observed
   acknowledgement, not a conclusion drawn from losing a JS reference;
-  an exception or uncertain release is not a successful cleanup result.
+  the test owner claims cleanup before the first native release call.
+  An exception or uncertain release is not a successful cleanup result:
+  do not reenter that release or start a new attempt through this owner.
+  A separate pure synthetic caller callback control verifies the
+  irreversible claim; it does not simulate or measure a native failure.
 
 The [native handle authority contract](../architecture/contracts/wasm-handles.md)
 and [exchange contract](../architecture/contracts/wasm-exchange.md)
@@ -99,6 +103,8 @@ locks, approved artifact identity, actual producer byte roles and
 tracked input/admission pins, and permits only the scoped verification
 paths in the separately measured consumer. It refuses a stale source
 pair and optimized assertions before runtime (the corresponding actual
-negative receipts remain **Not run**). It rechecks all identities after
+negative receipts remain **Not run**). The corrected actual browser
+source is separate from the subsequent type-only declaration and
+qualification record. It rechecks all identities after
 runtime. Reproduction on a later source needs reviewed evidence, not a
 claim that an earlier artifact was built from that later tree.
