@@ -2,9 +2,11 @@
 import {readFileSync} from "node:fs";
 import {audit} from "./compare";
 import {check} from "./wire";
+import {admitTarget} from "./registry";
 import {compareTrace} from "../../../packages/test-kit/src/trace-assertions";
 const path=Bun.argv[2];check(path&&Bun.argv.length===3,"usage");
 const captured=readFileSync(path);
+await admitTarget("rust-native-debug");
 const segments:{expected:any;observed:any}[]=[];
 const admitted=audit(captured,(expected,observed)=>segments.push({expected,observed}));check(admitted.status==="Pass","baseline");
 check(segments.length===4,"shared-segment-count");

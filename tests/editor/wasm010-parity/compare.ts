@@ -9,6 +9,8 @@ import {dirname,resolve} from "node:path";
 import {compareTrace} from "../../../packages/test-kit/src/trace-assertions";
 import {adoption,check,diagnostic,exactKeys,hexBytes,InvalidWitness,normalized,request,response,selection,snapshot} from "./wire";
 
+import {admitTarget} from "./registry";
+
 const maxReceipt=1024*1024;
 const SCOPE="wasm010-sealed-parity-fixture-v1";
 const ID="wasm010-core026-portable-history";
@@ -344,21 +346,23 @@ function browserBinding(receiptPath:string,browserPath:string,browser:Uint8Array
 if(import.meta.main){
  const [nativePath,browserPath,browserReceiptPath,...rest]=Bun.argv.slice(2);
  check(nativePath&&rest.length===0,"usage");
+ const admissions=[await admitTarget("rust-native-debug"),await admitTarget("rust-native-release")];
  const native=readFileSync(nativePath);const n=audit(native);
  if(!browserPath||!browserReceiptPath){
-  console.log(JSON.stringify({scope:"native-only-companion-audit-not-paired",fixtureSha256:hash(oracleRaw),native:n,browser:"Not run",
+  console.log(JSON.stringify({scope:"native-only-companion-audit-not-paired",fixtureSha256:hash(oracleRaw),native:n,fixtureAdmissions:admissions,browser:"Not run",
     comparisonStatus:"Not run",reason:"exact-browser-observation-and-run-receipt-required"}));
   if(n.status!=="Pass"||browserPath)process.exitCode=1;
  }else{
   try{
+   admissions.push(await admitTarget("sandboxed-chromium-wasm010-sealed-verification"));
    const browser=readFileSync(browserPath);const b=audit(browser);
    const binding=browserBinding(browserReceiptPath,browserPath,browser);
    const exactBoth=n.status==="Pass"&&b.status==="Pass"&&bytesEqual(native,browser);
-   console.log(JSON.stringify({scope:"sealed-fixed-fixture-semantic-comparison-only",fixtureSha256:hash(oracleRaw),native:n,browser:b,browserBinding:binding,exactBoth,
+   console.log(JSON.stringify({scope:"sealed-fixed-fixture-semantic-comparison-only",fixtureSha256:hash(oracleRaw),native:n,fixtureAdmissions:admissions,browser:b,browserBinding:binding,exactBoth,
     comparisonStatus:exactBoth?"Pass":"Fail",limitation:"Native execution source/receipt and browser producer/artifact/runtime independently reviewed separately. Not general or product history parity."}));
    if(!exactBoth)process.exitCode=1;
   }catch(error){
-   console.log(JSON.stringify({scope:"sealed-fixed-fixture-semantic-comparison-only",fixtureSha256:hash(oracleRaw),native:n,browser:"Not run",
+   console.log(JSON.stringify({scope:"sealed-fixed-fixture-semantic-comparison-only",fixtureSha256:hash(oracleRaw),native:n,fixtureAdmissions:admissions,browser:"Not run",
     comparisonStatus:"Not run",field:error instanceof InvalidWitness?error.field:"browser.receiptUnavailable"}));
    process.exitCode=1;
   }
