@@ -1,0 +1,77 @@
+{
+  "schema": "solace.ui003-resolver-fixtures.v1",
+  "fixtureId": "ui003-native-browser-token-resolver",
+  "fixtureRevision": 1,
+  "origin": "Original synthetic fixture for NeerajCodz's owner-authorized Solace UI-003 contribution. Role values and names from exact accepted UI-001/UI-002 source; no user content, external assets or renderer package.",
+  "acceptedInputs": [
+    {
+      "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+      "path": "docs/design/monochrome-token-contract.md",
+      "bytes": 7980,
+      "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+    },
+    {
+      "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+      "path": "packages/ui/src/tokens.ts",
+      "bytes": 4310,
+      "sha256": "b989d65ea2a26495cdac0a2807f4422ad9ad2ade23702a0ca794ffdcf2493fce"
+    },
+    {
+      "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+      "path": "packages/ui/package.json",
+      "bytes": 392,
+      "sha256": "ea7695608c5e977d2d91d3f67935640a7462a68d7f3d212c55c4a5706fad6c2b"
+    },
+    {
+      "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+      "path": "bun.lock",
+      "bytes": 1429,
+      "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "packages/ui/tests/native-token-entry.test.ts",
+      "bytes": 1793,
+      "sha256": "be1214a7599fa9a4e2a7307eb8d2013511368f4e4d11e6106dfee904a80d7fbf"
+    },
+    {
+      "path": "packages/ui/tests/native-token-resolvers/native-resolver.mjs",
+      "bytes": 2155,
+      "sha256": "f415f296dcb64fd22262033068859ab66764d41bcfae8d23e87be0950c9198d9"
+    },
+    {
+      "path": "packages/ui/tests/native-token-resolvers/browser-resolver.mjs",
+      "bytes": 2911,
+      "sha256": "c045c891ec5fe551d23df9f662affa04aaf390e35b33a875e994e5a5e0df99be"
+    },
+    {
+      "path": "packages/ui/tests/native-token-resolvers/browser.html",
+      "bytes": 345,
+      "sha256": "72b870d94cbf43946c46984853cfd151986dbc0b113ce3f19140ee67c4db0599"
+    },
+    {
+      "path": "packages/ui/tests/run-native-token-resolvers.py",
+      "bytes": 15161,
+      "sha256": "2a4ce108ae0e62d80777bb42c5e5ade59cbe63bcc10960bb57bf6ed09e0fe8c1"
+    }
+  ],
+  "generatedArtifact": {
+    "source": "packages/ui/src/tokens.ts (existing ./tokens export)",
+    "procedure": "pinned Bun 1.5.0 browser-target ESM bundle with external packages, single local .mjs path, no distribution",
+    "negative": "generate from actual validated copy for each mode; remove exact selection-mark role; require typed missing-role refusal"
+  },
+  "permission": "Owner-authorized scoped original synthetic UI-003 qualification in Astraive/Solace; independent admission review required before public evidence. No separate registry or license grant.",
+  "targets": [
+    "pinned Bun 1.5.0 native-style synthetic data resolver (not device)",
+    "reviewed Chromium 156.0.8078.159 / Playwright 1.62.0 actual local browser computed-color resolver"
+  ],
+  "notQualified": [
+    "React Native device runtime",
+    "native font metrics",
+    "released package distribution",
+    "product component accessibility"
+  ],
+  "retention": "Preserve exact source and artifact pins and safe actual snapshots/refusals; recheck material changes to source, artifact, origin, target or usage.",
+  "reviewDate": "2026-12-30"
+}
