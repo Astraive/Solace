@@ -1,7 +1,7 @@
 """SDK-009 actual scoped descriptor registration + genuine ordinary ABI5 command.
 
-Isolated source-only proof; final public entry/package work belongs to serial
-integration. No product renderer, plugin loading, history or custom schema.
+Joined public-entry source proof; installed package recording is a separate
+target. No product renderer, plugin loading, history or custom schema.
 """
 from __future__ import annotations
 import argparse
@@ -20,27 +20,42 @@ ROOT=HERE.parents[2]
 SPEC=importlib.util.spec_from_file_location("accepted_sdk004_runner",HERE/"run-commands-browser.py")
 P=importlib.util.module_from_spec(SPEC); SPEC.loader.exec_module(P)
 require,pin,read_bounded=P.require,P.pin,P.read_bounded
-PRODUCT={"revision":"8fde20e62154df3f7b58678d5c9e877722c5633d","tree":"4cf917b000f2088984ac591e807fd5f3c1925323"}
-ACCEPTED={"revision":"662c464b857d91cf712d838ab7ee4f79d23a8b51","tree":"71c485b0f523b9e2c6508f2823887a3c961a1aa7"}
-PAIR="75db6caea107817371a3ade427b888b4625abb5a0dd6a23fb30a90ac31d5fc0e"
-PRODUCER_SHA="db2851dd70857fb880bd602ef5e50cf24100cb7c16246b3e652c5e859c657fdc"
-FIXTURE_REL="tests/fixtures/sdk/extensions-v1/fixture-v1.json"
-FIXTURE_SHA="e26ad110c0b4015b7dfb647323bf603620ef7f27f3ea48725af307a574a7bd85"
+PRODUCT={"revision":"90fff0adb5f009001be57eb6a08988ca27a73e1d","tree":"0ccec638f9fcea1dde622879a97702ca91490f37"}
+ACCEPTED=PRODUCT.copy()
+PAIR="b46f838aedb29338972b81f62b48a135ff918d034d146ff4effa7ed243f9b1bd"
+PRODUCER_SHA="48e8156982897d79d76593ebc96383439fdee3f8fda946cd75555941b8c08d40"
+APPROVED_SHA="eaeb5a19eac9bec8cbb053c817ed83c4edb0cc2827b9da5196cd5c1d64babc3f"
+MANIFEST_SHA="90871485f9a96f4383ce6b36bb7ab9018613d50ad68bb64f3610e53c72f65e0e"
+HISTORICAL_ACCEPTED={"revision":"662c464b857d91cf712d838ab7ee4f79d23a8b51","tree":"71c485b0f523b9e2c6508f2823887a3c961a1aa7"}
+HISTORICAL_FIXTURE_REL="tests/fixtures/sdk/extensions-v1/fixture-v1.json"
+HISTORICAL_FIXTURE_SHA="e26ad110c0b4015b7dfb647323bf603620ef7f27f3ea48725af307a574a7bd85"
+FIXTURE_REL="tests/fixtures/sdk/extensions-v1/joined-admission-v1.json"
+FIXTURE_SHA="bea5b8f5fcf054bdbb7855a1b2f468b778d6f20917721d9cb8b25229c84553bf"
 DESCRIPTORS_REL="tests/fixtures/sdk/extensions-v1/descriptors-v1.json"
 DESCRIPTORS_SHA="833aea7c357e5d1b9ac77f023e413ad131625f47a12af5e642c62baa2b214cb2"
 INPUTS={k:v for k,v in P.INPUTS.items() if k!="lateDuplicate"}
+SHARED_REGISTRATION={
+    "packages/sdk/src/index.ts","packages/sdk/package.json","packages/sdk/tsconfig.json",
+    "packages/sdk/scripts/check-headless.ts",
+}
+VERIFICATION_PROCEDURES={"packages/sdk/test/verify-packed.py"}
 PROCEDURES=(
     "packages/sdk/src/extensions.ts","packages/sdk/test/extensions.test.ts",
+    "packages/sdk/test/extension-stream.test.ts","packages/sdk/test/headless.test.ts",
     "tests/browser/sdk/extensions-fixture.ts","tests/browser/sdk/tsconfig.extensions.json",
-    "tests/browser/sdk/run-extensions-browser.py",FIXTURE_REL,DESCRIPTORS_REL,
+    "tests/browser/sdk/run-extensions-browser.py",FIXTURE_REL,HISTORICAL_FIXTURE_REL,DESCRIPTORS_REL,
     "tests/browser/sdk/commands-fixture.ts","tests/browser/sdk/run-commands-browser.py",
     "tests/browser/sdk/tsconfig.json","packages/sdk/src/index.ts","packages/sdk/src/session.ts",
-    "packages/sdk/src/commands.ts","packages/sdk/package.json","packages/sdk/tsconfig.json",
+    "packages/sdk/src/commands.ts","packages/sdk/src/changes.ts","packages/sdk/package.json",
+    "packages/sdk/tsconfig.json","packages/sdk/tsconfig.test.json","packages/sdk/scripts/check-headless.ts",
+    "packages/sdk/test/verify-packed.py","scripts/check-bun-workspace.ts","tests/workspace/bun-bootstrap.test.ts",
 )
-ALLOWED_ISOLATED={
+ALLOWED_JOINED=SHARED_REGISTRATION|VERIFICATION_PROCEDURES|{
     "packages/sdk/src/extensions.ts","packages/sdk/test/extensions.test.ts",
+    "packages/sdk/test/extension-stream.test.ts","packages/sdk/test/headless.test.ts",
     "tests/browser/sdk/extensions-fixture.ts","tests/browser/sdk/tsconfig.extensions.json",
-    "tests/browser/sdk/run-extensions-browser.py",FIXTURE_REL,DESCRIPTORS_REL,
+    "tests/browser/sdk/run-extensions-browser.py",FIXTURE_REL,HISTORICAL_FIXTURE_REL,DESCRIPTORS_REL,
+    "scripts/check-bun-workspace.ts","tests/workspace/bun-bootstrap.test.ts",
 }
 HTML=(b'<!doctype html><meta charset="utf-8"><title>SDK-009 known extension fixture</title>'
       b'<script type="module">import {runSdkExtensions} from "/sdk-extension-fixture.mjs";'
@@ -59,21 +74,53 @@ def admitted():
     raw=source_value(FIXTURE_REL,32768);fixture_pin=pin(raw)
     require(fixture_pin["sha256"]==FIXTURE_SHA,"fixture-admission-digest")
     fixture=json.loads(raw)
-    require(fixture["schema"]=="solace.sdk009-fixture-admission.v1" and fixture["fixtureId"]=="sdk009-explicit-known-extension-command@1" and
+    require(fixture["schema"]=="solace.sdk009-joined-admission.v1" and fixture["fixtureId"]=="sdk009-explicit-known-extension-command@1" and
             fixture["acceptedSource"]==ACCEPTED and all(fixture["productSource"][k]==v for k,v in PRODUCT.items()) and
             fixture["productSource"]["buildPairId"]==PAIR and fixture["productSource"]["producerReceiptSha256"]==PRODUCER_SHA and
+            fixture["productSource"]["approvedRecordSha256"]==APPROVED_SHA and fixture["productSource"]["manifestSha256"]==MANIFEST_SHA and
+            fixture["productSource"]["browserRuntimeStatus"]=="Not run" and
             set(fixture["inputs"])==set(INPUTS) and fixture["artifactScope"]=="wasm007-explicit-exchange-v1" and
             fixture["fixtureRevision"]==1 and fixture["abiRevision"]==5,"fixture-schema")
-    require(git("rev-parse",ACCEPTED["revision"]+"^{tree}")==ACCEPTED["tree"],"accepted-sdk-source")
+    historic=fixture["historicalAdmission"]
+    historical_raw=source_value(HISTORICAL_FIXTURE_REL,32768)
+    historical_pin=pin(historical_raw)
+    require(historic["path"]==HISTORICAL_FIXTURE_REL and historical_pin=={k:historic[k] for k in ("bytes","sha256")}
+            and historical_pin["sha256"]==HISTORICAL_FIXTURE_SHA,"historical-admission-digest")
+    historical=json.loads(historical_raw)
+    require(historical["acceptedSource"]==HISTORICAL_ACCEPTED and historical["fixtureId"]==fixture["fixtureId"] and
+            all(historical[k]==fixture[k] for k in ("inputs","expected","descriptorSource","fixtureRevision","abiRevision")),
+            "historical-fixture-semantics")
+    require(git("rev-parse",ACCEPTED["revision"]+"^{tree}")==ACCEPTED["tree"] and
+            git("rev-parse",HISTORICAL_ACCEPTED["revision"]+"^{tree}")==HISTORICAL_ACCEPTED["tree"],"accepted-sdk-source")
     P.git("merge-base","--is-ancestor",ACCEPTED["revision"],"HEAD")
     changed=set(git("diff","--name-only",ACCEPTED["revision"],"HEAD").splitlines())
-    require(changed<=ALLOWED_ISOLATED,"isolated-consumer-source-scope")
+    require(changed==ALLOWED_JOINED,"joined-consumer-source-scope")
+    policy=fixture["integrationPolicy"]
+    require(set(policy["plannedSharedRegistrationDeltas"])==SHARED_REGISTRATION and
+            set(policy["plannedVerificationProcedureDeltas"])==VERIFICATION_PROCEDURES,"joined-reviewed-delta-scope")
+    # Preserve the accepted ordinary artifact guard on all product/toolchain
+    # paths and unmodified root locks. No historical lock exception.
     source=P.current_source(PRODUCT)
-    require(len({row["path"] for row in fixture["sourcePins"]})==len(fixture["sourcePins"]),"source-pin-inventory")
-    for row in fixture["sourcePins"]:
-        path=row["path"];expected={k:row[k] for k in ("bytes","sha256")}
-        require(pin(P.git("show",ACCEPTED["revision"]+":"+path))==expected and pin(source_value(path))==expected,
-                "accepted-source-pin")
+    current_pins={row["path"]:row for row in fixture["sourcePins"]}
+    old_pins={row["path"]:row for row in historical["sourcePins"]}
+    require(len(current_pins)==len(fixture["sourcePins"])==21 and len(old_pins)==len(historical["sourcePins"])==13 and
+            set(old_pins)<=set(current_pins),"source-pin-inventory")
+    for path,row in old_pins.items():
+        require(pin(P.git("show",HISTORICAL_ACCEPTED["revision"]+":"+path))=={k:row[k] for k in ("bytes","sha256")},
+                "historical-source-pin")
+    changed_historical={row["historical"]["path"]:row for row in fixture["changedHistoricalSources"]}
+    require(set(changed_historical)=={p for p in old_pins if old_pins[p]!=current_pins[p]} and
+            all(row=={"historical":old_pins[path],"acceptedCurrent":current_pins[path]} for path,row in changed_historical.items()),
+            "historical-current-pin-deltas")
+    for path,row in current_pins.items():
+        expected={k:row[k] for k in ("bytes","sha256")}
+        require(pin(P.git("show",ACCEPTED["revision"]+":"+path))==expected,"accepted-source-pin")
+        if path not in SHARED_REGISTRATION|VERIFICATION_PROCEDURES:
+            require(pin(source_value(path))==expected,"current-source-preservation")
+    source["historicalAdmission"]={"path":HISTORICAL_FIXTURE_REL,**historical_pin}
+    source["historicalAcceptedSource"]=HISTORICAL_ACCEPTED
+    source["sharedRegistrationDeltaPins"]={p:pin(source_value(p)) for p in sorted(SHARED_REGISTRATION)}
+    source["verificationDeltaPins"]={p:pin(source_value(p)) for p in sorted(VERIFICATION_PROCEDURES)}
     values={}
     for name,path in INPUTS.items():
         row=fixture["inputs"][name]
@@ -93,7 +140,8 @@ def admitted():
 def exact_artifact(args,source):
     approved,served,identity=P.exact_artifact(args,source)
     raw=read_bounded(args.producer_receipt.resolve(),65536)
-    require(pin(raw)["sha256"]==PRODUCER_SHA and json.loads(raw)["buildPairId"]==PAIR,"historical-producer-pin")
+    require(pin(raw)["sha256"]==PRODUCER_SHA and json.loads(raw)["buildPairId"]==PAIR and
+            identity["approvedRecord"]["sha256"]==APPROVED_SHA and identity["manifestSha256"]==MANIFEST_SHA,"current-producer-pin")
     return approved,served,identity
 
 def validate(actual,fixture,values):
@@ -158,7 +206,7 @@ def main():
     args=parser.parse_args()
     out=P.fresh_receipt_dir(args.receipt_dir,(args.artifact_root,))
     receipt={"schema":"solace.sdk009-extension-browser-receipt.v1",
-        "scope":"Actual isolated known-only extension descriptor registration and checked ordinary ABI5 command; no public package, SDK projection/history, custom schema or renderer execution claim.",
+        "scope":"Actual joined public-entry known-only extension registration and checked ordinary ABI5 command; separate installed package recording, no SDK projection/history, custom schema or renderer execution in this browser fixture.",
         "actualStatus":"Not run","browserExecuted":False}
     status,code="Not run",4
     try:

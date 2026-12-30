@@ -2,13 +2,13 @@
 // reader below is reused from accepted SDK-004's exact reviewed fixture;
 // production headless SDK never imports this fixture or concrete binding.
 import {
-  SDK_SESSION_CONTRACT,
+  SDK_SESSION_CONTRACT, registerExtensions, openRegisteredSession, invokeRegisteredCommand, resolveRegisteredRenderer,
   type BindingContext, type CommandBatch, type CommandOperation, type BindingCommandReply,
   type BindingDelivery, type BindingOperation, type ScopedSessionBinding,
+  type ExtensionManifest, type ExtensionBindingCapabilities, type ExtensionProposal, type ExtensionCommand, type ExtensionRenderer,
 } from "../../../packages/sdk/src/index.ts";
+// Test-only explicit baseline capture, not a second public authority path.
 import { captureSessionBaseline, subscribeSessionBinding } from "../../../packages/sdk/src/session.ts";
-import { registerExtensions, openRegisteredSession, invokeRegisteredCommand, resolveRegisteredRenderer,
-  type ExtensionManifest, type ExtensionBindingCapabilities, type ExtensionProposal, type ExtensionCommand, type ExtensionRenderer } from "../../../packages/sdk/src/extensions.ts";
 import type {
   ExchangeBinding, ExchangeInitializationOptions, ExchangeInitialization,
   DispatchContext, DocumentHandle, PortableTarget, SnapshotCompletion, TransferStarted, DecodedCompact,
