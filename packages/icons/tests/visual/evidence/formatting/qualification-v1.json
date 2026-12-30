@@ -1,0 +1,243 @@
+{
+  "acceptedBase": {
+    "revision": "d36b9a25e0818c150841bfda8a7b71e38efc42ca",
+    "tree": "661d0d136f2e321cddab1767783c33b989812f7e"
+  },
+  "actualTests": {
+    "browser.log": {
+      "bytes": 16,
+      "observed": "actual exit 0, formatting Pass",
+      "sha256": "41007149a706e7dd51f9737c5e2cabc2efea74b80b3f9fae7a3b2fc0c2a43bcb",
+      "status": "Pass"
+    },
+    "frozen-install.log": {
+      "bytes": 83,
+      "observed": "Pinned Bun frozen install from fresh isolated copied verified cache; root lock bytes unchanged",
+      "sha256": "42297c3d338559050590e132e3c7065151d7b94cef9e621a6223e0fa8a4e56f8",
+      "status": "Pass"
+    },
+    "icons-strict.log": {
+      "bytes": 43,
+      "observed": "256 typechecked files, no errors",
+      "sha256": "cd4eaf7e6aa7442cc4591fb43929e8b6a3a7962aae4981f18f98ddd1e0aed5df",
+      "status": "Pass"
+    },
+    "icons-tests.log": {
+      "bytes": 4938,
+      "observed": "54/54 actual tests (8 formatting, 1 prior edit action, 45 prior source grammar), 281 expectations",
+      "sha256": "86116b77c9d0085ca86b70ae61cc3dae36dda5ac0845273761f950c4d396cf87",
+      "status": "Pass"
+    },
+    "lock-after.txt": {
+      "bytes": 152,
+      "observed": "identical root lock SHA inventory",
+      "sha256": "73d98be2ec015eef99c933fd186bc957a1d27a7e32637032658c93bf77168094",
+      "status": "Pass"
+    },
+    "lock-before.txt": {
+      "bytes": 152,
+      "observed": "actual root lock SHA inventory",
+      "sha256": "73d98be2ec015eef99c933fd186bc957a1d27a7e32637032658c93bf77168094",
+      "status": "Pass"
+    },
+    "pixel-calibration.log": {
+      "bytes": 100,
+      "observed": "2/2 accepted generic pixel diagnostics",
+      "sha256": "121a8c46dc569fa3abc871d569cfafceb86973dc072049bcc17035cad2deb335",
+      "status": "Pass"
+    },
+    "repository-check.log": {
+      "bytes": 0,
+      "observed": "actual exit 0, empty stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "Pass"
+    },
+    "root-bootstrap.log": {
+      "bytes": 1442,
+      "observed": "17/17, 125 expectations",
+      "sha256": "a9a32a19936a4073be5a56d77bba61babef8137fde9fc687c9672b984c758c35",
+      "status": "Pass"
+    },
+    "root-check.log": {
+      "bytes": 246,
+      "observed": "actual root Bun checks passed",
+      "sha256": "707cc4741045cd3b4f5c181a4ce9d33db10acb8909a9d76faf72c770a5891fee",
+      "status": "Pass"
+    },
+    "source-after.txt": {
+      "bytes": 82,
+      "observed": "same measured Git source/tree",
+      "sha256": "b42840dadc1dabce40662a6bdd0ba537c517788a30ab4cda5a407e9f2b4a0747",
+      "status": "Pass"
+    },
+    "source-before.txt": {
+      "bytes": 82,
+      "observed": "clean measured Git source/tree",
+      "sha256": "b42840dadc1dabce40662a6bdd0ba537c517788a30ab4cda5a407e9f2b4a0747",
+      "status": "Pass"
+    },
+    "source-status-after.txt": {
+      "bytes": 0,
+      "observed": "empty status",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "Pass"
+    },
+    "source-status-before.txt": {
+      "bytes": 0,
+      "observed": "empty status",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "Pass"
+    },
+    "validated-registry.json": {
+      "bytes": 18129,
+      "observed": "actual canonical validator stdout byte-equal registry",
+      "sha256": "6d6cf403cb4f0cd0848b5bf68c89a4bee481d555e3fc331fef36f8d4f1cccef4",
+      "status": "Pass"
+    },
+    "workspace-boundaries.json": {
+      "bytes": 2586,
+      "observed": "actual declared graph Pass, 5 members and 3 existing Cargo normal edges, no added icon workspace member",
+      "sha256": "f28e4517d3de684c43da916b9f02cb20045679eb601792183069c16836001329",
+      "status": "Pass"
+    }
+  },
+  "boardReceipt": {
+    "bytes": 242567,
+    "sha256": "f4d5ad64b792989a1adf1c0aae1fc6996932ace8e5f8414b1b74457906acc074"
+  },
+  "catalogComposition": {
+    "addedConcepts": [
+      "bold",
+      "inline-code",
+      "italic",
+      "link",
+      "strikethrough",
+      "underline"
+    ],
+    "afterConcepts": 11,
+    "allFivePriorRowsAndSourceBytesUnchanged": true,
+    "beforeConcepts": 5,
+    "registry": {
+      "bytes": 18129,
+      "sha256": "6d6cf403cb4f0cd0848b5bf68c89a4bee481d555e3fc331fef36f8d4f1cccef4"
+    }
+  },
+  "files": {
+    "board-dark-dpr1.png": {
+      "bytes": 59259,
+      "sha256": "9aeaaf13a06c4a397e0923f7a8acc30fd75ea7ff1454d5b1af157af785666b1b"
+    },
+    "board-dark-dpr2.png": {
+      "bytes": 153972,
+      "sha256": "d86f547603845ebc14b6da7616cf2552155eea35a14795966c95652356420c6d"
+    },
+    "board-light-dpr1.png": {
+      "bytes": 59374,
+      "sha256": "caa7a974074ffdd95a70215b50fe71207dd801dfb69cefada5ff6f8b714859c7"
+    },
+    "board-light-dpr2.png": {
+      "bytes": 153614,
+      "sha256": "7b7c8a66b7e76461ebd05634afd665a5d7559d615c0964b832b8f7e106b8660e"
+    },
+    "geometry-240px.png": {
+      "bytes": 23762,
+      "sha256": "b0a32f63ae93595adfc9cfb8aaac9a21fa7b6cc00f442ac933c66729882fce4a"
+    }
+  },
+  "independentReview": {
+    "date": "2026-12-30",
+    "role": "Integration independent reviewer",
+    "scope": "Independently reviewed exact original coordinates/provenance and native-size light/dark DPR 1/2 optical samples in the actual private draft, then independently verified all five final actual PNG bytes equal that reviewed draft, all six exact source pins unchanged, the final clean source/harness/receipt and all 288 samples/144 declared pair comparisons plus all five inherited registry rows and source bytes preserved.",
+    "status": "Pass"
+  },
+  "issue": 164,
+  "measuredSource": {
+    "bunLockSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "revision": "4c48294b174b285a9080cd784a630f5704af2975",
+    "tree": "d2888dc17a7557df0054a9940bea2f6160e494b9"
+  },
+  "negativeControl": "The candidate-specific test copies original inline-code into an external disposable root and alters its default stroke from 2 to 3, re-pins the exact modified bytes, and observes the actual glyph-specific invalid-paint refusal; original source unchanged. The real earlier dirty board is refused by the supplemental final-evidence reader. No production stroke variant or fake runtime result.",
+  "priorActualDraft": {
+    "purpose": "Private optical/source review of the six exact original candidate SVGs. Final clean measured board is a separate actual execution; all five image files are exactly byte-identical to the draft images.",
+    "receipt": {
+      "bytes": 242567,
+      "sha256": "dd4d318c44e2643e251822a74c3c8365ac88fcd73e15814bd2c60ab56d4662f7"
+    },
+    "sourceWasClean": false
+  },
+  "procedures": {
+    "docs/design/icon-grammar.md": {
+      "bytes": 10530,
+      "sha256": "84d86785a318788c6d7b2c08a7ed7f3d6e84517f34fbba41ac2be17ddce86bb2"
+    },
+    "docs/design/icon-provenance.md": {
+      "bytes": 6717,
+      "sha256": "146aab70e2005fef41174f332efbad349f3e5a6b82ea1f5b65d8bad9910abaf6"
+    },
+    "docs/design/monochrome-token-contract.md": {
+      "bytes": 7980,
+      "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+    },
+    "packages/icons/scripts/validate-glyphs.ts": {
+      "bytes": 21058,
+      "sha256": "d227ec670e373cfe12b4a5c00874e203188f11ab5ae1c4c6cb58e046bda3ce70"
+    },
+    "packages/icons/tests/formatting-glyphs.test.ts": {
+      "bytes": 4080,
+      "sha256": "88b98a3b995576b0eb92950817ee2c0f6822f920f480b2d2d90e7c37ec41a4bb"
+    },
+    "packages/icons/tests/render-glyph-board.py": {
+      "bytes": 17992,
+      "sha256": "d43efac878a37a6bc792fe043a54b40b7d275a6cda3360a034bbfb767782cb28"
+    },
+    "packages/icons/tests/visual/formatting.json": {
+      "bytes": 657,
+      "sha256": "95c376a36bb719d41f8a1fe4e05684b125fd1a7acb76fcdd91d54a7cebe302b6"
+    },
+    "packages/icons/tests/visual/review-formatting-board.py": {
+      "bytes": 7047,
+      "sha256": "3563ffcd9f5844ee88d34c0cbe193b6fcef92fdb740107348c29fac8ad6d3004"
+    }
+  },
+  "retention": "Preserve exact original SVG/provenance, measured source and actual PNG/receipt bytes. Recheck source geometry, scope, target or permissions on any change. Separate optical reviewer judgement, mathematical geometry, color arithmetic, and raster support diagnostics. No general device/readability, real editor action or licensing claim.",
+  "runtime": {
+    "actualProductRenderer": "Not run",
+    "actualSamples": 288,
+    "desktopWebView": "Not run",
+    "distinctPairComparisons": 144,
+    "forcedColors": "Not run for this formatting board",
+    "geometryAdmitted": 6,
+    "minimumVerifiedOpaqueColorPairRatio": 9.363140128570059,
+    "status": "Pass"
+  },
+  "schema": "solace.icons.formatting-qualification.v1",
+  "scope": "Six independently drawn original default formatting glyphs, static source admission and actual Linux sandboxed Chromium host board at explicit sizes, DPR and colors. No package, renderer, actual editing operations, desktop/assistive-technology support or asset-license release.",
+  "supplementalRasterReview": {
+    "bytes": 981,
+    "sha256": "3cde696f83ea8d6d9dfe3e462d31ab9c95538aadc2564495e7214148045b9df9"
+  },
+  "testFirstAndAdmissionControls": {
+    "dirty-preview-refusal.log": {
+      "bytes": 756,
+      "observed": "Actual exit 1 for the final supplemental verifier when passed the real earlier dirty preview (unqualified-board); no browser execution or relabeling.",
+      "sha256": "4f1b9d8117bb34316b1f852b5bff9c9ceebddfca12e6e26261f30556301dba7f"
+    },
+    "formatting-initial-green.log": {
+      "bytes": 636,
+      "observed": "Actual 7/7 source admission tests passed against the original six local candidates.",
+      "sha256": "a5ea5d9ceca6d4844b394fc2478ca9304b516561c54a9969ed41004b68d5a1f2"
+    },
+    "formatting-red.log": {
+      "bytes": 4261,
+      "observed": "Actual exit 1, seven expected failures because the six named formatting concepts were absent; no unrelated type/parse error.",
+      "sha256": "7bcdf15f15b0202d4761a2131422a168b374999bda58bb9d254430daa7d40fa4"
+    },
+    "formatting-static-green.log": {
+      "bytes": 4800,
+      "observed": "Actual 53/53 prior private source checks including the candidate-specific re-pinned inconsistent default weight refusal.",
+      "sha256": "5d6a8c13f96180c4c39dd7ccfc6fce07a8dc822d4c301de62129e1a0066481e3"
+    }
+  },
+  "ticket": "ICON-004"
+}
