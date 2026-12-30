@@ -1,0 +1,172 @@
+{
+  "fixtureId": "qa-wasm007-independent-sparse-nested-transfer-v1",
+  "fixtureRevision": 1,
+  "origin": "Independently authored original synthetic known-only SPS1 output references and SDP1 command inputs. Exact byte grammar and independent accepted semantic rows predate the measured writer/registry. No production encoder, browser output, user/real document, private data or third-party asset used to create the expected bytes.",
+  "creator": "NeerajCodz-authorized Solace QA contributor",
+  "permission": "Owner-authorized scoped Solace WASM-007 (#133) repository test contribution of these exact six tiny binaries, test-only source and provenance. Reused CODEC-009 (#117) original known-only synthetic fixtures are permitted solely for this independent native verification; no blanket license, browser support or user-data use.",
+  "fixtureClass": "Original synthetic exact native semantic projection/transfer/codec comparison and typed refusal calibration",
+  "allowedTargets": [
+    "Pinned locked native Rust debug integration test",
+    "Pinned locked native Rust release integration test"
+  ],
+  "reviewDisposition": "Independent predeclared literals and actual native debug supporting witness verified; final owner-integrated source and scoped target receipt must be separately checked. No new browser-target admission or support claim from this manifest.",
+  "retention": "Retain exact binary inputs/oracles, accepted source pins, test procedure and actual target identities. Changing any byte, source/format/schema, target, procedure, permission or scope requires re-review and applicable evidence. Never regenerate these expected projection bytes from product output.",
+  "acceptedSource": {
+    "commit": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+    "tree": "6b026c9e1ea1f2a614c7cf3d0f3c64128d2463fa",
+    "contract": {
+      "bytes": 9847,
+      "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2",
+      "path": "docs/architecture/contracts/wasm-dispatch.md"
+    },
+    "semanticReference": {
+      "bytes": 13551,
+      "sha256": "80d7964a04c18aabfadbab9173a637fb548d971a049ec8331e27a8391360f720",
+      "path": "tests/fixtures/codec/round-trip-v1/semantic-reference-v1.json"
+    }
+  },
+  "reusedPortableInputs": [
+    {
+      "model": "S0",
+      "bytes": 637,
+      "sha256": "38bd0128b4a4074707041ac6daf4f5b7d69cb9281a2a0afbc805a7e4b6044f47",
+      "path": "tests/fixtures/codec/round-trip-v1/known/sparse-canonical.json"
+    },
+    {
+      "model": "S1",
+      "bytes": 638,
+      "sha256": "75b7f611d24ac34fb412ea3c13b8c901b08d2c1eb5d76805316a481700f6e002",
+      "path": "tests/fixtures/codec/round-trip-v1/known/sparse-edited-canonical.json"
+    },
+    {
+      "model": "N1",
+      "bytes": 1190,
+      "sha256": "ed79dfddcfdc4de455674cf51303eb76e35530a9c3531b1d50f9011f402c6679",
+      "path": "tests/fixtures/codec/round-trip-v1/known/nested-edited-canonical.json"
+    }
+  ],
+  "literals": [
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/sparse-r0-stamp1.sps1.bin",
+      "bytes": 218,
+      "sha256": "3a5aa7ba52e13cad7f6d61fdb765c76f192408c310d920cd7761133cd841bf32",
+      "framing": "SPS1",
+      "expected": "Actual initial known sparse complete captured projection, A stamp1 revision0",
+      "model": "S0",
+      "stamp": 1,
+      "revision": 0,
+      "formulaDimensions": {
+        "header": 133,
+        "rowCount": 2,
+        "idUtf8Bytes": 2,
+        "textUtf8Bytes": 27,
+        "markRunCount": 2
+      }
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/sparse-edited-r1-stamp1.sps1.bin",
+      "bytes": 219,
+      "sha256": "503b9b526342a05fb89e93174356ca1776d48da17a4c4878eead242497627489",
+      "framing": "SPS1",
+      "expected": "Actual accepted sparse edit projection, A stamp1 revision1",
+      "model": "S1",
+      "stamp": 1,
+      "revision": 1,
+      "formulaDimensions": {
+        "header": 133,
+        "rowCount": 2,
+        "idUtf8Bytes": 2,
+        "textUtf8Bytes": 28,
+        "markRunCount": 2
+      }
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/nested-edited-r0-stamp2.sps1.bin",
+      "bytes": 370,
+      "sha256": "8bcde788663572dfdc5b502b71b51fd48a5cc5c36cb1445877f7a3a1b3528c4a",
+      "framing": "SPS1",
+      "expected": "Independent second handle exact nested-edited complete projection, B stamp2 revision0",
+      "model": "N1",
+      "stamp": 2,
+      "revision": 0,
+      "formulaDimensions": {
+        "header": 133,
+        "rowCount": 7,
+        "idUtf8Bytes": 14,
+        "textUtf8Bytes": 38,
+        "markRunCount": 5
+      }
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/sparse-fresh-r0-stamp3.sps1.bin",
+      "bytes": 218,
+      "sha256": "dc7fe130d74c7b914650249b0d069ec113fdd65214fbbc68dee467ca72bceda9",
+      "framing": "SPS1",
+      "expected": "Fresh same lexical sparse document separate handle C stamp3 revision0",
+      "model": "S0",
+      "stamp": 3,
+      "revision": 0,
+      "formulaDimensions": {
+        "header": 133,
+        "rowCount": 2,
+        "idUtf8Bytes": 2,
+        "textUtf8Bytes": 27,
+        "markRunCount": 2
+      }
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/sparse-insert-heading-x.sdp1.bin",
+      "bytes": 158,
+      "sha256": "ecaead993b5362af1c429a52ee696721f98c79a64e01e9d28dd903bc2447b66d",
+      "framing": "SDP1",
+      "expected": "Actual selected command inserts x into heading A byte0 at stamp1 base0; one accepted successor",
+      "beforeModel": "S0",
+      "stamp": 1,
+      "revision": 0,
+      "target": "A",
+      "replaceRangeBytes": [
+        0,
+        0
+      ],
+      "text": "x"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qa-independent/sparse-missing-target.sdp1.bin",
+      "bytes": 163,
+      "sha256": "d81fb03c6ec2401233958b912f3a8c402a8faf8b76d5718f1dd4d6eb113b150d",
+      "framing": "SDP1",
+      "expected": "Actual selected command targets never-known absent block at stamp1 base1; typed missing-block refusal at op0, no successor",
+      "beforeModel": "S1",
+      "stamp": 1,
+      "revision": 1,
+      "target": "absent",
+      "replaceRangeBytes": [
+        0,
+        0
+      ],
+      "text": "x"
+    }
+  ],
+  "independentReferenceProcedure": {
+    "referenceManifestSha256": "f7a52bf199aaf81106d17a5f848910c1459daa6320b917c753cefcd29c224b04",
+    "referenceGeneratorSha256": "4dcfaff393b055a62ee705386e192e6775e17ef837ea206481583295016b614c",
+    "method": "From accepted ordered typed semantic rows and independent canonical inputs, independently serialize the fixed little-endian SPS1/SDP1 fields, compare exact lengths to H+18*N+2*I+T+9*R, and decode all six resulting desk literals without product writer. Fresh sparse projection differs only by stamp at byte 12. Literal binaries, not a replacement engine or production writer, are the retained expected tests.",
+    "testSource": {
+      "path": "crates/solace-wasm/tests/qa_exchange_transfer.rs",
+      "bytes": 9371,
+      "sha256": "8940f3eac669181edafbaf1306a4d328c6be6658d20282b93a7ab23b4ce1dd5a"
+    }
+  },
+  "priorMeasuredSupportingNativeDebug": {
+    "sourceCommit": "d5fd482a2455bfbd5173ad1ef91f9d3e100413c4",
+    "sourceTree": "afeab364e2e6d80c629c3524d73d51ef033f1ad2",
+    "privateTestSourceSha256": "8976eba68f4141528bfde916bed6cb3aac9961214cf20985257da0fc68f1f378",
+    "logSha256": "e37b6990a0ee380957faf02d975e22fa73d755913b559739cc574bf343612131",
+    "command": "cargo test --offline --locked -p solace-wasm --test qa_exchange_transfer -- --nocapture",
+    "result": "1/1 actual native debug Pass",
+    "scope": "Prior isolated test-only source before owner integration; the six raw fixture bytes are identical, checked test path references and formatting are relocated for tracked admission. Exact actual new integrated source/target must be rerun; prior measurement is not reattributed to it.",
+    "observed": "Four actual exact SPS1 captures 218/219/370/218 bytes, exact 637/638/1190-byte portable exports, wrong transfer token and sequence retained actual B, actual A edit while B capture active, stale complete A0 refusal, foreign and same-lexical fresh C refusal without consuming valid A1 completion, consumed adoption replay refusal, actual missing export target/missing block/closed key refusal, A/B retained exact live contexts and model and old owned bytes after teardown.",
+    "release": "Not run at this prior scoped source; final owner-integrated native profile may have distinct evidence."
+  },
+  "excluded": "Browser/WASM runtime, generalized ownership/memory-growth, opaque editable import, production legacy migration, persistence, history observer, full workspace acceptance and S1 gate are not assessed by this independent native fixture."
+}
