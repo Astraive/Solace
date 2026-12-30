@@ -7,6 +7,8 @@ support matrix and importer decision boundary, not a released
 compatibility promise, existing migrator or third-party import claim.
 The scoped [CODEC-007 migration registry and synthetic qualification](codec-migration.md)
 retains the production v1-only window and does not establish real history.
+The scoped [CODEC-008 read-only native import assessment](codec-import-preview.md)
+retains that boundary and does not adopt documents or authorize host import.
 
 ## Initial format-version support matrix
 
