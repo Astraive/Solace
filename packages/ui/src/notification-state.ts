@@ -23,6 +23,8 @@ export interface NotificationEntry extends NotificationInput {
 export interface NotificationAnnouncement {
   readonly id: string;
   readonly text: string;
+  /** Monotonic event identity for this channel (not a timer or focus command). */
+  readonly sequence: number;
 }
 
 export interface NotificationQueueState {
@@ -35,7 +37,8 @@ export type NotificationTransition =
   | {
       readonly kind: "refused";
       readonly state: NotificationQueueState;
-      readonly reason: "invalid-id" | "missing-text" | "invalid-tone" | "invalid-urgency";
+      readonly reason: "invalid-id" | "missing-text" | "invalid-tone" | "invalid-urgency"
+        | "announcement-sequence-exhausted";
     };
 
 export function createNotificationQueue(): NotificationQueueState {
@@ -73,6 +76,14 @@ export function upsertNotification(
     return { kind: "unchanged", state };
   }
 
+  const priorAnnouncement = state.announcements[input.urgency];
+  const priorSequence = priorAnnouncement === null ? 0 : priorAnnouncement.sequence;
+  if (!Number.isSafeInteger(priorSequence) || priorSequence < 0
+      || (priorAnnouncement !== null && priorSequence === 0)
+      || priorSequence >= Number.MAX_SAFE_INTEGER) {
+    return { kind: "refused", reason: "announcement-sequence-exhausted", state };
+  }
+
   const entry = Object.freeze({
     id: input.id,
     text: input.text,
@@ -84,7 +95,9 @@ export function upsertNotification(
   if (index < 0) items.push(entry);
   else items[index] = entry;
 
-  const announcement = Object.freeze({ id: entry.id, text: `${entry.label}: ${entry.text}` });
+  const announcement = Object.freeze({
+    id: entry.id, text: `${entry.label}: ${entry.text}`, sequence: priorSequence + 1,
+  });
   const announcements = Object.freeze({
     ...state.announcements,
     [entry.urgency]: announcement,
