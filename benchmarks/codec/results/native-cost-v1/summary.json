@@ -1,0 +1,1154 @@
+[
+  {
+    "profile": "plain",
+    "size": 1000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 131316,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 2428360,
+        "p50": 4199469,
+        "p95": 13876571,
+        "max": 15297995
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 1748,
+        "p50": 1812,
+        "p95": 1816,
+        "max": 1816
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2220,
+        "p50": 2236,
+        "p95": 2272,
+        "max": 2276
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2240,
+        "p50": 2272,
+        "p95": 2288,
+        "max": 2292
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 8.186216333134055,
+        "p50": 28.898541496932783,
+        "p95": 51.375050524017155,
+        "max": 51.57089415622195
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 1000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 131316,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 2170837,
+        "p50": 3348284,
+        "p95": 11095201,
+        "max": 27771087
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2080,
+        "p50": 2112,
+        "p95": 2140,
+        "max": 2140
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2360,
+        "p50": 2392,
+        "p95": 2420,
+        "max": 2420
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2360,
+        "p50": 2392,
+        "p95": 2420,
+        "max": 2420
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 4.509463260591965,
+        "p50": 36.61227709345274,
+        "p95": 57.54285250416209,
+        "max": 57.68866871773566
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 1000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 131316,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 302988,
+        "p50": 484549,
+        "p95": 1585571,
+        "max": 1655874
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2136,
+        "p50": 2200,
+        "p95": 2204,
+        "max": 2204
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2336,
+        "p50": 2340,
+        "p95": 2400,
+        "max": 2404
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2336,
+        "p50": 2340,
+        "p95": 2400,
+        "max": 2404
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 75.62936342572148,
+        "p50": 235.84534041413409,
+        "p95": 395.1006945053796,
+        "max": 413.3255988131646
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 1000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 131316,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 273192,
+        "p50": 406742,
+        "p95": 1478082,
+        "max": 2535356
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2352,
+        "p50": 2396,
+        "p95": 2416,
+        "max": 2416
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2356,
+        "p50": 2400,
+        "p95": 2420,
+        "max": 2420
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2356,
+        "p50": 2400,
+        "p95": 2420,
+        "max": 2420
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 49.394521531967555,
+        "p50": 297.0337503841293,
+        "p95": 456.91356129217,
+        "max": 458.40543110048293
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 10000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 1310317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 33102560,
+        "p50": 46694063,
+        "p95": 89615881,
+        "max": 102583655
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 5432,
+        "p50": 5496,
+        "p95": 5500,
+        "max": 5500
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 9288,
+        "p50": 9312,
+        "p95": 9344,
+        "max": 9344
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 10616,
+        "p50": 10684,
+        "p95": 10716,
+        "max": 10728
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 12.18143055295201,
+        "p50": 26.133035543650735,
+        "p95": 37.3472987820106,
+        "max": 37.74981962876854
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 10000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 1310317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 30105278,
+        "p50": 39791382,
+        "p95": 129727672,
+        "max": 136896805
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 6452,
+        "p50": 6472,
+        "p95": 6508,
+        "max": 6512
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 10836,
+        "p50": 10856,
+        "p95": 10892,
+        "max": 10896
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 10836,
+        "p50": 10856,
+        "p95": 10892,
+        "max": 10896
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 9.128158025678454,
+        "p50": 30.802147250768762,
+        "p95": 41.272411883811564,
+        "max": 41.50819232595986
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 10000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 1310317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 4074254,
+        "p50": 7193076,
+        "p95": 13070156,
+        "max": 13173424
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 9268,
+        "p50": 9272,
+        "p95": 9276,
+        "max": 9276
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 10556,
+        "p50": 10604,
+        "p95": 10620,
+        "max": 10624
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 10604,
+        "p50": 10680,
+        "p95": 10684,
+        "max": 10684
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 94.85883618795602,
+        "p50": 170.98762164899568,
+        "p95": 282.4989972158482,
+        "max": 306.71030064656946
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 10000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 1310317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 2925362,
+        "p50": 4317631,
+        "p95": 7722780,
+        "max": 10357513
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 10748,
+        "p50": 10752,
+        "p95": 10812,
+        "max": 10812
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 10752,
+        "p50": 10756,
+        "p95": 10816,
+        "max": 10816
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 10752,
+        "p50": 10756,
+        "p95": 10816,
+        "max": 10816
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 120.64823565758385,
+        "p50": 287.5772311581255,
+        "p95": 411.1149904248151,
+        "max": 427.1661658456247
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 50000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 6550317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 158158531,
+        "p50": 290373355,
+        "p95": 464662364,
+        "max": 575803351
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 22112,
+        "p50": 22176,
+        "p95": 22180,
+        "max": 22200
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 39596,
+        "p50": 39624,
+        "p95": 39652,
+        "max": 39652
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 46284,
+        "p50": 46564,
+        "p95": 46588,
+        "max": 46592
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 10.84896271682038,
+        "p50": 21.3926416195645,
+        "p95": 37.334546578442044,
+        "max": 39.497515864125205
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 50000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 6550317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 160429113,
+        "p50": 237004439,
+        "p95": 475245267,
+        "max": 497882091
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 25992,
+        "p50": 26020,
+        "p95": 26052,
+        "max": 26052
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 46984,
+        "p50": 47012,
+        "p95": 47044,
+        "max": 47044
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 46984,
+        "p50": 47012,
+        "p95": 47044,
+        "max": 47044
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 12.546884493620475,
+        "p50": 26.257952795463712,
+        "p95": 35.07859084263848,
+        "max": 38.93850044049822
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 50000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 6550317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 19976877,
+        "p50": 27898541,
+        "p95": 90863488,
+        "max": 233323515
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 39520,
+        "p50": 39580,
+        "p95": 39584,
+        "max": 39584
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 45980,
+        "p50": 45984,
+        "p95": 46048,
+        "max": 46048
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 46428,
+        "p50": 46556,
+        "p95": 46564,
+        "max": 46572
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 26.773422675460886,
+        "p50": 210.80997228059857,
+        "p95": 298.15046367111705,
+        "max": 312.7049882331076
+      }
+    }
+  },
+  {
+    "profile": "plain",
+    "size": 50000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 6550317,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 17256867,
+        "p50": 25354762,
+        "p95": 49649289,
+        "max": 52609384
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 47096,
+        "p50": 47100,
+        "p95": 47164,
+        "max": 47164
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 47100,
+        "p50": 47104,
+        "p95": 47168,
+        "max": 47168
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 47100,
+        "p50": 47104,
+        "p95": 47168,
+        "max": 47168
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 118.74058603725979,
+        "p50": 238.2788562321521,
+        "p95": 358.53224985218134,
+        "max": 361.9932336048738
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 1000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 207298,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 3694573,
+        "p50": 6633149,
+        "p95": 14417690,
+        "max": 18020353
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 1908,
+        "p50": 1972,
+        "p95": 1976,
+        "max": 1976
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2484,
+        "p50": 2516,
+        "p95": 2536,
+        "max": 2540
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2508,
+        "p50": 2528,
+        "p95": 2540,
+        "max": 2540
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 10.970638502052807,
+        "p50": 29.0918937339943,
+        "p95": 47.07585686332278,
+        "max": 53.50950663104581
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 1000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 207298,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 3540073,
+        "p50": 5830354,
+        "p95": 16843996,
+        "max": 21069894
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2212,
+        "p50": 2244,
+        "p95": 2272,
+        "max": 2272
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2636,
+        "p50": 2668,
+        "p95": 2696,
+        "max": 2696
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2636,
+        "p50": 2668,
+        "p95": 2696,
+        "max": 2696
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 9.38280840152223,
+        "p50": 32.538686745785796,
+        "p95": 49.837332006920136,
+        "max": 55.84483100839525
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 1000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 207298,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 627626,
+        "p50": 1020374,
+        "p95": 3355579,
+        "max": 3394780
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2460,
+        "p50": 2472,
+        "p95": 2476,
+        "max": 2476
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2680,
+        "p50": 2684,
+        "p95": 2744,
+        "max": 2748
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2680,
+        "p50": 2684,
+        "p95": 2744,
+        "max": 2748
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 58.23493081801554,
+        "p50": 189.46171942477903,
+        "p95": 303.8228259533063,
+        "max": 314.988191123986
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 1000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 207298,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 594574,
+        "p50": 983825,
+        "p95": 2114282,
+        "max": 2407050
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 2620,
+        "p50": 2624,
+        "p95": 2684,
+        "max": 2688
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 2828,
+        "p50": 2832,
+        "p95": 2892,
+        "max": 2896
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 2828,
+        "p50": 2832,
+        "p95": 2892,
+        "max": 2896
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 82.1315628850181,
+        "p50": 197.21770880478405,
+        "p95": 327.0693488755479,
+        "max": 332.49818936311175
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 10000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 1502199,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 36966495,
+        "p50": 66309548,
+        "p95": 119025802,
+        "max": 160542901
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 6288,
+        "p50": 6352,
+        "p95": 6356,
+        "max": 6356
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 10620,
+        "p50": 10640,
+        "p95": 10676,
+        "max": 10680
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 11880,
+        "p50": 11988,
+        "p95": 12024,
+        "max": 12028
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 8.923525085865693,
+        "p50": 20.173798418285024,
+        "p95": 31.29681901905296,
+        "max": 38.754245011087804
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 10000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 1502199,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 36661702,
+        "p50": 56764036,
+        "p95": 81881298,
+        "max": 115199001
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 7456,
+        "p50": 7500,
+        "p95": 7512,
+        "max": 7512
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 12024,
+        "p50": 12068,
+        "p95": 12080,
+        "max": 12080
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 12024,
+        "p50": 12068,
+        "p95": 12080,
+        "max": 12080
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 12.435946423104419,
+        "p50": 24.997420696109465,
+        "p95": 37.48518183582385,
+        "max": 39.076434706472504
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 10000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 1502199,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 4366752,
+        "p50": 8879923,
+        "p95": 19032811,
+        "max": 399472923
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 10404,
+        "p50": 10468,
+        "p95": 10484,
+        "max": 10500
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 11940,
+        "p50": 11972,
+        "p95": 12000,
+        "max": 12004
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 11940,
+        "p50": 11972,
+        "p95": 12000,
+        "max": 12004
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 3.5862470819609276,
+        "p50": 160.1022212268558,
+        "p95": 276.84135389626886,
+        "max": 328.07189518231223
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 10000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 1502199,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 5494986,
+        "p50": 8927801,
+        "p95": 20597226,
+        "max": 32267427
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 11944,
+        "p50": 11948,
+        "p95": 12012,
+        "max": 12012
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 13416,
+        "p50": 13420,
+        "p95": 13484,
+        "max": 13484
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 13416,
+        "p50": 13420,
+        "p95": 13484,
+        "max": 13484
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 44.397980800612096,
+        "p50": 155.62987128632568,
+        "p95": 249.59364260118576,
+        "max": 260.7119662235995
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 50000,
+    "stage": "decode",
+    "mode": "cold",
+    "portableBytes": 7257299,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 225654402,
+        "p50": 344919283,
+        "p95": 659022428,
+        "max": 956535248
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 24672,
+        "p50": 24736,
+        "p95": 24740,
+        "max": 24740
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 44236,
+        "p50": 44268,
+        "p95": 44296,
+        "max": 44296
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 51012,
+        "p50": 51188,
+        "p95": 51272,
+        "max": 51280
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 7.23559291437712,
+        "p50": 18.54131065558243,
+        "p95": 29.680240486596105,
+        "max": 30.67123708395798
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 50000,
+    "stage": "decode",
+    "mode": "warm",
+    "portableBytes": 7257299,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 233121011,
+        "p50": 322830837,
+        "p95": 627654434,
+        "max": 687192081
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 29668,
+        "p50": 29700,
+        "p95": 29724,
+        "max": 29724
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 51380,
+        "p50": 51412,
+        "p95": 51436,
+        "max": 51436
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 51380,
+        "p50": 51412,
+        "p95": 51436,
+        "max": 51436
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 10.071564929428751,
+        "p50": 19.895636150041664,
+        "p95": 28.404700615096605,
+        "max": 29.688871170779034
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 50000,
+    "stage": "encode",
+    "mode": "cold",
+    "portableBytes": 7257299,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 39355169,
+        "p50": 66875261,
+        "p95": 227717047,
+        "max": 343960320
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 44080,
+        "p50": 44084,
+        "p95": 44088,
+        "max": 44120
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 51176,
+        "p50": 51180,
+        "p95": 51244,
+        "max": 51244
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 51176,
+        "p50": 51180,
+        "p95": 51244,
+        "max": 51244
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 20.121796789759824,
+        "p50": 103.3438636657803,
+        "p95": 161.46039990001222,
+        "max": 175.86253187683585
+      }
+    }
+  },
+  {
+    "profile": "rich",
+    "size": 50000,
+    "stage": "encode",
+    "mode": "warm",
+    "portableBytes": 7257299,
+    "scheduled": 30,
+    "valid": 30,
+    "invalidOrMissing": 0,
+    "status": "Pass",
+    "metrics": {
+      "elapsed_ns": {
+        "count": 30,
+        "min": 36695558,
+        "p50": 65600089,
+        "p95": 190754938,
+        "max": 344049727
+      },
+      "rss_before_kib": {
+        "count": 30,
+        "min": 51112,
+        "p50": 51116,
+        "p95": 51176,
+        "max": 51180
+      },
+      "rss_after_kib": {
+        "count": 30,
+        "min": 58204,
+        "p50": 58208,
+        "p95": 58268,
+        "max": 58272
+      },
+      "hwm_kib": {
+        "count": 30,
+        "min": 58204,
+        "p50": 58208,
+        "p95": 58268,
+        "max": 58272
+      },
+      "throughput_mib_s": {
+        "count": 30,
+        "min": 20.116567808759697,
+        "p50": 103.29915007233615,
+        "p95": 153.52510532501873,
+        "max": 188.60865020176996
+      }
+    }
+  }
+]
