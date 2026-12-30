@@ -14,7 +14,7 @@ const manifest = {
     import: "./dist/index.js",
     default: "./dist/index.js",
   } },
-  files: ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts"],
+  files: ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts", "dist/commands.d.ts"],
   scripts: {
     "check:boundary": "bun scripts/check-headless.ts",
     check: "bun run check:boundary && bun check --no-script -p tsconfig.json",
@@ -35,18 +35,19 @@ const compiler = {
     noUncheckedIndexedAccess: true,
     skipLibCheck: false,
   },
-  include: ["src/index.ts", "src/session.ts"],
+  include: ["src/index.ts", "src/session.ts", "src/commands.ts"],
 };
 
-// Closed package entry and one owned, dependency-free module. The runtime
+// Closed package entry and two owned modules with only one local edge. The runtime
 // scan sees actual value edges; the conservative source-token refusal also
 // covers erased type references and unscanned dependency syntax. This is a
 // scoped source/package fence, not a general hostile-code sandbox.
-const publicEntry = "export {\n  SDK_SESSION_CONTRACT,\n  SessionLifecycleError,\n  openSession,\n  type SdkSessionContract,\n  type BindingContext,\n  type SessionOpenRequest,\n  type BindingSnapshot,\n  type BindingDelivery,\n  type BindingOperation,\n  type ScopedSessionBinding,\n  type BindingFactory,\n  type SessionLifecycleState,\n  type SessionLifecycleCode,\n  type EditingSession,\n} from \"./session.js\";";
-const publicValues = ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession"];
+const publicEntry = "export {\n  SDK_SESSION_CONTRACT,\n  SessionLifecycleError,\n  openSession,\n  type SdkSessionContract,\n  type BindingContext,\n  type SessionOpenRequest,\n  type BindingSnapshot,\n  type BindingDelivery,\n  type BindingOperation,\n  type ScopedSessionBinding,\n  type BindingFactory,\n  type SessionLifecycleState,\n  type SessionLifecycleCode,\n  type EditingSession,\n} from \"./session.js\";\nexport {\n  submitBatch,\n  submitCommand,\n  type BlockParent,\n  type MarkRunInput,\n  type InsertBlockInput,\n  type CommandPropertyValue,\n  type PropertyEntry,\n  type CommandOperation,\n  type CommandOffset,\n  type CommandEndpoint,\n  type CommandSelection,\n  type CommandHistory,\n  type CommandBatch,\n  type SingleCommand,\n  type CommandOptions,\n  type CommandDiagnostic,\n  type CompactMarkAdjustment,\n  type CompactBlock,\n  type CompactRecord,\n  type MappedEndpoint,\n  type CompactSelection,\n  type CompactChangeSet,\n  type BindingCommandReply,\n  type HostCommandReason,\n  type CommandOutcome,\n} from \"./commands.js\";";
+const commandImport = "import { SessionLifecycleError, runCheckedSessionOperation,\n  type BindingContext, type EditingSession } from \"./session.js\";";
+const publicValues = ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession", "submitBatch", "submitCommand"];
 const ownedValues = [
   "SDK_SESSION_CONTRACT", "SessionLifecycleError", "captureSessionBaseline",
-  "openSession", "runSessionOperation", "subscribeSessionBinding",
+  "openSession", "runCheckedSessionOperation", "runSessionOperation", "subscribeSessionBinding",
 ];
 
 function fail(code: string): never {
@@ -80,7 +81,7 @@ export function verifyHeadless(root: string): void {
   const src = join(root, "src");
   try {
     if (!lstatSync(root).isDirectory() || !lstatSync(src).isDirectory()
-      || !isDeepStrictEqual(readdirSync(src).sort(), ["index.ts", "session.ts"])) fail("sources");
+      || !isDeepStrictEqual(readdirSync(src).sort(), ["commands.ts", "index.ts", "session.ts"])) fail("sources");
   } catch {
     fail("sources");
   }
@@ -88,30 +89,36 @@ export function verifyHeadless(root: string): void {
   checkJson(join(root, "tsconfig.json"), compiler, "compiler");
   const source = readRegular(join(src, "index.ts"), "sources");
   const owned = readRegular(join(src, "session.ts"), "sources");
+  const commands = readRegular(join(src, "commands.ts"), "sources");
   let scan: ReturnType<Bun.Transpiler["scan"]>;
   let ownedScan: ReturnType<Bun.Transpiler["scan"]>;
+  let commandsScan: ReturnType<Bun.Transpiler["scan"]>;
   try {
     const transpiler = new Bun.Transpiler({ loader: "ts" });
     scan = transpiler.scan(source);
     ownedScan = transpiler.scan(owned);
+    commandsScan = transpiler.scan(commands);
   } catch {
     return fail("source-parse");
   }
-  if (!isDeepStrictEqual(scan.imports, [{ kind: "import-statement", path: "./session.js" }])
-    || ownedScan.imports.length !== 0) fail("source-import");
+  if (!isDeepStrictEqual(scan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }])
+    || ownedScan.imports.length !== 0
+    || !isDeepStrictEqual(commandsScan.imports, [{ kind: "import-statement", path: "./session.js" }])) fail("source-import");
   if (source.trim() !== publicEntry || !isDeepStrictEqual(scan.exports.sort(), publicValues))
     fail("source-shape");
   // The owned module admits no dependency syntax at all, including erased
   // declarations, ambient references, dynamic loaders, or escaped tokens.
   // The ES-only strict library compiler is an independent positive check.
-  if (/\b(?:import|require|from|eval|Function|globalThis|window|document|navigator|fetch|WebSocket|process|Bun|Deno|Buffer)\b|\\u|<reference\b/.test(owned)
-    || !isDeepStrictEqual(ownedScan.exports.sort(), ownedValues)) fail("source-shape");
+  const forbidden = /\b(?:import|require|from|eval|Function|globalThis|window|document|navigator|fetch|WebSocket|process|Bun|Deno|Buffer)\b|\\u|<reference\b/;
+  if (forbidden.test(owned) || !isDeepStrictEqual(ownedScan.exports.sort(), ownedValues)
+    || !commands.startsWith(commandImport) || forbidden.test(commands.slice(commandImport.length))
+    || !isDeepStrictEqual(commandsScan.exports.sort(), ["submitBatch", "submitCommand"])) fail("source-shape");
 }
 
 if (import.meta.main) {
   try {
     verifyHeadless(fileURLToPath(new URL("../", import.meta.url)));
-    console.log("SDK headless boundary: private dependency-free entry and lifecycle module");
+    console.log("SDK headless boundary: private dependency-free entry, lifecycle and commands modules");
   } catch (error) {
     console.error(error instanceof Error ? error.message : "headless:invalid");
     process.exitCode = 1;

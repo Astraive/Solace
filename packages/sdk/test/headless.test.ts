@@ -10,6 +10,7 @@ const sdkRoot = fileURLToPath(new URL("../", import.meta.url));
 const temporary: string[] = [];
 const exactSource = readFileSync(join(sdkRoot, "src/index.ts"), "utf8");
 const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8");
+const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
 function fixture(): string {
   const root = mkdtempSync(join(tmpdir(), "solace-sdk-headless-"));
@@ -20,6 +21,7 @@ function fixture(): string {
   }
   writeFileSync(join(root, "src/index.ts"), exactSource);
   writeFileSync(join(root, "src/session.ts"), exactSessionSource);
+  writeFileSync(join(root, "src/commands.ts"), exactCommandsSource);
   return root;
 }
 
@@ -103,4 +105,15 @@ test("refuses another local edge or private lifecycle seam in the package entry"
   expect(() => verifyHeadless(root)).toThrow("headless:source-import");
   writeFileSync(join(root, "src/index.ts"), exactSource.replace("  openSession,", "  openSession,\n  runSessionOperation,"));
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+});
+
+test("checked command module admits only its explicit local lifecycle import", () => {
+  const root = fixture();
+  expect(verifyHeadless(root)).toBeUndefined();
+  writeFileSync(join(root, "src/commands.ts"), 'import type { ReactNode } from "react";\n' + exactCommandsSource);
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(join(root, "src/commands.ts"), exactCommandsSource.replace("./session.js", "../editor/index.js"));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-import");
+  writeFileSync(join(root, "src/commands.ts"), exactCommandsSource + '\nvoid import("react");');
+  expect(() => verifyHeadless(root)).toThrow("headless:source-import");
 });

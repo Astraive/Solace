@@ -1,0 +1,185 @@
+{
+  "actualChecks": [
+    {
+      "id": "sdk-type-and-tests",
+      "observed": "54 passed, 0 failed (14 checked command +16 lifecycle +24 fence)",
+      "sha256": "9f8a56bdc082222c207a95dd6079a2f9c1e883def737f9c96bc866c8b03defb4",
+      "sizeBytes": 5278
+    },
+    {
+      "id": "root-bootstrap",
+      "observed": "17 passed, 0 failed",
+      "sha256": "fb7672456fbf1b95bfa070180ecf2b2ce16db2cacec4c635b008354abcdfea90",
+      "sizeBytes": 1441
+    },
+    {
+      "id": "root-hooks",
+      "observed": "19 passed, 0 failed",
+      "sha256": "d3af562178c1bce6f71cae7d7ec4d03ef473ebbe86b51451a8d95189edc90b40",
+      "sizeBytes": 2666
+    },
+    {
+      "id": "existing-test-kit-strict",
+      "observed": "265 files no type errors",
+      "sha256": "8095e67b43384f9f2d17b5df95d76c6030687329fa94a2560654fbb289bc6a61",
+      "sizeBytes": 43
+    }
+  ],
+  "browserMeasuredSource": {
+    "revision": "1d36525f81511a2da01c2c4b25f06281b12d3b0b",
+    "tree": "bb041fd29464a1f342df6dd18d598e16f0e40b68"
+  },
+  "criteria": [
+    {
+      "browser": "Real typed SDP1 199B exact independent fixture, two nested inserts, actual accepted r0\u21921, actual SCP1 234B expected digest, core mapped caret P1 5/5/5.",
+      "id": "typed-nested-one-authority-call",
+      "recording": "Literal original A\u2192B recording authority one call, compact records returned; no SDK projection install.",
+      "status": "Pass"
+    },
+    {
+      "browser": "Actual full staged B baseline adopted by test host, rejected old request r0 before any new native call, canonical B920 preserved.",
+      "id": "host-stale-no-call",
+      "recording": "Explicit admitted B r1 then requested r0; own wrong-revision, authority call count unchanged, B history/selection/events unchanged.",
+      "status": "Pass"
+    },
+    {
+      "browser": "Typed SDP1 200B exact independent fixture; real staged P3 replace followed by duplicate P2 returns dispatch-rejected/core/invalid-target/duplicate-block-id/core-validation-v1 operation1; actual B canonical and current context unchanged. Browser history Not exposed.",
+      "id": "typed-atomic-domain-rejection",
+      "recording": "Independent late duplicate scripted authority one call, B exact history/selection/recording observer state unchanged.",
+      "status": "Pass"
+    },
+    {
+      "id": "recovery-and-package",
+      "recording": "NoChange and definite same-context rejection retain admitted baseline; inconsistent/uncertain or accepted recovery fence without retry; no projected observer notification. Actual public declaration checks and forbidden source refusal.",
+      "status": "Pass"
+    }
+  ],
+  "exclusions": [
+    "No public SDK model projection/observer install or browser history API",
+    "No generalized runtime/operation/profile support beyond actual tested nested trace",
+    "No native platform product binding, performance, registry publication or product release",
+    "The ordinary producer build alone has browser runtime Not run; actual runtime is the separately bound browser consumer receipt."
+  ],
+  "fixtureAdmission": {
+    "sha256": "31698c6031e02596f7dc2f8cbc64be49a034c697260382366d70c4136dd093e8",
+    "sizeBytes": 11032
+  },
+  "issue": 170,
+  "measuredSourceDifference": "The later packed/recording source changes only packages/sdk/test/verify-packed.py; product SDK code, fixture bank, browser host procedure and root lock are byte-identical.",
+  "packedAndRecordingMeasuredSource": {
+    "revision": "139e39dab79eccd30b2cc2250d2ebd73d6b67562",
+    "tree": "f9e3e2b40a09441f4fa31b65e9ee33a32d1413fe"
+  },
+  "packetFiles": [
+    {
+      "path": "approved-build-candidate.json",
+      "sha256": "ffaf293c4b501ceb1ff35d98dd41a6c85bb189df152393876b8ee025d49ff5ea",
+      "sizeBytes": 5282
+    },
+    {
+      "path": "artifact-manifest.json",
+      "sha256": "1393d66880cfba1b41738d80b87522a0a875503b5c6d5aefcab3102633108bd0",
+      "sizeBytes": 5110
+    },
+    {
+      "path": "browser-actual-observation.json",
+      "sha256": "f9450daaf05570c04dc1836a63d1c99f420de73869f9a43480e17bbbb854eddf",
+      "sizeBytes": 8540
+    },
+    {
+      "path": "browser-receipt.json",
+      "sha256": "184aaf3a51d25a3d491af34ee25036397bf62e13f929171d83329f555fcd1eb6",
+      "sizeBytes": 10903
+    },
+    {
+      "path": "declared-graph.json",
+      "sha256": "4ddf0d648381d94cab2564526ed8729954dc944807f946a98e6097cacc008482",
+      "sizeBytes": 2686
+    },
+    {
+      "path": "packed-command-receipt.json",
+      "sha256": "716b35bb66d625801d7ff440f49b64a7a4dae7421862fd1592dbdce00eb0443b",
+      "sizeBytes": 9808
+    },
+    {
+      "path": "producer-projection.json",
+      "sha256": "dbb6f973a966311eebac15b662a247aef26c8ccaa5242f2dbfa5a5a5d3367389",
+      "sizeBytes": 8946
+    }
+  ],
+  "priorActualBrowserAttempts": [
+    {
+      "actualStatus": "Fail",
+      "observed": "Actual browser ran; test assertion sdk-real-changed failed (not a product Pass).",
+      "sha256": "aff4208f1cd0e73f306c13a538cafb5a134ff8ec794720d49f087691983608eb",
+      "sizeBytes": 9203,
+      "sourceRevision": "413f5ec6d252c402b48d612b1a139c1b4cf47076",
+      "sourceTree": "32a10f523408a46cdd65617965a04bbf17c30c55"
+    },
+    {
+      "actualStatus": "Fail",
+      "observed": "Actual accepted authority result (one call) but test compared transition base0 with current read base1 as identical contexts, yielded uncertain fixture assertion. Corrected test independently validates both actual context roles.",
+      "sha256": "c46a05b07a16a0b1df8dece7f03b6fda42425e6c33c689c2a2b259a903e6707d",
+      "sizeBytes": 9203,
+      "sourceRevision": "4b99698e53836961c8ee2ed0ff2d3896e271a9d3",
+      "sourceTree": "bbf94e2a13b1fc048c89b1284c2e85c6b34fc9c9"
+    }
+  ],
+  "productSource": {
+    "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+    "tree": "4cf917b000f2088984ac591e807fd5f3c1925323"
+  },
+  "rawActualOutputs": {
+    "actual-compact.scp1": {
+      "bytes": 234,
+      "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+    },
+    "after-rejected.solace.json": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "after-stale.solace.json": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "edited.solace.json": {
+      "bytes": 920,
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    }
+  },
+  "rootLockChange": "None (separate UI-root registration preserved)",
+  "rootLockSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+  "schema": "solace.sdk004-qualification.v1",
+  "scope": "Checked headless SDK command envelope and one-call recording/actual ordinary ABI5 nested edit; no production projection/observer/browser history or published SDK",
+  "status": "Pass",
+  "testFirstContrasts": [
+    {
+      "exitCode": 1,
+      "id": "missing-command-entry",
+      "observed": "submitBatch absent",
+      "sha256": "ee17048a3a87ad95fb2861ce43ee53f898e2fc0ffdb34b505acd12339966c2a8",
+      "sizeBytes": 355
+    },
+    {
+      "exitCode": 1,
+      "id": "adapter-race-options-diagnostics",
+      "observed": "two initial controls failed for authorization-window delivery and unknown fields/unsafe diagnostic",
+      "sha256": "72efc4fe70b271803072f5d6e94ee0861e34b261bed248669781a165702477a7",
+      "sizeBytes": 4943
+    },
+    {
+      "exitCode": 1,
+      "id": "owned-module-fence",
+      "observed": "old two-module fence refused the new checked command module",
+      "sha256": "fb94776cefcaae5593091e2328f0a7c9a2db77bcf59fd179a05e50d745d070c4",
+      "sizeBytes": 18983
+    },
+    {
+      "exitCode": 1,
+      "id": "nonstale-inconsistent-revision",
+      "observed": "definite rejection incorrectly returned for advanced non-stale context",
+      "sha256": "ae5b0fe4a5d34a075b4d09fa2ba06200be3cb7f061c9a6a910760b3f69625431",
+      "sizeBytes": 1335
+    }
+  ]
+}
