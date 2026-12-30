@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "issue": "CODEC-010 #118",
+  "scope": "Native optimized current known-only codec study. No interactive editing, browser/WASM, support, numerical performance budget or other product comparison.",
+  "origin": "Accepted original synthetic SQA-S0 / QA-006 version1 semantic plan fixtures, independently pinned canonical portable v1 golden bytes prepared before actual codec calls; no user data, external content or executable runtime source.",
+  "allowedUse": "Owner-authorized original synthetic Solace contribution, named native optimized reset-process timing and native scoped correctness controls; retain sanitized observation artifacts and independent exact source/fixture review. No blanket license or future target approval.",
+  "measuredSource": {
+    "commit": "87b34eede52aa34632e95c172c014bf97e0acda1",
+    "tree": "0833ac293a23eed7fcf69933a3e9190de18bd6ff",
+    "acceptedBase": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+    "scope": "Exact clean two implementation/procedure slices, actual pre/post source/fixture/artifact pins unchanged."
+  },
+  "postMeasurementNormalization": [
+    {
+      "path": "benchmarks/codec/README.md",
+      "measuredBytes": 6465,
+      "measuredSha256": "bba2efa463bebf0177313489bde4f4bd205eddf9d79ee4c32779f7d84e512e74",
+      "normalizedBytes": 6464,
+      "normalizedSha256": "2170701bd825dbdda7ea243273adc783057d2f9e4340eadaeb8b15999c02c656",
+      "onlyTrailingLf": true,
+      "pythonAstUnchanged": false
+    },
+    {
+      "path": "benchmarks/codec/run-codec-cost.py",
+      "measuredBytes": 17203,
+      "measuredSha256": "1f270b2e5fffe42be9e97b1d1f1dfb065dbefff85479a9e6dc52ebd67fec72ad",
+      "normalizedBytes": 17202,
+      "normalizedSha256": "2a914da5cc255103fb2ebcb767bcd0835234b25abd6f51f4e0bfb93956436a14",
+      "onlyTrailingLf": true,
+      "pythonAstUnchanged": true
+    },
+    {
+      "path": "benchmarks/codec/test-run-codec-cost.py",
+      "measuredBytes": 4033,
+      "measuredSha256": "9b9434091aec3b78f61697c9a6c2d397aa8eae2d29cf1f77ade4668138e7d6dc",
+      "normalizedBytes": 4032,
+      "normalizedSha256": "3ebe436535da5fb0d881b021619637f7438c35d82170d97d4d87bfddaa85f89a",
+      "onlyTrailingLf": true,
+      "pythonAstUnchanged": true
+    }
+  ],
+  "artifact": {
+    "bytes": 890208,
+    "sha256": "91df0a05d988685eb4ff80be887d09ac9f07dea9313133ce15a51a3db3954923",
+    "compilerMessagesSha256": "e5beb1bd2dddbeb15e297de542bf41bd7c4be2a139aca612452e82442c5fd43d"
+  },
+  "compilerBuild": {
+    "command": "cargo bench -p solace-codec --bench codec_cost --no-run --locked --offline --message-format=json",
+    "status": "Pass",
+    "compilerMessages": {
+      "name": "compiler.jsonl",
+      "bytes": 13730,
+      "sha256": "e5beb1bd2dddbeb15e297de542bf41bd7c4be2a139aca612452e82442c5fd43d"
+    },
+    "compilerLog": {
+      "name": "compiler.log",
+      "bytes": 569,
+      "sha256": "f8163a972c917fb8eb082a6b123f79b3a796f5400812576e2843a846ec69b76d"
+    },
+    "profile": "opt-level 3",
+    "rawLocalLogs": "Retained exact hashes. Raw compiler and test logs can contain private local paths and are not redistributed."
+  },
+  "driverPython": "Python 3.12.16",
+  "result": {
+    "name": "result.json",
+    "bytes": 474,
+    "sha256": "bc7d8c9cb85cf36ad295fd0033bf3992917166abd0d1d3a0803aa28947ebe3a8"
+  },
+  "identity": {
+    "name": "identity.json",
+    "bytes": 3689,
+    "sha256": "4e5520d8b876a259ffb22fafef5be2c20fc8e5f16dd4966803ad565373867c3e"
+  },
+  "summary": {
+    "name": "summary.json",
+    "bytes": 23859,
+    "sha256": "8bb14077c8d7213d1487a2b7850ed64caffb099ccd3f5d10f1e078abab0bda72"
+  },
+  "observations": {
+    "bytes": 518332,
+    "sha256": "1c8623d37f86e68579c72e2bb22a429e5a897568330cf3f3707fcf0e2b2719f0",
+    "rows": 720,
+    "parts": [
+      {
+        "path": "observations-001-060.jsonl",
+        "firstAttempt": 1,
+        "lastAttempt": 60,
+        "rows": 60,
+        "bytes": 43227,
+        "sha256": "86f9afb64aedfae423701258d57ef03ee30c6fe6fe3b1e45999a17419699581e"
+      },
+      {
+        "path": "observations-061-120.jsonl",
+        "firstAttempt": 61,
+        "lastAttempt": 120,
+        "rows": 60,
+        "bytes": 43138,
+        "sha256": "b568e71f4e679ef8e987ecd94a28246c40b8430fb876f13e58ea5978efb22abd"
+      },
+      {
+        "path": "observations-121-180.jsonl",
+        "firstAttempt": 121,
+        "lastAttempt": 180,
+        "rows": 60,
+        "bytes": 43295,
+        "sha256": "4e5eb933d34b3e9ac9b71be09231d614e5682c97602db75453fad149f2eb4cdb"
+      },
+      {
+        "path": "observations-181-240.jsonl",
+        "firstAttempt": 181,
+        "lastAttempt": 240,
+        "rows": 60,
+        "bytes": 43193,
+        "sha256": "beb23d1f9e496b90005f7d556a9c90252b38365a837b2d95ec99f2f4b5b41649"
+      },
+      {
+        "path": "observations-241-300.jsonl",
+        "firstAttempt": 241,
+        "lastAttempt": 300,
+        "rows": 60,
+        "bytes": 43207,
+        "sha256": "fc563dbfc11bd19c5afe35cfa9d9ab5fb1ac00a838b558d657d2b2a04a93976a"
+      },
+      {
+        "path": "observations-301-360.jsonl",
+        "firstAttempt": 301,
+        "lastAttempt": 360,
+        "rows": 60,
+        "bytes": 43185,
+        "sha256": "5cc79a0178bc74b8070f4597dea4c07e6388fff1d5ea43022d1a4be28509d7ef"
+      },
+      {
+        "path": "observations-361-420.jsonl",
+        "firstAttempt": 361,
+        "lastAttempt": 420,
+        "rows": 60,
+        "bytes": 43193,
+        "sha256": "c8c8743c00c57cfc8884fd3cfa7f6aa2e89b00ec36b3006436f780d232e483c1"
+      },
+      {
+        "path": "observations-421-480.jsonl",
+        "firstAttempt": 421,
+        "lastAttempt": 480,
+        "rows": 60,
+        "bytes": 43116,
+        "sha256": "e6d4e86071dcc99f5b6c1dd39a5b207f0c2ac442b01ad8abcddecfb3fd93fcc1"
+      },
+      {
+        "path": "observations-481-540.jsonl",
+        "firstAttempt": 481,
+        "lastAttempt": 540,
+        "rows": 60,
+        "bytes": 43161,
+        "sha256": "99d43f6e5c96c963c6eacdf05244cb0aebb3f453c9d08a224ddbe63f6bd31db5"
+      },
+      {
+        "path": "observations-541-600.jsonl",
+        "firstAttempt": 541,
+        "lastAttempt": 600,
+        "rows": 60,
+        "bytes": 43201,
+        "sha256": "c88e4f3b7b4b229134d43f2f865511a77f53abfe45fdf4b3e2195209b9c057ba"
+      },
+      {
+        "path": "observations-601-660.jsonl",
+        "firstAttempt": 601,
+        "lastAttempt": 660,
+        "rows": 60,
+        "bytes": 43193,
+        "sha256": "bf2167bf8d56e0f1724ae30a2e9f8a039aeadace6aeffaac2f99f05496a10366"
+      },
+      {
+        "path": "observations-661-720.jsonl",
+        "firstAttempt": 661,
+        "lastAttempt": 720,
+        "rows": 60,
+        "bytes": 43223,
+        "sha256": "7caebdafcdab27a601a8f9c8f4ca3cf52b7ff5a9799944806de3509b5631c675"
+      }
+    ],
+    "reconstruction": "Concatenate parts in listed order byte-for-byte."
+  },
+  "schedule": {
+    "bytes": 94119,
+    "sha256": "e08cb4a50b79b835772f2d91230b9a0497954365464c7f40eae78266ff8f6d09",
+    "rows": 720,
+    "reconstruction": "In all ordered raw rows select keys in this order: profile,size,stage,mode,sample,attempt. Python json.dumps(list, indent=2, ensure_ascii=False, allow_nan=False) plus LF reproduces exact original schedule. Also compare with seeded source's schedule(30)."
+  },
+  "scopeCounts": {
+    "scheduled": 720,
+    "valid": 720,
+    "invalidOrMissing": 0,
+    "cells": 24,
+    "repetitionsPerCell": 30,
+    "childWallSumNs": 257707762322,
+    "maxChildWallNs": 2287300885
+  },
+  "ordinaryNegativeControls": {
+    "wrongSize": {
+      "status": "Refused",
+      "selected": {
+        "profile": "plain",
+        "size": 10000,
+        "stage": "encode",
+        "mode": "cold"
+      },
+      "actualInput": "s0-benchmark-plain-1000@1",
+      "exit": 1,
+      "stdoutBytes": 0,
+      "reason": "fixture-mismatch",
+      "stderr": {
+        "name": "wrong-size.stderr",
+        "bytes": 17,
+        "sha256": "8ea8d08ab02046897ae2490cf0a361cd441212fa256c5c6ca8a9d35f18296585"
+      }
+    },
+    "alteredExpected": {
+      "status": "Refused",
+      "scope": "Actual ordinary encode and same exact byte comparator against one deliberately altered independent expectation, no measured sample",
+      "offset": 84,
+      "actualSha256": "0306c1ce79395857d8e17b0419550cfe846357775cbe521102e024500a71bf31",
+      "alteredExpectedSha256": "3f8bd8244a478d3e9fa7d3d7347c10db1fce052335d2a5d3245943540136d165",
+      "reason": "round-trip-oracle-mismatch",
+      "log": {
+        "name": "altered-oracle.log",
+        "bytes": 197,
+        "sha256": "1e8e296f643aab78a9038cd7ec52a421abdc5b34a9b06f76d12a501e8f48ed2d"
+      }
+    }
+  },
+  "earlierSmoke": {
+    "status": "Smoke",
+    "count": 24,
+    "result": {
+      "name": "result.json",
+      "bytes": 473,
+      "sha256": "4b89a4c68e23fe3bd182f496b3d51d27d1eeee3dc621eba57698da3155c7d970"
+    },
+    "observations": {
+      "name": "observations.jsonl",
+      "bytes": 17234,
+      "sha256": "6a89bd5d84ec95031ea7a3efbf14288d5b785310c8d8550a9794404bdbeddbb7"
+    },
+    "scope": "Separate actual same-source calibration; not counted in formal samples."
+  },
+  "actualScopedVerification": {
+    "debug": {
+      "status": "Pass",
+      "total": 52,
+      "log": {
+        "name": "scoped-debug.log",
+        "bytes": 7225,
+        "sha256": "bd7dc1201b71b25ad69ce2baa29f43cdecfc003d799221d9b25eab397de820b5"
+      }
+    },
+    "release": {
+      "status": "Pass",
+      "total": 52,
+      "log": {
+        "name": "scoped-release.log",
+        "bytes": 6830,
+        "sha256": "a2acc651bab7992e31446e84cd99c9f0ed093ea0799d891b19c22a63f878b6ec"
+      }
+    },
+    "doc": {
+      "status": "Pass",
+      "total": 5,
+      "log": {
+        "name": "doc.log",
+        "bytes": 774,
+        "sha256": "821eef09a5bf653b9159e6fb61462ece768c02f6f9f51847c0258f051ea0b182"
+      }
+    },
+    "strict": {
+      "status": "Pass",
+      "log": {
+        "name": "strict.log",
+        "bytes": 581,
+        "sha256": "2e41d339cb530c92a1dc536f22576ac708709b09a27a873fcff5252ef270e7d3"
+      }
+    },
+    "format": {
+      "status": "Pass",
+      "log": {
+        "name": "format.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "metadata": {
+      "status": "Pass",
+      "log": {
+        "name": "metadata.json",
+        "bytes": 101731,
+        "sha256": "324dbbe74a36e4da5eea89ed55ea6e4fec4bc68092d2117fd23f53e370a28d5d"
+      }
+    },
+    "repository": {
+      "status": "Pass",
+      "log": {
+        "name": "repo.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "runner": {
+      "status": "Pass",
+      "total": 7,
+      "log": {
+        "name": "timing-admission-green.log",
+        "bytes": 105,
+        "sha256": "e878d50c868a5619db9319f4296a83a8f3841ac0064d056bd19c7faf9d3602d1"
+      }
+    }
+  },
+  "earlierDevelopmentControls": {
+    "missingRunner": {
+      "name": "runner-red.log",
+      "bytes": 566,
+      "sha256": "7e988b1be35970d63d1bc39b5cf131d751b5cac55f335782ab166ca4c197f21c"
+    },
+    "runnerInitialGreen": {
+      "name": "runner-green.log",
+      "bytes": 105,
+      "sha256": "68df691acd27972ada1e7333fae9a43e2b85d4add7e7ef73ef67295773faf415"
+    },
+    "missingBenchTarget": {
+      "name": "bench-red.log",
+      "bytes": 68,
+      "sha256": "35a95438ac9714f0f5b34712bf367f045629bccea38f3cfe6a93cc00fe97321c"
+    },
+    "timingConsistencyRed": {
+      "name": "timing-admission-red.log",
+      "bytes": 1377,
+      "sha256": "a2a82e9ab40cf54ba6496ca2de66f80f98e7e49b481d6dafd601c94c55491621"
+    },
+    "scope": "Actual developmental missing target/runner and failing timing admission controls; not a formal measurement."
+  },
+  "independentReadback": "Independent Integration, Release and QA read-only audits verified all six original semantic/portable fixture identities, 15 measured source pins, actual optimized artifact/compiler log, all 720 reconstructed canonical child stdout byte identities and schedule, all metrics and 600 nearest-rank/min/max/count fields. No duplicate timing run; review distinct from implementation and runtime.",
+  "notClaimed": [
+    "Full workspace/runtime or separate heavy codec resource suite at this candidate",
+    "Browser/WASM/device runtime",
+    "Codec heap/zero-copy/constant-time claims",
+    "Interactive edit/presentation timing or persistence",
+    "Product release, numerical latency budget, cross-product performance"
+  ]
+}

@@ -105,3 +105,7 @@ actual other runtime or target qualification follows. A changed source,
 fixture, expected digest, tooling, scope or procedure requires independent
 review and new applicable evidence. Keep all valid and failed fixed-order
 observations, not only summaries.
+
+## Recorded result
+
+[Actual native cost observation r1](results/native-cost-v1/README.md) retains the reviewed exact source, artifact, fixed 720-attempt raw observations and independent summaries. This is a descriptive native codec-only result, not a timing budget or target acceptance.
