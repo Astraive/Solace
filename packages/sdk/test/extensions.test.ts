@@ -257,3 +257,21 @@ test("registration validates own fields without executing an accessor on a calle
   expect(registerExtensions(s.factory,s.caps,[manifest])).toEqual({kind:"refused",reason:"invalid-manifest"});
   expect(reads).toBe(0);expect(s.counts().opens).toBe(0);
 });
+
+test("a later checked submission authorization callback cannot change the selected factory and still invoke authority", async () => {
+  const s=setup(),registry=registered(s),session=await openRegisteredSession(registry,request);
+  await captureSessionBaseline(session,c=>c.value.witness==="recording baseline");
+  let approvals=0;
+  const result=await invokeRegisteredCommand(registry,session,"fixture.structure.insert",ctx,"nest",{
+    authorize:()=>{
+      approvals++;
+      if(approvals===2)Object.defineProperty(s.factory,"profile",{value:"changed-at-entry",configurable:true});
+      return true;
+    },
+  });
+  expect(result).toEqual({kind:"extension-refused",reason:"factory-changed"});
+  expect(approvals).toBe(2);
+  expect(s.calls).toHaveLength(0);
+  expect(s.counts().proposalCalls).toBe(1);
+  await session.dispose();
+});

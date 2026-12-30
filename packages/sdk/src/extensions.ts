@@ -32,7 +32,7 @@ export type ExtensionBlock = Readonly<{ id: string; blockType: string }>;
 export type ExtensionCommand = Readonly<{
   id: string; operations: readonly ExtensionOperation[];
   /** Trusted host-selected proposal callback. It gets no session or binding
-   * reference from this API, and cannot choose another document context. */
+   * reference here, and cannot choose another live context. */
   propose: (context: BindingContext, intent: unknown) => ExtensionProposal;
 }>;
 export type ExtensionRenderer = Readonly<{
@@ -150,7 +150,7 @@ function uniqueEnums<T extends string>(value: unknown, allowed: readonly T[], re
   if (new Set(out).size!==out.length) return fail(reason);
   return Object.freeze(out);
 }
-function callback<T extends Function>(value:unknown, reason:RegistrationRefusalReason): T {
+function callback<T extends (...args: never[])=>unknown>(value:unknown, reason:RegistrationRefusalReason): T {
   return typeof value==="function" ? value as T : fail(reason);
 }
 function frozenScope(value:unknown, reason:RegistrationRefusalReason): ExtensionCompatibility {
@@ -286,7 +286,7 @@ export function registerExtensions<I,V,E>(
         const p=row(value,["id","blockType","target","present"],"invalid-manifest"),descriptor=descriptorId(p.id);
         const blockType=enumValue(p.blockType,blocks,"unsupported-capability"),target=identifier(p.target,"invalid-manifest");
         if(!owners.has(target))return fail("unsupported-capability");
-        const key=target+"\u0000"+blockType;
+        const key=target+":"+blockType;
         if(mappedRenderers.has(key))return fail("duplicate-renderer-mapping");
         mappedRenderers.add(key);
         const present=callback<ExtensionRenderer["present"]>(p.present,"invalid-manifest");
@@ -438,6 +438,21 @@ export async function invokeRegisteredCommand<I,V,E>(
       candidate={context,operations:captured as unknown as CommandOperation[],
         selection:p.selection as CommandBatch["selection"],history:p.history as CommandBatch["history"]};
     }catch{return refusal("invalid-proposal");}
-    return await submitBatch(session,candidate,controls);
+    // The existing command path rechecks cancellation/authorization at
+    // actual entry. Preserve the original factory ownership through those
+    // host controls without adding an alternative binding operation.
+    let drift=false;
+    const stillOwned=()=>{
+      if(!factoryMatches(r)){drift=true;return false;}
+      return true;
+    };
+    const guardedControls:CommandOptions={
+      cancelled:()=>{const cancelled=controls.cancelled?.()??false;return !stillOwned()||cancelled;},
+      authorize:()=>{const allowed=controls.authorize?.()??true;return stillOwned()&&allowed;},
+    };
+    const outcome=await submitBatch(session,candidate,guardedControls);
+    // Only a pre-entry host refusal may be normalized; never relabel an
+    // actual accepted or uncertain engine outcome after execution.
+    return drift&&outcome.kind==="host-refused" ? refusal("factory-changed") : outcome;
   }finally{activeCommands.delete(session);}
 }
