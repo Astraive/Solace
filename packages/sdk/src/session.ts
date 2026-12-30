@@ -172,7 +172,10 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void>
     let releaseFailed = false;
     try { await runtime.port.release(); }
     catch { releaseFailed = true; }
-    runtime.unregister?.();
+    // A failed release has unknown ownership outcome. Keep its lineage
+    // reserved within this factory; independent factory recovery is needed.
+    // No second close or guessed allocation under that lineage.
+    if (!releaseFailed) runtime.unregister?.();
     runtime.unregister = null;
     runtime.state = "disposed";
     if (detachFailed || releaseFailed) reject(new SessionLifecycleError("cleanup-failed"));

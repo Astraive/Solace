@@ -14,7 +14,7 @@ const manifest = {
     import: "./dist/index.js",
     default: "./dist/index.js",
   } },
-  files: ["dist/index.js", "dist/index.d.ts"],
+  files: ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts"],
   scripts: {
     "check:boundary": "bun scripts/check-headless.ts",
     check: "bun run check:boundary && bun check --no-script -p tsconfig.json",

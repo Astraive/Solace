@@ -370,3 +370,23 @@ test("ambiguous live-lineage alias never releases another session's underlying p
   await a.dispose();
   expect(pa.released).toBe(1);
 });
+
+test("failed release reserves its ambiguous lineage while another session remains usable", async () => {
+  const factory = new RecordingFactory();
+  const a = await openSession(factory, A);
+  const b = await openSession(factory, B);
+  const pa = factory.ports[0]!;
+  const pb = factory.ports[1]!;
+  pa.releaseFailure = true;
+  await refuses(a.dispose(), "cleanup-failed");
+  expect(a.state).toBe("disposed");
+  const alias = new RecordingPort(A, pa.identity.lineageId);
+  alias.release = () => pa.release();
+  factory.open = async () => alias;
+  await refuses(openSession(factory, A), "binding-in-use");
+  expect(pa.released).toBe(1);
+  await captureSessionBaseline(b, () => true);
+  expect((await runSessionOperation(b, edit("!"))).text).toBe("B!");
+  expect(pb.released).toBe(0);
+  await b.dispose();
+});
