@@ -41,6 +41,12 @@ def source_identity():
         actual = pin(ROOT / relative)
         require(actual == item["identity"], "source-input-identity")
         pins[relative] = actual
+    accepted = provenance["acceptedDependencyOnlySource"]
+    require(git("rev-parse", accepted["revision"] + "^{tree}") == accepted["tree"], "accepted-dependency-source")
+    for item in provenance["acceptedSourcePins"]:
+        raw = subprocess.check_output(["git", "show", accepted["revision"] + ":" + item["path"]], cwd=ROOT)
+        require({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} == item["identity"]
+                and pins[item["path"]] == item["identity"], "accepted-source-input")
     pins[str((HERE / "provenance.json").relative_to(ROOT))] = pin(HERE / "provenance.json")
     return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "pins": pins}
 
@@ -299,13 +305,14 @@ def main():
                             entry = {"id": stage, "actionResult": result, "keyboard": keyboard, "actual": actual}
                             receipt["observations"].append(entry)
                             check_observation(actual, row, expected, initial, previous)
-                            for added in row["added"]: totals[added[0]] += 1
-                            require(region.get_by_role("status").count() == 1 and region.get_by_role("alert").count() == 1
-                                    and region.get_by_role("button").count() == len(row["items"]), stage + "-ax-role-counts")
+                            for record in actual["mutations"]:
+                                totals[record["channel"]] += len(record["added"])
+                            counts = {"statusRoles": region.get_by_role("status").count(), "alertRoles": region.get_by_role("alert").count(),
+                                      "buttonRoles": region.get_by_role("button").count()}
+                            require(counts == {"statusRoles": 1, "alertRoles": 1, "buttonRoles": len(row["items"])}, stage + "-ax-role-counts")
                             snapshot = region.aria_snapshot()
                             require(not any(glyph in snapshot for glyph in ("✓", "…", "!")), stage + "-ax-decorative-hidden")
-                            entry["accessibility"] = {"regionSnapshot": snapshot, "statusRoles": 1, "alertRoles": 1,
-                                                      "buttonRoles": len(row["items"])}
+                            entry["accessibility"] = {"regionSnapshot": snapshot, **counts}
                             if stage in {"urgent-import-error", "dark-opt-in"}:
                                 page.screenshot(path=str(out / (stage + ".png")))
                             previous = row
