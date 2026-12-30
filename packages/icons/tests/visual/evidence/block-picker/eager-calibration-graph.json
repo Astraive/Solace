@@ -1,0 +1,136 @@
+{
+  "inputs": {
+    "consumer.ts": {
+      "bytes": 550,
+      "imports": [
+        {
+          "path": "glyphs/paragraph.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/paragraph.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/heading.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/heading.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/list-bulleted.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/list-bulleted.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/list-numbered.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/list-numbered.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/quote.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/quote.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/code-block.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/code-block.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/table.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/table.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "glyphs/image.svg",
+          "kind": "import-statement",
+          "original": "./glyphs/image.svg",
+          "with": { "type": "text" }
+        }
+      ],
+      "format": "esm"
+    },
+    "glyphs/paragraph.svg": {
+      "bytes": 227,
+      "imports": [
+      ]
+    },
+    "glyphs/heading.svg": {
+      "bytes": 215,
+      "imports": [
+      ]
+    },
+    "glyphs/list-bulleted.svg": {
+      "bytes": 400,
+      "imports": [
+      ]
+    },
+    "glyphs/list-numbered.svg": {
+      "bytes": 339,
+      "imports": [
+      ]
+    },
+    "glyphs/quote.svg": {
+      "bytes": 288,
+      "imports": [
+      ]
+    },
+    "glyphs/code-block.svg": {
+      "bytes": 277,
+      "imports": [
+      ]
+    },
+    "glyphs/table.svg": {
+      "bytes": 268,
+      "imports": [
+      ]
+    },
+    "glyphs/image.svg": {
+      "bytes": 293,
+      "imports": [
+      ]
+    }
+  },
+  "outputs": {
+    "./index.js": {
+      "bytes": 3037,
+      "inputs": {
+        "glyphs/paragraph.svg": {
+          "bytesInOutput": 255
+        },
+        "glyphs/heading.svg": {
+          "bytesInOutput": 241
+        },
+        "glyphs/list-bulleted.svg": {
+          "bytesInOutput": 432
+        },
+        "glyphs/list-numbered.svg": {
+          "bytesInOutput": 371
+        },
+        "glyphs/quote.svg": {
+          "bytesInOutput": 312
+        },
+        "glyphs/code-block.svg": {
+          "bytesInOutput": 306
+        },
+        "glyphs/table.svg": {
+          "bytesInOutput": 292
+        },
+        "glyphs/image.svg": {
+          "bytesInOutput": 317
+        },
+        "consumer.ts": {
+          "bytesInOutput": 293
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "consumer.ts"
+    }
+  }
+}
