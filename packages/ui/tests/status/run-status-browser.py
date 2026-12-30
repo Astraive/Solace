@@ -41,12 +41,18 @@ def source_identity():
         actual = pin(ROOT / relative)
         require(actual == item["identity"], "source-input-identity")
         pins[relative] = actual
-    accepted = provenance["acceptedDependencyOnlySource"]
-    require(git("rev-parse", accepted["revision"] + "^{tree}") == accepted["tree"], "accepted-dependency-source")
+    dependency = provenance["acceptedDependencyOnlySource"]
+    accepted = provenance["acceptedMainSource"]
+    for source in (dependency, accepted):
+        require(git("rev-parse", source["revision"] + "^{tree}") == source["tree"]
+                and subprocess.run(["git", "merge-base", "--is-ancestor", source["revision"], "HEAD"],
+                                   cwd=ROOT, check=False).returncode == 0, "accepted-dependency-source")
+    require(pin(ROOT / "bun.lock")["sha256"] == accepted["bunLockSha256"], "exact-accepted-lock")
     for item in provenance["acceptedSourcePins"]:
         raw = subprocess.check_output(["git", "show", accepted["revision"] + ":" + item["path"]], cwd=ROOT)
-        require({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} == item["identity"]
-                and pins[item["path"]] == item["identity"], "accepted-source-input")
+        require({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} == item["identity"], "accepted-source-input")
+        if item["currentEquivalent"]:
+            require(pins[item["path"]] == item["identity"], "unchanged-accepted-input")
     pins[str((HERE / "provenance.json").relative_to(ROOT))] = pin(HERE / "provenance.json")
     return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"), "pins": pins}
 
@@ -119,6 +125,7 @@ PROBE = """() => {
         glyph:node.querySelector('[data-solace-status-glyph]').textContent,paint:paint(node)}));
       const data={channels:observations,items,inline,mutations:buffered.splice(0),batches,editor:{value:editor.value,
         active:document.activeElement===editor, selection:[editor.selectionStart,editor.selectionEnd]},
+        activeDismissId:document.activeElement?.closest('[data-solace-notification-item]')?.dataset.solaceNotificationId ?? null,
         authored:authored('authored'),outside:authored('outside'),theme:region.closest('[data-solace-theme]').dataset.solaceTheme,
         mediaReduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
         globalTheme:[document.documentElement.getAttribute('data-solace-theme'),document.body.getAttribute('data-solace-theme')]};
@@ -145,7 +152,8 @@ def check_observation(actual, expected, oracle, initial, previous):
     label = expected["id"]
     require(actual["theme"] == expected["theme"] and actual["globalTheme"] == [None, None], label + "-scope")
     require(actual["mediaReduced"] == (expected["motion"] == "reduce"), label + "-media")
-    require(actual["editor"] == {**oracle["editor"], "active": True}, label + "-editor-focus-selection")
+    require(actual["editor"] == {**oracle["editor"], "active": expected.get("editorActive", True)}, label + "-editor-focus-selection")
+    require(actual["activeDismissId"] == ("import" if not expected.get("editorActive", True) else None), label + "-explicit-keyboard-focus")
     require(actual["authored"] == initial["authored"] and actual["outside"] == initial["outside"], label + "-authored-isolation")
     require(actual["authored"]["color"] == rgb("#c04521") and actual["authored"]["background"] == rgb("#2546ac")
             and actual["outside"]["color"] == rgb("#a8258f") and actual["outside"]["background"] == rgb("#2ab75d"), label + "-authored-colors")
@@ -190,6 +198,29 @@ def check_observation(actual, expected, oracle, initial, previous):
     require(len(set(row["glyph"] for row in actual["inline"])) == 3, label + "-distinct-glyphs")
 
 
+def focus_evidence(button, row_id, colors=None, forced=False):
+    actual = button.evaluate("""el=>{
+      const row=el.closest('[data-solace-notification-item]');const style=getComputedStyle(el);
+      const probe=document.createElement('span');probe.style.color='Highlight';document.body.append(probe);
+      const highlight=getComputedStyle(probe).color;probe.remove();
+      return {id:row.dataset.solaceNotificationId,urgency:row.dataset.solaceStatusUrgency,
+        focused:document.activeElement===el,visible:el.matches(':focus-visible'),name:el.getAttribute('aria-label'),
+        outline:style.outlineStyle,width:style.outlineWidth,offset:style.outlineOffset,outlineColor:style.outlineColor,
+        adjacent:getComputedStyle(row).backgroundColor,forcedColorAdjust:style.forcedColorAdjust,systemHighlight:highlight};
+    }""")
+    require(actual["id"] == row_id and actual["focused"] and actual["visible"] and actual["outline"] == "solid"
+            and actual["width"] == "2px" and actual["offset"] == "2px", "keyboard-focus-outline")
+    if forced:
+        require(actual["outlineColor"] == actual["systemHighlight"] and actual["forcedColorAdjust"] == "auto", "system-highlight-focus")
+    else:
+        key = "urgentFocus" if actual["urgency"] == "urgent" else "normalFocus"
+        surface = "urgentBackground" if actual["urgency"] == "urgent" else "normalBackground"
+        require(actual["outlineColor"] == rgb(colors[key]) and actual["adjacent"] == rgb(colors[surface]), "focus-adjacent-paint")
+        actual["adjacentContrast"] = contrast(actual["outlineColor"], actual["adjacent"])
+        require(actual["adjacentContrast"] >= 3, "focus-adjacent-contrast")
+    return actual
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument("--browser-executable", type=Path, required=True)
@@ -230,7 +261,7 @@ def main():
         receipt["clientArtifact"] = pin(out / "client.js")
         receipt["clientMetafile"] = pin(out / "client-metafile.json")
         meta = json.loads((out / "client-metafile.json").read_text())
-        source_files = {"tests/status/client.tsx", "src/ThemeProvider.tsx", "src/StatusMessage.tsx", "src/NotificationRegion.tsx", "src/notification-state.ts"}
+        source_files = {"tests/status/client.tsx", "src/ThemeProvider.tsx", "src/status.tsx", "src/StatusMessage.tsx", "src/NotificationRegion.tsx", "src/notification-state.ts"}
         paths = set(meta["inputs"])
         require(source_files <= paths and all(p in source_files or (
             p.startswith("../../node_modules/.bun/") and any(f"/{name}/" in p for name in ("react", "react-dom", "scheduler"))) for p in paths), "client-closure-no-sdk")
@@ -292,10 +323,23 @@ def main():
                                 page.keyboard.press("Escape")
                             elif action == "keyboard-dismiss":
                                 page.keyboard.press("Tab")
-                                button = region.get_by_role("button", name="Dismiss Error: Import failed", exact=True)
-                                keyboard = button.evaluate("el=>({focused:document.activeElement===el,visible:el.matches(':focus-visible'),name:el.getAttribute('aria-label'),outline:getComputedStyle(el).outlineStyle})")
-                                require(keyboard == {"focused":True,"visible":True,"name":"Dismiss Error: Import failed","outline":"solid"}, "keyboard-tab-focus")
+                                urgent_button = region.get_by_role("button", name="Dismiss Error: Import failed", exact=True)
+                                urgent_focus = focus_evidence(urgent_button, "import", expected["colors"]["light"])
+                                page.keyboard.press("Tab")
+                                normal_button = region.locator('[data-solace-notification-id="save"] button')
+                                normal_focus = focus_evidence(normal_button, "save", expected["colors"]["light"])
+                                page.keyboard.press("Shift+Tab")
+                                require(urgent_button.evaluate("el=>document.activeElement===el"), "keyboard-return-to-dismiss")
+                                keyboard = {"normal": normal_focus, "urgent": urgent_focus, "action": "Enter on focused import dismissal"}
                                 page.keyboard.press("Enter")
+                            elif action == "keyboard-focus-dark":
+                                page.keyboard.press("Tab")
+                                normal_button = region.locator('[data-solace-notification-id="save"] button')
+                                normal_focus = focus_evidence(normal_button, "save", expected["colors"]["dark"])
+                                for _ in range(3): page.keyboard.press("Tab")
+                                urgent_button = region.get_by_role("button", name="Dismiss Error: Import failed", exact=True)
+                                urgent_focus = focus_evidence(urgent_button, "import", expected["colors"]["dark"])
+                                keyboard = {"normal": normal_focus, "urgent": urgent_focus, "action":"deliberate Tab navigation; no dismissal"}
                             elif action:
                                 result = page.evaluate("step=>window.statusFixture.apply(step)", action)
                             require(result == row["result"], stage + "-host-action")
@@ -312,12 +356,44 @@ def main():
                             require(counts == {"statusRoles": 1, "alertRoles": 1, "buttonRoles": len(row["items"])}, stage + "-ax-role-counts")
                             snapshot = region.aria_snapshot()
                             require(not any(glyph in snapshot for glyph in ("✓", "…", "!")), stage + "-ax-decorative-hidden")
-                            entry["accessibility"] = {"regionSnapshot": snapshot, **counts}
-                            if stage in {"urgent-import-error", "dark-opt-in"}:
+                            inline_region = page.get_by_role("complementary", name="Inline status examples", exact=True)
+                            inline_counts = {"statusRoles": inline_region.get_by_role("status").count(), "alertRoles": inline_region.get_by_role("alert").count()}
+                            inline_snapshot = inline_region.aria_snapshot()
+                            require(inline_counts == {"statusRoles":2,"alertRoles":1}
+                                    and not any(glyph in inline_snapshot for glyph in ("✓", "…", "!")), stage + "-inline-ax")
+                            entry["accessibility"] = {"regionSnapshot": snapshot, **counts, "inlineSnapshot": inline_snapshot, "inlineRoles": inline_counts}
+                            if stage in {"urgent-import-error", "dark-keyboard-focus"}:
                                 page.screenshot(path=str(out / (stage + ".png")))
                             previous = row
                         require(totals == expected["expectedAnnouncements"], "exact-announcement-total")
                         receipt["actualIntendedTextAdditions"] = totals
+                        stage = "forced-colors-system-focus"
+                        page.emulate_media(forced_colors="active", reduced_motion="reduce")
+                        require(page.evaluate("matchMedia('(forced-colors: active)').matches"), "forced-colors-active")
+                        page.evaluate("()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))")
+                        forced_urgent = focus_evidence(region.get_by_role("button", name="Dismiss Error: Import failed", exact=True), "import", forced=True)
+                        page.keyboard.press("Shift+Tab")
+                        forced_normal = focus_evidence(region.locator('[data-solace-notification-id="sync"] button'), "sync", forced=True)
+                        page.keyboard.press("Tab")
+                        page.evaluate("()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))")
+                        forced_actual = page.evaluate("statusProbe.snapshot()")
+                        expected_forced = expected["forcedColors"]
+                        require(forced_actual["theme"] == expected_forced["theme"] and forced_actual["mediaReduced"]
+                                and forced_actual["activeDismissId"] == "import" and forced_actual["editor"] == {**expected["editor"],"active":False}
+                                and [item["id"] for item in forced_actual["items"]] == expected_forced["items"]
+                                and not forced_actual["mutations"] and not forced_actual["batches"], "forced-unchanged-state")
+                        for channel, role in (("polite","status"),("urgent","alert")):
+                            require(forced_actual["channels"][channel]["same"] and forced_actual["channels"][channel]["role"] == role
+                                    and forced_actual["channels"][channel]["value"] == expected_forced[channel], "forced-live-channel")
+                        for name in ("authored", "outside"):
+                            require(all(forced_actual[name][key] == initial[name][key] for key in ("style","text")), "forced-authored-data")
+                        forced_snapshot = region.aria_snapshot()
+                        require(region.get_by_role("status").count()==1 and region.get_by_role("alert").count()==1
+                                and region.get_by_role("button", name="Dismiss Error: Import failed", exact=True).count()==1
+                                and "Error: Import failed" in forced_snapshot, "forced-semantic-role")
+                        receipt["forcedColors"] = {"active":True,"actual":forced_actual,"normalFocus":forced_normal,"urgentFocus":forced_urgent,
+                                                   "regionSnapshot":forced_snapshot,"scope":"actual UA system Highlight; no arbitrary system palette numeric claim"}
+                        page.screenshot(path=str(out / "forced-focus.png"))
                         require(page.evaluate("statusProbe.disconnect()"), "observer-disconnect")
                         receipt.update({"observerDisconnected": True, "allRequestsLocal": all(map(local, requests)),
                                         "requestPaths": [url[len(origin):] for url in requests if local(url)],
@@ -334,7 +410,7 @@ def main():
         require(source_identity() == source and installed_dependencies() == receipt["installedDependencies"]
                 and pin(bun) == receipt["bunArtifact"] and pin(binary) == receipt["browserArtifact"]
                 and pin(out / "client.js") == receipt["clientArtifact"] and pin(out / "client-metafile.json") == receipt["clientMetafile"], stage)
-        receipt["screenshots"] = {name: pin(out / name) for name in ("urgent-import-error.png", "dark-opt-in.png")}
+        receipt["screenshots"] = {name: pin(out / name) for name in ("urgent-import-error.png", "dark-keyboard-focus.png", "forced-focus.png")}
         receipt.update({"actualStatus":"Pass", "sourceInputsArtifactsUnchanged": True})
     except Exception as error:
         receipt["failureStage"] = stage

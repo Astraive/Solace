@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider, type ThemePreference } from "../../src/ThemeProvider";
-import { StatusMessage } from "../../src/StatusMessage";
-import { NotificationRegion } from "../../src/NotificationRegion";
-import { createNotificationQueue, dismissNotification, upsertNotification, type NotificationInput } from "../../src/notification-state";
+import { ThemeProvider, type ThemePreference } from "solace-ui/theme";
+import { StatusMessage, NotificationRegion, createNotificationQueue, dismissNotification, upsertNotification, type NotificationInput } from "solace-ui/status";
 
 // Original synthetic status fixture only. These controls are not package APIs.
 const messages = {

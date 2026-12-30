@@ -1,26 +1,408 @@
 {
-  "schema": "solace.ui012-status-browser-expected.v1",
+  "schema": "solace.ui012-status-browser-expected.v2",
   "scope": "Original synthetic test-only host steps; expected DOM mutations, not physical speech or actual runtime observations.",
-  "editor": {"value": "Original user draft", "selection": [2, 7]},
+  "editor": {
+    "value": "Original user draft",
+    "selection": [
+      2,
+      7
+    ]
+  },
   "stages": [
-    {"id":"initial-empty", "action":null, "result":null, "theme":"light", "motion":"no-preference", "items":[], "polite":null, "urgent":null, "added":[]},
-    {"id":"pending-save", "action":"pending", "result":"changed", "theme":"light", "motion":"no-preference", "items":["save"], "polite":[1,"Pending: Saving changes"], "urgent":null, "added":[["polite",1,"Pending: Saving changes"]]},
-    {"id":"duplicate-pending", "action":"pending", "result":"unchanged", "theme":"light", "motion":"no-preference", "items":["save"], "polite":[1,"Pending: Saving changes"], "urgent":null, "added":[]},
-    {"id":"save-success", "action":"success", "result":"changed", "theme":"light", "motion":"no-preference", "items":["save"], "polite":[2,"Success: Changes saved"], "urgent":null, "added":[["polite",2,"Success: Changes saved"]]},
-    {"id":"urgent-import-error", "action":"failure", "result":"changed", "theme":"light", "motion":"no-preference", "items":["save","import"], "polite":[2,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[["urgent",1,"Error: Import failed"]]},
-    {"id":"duplicate-urgent", "action":"failure", "result":"unchanged", "theme":"light", "motion":"no-preference", "items":["save","import"], "polite":[2,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[]},
-    {"id":"programmatic-dismiss-save", "action":"dismiss-save", "result":"changed", "theme":"light", "motion":"no-preference", "items":["import"], "polite":[2,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[]},
-    {"id":"dismissed-save-reissued", "action":"success", "result":"changed", "theme":"light", "motion":"no-preference", "items":["import","save"], "polite":[3,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[["polite",3,"Success: Changes saved"]]},
-    {"id":"different-id-identical-text", "action":"sameText", "result":"changed", "theme":"light", "motion":"no-preference", "items":["import","save","save-copy"], "polite":[4,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[["polite",4,"Success: Changes saved"]]},
-    {"id":"invalid-urgent-pending", "action":"invalid", "result":"invalid-urgency", "theme":"light", "motion":"no-preference", "items":["import","save","save-copy"], "polite":[4,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[]},
-    {"id":"editor-escape-no-shortcut", "action":"keyboard-escape", "result":null, "theme":"light", "motion":"no-preference", "items":["import","save","save-copy"], "polite":[4,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[]},
-    {"id":"keyboard-dismiss-import", "action":"keyboard-dismiss", "result":null, "theme":"light", "motion":"no-preference", "items":["save","save-copy"], "polite":[4,"Success: Changes saved"], "urgent":[1,"Error: Import failed"], "added":[]},
-    {"id":"reduced-motion-pending", "action":"sync", "result":"changed", "theme":"light", "motion":"reduce", "items":["save","save-copy","sync"], "polite":[5,"Pending: Sync pending"], "urgent":[1,"Error: Import failed"], "added":[["polite",5,"Pending: Sync pending"]]},
-    {"id":"dark-opt-in", "action":"dark", "result":"theme-changed", "theme":"dark", "motion":"reduce", "items":["save","save-copy","sync"], "polite":[5,"Pending: Sync pending"], "urgent":[1,"Error: Import failed"], "added":[]}
+    {
+      "id": "initial-empty",
+      "action": null,
+      "result": null,
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [],
+      "polite": null,
+      "urgent": null,
+      "added": []
+    },
+    {
+      "id": "pending-save",
+      "action": "pending",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save"
+      ],
+      "polite": [
+        1,
+        "Pending: Saving changes"
+      ],
+      "urgent": null,
+      "added": [
+        [
+          "polite",
+          1,
+          "Pending: Saving changes"
+        ]
+      ]
+    },
+    {
+      "id": "duplicate-pending",
+      "action": "pending",
+      "result": "unchanged",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save"
+      ],
+      "polite": [
+        1,
+        "Pending: Saving changes"
+      ],
+      "urgent": null,
+      "added": []
+    },
+    {
+      "id": "save-success",
+      "action": "success",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save"
+      ],
+      "polite": [
+        2,
+        "Success: Changes saved"
+      ],
+      "urgent": null,
+      "added": [
+        [
+          "polite",
+          2,
+          "Success: Changes saved"
+        ]
+      ]
+    },
+    {
+      "id": "urgent-import-error",
+      "action": "failure",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save",
+        "import"
+      ],
+      "polite": [
+        2,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": [
+        [
+          "urgent",
+          1,
+          "Error: Import failed"
+        ]
+      ]
+    },
+    {
+      "id": "duplicate-urgent",
+      "action": "failure",
+      "result": "unchanged",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save",
+        "import"
+      ],
+      "polite": [
+        2,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "programmatic-dismiss-save",
+      "action": "dismiss-save",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "import"
+      ],
+      "polite": [
+        2,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "dismissed-save-reissued",
+      "action": "success",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "import",
+        "save"
+      ],
+      "polite": [
+        3,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": [
+        [
+          "polite",
+          3,
+          "Success: Changes saved"
+        ]
+      ]
+    },
+    {
+      "id": "different-id-identical-text",
+      "action": "sameText",
+      "result": "changed",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "import",
+        "save",
+        "save-copy"
+      ],
+      "polite": [
+        4,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": [
+        [
+          "polite",
+          4,
+          "Success: Changes saved"
+        ]
+      ]
+    },
+    {
+      "id": "invalid-urgent-pending",
+      "action": "invalid",
+      "result": "invalid-urgency",
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "import",
+        "save",
+        "save-copy"
+      ],
+      "polite": [
+        4,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "editor-escape-no-shortcut",
+      "action": "keyboard-escape",
+      "result": null,
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "import",
+        "save",
+        "save-copy"
+      ],
+      "polite": [
+        4,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "keyboard-dismiss-import",
+      "action": "keyboard-dismiss",
+      "result": null,
+      "theme": "light",
+      "motion": "no-preference",
+      "items": [
+        "save",
+        "save-copy"
+      ],
+      "polite": [
+        4,
+        "Success: Changes saved"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "reduced-motion-pending",
+      "action": "sync",
+      "result": "changed",
+      "theme": "light",
+      "motion": "reduce",
+      "items": [
+        "save",
+        "save-copy",
+        "sync"
+      ],
+      "polite": [
+        5,
+        "Pending: Sync pending"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": [
+        [
+          "polite",
+          5,
+          "Pending: Sync pending"
+        ]
+      ]
+    },
+    {
+      "id": "dark-opt-in",
+      "action": "dark",
+      "result": "theme-changed",
+      "theme": "dark",
+      "motion": "reduce",
+      "items": [
+        "save",
+        "save-copy",
+        "sync"
+      ],
+      "polite": [
+        5,
+        "Pending: Sync pending"
+      ],
+      "urgent": [
+        1,
+        "Error: Import failed"
+      ],
+      "added": []
+    },
+    {
+      "id": "dark-urgent-reissued",
+      "action": "failure",
+      "result": "changed",
+      "theme": "dark",
+      "motion": "reduce",
+      "items": [
+        "save",
+        "save-copy",
+        "sync",
+        "import"
+      ],
+      "polite": [
+        5,
+        "Pending: Sync pending"
+      ],
+      "urgent": [
+        2,
+        "Error: Import failed"
+      ],
+      "added": [
+        [
+          "urgent",
+          2,
+          "Error: Import failed"
+        ]
+      ]
+    },
+    {
+      "id": "dark-keyboard-focus",
+      "action": "keyboard-focus-dark",
+      "result": null,
+      "theme": "dark",
+      "motion": "reduce",
+      "items": [
+        "save",
+        "save-copy",
+        "sync",
+        "import"
+      ],
+      "polite": [
+        5,
+        "Pending: Sync pending"
+      ],
+      "urgent": [
+        2,
+        "Error: Import failed"
+      ],
+      "added": [],
+      "editorActive": false
+    }
   ],
-  "expectedAnnouncements": {"polite":5,"urgent":1},
+  "expectedAnnouncements": {
+    "polite": 5,
+    "urgent": 2
+  },
   "colors": {
-    "light": {"normalText":"#171717","normalBackground":"#f5f5f5","urgentText":"#ffffff","urgentBackground":"#171717","buttonText":"#171717","buttonBackground":"#ffffff"},
-    "dark": {"normalText":"#f5f5f5","normalBackground":"#1d1d1d","urgentText":"#111111","urgentBackground":"#f5f5f5","buttonText":"#f5f5f5","buttonBackground":"#111111"}
+    "light": {
+      "normalText": "#171717",
+      "normalBackground": "#f5f5f5",
+      "urgentText": "#ffffff",
+      "urgentBackground": "#171717",
+      "buttonText": "#171717",
+      "buttonBackground": "#ffffff",
+      "normalFocus": "#171717",
+      "urgentFocus": "#ffffff"
+    },
+    "dark": {
+      "normalText": "#f5f5f5",
+      "normalBackground": "#1d1d1d",
+      "urgentText": "#111111",
+      "urgentBackground": "#f5f5f5",
+      "buttonText": "#f5f5f5",
+      "buttonBackground": "#111111",
+      "normalFocus": "#f5f5f5",
+      "urgentFocus": "#111111"
+    }
+  },
+  "forcedColors": {
+    "theme": "dark",
+    "motion": "reduce",
+    "items": [
+      "save",
+      "save-copy",
+      "sync",
+      "import"
+    ],
+    "polite": [
+      5,
+      "Pending: Sync pending"
+    ],
+    "urgent": [
+      2,
+      "Error: Import failed"
+    ],
+    "scope": "Separate observed system Highlight focus and explicit cues, not a numeric arbitrary system palette claim."
   }
 }
