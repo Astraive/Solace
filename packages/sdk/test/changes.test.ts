@@ -340,3 +340,14 @@ test("delete preorder, heading property and explicit empty mark adjustment are m
   expect(stream.view!.blocks.map(b=>b.id)).toEqual(["Q","H"]);
   expect(port.captures).toBe(1);await session.dispose();
 });
+test("known heading projection refuses impossible levels without installing partial record",async()=>{
+  const {port,session,stream}=await setup();
+  port.emit(delivery("a","b",{...empty,rootListChanged:true,affectedIds:["H"],records:[
+    {kind:"Insert",id:"H",parent:null,index:2,block:{type:"heading",headingLevel:0,text:"invalid",markRuns:[]}},
+  ]}));
+  expect(stream.state).toBe("needs-snapshot");expect(stream.view).toEqual(seed);
+  port.view={...seed,rootChildIds:["G","Q","H"],blocks:[...seed.blocks,
+    {id:"H",type:"heading",headingLevel:7,text:"invalid",markRuns:[],properties:[["level",7]],childIds:[]}]};
+  await expect(stream.recover()).rejects.toThrow("baseline-refused");
+  expect(stream.context).toEqual(ctx("a"));await session.dispose();
+});

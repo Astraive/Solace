@@ -172,6 +172,7 @@ function validateRow(block: ProjectionBlock): void {
   if (!unique(block.childIds) || (block.type !== "group" && block.childIds.length)
     || (block.type === "group" && (block.text || block.markRuns.length))
     || (block.type !== "heading" && block.headingLevel !== 0)
+    || (block.type === "heading" && (block.headingLevel < 1 || block.headingLevel > 6))
     || !equal(block.properties, propertiesFor(block))) refuse();
   runsValid(block.markRuns, scalarOffsets(block.text), true);
 }
