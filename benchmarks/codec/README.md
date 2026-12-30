@@ -105,4 +105,3 @@ actual other runtime or target qualification follows. A changed source,
 fixture, expected digest, tooling, scope or procedure requires independent
 review and new applicable evidence. Keep all valid and failed fixed-order
 observations, not only summaries.
-
