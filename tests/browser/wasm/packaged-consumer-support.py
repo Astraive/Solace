@@ -182,6 +182,13 @@ def verified_artifact(build: Path, source: dict) -> tuple[dict, dict, dict[str, 
     artifacts = {r["path"]: V.bounded_file(V.safe_file(dist, r["path"]), r["sizeBytes"]) for r in manifest["artifacts"]}
     artifacts["artifact-manifest.json"] = V.bounded_file(V.safe_file(dist, "artifact-manifest.json"), approved["manifestSizeBytes"])
     require(set(artifacts) == ARTIFACTS, "package-artifact-inventory")
+    template = read_exact(ROOT / "crates/solace-wasm/browser/bootstrap.mjs", 262144).decode()
+    require(all(template.count(token) == 1 for token in ("__SOLACE_BUILD_PAIR__", "__SOLACE_SOURCE_REVISION__", "__SOLACE_HANDLE_PROFILE__")),
+            "wrapper-source-identity")
+    wrapper = template.replace("__SOLACE_BUILD_PAIR__", proof["buildPairId"]).replace(
+        "__SOLACE_SOURCE_REVISION__", source["sourceRevision"]).replace("__SOLACE_HANDLE_PROFILE__", "exchange").encode()
+    require(artifacts["solace-bootstrap.mjs"] == wrapper and artifacts["solace-bootstrap.d.mts"] ==
+            read_exact(ROOT / "crates/solace-wasm/browser/exchange.d.mts", 131072), "wrapper-source-identity")
     for rel in ("generated/solace_wasm.js", "generated/solace_wasm.d.ts"):
         require(not any(symbol in artifacts[rel] for symbol in (b"run_sealed_parity_fixture_v1",
             b"solace_parity_fixture_build_metadata", b"solace_boundary_cost_measurements_v1",
@@ -196,6 +203,14 @@ def verified_artifact(build: Path, source: dict) -> tuple[dict, dict, dict[str, 
     require(len(rows) == 8 and len({r["path"] for r in rows}) == 8 and
             {r["kind"] for r in rows} == {r["kind"] for r in manifest["artifacts"]} | {"artifact-manifest", "raw-rust-wasm"},
             "producer-artifact-inventory")
+    expected_rows = {r["kind"]: "dist/" + r["path"] for r in manifest["artifacts"]}
+    expected_rows.update({"artifact-manifest": "dist/artifact-manifest.json", "raw-rust-wasm": "producer/raw-solace-wasm.wasm"})
+    require({r["kind"]: r["path"] for r in rows} == expected_rows, "producer-artifact-path")
+    require(len(producer["steps"]) == 2 and {r["log"] for r in producer["steps"]} == {"cargo-build.log", "wasm-bindgen.log"},
+            "producer-step-inventory")
+    for step in producer["steps"]:
+        log = read_exact(build / step["log"], 4 * 1024 * 1024)
+        require(step["exitCode"] == 0 and pin(log)["sha256"] == step["logSha256"], "producer-step-identity")
     for row in rows:
         rel = row["path"]
         path = build / rel
