@@ -100,9 +100,9 @@ function observation(raw){
   const owned=raw.slice();require(owned.byteLength===raw.byteLength,"sealed-observation");
   let text,parsed;
   try{text=decoder.decode(owned);parsed=JSON.parse(text);}catch{throw new Refusal("sealed-observation");}
-  require(fields(parsed,["scope","fixtureId","fixtureRevision","steps"])&&parsed.scope===STATIC.scope&&
+  require(fields(parsed,["scope","fixtureId","fixtureRevision","steps","exchange"])&&plain(parsed.exchange)&&parsed.scope===STATIC.scope&&
     parsed.fixtureId==="wasm010-core026-portable-history"&&parsed.fixtureRevision===1&&Array.isArray(parsed.steps)&&
-    parsed.steps.length===21&&parsed.steps.every(s=>fields(s,["id","before","result","after"])&&typeof s.id==="string"&&s.id.length>0&&s.id.length<=128),"sealed-observation");
+    parsed.steps.length===21&&parsed.steps.every(s=>fields(s,["id","action","before","result","after"])&&typeof s.id==="string"&&s.id.length>0&&s.id.length<=128),"sealed-observation");
   return {owned,text};
 }
 /** Invoke the one sealed synthetic fixture. No caller-supplied replay
