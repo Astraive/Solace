@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "navigation",
+  "entries": [
+    {"concept": "chevron-end", "label": "Next section"},
+    {"concept": "chevron-down", "label": "Expand section"},
+    {"concept": "close", "label": "Close menu"},
+    {"concept": "more", "label": "More actions"},
+    {"concept": "search", "label": "Search documents"},
+    {"concept": "panel-toggle", "label": "Hide left panel"},
+    {"concept": "drag-handle", "label": "Drag handle"}
+  ],
+  "pairs": [
+    ["chevron-end", "chevron-down"],
+    ["chevron-end", "close"],
+    ["chevron-down", "close"],
+    ["close", "search"],
+    ["more", "drag-handle"],
+    ["panel-toggle", "chevron-end"],
+    ["panel-toggle", "close"],
+    ["panel-toggle", "search"]
+  ],
+  "negative": null
+}
