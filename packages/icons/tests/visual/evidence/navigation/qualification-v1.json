@@ -1,0 +1,464 @@
+{
+  "acceptedBase": {
+    "priorGlyphs": 24,
+    "revision": "7883b76143ce27c24ca4d918bc6021fb4a306667",
+    "tree": "4aa9066c7573801060c2d5e0c9f930ebc9e2b732"
+  },
+  "actualReceiptArchives": {
+    "navigation-receipt.json.gz": {
+      "compression": "gzip level9, mtime0, no filename; exact bytes independently recoverable",
+      "packed": {
+        "bytes": 108032,
+        "sha256": "890f3362c2a337c950075c49d1f2e5de745d529aa1870e3ec602bc91df73f1e8"
+      },
+      "raw": {
+        "bytes": 3420073,
+        "sha256": "7dbc39408dca9c27a6699c9ea41464d43c54f4a86121066d95b2a908f03c2522"
+      }
+    },
+    "prior-strict-direction-receipt.json.gz": {
+      "compression": "gzip level9, mtime0, no filename; exact bytes independently recoverable",
+      "packed": {
+        "bytes": 101998,
+        "sha256": "9fd5172fe857caa7607f5c58b6c7683abb559be4ca838c96f5f10d9f7acecbbe"
+      },
+      "raw": {
+        "bytes": 2993839,
+        "sha256": "bb7bdfb3788fb5ca5be5809a354ae8abed6fad43cb03857b12c2e5a2d2cb3c0c"
+      }
+    },
+    "render-receipt.json.gz": {
+      "compression": "gzip level9, mtime0, no filename; exact bytes independently recoverable",
+      "packed": {
+        "bytes": 14382,
+        "sha256": "a398c611976534e713a99e3e15199d33e013267f3c59f287a45d3e06f2e8e853"
+      },
+      "raw": {
+        "bytes": 284456,
+        "sha256": "f8791425014ecf57309df60dc09960c706c9673946798cc737e76e05a49c9de7"
+      }
+    }
+  },
+  "actualResults": {
+    "direction": {
+      "actualWrongPolicyRefused": 16,
+      "calibratedAccepted": 1824,
+      "contextCount": 8,
+      "declaredComparisons": 1824,
+      "differentControls": 480,
+      "forcedContexts": 4,
+      "hostNamedPass": 8,
+      "keyboardFocusCount": 160,
+      "networkPageConsoleCount": 0,
+      "pngCount": 8,
+      "policy": {
+        "exactSupportRetained": true,
+        "maximumWeakSignalFraction": "1/16 of actual foreground/background maximum RGB channel distance",
+        "maximumWeakXorPixels": 2,
+        "rationale": "Bound only near-background antialias fringe quantization; shape interior and policy matrix still exact. Different control must exceed equivalence."
+      },
+      "rawExactMismatchCount": 48,
+      "rawXorPixels": 82,
+      "sampleCount": 1920,
+      "status": "Pass",
+      "unnamedHostRefusal": 8
+    },
+    "normal": {
+      "pairComparisons": 384,
+      "pngCount": 5,
+      "sampleCount": 336,
+      "status": "Pass",
+      "strictApertureCount": 7
+    },
+    "static": {
+      "bootstrap": {
+        "expectCalls": 125,
+        "pass": 17
+      },
+      "canonicalRegistryOutput": {
+        "bytes": 49435,
+        "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+      },
+      "frozenBun": "Pass; exact existing offline cache, unchanged lock",
+      "iconTests": {
+        "expectCalls": 437,
+        "pass": 57
+      },
+      "manifestGraph": "Pass pinned offline",
+      "pureDirectionControls": 3,
+      "pureSharedPixelControls": 2,
+      "repository": "Pass",
+      "repositoryEmptyLog": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rootLockBeforeAfterExact": true,
+      "rootWorkspace": "Pass",
+      "strictIconFiles": 259
+    }
+  },
+  "attribution": "The later evidence-only commit archives exact measured source observations; it is not represented as executed. Initial strict-direction failure is from separately measured earlier source, with original drawings and 13 actual rendered PNGs byte-identical to final.",
+  "files": {
+    "README.md": {
+      "bytes": 9919,
+      "sha256": "3f37ba4ddcc81bd170ab34e766036ce732368fc9bcfb1789c33399b8db740863"
+    },
+    "board-dark-dpr1.png": {
+      "bytes": 73878,
+      "sha256": "785a6c26893ac69420af6e89fdec2d1db6d6be03d7e7660507a8efa4ad4a7cec"
+    },
+    "board-dark-dpr2.png": {
+      "bytes": 190054,
+      "sha256": "46d2a7d7d29d60b06c4b5bd02d6e25761f3f298ed28d457ea59c3358779b5f0c"
+    },
+    "board-light-dpr1.png": {
+      "bytes": 74324,
+      "sha256": "53fa76eba02d18f2cbaac7c0a8efe1a6a8c868739f8b997a9155ad39e514f083"
+    },
+    "board-light-dpr2.png": {
+      "bytes": 188750,
+      "sha256": "b70d758afb481e259db66856e6ab4273b1f8fe14ef4ad751348e66909bed0b29"
+    },
+    "bootstrap.log": {
+      "bytes": 1369,
+      "sha256": "53a2ca6505267ed738b6b0d3aa7421215932b2c61f778eb018d0e5216371509f"
+    },
+    "direction-calibration.log": {
+      "bytes": 101,
+      "sha256": "33060fd73862c5e1af97335504d5b45211fce6d229657f556d8deceeadc52ce4"
+    },
+    "forced-dark-dpr1.png": {
+      "bytes": 207612,
+      "sha256": "6f3d31ee2fd70339c2a42c5c7f75f3344f808c06c99a1017de3335cced7d8a50"
+    },
+    "forced-dark-dpr2.png": {
+      "bytes": 547054,
+      "sha256": "cc196ea9b9b0aedab16bf0b3d5fd0e17e95d3c08d140aee3a54832ad5d514c87"
+    },
+    "forced-light-dpr1.png": {
+      "bytes": 207506,
+      "sha256": "93eb0ecd9e61338c95c49cbc44d56893372c57d492a1dfb85d8fa44f7506ffc7"
+    },
+    "forced-light-dpr2.png": {
+      "bytes": 544747,
+      "sha256": "2545d6ffa16377553057d25236dd5b1fee51b3e508222258a5765b7b4f206bfc"
+    },
+    "frozen-install.log": {
+      "bytes": 83,
+      "sha256": "c9688930b252f7497036d7fb15a6ff0e64f57c5e53012056354a1f558098a136"
+    },
+    "geometry-240px.png": {
+      "bytes": 18715,
+      "sha256": "a1d8214e807206b5edcf977084e8e1420f0a41b12f125def78b66bd4ce84e60b"
+    },
+    "graph-pinned.log": {
+      "bytes": 2686,
+      "sha256": "4ddf0d648381d94cab2564526ed8729954dc944807f946a98e6097cacc008482"
+    },
+    "graph.log": {
+      "bytes": 1506,
+      "sha256": "0a935cec3dcc8e75fbeec84f4eec39ebb20f639a49c7b4467a9c224bc1d47d62"
+    },
+    "icon-tests.log": {
+      "bytes": 5379,
+      "sha256": "0ad12d6b8cd18ae86a747af3ade549131250c376c800a73e667e9166e1daf075"
+    },
+    "navigation-receipt.json.gz": {
+      "bytes": 108032,
+      "sha256": "890f3362c2a337c950075c49d1f2e5de745d529aa1870e3ec602bc91df73f1e8"
+    },
+    "prior-strict-direction-receipt.json.gz": {
+      "bytes": 101998,
+      "sha256": "9fd5172fe857caa7607f5c58b6c7683abb559be4ca838c96f5f10d9f7acecbbe"
+    },
+    "render-receipt.json.gz": {
+      "bytes": 14382,
+      "sha256": "a398c611976534e713a99e3e15199d33e013267f3c59f287a45d3e06f2e8e853"
+    },
+    "root-check.log": {
+      "bytes": 223,
+      "sha256": "d49bed39649486bc345b2ae4e1fcca6fa7fe1a0e391c48ec33ec16546ea3d2f8"
+    },
+    "rtl-dark-dpr1.png": {
+      "bytes": 205343,
+      "sha256": "4b37e3d16c2f2338e49a021296b93e6268f4435d9755731536ec2d76814fb30e"
+    },
+    "rtl-dark-dpr2.png": {
+      "bytes": 544420,
+      "sha256": "f3a37b12d20ead835952c95e1c06621544e9e1c017497296368702399daddaa9"
+    },
+    "rtl-light-dpr1.png": {
+      "bytes": 206051,
+      "sha256": "d014d30dfaaa43dce757c8d1d662fc91b82a951aae899b8cf8670d50d6fb5c00"
+    },
+    "rtl-light-dpr2.png": {
+      "bytes": 540692,
+      "sha256": "7df921266f0cc1eaa7d111829460290a21b0179e0e6031d35087a9fd48c1c5fa"
+    },
+    "shared-pixel-calibration.log": {
+      "bytes": 100,
+      "sha256": "8e570121b4380cbbea10a67e4f81985d65993b61342c1e6bd117affcf543aeff"
+    },
+    "strict-icon.log": {
+      "bytes": 43,
+      "sha256": "de41506621521e5effe9ad6599ec99b788aba7daf333108b107a1c4404c098aa"
+    }
+  },
+  "measuredSource": {
+    "cleanBeforeAfter": true,
+    "revision": "81475c8cd006f08b72b34f6ce5d69eacf7d95cdd",
+    "sourcePins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "Cargo.toml": {
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "bun.lock": {
+        "bytes": 1429,
+        "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+      },
+      "docs/design/icon-grammar.md": {
+        "bytes": 10530,
+        "sha256": "84d86785a318788c6d7b2c08a7ed7f3d6e84517f34fbba41ac2be17ddce86bb2"
+      },
+      "docs/design/icon-provenance.md": {
+        "bytes": 6717,
+        "sha256": "146aab70e2005fef41174f332efbad349f3e5a6b82ea1f5b65d8bad9910abaf6"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/icons/glyphs.json": {
+        "bytes": 49435,
+        "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+      },
+      "packages/icons/glyphs/chevron-down.svg": {
+        "bytes": 211,
+        "sha256": "2365302ee67661f2301c446f99e6e675b0f6ec7a5dddb8660119c56b5c1d1316"
+      },
+      "packages/icons/glyphs/chevron-end.svg": {
+        "bytes": 211,
+        "sha256": "86eefaa31dbe50b34c623c05257a420341c00e53635060410abe71bb3d63b464"
+      },
+      "packages/icons/glyphs/close.svg": {
+        "bytes": 224,
+        "sha256": "b7767efcb1e45193b196a3096162c6998d383b707c1747fee8c977efccec50a0"
+      },
+      "packages/icons/glyphs/drag-handle.svg": {
+        "bytes": 408,
+        "sha256": "cda018ade4633fe9fef82147537fe87344a137d7359102db5e7664eb011208ac"
+      },
+      "packages/icons/glyphs/more.svg": {
+        "bytes": 302,
+        "sha256": "0194698443333fa506bdf9fba995733b75e80e2e8865ab7face9f1f948f8a7b2"
+      },
+      "packages/icons/glyphs/panel-toggle.svg": {
+        "bytes": 319,
+        "sha256": "66c66ba758a63e485ff595bb3e64c01dab9fff17ada64f2f0d201205ba68406d"
+      },
+      "packages/icons/glyphs/search.svg": {
+        "bytes": 259,
+        "sha256": "f367f5a163bef56869e4e35442c65d4896c999c91e31957bef7d4f3d524c014e"
+      },
+      "packages/icons/scripts/validate-glyphs.ts": {
+        "bytes": 21058,
+        "sha256": "d227ec670e373cfe12b4a5c00874e203188f11ab5ae1c4c6cb58e046bda3ce70"
+      },
+      "packages/icons/tests/navigation-glyphs.test.ts": {
+        "bytes": 2184,
+        "sha256": "e8e18d9e15c5275f5db0258022cf77723a33eb9120ef3a836be89c5eb91bdf02"
+      },
+      "packages/icons/tests/render-glyph-board.py": {
+        "bytes": 17992,
+        "sha256": "d43efac878a37a6bc792fe043a54b40b7d275a6cda3360a034bbfb767782cb28"
+      },
+      "packages/icons/tests/render-navigation-direction.py": {
+        "bytes": 24108,
+        "sha256": "66c89fb461c18e3d5efd66d731e01159dafb49e2bab7e5940e0533a67627b6e0"
+      },
+      "packages/icons/tests/visual/navigation.json": {
+        "bytes": 744,
+        "sha256": "f540ee457d787b02d54e07d2230527e0be5412fc5d678c864062d72c99341e87"
+      },
+      "packages/icons/tests/visual/test_navigation_direction.py": {
+        "bytes": 3864,
+        "sha256": "5e337c6826a66bed098f1ac05a5b476edcc6c6bb9cbd110b18dc02f7cecaa8a2"
+      },
+      "packages/icons/tsconfig.json": {
+        "bytes": 356,
+        "sha256": "efc1a23a4dec50996aa9350425859b4aa65e8ed7bbd8f613cdf6b0dd89f5c6eb"
+      }
+    },
+    "tree": "18bc0485613245a2aea2d2c3e7747e81c0b0658a"
+  },
+  "priorActual": {
+    "graph": {
+      "actualStatus": "Fail",
+      "correctedActual": "graph-pinned.log",
+      "raw": "graph.log",
+      "reason": "initial isolated invocation omitted Cargo; no verified graph",
+      "revision": "81475c8cd006f08b72b34f6ce5d69eacf7d95cdd",
+      "sourceUnchanged": true
+    },
+    "normal": {
+      "actualStatus": "Pass",
+      "privateRetention": "Exact original raw retained separately; all five actual normal PNG bytes match final.",
+      "rawReceipt": {
+        "bytes": 284456,
+        "sha256": "92b01b9e5099295509ce85182ef3fbb180280bd793a24a8e446df68867842b45"
+      },
+      "revision": "0d9cd5d8f316878392540048a14d16b1713577e6"
+    },
+    "strictDirection": {
+      "actualStatus": "Fail",
+      "checkedRelations": 1824,
+      "rawExactMismatchCount": 48,
+      "reason": "actual-mask-relation",
+      "renderedImagesMatchFinalBytes": true,
+      "revision": "0d9cd5d8f316878392540048a14d16b1713577e6",
+      "tree": "e8debf80a0738d860a31fffa57222c39e8dcb5a1"
+    }
+  },
+  "registry": {
+    "after": 30,
+    "before": 24,
+    "new": {
+      "chevron-down": {
+        "bytes": 211,
+        "direction": "fixed",
+        "revision": 1,
+        "sha256": "2365302ee67661f2301c446f99e6e675b0f6ec7a5dddb8660119c56b5c1d1316",
+        "source": "glyphs/chevron-down.svg"
+      },
+      "chevron-end": {
+        "bytes": 211,
+        "direction": "logical-inline",
+        "revision": 1,
+        "sha256": "86eefaa31dbe50b34c623c05257a420341c00e53635060410abe71bb3d63b464",
+        "source": "glyphs/chevron-end.svg"
+      },
+      "close": {
+        "bytes": 224,
+        "direction": "fixed",
+        "revision": 1,
+        "sha256": "b7767efcb1e45193b196a3096162c6998d383b707c1747fee8c977efccec50a0",
+        "source": "glyphs/close.svg"
+      },
+      "more": {
+        "bytes": 302,
+        "direction": "fixed",
+        "revision": 1,
+        "sha256": "0194698443333fa506bdf9fba995733b75e80e2e8865ab7face9f1f948f8a7b2",
+        "source": "glyphs/more.svg"
+      },
+      "panel-toggle": {
+        "bytes": 319,
+        "direction": "host-panel",
+        "revision": 1,
+        "sha256": "66c66ba758a63e485ff595bb3e64c01dab9fff17ada64f2f0d201205ba68406d",
+        "source": "glyphs/panel-toggle.svg"
+      },
+      "search": {
+        "bytes": 259,
+        "direction": "fixed",
+        "revision": 1,
+        "sha256": "f367f5a163bef56869e4e35442c65d4896c999c91e31957bef7d4f3d524c014e",
+        "source": "glyphs/search.svg"
+      }
+    },
+    "originalDraftMatch": "Exact six source byte extents and SHA; single LTR chevron-right sketch receives canonical logical chevron-end identity without changing bytes.",
+    "originalDraftProvenance": {
+      "bytes": 5630,
+      "sha256": "88fc70c261670184ae0b6196dfb3ea5b927f4d27a6b9d645a67f02306fd9c70f"
+    },
+    "priorAllRecordsAndSVGBytesUnchanged": true
+  },
+  "review": {
+    "optical": {
+      "role": "Independent QA",
+      "scope": "All 13 original actual normal/direction/system-color PNGs visually inspected; final actual PNGs compare byte-identical, strict original Fail retained. Recomputed seven aperture observations, all 1824 declared + 16 wrong-policy comparisons; 48 raw exact mismatches, 82 marginal support pixels; max signal 9/232 and each within 8-neighbor of actual common support (independent observed adjacency, not an automated/general guard).",
+      "status": "Pass"
+    },
+    "raster": {
+      "role": "Independent Integration",
+      "scope": "Independently recomputed first actual 1824 relations: exactly 48 same/mirror raw failures, at most two weak pixels per pair, all at most 1/16 measured foreground/background channel span. Narrow finite calibration reviewed, exact computed transform required, original failure preserved.",
+      "status": "Pass"
+    },
+    "source": {
+      "role": "Independent Integration",
+      "scope": "Six original editable coordinate constructions, exact source pins, safe aperture, logical/fixed/host placement policy and no external path/font input.",
+      "status": "Pass"
+    }
+  },
+  "schema": "solace.icons.navigation-qualification.v1",
+  "scope": "Six original default source rows and test-only actual Linux Chromium normal/RTL/physical placement/forced-colors named-host fixture; no product renderer or platform/release qualification.",
+  "targetExclusions": [
+    "Desktop/WebView Not run",
+    "Other browser/OS/device Not run",
+    "Assistive technology Not run; actual Chromium role/name and focus only",
+    "No product renderer, routing, menu/disclosure state machine or package/export change",
+    "No general visual recognition, accessibility, performance, license or release qualification"
+  ],
+  "testFirstLogPins": {
+    "navigation-direction-green": {
+      "rawLog": {
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    },
+    "navigation-direction-red": {
+      "exit": 1,
+      "rawLog": {
+        "bytes": 596,
+        "sha256": "9c42e1ea3f2be8e2b005a2ae865b459833ad79696133d417478b9468a034d6d7"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    },
+    "navigation-edge-green": {
+      "rawLog": {
+        "bytes": 101,
+        "sha256": "921b60a7fd52e978fbb551cacd29df2d6708879400278e1fcc70fceeb0c6f8e0"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    },
+    "navigation-edge-red": {
+      "exit": 1,
+      "rawLog": {
+        "bytes": 1183,
+        "sha256": "495240f732442125985f59753a399a0a38bfa0d625f71ffcd261e96ee402479e"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    },
+    "navigation-registry-green": {
+      "rawLog": {
+        "bytes": 252,
+        "sha256": "b9620b405e72bb832b928198e053a2d9fd24cbf198aeaed7394070d23a5a4ec8"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    },
+    "navigation-registry-red": {
+      "exit": 1,
+      "rawLog": {
+        "bytes": 986,
+        "sha256": "027085375da5675e3354d1eda0e4cdfec6b9bdce89160bd479eb809a8b7f02fe"
+      },
+      "retained": "Actual private raw log; exact pin; not reattributed."
+    }
+  },
+  "ticket": "ICON-006 #166",
+  "tools": {
+    "browserExecutableSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+    "browserVersion": "156.0.8078.159",
+    "bunRevision": "1.5.0+9749a871a",
+    "bunVersion": "1.5.0",
+    "pillowVersion": "13.0.0",
+    "playwrightVersion": "1.62.0",
+    "sandboxActualArgsVerified": true,
+    "target": "Linux Chromium headless shell; actual real browser"
+  }
+}
