@@ -16,6 +16,10 @@
       "name": "solace-test-kit",
       "version": "0.0.0",
     },
+    "packages/ui": {
+      "name": "solace-ui",
+      "version": "0.0.0",
+    },
   },
   "trustedDependencies": [],
   "packages": {
@@ -28,6 +32,8 @@
     "solace-sdk": ["solace-sdk@workspace:packages/sdk"],
 
     "solace-test-kit": ["solace-test-kit@workspace:packages/test-kit"],
+
+    "solace-ui": ["solace-ui@workspace:packages/ui"],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }

@@ -52,7 +52,10 @@ def source_identity():
         "packages/ui/src/tokens.ts", "packages/ui/src/theme.css",
         "packages/ui/tests/tokens.test.ts",
         "packages/ui/tests/theme-scope.html", "packages/ui/tests/run-theme-browser.py",
-        "docs/design/monochrome-token-contract.md", "bun.lock",
+        "packages/ui/tests/standalone-consumer.ts", "packages/ui/tests/consumer-import.test.ts",
+        "packages/ui/tests/token-observations.ts", "packages/ui/tests/provenance.json",
+        "packages/ui/package.json", "packages/ui/tsconfig.json", "packages/ui/tsconfig.test.json",
+        "packages/ui/README.md", "docs/design/monochrome-token-contract.md", "bun.lock",
     ]
     return {"revision": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
             "pins": {name: pin(ROOT / name) for name in names}}

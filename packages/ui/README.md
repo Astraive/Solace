@@ -82,7 +82,7 @@ Reproduce focused checks with the exact workspace-pinned Bun and the
 reviewed local Chromium and Playwright:
 
 ```sh
-bun test --check packages/ui/tests/tokens.test.ts packages/ui/tests/consumer-import.test.ts
+bun run --cwd packages/ui test
 bun packages/ui/tests/token-observations.ts
 python3 packages/ui/tests/run-theme-browser.py \
   --browser-executable <verified-chromium-executable> \

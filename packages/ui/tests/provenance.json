@@ -1,0 +1,59 @@
+{
+  "schema": "solace.ui002-fixtures.v1",
+  "fixtureId": "ui002-scoped-semantic-token-control",
+  "fixtureRevision": 1,
+  "origin": "Original synthetic UI records and authored-content HTML created for NeerajCodz's authorized Solace UI-002 contribution. Exact expected token values and numerical pair thresholds derived from accepted UI-001; no external assets or real document.",
+  "sourceContract": {
+    "revision": "e43d980d8a05007ebe9092ec4a4c1a9841c0880d",
+    "path": "docs/design/monochrome-token-contract.md",
+    "bytes": 7980,
+    "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+  },
+  "purpose": "Standalone grayscale token validation, declared contrast matrix, real local browser CSS projection and authored inline color preservation. A chromatic token record is a deliberate synthetic negative; chromatic HTML content is the positive contrast and not passed through UI validation.",
+  "permission": "Owner-authorized contribution scoped to UI-002 in Astraive/Solace; independent review required for public fixture admission. No implicit license grant to other material or scopes.",
+  "targets": [
+    "pinned Bun 1.5.0",
+    "reviewed Chromium 156.0.8078.159 / Playwright 1.62.0 isolated local fixture"
+  ],
+  "notQualified": [
+    "product component accessibility",
+    "desktop WebView",
+    "native hosts",
+    "document schema color extensions",
+    "public package distribution"
+  ],
+  "inputs": [
+    {
+      "path": "packages/ui/tests/tokens.test.ts",
+      "bytes": 6047,
+      "sha256": "9d7ddffde936ba5eadc853de685218b6440a9bc51f79426dd32fc71566d0573d"
+    },
+    {
+      "path": "packages/ui/tests/theme-scope.html",
+      "bytes": 1149,
+      "sha256": "27f5021444d0d4c5ffb92a1e75a09c1f2ae4eecf88835af980b30a2e11542417"
+    },
+    {
+      "path": "packages/ui/tests/run-theme-browser.py",
+      "bytes": 13122,
+      "sha256": "e44f166dd8e0a3888bab6d3f3ee938c4868fd2ee79e9d4947544e76e69fb15ee"
+    },
+    {
+      "path": "packages/ui/tests/standalone-consumer.ts",
+      "bytes": 383,
+      "sha256": "b31f36036f2c5476d2cfa9e93c5ae6198eebe10a59091ec7b09bed3447b2eb89"
+    },
+    {
+      "path": "packages/ui/tests/consumer-import.test.ts",
+      "bytes": 1700,
+      "sha256": "16526320c2709f1cf9c809cd2940d42e0f301f7273873dd7733cca3b1ccee64e"
+    },
+    {
+      "path": "packages/ui/tests/token-observations.ts",
+      "bytes": 1925,
+      "sha256": "f394dfa07daef539dea078c005a784424ad7a24e004b4b32b9ada85e76e50b61"
+    }
+  ],
+  "retention": "Retain source fixtures/procedures and safe exact observed values tied to measured revision. Recheck after any byte, origin, usage, target or permission change.",
+  "reviewDate": "2026-12-30"
+}
