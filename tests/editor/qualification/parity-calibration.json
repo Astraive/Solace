@@ -1,0 +1,2522 @@
+{
+  "schemaVersion": 1,
+  "ticket": "QA-008",
+  "issue": 137,
+  "fixture": "wasm010-core026-portable-history@1",
+  "status": "Pass scoped independent selected parity review",
+  "provenance": {
+    "kind": "original-synthetic accepted fixture review",
+    "source": "Existing accepted WASM-010 registered fixture/QA005 admitted banks and QA007 shared assertions. Actual separately rerun native/browser observations, not generated expectations or independent engine implementation.",
+    "originRef": "https://github.com/Astraive/Solace/issues/137",
+    "permissionRef": "Authorized original synthetic independent QA review contribution; no external content, user data, or product authority.",
+    "retention": "Preserve exact reviewed source, independent fresh execution receipts and broader upstream qualification separately."
+  },
+  "acceptedMain": {
+    "revision": "94617214076777e227b282d3a77c9b1db8cd4314",
+    "tree": "5b58e9837b2c5bf3f31cf295e9b00fb1743800ab",
+    "upstreamQualification": {
+      "path": "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json",
+      "bytes": 60347,
+      "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+    },
+    "upstreamScope": "Accepted broader WASM-010 21 sealed steps, 7 actual replays, 14 QA007 and separate 9 ordinary prefix comparisons. QA008 independently reruns owning fixed procedure, selects two cases and calibrates comparison, not a new engine suite."
+  },
+  "measuredOriginalSource": {
+    "revision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+    "tree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+    "hostedTreeEquivalentRevision": "ef14305b2a111efb34cb5ff3c6fd6e9389869204",
+    "hostedTreeEquivalentVerifiedAncestor": true,
+    "sourceCleanPreserved": true,
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+  },
+  "qaReviewSource": {
+    "revision": "7c07e17831e6e7da8d5047ce437c3ea7517dc96e",
+    "tree": "d9eb4511405683b3d05b5c56e36d063a0b997c6f",
+    "sourcePins": [
+      {
+        "path": "tests/editor/qualification/parity-review.ts",
+        "bytes": 12211,
+        "sha256": "cfb148e11637ede9cd0f8ec1288c24cc6324520b20112cbc0c96665a4bf0e0f0"
+      },
+      {
+        "path": "tests/editor/qualification/tsconfig.json",
+        "bytes": 128,
+        "sha256": "46be4214b4462f3671993a70cf3f8764ce4691548b8d2c79464b0397a3872688"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/compare.ts",
+        "bytes": 23820,
+        "sha256": "90f93c6db1b607db6d377b3fdf9564af9e843255347576589a7b3466ac513436"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/wire.ts",
+        "bytes": 15050,
+        "sha256": "fdac8efb91582d8ebc11824a7db9b2904162d479d7d1ac4d76c86175012dc93a"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/registry.ts",
+        "bytes": 2817,
+        "sha256": "7a17e8bb25e27d4a11901b37fe51557d808da1355f030f888ebe15674e78487f"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/registry-v1.json",
+        "bytes": 9468,
+        "sha256": "fd70a75854e915e12760843e8b672a6bb5e4bec32b69e07f5fd7d8732127f363"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/expected-v1.json",
+        "bytes": 63968,
+        "sha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b"
+      },
+      {
+        "path": "packages/test-kit/src/trace-assertions.ts",
+        "bytes": 31849,
+        "sha256": "54ad4078f50d743fdd15bf27bee90dd52ecceb01ca4670acdc711ba81bbe633b"
+      },
+      {
+        "path": "packages/test-kit/src/fixture-registry.ts",
+        "bytes": 21376,
+        "sha256": "c2936b22e2a60c390ae8442796a8f25c3d91ab96489a6f52227f68a9733c83e9"
+      },
+      {
+        "path": "packages/test-kit/src/fixture-registry-node.ts",
+        "bytes": 5900,
+        "sha256": "f8840f0ace94d7509d062262dee374fc2be83c21d879b30d80abb5cd0db856ab"
+      },
+      {
+        "path": "docs/quality/target-matrix.md",
+        "bytes": 15051,
+        "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+      },
+      {
+        "path": "docs/project/management/delivery/acceptance-gates.md",
+        "bytes": 3320,
+        "sha256": "3c257770642b646628b2d8a66e433f97c7d73fd68cebd4a366a58e8653cd82b2"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+        "bytes": 2740,
+        "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+      }
+    ]
+  },
+  "actualFreshNative": {
+    "debug": {
+      "receiptIdentity": {
+        "bytes": 1192,
+        "sha256": "057f108b43fed4cb35115b34a29fcc069e1d64e33b8660d39ca517c59c39935e"
+      },
+      "actualReceipt": {
+        "scope": "Fresh actual independent execution of existing exact measured owning test executable, no recompilation. Fixed sealed 21-step fixture; QA008 selects two cases separately.",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "profile": "debug",
+        "artifact": {
+          "bytes": 21395488,
+          "sha256": "b53bace7392054771a945d9e8169b71504466884bd3ed26d4de3c0e7ef7cf2e4"
+        },
+        "upstreamArtifactReceipt": {
+          "bytes": 544,
+          "sha256": "9254c325f2c6e4ca01dede5299bc11d30b7284bfca94bcccc12058166cc53d4f"
+        },
+        "command": [
+          "existing-verified-parity-fixture-test-executable",
+          "--exact",
+          "sealed_fixture_emits_complete_actual_reference_steps",
+          "--nocapture"
+        ],
+        "actualObservation": {
+          "bytes": 209055,
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "actualTestLog": {
+          "bytes": 209250,
+          "sha256": "56e7900ddbb273aa0e8219ba6266fa86899d9a4a1149d92afd257099f800cd1e"
+        },
+        "actualExitCode": 0,
+        "actualTests": {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        "actualStepCount": 21,
+        "sourcePreserved": true,
+        "status": "Pass"
+      },
+      "freshActualLog": {
+        "path": "evidence/native-debug-replay.log.gz",
+        "packed": {
+          "bytes": 5899,
+          "sha256": "813bb4de33fac94a15db10dd3e72acb97c101ffd8b0ac1e4570e6cb9a64b119e"
+        },
+        "uncompressed": {
+          "bytes": 209250,
+          "sha256": "56e7900ddbb273aa0e8219ba6266fa86899d9a4a1149d92afd257099f800cd1e"
+        }
+      },
+      "freshOutputFileTimeUtc": "2026-12-30T06:58:04.742126+00:00",
+      "upstreamActualTestLog": {
+        "bytes": 209489,
+        "sha256": "25e3c05dfcd697b28baf84b666e668228e45658ee47e02d8783345d099ee1b91"
+      }
+    },
+    "release": {
+      "receiptIdentity": {
+        "bytes": 1193,
+        "sha256": "6e280cef0b4becb174e74bcc7751bc96f426546647276b67d81ceeebbf5b4e9e"
+      },
+      "actualReceipt": {
+        "scope": "Fresh actual independent execution of existing exact measured owning test executable, no recompilation. Fixed sealed 21-step fixture; QA008 selects two cases separately.",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "profile": "release",
+        "artifact": {
+          "bytes": 2003640,
+          "sha256": "ed79177aa9e4963f0e49af7c0f6361f7ddfa228195ac6e0853690bb5c3212193"
+        },
+        "upstreamArtifactReceipt": {
+          "bytes": 545,
+          "sha256": "1120cbfff8a35a2c87cd97e35101b347c3667f0a4f2a48a5736509cd7b386aac"
+        },
+        "command": [
+          "existing-verified-parity-fixture-test-executable",
+          "--exact",
+          "sealed_fixture_emits_complete_actual_reference_steps",
+          "--nocapture"
+        ],
+        "actualObservation": {
+          "bytes": 209055,
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "actualTestLog": {
+          "bytes": 209250,
+          "sha256": "450cc95116a6ae27dc7f7b8fe6c83005e8784cffd2d8da7f643c779bb8fad0b1"
+        },
+        "actualExitCode": 0,
+        "actualTests": {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        },
+        "actualStepCount": 21,
+        "sourcePreserved": true,
+        "status": "Pass"
+      },
+      "freshActualLog": {
+        "path": "evidence/native-release-replay.log.gz",
+        "packed": {
+          "bytes": 5898,
+          "sha256": "df947ceb1601daae32be42f0608c239a0a31cb28eb728d00d50294b983140254"
+        },
+        "uncompressed": {
+          "bytes": 209250,
+          "sha256": "450cc95116a6ae27dc7f7b8fe6c83005e8784cffd2d8da7f643c779bb8fad0b1"
+        }
+      },
+      "freshOutputFileTimeUtc": "2026-12-30T06:58:04.770126+00:00",
+      "upstreamActualTestLog": {
+        "bytes": 209480,
+        "sha256": "5a233326e265a10dd3d9fccd838a17d52ce85fce5a1c39f46d5a646073ca4c12"
+      }
+    }
+  },
+  "actualFreshBrowser": {
+    "actualExitCode": 0,
+    "freshExternalReceiptDirectory": true,
+    "actualOwningProcedure": "tests/browser/wasm/run-parity-browser.py",
+    "freshRunReceipt": {
+      "bytes": 10854,
+      "sha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7"
+    },
+    "actualRunReceipt": {
+      "schema": "solace.wasm010-parity-browser-run-receipt.v1",
+      "actualStatus": "Pass",
+      "comparisonStatus": "Pass scoped common observable fields",
+      "scope": "Separate sealed synthetic engine-semantic verification and uninstrumented ABI5 common prefix; not public undo/redo or full S1 qualification.",
+      "targets": {
+        "sealed": {
+          "actualStatus": "Pass scoped observed execution",
+          "observationPath": "sealed-actual-observation.json",
+          "observationBytes": 209055,
+          "observationSha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21",
+          "allRequestsLocal": true,
+          "pageErrorCount": 0,
+          "consoleCount": 0
+        },
+        "ordinary": {
+          "actualStatus": "Pass scoped observed execution",
+          "observationPath": "ordinary-actual-observation.json",
+          "observationBytes": 57087,
+          "observationSha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9",
+          "allRequestsLocal": true,
+          "pageErrorCount": 0,
+          "consoleCount": 0
+        }
+      },
+      "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+      "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+      "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+      "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+      "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+      "fixtureId": "wasm010-core026-portable-history",
+      "fixtureRevision": 1,
+      "inputManifestSha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b",
+      "inputPins": [
+        {
+          "path": "portable-A.json",
+          "bytes": 750,
+          "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+        },
+        {
+          "path": "initial-selection.bin",
+          "bytes": 134,
+          "sha256": "b8667488f6e71c9e32f79348987f6566fa8e10336659381c2bfaed65652dc956"
+        },
+        {
+          "path": "fresh-import-selection.bin",
+          "bytes": 120,
+          "sha256": "af0bfe2bd475bcff7afff612bdf2a15e67d14c859cf3ed76e07d032a59715413"
+        },
+        {
+          "path": "insert-nested.bin",
+          "bytes": 199,
+          "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+        },
+        {
+          "path": "select-backward.bin",
+          "bytes": 148,
+          "sha256": "01f2c9e085aa9d2b2e2c05b80897f2614cf21840b0ada30f64ae6dc6d1643c8c"
+        },
+        {
+          "path": "move-subtree.bin",
+          "bytes": 167,
+          "sha256": "4e1ec33db0a09e5679cedc580d5851e5a2da120e633f39ae0aeafc53298a521e"
+        },
+        {
+          "path": "replace-and-format.bin",
+          "bytes": 249,
+          "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+        },
+        {
+          "path": "failed-staged-duplicate.bin",
+          "bytes": 214,
+          "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+        },
+        {
+          "path": "rejected-cycle.bin",
+          "bytes": 167,
+          "sha256": "251d901ef1b78eff2a101380cc9eb0b2db87593301844d8f34a342fae66dcdd9"
+        },
+        {
+          "path": "reject-stale.bin",
+          "bytes": 164,
+          "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+        },
+        {
+          "path": "legal-noop.bin",
+          "bytes": 180,
+          "sha256": "751d8eceb463344ac66e2bc9802f3ccf7a88adb103d0f6a4d039e496990649ce"
+        },
+        {
+          "path": "redo-retained-refusal.bin",
+          "bytes": 166,
+          "sha256": "4c032f927fb35b89e1fa6f19e591cd4c7e73c7f392af9ef0b2238db2e9e4acb9"
+        },
+        {
+          "path": "delete-anchored.bin",
+          "bytes": 158,
+          "sha256": "b4dbc2c58161c1f852756c1384a273cd3524170ece04e8c09c62324a04dbb7e8"
+        },
+        {
+          "path": "nochange-retains-redo.bin",
+          "bytes": 184,
+          "sha256": "2d695fecdd6c589408e42e97d529b312b3327e48732ab54bd5ea7f83eb34fb24"
+        },
+        {
+          "path": "divergent-property.bin",
+          "bytes": 178,
+          "sha256": "e457283d65c213196710e1da2b496b105f3e6b29a7d83123e01d903f8f2ab967"
+        }
+      ],
+      "procedurePins": [
+        {
+          "path": "scripts/build-wasm-bootstrap.py",
+          "bytes": 13097,
+          "sha256": "87792f48412f2a3babe4f3d647776911f1671b00b6fa55a420367ffe08c5c9b0"
+        },
+        {
+          "path": "scripts/build-wasm-parity-fixture.py",
+          "bytes": 429,
+          "sha256": "9a68aa8f0595f1d34df7693f4ab59e2e0b295abd9451010742716ceca14ff3f6"
+        },
+        {
+          "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+          "bytes": 10905,
+          "sha256": "62cddb54990ff674c701a7d3521a512f2b621b54cbf2062a3aa920e811f8a933"
+        },
+        {
+          "path": "scripts/verify-wasm-parity-fixture.py",
+          "bytes": 948,
+          "sha256": "15b5ba34fba1524d429b7b54d928c3162151df17a40601b35ff4885f0391bcc7"
+        },
+        {
+          "path": "tests/browser/wasm/parity-fixture-contract.json",
+          "bytes": 1104,
+          "sha256": "8af307a572553d9998a22535d3b0e4abf9f26be896d66f417348ef386f1d47c6"
+        },
+        {
+          "path": "tests/browser/wasm/parity-fixture-loader.mjs",
+          "bytes": 11552,
+          "sha256": "b2cb914190362754b809a07f09b099a1369d8eed2afda7d55c7d25866ac83ff3"
+        },
+        {
+          "path": "tests/browser/wasm/parity-fixture-loader.d.mts",
+          "bytes": 325,
+          "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+        },
+        {
+          "path": "tests/browser/wasm/parity-fixture-loader.test.ts",
+          "bytes": 1206,
+          "sha256": "ade08c4364a2baa0ede08eab59860533d2d91a34a6c0952eadcbbf1e00e475e4"
+        },
+        {
+          "path": "tests/browser/wasm/test-parity-fixture-artifacts.py",
+          "bytes": 5568,
+          "sha256": "0acd72136ee08ec707c4721b877f2aaffa0ded2633b64e7791319467bbeb1e1c"
+        },
+        {
+          "path": "tests/browser/wasm/parity-browser-fixture.mjs",
+          "bytes": 8747,
+          "sha256": "c7468e5586837661f77e637ddfd775c69b39c1e3460ea4a8df281b3e3d0df91f"
+        },
+        {
+          "path": "tests/browser/wasm/run-parity-browser.py",
+          "bytes": 22733,
+          "sha256": "604305e9b710c20c2a498bdc75e2fe7d2c3dc5cf7c3a4a4669d79397868354a6"
+        },
+        {
+          "path": "tests/browser/wasm/test-parity-browser-evidence.py",
+          "bytes": 3088,
+          "sha256": "b073aa65335591e9417d5b266ec5a1983cedc6c622e0ff967ddee45737fbc9ff"
+        },
+        {
+          "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+          "bytes": 2740,
+          "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+        },
+        {
+          "path": "tests/fixtures/wasm/parity-v1/input_recipe.py",
+          "bytes": 4061,
+          "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+        },
+        {
+          "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+          "bytes": 426,
+          "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+        }
+      ],
+      "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+      "playwrightVersion": "1.62.0",
+      "artifactIdentities": {
+        "sealed": {
+          "scope": "wasm010-sealed-parity-fixture-v1",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+          "manifestSha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+          "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+          "approvedRecordSha256": "9433cb1fa4afb896968ca87c6f3163d6ae66dcf47570d1645b786d2b77d18723",
+          "artifacts": [
+            {
+              "kind": "wasm-module",
+              "sizeBytes": 770324,
+              "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f"
+            },
+            {
+              "kind": "generated-glue",
+              "sizeBytes": 43684,
+              "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18"
+            },
+            {
+              "kind": "generated-js-types",
+              "sizeBytes": 12667,
+              "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d"
+            },
+            {
+              "kind": "generated-wasm-types",
+              "sizeBytes": 7474,
+              "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2"
+            },
+            {
+              "kind": "js-wrapper",
+              "sizeBytes": 11609,
+              "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c"
+            },
+            {
+              "kind": "js-wrapper-types",
+              "sizeBytes": 325,
+              "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+            }
+          ],
+          "cargoFlags": [
+            "--locked",
+            "--offline",
+            "--release",
+            "--target",
+            "wasm32-unknown-unknown",
+            "-p",
+            "solace-wasm",
+            "--jobs",
+            "2",
+            "--features",
+            "parity-verification"
+          ],
+          "sealedExportDeclarations": true
+        },
+        "ordinary": {
+          "scope": "wasm007-explicit-exchange-v1",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+          "manifestSha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+          "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+          "approvedRecordSha256": "837dc5d52cbc34e320bac39e074d15c371b2fc050aca5d40135c3a9026dae362",
+          "artifacts": [
+            {
+              "kind": "wasm-module",
+              "sizeBytes": 682792,
+              "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206"
+            },
+            {
+              "kind": "generated-glue",
+              "sizeBytes": 42955,
+              "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+            },
+            {
+              "kind": "generated-js-types",
+              "sizeBytes": 12383,
+              "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+            },
+            {
+              "kind": "generated-wasm-types",
+              "sizeBytes": 7316,
+              "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+            },
+            {
+              "kind": "js-wrapper",
+              "sizeBytes": 75742,
+              "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee"
+            },
+            {
+              "kind": "js-wrapper-types",
+              "sizeBytes": 11058,
+              "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+            }
+          ],
+          "cargoFlags": [
+            "--locked",
+            "--offline",
+            "--release",
+            "--target",
+            "wasm32-unknown-unknown",
+            "-p",
+            "solace-wasm",
+            "--jobs",
+            "2"
+          ],
+          "sealedExportDeclarations": false
+        }
+      },
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "sandboxActualArgsVerified": true,
+      "matchedCommonSteps": [
+        "initial-selection",
+        "insert-nested",
+        "select-backward",
+        "move-subtree",
+        "replace-and-format",
+        "failed-staged-duplicate",
+        "rejected-cycle",
+        "reject-stale",
+        "legal-noop"
+      ],
+      "identityUnchanged": true
+    },
+    "freshOutputFileTimesUtc": {
+      "browser-run-receipt.json": "2026-12-30T06:58:20.368575+00:00",
+      "sealed-actual-observation.json": "2026-12-30T06:58:19.646155+00:00",
+      "ordinary-actual-observation.json": "2026-12-30T06:58:19.913048+00:00"
+    },
+    "upstreamOutputFileTimesUtc": {
+      "browser-run-receipt.json": "2026-12-30T06:39:52.687390+00:00",
+      "sealed-actual-observation.json": "2026-12-30T06:39:51.990335+00:00",
+      "ordinary-actual-observation.json": "2026-12-30T06:39:52.232417+00:00"
+    },
+    "independentActualProcessNote": "Fresh runner executed in separate clean measured-source checkout and new receipt directory with own browser home/cache. Actual exit0 and separate observed output files; deterministic receipt and raw bytes happen to equal accepted upstream. No new compilation, and timestamps are output file metadata, not a performance measurement.",
+    "artifactReadback": {
+      "sealed": {
+        "scope": "wasm010-sealed-parity-fixture-v1",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+        "manifest": {
+          "bytes": 4089,
+          "sha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d"
+        },
+        "approvedRecord": {
+          "bytes": 4267,
+          "sha256": "9433cb1fa4afb896968ca87c6f3163d6ae66dcf47570d1645b786d2b77d18723"
+        },
+        "upstreamProducerReceipt": {
+          "bytes": 8964,
+          "sha256": "87046e7c3727fbbe08097abdcf034693975d3396f24a4e60d4501f1f583852c6"
+        },
+        "servedArtifacts": [
+          {
+            "kind": "wasm-module",
+            "sizeBytes": 770324,
+            "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f"
+          },
+          {
+            "kind": "generated-glue",
+            "sizeBytes": 43684,
+            "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18"
+          },
+          {
+            "kind": "generated-js-types",
+            "sizeBytes": 12667,
+            "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d"
+          },
+          {
+            "kind": "generated-wasm-types",
+            "sizeBytes": 7474,
+            "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2"
+          },
+          {
+            "kind": "js-wrapper",
+            "sizeBytes": 11609,
+            "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c"
+          },
+          {
+            "kind": "js-wrapper-types",
+            "sizeBytes": 325,
+            "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+          }
+        ],
+        "allEightProducerRoles": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f",
+            "sizeBytes": 770324
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18",
+            "sizeBytes": 43684
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d",
+            "sizeBytes": 12667
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2",
+            "sizeBytes": 7474
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c",
+            "sizeBytes": 11609
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504",
+            "sizeBytes": 325
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+            "sizeBytes": 4089
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "31d2ab929f8d68cba188c10406b65cca9d33cdf2b74ca2286e4b426264459fb6",
+            "sizeBytes": 822691
+          }
+        ],
+        "featureFlags": [
+          "--locked",
+          "--offline",
+          "--release",
+          "--target",
+          "wasm32-unknown-unknown",
+          "-p",
+          "solace-wasm",
+          "--jobs",
+          "2",
+          "--features",
+          "parity-verification"
+        ],
+        "sealedExportDeclarations": true
+      },
+      "ordinary": {
+        "scope": "wasm007-explicit-exchange-v1",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+        "manifest": {
+          "bytes": 5110,
+          "sha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee"
+        },
+        "approvedRecord": {
+          "bytes": 5282,
+          "sha256": "837dc5d52cbc34e320bac39e074d15c371b2fc050aca5d40135c3a9026dae362"
+        },
+        "upstreamProducerReceipt": {
+          "bytes": 8921,
+          "sha256": "5b6b7b6bfd73a54d56378b7486eef87e1428518e9ee5e2f0b07d5e9157c4454e"
+        },
+        "servedArtifacts": [
+          {
+            "kind": "wasm-module",
+            "sizeBytes": 682792,
+            "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206"
+          },
+          {
+            "kind": "generated-glue",
+            "sizeBytes": 42955,
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+          },
+          {
+            "kind": "generated-js-types",
+            "sizeBytes": 12383,
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+          },
+          {
+            "kind": "generated-wasm-types",
+            "sizeBytes": 7316,
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+          },
+          {
+            "kind": "js-wrapper",
+            "sizeBytes": 75742,
+            "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee"
+          },
+          {
+            "kind": "js-wrapper-types",
+            "sizeBytes": 11058,
+            "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+          }
+        ],
+        "allEightProducerRoles": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206",
+            "sizeBytes": 682792
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee",
+            "sizeBytes": 75742
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+            "sizeBytes": 11058
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+            "sizeBytes": 5110
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "5c8ffa2dff39d1745cc8363da760d61aac542be35bae6acfd171c9f8a5226cc3",
+            "sizeBytes": 734630
+          }
+        ],
+        "featureFlags": [
+          "--locked",
+          "--offline",
+          "--release",
+          "--target",
+          "wasm32-unknown-unknown",
+          "-p",
+          "solace-wasm",
+          "--jobs",
+          "2"
+        ],
+        "sealedExportDeclarations": false
+      }
+    }
+  },
+  "actualFreshPairedComparisons": {
+    "debug": {
+      "report": {
+        "bytes": 2140,
+        "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+      },
+      "actual": {
+        "scope": "sealed-fixed-fixture-semantic-comparison-only",
+        "fixtureSha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b",
+        "native": {
+          "status": "Pass",
+          "steps": 21,
+          "ordinary": 5,
+          "specializedReplay": 7,
+          "qa007Records": 14,
+          "exchange": "Pass",
+          "segments": [
+            {
+              "traceId": "wasm010-core026-initial",
+              "records": 9
+            },
+            {
+              "traceId": "wasm010-core026-retained-refusal",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-delete",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-divergence",
+              "records": 3
+            }
+          ],
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "fixtureAdmissions": [
+          {
+            "target": "rust-native-debug",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          },
+          {
+            "target": "rust-native-release",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          },
+          {
+            "target": "sandboxed-chromium-wasm010-sealed-verification",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          }
+        ],
+        "browser": {
+          "status": "Pass",
+          "steps": 21,
+          "ordinary": 5,
+          "specializedReplay": 7,
+          "qa007Records": 14,
+          "exchange": "Pass",
+          "segments": [
+            {
+              "traceId": "wasm010-core026-initial",
+              "records": 9
+            },
+            {
+              "traceId": "wasm010-core026-retained-refusal",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-delete",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-divergence",
+              "records": 3
+            }
+          ],
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "browserBinding": {
+          "receiptSha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+          "sealedPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+          "ordinaryPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+          "commonSteps": 9
+        },
+        "exactBoth": true,
+        "comparisonStatus": "Pass",
+        "limitation": "Native execution source/receipt and browser producer/artifact/runtime independently reviewed separately. Not general or product history parity."
+      }
+    },
+    "release": {
+      "report": {
+        "bytes": 2140,
+        "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+      },
+      "actual": {
+        "scope": "sealed-fixed-fixture-semantic-comparison-only",
+        "fixtureSha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b",
+        "native": {
+          "status": "Pass",
+          "steps": 21,
+          "ordinary": 5,
+          "specializedReplay": 7,
+          "qa007Records": 14,
+          "exchange": "Pass",
+          "segments": [
+            {
+              "traceId": "wasm010-core026-initial",
+              "records": 9
+            },
+            {
+              "traceId": "wasm010-core026-retained-refusal",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-delete",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-divergence",
+              "records": 3
+            }
+          ],
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "fixtureAdmissions": [
+          {
+            "target": "rust-native-debug",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          },
+          {
+            "target": "rust-native-release",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          },
+          {
+            "target": "sandboxed-chromium-wasm010-sealed-verification",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          }
+        ],
+        "browser": {
+          "status": "Pass",
+          "steps": 21,
+          "ordinary": 5,
+          "specializedReplay": 7,
+          "qa007Records": 14,
+          "exchange": "Pass",
+          "segments": [
+            {
+              "traceId": "wasm010-core026-initial",
+              "records": 9
+            },
+            {
+              "traceId": "wasm010-core026-retained-refusal",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-delete",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-divergence",
+              "records": 3
+            }
+          ],
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "browserBinding": {
+          "receiptSha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+          "sealedPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+          "ordinaryPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+          "commonSteps": 9
+        },
+        "exactBoth": true,
+        "comparisonStatus": "Pass",
+        "limitation": "Native execution source/receipt and browser producer/artifact/runtime independently reviewed separately. Not general or product history parity."
+      }
+    }
+  },
+  "actualSelectedReview": {
+    "report": {
+      "bytes": 18758,
+      "sha256": "42e91459f270c6d438f7552431697d185eb07605a61f3c7197c50d6949b06fe4"
+    },
+    "actual": {
+      "scope": "QA-008 selected independent actual replay review; owning fixed suite ran all21, ordinary default prefix9; no general product parity",
+      "status": "Pass",
+      "fixture": "wasm010-core026-portable-history@1",
+      "fixtureAdmissions": [
+        {
+          "target": "rust-native-debug",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "target": "rust-native-release",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "target": "sandboxed-chromium-wasm010-sealed-verification",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        }
+      ],
+      "actualTargetRaw": {
+        "nativeDebug": {
+          "bytes": 209055,
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "nativeRelease": {
+          "bytes": 209055,
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "sealedBrowser": {
+          "bytes": 209055,
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "ordinaryBrowser": {
+          "bytes": 57087,
+          "sha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9"
+        }
+      },
+      "actualBrowserRunReceipt": {
+        "bytes": 10854,
+        "sha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7"
+      },
+      "pairedReports": {
+        "debug": {
+          "bytes": 2140,
+          "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+        },
+        "release": {
+          "bytes": 2140,
+          "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+        }
+      },
+      "selectedCases": [
+        {
+          "id": "replace-and-format",
+          "status": "Pass",
+          "actualSelectedSharedRecord": {
+            "id": "replace-and-format",
+            "operation": {
+              "kind": "transaction",
+              "documentId": "doc-native-mixed",
+              "lineageId": "sealed-lineage-1",
+              "baseRevision": "2",
+              "intent": {
+                "kind": "command",
+                "typingRun": null
+              },
+              "edits": [
+                {
+                  "kind": "replace-text",
+                  "blockId": "P3",
+                  "startByte": 6,
+                  "endByte": 9,
+                  "text": "wind"
+                },
+                {
+                  "kind": "set-mark",
+                  "blockId": "P3",
+                  "startByte": 6,
+                  "endByte": 10,
+                  "mark": "bold",
+                  "active": true
+                },
+                {
+                  "kind": "set-mark",
+                  "blockId": "P3",
+                  "startByte": 0,
+                  "endByte": 10,
+                  "mark": "emphasis",
+                  "active": true
+                }
+              ]
+            },
+            "before": {
+              "document": {
+                "documentId": "doc-native-mixed",
+                "lineageId": "sealed-lineage-1",
+                "revision": "2",
+                "rootChildIds": [
+                  "G1",
+                  "G2",
+                  "H1"
+                ],
+                "blocks": {
+                  "G1": {
+                    "id": "G1",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P1"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G2": {
+                    "id": "G2",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "G3",
+                      "P2"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G3": {
+                    "id": "G3",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P3"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "H1": {
+                    "id": "H1",
+                    "type": "heading",
+                    "properties": {
+                      "level": 2
+                    },
+                    "childIds": [],
+                    "text": "Notes",
+                    "markRuns": []
+                  },
+                  "P1": {
+                    "id": "P1",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "alpha",
+                    "markRuns": []
+                  },
+                  "P2": {
+                    "id": "P2",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "keep",
+                    "markRuns": []
+                  },
+                  "P3": {
+                    "id": "P3",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "solar ink",
+                    "markRuns": []
+                  }
+                }
+              },
+              "selection": {
+                "kind": "range",
+                "anchor": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "2",
+                  "blockId": "P3",
+                  "byteOffset": 9,
+                  "affinity": "before"
+                },
+                "focus": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "2",
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "affinity": "after"
+                },
+                "direction": "backward",
+                "normalized": {
+                  "start": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "2",
+                    "blockId": "P3",
+                    "byteOffset": 0,
+                    "affinity": "after"
+                  },
+                  "end": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "2",
+                    "blockId": "P3",
+                    "byteOffset": 9,
+                    "affinity": "before"
+                  }
+                }
+              },
+              "history": {
+                "undoGroupIds": [
+                  "g-r1",
+                  "g-r2"
+                ],
+                "redoGroupIds": [],
+                "openTypingRun": null,
+                "barrier": null
+              }
+            },
+            "result": {
+              "kind": "changed",
+              "refusal": null,
+              "acceptedEvents": [
+                {
+                  "kind": "document-changed",
+                  "documentId": "doc-native-mixed",
+                  "lineageId": "sealed-lineage-1",
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "affectedBlockIds": [
+                    "P3"
+                  ],
+                  "rootListChanged": false,
+                  "changeKinds": [
+                    "text-splice",
+                    "mark-runs",
+                    "mark-runs"
+                  ]
+                }
+              ]
+            },
+            "after": {
+              "document": {
+                "documentId": "doc-native-mixed",
+                "lineageId": "sealed-lineage-1",
+                "revision": "3",
+                "rootChildIds": [
+                  "G1",
+                  "G2",
+                  "H1"
+                ],
+                "blocks": {
+                  "G1": {
+                    "id": "G1",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P1"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G2": {
+                    "id": "G2",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "G3",
+                      "P2"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G3": {
+                    "id": "G3",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P3"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "H1": {
+                    "id": "H1",
+                    "type": "heading",
+                    "properties": {
+                      "level": 2
+                    },
+                    "childIds": [],
+                    "text": "Notes",
+                    "markRuns": []
+                  },
+                  "P1": {
+                    "id": "P1",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "alpha",
+                    "markRuns": []
+                  },
+                  "P2": {
+                    "id": "P2",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "keep",
+                    "markRuns": []
+                  },
+                  "P3": {
+                    "id": "P3",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "solar wind",
+                    "markRuns": [
+                      {
+                        "startByte": 0,
+                        "endByte": 6,
+                        "marks": [
+                          "emphasis"
+                        ]
+                      },
+                      {
+                        "startByte": 6,
+                        "endByte": 10,
+                        "marks": [
+                          "bold",
+                          "emphasis"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "selection": {
+                "kind": "range",
+                "anchor": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "affinity": "before"
+                },
+                "focus": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "affinity": "after"
+                },
+                "direction": "backward",
+                "normalized": {
+                  "start": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 0,
+                    "affinity": "after"
+                  },
+                  "end": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 10,
+                    "affinity": "before"
+                  }
+                }
+              },
+              "history": {
+                "undoGroupIds": [
+                  "g-r1",
+                  "g-r2",
+                  "g-r3"
+                ],
+                "redoGroupIds": [],
+                "openTypingRun": null,
+                "barrier": null
+              }
+            }
+          },
+          "sharedRecordDigest": {
+            "bytes": 3677,
+            "sha256": "0c2117caeecfaa3fee6936d3d0bee38ef7459075033bd1cd6cba326dc7e23730"
+          },
+          "actualDetails": {
+            "id": "replace-and-format",
+            "baseRevision": "2",
+            "successor": "3",
+            "action": {
+              "bytes": 249,
+              "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+            },
+            "beforeSPS1": {
+              "bytes": 301,
+              "sha256": "fcf33390422d829ccfa493a86d09e5dadc182314b03a72267ae17710b86fc21e"
+            },
+            "afterSPS1": {
+              "bytes": 320,
+              "sha256": "4b728e1abfcf29ce71d67dc4432e3d7bd84b8d57416fed8875ae29908def1e0a"
+            },
+            "beforeCanonical": {
+              "bytes": 920,
+              "sha256": "53c0e076f983be04e40f9cda8f9ed26fdd8620791d25c201fca609f4cd1793f3"
+            },
+            "afterCanonical": {
+              "bytes": 1026,
+              "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+            },
+            "compactResponse": {
+              "bytes": 282,
+              "sha256": "7537d6dd7abe0bc834f57a91b3d458bb7286912b5564710dcc71f7eac2f63405"
+            },
+            "actualSelectionBefore": {
+              "kind": "range",
+              "revision": "2",
+              "anchor": {
+                "blockId": "P3",
+                "byteOffset": 9,
+                "utf16CodeUnit": 9,
+                "graphemeOrdinal": 9,
+                "affinity": "before",
+                "adjusted": false,
+                "lastMechanicalByte": 9
+              },
+              "focus": {
+                "blockId": "P3",
+                "byteOffset": 0,
+                "utf16CodeUnit": 0,
+                "graphemeOrdinal": 0,
+                "affinity": "after",
+                "adjusted": false,
+                "lastMechanicalByte": 0
+              },
+              "direction": "backward",
+              "normalized": {
+                "start": {
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "utf16CodeUnit": 0,
+                  "graphemeOrdinal": 0,
+                  "affinity": "after",
+                  "adjusted": false,
+                  "lastMechanicalByte": 0
+                },
+                "end": {
+                  "blockId": "P3",
+                  "byteOffset": 9,
+                  "utf16CodeUnit": 9,
+                  "graphemeOrdinal": 9,
+                  "affinity": "before",
+                  "adjusted": false,
+                  "lastMechanicalByte": 9
+                }
+              }
+            },
+            "actualSelectionAfter": {
+              "kind": "range",
+              "revision": "3",
+              "anchor": {
+                "blockId": "P3",
+                "byteOffset": 10,
+                "utf16CodeUnit": 10,
+                "graphemeOrdinal": 10,
+                "affinity": "before",
+                "adjusted": false,
+                "lastMechanicalByte": 10
+              },
+              "focus": {
+                "blockId": "P3",
+                "byteOffset": 0,
+                "utf16CodeUnit": 0,
+                "graphemeOrdinal": 0,
+                "affinity": "after",
+                "adjusted": false,
+                "lastMechanicalByte": 0
+              },
+              "direction": "backward",
+              "normalized": {
+                "start": {
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "utf16CodeUnit": 0,
+                  "graphemeOrdinal": 0,
+                  "affinity": "after",
+                  "adjusted": false,
+                  "lastMechanicalByte": 0
+                },
+                "end": {
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "utf16CodeUnit": 10,
+                  "graphemeOrdinal": 10,
+                  "affinity": "before",
+                  "adjusted": false,
+                  "lastMechanicalByte": 10
+                }
+              }
+            },
+            "actualCompactRecords": [
+              {
+                "kind": "text-splice",
+                "literal": "splice|P3|6..9|wind|-"
+              },
+              {
+                "kind": "mark-runs",
+                "literal": "marks|P3|6..10:6..10:bold"
+              },
+              {
+                "kind": "mark-runs",
+                "literal": "marks|P3|0..10:0..6:emphasis;6..10:bold,emphasis"
+              }
+            ],
+            "operationCounts": [
+              {
+                "operationIndex": 0,
+                "liveBlocks": 7,
+                "textBytes": 24,
+                "propertyBytes": 22
+              },
+              {
+                "operationIndex": 1,
+                "liveBlocks": 7,
+                "textBytes": 24,
+                "propertyBytes": 22
+              },
+              {
+                "operationIndex": 2,
+                "liveBlocks": 7,
+                "textBytes": 24,
+                "propertyBytes": 22
+              }
+            ],
+            "actualHistoryBefore": {
+              "undo": [
+                {
+                  "firstRevision": "1",
+                  "lastRevision": "1",
+                  "transactions": 1,
+                  "logicalBytes": 415
+                },
+                {
+                  "firstRevision": "2",
+                  "lastRevision": "2",
+                  "transactions": 1,
+                  "logicalBytes": 453
+                }
+              ],
+              "redo": [],
+              "logicalBytes": 868,
+              "typingActive": false,
+              "activeRun": null,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryAfter": {
+              "undo": [
+                {
+                  "firstRevision": "1",
+                  "lastRevision": "1",
+                  "transactions": 1,
+                  "logicalBytes": 415
+                },
+                {
+                  "firstRevision": "2",
+                  "lastRevision": "2",
+                  "transactions": 1,
+                  "logicalBytes": 453
+                },
+                {
+                  "firstRevision": "3",
+                  "lastRevision": "3",
+                  "transactions": 1,
+                  "logicalBytes": 737
+                }
+              ],
+              "redo": [],
+              "logicalBytes": 1605,
+              "typingActive": false,
+              "activeRun": null,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryQueueBefore": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                }
+              ],
+              "logicalBytes": 467,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryQueueAfter": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualOutboundQueueBefore": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                }
+              ],
+              "logicalBytes": 467,
+              "gap": null
+            },
+            "actualOutboundQueueAfter": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "gap": null
+            },
+            "actualRetiredBefore": [],
+            "actualRetiredAfter": [],
+            "rawStateUnchanged": false,
+            "diagnostic": null
+          },
+          "targets": [
+            "rust-native-debug",
+            "rust-native-release",
+            "sandboxed-chromium-wasm010-sealed-verification"
+          ]
+        },
+        {
+          "id": "failed-staged-duplicate",
+          "status": "Pass",
+          "actualSelectedSharedRecord": {
+            "id": "failed-staged-duplicate",
+            "operation": {
+              "kind": "transaction",
+              "documentId": "doc-native-mixed",
+              "lineageId": "sealed-lineage-1",
+              "baseRevision": "3",
+              "intent": {
+                "kind": "command",
+                "typingRun": null
+              },
+              "edits": [
+                {
+                  "kind": "replace-text",
+                  "blockId": "P3",
+                  "startByte": 0,
+                  "endByte": 5,
+                  "text": "lunar"
+                },
+                {
+                  "kind": "insert",
+                  "parentId": "G1",
+                  "index": 1,
+                  "block": {
+                    "id": "P2",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "keep",
+                    "markRuns": []
+                  }
+                }
+              ]
+            },
+            "before": {
+              "document": {
+                "documentId": "doc-native-mixed",
+                "lineageId": "sealed-lineage-1",
+                "revision": "3",
+                "rootChildIds": [
+                  "G1",
+                  "G2",
+                  "H1"
+                ],
+                "blocks": {
+                  "G1": {
+                    "id": "G1",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P1"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G2": {
+                    "id": "G2",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "G3",
+                      "P2"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G3": {
+                    "id": "G3",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P3"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "H1": {
+                    "id": "H1",
+                    "type": "heading",
+                    "properties": {
+                      "level": 2
+                    },
+                    "childIds": [],
+                    "text": "Notes",
+                    "markRuns": []
+                  },
+                  "P1": {
+                    "id": "P1",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "alpha",
+                    "markRuns": []
+                  },
+                  "P2": {
+                    "id": "P2",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "keep",
+                    "markRuns": []
+                  },
+                  "P3": {
+                    "id": "P3",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "solar wind",
+                    "markRuns": [
+                      {
+                        "startByte": 0,
+                        "endByte": 6,
+                        "marks": [
+                          "emphasis"
+                        ]
+                      },
+                      {
+                        "startByte": 6,
+                        "endByte": 10,
+                        "marks": [
+                          "bold",
+                          "emphasis"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "selection": {
+                "kind": "range",
+                "anchor": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "affinity": "before"
+                },
+                "focus": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "affinity": "after"
+                },
+                "direction": "backward",
+                "normalized": {
+                  "start": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 0,
+                    "affinity": "after"
+                  },
+                  "end": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 10,
+                    "affinity": "before"
+                  }
+                }
+              },
+              "history": {
+                "undoGroupIds": [
+                  "g-r1",
+                  "g-r2",
+                  "g-r3"
+                ],
+                "redoGroupIds": [],
+                "openTypingRun": null,
+                "barrier": null
+              }
+            },
+            "result": {
+              "kind": "rejected",
+              "refusal": {
+                "class": "invalid-target",
+                "reason": "duplicate-block-id",
+                "profile": "core-validation-v1",
+                "operationIndex": 1,
+                "quota": null
+              },
+              "acceptedEvents": []
+            },
+            "after": {
+              "document": {
+                "documentId": "doc-native-mixed",
+                "lineageId": "sealed-lineage-1",
+                "revision": "3",
+                "rootChildIds": [
+                  "G1",
+                  "G2",
+                  "H1"
+                ],
+                "blocks": {
+                  "G1": {
+                    "id": "G1",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P1"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G2": {
+                    "id": "G2",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "G3",
+                      "P2"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "G3": {
+                    "id": "G3",
+                    "type": "group",
+                    "properties": {},
+                    "childIds": [
+                      "P3"
+                    ],
+                    "text": null,
+                    "markRuns": []
+                  },
+                  "H1": {
+                    "id": "H1",
+                    "type": "heading",
+                    "properties": {
+                      "level": 2
+                    },
+                    "childIds": [],
+                    "text": "Notes",
+                    "markRuns": []
+                  },
+                  "P1": {
+                    "id": "P1",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "alpha",
+                    "markRuns": []
+                  },
+                  "P2": {
+                    "id": "P2",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "keep",
+                    "markRuns": []
+                  },
+                  "P3": {
+                    "id": "P3",
+                    "type": "paragraph",
+                    "properties": {},
+                    "childIds": [],
+                    "text": "solar wind",
+                    "markRuns": [
+                      {
+                        "startByte": 0,
+                        "endByte": 6,
+                        "marks": [
+                          "emphasis"
+                        ]
+                      },
+                      {
+                        "startByte": 6,
+                        "endByte": 10,
+                        "marks": [
+                          "bold",
+                          "emphasis"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "selection": {
+                "kind": "range",
+                "anchor": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "affinity": "before"
+                },
+                "focus": {
+                  "documentId": "doc-native-mixed",
+                  "revision": "3",
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "affinity": "after"
+                },
+                "direction": "backward",
+                "normalized": {
+                  "start": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 0,
+                    "affinity": "after"
+                  },
+                  "end": {
+                    "documentId": "doc-native-mixed",
+                    "revision": "3",
+                    "blockId": "P3",
+                    "byteOffset": 10,
+                    "affinity": "before"
+                  }
+                }
+              },
+              "history": {
+                "undoGroupIds": [
+                  "g-r1",
+                  "g-r2",
+                  "g-r3"
+                ],
+                "redoGroupIds": [],
+                "openTypingRun": null,
+                "barrier": null
+              }
+            }
+          },
+          "sharedRecordDigest": {
+            "bytes": 3643,
+            "sha256": "126ea94eb16f0d4f7fa0dd822776e36bf8bcd3ac3397c5358e1034213f174a75"
+          },
+          "actualDetails": {
+            "id": "failed-staged-duplicate",
+            "baseRevision": "3",
+            "successor": "3",
+            "action": {
+              "bytes": 214,
+              "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+            },
+            "beforeSPS1": {
+              "bytes": 320,
+              "sha256": "4b728e1abfcf29ce71d67dc4432e3d7bd84b8d57416fed8875ae29908def1e0a"
+            },
+            "afterSPS1": {
+              "bytes": 320,
+              "sha256": "4b728e1abfcf29ce71d67dc4432e3d7bd84b8d57416fed8875ae29908def1e0a"
+            },
+            "beforeCanonical": {
+              "bytes": 1026,
+              "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+            },
+            "afterCanonical": {
+              "bytes": 1026,
+              "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+            },
+            "compactResponse": null,
+            "actualSelectionBefore": {
+              "kind": "range",
+              "revision": "3",
+              "anchor": {
+                "blockId": "P3",
+                "byteOffset": 10,
+                "utf16CodeUnit": 10,
+                "graphemeOrdinal": 10,
+                "affinity": "before",
+                "adjusted": false,
+                "lastMechanicalByte": 10
+              },
+              "focus": {
+                "blockId": "P3",
+                "byteOffset": 0,
+                "utf16CodeUnit": 0,
+                "graphemeOrdinal": 0,
+                "affinity": "after",
+                "adjusted": false,
+                "lastMechanicalByte": 0
+              },
+              "direction": "backward",
+              "normalized": {
+                "start": {
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "utf16CodeUnit": 0,
+                  "graphemeOrdinal": 0,
+                  "affinity": "after",
+                  "adjusted": false,
+                  "lastMechanicalByte": 0
+                },
+                "end": {
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "utf16CodeUnit": 10,
+                  "graphemeOrdinal": 10,
+                  "affinity": "before",
+                  "adjusted": false,
+                  "lastMechanicalByte": 10
+                }
+              }
+            },
+            "actualSelectionAfter": {
+              "kind": "range",
+              "revision": "3",
+              "anchor": {
+                "blockId": "P3",
+                "byteOffset": 10,
+                "utf16CodeUnit": 10,
+                "graphemeOrdinal": 10,
+                "affinity": "before",
+                "adjusted": false,
+                "lastMechanicalByte": 10
+              },
+              "focus": {
+                "blockId": "P3",
+                "byteOffset": 0,
+                "utf16CodeUnit": 0,
+                "graphemeOrdinal": 0,
+                "affinity": "after",
+                "adjusted": false,
+                "lastMechanicalByte": 0
+              },
+              "direction": "backward",
+              "normalized": {
+                "start": {
+                  "blockId": "P3",
+                  "byteOffset": 0,
+                  "utf16CodeUnit": 0,
+                  "graphemeOrdinal": 0,
+                  "affinity": "after",
+                  "adjusted": false,
+                  "lastMechanicalByte": 0
+                },
+                "end": {
+                  "blockId": "P3",
+                  "byteOffset": 10,
+                  "utf16CodeUnit": 10,
+                  "graphemeOrdinal": 10,
+                  "affinity": "before",
+                  "adjusted": false,
+                  "lastMechanicalByte": 10
+                }
+              }
+            },
+            "actualCompactRecords": null,
+            "operationCounts": [],
+            "actualHistoryBefore": {
+              "undo": [
+                {
+                  "firstRevision": "1",
+                  "lastRevision": "1",
+                  "transactions": 1,
+                  "logicalBytes": 415
+                },
+                {
+                  "firstRevision": "2",
+                  "lastRevision": "2",
+                  "transactions": 1,
+                  "logicalBytes": 453
+                },
+                {
+                  "firstRevision": "3",
+                  "lastRevision": "3",
+                  "transactions": 1,
+                  "logicalBytes": 737
+                }
+              ],
+              "redo": [],
+              "logicalBytes": 1605,
+              "typingActive": false,
+              "activeRun": null,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryAfter": {
+              "undo": [
+                {
+                  "firstRevision": "1",
+                  "lastRevision": "1",
+                  "transactions": 1,
+                  "logicalBytes": 415
+                },
+                {
+                  "firstRevision": "2",
+                  "lastRevision": "2",
+                  "transactions": 1,
+                  "logicalBytes": 453
+                },
+                {
+                  "firstRevision": "3",
+                  "lastRevision": "3",
+                  "transactions": 1,
+                  "logicalBytes": 737
+                }
+              ],
+              "redo": [],
+              "logicalBytes": 1605,
+              "typingActive": false,
+              "activeRun": null,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryQueueBefore": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualHistoryQueueAfter": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "barrier": null,
+              "evictedThrough": null
+            },
+            "actualOutboundQueueBefore": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "gap": null
+            },
+            "actualOutboundQueueAfter": {
+              "entries": [
+                {
+                  "baseRevision": "0",
+                  "revision": "1",
+                  "logicalBytes": 275
+                },
+                {
+                  "baseRevision": "1",
+                  "revision": "2",
+                  "logicalBytes": 192
+                },
+                {
+                  "baseRevision": "2",
+                  "revision": "3",
+                  "logicalBytes": 398
+                }
+              ],
+              "logicalBytes": 865,
+              "gap": null
+            },
+            "actualRetiredBefore": [],
+            "actualRetiredAfter": [],
+            "rawStateUnchanged": true,
+            "diagnostic": "dispatch-rejected|core|invalid-target|duplicate-block-id|core-validation-v1|1||"
+          },
+          "targets": [
+            "rust-native-debug",
+            "rust-native-release",
+            "sandboxed-chromium-wasm010-sealed-verification"
+          ]
+        }
+      ],
+      "actualOrdinaryCommonSelected": [
+        {
+          "id": "replace-and-format",
+          "status": "Pass",
+          "scope": "actual ABI5 common fields only; history not exposed",
+          "actual": {
+            "bytes": 6925,
+            "sha256": "61d74e4ac95efa074a336fa76b6b776d897eae75f26d0407f9b8c5061e391510"
+          }
+        },
+        {
+          "id": "failed-staged-duplicate",
+          "status": "Pass",
+          "scope": "actual ABI5 common fields only; history not exposed",
+          "actual": {
+            "bytes": 6603,
+            "sha256": "ca03525711e9e89219048169f5febdcb9de4891ca9e4261a2778bf813c9e4985"
+          }
+        }
+      ],
+      "disposableActualCopyCalibrations": [
+        {
+          "label": "changed-mark-membership",
+          "status": "Pass",
+          "scope": "disposable actual observation copy; not an execution or relabeled target",
+          "actualMismatch": {
+            "stepId": "replace-and-format",
+            "stepIndex": 0,
+            "field": "after.document.blocks.P3.markRuns[1].marks.length",
+            "code": "value-mismatch"
+          }
+        },
+        {
+          "label": "changed-selection-anchor",
+          "status": "Pass",
+          "scope": "disposable actual observation copy; not an execution or relabeled target",
+          "actualMismatch": {
+            "stepId": "replace-and-format",
+            "stepIndex": 0,
+            "field": "after.selection.anchor.byteOffset",
+            "code": "value-mismatch"
+          }
+        },
+        {
+          "label": "changed-error-class",
+          "status": "Pass",
+          "scope": "disposable actual observation copy; not an execution or relabeled target",
+          "actualMismatch": {
+            "stepId": "failed-staged-duplicate",
+            "stepIndex": 0,
+            "field": "result.refusal.class",
+            "code": "value-mismatch"
+          }
+        }
+      ]
+    }
+  },
+  "negativeArtifactIdentity": [
+    {
+      "case": "missing-approved-record",
+      "actualOwningRunnerExitCode": 4,
+      "actualOwningRunnerReceipt": {
+        "bytes": 477,
+        "sha256": "f57ba98806d8d6f24b08d19c9ad4df6e324d44a31f4c02e7d5c681cd30786096"
+      },
+      "rawReceiptUtf8": "{\n  \"schema\": \"solace.wasm010-parity-browser-run-receipt.v1\",\n  \"actualStatus\": \"Not run\",\n  \"comparisonStatus\": \"Not run\",\n  \"scope\": \"Separate sealed synthetic engine-semantic verification and uninstrumented ABI5 common prefix; not public undo/redo or full S1 qualification.\",\n  \"targets\": {\n    \"sealed\": {\n      \"actualStatus\": \"Not run\"\n    },\n    \"ordinary\": {\n      \"actualStatus\": \"Not run\"\n    }\n  },\n  \"failureClass\": \"Refusal\",\n  \"failureCode\": \"artifact-missing\"\n}\n",
+      "actualOwningRunnerRuntime": "Not run",
+      "actualQAReviewExitCode": 4,
+      "actualQAReviewOutput": {
+        "bytes": 164,
+        "sha256": "fae5353b7132ae716f474116bbcb60510c236b96ef588a3853061e99decec089"
+      },
+      "observedQAReview": {
+        "scope": "QA-008 selected actual sealed review",
+        "status": "Not run",
+        "reason": "missing-or-mismatched-browser-artifact-run-identity",
+        "field": "browser-runtime-actual"
+      }
+    },
+    {
+      "case": "mismatched-approved-artifact",
+      "actualOwningRunnerExitCode": 4,
+      "actualOwningRunnerReceipt": {
+        "bytes": 482,
+        "sha256": "0d2dfc7c5701d9ef95e2e31390cec0b41da3e83c592b285f2cd5d111cc45f452"
+      },
+      "rawReceiptUtf8": "{\n  \"schema\": \"solace.wasm010-parity-browser-run-receipt.v1\",\n  \"actualStatus\": \"Not run\",\n  \"comparisonStatus\": \"Not run\",\n  \"scope\": \"Separate sealed synthetic engine-semantic verification and uninstrumented ABI5 common prefix; not public undo/redo or full S1 qualification.\",\n  \"targets\": {\n    \"sealed\": {\n      \"actualStatus\": \"Not run\"\n    },\n    \"ordinary\": {\n      \"actualStatus\": \"Not run\"\n    }\n  },\n  \"failureClass\": \"Refusal\",\n  \"failureCode\": \"expected-record-shape\"\n}\n",
+      "actualOwningRunnerRuntime": "Not run",
+      "actualQAReviewExitCode": 4,
+      "actualQAReviewOutput": {
+        "bytes": 164,
+        "sha256": "fae5353b7132ae716f474116bbcb60510c236b96ef588a3853061e99decec089"
+      },
+      "observedQAReview": {
+        "scope": "QA-008 selected actual sealed review",
+        "status": "Not run",
+        "reason": "missing-or-mismatched-browser-artifact-run-identity",
+        "field": "browser-runtime-actual"
+      }
+    }
+  ],
+  "missingBrowserRunReceipt": {
+    "actualExistingComparatorExitCode": 1,
+    "report": {
+      "bytes": 1028,
+      "sha256": "e4e50a237dafd0602891952f3b4bb380010415192bf4d1ae62e40f5cccc1caa3"
+    },
+    "observed": {
+      "scope": "native-only-companion-audit-not-paired",
+      "fixtureSha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b",
+      "native": {
+        "status": "Pass",
+        "steps": 21,
+        "ordinary": 5,
+        "specializedReplay": 7,
+        "qa007Records": 14,
+        "exchange": "Pass",
+        "segments": [
+          {
+            "traceId": "wasm010-core026-initial",
+            "records": 9
+          },
+          {
+            "traceId": "wasm010-core026-retained-refusal",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-delete",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-divergence",
+            "records": 3
+          }
+        ],
+        "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+      },
+      "fixtureAdmissions": [
+        {
+          "target": "rust-native-debug",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "target": "rust-native-release",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        }
+      ],
+      "browser": "Not run",
+      "comparisonStatus": "Not run",
+      "reason": "exact-browser-observation-and-run-receipt-required"
+    },
+    "actualQAReviewExitCode": 4,
+    "qaReport": {
+      "bytes": 133,
+      "sha256": "bc27bb78a10765b1e1f39dfe7d157eabf26b00579d0ff109c22f4a8d09dde5ca"
+    },
+    "qaObserved": {
+      "scope": "QA-008 selected actual sealed review",
+      "status": "Not run",
+      "reason": "exact-native-browser-raw-and-paired-receipts-required"
+    }
+  },
+  "scopeLimits": {
+    "sealed": "Exact test-only known synthetic native+real-browser parity, including actual seven replays as upstream and fresh fixed run; selected representative ordinary Changed and late rejected batch compared via shared QA007 and actual full observation supplement. No public history authority.",
+    "ordinary": "Uninstrumented real ABI5 overlap nine common fields; selected two compared only observable fields; no history access.",
+    "calibration": "Changed mark/selection/error mutations operate on disposable actual normalized shared QA007 observations, not actual runtime. Selection v1 stores byte offsets and affinity; actual full UTF8/UTF16/EGC/mechanical and normalized endpoints checked separately. No changed runtime result asserted.",
+    "otherTargets": "No general Unicode, mobile, renderer, IME, persistence, collaboration, performance or release qualification. Independent project owner/gate decision separate."
+  }
+}
