@@ -1,0 +1,315 @@
+{
+  "archive": {
+    "name": "solace-sdk-0.0.0.tgz",
+    "sha256": "b315204a249d75dfda94b7b5c8658524e6ee318d7935be4deedc8142f8265ec8",
+    "sizeBytes": 9027
+  },
+  "artifacts": [
+    {
+      "path": "dist/commands.d.ts",
+      "sha256": "012e063bc836d81e29a7c9801667abe84a691500fb28d8d6e1fc7168e5d524c9",
+      "sizeBytes": 7948
+    },
+    {
+      "path": "dist/index.d.ts",
+      "sha256": "ec118164f296f71cca4eef18ce723ec895c82e9524471a10d70bce3616d2b60e",
+      "sizeBytes": 918
+    },
+    {
+      "path": "dist/index.js",
+      "sha256": "ebceebc856cc585e64300e85db6027f4ea60a025c07ed729c00da0a20df2bb73",
+      "sizeBytes": 28397
+    },
+    {
+      "path": "dist/session.d.ts",
+      "sha256": "1a9f1d061646d563ddb984525fcac9de0725e34612985955221c0ce7253817fc",
+      "sizeBytes": 3287
+    },
+    {
+      "path": "package.json",
+      "sha256": "286ecb21943004ac9b53f4d6df62c5b0ea4887c8466740c3ee67c2f793661aea",
+      "sizeBytes": 777
+    }
+  ],
+  "browserRuntime": "Not run",
+  "cache": {
+    "entries": 1591,
+    "observedInputTreeSha256": "cc0f60ac0ab38291593f4355763fe8e182bfb7ba45e60d1c27579ae0255c23ba",
+    "scope": "exact copied local cache identity; not independent registry-package qualification"
+  },
+  "checkedCommandSurface": "Pass",
+  "consumers": {
+    "bun": {
+      "authorityCalls": 0,
+      "contract": "sdk-session-v1",
+      "detachCount": 1,
+      "disposed": "disposed",
+      "domFree": true,
+      "releaseCount": 1,
+      "resolved": "node_modules/solace-sdk/dist/index.js",
+      "runtime": "bun"
+    },
+    "node": {
+      "authorityCalls": 0,
+      "contract": "sdk-session-v1",
+      "detachCount": 1,
+      "disposed": "disposed",
+      "domFree": true,
+      "releaseCount": 1,
+      "resolved": "node_modules/solace-sdk/dist/index.js",
+      "runtime": "node"
+    }
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "installedArtifactsMatch": true,
+  "installerMetadata": {
+    "name": ".bun-tag",
+    "sha256": "ca874de190d2fd8d0c3aa80d350155c50554bab590d991022f84b180573a2c8f",
+    "sizeBytes": 95
+  },
+  "presentationRefusal": {
+    "archiveCount": 0,
+    "code": "headless:source-import",
+    "distPresent": false
+  },
+  "privateOperationTypeNegative": "TS2305 no public runSessionOperation or runCheckedSessionOperation export",
+  "procedure": {
+    "packages/sdk/scripts/check-headless.ts": "f318717120d6d114130e09585121a63c16a8e7413c802cf1d9faafbb9dc9c9e6",
+    "packages/sdk/src/commands.ts": "6854f8c63b6836914b9b7cec829251575d60e4448340235570851a122dce19ee",
+    "packages/sdk/src/index.ts": "003c013a6bdd96fe6a9afa8220b4e30b18caed84bb18c6db1a10da9540eb3e4a",
+    "packages/sdk/src/session.ts": "8913b7de2c77d9100a510b9347ec2948fe3cf63474eb167e2b6d0b4e6be4feff",
+    "packages/sdk/test/commands.test.ts": "85cfa56bb55364b6b6f2e9917c86b57a3c4639962ac1912cf1571112a5cd319d",
+    "packages/sdk/test/headless.test.ts": "d37a3f312c3c9914d010cdf9415c496a510739a7f48769f7f1fac69fd3545be4",
+    "packages/sdk/test/session.test.ts": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b",
+    "packages/sdk/test/verify-packed.py": "b2ec4b4966f571d5808e851aea7c2c15abc6df137206f7b47370e1725f5733fe",
+    "scripts/check-bun-workspace.ts": "34fdba7667ea791da28f234634df3dfe623fbfc7587362aabbf87347b8ea8b7d",
+    "scripts/run-scoped-preflight.py": "7da0509003d14b86415ce2379298c8ba2b8568f558da36898833968963f5a126",
+    "tests/workspace/bun-bootstrap.test.ts": "f0e9a04dc6b0f89b8a86ec55adb6a83a92ec7727884bca64bc6771f6f6226e0d"
+  },
+  "projection": "Not run",
+  "realEngineBindingInPackedConsumer": "Not run",
+  "registryPublication": "Not run",
+  "schema": "solace.sdk-command-entry-receipt.v1",
+  "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle and checked command declarations; command recording tests separate",
+  "sessionLifecycle": "Pass: scoped recording binding only",
+  "source": {
+    "bunLockSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "45ff03b0f35136d6d7f7773099f0de171ae12b054f9fab422cd1d3355ec244c9",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "139e39dab79eccd30b2cc2250d2ebd73d6b67562",
+    "sourceTree": "f9e3e2b40a09441f4fa31b65e9ee33a32d1413fe"
+  },
+  "sourceUnchanged": true,
+  "status": "Pass",
+  "steps": [
+    {
+      "command": [
+        "bun",
+        "--revision"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "bun-revision",
+      "log": "bun-revision.log",
+      "logBytes": 16,
+      "logSha256": "a95f5ea95378df76979a233905caeb524aad902f67bf6dbe504d31ef7b6cdb29"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "node-version",
+      "log": "node-version.log",
+      "logBytes": 9,
+      "logSha256": "b97641592daa193e7ff61a44969dabe6aeff702ee4a0e12ca0c53760af079466"
+    },
+    {
+      "command": [
+        "bun",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--prefer-offline"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "frozen-install",
+      "log": "frozen-install.log",
+      "logBytes": 83,
+      "logSha256": "9b31fac5d32c8fb97a31b997eff58909131369bf00774e4eb47255339ea1fa50"
+    },
+    {
+      "command": [
+        "bun",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "root-check",
+      "log": "root-check.log",
+      "logBytes": 268,
+      "logSha256": "9275c233b621c2cbdc4dabf4fdfc13aad27621998c081d54598a450eca022e5d"
+    },
+    {
+      "command": [
+        "bun",
+        "run",
+        "test"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "sdk-test",
+      "log": "sdk-test.log",
+      "logBytes": 5278,
+      "logSha256": "9f8a56bdc082222c207a95dd6079a2f9c1e883def737f9c96bc866c8b03defb4"
+    },
+    {
+      "command": [
+        "bun",
+        "run",
+        "test:bootstrap"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "root-bootstrap",
+      "log": "root-bootstrap.log",
+      "logBytes": 1441,
+      "logSha256": "fb7672456fbf1b95bfa070180ecf2b2ce16db2cacec4c635b008354abcdfea90"
+    },
+    {
+      "command": [
+        "bun",
+        "pm",
+        "pack",
+        "--destination",
+        "<receipt-dir>/pack"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "pack",
+      "log": "pack.log",
+      "logBytes": 1221,
+      "logSha256": "64e75f0d10f391a0434d8d30ab653978425e7727e3b176023614d39b937a710d"
+    },
+    {
+      "command": [
+        "bun",
+        "install",
+        "--ignore-scripts",
+        "--prefer-offline"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "consumer-install",
+      "log": "consumer-install.log",
+      "logBytes": 181,
+      "logSha256": "91b19551070476d95167823f3d20764413a1e0531591f4db73a4ab0f2efc5dbb"
+    },
+    {
+      "command": [
+        "node",
+        "consumer.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "node-consumer",
+      "log": "node-consumer.log",
+      "logBytes": 187,
+      "logSha256": "e88317ff2c339843ae076b8cda555f3612edb88f2810fdb94e93f4fbad483d1d"
+    },
+    {
+      "command": [
+        "bun",
+        "consumer.mjs"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "bun-consumer",
+      "log": "bun-consumer.log",
+      "logBytes": 186,
+      "logSha256": "0c2a12316214f297c2c32b41c030684e9946e72a25bab7d98676d97415afce0c"
+    },
+    {
+      "command": [
+        "bun",
+        "check",
+        "--no-script",
+        "-p",
+        "positive.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "type-positive",
+      "log": "type-positive.log",
+      "logBytes": 41,
+      "logSha256": "366b65c342a769885d91d31f237e8c5cb99da40c179c15c7bc79d0ed36c97282"
+    },
+    {
+      "command": [
+        "bun",
+        "check",
+        "--no-script",
+        "-p",
+        "negative.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "id": "type-negative",
+      "log": "type-negative.log",
+      "logBytes": 155,
+      "logSha256": "cf5c885ca0ca439a33b0506eb5f9d1d24665228f4e476b76df3c565ff5c31995"
+    },
+    {
+      "command": [
+        "bun",
+        "check",
+        "--no-script",
+        "-p",
+        "private-negative.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "id": "private-type-negative",
+      "log": "private-type-negative.log",
+      "logBytes": 278,
+      "logSha256": "bacfee8871a19bf1f505cc7ba4e7e43c83e8cdd7a26547f8fb7270817929d7d8"
+    },
+    {
+      "command": [
+        "bun",
+        "pm",
+        "pack",
+        "--destination",
+        "<receipt-dir>/forbidden-pack"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "id": "forbidden-presentation-pack",
+      "log": "forbidden-presentation-pack.log",
+      "logBytes": 453,
+      "logSha256": "50d2e2d430048ded790f9148a568aa3d7f7651c1a1df9986814c4ed287bad6f0"
+    }
+  ],
+  "tools": {
+    "bun": {
+      "revision": "1.5.0+9749a871a",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "node": {
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+      "version": "v24.24.0"
+    }
+  },
+  "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1"
+}
