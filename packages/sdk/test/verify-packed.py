@@ -253,9 +253,12 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
     private_diagnostic = run("private-type-negative", bun,
         ["check", "--no-script", "-p", "private-negative.json"], consumer,
         expected=1, child_env=consumer_env).decode()
-    require("TS2305" in private_diagnostic and "runSessionOperation" in private_diagnostic and "runCheckedSessionOperation" in private_diagnostic and "captureProjectedBaseline" in private_diagnostic
-            and "registerSessionProjection" in private_diagnostic and "readCompactDelivery" in private_diagnostic,
-            "private-operation-type-negative-diagnostic")
+    private_lines = private_diagnostic.splitlines()
+    for code, name in (("TS2305", "runSessionOperation"), ("TS2305", "runCheckedSessionOperation"),
+                       ("TS2305", "captureProjectedBaseline"), ("TS2305", "registerSessionProjection"),
+                       ("TS2724", "readCompactDelivery")):
+        require(sum(f"error {code}:" in line and f"'{name}'" in line for line in private_lines) == 1,
+                "private-operation-type-negative-diagnostic")
 
     # No UI dependency install or attempted publication. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
@@ -296,7 +299,7 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
         "consumers": observed,
         "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1",
-        "privateOperationTypeNegative": "TS2305 no public raw operation, projected capture/register or delivery decoder exports",
+        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery); all five absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
         "browserRuntime": "Not run", "registryPublication": "Not run",
