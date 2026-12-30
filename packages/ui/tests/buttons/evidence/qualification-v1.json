@@ -1,0 +1,439 @@
+{
+  "acceptedPrerequisite": {
+    "issue": 213,
+    "revision": "d387090f5ee62dea30a7a374543244013c307116",
+    "tree": "027e17b80c4a88adf72a9ef23defe1667b9f8c40"
+  },
+  "actualChecks": {
+    "artifactGraphs": {
+      "platformNeutralTokenControl": {
+        "bytes": 966,
+        "inputs": [
+          "tests/standalone-consumer.ts",
+          "src/token-data.ts",
+          "src/tokens.ts"
+        ],
+        "scope": "no React/CSS/SDK/vendor graph",
+        "sha256": "c269e581b3a55733eaf4f37571098420354c7956e728eebac5db5173f2f439f2"
+      },
+      "webFixture": {
+        "bytes": 256017,
+        "inputs": 40,
+        "scope": "actual verified UI SDK Button and React local fixture; no icon catalog/SDK engine/WASM input",
+        "sha256": "a4277500a88aa48a1a39a6e40d3da792ab2bf992ec216a49dba59b406fb0bf82"
+      }
+    },
+    "bootstrap": {
+      "bytes": 1442,
+      "expectCalls": 125,
+      "sha256": "0421201291bd32d153e987fce8121d96858329294a84f2f3ac7d078b80f230fb",
+      "status": "Pass",
+      "tests": 17
+    },
+    "browser": {
+      "actualActionCallsEachTheme": {
+        "disabled-busy": 0,
+        "insert": 2,
+        "refresh": 1,
+        "rename": 3,
+        "save": 2,
+        "trash": 1,
+        "unavailable": 0
+      },
+      "actualBrowserArtifact": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "actualBrowserVersion": "156.0.8078.159",
+      "actualOrderEachTheme": [
+        "rename",
+        "rename",
+        "rename",
+        "insert",
+        "insert",
+        "save",
+        "save",
+        "refresh",
+        "trash"
+      ],
+      "actualScreenshots": 6,
+      "actualTabOrderEachTheme": [
+        "before",
+        "rename",
+        "insert",
+        "save",
+        "refresh",
+        "trash",
+        "after"
+      ],
+      "allRequestsLocal": true,
+      "consoleCount": 0,
+      "forcedColorsContexts": 2,
+      "formSubmitsEachTheme": 0,
+      "minimumActualInitialTextContrast": 7.16718116046155,
+      "minimumActualNormalFocusOutlineContrast": 17.320238625461315,
+      "pageErrorCount": 0,
+      "singleSdkPoliteStatusEachTestedSlowAction": {
+        "dark": [
+          {
+            "live": "polite",
+            "role": "status",
+            "text": "Saving draft"
+          }
+        ],
+        "light": [
+          {
+            "live": "polite",
+            "role": "status",
+            "text": "Saving draft"
+          }
+        ]
+      },
+      "status": "Pass",
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "trustedEventRowsEachTheme": 47
+    },
+    "compilerBoundary": {
+      "bytes": 2448,
+      "errors": 5,
+      "exitCode": 1,
+      "observed": [
+        "TS2741 missing name",
+        "TS2741 missing icon",
+        "TS2322 render",
+        "TS2322 type",
+        "TS2322 onClick"
+      ],
+      "sha256": "c7c1dcc6c902275ebea9613de0ed62b8f67ee989f2e03bd237d6abd3863ab185",
+      "status": "Pass: expected actual refusal"
+    },
+    "hooks": {
+      "bytes": 2666,
+      "sha256": "b1406091b280d0c33c847287bd65b1b80408ecc0c5af2107ce32e0bac692645f",
+      "status": "Pass",
+      "tests": 19
+    },
+    "missingBrowser": {
+      "bytes": 5541,
+      "exitCode": 1,
+      "sha256": "f485e857e70c40bd686943edcfa40ee823dc4831c1940790530c58171cc66852",
+      "status": "Not run: actual prerequisite refusal"
+    },
+    "optimizedPython": {
+      "bytes": 390,
+      "exitCode": 1,
+      "sha256": "60ff783bdf5f15eea499548a48bf2c87394efddab5a011c9b8dcb443ce87bdc9",
+      "status": "Not run: actual guard refusal"
+    },
+    "rootCheck": {
+      "bytes": 268,
+      "sha256": "e99d1c514394ddba77fa53a80bc65fe9b589cf4569a4e9e5915930c1feb10750",
+      "status": "Pass"
+    },
+    "uiTests": {
+      "bytes": 2559,
+      "expectCalls": 175,
+      "sha256": "40a515b8d4f2d892d1687b318345684ccaa65752cd06323d9bd4522357f5472b",
+      "status": "Pass",
+      "strictScopes": "ES/data-only production and test separate; actual web production and web test compiler",
+      "tests": 18
+    }
+  },
+  "additionalCurrentProjectionAtReview": {
+    "additionalIconOnlyPaths": 38,
+    "incomingDisjointPaths": 57,
+    "main": "a709f5b62ad2f9156fd092ec80b9412b761cd5f7",
+    "mainTree": "c5ca6c59cfe4be85ad8ae45f416ca6fa81ea4a60",
+    "measuredTopic": "ed5dbb59a0221c56b06140a9c0a41a364bc8021b",
+    "projectedTree": "1248bb4dc39e876bea303b7dc4981dbf53c5a3ba",
+    "scope": "Actual Git normal merge-tree projection after #166; all 38 newly accepted icon paths disjoint, no UI source/lock/tool or root checker change since the earlier measured #171 current projection; no new runtime attributed."
+  },
+  "criteria": [
+    {
+      "id": "native-keyboard",
+      "observation": "Actual Enter one action; Space keydown no action, keyup one; native type button pointer action, no form submission; verified both themes and tab order.",
+      "status": "Pass"
+    },
+    {
+      "id": "icon-name-and-slot",
+      "observation": "Required public name and slot actual compiler negatives; blank runtime SSR refusals; exact named button and inert aria-hidden decorative slot actual browser snapshot.",
+      "status": "Pass"
+    },
+    {
+      "id": "disabled-busy",
+      "observation": "Actual native disabled skipped Tab and refused pointer; disabled plus busy remains native disabled. Actual deferred SDK pending and separate host controlled busy have cues and zero repeated app actions; next action after each release works.",
+      "status": "Pass"
+    },
+    {
+      "id": "sdk-versioned-behavior",
+      "observation": "Exact installed @ui-sdk/core/react0.1.0-beta.26 official tar byte integrity and installed docs verified, actual web wrapper uses documented native/async/focus/ARIA behavior, local keyboard and polite status region. Agent provider/action unavailable in scoped wrapper, no physical speech claim.",
+      "status": "Pass"
+    }
+  ],
+  "dependencyReceipt": {
+    "bytes": 4816,
+    "sha256": "2a0936142ea351f790001cd6be3c7090a10798b14731675cefa6eeb18a4e347d"
+  },
+  "dependencySource": {
+    "revision": "f3b48fc7ee60d87f426920c4c929a276af0de044",
+    "tree": "60a43fb66991416a6c83065c48dfa7f4de55dd3b"
+  },
+  "exactBuildLogArchives": {
+    "button-fixture-build.log.gz": {
+      "compression": "gzip level9 mtime0; exact raw compiler log retained, no whitespace rewrite",
+      "packed": {
+        "bytes": 88,
+        "sha256": "45f6ba3bc32232a9d10eae963a806f9ac50e455e83c2b7392728cccb45ea3ff7"
+      },
+      "raw": {
+        "bytes": 68,
+        "sha256": "d7d807066d9abd39872d2596f4af7c4e9bfe990a8a7e676c3f591fec76537bcf"
+      }
+    },
+    "native-token-control-build.log.gz": {
+      "compression": "gzip level9 mtime0; exact raw compiler log retained, no whitespace rewrite",
+      "packed": {
+        "bytes": 83,
+        "sha256": "ef9464bffbcf8fec0125b381507325d90ccfffec7e5eb00895e46f5eb98f820e"
+      },
+      "raw": {
+        "bytes": 63,
+        "sha256": "f40f73740518344af85b05b2537644e1f274626fbbda9c14f31b36a22ca9aaf5"
+      }
+    }
+  },
+  "files": {
+    "README.md": {
+      "bytes": 6581,
+      "sha256": "7ec4929f3ba5a3facb6661c1f057627b2d2203b6015c150f729804ff673ba747"
+    },
+    "browser-missing-not-run.json": {
+      "bytes": 5541,
+      "sha256": "f485e857e70c40bd686943edcfa40ee823dc4831c1940790530c58171cc66852"
+    },
+    "browser-optimized-not-run.json": {
+      "bytes": 390,
+      "sha256": "60ff783bdf5f15eea499548a48bf2c87394efddab5a011c9b8dcb443ce87bdc9"
+    },
+    "button-browser-receipt.json": {
+      "bytes": 58877,
+      "sha256": "500bf1d804170be4cc17fcba6874a0bfe97bacef079da6941f66ac3aa1d76ed8"
+    },
+    "button-fixture-build.log.gz": {
+      "bytes": 88,
+      "sha256": "45f6ba3bc32232a9d10eae963a806f9ac50e455e83c2b7392728cccb45ea3ff7"
+    },
+    "button-fixture-metafile.json": {
+      "bytes": 39393,
+      "sha256": "fd42745d58cc7d7206db38e5cef914d97747239090c25ecc4b067aaf41a15d52"
+    },
+    "buttons-type-negative.log": {
+      "bytes": 2448,
+      "sha256": "c7c1dcc6c902275ebea9613de0ed62b8f67ee989f2e03bd237d6abd3863ab185"
+    },
+    "current-projection-bootstrap.log": {
+      "bytes": 1441,
+      "sha256": "55e851470883ff69373f283c205c50ed52c2f78361b8f405654d0184bfa46051"
+    },
+    "current-projection-frozen.log": {
+      "bytes": 85,
+      "sha256": "14e380634bd6e8434d6efb688c33f69468824952849012f85d078759cdd61bfe"
+    },
+    "current-projection-root-check.log": {
+      "bytes": 283,
+      "sha256": "b2c48e2319d93efa81db95d6310c588ce57a5480480478b0478d24b651a0b585"
+    },
+    "current-projection-ui.log": {
+      "bytes": 2561,
+      "sha256": "e2f82e51960136042f55c0c2ad9d32cf13d7bcb31a950f0926200d0167f6d64c"
+    },
+    "dark-focus.png": {
+      "bytes": 33295,
+      "sha256": "64f4d63a05a262e968135fa503c4ba81ec25a2a32e52d8646ec3affbc24f0109"
+    },
+    "dark-forced.png": {
+      "bytes": 37754,
+      "sha256": "09bb9106766a8bb1aa009a25d92886e31edb43ef2318709659b3cc0f64283eb4"
+    },
+    "dark-pending.png": {
+      "bytes": 34944,
+      "sha256": "04f3b34465cef59743226019370d30f3f101f529e3ae371bce56337234d3bd76"
+    },
+    "dependency-verification-v1.json": {
+      "bytes": 4816,
+      "sha256": "2a0936142ea351f790001cd6be3c7090a10798b14731675cefa6eeb18a4e347d"
+    },
+    "final-bootstrap.log": {
+      "bytes": 1442,
+      "sha256": "0421201291bd32d153e987fce8121d96858329294a84f2f3ac7d078b80f230fb"
+    },
+    "final-hooks.log": {
+      "bytes": 2666,
+      "sha256": "b1406091b280d0c33c847287bd65b1b80408ecc0c5af2107ce32e0bac692645f"
+    },
+    "final-root-check.log": {
+      "bytes": 268,
+      "sha256": "e99d1c514394ddba77fa53a80bc65fe9b589cf4569a4e9e5915930c1feb10750"
+    },
+    "final-ui-test.log": {
+      "bytes": 2559,
+      "sha256": "40a515b8d4f2d892d1687b318345684ccaa65752cd06323d9bd4522357f5472b"
+    },
+    "light-focus.png": {
+      "bytes": 34533,
+      "sha256": "71a8f490570b24bc0c38932c294981cd6b72fb08a23c76d1672218ffccc232f5"
+    },
+    "light-forced.png": {
+      "bytes": 37754,
+      "sha256": "14c981bc44bd6b1fe38eb570d34f1bf452196b2f0f4783156834185c5911de63"
+    },
+    "light-pending.png": {
+      "bytes": 36181,
+      "sha256": "6188a6dc45f86873bdc32a2b8a29b873fc3867980152ccfd4f1fa1c7d0fd69d4"
+    },
+    "native-token-control-build.log.gz": {
+      "bytes": 83,
+      "sha256": "ef9464bffbcf8fec0125b381507325d90ccfffec7e5eb00895e46f5eb98f820e"
+    },
+    "native-token-control-metafile.json": {
+      "bytes": 1163,
+      "sha256": "4aa79dfd748e260da95c7dfcb8274e515a34d2c57d064d46bf74966b6158e332"
+    },
+    "sdk-dependency-install.log": {
+      "bytes": 138,
+      "sha256": "c8c0236fba5a9be0860da298ac875c07cfff671e195b0bf8dd91bf7d7a86142c"
+    },
+    "sdk-frozen-replay.log": {
+      "bytes": 84,
+      "sha256": "4cbe57df5028ea591a3c0d94da60a0e58781b4ddaa0babdd60ea305ddf65b0f1"
+    }
+  },
+  "fixtureAdmission": {
+    "author": "NeerajCodz repository contribution; AI-assisted original fixture construction",
+    "inputs": {
+      "packages/ui/tests/buttons.test.tsx": {
+        "bytes": 2630,
+        "sha256": "219c342be857a04f4ea4be61d74ea2aef594fdfb04189c9d99550c7648bca98e"
+      },
+      "packages/ui/tests/buttons/expectations-v1.json": {
+        "bytes": 1087,
+        "sha256": "3c425694cc18a6931e5cb509b7f91ffbf623fd5829ceb162f848b1f9c1bb3ea4"
+      },
+      "packages/ui/tests/buttons/fixture.html": {
+        "bytes": 791,
+        "sha256": "37cd0a2edaff37bba35ae86260ce27808033fb6ddac6c23bb927560871e5d80b"
+      },
+      "packages/ui/tests/buttons/fixture.tsx": {
+        "bytes": 4346,
+        "sha256": "732f886cdcce93e14f099cf1ba6fd8fa9b106d4e84943c1eaae23235381e8810"
+      },
+      "packages/ui/tests/buttons/run-buttons-browser.py": {
+        "bytes": 20863,
+        "sha256": "8c1b656490fbf84fccebfd4f91d7a25597c03409f50e801c80f171365dd0adb5"
+      },
+      "packages/ui/tests/buttons/tsconfig.negative.json": {
+        "bytes": 80,
+        "sha256": "5e851d90ae59d494092852dbe72af17f2e21e508b6efb2a9b153afcd8308f15e"
+      },
+      "packages/ui/tests/buttons/types-negative.tsx": {
+        "bytes": 524,
+        "sha256": "e59f2e5e439b748bf38cf259be16f773a4245e5e8f0d2456b5e7a15ec24d9c55"
+      },
+      "packages/ui/tests/buttons/types-positive.tsx": {
+        "bytes": 472,
+        "sha256": "a6e50679bf1972a41363a6b8eff5a4ad44d096d712bd79d29da28d811453f755"
+      }
+    },
+    "origin": "Independently authored original synthetic host actions and simple original fixture-only plus path from ticket descriptions; no external asset, user document, or actual destructive command.",
+    "permission": "Owner-authorized scoped UI-005 browser, typed tests and original synthetic source/evidence; no distribution or broad license assertion.",
+    "retention": "Exact committed source and independent literal expectations, actual receipt/graphs/screenshots and scoped log pins. Re-admit changed source, purpose or target.",
+    "target": "pinned sandboxed local Chromium156.0.8078.159; Bun1.5.0 native type/compiler checks"
+  },
+  "independentIntegrationReview": {
+    "date": "2026-12-30",
+    "role": "Foundation",
+    "scope": "Exact measured source/22 pins, actual 6 screenshots, ordinary/forced browser controls, native keyboard/ARIA/pending/host busy and local graph, no physical speech/other target claim.",
+    "status": "Pass"
+  },
+  "issue": 214,
+  "latestProjectionAtReview": {
+    "actualChecks": {
+      "current-projection-bootstrap.log": {
+        "bytes": 1441,
+        "exitCode": 0,
+        "sha256": "55e851470883ff69373f283c205c50ed52c2f78361b8f405654d0184bfa46051"
+      },
+      "current-projection-frozen.log": {
+        "bytes": 85,
+        "exitCode": 0,
+        "sha256": "14e380634bd6e8434d6efb688c33f69468824952849012f85d078759cdd61bfe"
+      },
+      "current-projection-root-check.log": {
+        "bytes": 283,
+        "exitCode": 0,
+        "sha256": "b2c48e2319d93efa81db95d6310c588ce57a5480480478b0478d24b651a0b585"
+      },
+      "current-projection-ui.log": {
+        "bytes": 2561,
+        "exitCode": 0,
+        "sha256": "e2f82e51960136042f55c0c2ad9d32cf13d7bcb31a950f0926200d0167f6d64c"
+      }
+    },
+    "incomingDisjointPaths": 19,
+    "main": "90fff0adb5f009001be57eb6a08988ca27a73e1d",
+    "mainTree": "0ccec638f9fcea1dde622879a97702ca91490f37",
+    "measuredTopic": "ed5dbb59a0221c56b06140a9c0a41a364bc8021b",
+    "projectedTree": "e8deb9b7b088beb45c180202b49a459960f69417",
+    "scope": "Actual isolated normal-merge-tree projection fresh frozen install and local root/17 bootstrap/18 UI regression; original browser receipt remains historical measured source, not rerun."
+  },
+  "measuredSource": {
+    "lock": {
+      "bytes": 3326,
+      "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+    },
+    "revision": "ed5dbb59a0221c56b06140a9c0a41a364bc8021b",
+    "tree": "26a9f6da787bebc5bff92ffc08f83bfae9dec8ff"
+  },
+  "notRun": [
+    "actual screen-reader speech",
+    "desktop WebView",
+    "native device",
+    "editor command routing",
+    "agent provider/actions",
+    "registry publication",
+    "broader SDK component compatibility"
+  ],
+  "priorNegativeControls": [
+    {
+      "bytes": 355,
+      "id": "buttons-red.log",
+      "observed": "actual missing public solace-ui/buttons entry before code",
+      "sha256": "dcee2936c3d79578e6731b80384b6b0b90f04cf475b55c07d66a934cdf052bac"
+    },
+    {
+      "bytes": 1807,
+      "id": "buttons-green-initial.log",
+      "observed": "actual literal JSX backslash-n test input was not blank; corrected test to a real newline expression, then 5/5",
+      "sha256": "6f68dbc444f26599c058be45ef3e35bd4932eff0f726afe138f0083871f9367a"
+    },
+    {
+      "bytes": 895,
+      "id": "buttons-full-initial.log",
+      "observed": "actual ES-only test TS6142 when new .ts barrel referenced TSX; corrected web-only .tsx barrel, ES scope not widened",
+      "sha256": "e0ff4dee230c208f519476129b1f390bb0c2dcd76638e749ab7d12a3e9416c46"
+    },
+    {
+      "bytes": 134,
+      "id": "baseline-root-check.log",
+      "observed": "prior command lookup exit127 before pinned Bun was put on invocation-local PATH; corrected setup actual baseline 13/13",
+      "sha256": "453277674495ce277dd29c89363833e108f2061699f2c8b9bbee3615b5237ef7"
+    }
+  ],
+  "schema": "solace.ui005-button-qualification.v1",
+  "scope": "Named Solace-owned native web Button/IconButton, exact qualified beta SDK selected subset and original local browser fixture. No editor, agent, package publication, device or physical assistive-technology claim.",
+  "status": "Pass for actual scoped local browser, typed contracts and dependency check; independent final review recorded separately",
+  "ticket": "UI-005"
+}

@@ -1,0 +1,125 @@
+{
+  "acceptedPeerVersions": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "archiveRetention": "Official archive bytes verified in private local evidence; no third-party code, docs or archive vendored. Exact registry URLs, integrity and metadata/manifest pins retained.",
+  "currentLock": {
+    "bytes": 3326,
+    "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+  },
+  "dependencySource": {
+    "revision": "f3b48fc7ee60d87f426920c4c929a276af0de044",
+    "tree": "60a43fb66991416a6c83065c48dfa7f4de55dd3b"
+  },
+  "installCommands": [
+    "bun install --ignore-scripts --prefer-offline",
+    "bun install --frozen-lockfile --ignore-scripts --prefer-offline"
+  ],
+  "newRegistryRecords": [
+    "@ui-sdk/core",
+    "@ui-sdk/react"
+  ],
+  "packages": [
+    {
+      "archiveAuthorScriptNames": [
+        "build",
+        "test",
+        "typecheck"
+      ],
+      "dependencies": {},
+      "installLifecycleScripts": [],
+      "installScriptsIgnoredForInitialAndReplay": true,
+      "license": "Apache-2.0",
+      "manifestBytes": 11641,
+      "manifestSha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c",
+      "matchedRegularFiles": {
+        "freshFrozenReplayInstalled": 848,
+        "initialInstalled": 848
+      },
+      "metadataSha256": "1a3c69956ef920c7dbb842eea93f4c3097311f4b8c452eee7eb0ace86bc456d3",
+      "metadataURL": "https://registry.npmjs.org/%40ui-sdk%2Fcore/0.1.0-beta.26",
+      "name": "@ui-sdk/core",
+      "peerDependencies": {},
+      "peerDependenciesMeta": {},
+      "reviewedEntries": {},
+      "tarballBytes": 1598873,
+      "tarballIntegrity": "sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==",
+      "tarballSha256": "0ef20e2a8924a8a5d9cef29cc27cb31da8950f92f2472d8a595cf1e12e2f206a",
+      "tarballURL": "https://registry.npmjs.org/@ui-sdk/core/-/core-0.1.0-beta.26.tgz",
+      "version": "0.1.0-beta.26"
+    },
+    {
+      "archiveAuthorScriptNames": [
+        "build",
+        "test",
+        "typecheck"
+      ],
+      "dependencies": {},
+      "installLifecycleScripts": [],
+      "installScriptsIgnoredForInitialAndReplay": true,
+      "license": "Apache-2.0",
+      "manifestBytes": 8701,
+      "manifestSha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4",
+      "matchedRegularFiles": {
+        "freshFrozenReplayInstalled": 252,
+        "initialInstalled": 252
+      },
+      "metadataSha256": "1c493fde91367637687ea3542e340f39ab043baa73e7c709658d4da137b73efa",
+      "metadataURL": "https://registry.npmjs.org/%40ui-sdk%2Freact/0.1.0-beta.26",
+      "name": "@ui-sdk/react",
+      "peerDependencies": {
+        "@types/react": ">=19.2.10",
+        "@ui-sdk/core": "^0.1.0-beta.26",
+        "react": ">=19",
+        "react-dom": ">=19"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      },
+      "reviewedEntries": {
+        "dist/button.d.ts": {
+          "bytes": 1312,
+          "sha256": "b02bdceea9c328fc7c33c51930d3f42eae99c75893a841f7147f4da47dd18df7"
+        },
+        "dist/field.d.ts": {
+          "bytes": 2538,
+          "sha256": "d410b1a4a5f070a4351ff0e83502a9b209554fa3e8048ae3cb496477862761c0"
+        },
+        "dist/input.d.ts": {
+          "bytes": 1379,
+          "sha256": "8e16059854cef6d5b6e1fe4eca3681bb33559d02f5eed5a3eb03183571f31591"
+        },
+        "docs/components/button.md": {
+          "bytes": 15918,
+          "sha256": "f4f76edd68d677689b2cd42237709b72dfc32315462fbe78f10981e234f775bd"
+        },
+        "docs/components/field.md": {
+          "bytes": 19992,
+          "sha256": "eb9ddd8e4b7cec9f54fcb9b990eb0d5a6b7d332aaef49f40c2de214363699b67"
+        },
+        "docs/components/input.md": {
+          "bytes": 11403,
+          "sha256": "3214c7cfad0234a58844805f3b61162670d68f04ae1f3832bac59432f1da7e16"
+        }
+      },
+      "tarballBytes": 887243,
+      "tarballIntegrity": "sha512-Msmdanp+He6IDc8A45BkzHRaLkXZ9yi3v4PTxl6/+0WJYcLjhPiTUlFEcYUmUFK0ixP6/TBp07ImihhbWYwuTg==",
+      "tarballSha256": "853b024a1dea8dd32153d68644888826d0c4466a22bd779c6246bc4256f2c457",
+      "tarballURL": "https://registry.npmjs.org/@ui-sdk/react/-/react-0.1.0-beta.26.tgz",
+      "version": "0.1.0-beta.26"
+    }
+  ],
+  "previousLock": {
+    "bytes": 2728,
+    "sha256": "5829aa1bd3599f12338aa7f7a71fbb013d55442993e9793a59caf2a9cbe50317"
+  },
+  "scope": "Actual official version metadata and archive integrity; exact regular-file installed and independent frozen replay byte comparison under ignored lifecycle scripts; no general beta support or package publication",
+  "unchangedOtherWorkspaceRecords": true,
+  "unchangedPriorRegistryRecords": 13,
+  "unchangedTrustedDependencies": true
+}

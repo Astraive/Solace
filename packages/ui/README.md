@@ -177,3 +177,10 @@ are test-host dependencies only; the platform-neutral `./tokens` export
 and standalone CSS are unchanged. The UI-004 local test does not establish
 desktop WebView, native, published package, Vercel UI SDK or actual editor
 support. See the [exact synthetic SSR/hydration qualification](tests/theme-provider/evidence/README.md).
+
+### Web-only button actions
+
+`solace-ui/buttons` exposes the named native Button and IconButton wrappers.
+Opt into `solace-ui/buttons.css` with the existing theme scope. See the
+[button contract, supported local evidence, and exact beta dependency scope](tests/buttons/evidence/README.md).
+The token subpath remains independent of these web controls.

@@ -1,0 +1,25 @@
+$ sh .githooks/run-python scripts/test-git-hooks.py -v
+test_ambiguous_local_values_are_never_uninstalled (__main__.HookTests.test_ambiguous_local_values_are_never_uninstalled) ... ok
+test_amend_uses_retained_actual_author_and_allows_human_reset (__main__.HookTests.test_amend_uses_retained_actual_author_and_allows_human_reset) ... ok
+test_author_environment_is_used_and_not_mutated (__main__.HookTests.test_author_environment_is_used_and_not_mutated) ... ok
+test_commit_subject_rejects_malformed_scope_or_ticket (__main__.HookTests.test_commit_subject_rejects_malformed_scope_or_ticket) ... ok
+test_default_hook_files_are_not_shadowed (__main__.HookTests.test_default_hook_files_are_not_shadowed) ... ok
+test_existing_local_and_global_configuration_is_preserved (__main__.HookTests.test_existing_local_and_global_configuration_is_preserved) ... ok
+test_explicit_author_checks_known_names_and_agent_email_not_config (__main__.HookTests.test_explicit_author_checks_known_names_and_agent_email_not_config) ... ok
+test_human_primary_accepts_ai_and_human_coauthors (__main__.HookTests.test_human_primary_accepts_ai_and_human_coauthors) ... ok
+test_json_is_read_from_index_not_the_worktree (__main__.HookTests.test_json_is_read_from_index_not_the_worktree) ... ok
+test_known_ai_primary_from_config_is_rejected (__main__.HookTests.test_known_ai_primary_from_config_is_rejected) ... ok
+test_local_artifacts_fail_if_force_staged (__main__.HookTests.test_local_artifacts_fail_if_force_staged) ... ok
+test_malformed_coauthor_is_rejected_without_rewriting_message (__main__.HookTests.test_malformed_coauthor_is_rejected_without_rewriting_message) ... ok
+test_opt_in_install_is_idempotent_and_uninstalls_only_its_setting (__main__.HookTests.test_opt_in_install_is_idempotent_and_uninstalls_only_its_setting) ... ok
+test_relative_link_cannot_escape_repository (__main__.HookTests.test_relative_link_cannot_escape_repository) ... ok
+test_relative_markdown_link_requires_exact_indexed_target (__main__.HookTests.test_relative_markdown_link_requires_exact_indexed_target) ... ok
+test_selected_commit_keeps_unrelated_staged_paths_and_survives_push (__main__.HookTests.test_selected_commit_keeps_unrelated_staged_paths_and_survives_push) ... ok
+test_staged_whitespace_is_rejected (__main__.HookTests.test_staged_whitespace_is_rejected) ... ok
+test_title_cli_checks_multiline_and_reserved_suffix (__main__.HookTests.test_title_cli_checks_multiline_and_reserved_suffix) ... ok
+test_unclosed_markdown_fence_is_rejected (__main__.HookTests.test_unclosed_markdown_fence_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.702s
+
+OK

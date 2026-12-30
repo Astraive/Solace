@@ -1,0 +1,1810 @@
+{
+  "actualStatus": "Pass",
+  "browser": {
+    "bytes": 229550936,
+    "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+  },
+  "browserExecuted": true,
+  "browserVersion": "156.0.8078.159",
+  "bun": {
+    "bytes": 159201928,
+    "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+  },
+  "installed": {
+    "@types/react": {
+      "manifest": {
+        "bytes": 6108,
+        "sha256": "9aeee42f96066513780793a7a736e13fc8db731d6f04fed2f73b0d30bb6a8de9"
+      },
+      "version": "19.3.4"
+    },
+    "@types/react-dom": {
+      "manifest": {
+        "bytes": 3383,
+        "sha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+      },
+      "version": "19.3.0"
+    },
+    "@ui-sdk/core": {
+      "manifest": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "@ui-sdk/react": {
+      "dist/button.d.ts": {
+        "bytes": 1312,
+        "sha256": "b02bdceea9c328fc7c33c51930d3f42eae99c75893a841f7147f4da47dd18df7"
+      },
+      "docs/components/button.md": {
+        "bytes": 15918,
+        "sha256": "f4f76edd68d677689b2cd42237709b72dfc32315462fbe78f10981e234f775bd"
+      },
+      "manifest": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "react": {
+      "manifest": {
+        "bytes": 1242,
+        "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+      },
+      "version": "19.3.1"
+    },
+    "react-dom": {
+      "manifest": {
+        "bytes": 3054,
+        "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+      },
+      "version": "19.3.1"
+    }
+  },
+  "observations": {
+    "forced": {
+      "allRequestsLocal": true,
+      "consoleCount": 0,
+      "consoleTypes": [],
+      "pageErrorCount": 0,
+      "requestPaths": [
+        "/",
+        "/theme.css",
+        "/buttons.css",
+        "/fixture.js"
+      ],
+      "themes": {
+        "dark": {
+          "focus": {
+            "ariaBusy": null,
+            "ariaDisabled": null,
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "cue": null,
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": false,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "outline": "solid",
+            "outlineColor": "rgba(5, 0, 73, 0.8)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": false,
+            "roleSnapshot": null,
+            "systemHighlight": "rgba(5, 0, 73, 0.8)",
+            "tag": "BUTTON",
+            "text": "Rename draft",
+            "type": "button"
+          },
+          "hostBusy": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(96, 0, 0)",
+            "cue": "Refreshing",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": true,
+            "focus": false,
+            "forcedColorAdjust": "auto",
+            "outline": "none",
+            "outlineColor": "rgb(96, 0, 0)",
+            "outlineOffset": "0px",
+            "outlineWidth": "3px",
+            "pending": false,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Refresh\nRefreshing",
+            "type": "button"
+          },
+          "namedIcon": "- button \"Insert block\""
+        },
+        "light": {
+          "focus": {
+            "ariaBusy": null,
+            "ariaDisabled": null,
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "cue": null,
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": false,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "outline": "solid",
+            "outlineColor": "rgba(5, 0, 73, 0.8)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": false,
+            "roleSnapshot": null,
+            "systemHighlight": "rgba(5, 0, 73, 0.8)",
+            "tag": "BUTTON",
+            "text": "Rename draft",
+            "type": "button"
+          },
+          "hostBusy": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(255, 255, 255)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(96, 0, 0)",
+            "cue": "Refreshing",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": true,
+            "focus": false,
+            "forcedColorAdjust": "auto",
+            "outline": "none",
+            "outlineColor": "rgb(96, 0, 0)",
+            "outlineOffset": "0px",
+            "outlineWidth": "3px",
+            "pending": false,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Refresh\nRefreshing",
+            "type": "button"
+          },
+          "namedIcon": "- button \"Insert block\""
+        }
+      }
+    },
+    "normal": {
+      "allRequestsLocal": true,
+      "consoleCount": 0,
+      "consoleTypes": [],
+      "pageErrorCount": 0,
+      "requestPaths": [
+        "/",
+        "/theme.css",
+        "/buttons.css",
+        "/fixture.js"
+      ],
+      "themes": {
+        "dark": {
+          "finalLedger": {
+            "calls": {
+              "disabled-busy": 0,
+              "insert": 2,
+              "refresh": 1,
+              "rename": 3,
+              "save": 2,
+              "trash": 1,
+              "unavailable": 0
+            },
+            "order": [
+              "rename",
+              "rename",
+              "rename",
+              "insert",
+              "insert",
+              "save",
+              "save",
+              "refresh",
+              "trash"
+            ],
+            "submits": 0
+          },
+          "focusRows": [
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "control": "rename",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineContrast": 17.320238625461315,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Rename draft",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "control": "insert",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineContrast": 17.320238625461315,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(17, 17, 17)",
+              "control": "save",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineContrast": 17.320238625461315,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Save draft",
+              "type": "button"
+            },
+            {
+              "ariaBusy": "true",
+              "ariaDisabled": "true",
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(199, 199, 199)",
+              "control": "refresh",
+              "cue": "Refreshing",
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": true,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineContrast": 17.320238625461315,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Refresh\nRefreshing",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "control": "trash",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineContrast": 17.320238625461315,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "!\nMove draft to Trash",
+              "type": "button"
+            }
+          ],
+          "hostBusy": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(29, 29, 29)",
+            "canvas": "rgb(17, 17, 17)",
+            "color": "rgb(199, 199, 199)",
+            "cue": "Refreshing",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": true,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "outline": "solid",
+            "outlineColor": "rgb(245, 245, 245)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": false,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Refresh\nRefreshing",
+            "type": "button"
+          },
+          "initial": {
+            "disabled-busy": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(199, 199, 199)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": true,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(199, 199, 199)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Unavailable save\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Unavailable save",
+              "textContrast": 9.97206369872203,
+              "type": "button"
+            },
+            "insert": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Insert block\"",
+              "tag": "BUTTON",
+              "text": "",
+              "textContrast": 15.462400870549049,
+              "type": "button"
+            },
+            "refresh": {
+              "ariaBusy": "true",
+              "ariaDisabled": "true",
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(199, 199, 199)",
+              "cue": "Refreshing",
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": true,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(199, 199, 199)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Refresh\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Refresh\nRefreshing",
+              "textContrast": 9.97206369872203,
+              "type": "button"
+            },
+            "rename": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Rename draft\"",
+              "tag": "BUTTON",
+              "text": "Rename draft",
+              "textContrast": 15.462400870549049,
+              "type": "button"
+            },
+            "save": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(17, 17, 17)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(17, 17, 17)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Save draft\"",
+              "tag": "BUTTON",
+              "text": "Save draft",
+              "textContrast": 17.320238625461315,
+              "type": "button"
+            },
+            "trash": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(245, 245, 245)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(245, 245, 245)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Move draft to Trash\"",
+              "tag": "BUTTON",
+              "text": "!\nMove draft to Trash",
+              "textContrast": 15.462400870549049,
+              "type": "button"
+            },
+            "unavailable": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(29, 29, 29)",
+              "canvas": "rgb(17, 17, 17)",
+              "color": "rgb(199, 199, 199)",
+              "cue": null,
+              "describedBy": "dark-disabled-description",
+              "disabled": true,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(199, 199, 199)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Unavailable\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Unavailable",
+              "textContrast": 9.97206369872203,
+              "type": "button"
+            }
+          },
+          "nativeEvents": [
+            {
+              "control": "before",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "trash",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "trash",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "after",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "before",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "rename",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "insert",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "insert",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": " ",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": "Enter",
+              "theme": "dark",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "trash",
+              "key": null,
+              "theme": "dark",
+              "trusted": true,
+              "type": "click"
+            }
+          ],
+          "pending": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(29, 29, 29)",
+            "canvas": "rgb(17, 17, 17)",
+            "color": "rgb(199, 199, 199)",
+            "cue": "Saving draft",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": false,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "liveRegionText": [
+              {
+                "live": "polite",
+                "role": "status",
+                "text": "Saving draft"
+              }
+            ],
+            "outline": "solid",
+            "outlineColor": "rgb(245, 245, 245)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": true,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Save draft\nSaving draft",
+            "type": "button"
+          },
+          "rename": {
+            "calls": 3,
+            "focus": "rename"
+          },
+          "tabOrder": [
+            "before",
+            "rename",
+            "insert",
+            "save",
+            "refresh",
+            "trash",
+            "after"
+          ]
+        },
+        "light": {
+          "finalLedger": {
+            "calls": {
+              "disabled-busy": 0,
+              "insert": 2,
+              "refresh": 1,
+              "rename": 3,
+              "save": 2,
+              "trash": 1,
+              "unavailable": 0
+            },
+            "order": [
+              "rename",
+              "rename",
+              "rename",
+              "insert",
+              "insert",
+              "save",
+              "save",
+              "refresh",
+              "trash"
+            ],
+            "submits": 0
+          },
+          "focusRows": [
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "control": "rename",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineContrast": 17.9278402530276,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Rename draft",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "control": "insert",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineContrast": 17.9278402530276,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(23, 23, 23)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(255, 255, 255)",
+              "control": "save",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineContrast": 17.9278402530276,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Save draft",
+              "type": "button"
+            },
+            {
+              "ariaBusy": "true",
+              "ariaDisabled": "true",
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(82, 82, 82)",
+              "control": "refresh",
+              "cue": "Refreshing",
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": true,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineContrast": 17.9278402530276,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "Refresh\nRefreshing",
+              "type": "button"
+            },
+            {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "control": "trash",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": true,
+              "forcedColorAdjust": "auto",
+              "outline": "solid",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineContrast": 17.9278402530276,
+              "outlineOffset": "3px",
+              "outlineWidth": "2px",
+              "pending": false,
+              "roleSnapshot": null,
+              "tag": "BUTTON",
+              "text": "!\nMove draft to Trash",
+              "type": "button"
+            }
+          ],
+          "hostBusy": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(245, 245, 245)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(82, 82, 82)",
+            "cue": "Refreshing",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": true,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "outline": "solid",
+            "outlineColor": "rgb(23, 23, 23)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": false,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Refresh\nRefreshing",
+            "type": "button"
+          },
+          "initial": {
+            "disabled-busy": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(82, 82, 82)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": true,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(82, 82, 82)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Unavailable save\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Unavailable save",
+              "textContrast": 7.16718116046155,
+              "type": "button"
+            },
+            "insert": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Insert block\"",
+              "tag": "BUTTON",
+              "text": "",
+              "textContrast": 16.44407502596064,
+              "type": "button"
+            },
+            "refresh": {
+              "ariaBusy": "true",
+              "ariaDisabled": "true",
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(82, 82, 82)",
+              "cue": "Refreshing",
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": true,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(82, 82, 82)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Refresh\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Refresh\nRefreshing",
+              "textContrast": 7.16718116046155,
+              "type": "button"
+            },
+            "rename": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Rename draft\"",
+              "tag": "BUTTON",
+              "text": "Rename draft",
+              "textContrast": 16.44407502596064,
+              "type": "button"
+            },
+            "save": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(23, 23, 23)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(255, 255, 255)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(255, 255, 255)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Save draft\"",
+              "tag": "BUTTON",
+              "text": "Save draft",
+              "textContrast": 17.9278402530276,
+              "type": "button"
+            },
+            "trash": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(23, 23, 23)",
+              "cue": null,
+              "describedBy": null,
+              "disabled": false,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(23, 23, 23)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Move draft to Trash\"",
+              "tag": "BUTTON",
+              "text": "!\nMove draft to Trash",
+              "textContrast": 16.44407502596064,
+              "type": "button"
+            },
+            "unavailable": {
+              "ariaBusy": null,
+              "ariaDisabled": null,
+              "bg": "rgb(245, 245, 245)",
+              "canvas": "rgb(255, 255, 255)",
+              "color": "rgb(82, 82, 82)",
+              "cue": null,
+              "describedBy": "light-disabled-description",
+              "disabled": true,
+              "externalBusy": false,
+              "focus": false,
+              "forcedColorAdjust": "auto",
+              "outline": "none",
+              "outlineColor": "rgb(82, 82, 82)",
+              "outlineOffset": "0px",
+              "outlineWidth": "3px",
+              "pending": false,
+              "roleSnapshot": "- button \"Unavailable\" [disabled]",
+              "tag": "BUTTON",
+              "text": "Unavailable",
+              "textContrast": 7.16718116046155,
+              "type": "button"
+            }
+          },
+          "nativeEvents": [
+            {
+              "control": "before",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "trash",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "trash",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "after",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "before",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": "Tab",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "rename",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "rename",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "rename",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "insert",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "insert",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "insert",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "insert",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "save",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": " ",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keydown"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": "Enter",
+              "theme": "light",
+              "trusted": true,
+              "type": "keyup"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "refresh",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            },
+            {
+              "control": "trash",
+              "key": null,
+              "theme": "light",
+              "trusted": true,
+              "type": "click"
+            }
+          ],
+          "pending": {
+            "ariaBusy": "true",
+            "ariaDisabled": "true",
+            "bg": "rgb(245, 245, 245)",
+            "canvas": "rgb(255, 255, 255)",
+            "color": "rgb(82, 82, 82)",
+            "cue": "Saving draft",
+            "describedBy": null,
+            "disabled": false,
+            "externalBusy": false,
+            "focus": true,
+            "forcedColorAdjust": "auto",
+            "liveRegionText": [
+              {
+                "live": "polite",
+                "role": "status",
+                "text": "Saving draft"
+              }
+            ],
+            "outline": "solid",
+            "outlineColor": "rgb(23, 23, 23)",
+            "outlineOffset": "3px",
+            "outlineWidth": "2px",
+            "pending": true,
+            "roleSnapshot": null,
+            "tag": "BUTTON",
+            "text": "Save draft\nSaving draft",
+            "type": "button"
+          },
+          "rename": {
+            "calls": 3,
+            "focus": "rename"
+          },
+          "tabOrder": [
+            "before",
+            "rename",
+            "insert",
+            "save",
+            "refresh",
+            "trash",
+            "after"
+          ]
+        }
+      }
+    }
+  },
+  "playwright": "1.62.0",
+  "sandboxActualArgsVerified": true,
+  "schema": "solace.ui005-buttons-browser.v1",
+  "scope": "Original synthetic web Button/IconButton fixture; no actual assistive technology, desktop, editor or agent action",
+  "screenshots": {
+    "dark-focus.png": {
+      "bytes": 33295,
+      "sha256": "64f4d63a05a262e968135fa503c4ba81ec25a2a32e52d8646ec3affbc24f0109"
+    },
+    "dark-forced.png": {
+      "bytes": 37754,
+      "sha256": "09bb9106766a8bb1aa009a25d92886e31edb43ef2318709659b3cc0f64283eb4"
+    },
+    "dark-pending.png": {
+      "bytes": 34944,
+      "sha256": "04f3b34465cef59743226019370d30f3f101f529e3ae371bce56337234d3bd76"
+    },
+    "light-focus.png": {
+      "bytes": 34533,
+      "sha256": "71a8f490570b24bc0c38932c294981cd6b72fb08a23c76d1672218ffccc232f5"
+    },
+    "light-forced.png": {
+      "bytes": 37754,
+      "sha256": "14c981bc44bd6b1fe38eb570d34f1bf452196b2f0f4783156834185c5911de63"
+    },
+    "light-pending.png": {
+      "bytes": 36181,
+      "sha256": "6188a6dc45f86873bdc32a2b8a29b873fc3867980152ccfd4f1fa1c7d0fd69d4"
+    }
+  },
+  "source": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 985,
+        "sha256": "1b505a0e9d61da42dfd9f882e423556206f0a17b7d29cfa525d0b353c2630aca"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/IconButton.tsx": {
+        "bytes": 390,
+        "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/buttons.test.tsx": {
+        "bytes": 2630,
+        "sha256": "219c342be857a04f4ea4be61d74ea2aef594fdfb04189c9d99550c7648bca98e"
+      },
+      "packages/ui/tests/buttons/expectations-v1.json": {
+        "bytes": 1087,
+        "sha256": "3c425694cc18a6931e5cb509b7f91ffbf623fd5829ceb162f848b1f9c1bb3ea4"
+      },
+      "packages/ui/tests/buttons/fixture.html": {
+        "bytes": 791,
+        "sha256": "37cd0a2edaff37bba35ae86260ce27808033fb6ddac6c23bb927560871e5d80b"
+      },
+      "packages/ui/tests/buttons/fixture.tsx": {
+        "bytes": 4346,
+        "sha256": "732f886cdcce93e14f099cf1ba6fd8fa9b106d4e84943c1eaae23235381e8810"
+      },
+      "packages/ui/tests/buttons/run-buttons-browser.py": {
+        "bytes": 20863,
+        "sha256": "8c1b656490fbf84fccebfd4f91d7a25597c03409f50e801c80f171365dd0adb5"
+      },
+      "packages/ui/tests/buttons/tsconfig.negative.json": {
+        "bytes": 80,
+        "sha256": "5e851d90ae59d494092852dbe72af17f2e21e508b6efb2a9b153afcd8308f15e"
+      },
+      "packages/ui/tests/buttons/types-negative.tsx": {
+        "bytes": 524,
+        "sha256": "e59f2e5e439b748bf38cf259be16f773a4245e5e8f0d2456b5e7a15ec24d9c55"
+      },
+      "packages/ui/tests/buttons/types-positive.tsx": {
+        "bytes": 472,
+        "sha256": "a6e50679bf1972a41363a6b8eff5a4ad44d096d712bd79d29da28d811453f755"
+      },
+      "packages/ui/tests/standalone-consumer.ts": {
+        "bytes": 383,
+        "sha256": "b31f36036f2c5476d2cfa9e93c5ae6198eebe10a59091ec7b09bed3447b2eb89"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 393,
+        "sha256": "9a8647fe89f50e6cafc2e95e17f733ee7048b80f34e26ab9d7e70f537a560ed3"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 275,
+        "sha256": "ca33554d7d13b5825efdf63ba8f51e32c29691929c11520df8f145620d9aca9f"
+      }
+    },
+    "revision": "ed5dbb59a0221c56b06140a9c0a41a364bc8021b",
+    "tree": "26a9f6da787bebc5bff92ffc08f83bfae9dec8ff"
+  },
+  "steps": [
+    {
+      "artifact": {
+        "bytes": 256017,
+        "sha256": "a4277500a88aa48a1a39a6e40d3da792ab2bf992ec216a49dba59b406fb0bf82"
+      },
+      "exitCode": 0,
+      "id": "build-button-fixture",
+      "inputPaths": [
+        "tests/buttons/fixture.tsx",
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+        "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js",
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js",
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js",
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js",
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js",
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+        "src/ThemeProvider.tsx",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/trusted.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/platform/style.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/events.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/forms/form.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/dev-stub.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/details.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/platform/announce.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/action.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/button-keys.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/platform/button.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/item-key.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/keep.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/controller.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/derive.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/after-bind.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/button-type.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/store.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/part.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/watchers.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/primitive.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/change.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/modality.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/foundation/kernel/input-source.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/components/button/button.js",
+        "../../node_modules/.bun/@ui-sdk+core@0.1.0-beta.26/node_modules/@ui-sdk/core/dist/renderer.js",
+        "../../node_modules/.bun/@ui-sdk+react@0.1.0-beta.26+a416edbcf1d94447/node_modules/@ui-sdk/react/dist/render-element.js",
+        "../../node_modules/.bun/@ui-sdk+react@0.1.0-beta.26+a416edbcf1d94447/node_modules/@ui-sdk/react/dist/use-primitive.js",
+        "../../node_modules/.bun/@ui-sdk+react@0.1.0-beta.26+a416edbcf1d94447/node_modules/@ui-sdk/react/dist/button.js",
+        "src/Button.tsx",
+        "src/IconButton.tsx",
+        "src/buttons.tsx"
+      ],
+      "log": {
+        "bytes": 68,
+        "sha256": "d7d807066d9abd39872d2596f4af7c4e9bfe990a8a7e676c3f591fec76537bcf"
+      },
+      "metafile": {
+        "bytes": 39393,
+        "sha256": "fd42745d58cc7d7206db38e5cef914d97747239090c25ecc4b067aaf41a15d52"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 966,
+        "sha256": "c269e581b3a55733eaf4f37571098420354c7956e728eebac5db5173f2f439f2"
+      },
+      "exitCode": 0,
+      "id": "build-native-token-control",
+      "inputPaths": [
+        "tests/standalone-consumer.ts",
+        "src/token-data.ts",
+        "src/tokens.ts"
+      ],
+      "log": {
+        "bytes": 63,
+        "sha256": "f40f73740518344af85b05b2537644e1f274626fbbda9c14f31b36a22ca9aaf5"
+      },
+      "metafile": {
+        "bytes": 1163,
+        "sha256": "4aa79dfd748e260da95c7dfcb8274e515a34d2c57d064d46bf74966b6158e332"
+      }
+    }
+  ],
+  "viewport": {
+    "height": 760,
+    "width": 1000
+  }
+}

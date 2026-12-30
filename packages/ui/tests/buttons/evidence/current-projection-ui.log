@@ -1,0 +1,40 @@
+$ bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx
+$ bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json
+✓ No type errors in 96 files [87.04ms]
+✓ No type errors in 329 files [537.49ms]
+✓ No type errors in 259 files [115.05ms]
+✓ No type errors in 497 files [510.17ms]
+bun test v1.5.0 (9749a871a)
+
+tests/theme-scope.test.tsx:
+(pass) explicit opposite SSR scopes apply only their own theme [6.26ms]
+(pass) system uses deterministic SSR fallback or the supplied hydration snapshot [0.39ms]
+(pass) nested theme boundary does not recolor authored content [0.90ms]
+
+tests/native-token-entry.test.ts:
+(pass) the existing token entry shares one platform-neutral data registry [0.82ms]
+(pass) a native consumer payload missing one role cannot silently resolve another state [0.11ms]
+
+tests/consumer-import.test.ts:
+(pass) standalone subpath imports only platform-neutral tokens [10.58ms]
+(pass) a standalone token bundle has one JS entry and no stylesheet or component dependency [9.28ms]
+
+tests/tokens.test.ts:
+(pass) UI-001 semantic grayscale registry > exact two variants, thirteen ordered roles, immutable serializable data [0.31ms]
+(pass) UI-001 semantic grayscale registry > normalizes exact opaque uppercase hex without altering source or role order [0.24ms]
+(pass) UI-001 semantic grayscale registry > refuses one chromatic UI role exactly, without treating authored content as UI [0.20ms]
+(pass) UI-001 semantic grayscale registry > rejects missing, extra and malformed semantic roles explicitly [0.83ms]
+(pass) UI-001 semantic grayscale registry > CSS declares exactly the same variables under only two theme attributes [1.68ms]
+(pass) UI-001 semantic grayscale registry > all 37 accepted contrast input pairs meet their unrounded thresholds per variant [2.41ms]
+
+tests/buttons.test.tsx:
+(pass) text actions retain a native button and meaningful visible label [6.17ms]
+(pass) a named icon action hides its decorative host slot [2.34ms]
+(pass) blank actual labels, names, pending text and absent slots refuse instead of mounting an unnamed action [1.08ms]
+(pass) external busy has an explicit cue and native disabled wins over focusable busy [1.49ms]
+(pass) destructive action has explicit cue as well as its meaningful name [0.80ms]
+
+ 18 pass
+ 0 fail
+ 175 expect() calls
+Ran 18 tests across 5 files. [121.00ms]
