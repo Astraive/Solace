@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "formatting",
+  "entries": [
+    {
+      "concept": "bold",
+      "label": "Bold"
+    },
+    {
+      "concept": "italic",
+      "label": "Italic"
+    },
+    {
+      "concept": "underline",
+      "label": "Underline"
+    },
+    {
+      "concept": "strikethrough",
+      "label": "Strikethrough"
+    },
+    {
+      "concept": "inline-code",
+      "label": "Inline code"
+    },
+    {
+      "concept": "link",
+      "label": "Link"
+    }
+  ],
+  "pairs": [
+    [
+      "italic",
+      "underline"
+    ],
+    [
+      "strikethrough",
+      "underline"
+    ],
+    [
+      "inline-code",
+      "link"
+    ]
+  ],
+  "negative": null
+}
