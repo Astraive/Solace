@@ -105,15 +105,14 @@ def exact_bun(bun: Path, approved: dict) -> dict:
 def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, Path, bytes, dict, dict]:
     staged = out / "package-staging"
     P.stage_package(staged, files)
-    tar = out / "candidate.tgz"
-    record, _ = immutable_command([str(bun), "pm", "pack", "--ignore-scripts", "--destination", str(out),
-        "--filename", "candidate.tgz"], staged, local_environment(out / "pack-environment", bun), out / "pack.log")
+    tar = out / (P.PACKAGE_NAME + "-0.0.0.tgz")
+    record, _ = immutable_command([str(bun), "pm", "pack", "--ignore-scripts", "--destination", str(out)], staged, local_environment(out / "pack-environment", bun), out / "pack.log")
     require(record["exitCode"] == 0, "pack-failed")
     packed = P.verify_tarball(tar, files)
     P.verify_tree(staged, files)
     packed_pin = pin(P.read_exact(tar, P.MAX_PACKAGE_BYTES))
     consumer_json = (json.dumps({"name": "solace-wasm-local-consumer", "version": "0.0.0",
-        "private": True, "type": "module", "dependencies": {P.PACKAGE_NAME: "file:../candidate.tgz"}}, indent=2) + "\n").encode()
+        "private": True, "type": "module", "dependencies": {P.PACKAGE_NAME: "file:../" + tar.name}}, indent=2) + "\n").encode()
     seed, frozen = out / "consumer-seed", out / "consumer-frozen"
     installs = {}
     expected_lock = None
@@ -130,7 +129,7 @@ def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, P
         require(result["exitCode"] == 0, mode + "-install-failed")
         lock = P.read_exact(root / "bun.lock", 131072)
         require((root / "package.json").read_bytes() == consumer_json, "consumer-manifest-changed")
-        require(b"file:../candidate.tgz" in lock and P.PACKAGE_NAME.encode() in lock and b"workspace:" not in lock and
+        require(("file:../" + tar.name).encode() in lock and P.PACKAGE_NAME.encode() in lock and b"workspace:" not in lock and
                 b"https://" not in lock and b"http://" not in lock, "consumer-lock-scope")
         if expected_lock is None:
             expected_lock = lock
@@ -149,8 +148,7 @@ def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, P
             "package-install-identity")
     installs["frozenLockUnchanged"] = True
     return {"name": P.PACKAGE_NAME, "version": "0.0.0", "private": True, "tarball": packed_pin,
-        "members": packed, "packCommand": ["bun", "pm", "pack", "--ignore-scripts", "--destination", "<local-output>",
-            "--filename", "candidate.tgz"], **record}, positive, expected_lock, installs, pin(consumer_json)
+        "members": packed, "packCommand": ["bun", "pm", "pack", "--ignore-scripts", "--destination", "<local-output>"], "tarballFile": tar.name, **record}, positive, expected_lock, installs, pin(consumer_json)
 
 
 def resolve_and_typecheck(out: Path, installed: Path, bun: Path):
@@ -367,7 +365,7 @@ def main():
         P.verify_tree(installed, expected)
         for root, files in negatives.values():
             P.verify_tree(root, files)
-        require(pin(P.read_exact(out / "candidate.tgz", P.MAX_PACKAGE_BYTES)) == pack["tarball"] and
+        require(pin(P.read_exact(out / pack["tarballFile"], P.MAX_PACKAGE_BYTES)) == pack["tarball"] and
                 P.read_exact(installed.parent.parent / "bun.lock", 131072) == lock, "post-consumer-identity")
         require(P.admitted_sources(producer_root, ROOT) == (source, later) and
                 P.verified_artifact(artifact_build, source)[1] == identity and
