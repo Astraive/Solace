@@ -1,0 +1,763 @@
+{
+  "acceptedBase": {
+    "issue": 171,
+    "revision": "90fff0adb5f009001be57eb6a08988ca27a73e1d",
+    "tree": "0ccec638f9fcea1dde622879a97702ca91490f37"
+  },
+  "actualBrowser": {
+    "baselines": [
+      {
+        "bytes": 248,
+        "chunks": 1,
+        "revision": "0",
+        "sha256": "d6938dfe2e2b14d52f243443bc00a6a18ca70c06a1a489efc4e781ea6f0b3e74"
+      },
+      {
+        "bytes": 301,
+        "chunks": 1,
+        "revision": "1",
+        "sha256": "96ab46c0b75c1046dc10db79d50e8c2f33687b8190146a22558250148ab0cce0"
+      }
+    ],
+    "calls": {
+      "detached": 1,
+      "factoryOpens": 1,
+      "hostNotifications": 1,
+      "invokes": 1,
+      "liveAfterClose": 0,
+      "presentations": 0,
+      "proposals": 1,
+      "releases": 1,
+      "sdkNotificationCount": 0
+    },
+    "consoleCount": 0,
+    "exports": {
+      "actual-compact.scp1": {
+        "bytes": 234,
+        "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+      },
+      "actual-edited.solace.json": {
+        "bytes": 920,
+        "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+      },
+      "after-stale.solace.json": {
+        "bytes": 920,
+        "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+      }
+    },
+    "negativeRegistrationCount": 5,
+    "pageErrors": 0,
+    "rawObservation": {
+      "bytes": 9179,
+      "sha256": "50830807acaa582feeba884ce4c094a5e8e001f9e460328112805bc1fbe32e0c"
+    },
+    "receipt": {
+      "bytes": 17035,
+      "sha256": "557cb10677105ad6f2bb7c4f0720e9804c20d3109b3a794c8f56129616150b9f"
+    },
+    "requestCounts": {
+      "/": 1,
+      "/dist/artifact-manifest.json": 1,
+      "/dist/generated/solace_wasm.js": 1,
+      "/dist/generated/solace_wasm_bg.wasm": 1,
+      "/dist/solace-bootstrap.mjs": 1,
+      "/input/command": 1,
+      "/input/compact": 1,
+      "/input/descriptors": 1,
+      "/input/expected": 1,
+      "/input/seed": 1,
+      "/sdk-extension-fixture.mjs": 1
+    },
+    "sandbox": true
+  },
+  "actualChecks": [
+    {
+      "file": "packed-47311c4/sdk-test.log",
+      "observed": "Actual full SDK94/94, 597 expectations, strict production/test compilers",
+      "pin": {
+        "bytes": 10506,
+        "sha256": "b732e9ca53fcbf288ffea35769db60a5eab3028ca35092cbc91e0b3cc0f6c1f0"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "packed-47311c4/root-bootstrap.log",
+      "observed": "Actual17/17 root checks,125 expectations",
+      "pin": {
+        "bytes": 1443,
+        "sha256": "fad13e9f5e0329857096f2dc1c3f28ac3a5b11240d72b244e6deffa654188ef7"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "packed-47311c4/root-check.log",
+      "observed": "Actual exact headless workspace scope and unchanged current lock",
+      "pin": {
+        "bytes": 294,
+        "sha256": "40e813fd17161008dc57d592f227e16737fe9e971507e21dca535994838e09ac"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "joined-final-hooks.log",
+      "observed": "Actual19/19 repository hook tests",
+      "pin": {
+        "bytes": 2666,
+        "sha256": "52cbddc2fc8b612b378d4d645b33a47130973183e253dbe4a9da7c732927a01d"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "joined-final-testkit.log",
+      "observed": "Actual strict existing test-kit265 files",
+      "pin": {
+        "bytes": 43,
+        "sha256": "24b94faef9c4b16f3cd3040a320659fa0cce8d213cef6772cbdebfd76f8c2b50"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "joined-final-graph.json",
+      "observed": "Actual pinned offline manifest graph Pass",
+      "pin": {
+        "bytes": 2686,
+        "sha256": "a0bcebed3520603ca1c5b66bb9dc644f635e2370518e916b8754db40c0714124"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "joined-final-repository.log",
+      "observed": "Actual repository check exit0, empty log",
+      "pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "packed-47311c4.log",
+      "observed": "Actual package verifier terminal Pass",
+      "pin": {
+        "bytes": 91,
+        "sha256": "aa0b2465e37482bc01a82cb7c2e5eaa51dddc0655484606a739ead66d15cde18"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    },
+    {
+      "file": "actual-joined-47311c4.log",
+      "observed": "Actual real joined Chromium terminal Pass",
+      "pin": {
+        "bytes": 254,
+        "sha256": "4f804e6b35c8734405fa2475018f994332d94599253759e41c00957122a63d0d"
+      },
+      "sourceRevision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a"
+    }
+  ],
+  "actualPack": {
+    "archive": {
+      "name": "solace-sdk-0.0.0.tgz",
+      "sha256": "bc44245a84304bb8fe060b25dff8f1a20d222efe34ac57ad9181ae4cdd05ab02",
+      "sha512Integrity": "sha512-ms0Wd1A4lg+1pTUGTzDGrk21LGcOyVJo3BgJYj5ysv9GAE8KOgJI9r7tBcON87Sag/UTcnqoJraVlGH4ONrjew==",
+      "sizeBytes": 21048
+    },
+    "artifactRoles": [
+      {
+        "path": "dist/changes.d.ts",
+        "sha256": "2033fc61601b81cd967e917e17ab1d41bfff70465fabab7aa667379bd493e0c6",
+        "sizeBytes": 1771
+      },
+      {
+        "path": "dist/commands.d.ts",
+        "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+        "sizeBytes": 8953
+      },
+      {
+        "path": "dist/extensions.d.ts",
+        "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+        "sizeBytes": 6973
+      },
+      {
+        "path": "dist/index.d.ts",
+        "sha256": "71838b4297a9dffe996a8e2aa354d70aba9ea8fed2ce49485c7c4d152f010815",
+        "sizeBytes": 1775
+      },
+      {
+        "path": "dist/index.js",
+        "sha256": "77b8b6f9f549fe4ae0b147e1a4657e4a9bdc4e7a824d91357f32ba4537fa29b1",
+        "sizeBytes": 70666
+      },
+      {
+        "path": "dist/session.d.ts",
+        "sha256": "bbd37109a5da0ee7618c614bc736c9e47c28a99ff110fd5b7a376f662d92b3c5",
+        "sizeBytes": 4265
+      },
+      {
+        "path": "package.json",
+        "sha256": "b59eeeeaf733829d43baec75ee42a6de83a3f5818a9ef86f4a2fefcd0e085e40",
+        "sizeBytes": 822
+      }
+    ],
+    "consumerInstalls": {
+      "frozen": {
+        "artifactsMatch": true,
+        "installerMetadata": {
+          "name": ".bun-tag",
+          "sha256": "c58409aba59c87897e4f107e917b27f28a4be2c095c90a353ba93f540593b3cf",
+          "sizeBytes": 95
+        },
+        "lock": {
+          "sha256": "e8a1f74a421c08769f9f0d70f4dbbabb9ac2abe238e97b2a6d3976d13f74911e",
+          "sizeBytes": 411
+        }
+      },
+      "seed": {
+        "artifactsMatch": true,
+        "installerMetadata": {
+          "name": ".bun-tag",
+          "sha256": "c58409aba59c87897e4f107e917b27f28a4be2c095c90a353ba93f540593b3cf",
+          "sizeBytes": 95
+        },
+        "lock": {
+          "sha256": "e8a1f74a421c08769f9f0d70f4dbbabb9ac2abe238e97b2a6d3976d13f74911e",
+          "sizeBytes": 411
+        }
+      }
+    },
+    "consumers": {
+      "bun": {
+        "authorityCalls": 0,
+        "captureCalls": 1,
+        "contract": "sdk-session-v1",
+        "detachCount": 1,
+        "disposed": "disposed",
+        "domFree": true,
+        "events": [
+          "snapshot",
+          "delta"
+        ],
+        "extension": {
+          "captures": 1,
+          "contract": "sdk-extension-v1",
+          "detaches": 1,
+          "events": [
+            "snapshot",
+            "delta"
+          ],
+          "invokes": 1,
+          "opens": 1,
+          "order": [
+            "fixture.structure",
+            "fixture.text"
+          ],
+          "privateSubpathRefused": true,
+          "proposals": 1,
+          "refusals": [
+            "duplicate-extension-id",
+            "incompatible-api-version"
+          ],
+          "releases": 1
+        },
+        "releaseCount": 1,
+        "resolved": "node_modules/solace-sdk/dist/index.js",
+        "runtime": "bun"
+      },
+      "node": {
+        "authorityCalls": 0,
+        "captureCalls": 1,
+        "contract": "sdk-session-v1",
+        "detachCount": 1,
+        "disposed": "disposed",
+        "domFree": true,
+        "events": [
+          "snapshot",
+          "delta"
+        ],
+        "extension": {
+          "captures": 1,
+          "contract": "sdk-extension-v1",
+          "detaches": 1,
+          "events": [
+            "snapshot",
+            "delta"
+          ],
+          "invokes": 1,
+          "opens": 1,
+          "order": [
+            "fixture.structure",
+            "fixture.text"
+          ],
+          "privateSubpathRefused": true,
+          "proposals": 1,
+          "refusals": [
+            "duplicate-extension-id",
+            "incompatible-api-version"
+          ],
+          "releases": 1
+        },
+        "releaseCount": 1,
+        "resolved": "node_modules/solace-sdk/dist/index.js",
+        "runtime": "node"
+      }
+    },
+    "receipt": {
+      "bytes": 13801,
+      "sha256": "b436d1ebc6091d73e6e21ec0e2fe548592ca32ec1a94f04ea5f5a7a53fbbcf18"
+    },
+    "tools": {
+      "bun": {
+        "revision": "1.5.0+9749a871a",
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "node": {
+        "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+        "version": "v24.24.0"
+      }
+    }
+  },
+  "actualTargets": {
+    "customCoreSchemaCodecExecution": "Not applicable to declared known-only profile",
+    "hostedCI": "Not run for this exact measured candidate",
+    "installedBrowserSDKWithEngine": "Not run",
+    "isolatedInstalledNodeBun": "Pass",
+    "pinnedBunRecording": "Pass",
+    "productRenderer": "Not run",
+    "publicHistoryUndoRedo": "Not run",
+    "realBrowserOrdinaryABI5": "Pass",
+    "registryPublication": "Not run"
+  },
+  "criteria": [
+    {
+      "browser": "Actual two original declared ordered descriptors, approved 199B SDP1 one real checked binding command, exact actual234B SCP1, actual A248/B301/B920 and stale unchanged B920, r0→1, actual exact mapped caret and ordered affected identities.",
+      "id": "explicit-ordered-registration-and-checked-command",
+      "recording": "Actual public/installed Node and Bun extension order, exact one proposal and authority invoke, matching compact notification deduplicated, retained old view/untouched row and stale refusal; no actual engine inferred from recording",
+      "status": "Pass"
+    },
+    {
+      "browser": "All five actual pre-open zero-ledger typed cases; foreign owner metadata refusal, no renderer execution and stale preproposal refusal; zero live after teardown.",
+      "id": "atomic-conflict-and-version-refusal",
+      "recording": "Actual test and installed duplicate/version refusal, before open/invoke; namespace overlap, reserved self-assertion, unsupported custom/scope/role conflicts, factory drift and foreign ownership/refusal controls independently reviewed",
+      "status": "Pass"
+    },
+    {
+      "browser": "New public entry imported by actual test-only host fixture; packed real engine not inferred.",
+      "id": "versioned-public-headless-surface",
+      "recording": "Actual seven regular packed roles and separate frozen local consumer; exact public declarations, two wrong-version TS2322 and four TS2305/two TS2724 private no-export diagnostics; forbidden presentation pack and private subpath refuse.",
+      "status": "Pass"
+    }
+  ],
+  "fixtureAdmission": {
+    "abiRevision": 5,
+    "descriptor": {
+      "bytes": 3181,
+      "sha256": "833aea7c357e5d1b9ac77f023e413ad131625f47a12af5e642c62baa2b214cb2"
+    },
+    "historical": {
+      "bytes": 7732,
+      "path": "tests/fixtures/sdk/extensions-v1/fixture-v1.json",
+      "sha256": "e26ad110c0b4015b7dfb647323bf603620ef7f27f3ea48725af307a574a7bd85"
+    },
+    "joined": {
+      "bytes": 12196,
+      "sha256": "bea5b8f5fcf054bdbb7855a1b2f468b778d6f20917721d9cb8b25229c84553bf"
+    },
+    "originalInputs": {
+      "command": {
+        "bytes": 199,
+        "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+      },
+      "compact": {
+        "bytes": 234,
+        "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+      },
+      "expected": {
+        "bytes": 920,
+        "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+      },
+      "seed": {
+        "bytes": 750,
+        "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+      }
+    }
+  },
+  "historicalActualBrowser": {
+    "actualStatus": "Pass (observed semantics only)",
+    "consumerRevision": "dc4f9a5e61559f33f33a3c70ce99e63c1372d7c4",
+    "consumerTree": "e1bfeeeb370ddeb4f3a1dbbeb44401e5eba125fd",
+    "productSource": {
+      "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+      "tree": "4cf917b000f2088984ac591e807fd5f3c1925323"
+    },
+    "qualification": "Hold: top fixtureManifest has descriptor pin rather than original admission. Original receipt retained, actual semantic observation byte-equal to final separately measured current actual raw. No retroactive reattribution.",
+    "rawObservation": {
+      "bytes": 9179,
+      "sha256": "50830807acaa582feeba884ce4c094a5e8e001f9e460328112805bc1fbe32e0c"
+    },
+    "receipt": {
+      "bytes": 14260,
+      "sha256": "ce7e93fd4b0b17ba1be14503a54bfe4826bb3a5c0b79a0a5eb3a59b56566bfa4"
+    },
+    "wrongFixtureManifest": {
+      "bytes": 3181,
+      "sha256": "833aea7c357e5d1b9ac77f023e413ad131625f47a12af5e642c62baa2b214cb2"
+    }
+  },
+  "independentReview": {
+    "packed": "Independent Release reviewed exact final artifact roles, all15 actual step log identities, frozen installs and both Node/Bun observed data; passed",
+    "producerBrowser": "Independent QA/DOC reviewed exact current admission/source/roles/sandbox/actual raw and original semantics; passed",
+    "sourceOwnership": "Independent DOC/Integration reviewed exact extension ownership, factory-entry and public closed checker scope; final current source exact independently passed"
+  },
+  "issue": 192,
+  "limitations": [
+    "No external registry publication or broader Node/bundler compatibility",
+    "No custom semantic block/schema/codec loading, execution or renderer claim",
+    "No security sandbox or user-authority inference from source metadata",
+    "No installed real engine, public history/replay, distributed sync, browser projection or visual/accessibility support claim from this ticket"
+  ],
+  "measuredConsumer": {
+    "changedPaths": {
+      "packages/sdk/package.json": {
+        "bytes": 822,
+        "sha256": "b59eeeeaf733829d43baec75ee42a6de83a3f5818a9ef86f4a2fefcd0e085e40"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 10740,
+        "sha256": "f853dbfdd786b2ab960c1882b7176e8e6e114501264e92670bacb35ddc043ea1"
+      },
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 1917,
+        "sha256": "95c8f873f751eaa0a5b3937af0a196dbe5b49bd717743f0bc726e829ceb7a136"
+      },
+      "packages/sdk/test/extension-stream.test.ts": {
+        "bytes": 6311,
+        "sha256": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148"
+      },
+      "packages/sdk/test/extensions.test.ts": {
+        "bytes": 16343,
+        "sha256": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82"
+      },
+      "packages/sdk/test/headless.test.ts": {
+        "bytes": 8091,
+        "sha256": "19ed0ac838512c38bb9ed46af10c77d436896b4495edc1ef71d702c6ca4a9fc1"
+      },
+      "packages/sdk/test/verify-packed.py": {
+        "bytes": 27160,
+        "sha256": "043687e0a99d335fd0e796670fff6379b485fcc249f34713e17e89125c3ee066"
+      },
+      "packages/sdk/tsconfig.json": {
+        "bytes": 367,
+        "sha256": "927f92adf655d939e13e2c383b49bc0416af8f49161d2c8acaa8757712b61770"
+      },
+      "scripts/check-bun-workspace.ts": {
+        "bytes": 5231,
+        "sha256": "db09abf934ec678cd358e320c6c6225c84d4193cc58cf0137f382b9ab0f10bf6"
+      },
+      "tests/browser/sdk/extensions-fixture.ts": {
+        "bytes": 26833,
+        "sha256": "369ab4b579041c5bd788ce3c5dbd5c06b405cc032df377fe5f6392df02ff65d3"
+      },
+      "tests/browser/sdk/run-extensions-browser.py": {
+        "bytes": 23280,
+        "sha256": "e59d60957ab869bd2e2b8983e9ebacb2451c910bc4a458e0ebd9b7f474ad9c2a"
+      },
+      "tests/browser/sdk/tsconfig.extensions.json": {
+        "bytes": 75,
+        "sha256": "53f761ccdcd21f4addf31ae6815f967fce92e7533d9a8bc0e25688f4986b6818"
+      },
+      "tests/fixtures/sdk/extensions-v1/descriptors-v1.json": {
+        "bytes": 3181,
+        "sha256": "833aea7c357e5d1b9ac77f023e413ad131625f47a12af5e642c62baa2b214cb2"
+      },
+      "tests/fixtures/sdk/extensions-v1/fixture-v1.json": {
+        "bytes": 7732,
+        "sha256": "e26ad110c0b4015b7dfb647323bf603620ef7f27f3ea48725af307a574a7bd85"
+      },
+      "tests/fixtures/sdk/extensions-v1/joined-admission-v1.json": {
+        "bytes": 12196,
+        "sha256": "bea5b8f5fcf054bdbb7855a1b2f468b778d6f20917721d9cb8b25229c84553bf"
+      },
+      "tests/workspace/bun-bootstrap.test.ts": {
+        "bytes": 9523,
+        "sha256": "c8e489c67f762dc8ece879d1d64920f6a95c7543fc54c0b7a767d5bf292ed0ef"
+      }
+    },
+    "revision": "47311c45cf0951aa77a8d0b6641e663e0fecc67a",
+    "rootLockSha256": "5829aa1bd3599f12338aa7f7a71fbb013d55442993e9793a59caf2a9cbe50317",
+    "scope": "same exact source for final packed and browser runs; archival metadata excluded",
+    "tree": "faf1ca3cc3e82f8d809409cbf0527782be666bfd"
+  },
+  "packetFiles": {
+    "README.md": {
+      "bytes": 10177,
+      "sha256": "bb6eb8f24e386ca48862d62f5a4253da7ea7cb4574108ac30eb03a7e2a24228f"
+    },
+    "approved-build-candidate.json": {
+      "bytes": 5282,
+      "sha256": "eaeb5a19eac9bec8cbb053c817ed83c4edb0cc2827b9da5196cd5c1d64babc3f"
+    },
+    "artifact-manifest.json": {
+      "bytes": 5110,
+      "sha256": "90871485f9a96f4383ce6b36bb7ab9018613d50ad68bb64f3610e53c72f65e0e"
+    },
+    "browser-actual-observation.json": {
+      "bytes": 9179,
+      "sha256": "50830807acaa582feeba884ce4c094a5e8e001f9e460328112805bc1fbe32e0c"
+    },
+    "browser-receipt.json": {
+      "bytes": 17035,
+      "sha256": "557cb10677105ad6f2bb7c4f0720e9804c20d3109b3a794c8f56129616150b9f"
+    },
+    "cache-closure.json": {
+      "bytes": 2803,
+      "sha256": "3b1fa11bcd55aff25075f5dcd078c5c6a2a4c516cc4fdb7dbb9eaf89925da10e"
+    },
+    "declared-graph.json": {
+      "bytes": 2686,
+      "sha256": "a0bcebed3520603ca1c5b66bb9dc644f635e2370518e916b8754db40c0714124"
+    },
+    "packed-extension-receipt.json": {
+      "bytes": 13801,
+      "sha256": "b436d1ebc6091d73e6e21ec0e2fe548592ca32ec1a94f04ea5f5a7a53fbbcf18"
+    },
+    "prior-isolated-browser-receipt.json": {
+      "bytes": 14260,
+      "sha256": "ce7e93fd4b0b17ba1be14503a54bfe4826bb3a5c0b79a0a5eb3a59b56566bfa4"
+    },
+    "producer-projection.json": {
+      "bytes": 9603,
+      "sha256": "7262e5a0043d714af9ac6651595f3baf456ad5720a59ac0fbb868816c0979717"
+    }
+  },
+  "priorPackedAttempts": [
+    {
+      "closedCacheEvidence": {
+        "bytes": 2803,
+        "sha256": "3b1fa11bcd55aff25075f5dcd078c5c6a2a4c516cc4fdb7dbb9eaf89925da10e"
+      },
+      "logs": [
+        {
+          "file": "packed-1ce4d2f.log",
+          "observed": "Actual bun-cache-external-link refusal",
+          "pin": {
+            "bytes": 669,
+            "sha256": "7f23615698eda5e59878d993681fc0c13b594a9cfde0050cf605ce9e0a2f41f0"
+          }
+        }
+      ],
+      "reason": "Original exact cache containment refusal before SDK/package execution; no source correction or download. The new closed cache copies only verified identical bytes and rewrites corresponding links inside it.",
+      "sourceRevision": "1ce4d2ffd3ee746638e66d434f4fced0dbb63512",
+      "sourceTree": "2e700927b0f71b1674d584ad48986482ebcd3712",
+      "status": "Not run"
+    },
+    {
+      "logs": [
+        {
+          "file": "packed-1ce4d2f-retry.log",
+          "observed": "Actual final verifier stops at private-operation-type-negative-diagnostic",
+          "pin": {
+            "bytes": 649,
+            "sha256": "5d2c1cc04431cb8f65fa5d2e10595c09e1379d380bd154cf2cac087b7762409a"
+          }
+        },
+        {
+          "file": "packed-1ce4d2f-retry/private-type-negative.log",
+          "observed": "Actual six no-export diagnostics (TS2305×4 and TS2724×2)",
+          "pin": {
+            "bytes": 797,
+            "sha256": "e97684da1ea6f101aa7d12a93246b1732c800cd813c1871c31a79efed418bf58"
+          }
+        },
+        {
+          "file": "packed-1ce4d2f-retry/sdk-test.log",
+          "observed": "Actual94/94 SDK,597 expectations, not final package qualification",
+          "pin": {
+            "bytes": 10502,
+            "sha256": "70d2bff4c8bc98f62568148c71fce83864f37316f9b08f19f2891eef034bcdd2"
+          }
+        },
+        {
+          "file": "packed-1ce4d2f-retry/node-consumer.log",
+          "observed": "Actual prior positive installed Node recording",
+          "pin": {
+            "bytes": 522,
+            "sha256": "af69c0a21615ab923f26352f056d9b0b1cd05ed0bf6429b7e53d138f57974328"
+          }
+        },
+        {
+          "file": "packed-1ce4d2f-retry/bun-consumer.log",
+          "observed": "Actual prior positive installed Bun recording",
+          "pin": {
+            "bytes": 521,
+            "sha256": "918c1377e904ab88f4da9caac68d2c56f016fef5d78e642169da80e80f1a56a9"
+          }
+        },
+        {
+          "file": "packed-1ce4d2f-retry/type-negative.log",
+          "observed": "Actual prior TS2322 wrong version controls",
+          "pin": {
+            "bytes": 264,
+            "sha256": "86bd56d04b44583a2a29eeeb3e31a4aa33d5f1da74e81122a8060402f89e9321"
+          }
+        }
+      ],
+      "priorTarball": {
+        "bytes": 21048,
+        "sha256": "bc44245a84304bb8fe060b25dff8f1a20d222efe34ac57ad9181ae4cdd05ab02"
+      },
+      "reason": "All prior actual positive runtime/type/frozen package steps passed and all six private imports refused; actual private registeredSessions code TS2724 mismatched expected TS2305. Narrow final test-only correction.",
+      "sourceRevision": "1ce4d2ffd3ee746638e66d434f4fced0dbb63512",
+      "sourceTree": "2e700927b0f71b1674d584ad48986482ebcd3712",
+      "status": "Fail: final verification diagnostic expectation"
+    }
+  ],
+  "productSource": {
+    "actualEightRoleAndTwentyArchiveReadback": "Pass independently reviewed",
+    "approvedRecord": {
+      "bytes": 5282,
+      "sha256": "eaeb5a19eac9bec8cbb053c817ed83c4edb0cc2827b9da5196cd5c1d64babc3f"
+    },
+    "buildPairId": "b46f838aedb29338972b81f62b48a135ff918d034d146ff4effa7ed243f9b1bd",
+    "manifestSha256": "90871485f9a96f4383ce6b36bb7ab9018613d50ad68bb64f3610e53c72f65e0e",
+    "originalProducerReceipt": {
+      "bytes": 8905,
+      "sha256": "48e8156982897d79d76593ebc96383439fdee3f8fda946cd75555941b8c08d40"
+    },
+    "producerBrowserRuntime": "Not run",
+    "revision": "90fff0adb5f009001be57eb6a08988ca27a73e1d",
+    "tree": "0ccec638f9fcea1dde622879a97702ca91490f37"
+  },
+  "schema": "solace.sdk009-scoped-qualification.v1",
+  "scope": "Independent scoped known-only registration, installed public SDK recording and actual ordinary ABI5 public-entry source consumer. No renderer execution in browser, custom schema/codec, public history, installed real-engine browser, broad security or product release claim.",
+  "status": "Pass",
+  "testFirstContrasts": [
+    {
+      "file": "registration-red.log",
+      "observed": "Missing extension module before isolated implementation",
+      "pin": {
+        "bytes": 375,
+        "sha256": "bec91a13ad3c47c0b96e4d148e64fec263d76b915a220b4bc24ae2f39496afdf"
+      }
+    },
+    {
+      "file": "registration-green.log",
+      "observed": "Initial focused6/6 isolated registration",
+      "pin": {
+        "bytes": 828,
+        "sha256": "cb880681d17065991a478300a20bedf116cddffafc142627c695396b1a2799db"
+      }
+    },
+    {
+      "file": "ownership-red.log",
+      "observed": "Actual8 pass/4 fail before reserved namespace, overlap and factory drift correction",
+      "pin": {
+        "bytes": 7260,
+        "sha256": "50e4a9bef1dce4ece233463124152f98cc16f2f01810f31a154a00f16b1c0626"
+      }
+    },
+    {
+      "file": "ownership-green.log",
+      "observed": "Actual12/12 isolated ownership controls",
+      "pin": {
+        "bytes": 1508,
+        "sha256": "5269d50f7ab557c63ac6ba18d9a2736ba2455ff8a4b5631bcb932b74c79a4e0a"
+      }
+    },
+    {
+      "file": "entry-ownership-red.log",
+      "observed": "Actual12 pass/1 fail before final checked entry factory guard",
+      "pin": {
+        "bytes": 3143,
+        "sha256": "f3a35770afba187585a78fbbf79ced31951124a2dc331eb2c346bb966b068ab7"
+      }
+    },
+    {
+      "file": "entry-ownership-green.log",
+      "observed": "Actual isolated43/43,329 expectations including existing command/session controls",
+      "pin": {
+        "bytes": 4520,
+        "sha256": "16d6101169debcfde36ea772a1d0523b9aab1cef036a97aded3b5a291499ee95"
+      }
+    },
+    {
+      "file": "fixture-manifest-binding-red.log",
+      "observed": "Actual wrong top fixture identity (descriptor instead of original admission)",
+      "pin": {
+        "bytes": 375,
+        "sha256": "1d0b237cf3b871c9d13752a4a408aca714484bf3b254d4963d9d0b91bea76a66"
+      }
+    },
+    {
+      "file": "fixture-manifest-binding-green.log",
+      "observed": "Isolated static corrected separate original and descriptor pins; runtime not run",
+      "pin": {
+        "bytes": 328,
+        "sha256": "5ff5656d234671b425820adfb124d223528654e2e94590682e9f38d596542bdb"
+      },
+      "sourceRevision": "75ef9143c305f6b2a4aa7c1565b02caa50c51b36"
+    },
+    {
+      "file": "joined-public-runtime-red.log",
+      "observed": "Actual joined missing public extension export",
+      "pin": {
+        "bytes": 373,
+        "sha256": "19e36cb34cbe689cd30bf0bdfeb7f3eeb6153020a94dc2e787952e34124aed42"
+      }
+    },
+    {
+      "file": "joined-public-green.log",
+      "observed": "Actual joined focused40/40,162 expectations",
+      "pin": {
+        "bytes": 3922,
+        "sha256": "175ad912c6b34cebad36a3ebac062b7b29696337d2a41cc6a4c03ca239c1a904"
+      },
+      "sourceRevision": "d02eb817edc34879db0a3fb8a5deb1d23a4aa14c"
+    },
+    {
+      "file": "joined-public-check.log",
+      "observed": "Actual child Bun PATH unavailable before exact invocation correction",
+      "pin": {
+        "bytes": 156,
+        "sha256": "3c062c420cadff9931d7d100496119093d8ad06c1cb5b7d09c0216f530f7e2f1"
+      }
+    },
+    {
+      "file": "joined-public-check-path-corrected.log",
+      "observed": "Actual joined SDK public strict check99 files",
+      "pin": {
+        "bytes": 251,
+        "sha256": "b5080c4891a384a70eb7cb4c8dae050b0b51e39c7ae29609b1635ed73973520f"
+      },
+      "sourceRevision": "d02eb817edc34879db0a3fb8a5deb1d23a4aa14c"
+    },
+    {
+      "file": "joined-type-tests.log",
+      "observed": "Actual joined strict test compiler265 files",
+      "pin": {
+        "bytes": 43,
+        "sha256": "4d0ad1846ffbedf64c6b02c8e678d9e333d8afac501f8521293334f6a9f15147"
+      },
+      "sourceRevision": "d02eb817edc34879db0a3fb8a5deb1d23a4aa14c"
+    },
+    {
+      "file": "joined-browser-strict.log",
+      "observed": "Actual joined typed browser fixture103 files",
+      "pin": {
+        "bytes": 43,
+        "sha256": "f143dd40032d5a2b9c26cbda65d5afdbe43cde8d8d8835fb2f996695068a1659"
+      },
+      "sourceRevision": "1ce4d2ffd3ee746638e66d434f4fced0dbb63512"
+    },
+    {
+      "file": "joined-admission-readback.log",
+      "observed": "Actual exact separate joined/historical/descriptor pin identities and accepted current root lock; static only",
+      "pin": {
+        "bytes": 1337,
+        "sha256": "ddb6f444ca0adae00d1642a84ce6a7699add2de56d4fdc0a4f07f384748fe247"
+      },
+      "sourceRevision": "1ce4d2ffd3ee746638e66d434f4fced0dbb63512"
+    }
+  ]
+}
