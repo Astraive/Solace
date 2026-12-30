@@ -1,0 +1,74 @@
+/* Solace-owned status chrome; never apply these rules to authored content. */
+[data-solace-status-message],
+[data-solace-notification-item] {
+  color: var(--solace-text);
+  background-color: var(--solace-surface);
+  border: 1px solid var(--solace-border);
+  border-radius: 4px;
+  padding: 0.4rem 0.55rem;
+  overflow-wrap: anywhere;
+}
+[data-solace-status-message] {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+[data-solace-status-message][data-solace-status-urgency="urgent"],
+[data-solace-notification-item][data-solace-status-urgency="urgent"] {
+  color: var(--solace-solid-text);
+  background-color: var(--solace-solid-surface);
+  border-color: var(--solace-solid-surface);
+}
+[data-solace-status-glyph] {
+  display: inline-grid;
+  text-align: center;
+  place-items: center;
+  min-width: 1.1em;
+  font-weight: 700;
+}
+[data-solace-status-label] { font-weight: 650; }
+[data-solace-notification-region] { max-width: 34rem; }
+[data-solace-notification-list] {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+[data-solace-notification-item] {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+[data-solace-notification-content] { min-width: 0; }
+[data-solace-notification-dismiss] {
+  color: var(--solace-text);
+  background-color: var(--solace-canvas);
+  border: 1px solid var(--solace-border);
+  border-radius: 4px;
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  transition: background-color 120ms ease;
+}
+[data-solace-notification-dismiss]:hover { background-color: var(--solace-hover); }
+[data-solace-notification-dismiss]:active { background-color: var(--solace-pressed); }
+[data-solace-notification-dismiss]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+/* Persistent live nodes remain exposed to accessibility APIs but not painted. */
+[data-solace-announcement] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-solace-notification-dismiss] { transition: none; }
+}
