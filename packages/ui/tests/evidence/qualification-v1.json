@@ -1,0 +1,273 @@
+{
+  "schema": "solace.ui002-qualification.v1",
+  "ticket": "UI-002",
+  "scope": "Private data-only token entry, exact UI-001 grayscale roles, opt-in CSS scope and original authored inline color controls. No product components or platform-release qualification.",
+  "measuredSource": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 1429,
+        "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "packages/ui/README.md": {
+        "bytes": 4269,
+        "sha256": "65b2ab0adcea86267abe3ffab7a0819c9f1e4815734a59ebc53b4fc2ad34ee8a"
+      },
+      "packages/ui/package.json": {
+        "bytes": 392,
+        "sha256": "ea7695608c5e977d2d91d3f67935640a7462a68d7f3d212c55c4a5706fad6c2b"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 4310,
+        "sha256": "b989d65ea2a26495cdac0a2807f4422ad9ad2ade23702a0ca794ffdcf2493fce"
+      },
+      "packages/ui/tests/consumer-import.test.ts": {
+        "bytes": 1700,
+        "sha256": "16526320c2709f1cf9c809cd2940d42e0f301f7273873dd7733cca3b1ccee64e"
+      },
+      "packages/ui/tests/provenance.json": {
+        "bytes": 2692,
+        "sha256": "1be94dfa5ea8de2bc6857e4dbb3a5a173f6952f692427192caa292e09d407ad5"
+      },
+      "packages/ui/tests/run-theme-browser.py": {
+        "bytes": 13122,
+        "sha256": "e44f166dd8e0a3888bab6d3f3ee938c4868fd2ee79e9d4947544e76e69fb15ee"
+      },
+      "packages/ui/tests/standalone-consumer.ts": {
+        "bytes": 383,
+        "sha256": "b31f36036f2c5476d2cfa9e93c5ae6198eebe10a59091ec7b09bed3447b2eb89"
+      },
+      "packages/ui/tests/theme-scope.html": {
+        "bytes": 1149,
+        "sha256": "27f5021444d0d4c5ffb92a1e75a09c1f2ae4eecf88835af980b30a2e11542417"
+      },
+      "packages/ui/tests/token-observations.ts": {
+        "bytes": 1925,
+        "sha256": "f394dfa07daef539dea078c005a784424ad7a24e004b4b32b9ada85e76e50b61"
+      },
+      "packages/ui/tests/tokens.test.ts": {
+        "bytes": 6047,
+        "sha256": "9d7ddffde936ba5eadc853de685218b6440a9bc51f79426dd32fc71566d0573d"
+      },
+      "packages/ui/tsconfig.json": {
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      "packages/ui/tsconfig.test.json": {
+        "bytes": 131,
+        "sha256": "1d340f752656a9a55edba68d890cf16f8680fba75aa81dcd5ae6b74da49163fd"
+      }
+    },
+    "revision": "c4c5ac623ecd75a19738f30b15f2b98b9f58021f",
+    "tree": "3f231f75add683a8e9b2f6f441abb845d2652827"
+  },
+  "acceptedBase": {
+    "revision": "7f656a65265c017f41fc8d7ff0179b51266fb161",
+    "tree": "140ffc9ae9c3e2c4f88b6126da2d53c38c0e3cd8"
+  },
+  "registration": {
+    "workspaceMember": "packages/ui",
+    "packageName": "solace-ui",
+    "private": true,
+    "dependencies": [],
+    "previousBunLockSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "currentBunLockSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+    "exactDiff": "six additive lines for the private UI member and workspace package row; all prior SDK and external registry pins unchanged"
+  },
+  "commands": {
+    "install": "bun install --offline --frozen-lockfile --ignore-scripts (fresh local checkout, isolated verified dependency cache)",
+    "package": "bun run --cwd packages/ui test (strict production without DOM or external types, strict test types, actual Bun tests)",
+    "tokenObservation": "bun packages/ui/tests/token-observations.ts",
+    "standalone": "bun packages/ui/tests/standalone-consumer.ts",
+    "workspace": "bun --check scripts/check-bun-workspace.ts",
+    "bootstrap": "bun run test:bootstrap",
+    "repository": "python3 scripts/check-repository.py",
+    "graph": "python3 scripts/check-workspace-boundaries.py (pinned Rust/Cargo, offline)",
+    "browser": "\"$PYTHON_WITH_PLAYWRIGHT\" packages/ui/tests/run-theme-browser.py --browser-executable \"$BROWSER_EXECUTABLE\" --receipt-dir \"$RECEIPT_DIR\" (verified interpreter with Playwright 1.62.0)"
+  },
+  "tools": {
+    "bun": {
+      "version": "1.5.0",
+      "revision": "9749a871a",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "browser": {
+      "bytes": 229550936,
+      "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+    },
+    "browserVersion": "156.0.8078.159",
+    "playwright": "1.62.0"
+  },
+  "actualResults": {
+    "frozenInstall": {
+      "status": "Pass",
+      "freshSourceCheckout": true,
+      "lockUnchanged": true
+    },
+    "strictAndPackageTests": {
+      "status": "Pass",
+      "strictProduction": true,
+      "strictTests": true,
+      "tests": 8,
+      "failed": 0,
+      "expectCalls": 125,
+      "standaloneSubpath": true,
+      "independentNonDomProcess": true,
+      "oneJsBundleNoCss": true
+    },
+    "exportAndContrast": {
+      "status": "Pass",
+      "rolesPerVariant": 13,
+      "variants": 2,
+      "pairsPerVariant": 37,
+      "pairsTotal": 74,
+      "allPairsPass": true,
+      "minRatio": {
+        "light": 3.8736879699033855,
+        "dark": 3.903656170954784
+      }
+    },
+    "workspaceBootstrap": {
+      "status": "Pass",
+      "tests": 17,
+      "failed": 0
+    },
+    "repositoryAndGraph": {
+      "status": "Pass",
+      "inventoryComplete": true,
+      "violations": 0
+    },
+    "ordinaryBrowser": {
+      "status": "Pass",
+      "stages": 6,
+      "scopes": 4,
+      "rolesPerScope": 13,
+      "authoredColorControls": 4,
+      "authorContentPreserved": true,
+      "localRequests": true,
+      "errors": 0
+    },
+    "forcedColorsBrowser": {
+      "status": "Pass scoped",
+      "stages": 1,
+      "systemColorsMayOverrideDisplay": true,
+      "authoredInlineAndTextUnchanged": true
+    },
+    "browserPrerequisiteContrast": {
+      "status": "Not run",
+      "browserExecuted": false,
+      "reason": "system Python lacks Playwright; same exact source rerun separately using the verified interpreter"
+    }
+  },
+  "fixtureReview": {
+    "reviewerRole": "independent QA",
+    "date": "2026-12-30",
+    "disposition": "eligible for scoped public admission of original synthetic UI-002 Bun and local Chromium CSS fixture; exact source, provenance and actual results independently checked; no blanket licensing, user content, codec or package-distribution authority"
+  },
+  "retainedActualFiles": {
+    "token-observations.json": {
+      "path": "token-observations.json",
+      "bytes": 13839,
+      "sha256": "e5ab9fec1cf92b3f3e34ba763ec27040300cc3083b6d2b3cc0f26d5c4382e259"
+    },
+    "standalone-consumer.json": {
+      "path": "standalone-consumer.json",
+      "bytes": 761,
+      "sha256": "b8fd08facb1a155cd8a30db7704381367ef1403dc5804c002392fb75545b33b0"
+    },
+    "browser-receipt.json": {
+      "path": "browser-receipt.json",
+      "bytes": 17770,
+      "sha256": "80d77b09f9f54f808f1aa5e5b89d2571db0e58a02b2eaa6c0b313ab43ce737ca"
+    },
+    "browser-prerequisite-not-run.json": {
+      "path": "browser-prerequisite-not-run.json",
+      "bytes": 2380,
+      "sha256": "47c614fcc5e59ac0f34667287d259114edf4759bbc702deef633fa9b5c056485"
+    },
+    "frozen-install.log": {
+      "path": "frozen-install.log",
+      "bytes": 83,
+      "sha256": "c461155d81a3ef0bb00f0a0e5a3a48bf6ff2cb7bc863ca277a32b172613ec012"
+    },
+    "package-test.log": {
+      "path": "package-test.log",
+      "bytes": 1342,
+      "sha256": "e60f23545828984907c025bf5a28fddcbfdfeafd10acde83794ccdc3f0f01dc6"
+    },
+    "workspace-check.log": {
+      "path": "workspace-check.log",
+      "bytes": 201,
+      "sha256": "4d6c8ac5ffacee4255c99ae6cded4e04f72d2a941ec71e8ccfb0f0febf9fb414"
+    },
+    "bootstrap-test.log": {
+      "path": "bootstrap-test.log",
+      "bytes": 1441,
+      "sha256": "8a8990c8ad8280c3b773c5c749f779ba83bcd6d3b4374c7555fecd9f14995824"
+    },
+    "workspace-boundaries.json": {
+      "path": "workspace-boundaries.json",
+      "bytes": 2686,
+      "sha256": "82c523b1ca9d630fa0e99d63e9795715b4d59fd38ab54397555cccc2a619d38e"
+    }
+  },
+  "priorTestFirstLogs": {
+    "tokens-red-qualified.log": {
+      "bytes": 625,
+      "sha256": "6cde862f37b8d20a43509819237d484857f6e3c080f4a1617b263ace4a96223b"
+    },
+    "consumer-red-qualified.log": {
+      "bytes": 320,
+      "sha256": "b4e2349c6df90e8c12901a275db7cddbde378d8bc9d6ee65b5c7eff05a44cfd0"
+    },
+    "registration-install.log": {
+      "bytes": 94,
+      "sha256": "2b620720026740d52ff9f42d155c1ded7abee6d2eeb85c130f102475fd2ef79f"
+    }
+  },
+  "emptyActualLogs": {
+    "repository-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "token-observations.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standalone-consumer.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspace-boundaries.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scopeExclusions": [
+    "desktop WebView and native targets Not run",
+    "product editor rendering and component behavior Not run",
+    "screen-reader, device and component accessibility qualification Not run",
+    "runtime theme persistence and branding/palette migration not in scope",
+    "no public package publication or support claim"
+  ],
+  "attribution": "Measured source before this evidence-only slice; retained raw export/contrast and browser scope snapshots are actual outputs, not subsequent runtime.",
+  "postMeasurementDocumentationCorrection": {
+    "path": "packages/ui/README.md",
+    "measuredPin": {
+      "bytes": 4269,
+      "sha256": "65b2ab0adcea86267abe3ffab7a0819c9f1e4815734a59ebc53b4fc2ad34ee8a"
+    },
+    "finalDocumentationPin": {
+      "bytes": 4484,
+      "sha256": "d7aa70572a6933571aea329b0b98e39737e89f0df8dc739860f6a59127219f95"
+    },
+    "scope": "Correct shell syntax and explicitly choose verified Python interpreter with Playwright. The measured source pin above remains historical; no product, fixture, lock or actual receipt changed. No runtime rerun for prose-only correction."
+  }
+}

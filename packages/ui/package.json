@@ -1,0 +1,14 @@
+{
+  "name": "solace-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens": "./src/tokens.ts",
+    "./theme.css": "./src/theme.css"
+  },
+  "scripts": {
+    "check": "bun check --no-script -p tsconfig.json",
+    "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts"
+  }
+}
