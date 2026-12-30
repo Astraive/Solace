@@ -100,6 +100,10 @@ def validate(actual, fixture, values):
             "actual-revisions")
     require(actual["afterPositive"] == actual["afterReject"] and
             actual["initial"]["stamp"] == actual["afterPositive"]["stamp"] == "1", "actual-scope-preserved")
+    require(actual["acceptedTransition"]["baseRevision"] == "0"
+            and actual["acceptedTransition"]["revision"] == "1"
+            and actual["afterPositive"] == {**actual["acceptedTransition"], "baseRevision": "1"},
+            "actual-transition-versus-current-context")
     require(actual["wireObservations"] == [
         {k: fixture["inputs"][name][k] for k in ("bytes", "sha256")} for name in ("command", "lateDuplicate")
     ], "actual-typed-command-byte-identities")

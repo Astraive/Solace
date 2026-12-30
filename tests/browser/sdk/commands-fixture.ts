@@ -233,6 +233,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
   const wireObservations: { bytes: number; sha256: string }[] = [];
   const baselineObservations: { revision: string; bytes: number; sha256: string; chunks: number }[] = [];
   let patchRaw: Uint8Array<ArrayBuffer> | null = null;
+  let acceptedTransition: ReturnType<typeof plainContext> | null = null;
   let portFailure = "none", authorityKind = "none";
   const context = (c: DispatchContext): BindingContext => {
     check(c.lineage === originalLineage, "actual-issued-lineage");
@@ -298,7 +299,15 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
             check(patch.kind === "changed" && patch.context === raw.context, "actual-issued-compact");
             patchRaw = new Uint8Array(ok<Uint8Array>(binding.readPatchBytes(raw), "actual-owned-compact-bytes"));
             check(sameBytes(patchRaw, expectedCompact), "actual-independent-compact-digest");
-            sameContext(current, raw.context, "actual-committed-context");
+            // A genuine transition has the old base; an independent
+            // current-context read has current-as-base. Compare the exact
+            // stable scope and successor without conflating those roles.
+            const currentFields = plainContext(current);
+            const transitionFields = plainContext(raw.context);
+            check(current.lineage === raw.context.lineage && currentFields.baseRevision === currentFields.revision,
+              "actual-current-context-scope");
+            same(currentFields, { ...transitionFields, baseRevision: transitionFields.revision }, "actual-committed-context");
+            acceptedTransition = transitionFields;
             const result: BindingCommandReply = { kind: "changed", context: context(raw.context), baseRevision: raw.context.baseRevision,
               changes: { records: patch.records, affectedIds: patch.affectedIds, rootListChanged: patch.rootListChanged, selection: patch.selection } };
             // Test-only result notification, not a native browser observer.
@@ -374,7 +383,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
     same([releases, detached, ok<number>(binding.liveDocumentCount(), "actual-live-after-close")], [1, 1, 0], "actual-close-once");
     check(binding.teardown().kind === "closed", "actual-teardown"); tornDown = true;
     return {
-      initial: plainContext(initialContext), afterPositive: plainContext(afterPositive), afterReject: plainContext(afterReject),
+      initial: plainContext(initialContext), acceptedTransition, afterPositive: plainContext(afterPositive), afterReject: plainContext(afterReject),
       baselineObservations, wireObservations, compact: result.changes, patchHex: hex(patchRaw),
       resultKind: result.kind, stale, rejected, afterStaleCalls, invokes, releases, detached,
       hostNotifications, sdkNotificationCount: sdkNotifications.length, editedHex: hex(afterBytes),
