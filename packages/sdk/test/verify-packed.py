@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build and exercise the private SDK lifecycle entry in a fresh external consumer.
+"""Build and exercise the private SDK lifecycle and checked command entry in a fresh external consumer.
 
 This verifies the scoped recording-binding lifecycle entry, not a registry
-release, real engine binding, checked command API or browser runtime.
+release, real engine binding, installed model projection or browser runtime.
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ EXPECTED_ENTRIES = {
     "package/dist/index.js": "dist/index.js",
     "package/dist/index.d.ts": "dist/index.d.ts",
     "package/dist/session.d.ts": "dist/session.d.ts",
+    "package/dist/commands.d.ts": "dist/commands.d.ts",
 }
 
 
@@ -135,8 +136,10 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
+assert.equal(typeof sdk.submitBatch, "function");
+assert.equal(typeof sdk.submitCommand, "function");
 let released = 0, detached = 0, authorityCalls = 0;
 const factory = {
   contract: sdk.SDK_SESSION_CONTRACT, profile: "packed-recording-lifecycle-v1",
@@ -182,9 +185,10 @@ console.log(JSON.stringify({contract:sdk.SDK_SESSION_CONTRACT,domFree:true,
         observed[name] = body
 
     types = """import { SDK_SESSION_CONTRACT, openSession, type SdkSessionContract,
-  type BindingFactory, type EditingSession } from "solace-sdk";
+  submitBatch, submitCommand, type BindingFactory, type EditingSession,
+  type CommandBatch, type BindingCommandReply, type CommandOutcome } from "solace-sdk";
 const contract: SdkSessionContract = SDK_SESSION_CONTRACT;
-const factory: BindingFactory<null, never, never, unknown, unknown> = {
+const factory: BindingFactory<null, CommandBatch, BindingCommandReply, unknown, unknown> = {
   contract, profile: "typed-recording-lifecycle",
   open(request) {
     return {
@@ -196,12 +200,17 @@ const factory: BindingFactory<null, never, never, unknown, unknown> = {
     };
   },
 };
-const opened: Promise<EditingSession<never, never, unknown, unknown>> =
+const opened: Promise<EditingSession<CommandBatch, BindingCommandReply, unknown, unknown>> =
   openSession(factory, {kind:"create",documentId:"typed-doc",input:null});
+const probe = (session: Awaited<typeof opened>, batch: CommandBatch): Promise<CommandOutcome> =>
+  submitBatch(session, batch);
+const single = (session: Awaited<typeof opened>, context: CommandBatch["context"]): Promise<CommandOutcome> =>
+  submitCommand(session, {context, operation:{kind:"insert",parent:{kind:"root"},index:0,id:"g",block:{type:"group"}},
+    selection:{kind:"unrequested"},history:{kind:"command"}});
 """
     (consumer / "positive.ts").write_text(types)
     (consumer / "negative.ts").write_text(types + 'const invalid: SdkSessionContract = "wrong-contract";\n')
-    (consumer / "private-negative.ts").write_text('import { runSessionOperation } from "solace-sdk";\n')
+    (consumer / "private-negative.ts").write_text('import { runSessionOperation, runCheckedSessionOperation } from "solace-sdk";\n')
     strict = {"target": "ESNext", "module": "Preserve", "moduleResolution": "bundler",
               "lib": ["ESNext"], "types": [], "strict": True, "noEmit": True,
               "noUncheckedIndexedAccess": True, "skipLibCheck": False}
@@ -215,7 +224,7 @@ const opened: Promise<EditingSession<never, never, unknown, unknown>> =
     private_diagnostic = run("private-type-negative", bun,
         ["check", "--no-script", "-p", "private-negative.json"], consumer,
         expected=1, child_env=consumer_env).decode()
-    require("TS2305" in private_diagnostic and "runSessionOperation" in private_diagnostic,
+    require("TS2305" in private_diagnostic and "runSessionOperation" in private_diagnostic and "runCheckedSessionOperation" in private_diagnostic,
             "private-operation-type-negative-diagnostic")
 
     # No UI dependency install or attempted publication. The same actual
@@ -241,10 +250,11 @@ const opened: Promise<EditingSession<never, never, unknown, unknown>> =
     procedure = [str(Path(__file__).relative_to(ROOT)), str(helper_path.relative_to(ROOT)),
                  "packages/sdk/scripts/check-headless.ts", "packages/sdk/test/headless.test.ts",
                  "packages/sdk/src/index.ts", "packages/sdk/src/session.ts", "packages/sdk/test/session.test.ts",
+                 "packages/sdk/src/commands.ts", "packages/sdk/test/commands.test.ts",
                  "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts"]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-session-lifecycle-receipt.v1",
-        "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle entry with recording factory and strict declaration checks",
+        "schema": "solace.sdk-command-entry-receipt.v1",
+        "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle and checked command declarations; command recording tests separate",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -254,12 +264,13 @@ const opened: Promise<EditingSession<never, never, unknown, unknown>> =
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
         "consumers": observed,
         "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1",
-        "privateOperationTypeNegative": "TS2305 no public runSessionOperation export",
+        "privateOperationTypeNegative": "TS2305 no public runSessionOperation or runCheckedSessionOperation export",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
         "browserRuntime": "Not run", "registryPublication": "Not run",
         "sessionLifecycle": "Pass: scoped recording binding only",
-        "realEngineBinding": "Not run", "checkedCommandsAndProjection": "Not run",
+        "realEngineBindingInPackedConsumer": "Not run", "checkedCommandSurface": "Pass",
+        "projection": "Not run",
     })
     print("SDK packed public lifecycle, recording factory and boundary checks: Pass")
 
