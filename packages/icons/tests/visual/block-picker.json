@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "block-picker",
+  "entries": [
+    {"concept":"paragraph","label":"Paragraph"},
+    {"concept":"heading","label":"Heading"},
+    {"concept":"list-bulleted","label":"Bulleted list"},
+    {"concept":"list-numbered","label":"Numbered list"},
+    {"concept":"quote","label":"Quote"},
+    {"concept":"code-block","label":"Code block"},
+    {"concept":"table","label":"Table"},
+    {"concept":"image","label":"Image"}
+  ],
+  "pairs": [["paragraph","code-block"],["paragraph","heading"],["list-bulleted","list-numbered"],["quote","table"],["table","image"],["code-block","image"]],
+  "negative": null
+}
