@@ -1,0 +1,497 @@
+{
+  "actualStatus": "Pass",
+  "eagerCalibration": {
+    "actualGraph": {
+      "inputs": {
+        "consumer.ts": {
+          "bytes": 550,
+          "format": "esm",
+          "imports": [
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/paragraph.svg",
+              "path": "glyphs/paragraph.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/heading.svg",
+              "path": "glyphs/heading.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/list-bulleted.svg",
+              "path": "glyphs/list-bulleted.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/list-numbered.svg",
+              "path": "glyphs/list-numbered.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/quote.svg",
+              "path": "glyphs/quote.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/code-block.svg",
+              "path": "glyphs/code-block.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/table.svg",
+              "path": "glyphs/table.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/image.svg",
+              "path": "glyphs/image.svg",
+              "with": {
+                "type": "text"
+              }
+            }
+          ]
+        },
+        "glyphs/code-block.svg": {
+          "bytes": 277,
+          "imports": []
+        },
+        "glyphs/heading.svg": {
+          "bytes": 215,
+          "imports": []
+        },
+        "glyphs/image.svg": {
+          "bytes": 293,
+          "imports": []
+        },
+        "glyphs/list-bulleted.svg": {
+          "bytes": 400,
+          "imports": []
+        },
+        "glyphs/list-numbered.svg": {
+          "bytes": 339,
+          "imports": []
+        },
+        "glyphs/paragraph.svg": {
+          "bytes": 227,
+          "imports": []
+        },
+        "glyphs/quote.svg": {
+          "bytes": 288,
+          "imports": []
+        },
+        "glyphs/table.svg": {
+          "bytes": 268,
+          "imports": []
+        }
+      },
+      "outputs": {
+        "./index.js": {
+          "bytes": 3037,
+          "entryPoint": "consumer.ts",
+          "exports": [],
+          "imports": [],
+          "inputs": {
+            "consumer.ts": {
+              "bytesInOutput": 293
+            },
+            "glyphs/code-block.svg": {
+              "bytesInOutput": 306
+            },
+            "glyphs/heading.svg": {
+              "bytesInOutput": 241
+            },
+            "glyphs/image.svg": {
+              "bytesInOutput": 317
+            },
+            "glyphs/list-bulleted.svg": {
+              "bytesInOutput": 432
+            },
+            "glyphs/list-numbered.svg": {
+              "bytesInOutput": 371
+            },
+            "glyphs/paragraph.svg": {
+              "bytesInOutput": 255
+            },
+            "glyphs/quote.svg": {
+              "bytesInOutput": 312
+            },
+            "glyphs/table.svg": {
+              "bytesInOutput": 292
+            }
+          }
+        }
+      }
+    },
+    "actualRuntimeSourcePins": {
+      "code-block": {
+        "bytes": 277,
+        "sha256": "a28dcb98dd9ecb9946f3db27c7b22d4b2d5ec68f1e5523bc3b55d867fa73292f"
+      },
+      "heading": {
+        "bytes": 215,
+        "sha256": "6a99e2bfd77cb5298e6b6de4a79a70e236659b8b620513d6a3d31a6a89d8d14d"
+      },
+      "image": {
+        "bytes": 293,
+        "sha256": "63c46f1a61b8034abbcef1a8b5c3d3388edac2c16144be4129b3fe0b65e748d8"
+      },
+      "list-bulleted": {
+        "bytes": 400,
+        "sha256": "61f6451715d3c93e7959e72b223cdfe3bd15add7f0134b6485d5ab3025f1ed35"
+      },
+      "list-numbered": {
+        "bytes": 339,
+        "sha256": "60b730f907e391485f97cd0193f91d2efa0c6d03955a75cac230ad28eb75925c"
+      },
+      "paragraph": {
+        "bytes": 227,
+        "sha256": "f330deb3b4143b6558fb7ed42e1aeb74ab39ce38b9a224379491d9ff45df13e2"
+      },
+      "quote": {
+        "bytes": 288,
+        "sha256": "5c44eb3ba12ed76cf6e5e796808ee6f5f8a638e3dd3a0d58e8719e0900bb44bb"
+      },
+      "table": {
+        "bytes": 268,
+        "sha256": "096cae7e29f667af799ccf19c084c82892c37f8cd5eeff36997dbc62bfac8016"
+      }
+    },
+    "actualStdout": {
+      "bytes": 2686,
+      "sha256": "6ac87143bd9f14961ed0d96158bffef3e1eddb02d1010f5077c93115fe6fab72"
+    },
+    "allRequestedAudit": {
+      "extraSources": [],
+      "selectedSources": [
+        "paragraph",
+        "heading",
+        "list-bulleted",
+        "list-numbered",
+        "quote",
+        "code-block",
+        "table",
+        "image"
+      ]
+    },
+    "bundle": {
+      "bytes": 3037,
+      "sha256": "81c40cd254e6e14b5fcff500002a41ca6aba5d9c37433c7138b5b0549430f79c"
+    },
+    "entrypoint": {
+      "bytes": 550,
+      "sha256": "c8c06cf1ff1870a44b7a54d531f02c4249e02e58958c39b8fb61784a9c051e51"
+    },
+    "metafile": {
+      "bytes": 3109,
+      "sha256": "6a517a75449959dd0d28d2d31253f2e6d25f062cedee837947f42bdc3c33343d"
+    },
+    "packed": {
+      "archive": {
+        "bytes": 919,
+        "sha256": "fd9582302f31ae152d25ad74f47ddd5e68732df7b240f401506e3366dbb6ed87"
+      },
+      "regularFiles": {
+        "package/dist/index.js": {
+          "bytes": 3037,
+          "sha256": "81c40cd254e6e14b5fcff500002a41ca6aba5d9c37433c7138b5b0549430f79c"
+        },
+        "package/package.json": {
+          "bytes": 143,
+          "sha256": "dfd8fe87325eb49dcf22fb72488bed5f69bcf16029051fcfcfcc1498253933c8"
+        }
+      }
+    },
+    "requested": [
+      "paragraph",
+      "heading",
+      "list-bulleted",
+      "list-numbered",
+      "quote",
+      "code-block",
+      "table",
+      "image"
+    ],
+    "selectedOnlyDisposition": "Refused",
+    "selectedOnlyReason": "unused-source-in-output",
+    "steps": [
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 61,
+          "sha256": "975dabc9fc344569c6b241c6d602fcc979e17e9df3713a7286f8654f04f219ff"
+        },
+        "step": "build"
+      },
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 377,
+          "sha256": "047004df5e683baa8a0fb26e24ed28278ea45eaec0ced1cbc814d56c06ffe147"
+        },
+        "step": "pack"
+      },
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2686,
+          "sha256": "6ac87143bd9f14961ed0d96158bffef3e1eddb02d1010f5077c93115fe6fab72"
+        },
+        "step": "packed-execute"
+      }
+    ]
+  },
+  "inputs": {
+    "bunRevision": "1.5.0+9749a871a",
+    "bunVersion": "1.5.0",
+    "procedure": {
+      "bytes": 17992,
+      "sha256": "d43efac878a37a6bc792fe043a54b40b7d275a6cda3360a034bbfb767782cb28"
+    },
+    "registry": {
+      "bytes": 39875,
+      "sha256": "6edb8b39478c6947ee5c93c7245832ec0df80d81d139edfe6101a0f5dfd02ce4"
+    },
+    "sources": {
+      "code-block": {
+        "bytes": 277,
+        "sha256": "a28dcb98dd9ecb9946f3db27c7b22d4b2d5ec68f1e5523bc3b55d867fa73292f"
+      },
+      "heading": {
+        "bytes": 215,
+        "sha256": "6a99e2bfd77cb5298e6b6de4a79a70e236659b8b620513d6a3d31a6a89d8d14d"
+      },
+      "image": {
+        "bytes": 293,
+        "sha256": "63c46f1a61b8034abbcef1a8b5c3d3388edac2c16144be4129b3fe0b65e748d8"
+      },
+      "list-bulleted": {
+        "bytes": 400,
+        "sha256": "61f6451715d3c93e7959e72b223cdfe3bd15add7f0134b6485d5ab3025f1ed35"
+      },
+      "list-numbered": {
+        "bytes": 339,
+        "sha256": "60b730f907e391485f97cd0193f91d2efa0c6d03955a75cac230ad28eb75925c"
+      },
+      "paragraph": {
+        "bytes": 227,
+        "sha256": "f330deb3b4143b6558fb7ed42e1aeb74ab39ce38b9a224379491d9ff45df13e2"
+      },
+      "quote": {
+        "bytes": 288,
+        "sha256": "5c44eb3ba12ed76cf6e5e796808ee6f5f8a638e3dd3a0d58e8719e0900bb44bb"
+      },
+      "table": {
+        "bytes": 268,
+        "sha256": "096cae7e29f667af799ccf19c084c82892c37f8cd5eeff36997dbc62bfac8016"
+      }
+    },
+    "suite": {
+      "bytes": 628,
+      "sha256": "ae6ddfe85bc08b95ecb28c2b78317a7cb000cdc23698147e14edb0838d85c1ea"
+    }
+  },
+  "procedure": {
+    "bytes": 10742,
+    "sha256": "4709e9f4ce024a34d5669f059b88673abd2833bcacdf6063e11bfe03c85a14b4"
+  },
+  "productionEntryPoints": "Not implemented by this ticket",
+  "schema": "solace.icon005-local-pack-proof.v1",
+  "scope": "Actual private external selected-source Bun build/pack/execute fixture only; no package export, renderer, publishing, dependency graph or production tree-shaking claim.",
+  "selected": {
+    "actualGraph": {
+      "inputs": {
+        "consumer.ts": {
+          "bytes": 156,
+          "format": "esm",
+          "imports": [
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/paragraph.svg",
+              "path": "glyphs/paragraph.svg",
+              "with": {
+                "type": "text"
+              }
+            },
+            {
+              "kind": "import-statement",
+              "original": "./glyphs/quote.svg",
+              "path": "glyphs/quote.svg",
+              "with": {
+                "type": "text"
+              }
+            }
+          ]
+        },
+        "glyphs/paragraph.svg": {
+          "bytes": 227,
+          "imports": []
+        },
+        "glyphs/quote.svg": {
+          "bytes": 288,
+          "imports": []
+        }
+      },
+      "outputs": {
+        "./index.js": {
+          "bytes": 727,
+          "entryPoint": "consumer.ts",
+          "exports": [],
+          "imports": [],
+          "inputs": {
+            "consumer.ts": {
+              "bytesInOutput": 91
+            },
+            "glyphs/paragraph.svg": {
+              "bytesInOutput": 255
+            },
+            "glyphs/quote.svg": {
+              "bytesInOutput": 312
+            }
+          }
+        }
+      }
+    },
+    "actualRuntimeSourcePins": {
+      "paragraph": {
+        "bytes": 227,
+        "sha256": "f330deb3b4143b6558fb7ed42e1aeb74ab39ce38b9a224379491d9ff45df13e2"
+      },
+      "quote": {
+        "bytes": 288,
+        "sha256": "5c44eb3ba12ed76cf6e5e796808ee6f5f8a638e3dd3a0d58e8719e0900bb44bb"
+      }
+    },
+    "actualStdout": {
+      "bytes": 588,
+      "sha256": "4148d6e32b6cd18fa56c643d5381f67681082087af1560cd3a240be5265f622f"
+    },
+    "allRequestedAudit": {
+      "extraSources": [],
+      "selectedSources": [
+        "paragraph",
+        "quote"
+      ]
+    },
+    "bundle": {
+      "bytes": 727,
+      "sha256": "94a536169c766b0122b8cdda85a47387b05bb48ddc86ff947e7dcb332a52747c"
+    },
+    "disposition": "Pass",
+    "entrypoint": {
+      "bytes": 156,
+      "sha256": "7747c90ee75babe1245e200f70a7176fa1522e21f4493872b0d21482abe114d0"
+    },
+    "individualImportAudit": {
+      "extraSources": [],
+      "selectedSources": [
+        "paragraph",
+        "quote"
+      ]
+    },
+    "metafile": {
+      "bytes": 1035,
+      "sha256": "fa38a43dcba47660128281097032b568f888ead37e83d8cd1258b2a0c228fc60"
+    },
+    "packed": {
+      "archive": {
+        "bytes": 534,
+        "sha256": "e397c7d7501cb4ca0d6bec751fcce0e58bb74cbd3a0b857ea4e5edb59cb78be0"
+      },
+      "regularFiles": {
+        "package/dist/index.js": {
+          "bytes": 727,
+          "sha256": "94a536169c766b0122b8cdda85a47387b05bb48ddc86ff947e7dcb332a52747c"
+        },
+        "package/package.json": {
+          "bytes": 143,
+          "sha256": "dfd8fe87325eb49dcf22fb72488bed5f69bcf16029051fcfcfcc1498253933c8"
+        }
+      }
+    },
+    "requested": [
+      "paragraph",
+      "quote"
+    ],
+    "steps": [
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 63,
+          "sha256": "97d5491733d4176f07dd7591babedc0326cfe04c080228ae031494095c59d5e2"
+        },
+        "step": "build"
+      },
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 369,
+          "sha256": "06f0f60a9b24fe33854d7757a13b6a82bcef3a72355f671fe040db67bf02bffe"
+        },
+        "step": "pack"
+      },
+      {
+        "exitCode": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 588,
+          "sha256": "4148d6e32b6cd18fa56c643d5381f67681082087af1560cd3a240be5265f622f"
+        },
+        "step": "packed-execute"
+      }
+    ]
+  },
+  "source": {
+    "bunLock": {
+      "bytes": 1429,
+      "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+    },
+    "revision": "995fc1a9c17fb6afbb2e2df2867993b3fb47c368",
+    "tree": "9277a746e20075a5616d7502d41772641f8b8c3f"
+  },
+  "sourceUnchanged": true
+}

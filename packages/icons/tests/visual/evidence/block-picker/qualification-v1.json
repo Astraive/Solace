@@ -1,0 +1,466 @@
+{
+  "acceptedBase": {
+    "revision": "662c464b857d91cf712d838ab7ee4f79d23a8b51",
+    "tree": "71c485b0f523b9e2c6508f2823887a3c961a1aa7"
+  },
+  "actualBrowser": {
+    "desktopWebView": "Not run",
+    "geometryAccepted": 8,
+    "images": {
+      "board-dark-dpr1.png": {
+        "bytes": 72750,
+        "sha256": "10fcbdbb55c19eb1fbeb095d4f6a5f5ea77a0f81a809afa86577568826e6cab5"
+      },
+      "board-dark-dpr2.png": {
+        "bytes": 182533,
+        "sha256": "8f6552adf3f684c009d15c5c151d5ffb1126f544d90574455c865f65223a4e87"
+      },
+      "board-light-dpr1.png": {
+        "bytes": 72978,
+        "sha256": "8609d60bc5bc794eca115e68f6e140ae22a962f24cf804f08683dae1f2dd38f7"
+      },
+      "board-light-dpr2.png": {
+        "bytes": 181806,
+        "sha256": "e26e9cee3073739fe897d3e31140fc4f78d45146388c4ac41127b7e3924c47a5"
+      },
+      "geometry-240px.png": {
+        "bytes": 20204,
+        "sha256": "3b1536bcc2ee97ad100f5ea96d80e3cc50e976d0e8d2f4d03ba2f8d57ec28e70"
+      }
+    },
+    "nativeSamples": 384,
+    "pairs": 288,
+    "receipt": {
+      "compression": "gzip level9 mtime0 exact lossless raw",
+      "packed": {
+        "bytes": 15613,
+        "sha256": "27e926d3bb5f525df70ed5a18f67d84756a196d8cf80fb1e898d897726e54044"
+      },
+      "raw": {
+        "bytes": 322806,
+        "sha256": "a712d1e4814add9442daf1b19a02f7b4c81078c7affff7201d7898fc18a3841b"
+      }
+    }
+  },
+  "actualPack": {
+    "priorCorrectedPreview": {
+      "actualBundleGraphArchiveIdentical": true,
+      "receipt": {
+        "bytes": 13953,
+        "sha256": "cb1f0a16d8580d0eef914a8c1e9f18eda71aeebc09c0b56fdac15da713002814"
+      },
+      "source": {
+        "bunLock": {
+          "bytes": 1429,
+          "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+        },
+        "revision": "3b1f61f8309ab11a52b0e15d16a442f3604a02c2",
+        "tree": "768599625815577f7392080cc4f2f64491d0790d"
+      }
+    },
+    "productionExports": "Not implemented by this issue. A real isolated private Bun-selected source consumer only.",
+    "receipt": {
+      "bytes": 13953,
+      "sha256": "80640db71e683f5f00cd98761dd0424730b069a8c3d8bc1035d164fc49da01f6"
+    },
+    "roles": {
+      "eager-calibration": {
+        "archive": {
+          "bytes": 919,
+          "sha256": "fd9582302f31ae152d25ad74f47ddd5e68732df7b240f401506e3366dbb6ed87"
+        },
+        "bundle": {
+          "bytes": 3037,
+          "sha256": "81c40cd254e6e14b5fcff500002a41ca6aba5d9c37433c7138b5b0549430f79c"
+        },
+        "graph": {
+          "bytes": 3109,
+          "sha256": "6a517a75449959dd0d28d2d31253f2e6d25f062cedee837947f42bdc3c33343d"
+        },
+        "observed": {
+          "bytes": 2686,
+          "sha256": "6ac87143bd9f14961ed0d96158bffef3e1eddb02d1010f5077c93115fe6fab72"
+        },
+        "regularFiles": {
+          "package/dist/index.js": {
+            "bytes": 3037,
+            "sha256": "81c40cd254e6e14b5fcff500002a41ca6aba5d9c37433c7138b5b0549430f79c"
+          },
+          "package/package.json": {
+            "bytes": 143,
+            "sha256": "dfd8fe87325eb49dcf22fb72488bed5f69bcf16029051fcfcfcc1498253933c8"
+          }
+        },
+        "selectedOnlyDisposition": "Refused",
+        "selectedOnlyReason": "unused-source-in-output"
+      },
+      "selected": {
+        "archive": {
+          "bytes": 534,
+          "sha256": "e397c7d7501cb4ca0d6bec751fcce0e58bb74cbd3a0b857ea4e5edb59cb78be0"
+        },
+        "bundle": {
+          "bytes": 727,
+          "sha256": "94a536169c766b0122b8cdda85a47387b05bb48ddc86ff947e7dcb332a52747c"
+        },
+        "graph": {
+          "bytes": 1035,
+          "sha256": "fa38a43dcba47660128281097032b568f888ead37e83d8cd1258b2a0c228fc60"
+        },
+        "observed": {
+          "bytes": 588,
+          "sha256": "4148d6e32b6cd18fa56c643d5381f67681082087af1560cd3a240be5265f622f"
+        },
+        "regularFiles": {
+          "package/dist/index.js": {
+            "bytes": 727,
+            "sha256": "94a536169c766b0122b8cdda85a47387b05bb48ddc86ff947e7dcb332a52747c"
+          },
+          "package/package.json": {
+            "bytes": 143,
+            "sha256": "dfd8fe87325eb49dcf22fb72488bed5f69bcf16029051fcfcfcc1498253933c8"
+          }
+        },
+        "selectedOnlyDisposition": "Pass",
+        "selectedOnlyReason": null
+      }
+    }
+  },
+  "actualTests": {
+    "bootstrap": {
+      "expectations": 125,
+      "fail": 0,
+      "log": {
+        "bytes": 1369,
+        "sha256": "a36104e3f21a4423c8ffb1f9452564f6f64c41fc1fcc94e7b443eab50a9527f1"
+      },
+      "passed": 17
+    },
+    "icon": {
+      "expectations": 377,
+      "fail": 0,
+      "log": {
+        "bytes": 5224,
+        "sha256": "7fed383e6e37e252fee0334ac72b0b6f2686534e70fdc29a2c42599722087dad"
+      },
+      "passed": 56
+    },
+    "packCalibration": {
+      "log": {
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      },
+      "passed": 2
+    },
+    "pixelCalibration": {
+      "log": {
+        "bytes": 100,
+        "sha256": "fa9e549b5282129682c1e092d18a744554c02e5f67a8689ec77210fa65a4947e"
+      },
+      "passed": 2
+    },
+    "strict": {
+      "files": 258,
+      "log": {
+        "bytes": 43,
+        "sha256": "430353e2371670c6e5b039c709ef464fef27e6b4eed688070212332c16e8ad11"
+      },
+      "status": "Pass"
+    },
+    "workspaceCheck": {
+      "log": {
+        "bytes": 268,
+        "sha256": "9275c233b621c2cbdc4dabf4fdfc13aad27621998c081d54598a450eca022e5d"
+      },
+      "status": "Pass"
+    }
+  },
+  "earlierActual": {
+    "packFailure": {
+      "actualBuildWasSuccessfulBeforePack": true,
+      "exactPriorReceipt": {
+        "bytes": 2289,
+        "sha256": "9c5f2e5e766200ef8f9c2909e5658945b28abffa0ef02ab7724fd3b381cfe597"
+      },
+      "failure": "Pinned Bun 1.5 pack refuses both --filename and --destination; actual first metafile output normalized ./index.js. Corrected destination-only pack, verified actual output basename separately from physical dist/index.js and compared pack member bytes.",
+      "rawLocalLogPins": {
+        "build.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "build.stdout": {
+          "bytes": 62,
+          "sha256": "a5444483f874a7e779c067ea74fd36e5684761a8da4a35bafb23dfdb0a3b8dca"
+        },
+        "pack.stderr": {
+          "bytes": 205,
+          "sha256": "073f29332a5d2ee6a12983e0bbd2d5f14c6335ac5bf7ec8adca4a59c5e7bcf61"
+        },
+        "pack.stdout": {
+          "bytes": 28,
+          "sha256": "6a0d98fee7c8d08482263a43a994d7bef8be8f93af1fbcdfe3413babae137063"
+        }
+      },
+      "retention": "Earlier observed failure raw finite receipt retained; original command-local logs pinned, not copied to avoid local paths.",
+      "status": "Fail"
+    },
+    "visualPreview": {
+      "finalActualPngsByteIdentical": true,
+      "receipt": {
+        "bytes": 322806,
+        "sha256": "2099067ed629f3f11a8c6683bb5ee42d3f1f28369c509cc4b9a1ee79ca81c3f6"
+      },
+      "source": "560206b037d0ae33e4c445c934bfab193149da36"
+    }
+  },
+  "exclusions": [
+    "Desktop WebView and other browser/device/assistive technology Not run",
+    "No product core blocks or renderer behavior, or application package distribution",
+    "No changes to root/package/lock/export boundary; ICON-009 owns actual public/local per-glyph entrypoint map",
+    "No external assets/font paths, asset license or release assumption"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 6861,
+      "sha256": "f2f75abada65cbaace4fa2998509190aaa6603d3453014217982f99aefe9d9f4"
+    },
+    "board-dark-dpr1.png": {
+      "bytes": 72750,
+      "sha256": "10fcbdbb55c19eb1fbeb095d4f6a5f5ea77a0f81a809afa86577568826e6cab5"
+    },
+    "board-dark-dpr2.png": {
+      "bytes": 182533,
+      "sha256": "8f6552adf3f684c009d15c5c151d5ffb1126f544d90574455c865f65223a4e87"
+    },
+    "board-light-dpr1.png": {
+      "bytes": 72978,
+      "sha256": "8609d60bc5bc794eca115e68f6e140ae22a962f24cf804f08683dae1f2dd38f7"
+    },
+    "board-light-dpr2.png": {
+      "bytes": 181806,
+      "sha256": "e26e9cee3073739fe897d3e31140fc4f78d45146388c4ac41127b7e3924c47a5"
+    },
+    "eager-calibration-graph.json": {
+      "bytes": 3109,
+      "sha256": "6a517a75449959dd0d28d2d31253f2e6d25f062cedee837947f42bdc3c33343d"
+    },
+    "eager-calibration-observed.json": {
+      "bytes": 2686,
+      "sha256": "6ac87143bd9f14961ed0d96158bffef3e1eddb02d1010f5077c93115fe6fab72"
+    },
+    "geometry-240px.png": {
+      "bytes": 20204,
+      "sha256": "3b1536bcc2ee97ad100f5ea96d80e3cc50e976d0e8d2f4d03ba2f8d57ec28e70"
+    },
+    "pack-receipt.json": {
+      "bytes": 13953,
+      "sha256": "80640db71e683f5f00cd98761dd0424730b069a8c3d8bc1035d164fc49da01f6"
+    },
+    "prior-pack-failure.json": {
+      "bytes": 2289,
+      "sha256": "9c5f2e5e766200ef8f9c2909e5658945b28abffa0ef02ab7724fd3b381cfe597"
+    },
+    "render-receipt.json.gz": {
+      "bytes": 15613,
+      "sha256": "27e926d3bb5f525df70ed5a18f67d84756a196d8cf80fb1e898d897726e54044"
+    },
+    "selected-graph.json": {
+      "bytes": 1035,
+      "sha256": "fa38a43dcba47660128281097032b568f888ead37e83d8cd1258b2a0c228fc60"
+    },
+    "selected-observed.json": {
+      "bytes": 588,
+      "sha256": "4148d6e32b6cd18fa56c643d5381f67681082087af1560cd3a240be5265f622f"
+    }
+  },
+  "measuredSource": {
+    "clean": true,
+    "revision": "995fc1a9c17fb6afbb2e2df2867993b3fb47c368",
+    "rootLock": {
+      "bytes": 1429,
+      "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+    },
+    "tree": "9277a746e20075a5616d7502d41772641f8b8c3f"
+  },
+  "registry": {
+    "newCount": 8,
+    "newSources": {
+      "code-block": {
+        "bytes": 277,
+        "sha256": "a28dcb98dd9ecb9946f3db27c7b22d4b2d5ec68f1e5523bc3b55d867fa73292f"
+      },
+      "heading": {
+        "bytes": 215,
+        "sha256": "6a99e2bfd77cb5298e6b6de4a79a70e236659b8b620513d6a3d31a6a89d8d14d"
+      },
+      "image": {
+        "bytes": 293,
+        "sha256": "63c46f1a61b8034abbcef1a8b5c3d3388edac2c16144be4129b3fe0b65e748d8"
+      },
+      "list-bulleted": {
+        "bytes": 400,
+        "sha256": "61f6451715d3c93e7959e72b223cdfe3bd15add7f0134b6485d5ab3025f1ed35"
+      },
+      "list-numbered": {
+        "bytes": 339,
+        "sha256": "60b730f907e391485f97cd0193f91d2efa0c6d03955a75cac230ad28eb75925c"
+      },
+      "paragraph": {
+        "bytes": 227,
+        "sha256": "f330deb3b4143b6558fb7ed42e1aeb74ab39ce38b9a224379491d9ff45df13e2"
+      },
+      "quote": {
+        "bytes": 288,
+        "sha256": "5c44eb3ba12ed76cf6e5e796808ee6f5f8a638e3dd3a0d58e8719e0900bb44bb"
+      },
+      "table": {
+        "bytes": 268,
+        "sha256": "096cae7e29f667af799ccf19c084c82892c37f8cd5eeff36997dbc62bfac8016"
+      }
+    },
+    "priorCount": 16,
+    "priorRowsPreserved": {
+      "bold": {
+        "canonicalRowSha256": "2c46dfb4671c2a3db2b0eb766f0567bb507ed02e69c4fa563eea423ecc46388b",
+        "source": {
+          "bytes": 320,
+          "sha256": "abea54efac35aa1466c1b78a346b18d774fe69709eef8b614fcef21f31123c42"
+        }
+      },
+      "check": {
+        "canonicalRowSha256": "7317eb37b344531d9a83c6e716b399db590d61501adf6ac4c49f690c0b348a52",
+        "source": {
+          "bytes": 209,
+          "sha256": "c47830118442038feaceb914842b83be2813f4a68fe234315b3c76a9ab6aea4a"
+        }
+      },
+      "drag-handle": {
+        "canonicalRowSha256": "157c53ba422559bcd9d7b74e94ab7b74eb1ef625f3d323c37bee7d720910490a",
+        "source": {
+          "bytes": 408,
+          "sha256": "cda018ade4633fe9fef82147537fe87344a137d7359102db5e7664eb011208ac"
+        }
+      },
+      "error": {
+        "canonicalRowSha256": "1daaa751b228b6837e9de8804bd0f51bbc964d32c29fa84db946464744b3a492",
+        "source": {
+          "bytes": 286,
+          "sha256": "9c80a74745633092c2bf1a1bbad2470aa0010a8d26f1900431feebb7ea6ed7cd"
+        }
+      },
+      "inline-code": {
+        "canonicalRowSha256": "baa89b4621a63a66fef28cdf79476a8e24f87d7e8cf2eb74f50cfced607d5170",
+        "source": {
+          "bytes": 250,
+          "sha256": "657073f42fa851ee313dfab3ec0f1b18ff1d50634cc73fd37d9c739fee4800a1"
+        }
+      },
+      "insert-block": {
+        "canonicalRowSha256": "a0c421b21833d5bf857036a339aed6e69b03fefad831d39d3822e89a5e2fa588",
+        "source": {
+          "bytes": 300,
+          "sha256": "2d66dbadae1d4a1ad68cd18ced2290764bbf00dc3f1db56388d42cef28ad9b34"
+        }
+      },
+      "italic": {
+        "canonicalRowSha256": "1e343c183469751e3393b51de05ef4d288c41d836deddb0e7592ed2cc733a6c7",
+        "source": {
+          "bytes": 218,
+          "sha256": "5d258390e0f76fe99b5f6b6fb0c163a3d3d353944edc5f082a9adbf6cf81e112"
+        }
+      },
+      "link": {
+        "canonicalRowSha256": "62684f814e24b8f5083bf13b52dbc7be5d728ea3014743383c6693d6e6ce40a3",
+        "source": {
+          "bytes": 333,
+          "sha256": "545b5076404e7d684756c02ee3b1685cca5dfb5ec5d80e4ce87f02652daa1476"
+        }
+      },
+      "lock": {
+        "canonicalRowSha256": "1fdee633f88b6ef6ee789b62004bd3ba2240b553b697cec2be6dcb43e7387a45",
+        "source": {
+          "bytes": 332,
+          "sha256": "da84d9334fb70e0fca3af8fb9cc548563484e438bcf7ce643aed77bfb79b7d77"
+        }
+      },
+      "redo": {
+        "canonicalRowSha256": "6169664ae1efc5fb498b87f6e0457919539d9c99a063c5243db4583528c46c1c",
+        "source": {
+          "bytes": 271,
+          "sha256": "8d969a4052ce13884839f1c0930716cb9c8cf22cd862749c767341cac4dc6c36"
+        }
+      },
+      "remove-block": {
+        "canonicalRowSha256": "50d62327e4c77a29f6ffdcf6d2a517e8834202f7681d67cf9739c886a89ae0f0",
+        "source": {
+          "bytes": 259,
+          "sha256": "62b7588ff7df3a38f1b0c5bb6d9571c2873a4dbcff77adac91aa8d18d2102146"
+        }
+      },
+      "strikethrough": {
+        "canonicalRowSha256": "5fc535bbc82133102f5aa5d083d4e1a4c27c1e821ea8b96101ff9c35a466196f",
+        "source": {
+          "bytes": 347,
+          "sha256": "b2144f30c450638840713881fa0e12c21c2c3cfa3a3d876330fec0df8c9de419"
+        }
+      },
+      "trash": {
+        "canonicalRowSha256": "b1f5f890aff11dac3d9d0900a95a0d5a0586345d2a0f1db290ccd4b43f9ccfe9",
+        "source": {
+          "bytes": 294,
+          "sha256": "1d3ace481a5b9f8a8379094b75a39b8edf4b29e22f09fa1c139c4ee74004d265"
+        }
+      },
+      "underline": {
+        "canonicalRowSha256": "55820ce4d3d7e9d04f7e9d2e0ba2e2f44ecda0d23b32793805c0198ac1f7b88c",
+        "source": {
+          "bytes": 263,
+          "sha256": "a5dc26a9b0843e58620f81ee5066d2eaa4f74b1983508a7f8002f12e98eddd2e"
+        }
+      },
+      "undo": {
+        "canonicalRowSha256": "06ea8b457082128cd48f0d9698010a7e638037c55f1d654bb1bc1f1cbcb13114",
+        "source": {
+          "bytes": 272,
+          "sha256": "861d2ae632af4aa2411fa72ee6c2ffe07784e67f09281c740a2b73bb422419cd"
+        }
+      },
+      "warning": {
+        "canonicalRowSha256": "f40f1aaa67e3aa1d73d19f072cdbf86cd33c8f646ba12726370cc01f4fbf3330",
+        "source": {
+          "bytes": 270,
+          "sha256": "db18f022f3372fa6f41c25e87c7873bc623f2c034086daa5fc0f769992dc21d5"
+        }
+      }
+    },
+    "registration": {
+      "bytes": 39875,
+      "sha256": "6edb8b39478c6947ee5c93c7245832ec0df80d81d139edfe6101a0f5dfd02ce4"
+    },
+    "rowHashMethod": "UTF-8 JSON sort keys, compact separators, default ASCII escape, no LF; source bytes separately pinned",
+    "total": 24
+  },
+  "review": {
+    "final": "Independent DOC (doc_status) final exact actual source/optical/pack Pass, date 2026-12-30. Inspected all four actual light/dark/DPR native-size boards and enlarged geometry; recomputed all384 masks/bounds/counts, eight strict aperture checks, all5 final PNGs exact previously observed preview, all16 unchanged prior source rows/assets. Actual selected paragraph+quote graph/bundle/two-file archive and executed exact original source bytes, eager eight-source actual and selected-only refused unused-source-in-output; raw logs and metadata/pack/archive pins exact. No production/device/desktop/licence claim.",
+    "source": "Independent DOC exact eight original private source drawings and geometry/construction notes reviewed before serial registration."
+  },
+  "schema": "solace.icons.block-picker-qualification.v1",
+  "scope": "Original eight default glyphs on actual local sandboxed Chromium native-size boards and actual private selected-source Bun build/pack/execution. No product block implementation, exported icon package or desktop/assistive device support.",
+  "testFirst": {
+    "missingAuditor": {
+      "exit": 1,
+      "log": {
+        "bytes": 591,
+        "sha256": "c76ef8113843d1af30c7ed2ae9d44cff5856b13748c520415e32269d6e60946c"
+      }
+    },
+    "missingCatalog": {
+      "exit": 1,
+      "log": {
+        "bytes": 866,
+        "sha256": "4966efb440443fa527ec09f55c7ad91a982398d088e324e85c2707b2d557b190"
+      }
+    }
+  },
+  "ticket": "ICON-005"
+}
