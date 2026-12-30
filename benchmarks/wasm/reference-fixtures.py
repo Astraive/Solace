@@ -208,7 +208,13 @@ def derive(size, plan, original):
                     "digestStatus": "not-computed", "findingCount": 0, "hostAdmission": "known-pending",
                     "diagnostic": None, "reportLimit": None},
     }
-    return fixture, {name: initial, command_name: command}
+    return fixture, {
+        name: initial, command_name: command,
+        f"portable-edited-rich-{size}.json": edited,
+        f"snapshot-initial-rich-{size}.bin": snap,
+        f"snapshot-edited-rich-{size}.bin": snap_edited,
+        f"response-rich-{size}.bin": response,
+    }
 
 
 def manifest_and_inputs():
@@ -235,7 +241,7 @@ def main():
     if not __debug__:
         raise RuntimeError("optimized-python-refused")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, help="fresh absent directory, six portable/SDP1 input files")
+    parser.add_argument("--output", type=Path, help="fresh absent directory, six inputs and twelve expected output files")
     args = parser.parse_args()
     actual, files = manifest_and_inputs()
     check(actual == json.loads(PINS.read_text()), "frozen oracle manifest mismatch")
