@@ -16,8 +16,9 @@ brand kit, actual shipped UI, supported platform or release authorization.
    visual direction, use the
    [moodboard/material procedure](foundation/moodboard-and-material.md)
    and resolve a coherent direction before extending it to many surfaces.
-   Branding remains explicitly pending in the
-   [brand brief](foundation/brand-brief.md).
+   Use the owner-supplied [brand identity](../branding/README.md) and
+   [brand brief](foundation/brand-brief.md); unfinished typography and
+   unqualified surfaces remain explicitly out of scope.
 3. Open the guide for the actual surface(s) and component concerns.
    Use [layout and copy guidance](foundation/layout-and-copy.md) to
    make choices based on content, audience and behavior, not generic
@@ -37,7 +38,7 @@ brand kit, actual shipped UI, supported platform or release authorization.
 
 | Area | Read before work |
 | --- | --- |
-| Design intake, material and identity | [Brief and direction](foundation/brief-and-direction.md), [moodboard](foundation/moodboard-and-material.md), [pending brand brief](foundation/brand-brief.md), [layout/copy](foundation/layout-and-copy.md) |
+| Design intake, material and identity | [Brief and direction](foundation/brief-and-direction.md), [moodboard](foundation/moodboard-and-material.md), [brand brief](foundation/brand-brief.md), [layout/copy](foundation/layout-and-copy.md) |
 | Working editor and standalone SDK examples | [Editor and SDK](surfaces/editor-and-sdk.md) |
 | Workspace, data lists, dashboards and operations | [Workspace and dashboards](surfaces/workspace-and-dashboards.md) |
 | Desktop WebView and native/mobile | [Native and desktop](surfaces/native-and-desktop.md) |

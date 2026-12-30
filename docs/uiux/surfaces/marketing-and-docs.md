@@ -39,8 +39,10 @@ test, prototype or staged build is not release or performance proof.
 
 Visual range is allowed where the brief and an approved brand permit it;
 avoid replacing functional editor semantics with promotional art direction.
-While Solace's [brand brief](../foundation/brand-brief.md) is pending,
-maintain the existing constraints and use only approved material.
+Follow Solace's [brand brief](../foundation/brand-brief.md) and
+[brand identity](../../branding/README.md). Maintain the existing functional
+constraints and use only approved material; do not substitute concept art or
+unvalidated font designs.
 
 ## Documentation and longer reading
 

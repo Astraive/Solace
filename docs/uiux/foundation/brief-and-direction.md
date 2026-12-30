@@ -47,7 +47,7 @@ Examples of surface-specific choices:
 
 Use [moodboard review](moodboard-and-material.md) when selecting meaningful
 visual direction, not when fixing a routine bug. New brand direction
-must follow the [pending brand brief](brand-brief.md). Existing accepted
+must follow the [brand brief](brand-brief.md). Existing accepted
 [design-system rules](../../standards/design-system.md) retain authority.
 
 ## Build the smallest convincing example
