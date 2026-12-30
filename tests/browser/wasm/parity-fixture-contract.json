@@ -1,0 +1,39 @@
+{
+  "schema": "solace.wasm-parity-fixture-artifact.v1",
+  "metadataVersion": 1,
+  "scope": "wasm010-sealed-parity-fixture-v1",
+  "bridgeDesign": "solace-sealed-parity-verification-v1",
+  "abiRevision": 1,
+  "wireKind": "wasm010-synthetic-parity-observation-v1",
+  "wireRevision": 1,
+  "actualFamilies": [
+    "run-sealed-synthetic-parity-v1"
+  ],
+  "unavailableFullFamilies": [
+    "dispatch",
+    "explicit-snapshot",
+    "close",
+    "undo",
+    "redo",
+    "portable-import-export"
+  ],
+  "validationProfile": "core-validation-v1",
+  "segmentationProfile": "uax29-17.0.0-default-egc",
+  "portableReader": {
+    "format": "solace.document",
+    "formatVersion": 1,
+    "encoding": "utf8-json",
+    "editableScope": "sealed original synthetic fixture only; no caller-supplied document"
+  },
+  "initializationModes": [
+    "explicit-verified-local-resource-bytes"
+  ],
+  "limits": {
+    "metadataBytes": 16384,
+    "artifactEntries": 32,
+    "identityUtf8Bytes": 256,
+    "initializationAggregateBinaryBytes": 134217728,
+    "sealedObservationBytes": 1048576,
+    "sealedFixtureRunsPerInstance": 1
+  }
+}
