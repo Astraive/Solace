@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and exercise the private SDK change stream entry in a fresh external consumer.
+"""Build and exercise the private SDK extension/change stream entry in a fresh external consumer.
 
 This verifies scoped recording-binding lifecycle and projection, not a
 registry release, real engine binding or browser runtime.
@@ -7,6 +7,8 @@ registry release, real engine binding or browser runtime.
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import importlib.util
 import json
 import os
@@ -26,6 +28,7 @@ EXPECTED_ENTRIES = {
     "package/dist/session.d.ts": "dist/session.d.ts",
     "package/dist/commands.d.ts": "dist/commands.d.ts",
     "package/dist/changes.d.ts": "dist/changes.d.ts",
+    "package/dist/extensions.d.ts": "dist/extensions.d.ts",
 }
 
 
@@ -107,37 +110,63 @@ def main() -> None:
             require(content == (SDK / relative).read_bytes(), "pack-builtin-mismatch")
             artifacts.append({"path": relative, "sizeBytes": len(content), "sha256": helper.hbytes(content)})
 
-    # A genuinely separate package manager install of the one local tarball:
-    # no source aliases, workspace links, registry packages or root lock edits.
-    consumer = out / "consumer"
-    consumer.mkdir()
-    helper.write(consumer / "package.json", {"name": "solace-sdk-local-consumer", "private": True,
-                 "type": "module", "dependencies": {"solace-sdk": "file:../pack/solace-sdk-0.0.0.tgz"}})
-    consumer_cache = out / "consumer-cache"
-    consumer_cache.mkdir()
-    consumer_env = {**env, "BUN_INSTALL_CACHE_DIR": str(consumer_cache)}
-    run("consumer-install", bun, ["install", "--ignore-scripts", "--prefer-offline"], consumer, child_env=consumer_env)
-    installed = consumer / "node_modules/solace-sdk"
-    require(installed.is_dir() and not installed.is_symlink(), "consumer-not-local-installed-package")
-    # Bun 1.5's installer adds a private .bun-tag bookkeeping file, not a
-    # tar member or SDK output. Keep its identity separate from package bytes.
-    tag = installed / ".bun-tag"
-    require(tag.is_file() and not tag.is_symlink(), "installer-tag")
-    require(not any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in installed.rglob("*"))
-            and sorted(p.relative_to(installed).as_posix() for p in installed.rglob("*") if p.is_file())
-            == sorted([*EXPECTED_ENTRIES.values(), ".bun-tag"]), "installed-file-inventory")
-    installer_metadata = {"name": ".bun-tag", "sizeBytes": tag.stat().st_size, "sha256": helper.hfile(tag)}
-    for entry in artifacts:
-        file = installed / entry["path"]
-        require(file.is_file() and not file.is_symlink()
-                and file.stat().st_size == entry["sizeBytes"]
-                and helper.hfile(file) == entry["sha256"], "installed-artifact-mismatch")
+    # Seed one local tar-only lock, then install a separate fresh consumer
+    # with its exact frozen lock and a separate empty cache (no workspace
+    # aliases, dependency downloads, installer scripts or registry package).
+    archive_pin = {"sizeBytes": archive.stat().st_size, "sha256": helper.hfile(archive)}
+    tar_integrity = "sha512-" + base64.b64encode(hashlib.sha512(archive.read_bytes()).digest()).decode()
+    consumer_json = (json.dumps({"name": "solace-sdk-local-consumer", "private": True,
+        "type": "module", "dependencies": {"solace-sdk": "file:../pack/solace-sdk-0.0.0.tgz"}}, indent=2) + "\n").encode()
+    consumer_installs = {}
+    expected_lock = None
+    for mode in ("seed", "frozen"):
+        consumer = out / ("consumer-" + mode)
+        consumer.mkdir()
+        (consumer / "package.json").write_bytes(consumer_json)
+        if expected_lock is not None:
+            (consumer / "bun.lock").write_bytes(expected_lock)
+        consumer_cache = out / ("cache-" + mode)
+        consumer_cache.mkdir()
+        consumer_env = {**env, "BUN_INSTALL_CACHE_DIR": str(consumer_cache)}
+        args = ["install", "--offline", "--ignore-scripts", "--save-text-lockfile"]
+        if mode == "frozen":
+            args.append("--frozen-lockfile")
+        run(mode + "-consumer-install", bun, args, consumer, child_env=consumer_env)
+        lock = (consumer / "bun.lock").read_bytes()
+        require(0 < len(lock) <= 8192 and (consumer / "package.json").read_bytes() == consumer_json
+                and b"file:../pack/solace-sdk-0.0.0.tgz" in lock
+                and tar_integrity.encode() in lock and b"workspace:" not in lock and b"https://" not in lock
+                and b"http://" not in lock, "consumer-local-lock-scope")
+        if expected_lock is None:
+            expected_lock = lock
+        else:
+            require(lock == expected_lock, "frozen-consumer-lock-drift")
+        modules = consumer / "node_modules"
+        require(modules.is_dir() and not modules.is_symlink()
+                and {p.name for p in modules.iterdir()} == {"solace-sdk"}, "consumer-dependency-inventory")
+        installed = modules / "solace-sdk"
+        require(installed.is_dir() and not installed.is_symlink(), "consumer-not-local-installed-package")
+        tag = installed / ".bun-tag"
+        require(tag.is_file() and not tag.is_symlink(), "installer-tag")
+        require(not any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in installed.rglob("*"))
+                and sorted(p.relative_to(installed).as_posix() for p in installed.rglob("*") if p.is_file())
+                == sorted([*EXPECTED_ENTRIES.values(), ".bun-tag"]), "installed-file-inventory")
+        installer_metadata = {"name": ".bun-tag", "sizeBytes": tag.stat().st_size, "sha256": helper.hfile(tag)}
+        for entry in artifacts:
+            file = installed / entry["path"]
+            require(file.is_file() and not file.is_symlink()
+                    and file.stat().st_size == entry["sizeBytes"]
+                    and helper.hfile(file) == entry["sha256"], "installed-artifact-mismatch")
+        consumer_installs[mode] = {"lock": {"sizeBytes": len(lock), "sha256": helper.hbytes(lock)},
+                                   "artifactsMatch": True, "installerMetadata": installer_metadata}
+    require(expected_lock is not None and consumer.name == "consumer-frozen"
+            and helper.hfile(archive) == archive_pin["sha256"], "consumer-archive-identity")
 
     consumer_test = """import { strict as assert } from "node:assert";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["SDK_COMPACT_DELIVERY_VERSION", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "openSession", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -192,9 +221,66 @@ assert.equal(typeof globalThis.document, "undefined");
 assert.equal(typeof globalThis.window, "undefined");
 assert.equal(fileURLToPath(import.meta.resolve("solace-sdk")),
              join(process.cwd(), "node_modules/solace-sdk/dist/index.js"));
+// Separate explicit extension registry and recorded authority. The installed
+// public entry (not a workspace alias) composes the opt-in stream normally.
+assert.equal(sdk.SDK_EXTENSION_CONTRACT,"sdk-extension-v1");
+let extOpens=0,extCaptures=0,extProposals=0,extInvokes=0,extReleases=0,extDetaches=0,extNotify;
+const extBase=Object.freeze({documentId:"extension-doc",lineageId:"packed-extension-lineage",revision:"0"});
+const extNext=Object.freeze({...extBase,revision:"1"});
+const extChanges={rootListChanged:false,affectedIds:["P","G"],records:[{kind:"Insert",id:"P",parent:"G",index:0,
+  block:{type:"paragraph",headingLevel:0,text:"ink",markRuns:[]}}],selection:{kind:"unrequested"}};
+const extDelivery={context:extNext,value:{version:sdk.SDK_COMPACT_DELIVERY_VERSION,baseRevision:"0",changes:extChanges}};
+const extFactory={contract:sdk.SDK_SESSION_CONTRACT,profile:"packed-extension-stream-v1",open(req){
+  extOpens++;assert.equal(req.documentId,extBase.documentId);
+  return {identity:extBase,capture(){extCaptures++;return {context:extBase,value:{rootChildIds:["G"],blocks:[
+    {id:"G",type:"group",headingLevel:0,text:"",markRuns:[],properties:[],childIds:[]}]}};},
+    invoke(operation){extInvokes++;assert.deepEqual(operation.context,extBase);assert.equal(operation.command.operations[0].id,"P");
+      extNotify(extDelivery);return {kind:"changed",context:extNext,baseRevision:"0",changes:extChanges};},
+    subscribe(listener){extNotify=listener;return ()=>{extDetaches++;extNotify=undefined;};},release(){extReleases++;}};
+}};
+const scope={bindingProfile:extFactory.profile,schema:{id:"solace.review-core",version:1,validationProfile:"core-validation-v1",
+  segmentationProfile:"uax29-17.0.0-default-egc"},portable:{format:"solace.document",formatVersion:1,encoding:"utf8-json"},
+  requiredFeatures:[],optionalFeatures:[]};
+const capabilities={scope,blocks:["group","paragraph"],operations:["insert"],codecDirections:[],presentation:[]};
+const meta={revision:1,api:{major:1,minimumMinor:0,maximumMinor:0},
+  origin:{kind:"custom",maintainer:"synthetic packed recording fixture",sourceSha256:"a".repeat(64)},
+  compatibility:scope,renderers:[],codecs:[]};
+const first={...meta,id:"fixture.structure",blocks:[{id:"fixture.structure.group",blockType:"group"}],
+  commands:[{id:"fixture.structure.insert",operations:["insert"],propose(context,intent){
+    assert.deepEqual(context,extBase);assert.equal(intent,"insert");extProposals++;
+    return {operations:[{kind:"insert",parent:{kind:"block",id:"G"},index:0,id:"P",block:{type:"paragraph",text:"ink",markRuns:[]}}],
+      selection:{kind:"unrequested"},history:{kind:"command"}};
+  }}]};
+const second={...meta,id:"fixture.text",blocks:[{id:"fixture.text.paragraph",blockType:"paragraph"}],commands:[]};
+const duplicate=sdk.registerExtensions(extFactory,capabilities,[first,first]);
+const wrongVersion=sdk.registerExtensions(extFactory,capabilities,[{...first,api:{major:2,minimumMinor:0,maximumMinor:0}}]);
+assert.deepEqual(duplicate,{kind:"refused",reason:"duplicate-extension-id"});
+assert.deepEqual(wrongVersion,{kind:"refused",reason:"incompatible-api-version"});
+assert.deepEqual([extOpens,extProposals,extInvokes],[0,0,0]);
+const admitted=sdk.registerExtensions(extFactory,capabilities,[first,second]);
+assert.equal(admitted.kind,"registered");
+assert.deepEqual(admitted.registry.extensions.map(x=>x.id),["fixture.structure","fixture.text"]);
+const extSession=await sdk.openRegisteredSession(admitted.registry,{kind:"open",documentId:extBase.documentId,input:null});
+const extStream=await sdk.attachChanges(extSession),extEvents=[];
+const extUnsubscribe=extStream.subscribe(event=>{extEvents.push(event.kind);});
+const outcome=await sdk.invokeRegisteredCommand(admitted.registry,extSession,"fixture.structure.insert",extBase,"insert");
+assert.equal(outcome.kind,"changed");assert.equal(extStream.context.revision,"1");
+assert.equal(extStream.view.blocks[1].text,"ink");
+extNotify(extDelivery);
+assert.deepEqual(extEvents,["snapshot","delta"]);
+assert.deepEqual(await sdk.invokeRegisteredCommand(admitted.registry,extSession,"fixture.structure.insert",extBase,"insert"),
+  {kind:"extension-refused",reason:"wrong-revision"});
+extUnsubscribe();await extSession.dispose();await extSession.dispose();
+assert.deepEqual([extOpens,extCaptures,extProposals,extInvokes,extReleases,extDetaches],[1,1,1,1,1,1]);
+let privateSubpathRefused=false;
+try { await import("solace-sdk/extensions"); } catch {privateSubpathRefused=true;}
+assert.equal(privateSubpathRefused,true);
+const extension={contract:sdk.SDK_EXTENSION_CONTRACT,order:admitted.registry.extensions.map(x=>x.id),
+  refusals:[duplicate.reason,wrongVersion.reason],opens:extOpens,captures:extCaptures,proposals:extProposals,
+  invokes:extInvokes,releases:extReleases,detaches:extDetaches,events:extEvents,privateSubpathRefused};
 console.log(JSON.stringify({contract:sdk.SDK_SESSION_CONTRACT,domFree:true,
   resolved:"node_modules/solace-sdk/dist/index.js",runtime:process.versions.bun?"bun":"node",
-  disposed:session.state,releaseCount:released,detachCount:detached,authorityCalls,captureCalls,events}));
+  disposed:session.state,releaseCount:released,detachCount:detached,authorityCalls,captureCalls,events,extension}));
 """
     (consumer / "consumer.mjs").write_text(consumer_test)
     observed = {}
@@ -203,13 +289,20 @@ console.log(JSON.stringify({contract:sdk.SDK_SESSION_CONTRACT,domFree:true,
         require(body == {"contract": "sdk-session-v1", "domFree": True,
                 "resolved": "node_modules/solace-sdk/dist/index.js", "runtime": name,
                 "disposed": "disposed", "releaseCount": 1, "detachCount": 1, "authorityCalls": 0,
-                "captureCalls": 1, "events": ["snapshot", "delta"]}, "consumer-observation")
+                "captureCalls": 1, "events": ["snapshot", "delta"],
+                "extension": {"contract": "sdk-extension-v1", "order": ["fixture.structure", "fixture.text"],
+                    "refusals": ["duplicate-extension-id", "incompatible-api-version"], "opens": 1,
+                    "captures": 1, "proposals": 1, "invokes": 1, "releases": 1, "detaches": 1,
+                    "events": ["snapshot", "delta"], "privateSubpathRefused": True}}, "consumer-observation")
         observed[name] = body
 
     types = """import { SDK_SESSION_CONTRACT, openSession, type SdkSessionContract,
   submitBatch, submitCommand, attachChanges, type BindingFactory, type EditingSession,
   type ProjectionSnapshot, type CompactDeliveryV1, type ChangeStream, type ChangeNotification,
-  type CommandBatch, type BindingCommandReply, type CommandOutcome } from "solace-sdk";
+  type CommandBatch, type BindingCommandReply, type CommandOutcome,
+  SDK_EXTENSION_CONTRACT, registerExtensions, openRegisteredSession, invokeRegisteredCommand, resolveRegisteredRenderer,
+  type ExtensionBindingCapabilities, type ExtensionManifest, type ExtensionRegistry, type ExtensionCommandOutcome,
+  type RendererResolution } from "solace-sdk";
 const contract: SdkSessionContract = SDK_SESSION_CONTRACT;
 const factory: BindingFactory<null, CommandBatch, BindingCommandReply, unknown, unknown> = {
   contract, profile: "typed-recording-lifecycle",
@@ -236,10 +329,20 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
   const listener = (event: ChangeNotification): void => { if (event.kind === "delta") { const revision:string = event.baseRevision; void revision; } };
   const unsubscribe = stream.subscribe(listener); unsubscribe(); return stream;
 };
+const extensionContract: typeof SDK_EXTENSION_CONTRACT = "sdk-extension-v1";
+const register = (capabilities: ExtensionBindingCapabilities, manifests: readonly ExtensionManifest[]) =>
+  registerExtensions(factory, capabilities, manifests);
+const openExtension = (registry: ExtensionRegistry<null,unknown,unknown>) =>
+  openRegisteredSession(registry,{kind:"open",documentId:"typed-doc",input:null});
+const invokeExtension = (registry: ExtensionRegistry<null,unknown,unknown>, session: Awaited<typeof opened>,
+  context: CommandBatch["context"]): Promise<ExtensionCommandOutcome> =>
+  invokeRegisteredCommand(registry,session,"fixture.structure.insert",context,null);
+const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: object): RendererResolution =>
+  resolveRegisteredRenderer(registry,owner,"fixture.structure.present");
 """
     (consumer / "positive.ts").write_text(types)
-    (consumer / "negative.ts").write_text(types + 'const invalid: SdkSessionContract = "wrong-contract";\n')
-    (consumer / "private-negative.ts").write_text('import { runSessionOperation, runCheckedSessionOperation, captureProjectedBaseline, registerSessionProjection, readCompactDelivery } from "solace-sdk";\n')
+    (consumer / "negative.ts").write_text(types + 'const invalid: SdkSessionContract = "wrong-contract";\nconst wrongExtension: typeof SDK_EXTENSION_CONTRACT = "sdk-extension-v2";\n')
+    (consumer / "private-negative.ts").write_text('import { runSessionOperation, runCheckedSessionOperation, captureProjectedBaseline, registerSessionProjection, readCompactDelivery, registeredSessions } from "solace-sdk";\n')
     strict = {"target": "ESNext", "module": "Preserve", "moduleResolution": "bundler",
               "lib": ["ESNext"], "types": [], "strict": True, "noEmit": True,
               "noUncheckedIndexedAccess": True, "skipLibCheck": False}
@@ -248,7 +351,8 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
     run("type-positive", bun, ["check", "--no-script", "-p", "positive.json"], consumer, child_env=consumer_env)
     diagnostic = run("type-negative", bun, ["check", "--no-script", "-p", "negative.json"], consumer,
                      expected=1, child_env=consumer_env).decode()
-    require("TS2322" in diagnostic and "wrong-contract" in diagnostic and "sdk-session-v1" in diagnostic,
+    require("TS2322" in diagnostic and "wrong-contract" in diagnostic and "sdk-session-v1" in diagnostic
+            and "sdk-extension-v2" in diagnostic and "sdk-extension-v1" in diagnostic,
             "type-negative-diagnostic")
     private_diagnostic = run("private-type-negative", bun,
         ["check", "--no-script", "-p", "private-negative.json"], consumer,
@@ -256,11 +360,11 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
     private_lines = private_diagnostic.splitlines()
     for code, name in (("TS2305", "runSessionOperation"), ("TS2305", "runCheckedSessionOperation"),
                        ("TS2305", "captureProjectedBaseline"), ("TS2305", "registerSessionProjection"),
-                       ("TS2724", "readCompactDelivery")):
+                       ("TS2724", "readCompactDelivery"), ("TS2724", "registeredSessions")):
         require(sum(f"error {code}:" in line and f"'{name}'" in line for line in private_lines) == 1,
                 "private-operation-type-negative-diagnostic")
 
-    # No UI dependency install or attempted publication. The same actual
+    # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
     # emitting JS, declaration or tarball.
     rejected = out / "forbidden-sdk"
@@ -279,35 +383,40 @@ const observe = async (session: EditingSession<CommandBatch, BindingCommandReply
     require(b"headless:source-import" in refusal and not list(negative_pack.iterdir())
             and not (rejected / "dist").exists(), "presentation-refusal-before-artifact")
 
+    require((consumer / "bun.lock").read_bytes() == expected_lock and helper.hfile(archive) == archive_pin["sha256"],
+            "consumer-or-archive-lock-drift")
     require(helper.clean_state(ROOT, env) == source, "source-or-lock-modified")
     procedure = [str(Path(__file__).relative_to(ROOT)), str(helper_path.relative_to(ROOT)),
                  "packages/sdk/scripts/check-headless.ts", "packages/sdk/test/headless.test.ts",
                  "packages/sdk/src/index.ts", "packages/sdk/src/session.ts", "packages/sdk/test/session.test.ts",
                  "packages/sdk/src/commands.ts", "packages/sdk/test/commands.test.ts",
                  "packages/sdk/src/changes.ts", "packages/sdk/test/changes.test.ts", "packages/sdk/test/stream-trace.test.ts",
+                 "packages/sdk/src/extensions.ts", "packages/sdk/test/extensions.test.ts", "packages/sdk/test/extension-stream.test.ts",
                  "tests/fixtures/sdk/changes-v1/recording-stream-v1.json",
                  "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts"]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-change-stream-entry-receipt.v1",
-        "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle, command and recording change stream declarations; independent literal recording trace in package tests",
+        "schema": "solace.sdk-extension-entry-receipt.v1",
+        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream and extension recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
                   "node": {"version": node_version, "sha256": helper.hfile(node)}},
         "cache": cache_identity, "steps": steps,
-        "archive": {"name": archive.name, "sizeBytes": archive.stat().st_size, "sha256": helper.hfile(archive)},
+        "archive": {"name": archive.name, **archive_pin, "sha512Integrity": tar_integrity},
+        "consumerInstalls": consumer_installs, "frozenConsumerLockUnchanged": True,
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
         "consumers": observed,
-        "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1",
-        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery); all five absent",
+        "typeNegative": "TS2322 wrong-contract and sdk-extension-v2 refuse exact public version contracts",
+        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery and registeredSessions); all six absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
         "browserRuntime": "Not run", "registryPublication": "Not run",
         "sessionLifecycle": "Pass: scoped recording binding only",
         "realEngineBindingInPackedConsumer": "Not run", "checkedCommandSurface": "Pass",
         "projection": "Pass: scoped recording binding only; real engine binding/browser Not run",
+        "extension": "Pass: installed public extension registration and checked recording command only; real ordinary browser proof separate",
     })
-    print("SDK packed public lifecycle, recording change stream and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream, extensions and boundary checks: Pass")
 
 
 if __name__ == "__main__":
