@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "status",
+  "entries": [
+    {"concept":"check","label":"Success"},
+    {"concept":"warning","label":"Warning"},
+    {"concept":"error","label":"Error"},
+    {"concept":"lock","label":"Read-only"},
+    {"concept":"trash","label":"Move page to Trash"},
+    {"concept":"remove-block","label":"Remove block"}
+  ],
+  "pairs": [["check","warning"],["check","error"],["check","lock"],["check","trash"],["warning","error"],["warning","lock"],["warning","trash"],["error","lock"],["error","trash"],["lock","trash"],["trash","remove-block"]],
+  "negative": null
+}
