@@ -407,6 +407,7 @@ function evaluate(value: BindingCommandReply, expected: BindingContext): Evaluat
       }
       case "rejected": {
         const d = diagnostic(v.diagnostic);
+        if (!same && d.class !== "stale-revision") return bad();
         return { value: Object.freeze({ kind: "rejected", context: c, baseRevision, diagnostic: d }),
           disposition: same && d.class !== "stale-revision" ? "keep" : "fence" };
       }

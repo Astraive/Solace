@@ -239,3 +239,26 @@ test("malformed options and unrecognizable authority envelope cannot throw calle
   expect(session.state).toBe("fenced-needs-snapshot");
   await session.dispose();
 });
+
+test("a non-stale definite rejection with advanced revision is an uncertain handoff", async () => {
+  const { port, session, events } = await setup();
+  port.invoke = () => ({ kind: "rejected", baseRevision: "0", context: context("1"), diagnostic: coreDiagnostic });
+  expect(await submitBatch(session, batch("0"))).toEqual({
+    kind: "outcome-uncertain", diagnostic: { code: "invalid-binding-result" },
+  });
+  expect(session.state).toBe("fenced-needs-snapshot");
+  expect(events).toEqual([]);
+  await session.dispose();
+});
+
+test("authority stale revision preserves actual typed diagnostic while fencing", async () => {
+  const { port, session } = await setup();
+  const diagnostic = { code: "dispatch-rejected", phase: "core", class: "stale-revision",
+    reason: "base-revision-mismatch", profile: "core-validation-v1" } as const;
+  port.invoke = () => ({ kind: "rejected", context: context("1"), baseRevision: "0", diagnostic });
+  expect(await submitBatch(session, batch("0"))).toEqual({
+    kind: "rejected", context: context("1"), baseRevision: "0", diagnostic,
+  });
+  expect(session.state).toBe("fenced-needs-snapshot");
+  await session.dispose();
+});

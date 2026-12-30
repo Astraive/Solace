@@ -233,6 +233,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
   const wireObservations: { bytes: number; sha256: string }[] = [];
   const baselineObservations: { revision: string; bytes: number; sha256: string; chunks: number }[] = [];
   let patchRaw: Uint8Array<ArrayBuffer> | null = null;
+  let portFailure = "none", authorityKind = "none";
   const context = (c: DispatchContext): BindingContext => {
     check(c.lineage === originalLineage, "actual-issued-lineage");
     return Object.freeze({ documentId: c.documentId, lineageId: sdkLineage, revision: c.revision });
@@ -273,6 +274,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
               value: Object.freeze({ raw: result.owned, witness, completion: result.completion, chunks: result.chunks, sha256: await sha(result.owned) }) });
           },
           async invoke(request: BindingOperation<CommandBatch>): Promise<BindingCommandReply> {
+            try {
             const scoped = requireCurrent();
             same(request.context, context(scoped.current), "sdk-held-scope");
             same(request.command.context, request.context, "sdk-command-context");
@@ -282,6 +284,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
             wireObservations.push({ bytes: wire.length, sha256: await sha(wire) });
             invokes++;
             const raw = binding.dispatch(scoped.handle, scoped.current.lineage, wire);
+            authorityKind = raw.kind;
             const before = scoped.current;
             current = readCurrent();
             if (raw.kind === "refused") {
@@ -302,6 +305,10 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
             hostNotifications++;
             listener?.({ context: result.context, value: { marker: "actual-binding-result" } });
             return result;
+            } catch (error) {
+              portFailure = error instanceof Error && /^[a-z0-9-]+$/.test(error.message) ? error.message : "port-error";
+              throw error;
+            }
           },
           subscribe(deliver) { listener = deliver; return () => { detached++; listener = undefined; }; },
           release() {
@@ -334,7 +341,7 @@ export async function runSdkCommands({ approvedRecord, inputs }: { approvedRecor
       { kind: "insert", parent: { kind: "block", id: "G3" }, index: 0, id: "P3", block: { type: "paragraph", text: "solar ink", markRuns: [] } },
     ] };
     const result = await submitBatch(session, positive);
-    check(result.kind === "changed", "sdk-real-changed");
+    check(result.kind === "changed", "sdk-real-changed:" + result.kind + ":" + authorityKind + ":" + portFailure + ":" + invokes);
     same([result.context.revision, invokes, session.state, session.lastAdmittedContext?.revision, sdkNotifications.length],
       ["1", 1, "open-needs-snapshot", "0", 0], "sdk-authoritative-result-not-projection");
     const afterPositive = readCurrent();
