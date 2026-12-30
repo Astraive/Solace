@@ -1,7 +1,19 @@
 {
   "extends": "./tsconfig.web.json",
   "compilerOptions": {
-    "types": ["bun"]
+    "types": [
+      "bun"
+    ]
   },
-  "include": ["src/ThemeProvider.tsx", "tests/theme-scope.test.tsx", "tests/theme-provider/**/*.tsx"]
+  "include": [
+    "src/ThemeProvider.tsx",
+    "tests/theme-scope.test.tsx",
+    "tests/theme-provider/**/*.tsx",
+    "src/Button.tsx",
+    "src/IconButton.tsx",
+    "src/buttons.tsx",
+    "tests/buttons.test.tsx",
+    "tests/buttons/types-positive.tsx",
+    "tests/buttons/fixture.tsx"
+  ]
 }

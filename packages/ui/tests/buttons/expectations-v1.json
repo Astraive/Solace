@@ -1,0 +1,31 @@
+{
+  "schema": "solace.ui005-original-action-expectations.v1",
+  "scope": "Original synthetic browser host actions only, not editor or agent operations",
+  "themes": ["light", "dark"],
+  "tabOrder": ["before", "rename", "insert", "save", "refresh", "trash", "after"],
+  "names": {
+    "rename": "Rename draft",
+    "insert": "Insert block",
+    "save": "Save draft",
+    "refresh": "Refresh",
+    "unavailable": "Unavailable",
+    "disabled-busy": "Unavailable save",
+    "trash": "Move draft to Trash"
+  },
+  "expectedCalls": {
+    "rename": 3,
+    "insert": 2,
+    "save": 2,
+    "refresh": 1,
+    "unavailable": 0,
+    "disabled-busy": 0,
+    "trash": 1
+  },
+  "expectedOrder": ["rename", "rename", "rename", "insert", "insert", "save", "save", "refresh", "trash"],
+  "normalFocusMinimumContrast": 3,
+  "normalTextMinimumContrast": 4.5,
+  "pendingLabel": "Saving draft",
+  "externalBusyLabel": "Refreshing",
+  "disabledDescription": "Unavailable in this fixture",
+  "nonClaims": ["actual screen reader", "desktop WebView", "native device", "editor command routing", "agent actions"]
+}

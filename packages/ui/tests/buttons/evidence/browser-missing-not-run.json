@@ -1,0 +1,157 @@
+{
+  "actualStatus": "Not run",
+  "browserExecuted": false,
+  "failure": "browser-pin",
+  "failureStage": "tool-prerequisite",
+  "failureType": "ValueError",
+  "installed": {
+    "@types/react": {
+      "manifest": {
+        "bytes": 6108,
+        "sha256": "9aeee42f96066513780793a7a736e13fc8db731d6f04fed2f73b0d30bb6a8de9"
+      },
+      "version": "19.3.4"
+    },
+    "@types/react-dom": {
+      "manifest": {
+        "bytes": 3383,
+        "sha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+      },
+      "version": "19.3.0"
+    },
+    "@ui-sdk/core": {
+      "manifest": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "@ui-sdk/react": {
+      "dist/button.d.ts": {
+        "bytes": 1312,
+        "sha256": "b02bdceea9c328fc7c33c51930d3f42eae99c75893a841f7147f4da47dd18df7"
+      },
+      "docs/components/button.md": {
+        "bytes": 15918,
+        "sha256": "f4f76edd68d677689b2cd42237709b72dfc32315462fbe78f10981e234f775bd"
+      },
+      "manifest": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "react": {
+      "manifest": {
+        "bytes": 1242,
+        "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+      },
+      "version": "19.3.1"
+    },
+    "react-dom": {
+      "manifest": {
+        "bytes": 3054,
+        "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+      },
+      "version": "19.3.1"
+    }
+  },
+  "observations": {},
+  "schema": "solace.ui005-buttons-browser.v1",
+  "scope": "Original synthetic web Button/IconButton fixture; no actual assistive technology, desktop, editor or agent action",
+  "source": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 985,
+        "sha256": "1b505a0e9d61da42dfd9f882e423556206f0a17b7d29cfa525d0b353c2630aca"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/IconButton.tsx": {
+        "bytes": 390,
+        "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/buttons.test.tsx": {
+        "bytes": 2630,
+        "sha256": "219c342be857a04f4ea4be61d74ea2aef594fdfb04189c9d99550c7648bca98e"
+      },
+      "packages/ui/tests/buttons/expectations-v1.json": {
+        "bytes": 1087,
+        "sha256": "3c425694cc18a6931e5cb509b7f91ffbf623fd5829ceb162f848b1f9c1bb3ea4"
+      },
+      "packages/ui/tests/buttons/fixture.html": {
+        "bytes": 791,
+        "sha256": "37cd0a2edaff37bba35ae86260ce27808033fb6ddac6c23bb927560871e5d80b"
+      },
+      "packages/ui/tests/buttons/fixture.tsx": {
+        "bytes": 4346,
+        "sha256": "732f886cdcce93e14f099cf1ba6fd8fa9b106d4e84943c1eaae23235381e8810"
+      },
+      "packages/ui/tests/buttons/run-buttons-browser.py": {
+        "bytes": 20863,
+        "sha256": "8c1b656490fbf84fccebfd4f91d7a25597c03409f50e801c80f171365dd0adb5"
+      },
+      "packages/ui/tests/buttons/tsconfig.negative.json": {
+        "bytes": 80,
+        "sha256": "5e851d90ae59d494092852dbe72af17f2e21e508b6efb2a9b153afcd8308f15e"
+      },
+      "packages/ui/tests/buttons/types-negative.tsx": {
+        "bytes": 524,
+        "sha256": "e59f2e5e439b748bf38cf259be16f773a4245e5e8f0d2456b5e7a15ec24d9c55"
+      },
+      "packages/ui/tests/buttons/types-positive.tsx": {
+        "bytes": 472,
+        "sha256": "a6e50679bf1972a41363a6b8eff5a4ad44d096d712bd79d29da28d811453f755"
+      },
+      "packages/ui/tests/standalone-consumer.ts": {
+        "bytes": 383,
+        "sha256": "b31f36036f2c5476d2cfa9e93c5ae6198eebe10a59091ec7b09bed3447b2eb89"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 393,
+        "sha256": "9a8647fe89f50e6cafc2e95e17f733ee7048b80f34e26ab9d7e70f537a560ed3"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 275,
+        "sha256": "ca33554d7d13b5825efdf63ba8f51e32c29691929c11520df8f145620d9aca9f"
+      }
+    },
+    "revision": "ed5dbb59a0221c56b06140a9c0a41a364bc8021b",
+    "tree": "26a9f6da787bebc5bff92ffc08f83bfae9dec8ff"
+  },
+  "steps": []
+}

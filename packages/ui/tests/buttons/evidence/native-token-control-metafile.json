@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "tests/standalone-consumer.ts": {
+      "bytes": 383,
+      "imports": [
+        {
+          "path": "src/tokens.ts",
+          "kind": "import-statement",
+          "original": "solace-ui/tokens"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/token-data.ts": {
+      "bytes": 1783,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/tokens.ts": {
+      "bytes": 2927,
+      "imports": [
+        {
+          "path": "src/token-data.ts",
+          "kind": "import-statement",
+          "original": "./token-data"
+        },
+        {
+          "path": "src/token-data.ts",
+          "kind": "import-statement",
+          "original": "./token-data"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./tokens.js": {
+      "bytes": 966,
+      "inputs": {
+        "src/token-data.ts": {
+          "bytesInOutput": 774
+        },
+        "src/tokens.ts": {
+          "bytesInOutput": 17
+        },
+        "tests/standalone-consumer.ts": {
+          "bytesInOutput": 174
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "tests/standalone-consumer.ts"
+    }
+  }
+}
