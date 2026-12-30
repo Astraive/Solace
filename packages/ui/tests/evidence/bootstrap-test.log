@@ -1,0 +1,26 @@
+$ bun test --check --timeout 60000 tests/workspace/bun-bootstrap.test.ts
+bun test v1.5.0 (9749a871a)
+
+tests/workspace/bun-bootstrap.test.ts:
+(pass) root declares the exact Bun pin and a genuine strict tooling dependency [0.35ms]
+(pass) documented root check runs on the actual checkout and reports its lock digest [116.44ms]
+(pass) README-only planned MCP directory is not a registered workspace member [24.47ms]
+(pass) rejects an unpinned or wrong active Bun version [16.89ms]
+(pass) rejects a nonprivate root package [15.35ms]
+(pass) rejects unexpected workspace roots [15.51ms]
+(pass) rejects missing root text lock [17.18ms]
+(pass) rejects an alternate untracked root lock [23.76ms]
+(pass) rejects a nested Bun lock in an actual package directory [21.66ms]
+(pass) rejects an empty root lock instead of reporting a successful digest [23.08ms]
+(pass) rejects a linked lock instead of reading other bytes [21.97ms]
+(pass) rejects an alternate root lock even if an ignore rule hides it [18.84ms]
+(pass) rejects a malformed package manifest [14.03ms]
+(pass) fails closed when the fixture is not a Git checkout [18.89ms]
+(pass) frozen install rejects a new local dependency without altering the original lock [9.56ms]
+(pass) root check runs the headless SDK boundary for a visible package [52.74ms]
+(pass) root check refuses a linked SDK tooling directory [16.20ms]
+
+ 17 pass
+ 0 fail
+ 125 expect() calls
+Ran 17 tests across 1 file. [501.00ms]
