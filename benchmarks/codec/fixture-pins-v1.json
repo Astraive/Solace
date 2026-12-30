@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original synthetic SQA-S0 known-only v1 plain/rich semantic recipes explicitly permitted for scoped native codec benchmark; independent expected portable byte digests prepared before actual codec execution. No real documents, legacy, opaque or hardware qualification.",
+  "sourcePins": {
+    "scripts/generate-s0-benchmark-inputs.py": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+    "benchmarks/fixtures/s0-workload-reference-v1.json": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408",
+    "benchmarks/fixtures/workload-seeds.json": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+  },
+  "fixtures": [
+    {
+      "id": "s0-benchmark-plain-1000",
+      "revision": 1,
+      "profile": "plain",
+      "size": 1000,
+      "seed": 20261228,
+      "planBytes": 136999,
+      "planSha256": "88e1fd0cfc7f1afc0bb928d57d9efa81aef3422ea1e246ee660bab9e5af71c0f",
+      "portableBytes": 131316,
+      "portableSha256": "0306c1ce79395857d8e17b0419550cfe846357775cbe521102e024500a71bf31",
+      "textBytes": 26000,
+      "markRuns": 0,
+      "stats": {
+        "totalBlocks": 1000,
+        "groupBlocks": 0,
+        "headingBlocks": 0,
+        "paragraphBlocks": 1000,
+        "depth": 1,
+        "textBytes": 26000,
+        "maxBlockTextBytes": 26
+      }
+    },
+    {
+      "id": "s0-benchmark-plain-10000",
+      "revision": 1,
+      "profile": "plain",
+      "size": 10000,
+      "seed": 20261228,
+      "planBytes": 1361004,
+      "planSha256": "1b253aa5874ff08b21d3ad4bd1ec4763b7af5cea4e4a729265d69c7126e03c4f",
+      "portableBytes": 1310317,
+      "portableSha256": "c027075ce220751ccd6a6eba2ca967981b30b8c29c7fdd4001cadd8de6b1ca72",
+      "textBytes": 260000,
+      "markRuns": 0,
+      "stats": {
+        "totalBlocks": 10000,
+        "groupBlocks": 0,
+        "headingBlocks": 0,
+        "paragraphBlocks": 10000,
+        "depth": 1,
+        "textBytes": 260000,
+        "maxBlockTextBytes": 26
+      }
+    },
+    {
+      "id": "s0-benchmark-plain-50000",
+      "revision": 1,
+      "profile": "plain",
+      "size": 50000,
+      "seed": 20261228,
+      "planBytes": 6801005,
+      "planSha256": "e5432ddc7bb98abaad1521c285bf3d3ba451f09bdc18ec8bd7c8f7f636cf4ddf",
+      "portableBytes": 6550317,
+      "portableSha256": "4444f52b54b8cae272862c7ccbda817abdb3dce7dab7420a44cd6593fd35a451",
+      "textBytes": 1300000,
+      "markRuns": 0,
+      "stats": {
+        "totalBlocks": 50000,
+        "groupBlocks": 0,
+        "headingBlocks": 0,
+        "paragraphBlocks": 50000,
+        "depth": 1,
+        "textBytes": 1300000,
+        "maxBlockTextBytes": 26
+      }
+    },
+    {
+      "id": "s0-benchmark-rich-1000",
+      "revision": 1,
+      "profile": "rich",
+      "size": 1000,
+      "seed": 20261228,
+      "planBytes": 212812,
+      "planSha256": "e6417e264d217d9f3c3d0499f103ba6e9a8f37a11f41ca3debb914d78f2dd489",
+      "portableBytes": 207298,
+      "portableSha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373",
+      "textBytes": 89628,
+      "markRuns": 294,
+      "stats": {
+        "totalBlocks": 1000,
+        "groupBlocks": 32,
+        "headingBlocks": 86,
+        "paragraphBlocks": 882,
+        "depth": 17,
+        "textBytes": 89628,
+        "maxBlockTextBytes": 65536
+      }
+    },
+    {
+      "id": "s0-benchmark-rich-10000",
+      "revision": 1,
+      "profile": "rich",
+      "size": 10000,
+      "seed": 20261228,
+      "planBytes": 1552730,
+      "planSha256": "0b78822ad6c1be3e3986e3b763b09bf2d9d65edec7c724282dd2c4bfd187d262",
+      "portableBytes": 1502199,
+      "portableSha256": "e4d7b99e42370e321da5c469dbb1f2033aea9c28653bb35bb33dd72b36120809",
+      "textBytes": 313800,
+      "markRuns": 3021,
+      "stats": {
+        "totalBlocks": 10000,
+        "groupBlocks": 32,
+        "headingBlocks": 906,
+        "paragraphBlocks": 9062,
+        "depth": 17,
+        "textBytes": 313800,
+        "maxBlockTextBytes": 65536
+      }
+    },
+    {
+      "id": "s0-benchmark-rich-50000",
+      "revision": 1,
+      "profile": "rich",
+      "size": 50000,
+      "seed": 20261228,
+      "planBytes": 7507833,
+      "planSha256": "9542c5ffcffae72f9b5d2cea3dd8091106e0ab426466c833dc213ab1ca535246",
+      "portableBytes": 7257299,
+      "portableSha256": "af609d4736a066544e7e544e0713b1b80f4b83cb76b300f78f919f85ed8ee231",
+      "textBytes": 1310168,
+      "markRuns": 15141,
+      "stats": {
+        "totalBlocks": 50000,
+        "groupBlocks": 32,
+        "headingBlocks": 4542,
+        "paragraphBlocks": 45426,
+        "depth": 17,
+        "textBytes": 1310168,
+        "maxBlockTextBytes": 65536
+      }
+    }
+  ]
+}
