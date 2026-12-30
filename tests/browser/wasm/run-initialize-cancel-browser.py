@@ -27,6 +27,8 @@ PROCEDURES = (
     "tests/browser/wasm/initialize-cancel-fixture.mjs",
     "tests/browser/wasm/run-initialize-cancel-browser.py",
     "tests/browser/wasm/initialize-cancel.test.ts",
+    "tests/browser/wasm/initialize-cancel-cleanup.mjs",
+    "tests/browser/wasm/initialize-cancel-cleanup.test.ts",
     "tests/browser/wasm/packaged-consumer-support.py",
     REFERENCE,
 )
@@ -148,7 +150,8 @@ def event_proof(mode, actual, ref):
 def browser_case(browser, mode, approved, artifacts, reference, inputs):
     html = b'<!doctype html><meta charset="utf-8"><title>Actual WASM initialization cancellation</title><script type="module" src="/fixture.mjs"></script>'
     fixture = source_bytes(PROCEDURES[0])
-    roles = {"/": (html, "text/html"), "/fixture.mjs": (fixture, "text/javascript"),
+    cleanup = source_bytes("tests/browser/wasm/initialize-cancel-cleanup.mjs")
+    roles = {"/": (html, "text/html"), "/fixture.mjs": (fixture, "text/javascript"), "/cleanup.mjs": (cleanup, "text/javascript"),
              "/dist/solace-bootstrap.mjs": (artifacts["solace-bootstrap.mjs"], "text/javascript")}
     attempts = 3 if mode == "fresh-repeat" else 2
     for attempt in range(1, attempts+1):

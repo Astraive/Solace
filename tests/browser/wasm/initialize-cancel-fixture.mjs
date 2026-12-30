@@ -2,6 +2,7 @@
 // and real emitted Rust registry are untouched. Cancellation invalidates
 // publication, not an in-flight HTTP request or an inferred native state.
 import { initializeExchange } from "/dist/solace-bootstrap.mjs";
+import { releaseOnce } from "/cleanup.mjs";
 
 const check = (condition, label) => { if (!condition) throw Error("cancel-fixture:" + label); };
 const same = (a,b,label) => check(JSON.stringify(a) === JSON.stringify(b),label);
@@ -35,7 +36,7 @@ function readOpened(binding,handle,expected){
 const serialRead = value => {const {lineage,...fields}=value;return fields;};
 
 function owner(approved,reference,inputs,events) {
-  let active = null, ordinal = 0;
+  let active = null, ordinal = 0, cleanupUncertain = false;
   const event=(a,type,details={})=>events.push({sequence:events.length+1,attempt:a.ordinal,input:a.input,event:type,...details});
   const current=()=>active?.published ? {token:active.token,binding:active.binding,handle:active.handle}:null;
   const live=(a,n,stage)=>{
@@ -44,22 +45,31 @@ function owner(approved,reference,inputs,events) {
   };
   function release(a,cause){
     if(!a.binding)return false;
-    const binding=a.binding,handle=a.handle;
-    if(handle!==null){
-      live(a,1,"before-close");
-      event(a,"close-ack",{cause,result:closed(binding.close(handle),"close")});
-      a.handle=null; live(a,0,"native-live-after-close");
-      event(a,"retired-before-teardown",{result:finite(binding.readText(handle,"P1"),
-        reference.expected.foreignOrRetiredHandleDiagnostic,"retired-before-teardown")});
-    }else live(a,0,"native-live-without-open");
-    event(a,"teardown-ack",{cause,result:closed(binding.teardown(),"teardown")});
-    event(a,"closed-facade-count",{value:ok(binding.liveDocumentCount(),"closed-count")});
-    check(ok(binding.liveDocumentCount(),"closed-count-value")===0,"teardown-count");
-    a.binding=null;
-    return true;
+    try {
+      return releaseOnce(a,()=>{
+        const binding=a.binding,handle=a.handle;
+        if(handle!==null){
+          live(a,1,"before-close");
+          event(a,"close-ack",{cause,result:closed(binding.close(handle),"close")});
+          a.handle=null; live(a,0,"native-live-after-close");
+          event(a,"retired-before-teardown",{result:finite(binding.readText(handle,"P1"),
+            reference.expected.foreignOrRetiredHandleDiagnostic,"retired-before-teardown")});
+        }else live(a,0,"native-live-without-open");
+        event(a,"teardown-ack",{cause,result:closed(binding.teardown(),"teardown")});
+        event(a,"closed-facade-count",{value:ok(binding.liveDocumentCount(),"closed-count")});
+        check(ok(binding.liveDocumentCount(),"closed-count-value")===0,"teardown-count");
+        a.binding=null;
+        return true;
+      });
+    }catch(error){
+      // A failed release has uncertain ownership; never retry the native
+      // close or teardown, never claim success, and refuse another start.
+      cleanupUncertain=true;
+      throw error;
+    }
   }
   function cancel(token){
-    if(active?.token!==token)return {kind:"not-current"};
+    if(!active||active.token!==token)return {kind:"not-current"};
     const a=active;
     // Invalidate ownership before synchronous disposal, never retarget a
     // late result to a newer same-lexical document or reuse an attempt.
@@ -68,8 +78,9 @@ function owner(approved,reference,inputs,events) {
     return {kind:"canceled",cleanup:release(a,"cancel")?"complete":"awaiting-late-result"};
   }
   function start(input,afterOpen){
+    check(!cleanupUncertain,"cleanup-uncertain");
     check(active===null,"slot-busy");
-    const a={token:Object.freeze(Object.create(null)),ordinal:++ordinal,input,binding:null,handle:null,published:false};
+    const a={token:Object.freeze(Object.create(null)),ordinal:++ordinal,input,binding:null,handle:null,published:false,releaseStarted:false};
     active=a;event(a,"initialize-start");
     const completion=(async()=>{
       try {
@@ -100,7 +111,7 @@ function owner(approved,reference,inputs,events) {
         return {kind:"published"};
       }catch(error){
         if(active===a)active=null;
-        release(a,"failure");
+        if(!a.releaseStarted) release(a,"failure");
         throw error;
       }
     })();
