@@ -13,16 +13,16 @@
   "reviewDisposition": "Independent literal and model oracle preflight verified; final exact source/receipt and fixture admission by separate reviewer required before acceptance.",
   "acceptedBase": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
   "measuredSource": {
-    "localCommit": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
-    "tree": "15fcfe4abf330ed72ca68e574742c5c0a4a51f33",
-    "scope": "Exact test-only native source/fixtures, no production or manifest/lock change."
+    "localCommit": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
+    "tree": "b5cb7b8890b413f25e208f9909f05d60a4560aa3",
+    "scope": "Exact final test-only native source/fixtures including fresh O2 guarded decode and edit. Previously committed provenance/docs were updated after this measured source; no product executable or lock/manifest changes."
   },
   "fixtures": [
     {
       "path": "tests/fixtures/codec/round-trip-v1/known/nested-altered-oracle.json",
       "bytes": 1189,
       "sha256": "7ff781f228a7495ec683ae3da1b411809c80cec24b07fab7ecb0b5de947181ce",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "independent one-byte valid altered expected; equality must fail"
     },
@@ -30,7 +30,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/nested-canonical.json",
       "bytes": 1189,
       "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "independent literal N0"
     },
@@ -38,7 +38,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/nested-edited-canonical.json",
       "bytes": 1190,
       "sha256": "ed79dfddcfdc4de455674cf51303eb76e35530a9c3531b1d50f9011f402c6679",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "independent literal N1"
     },
@@ -46,7 +46,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/nested-input.json",
       "bytes": 1305,
       "sha256": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "known noncanonical reordered blocks; actual admitted N0"
     },
@@ -54,7 +54,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/sparse-canonical.json",
       "bytes": 637,
       "sha256": "38bd0128b4a4074707041ac6daf4f5b7d69cb9281a2a0afbc805a7e4b6044f47",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "independent literal S0"
     },
@@ -62,7 +62,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/sparse-edited-canonical.json",
       "bytes": 638,
       "sha256": "75b7f611d24ac34fb412ea3c13b8c901b08d2c1eb5d76805316a481700f6e002",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "independent literal S1"
     },
@@ -70,7 +70,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/sparse-input.json",
       "bytes": 684,
       "sha256": "242b25bd4ced21cb7733cffd5ce3c3afb9b84df659dcc22963e4f4fdd2c9f9e5",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "known noncanonical sparse mark/case/empty heading; actual admitted S0"
     },
@@ -78,7 +78,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/transient-field-input.json",
       "bytes": 439,
       "sha256": "058d0b6dccfb7108a075b41135ac90727676f177af01d67d10336613136996c4",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "typed unsupported-format-field"
     },
@@ -86,7 +86,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-required-input.json",
       "bytes": 507,
       "sha256": "073935ddd8869b44f982775f0e0c0e32c6372cb10435ec636832df91d87671dc",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "typed unsupported-required-feature"
     },
@@ -94,7 +94,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
       "bytes": 426,
       "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "typed unsupported-format-version"
     },
@@ -118,7 +118,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/opaque/opaque-nested-altered-valid-oracle.json",
       "bytes": 1712,
       "sha256": "85c9714734117d5b4858bbba68add74b567c90eedfe9c963f824bcb7a2874124",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "one-byte valid changed opaque oracle; equality must fail"
     },
@@ -158,7 +158,7 @@
       "path": "tests/fixtures/codec/round-trip-v1/opaque/opaque-undeclared-negative-input.json",
       "bytes": 3231,
       "sha256": "1eadcff7ba02bf12789dc4fd187dfb3fb573ae915acca7139e236e9cb61c7462",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
       "origin": "independent original synthetic fixture",
       "expectation": "typed undeclared optional association refusal"
     }
@@ -167,7 +167,7 @@
     "path": "tests/fixtures/codec/round-trip-v1/semantic-reference-v1.json",
     "bytes": 13551,
     "sha256": "80d7964a04c18aabfadbab9173a637fb548d971a049ec8331e27a8391360f720",
-    "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+    "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581",
     "scope": "Original predeclared 7-state 39-row independent semantic manifest; its actual:null and pre-run status intentionally retained. This is an expected oracle, not runtime observation."
   },
   "procedurePins": [
@@ -175,19 +175,19 @@
       "path": "crates/solace-codec/tests/round_trip.rs",
       "bytes": 1559,
       "sha256": "f6329c5f759fe4a42024f88efdbe449334e57d0f7fb7f357cd894da9b4198be7",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8"
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581"
     },
     {
       "path": "crates/solace-codec/tests/round_trip/known.rs",
       "bytes": 18338,
       "sha256": "74bf671c4b01429510f61586b4eac867bb5f029a7146089717ed88f33956ed23",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8"
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581"
     },
     {
       "path": "crates/solace-codec/tests/round_trip/opaque.rs",
-      "bytes": 14845,
-      "sha256": "62ac13de65b94690be799007702c62fc779e48b7d7b89f5669b0e6f714ec2ee1",
-      "base": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8"
+      "bytes": 16118,
+      "sha256": "ffc3996cf1eafd2b030e5f905ed20c6fbe9a870d3ade385851644c759eee9e5a",
+      "base": "15cdaaa4b9070d014e3e132d0d8672c77c5a8581"
     }
   ],
   "acceptedSourcePins": [
@@ -380,7 +380,7 @@
         "actual opaque inspection followed by guarded carrier",
         "actual canonical reopen through guarded carrier"
       ],
-      "afterEditedReopen": "actual append removal and restore on fresh lineage; original opaque declaration/value and stable P1 association unchanged"
+      "afterEditedReopen": "actual append removal emits exact O2; fresh guarded decode of exact O2 at initial revision/new lineage is editable, append returns O1 with opaque values/associations, exact O2 old view/source intact; original reopened authority also restores O1"
     }
   ],
   "contrasts": [
@@ -422,16 +422,6 @@
     }
   ],
   "actualRuntime": {
-    "firstScopedDebug": {
-      "status": "Pass",
-      "total": 7,
-      "log": {
-        "name": "round-trip-first-debug.log",
-        "bytes": 1430,
-        "sha256": "7663e3b241ca88fd60073dc87fb9d3e85dd484fc89a2f09cc716621ac56a961f"
-      },
-      "scope": "actual initial exact test source before commit; procedure bytes retained unchanged"
-    },
     "nativeDebug": {
       "status": "Pass",
       "command": "cargo test --offline --locked -p solace-codec --lib --test decode --test opaque_extensions --test migration --test import_preview --test qa_preview_independent --test round_trip",
@@ -446,9 +436,9 @@
       },
       "total": 52,
       "log": {
-        "name": "final-scoped-debug.log",
-        "bytes": 6778,
-        "sha256": "41c02b15a7c65f9d403dd958bd041cee30066a37b6b8a745c15497c615fc9e24"
+        "name": "o2-final-scoped-debug.log",
+        "bytes": 6666,
+        "sha256": "51ba2d72ced201b2e82fe7d4b8a21e63ce45c153696870c9b203a76bc5c9a444"
       }
     },
     "nativeRelease": {
@@ -465,34 +455,34 @@
       },
       "total": 52,
       "log": {
-        "name": "final-scoped-release.log",
-        "bytes": 7178,
-        "sha256": "5f7c396af95810135164355c2eb68bbd22f3c32ed56efc3f927c9571e431706d"
+        "name": "o2-final-scoped-release.log",
+        "bytes": 6781,
+        "sha256": "d09d303934b902c8f47e51ac2ffbb053f57e9fb6fe351da010cbefe1867fd8c9"
       }
     },
     "documentationCompileControls": {
       "status": "Pass",
       "total": 5,
       "log": {
-        "name": "final-doc.log",
+        "name": "o2-final-doc.log",
         "bytes": 774,
-        "sha256": "944664d80aeca3e11be947201fd15787947f96268dc6046e2d463c3bd5297ba5"
+        "sha256": "f097a86e4e869a224ba4bb56d019643b22e5511fffebd8a6b9469114dce52742"
       }
     },
     "strict": {
       "status": "Pass",
       "command": "cargo clippy --offline --locked -p solace-codec --all-targets -- -D warnings",
       "log": {
-        "name": "final-strict.log",
+        "name": "o2-final-strict.log",
         "bytes": 72,
-        "sha256": "a5f4c585ee974ca44916ac30a98bbc189e067a7e0a6bc6d2e8d6bc525be724af"
+        "sha256": "99f71393b9903dca098310bb446022a4bdee195ea9996f351a787195555210a6"
       }
     },
     "format": {
       "status": "Pass",
       "command": "cargo fmt --all --check",
       "log": {
-        "name": "final-format.log",
+        "name": "o2-final-format.log",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -501,7 +491,7 @@
       "status": "Pass",
       "command": "cargo metadata --offline --locked --format-version 1",
       "log": {
-        "name": "final-metadata.json",
+        "name": "o2-final-metadata.json",
         "bytes": 101486,
         "sha256": "a0412a28ed6cf1f32b0e88fbec0321755b9a1b968a8151aee221ce58bbf9bbb7"
       }
@@ -510,7 +500,7 @@
       "status": "Pass",
       "command": "python3 scripts/check-repository.py",
       "log": {
-        "name": "final-repo.log",
+        "name": "o2-final-repo.log",
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
@@ -529,5 +519,45 @@
     "Production historical migration",
     "Backup durability",
     "Host adoption/release qualification"
-  ]
+  ],
+  "earlierActualDevelopmentEvidence": {
+    "measuredSource": {
+      "localCommit": "6e1c601f058d96a90d30e1ee5a796de1a343f1b8",
+      "tree": "15fcfe4abf330ed72ca68e574742c5c0a4a51f33",
+      "scope": "Exact test-only native source/fixtures, no production or manifest/lock change."
+    },
+    "scopedNativeBeforeO2FreshDecode": {
+      "debug": {
+        "name": "o2-final-scoped-debug.log",
+        "bytes": 6666,
+        "sha256": "51ba2d72ced201b2e82fe7d4b8a21e63ce45c153696870c9b203a76bc5c9a444"
+      },
+      "release": {
+        "name": "o2-final-scoped-release.log",
+        "bytes": 6781,
+        "sha256": "d09d303934b902c8f47e51ac2ffbb053f57e9fb6fe351da010cbefe1867fd8c9"
+      },
+      "totalEach": 52
+    },
+    "firstScopedDebug": {
+      "status": "Pass",
+      "total": 7,
+      "log": {
+        "name": "round-trip-first-debug.log",
+        "bytes": 1430,
+        "sha256": "7663e3b241ca88fd60073dc87fb9d3e85dd484fc89a2f09cc716621ac56a961f"
+      },
+      "scope": "actual initial exact test source before commit; procedure bytes retained unchanged"
+    },
+    "focusedO2AfterReview": {
+      "status": "Pass",
+      "total": 1,
+      "log": {
+        "name": "o2-focused-debug.log",
+        "bytes": 563,
+        "sha256": "1fde062e4e47da56eac47d83b2b87d52f5829e42c7ef6f3a9396244dc38aac83"
+      },
+      "scope": "Independent-review refinement before new exact measured test commit. Final full scoped verification is separately recorded."
+    }
+  }
 }
