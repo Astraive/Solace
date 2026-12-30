@@ -1,0 +1,788 @@
+{
+  "actualBuilds": {
+    "measurement": {
+      "approvedRecord": {
+        "bytes": 5477,
+        "path": "measurement-approved.json",
+        "sha256": "2628d056e9ea9136cbf0758853b61515628d264621182ef5f44aafb0004ecd44"
+      },
+      "bytes": 6682,
+      "originalReceipt": {
+        "bytes": 8978,
+        "sha256": "cbe35820d104ad7464feeecf0dfe328f697d55387c78dd971ec07989640387a2"
+      },
+      "path": "measurement-producer.json",
+      "sha256": "298fcf0386823ecfbad5595aa3e71c01bf885ded4f3ee1ebb2207855d7f0f0a9"
+    },
+    "native": {
+      "bytes": 5094,
+      "path": "native-build-receipt.json",
+      "sha256": "42909c04364ae03ddfaeac10f0a5c4e31fa66caea961f0fe6a5dec18bd277664"
+    },
+    "ordinary": {
+      "approvedRecord": {
+        "bytes": 5282,
+        "path": "ordinary-approved.json",
+        "sha256": "a4fd2a34e14d1bea4a9e6f0c60aeadf300fc91f2b79941400368975383db7458"
+      },
+      "bytes": 6691,
+      "originalReceipt": {
+        "bytes": 8921,
+        "sha256": "54b0b2c7fafcabc28c427cbff017825eb0c5e04d37009732ea326fac0bb19cd6"
+      },
+      "path": "ordinary-producer.json",
+      "sha256": "fbba7e940b45fdaecd2b0cd5232ecf1746927a326145792ecaa27585668fb6a3"
+    }
+  },
+  "equivalence": {
+    "actualAttempts": 36,
+    "compression": "gzip level9, mtime0, empty original filename",
+    "formalStatisticAdmission": false,
+    "identity": {
+      "bytes": 4870,
+      "path": "equivalence-identity.json",
+      "sha256": "4bd4c5a68fd43be17385351aa4e51adfe3fc88a27550f973cc532a3f60336550"
+    },
+    "parts": [
+      {
+        "firstAttempt": "equiv-rich-1000-cold-open-native",
+        "firstRow": 1,
+        "lastAttempt": "equiv-rich-1000-snapshot-browser",
+        "lastRow": 12,
+        "packed": {
+          "bytes": 59225,
+          "sha256": "c98beaa46022562dcea827ee0cc61190b1e122fafab73a6e2e29e78a2bb0abe6"
+        },
+        "path": "equivalence-01.jsonl.gz",
+        "raw": {
+          "bytes": 560992,
+          "sha256": "1e62c7618daadd9571e2d3fee6bd72e3e1578ddc82dc97b3fc58ecb5370b1083"
+        },
+        "rows": 12
+      },
+      {
+        "firstAttempt": "equiv-rich-10000-cold-open-native",
+        "firstRow": 13,
+        "lastAttempt": "equiv-rich-10000-snapshot-browser",
+        "lastRow": 24,
+        "packed": {
+          "bytes": 62056,
+          "sha256": "3121c7f580ee9884b0df9b36a7d94fe2d3518552444ecdef9af82c9744cfbc05"
+        },
+        "path": "equivalence-02.jsonl.gz",
+        "raw": {
+          "bytes": 579097,
+          "sha256": "4716b2fc82c36ae588810452e481b08d9f305c4f66f9ee02d912f71d2c4a3354"
+        },
+        "rows": 12
+      },
+      {
+        "firstAttempt": "equiv-rich-50000-cold-open-native",
+        "firstRow": 25,
+        "lastAttempt": "equiv-rich-50000-snapshot-browser",
+        "lastRow": 36,
+        "packed": {
+          "bytes": 73509,
+          "sha256": "fb5a605c020d444f582173e934d4f8bf0177bcf0bbcaf8fa08788d9efd7d8f76"
+        },
+        "path": "equivalence-03.jsonl.gz",
+        "raw": {
+          "bytes": 690171,
+          "sha256": "f44e47eb3d827526a407b5bd5a2f36e8ca5ce522723600ced8a49365963e84bf"
+        },
+        "rows": 12
+      }
+    ],
+    "raw": {
+      "bytes": 1830260,
+      "sha256": "0bc1e150419a01a0b14b4b7999dfedab4d2721036a85e6cb9a2d45095cc9e7c5"
+    },
+    "result": {
+      "bytes": 5174,
+      "path": "equivalence-result.json",
+      "sha256": "cece2736233f560e8573cdf81991ad544e450afd708a6415700070bcecc33686"
+    },
+    "rows": 36,
+    "status": "Pass"
+  },
+  "formal": {
+    "actualAttempts": 720,
+    "cells": 12,
+    "completePairs": 360,
+    "compression": "gzip level9, mtime0, empty original filename",
+    "identity": {
+      "bytes": 4865,
+      "path": "identity.json",
+      "sha256": "2e9f82bef6bf314c9ac4199f1973cf2d0e0c358a77f9188448dc1bc4ec394601"
+    },
+    "pairsPerCell": 30,
+    "parts": [
+      {
+        "firstAttempt": "rich-1000-edit-20-browser",
+        "firstRow": 1,
+        "lastAttempt": "rich-1000-cold-open-21-native",
+        "lastRow": 20,
+        "packed": {
+          "bytes": 88803,
+          "sha256": "24f6ab498724c9f1acee2bd3d0c0b7ccb5cd570e4c7d0258e163fc775ffff451"
+        },
+        "path": "formal-01.jsonl.gz",
+        "raw": {
+          "bytes": 795201,
+          "sha256": "9efb5abe7a2b371ffedb106272962ec545db037d554ffa4de57aba3e79785aef"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-warm-open-06-native",
+        "firstRow": 21,
+        "lastAttempt": "rich-10000-cold-open-23-browser",
+        "lastRow": 40,
+        "packed": {
+          "bytes": 95057,
+          "sha256": "0347cc0a40bcb8f713e9e8ab8f58c93f0c63b82f2bb430a5b08d10cd9fa1faba"
+        },
+        "path": "formal-02.jsonl.gz",
+        "raw": {
+          "bytes": 848896,
+          "sha256": "cf1f3c282a349b330d50c894cea0e235b336556f157d77a77343eb97b4533975"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-edit-01-browser",
+        "firstRow": 41,
+        "lastAttempt": "rich-10000-warm-open-10-browser",
+        "lastRow": 60,
+        "packed": {
+          "bytes": 97712,
+          "sha256": "81c52bdd48ee85dc24c6f1c34142a22197b17efff50428c5d39746b6fd0cd11d"
+        },
+        "path": "formal-03.jsonl.gz",
+        "raw": {
+          "bytes": 872224,
+          "sha256": "3c8477a156217d9dfd85d5d234184c74027a18c743b49531302ff330aaf211e2"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-warm-open-17-browser",
+        "firstRow": 61,
+        "lastAttempt": "rich-10000-cold-open-22-browser",
+        "lastRow": 80,
+        "packed": {
+          "bytes": 89945,
+          "sha256": "770eb77d3340f29ca9ab3a74cd04c2d79a8e8b877f5564e4ffcb02afd760bd7e"
+        },
+        "path": "formal-04.jsonl.gz",
+        "raw": {
+          "bytes": 818107,
+          "sha256": "9fb9bf4e34046e8623f6491d3c301612f2663f9da8e7945584d519b9ab71b336"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-warm-open-11-browser",
+        "firstRow": 81,
+        "lastAttempt": "rich-50000-warm-open-18-browser",
+        "lastRow": 100,
+        "packed": {
+          "bytes": 97024,
+          "sha256": "eb7fc8d43860e5f843a9832255a1a53929a844324640c5427aea0dde7369b270"
+        },
+        "path": "formal-05.jsonl.gz",
+        "raw": {
+          "bytes": 880900,
+          "sha256": "50c9ad626c71d40065ea2d000d2ddd0c791bde7a16e4bab31e3a0c0ed921442c"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-edit-24-browser",
+        "firstRow": 101,
+        "lastAttempt": "rich-1000-snapshot-25-browser",
+        "lastRow": 120,
+        "packed": {
+          "bytes": 93841,
+          "sha256": "2f59a68a724993edee69880a7d4a8cd4d82ba955c891324d84fbe8d507f5c7bc"
+        },
+        "path": "formal-06.jsonl.gz",
+        "raw": {
+          "bytes": 833181,
+          "sha256": "022dc3eb0d76b3361fa528d4feade662546d7efa2e549f0de7f6498cb1d8ca47"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-cold-open-07-native",
+        "firstRow": 121,
+        "lastAttempt": "rich-1000-snapshot-01-browser",
+        "lastRow": 140,
+        "packed": {
+          "bytes": 92428,
+          "sha256": "cc0b5555fd0d64a42873e8af1b3f500c3cc9bb493bab67ff4bfcea106e3efb53"
+        },
+        "path": "formal-07.jsonl.gz",
+        "raw": {
+          "bytes": 824383,
+          "sha256": "3a4aefba29f01f1e91f967a3b0c64140304eb8a2c0196bfec7628601498e103a"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-warm-open-19-browser",
+        "firstRow": 141,
+        "lastAttempt": "rich-50000-edit-27-native",
+        "lastRow": 160,
+        "packed": {
+          "bytes": 94416,
+          "sha256": "d2dfd687fcffb4a526b7bf865a28d54ddf1a478406afde63c4f05137704bc787"
+        },
+        "path": "formal-08.jsonl.gz",
+        "raw": {
+          "bytes": 849321,
+          "sha256": "65bc68a8fe27f5547766fe7baa26f2e8860b478fe5e3fb6ea222b538ce346e22"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-snapshot-27-native",
+        "firstRow": 161,
+        "lastAttempt": "rich-10000-cold-open-10-native",
+        "lastRow": 180,
+        "packed": {
+          "bytes": 98371,
+          "sha256": "7163f613e2a9f84ade86eb9c53e2d6cb6282311c7e321cf80e596bd63f19352a"
+        },
+        "path": "formal-09.jsonl.gz",
+        "raw": {
+          "bytes": 886932,
+          "sha256": "72fba0b2a42f47645059fe19db0b890673c525b0bdfc7cfa8672a76588e852d5"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-snapshot-15-native",
+        "firstRow": 181,
+        "lastAttempt": "rich-1000-edit-10-native",
+        "lastRow": 200,
+        "packed": {
+          "bytes": 93557,
+          "sha256": "a49fca7cb49bf3370924bf0d4fda5b88bf6d630d288a16c6ba5b0d4b6eafe602"
+        },
+        "path": "formal-10.jsonl.gz",
+        "raw": {
+          "bytes": 832685,
+          "sha256": "671f0180c798444b740cef12956ad516c1cc002497978f152c2c4c0e4383c66c"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-warm-open-09-native",
+        "firstRow": 201,
+        "lastAttempt": "rich-1000-warm-open-07-native",
+        "lastRow": 220,
+        "packed": {
+          "bytes": 95373,
+          "sha256": "545d1dde18c3b817b50f2ef697ebd08fc5b39edb61833247b18359c83d32fd9d"
+        },
+        "path": "formal-11.jsonl.gz",
+        "raw": {
+          "bytes": 852732,
+          "sha256": "b4dd7d9a40ae55c981ac37bea360e7a0211e74a3e1ea1fe634f2d4a76b57caa2"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-cold-open-09-native",
+        "firstRow": 221,
+        "lastAttempt": "rich-1000-warm-open-04-native",
+        "lastRow": 240,
+        "packed": {
+          "bytes": 90663,
+          "sha256": "e9aea60d70f527f59a00ee2dec7093430cbfdb57b72662ec0ffb026c16412c72"
+        },
+        "path": "formal-12.jsonl.gz",
+        "raw": {
+          "bytes": 818240,
+          "sha256": "fe4ef19d153fec59fbfede90974ab75c440adeae6dc465edcc7b4981723fd0bd"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-cold-open-28-native",
+        "firstRow": 241,
+        "lastAttempt": "rich-1000-cold-open-10-browser",
+        "lastRow": 260,
+        "packed": {
+          "bytes": 100000,
+          "sha256": "0d920253c341f26af9b1db9dffcf159860e3c2f13e50ca8d369912a1021e22bd"
+        },
+        "path": "formal-13.jsonl.gz",
+        "raw": {
+          "bytes": 895775,
+          "sha256": "62da533cb2e88954a534e4c60cd2449493eeb98629701ee93c017b0f5d12635e"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-warm-open-24-browser",
+        "firstRow": 261,
+        "lastAttempt": "rich-1000-snapshot-11-browser",
+        "lastRow": 280,
+        "packed": {
+          "bytes": 91019,
+          "sha256": "6b9cc5e18907790f83dde4823e73d7ce53962fe922920a10f34f62ba1cf62264"
+        },
+        "path": "formal-14.jsonl.gz",
+        "raw": {
+          "bytes": 816468,
+          "sha256": "86fdaee2d64fbadf14b7a28a287561ee98278a944beb0efb1920a2b153b244aa"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-cold-open-23-native",
+        "firstRow": 281,
+        "lastAttempt": "rich-10000-snapshot-22-browser",
+        "lastRow": 300,
+        "packed": {
+          "bytes": 96283,
+          "sha256": "88bc89ab587b136d3ea72ba40d674a3872ccc753d5c36b8221e5eba8ab2382dd"
+        },
+        "path": "formal-15.jsonl.gz",
+        "raw": {
+          "bytes": 846143,
+          "sha256": "8154e70392fafb24a3c17b455870f6512efa53621f07993b0f0dc2100de4c643"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-snapshot-07-browser",
+        "firstRow": 301,
+        "lastAttempt": "rich-10000-cold-open-16-native",
+        "lastRow": 320,
+        "packed": {
+          "bytes": 95337,
+          "sha256": "accaa311dbd62748523b022f214de360a84d83b3492f004d9e051a9437af87ee"
+        },
+        "path": "formal-16.jsonl.gz",
+        "raw": {
+          "bytes": 849875,
+          "sha256": "7dbeaf4fd56c5396c97e307e00a8dd074538877ae04c11206787ea262717d973"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-cold-open-09-browser",
+        "firstRow": 321,
+        "lastAttempt": "rich-50000-snapshot-23-browser",
+        "lastRow": 340,
+        "packed": {
+          "bytes": 95906,
+          "sha256": "9f92e770b0733719d9d625195f00f0e58e502f7d8ce18d64a47255cf47859210"
+        },
+        "path": "formal-17.jsonl.gz",
+        "raw": {
+          "bytes": 852582,
+          "sha256": "e5e92a4430cfc99db9e38ec373c2999d9a926cf88f4da91de45d218d346ae52e"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-warm-open-20-browser",
+        "firstRow": 341,
+        "lastAttempt": "rich-1000-warm-open-09-browser",
+        "lastRow": 360,
+        "packed": {
+          "bytes": 99099,
+          "sha256": "f03f445dc358266c93038e398ae226cd65b1d88902c5515a662fd8496ed95b0d"
+        },
+        "path": "formal-18.jsonl.gz",
+        "raw": {
+          "bytes": 895668,
+          "sha256": "aa39a1a8d3fc8bbd1e340844ea33d8b3c3c05fe9278d37406f0ebdeadca00c38"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-cold-open-18-browser",
+        "firstRow": 361,
+        "lastAttempt": "rich-10000-warm-open-21-native",
+        "lastRow": 380,
+        "packed": {
+          "bytes": 97339,
+          "sha256": "f27855bb20817132ef51c200affdba019d1587e2fade108f6789fc45bad5e991"
+        },
+        "path": "formal-19.jsonl.gz",
+        "raw": {
+          "bytes": 861607,
+          "sha256": "8bd5491fe4dcf6130fce352cc06a409d1539a03c7f6f901ba08edbff662d3f35"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-warm-open-17-browser",
+        "firstRow": 381,
+        "lastAttempt": "rich-10000-edit-05-browser",
+        "lastRow": 400,
+        "packed": {
+          "bytes": 97348,
+          "sha256": "6ed1c55e7a228dc270a5e98450f0a389d1181ddc2bed1b8304a6dd8ac3483e35"
+        },
+        "path": "formal-20.jsonl.gz",
+        "raw": {
+          "bytes": 868774,
+          "sha256": "87957788e4698f5e5f2951144641d7bab19044171c6d0fdf57582c82c39e054c"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-warm-open-02-native",
+        "firstRow": 401,
+        "lastAttempt": "rich-1000-cold-open-27-native",
+        "lastRow": 420,
+        "packed": {
+          "bytes": 96085,
+          "sha256": "9107400e8e33c269f60c68af366e2a46a6317eb2b3cc21b98b84f0951c097d53"
+        },
+        "path": "formal-21.jsonl.gz",
+        "raw": {
+          "bytes": 855722,
+          "sha256": "2333c538d794afb5d99cb802c91949a8eb8ff7ec30611f4883d62bd277320538"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-warm-open-30-browser",
+        "firstRow": 421,
+        "lastAttempt": "rich-50000-cold-open-17-browser",
+        "lastRow": 440,
+        "packed": {
+          "bytes": 93057,
+          "sha256": "96845e940716b57957e5afcf6463bace583475451f2be48fabaa81d5b148c116"
+        },
+        "path": "formal-22.jsonl.gz",
+        "raw": {
+          "bytes": 823736,
+          "sha256": "8582aed0a3c5ac45319604b3e4b13e145ff4df8465d88a0af897a3144013f4dc"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-warm-open-27-native",
+        "firstRow": 441,
+        "lastAttempt": "rich-50000-warm-open-23-browser",
+        "lastRow": 460,
+        "packed": {
+          "bytes": 99060,
+          "sha256": "137707ac7aa92e792a00b3e8eff3d1004e33529afb6a276db5ca77d71eab19aa"
+        },
+        "path": "formal-23.jsonl.gz",
+        "raw": {
+          "bytes": 888489,
+          "sha256": "9384990b448181eb466bf0ee92ccfdd629c7ad2cf16df8fe6c23ccfa65ee5127"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-warm-open-02-browser",
+        "firstRow": 461,
+        "lastAttempt": "rich-50000-edit-04-native",
+        "lastRow": 480,
+        "packed": {
+          "bytes": 96498,
+          "sha256": "885fe0d858f5a0540a0119806ec2ce1a61a3cdaa911bb41abbddcd261391769e"
+        },
+        "path": "formal-24.jsonl.gz",
+        "raw": {
+          "bytes": 859118,
+          "sha256": "2545812ad475bd1c59283690a4ee51ccc3337bd1d2bfdec7c0f3073e1cbd4473"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-cold-open-20-browser",
+        "firstRow": 481,
+        "lastAttempt": "rich-10000-edit-21-browser",
+        "lastRow": 500,
+        "packed": {
+          "bytes": 96007,
+          "sha256": "7eb39a2eef5e7452fd37f0e1480b44e1bfaae97db4b26f33f55752c2781a68bd"
+        },
+        "path": "formal-25.jsonl.gz",
+        "raw": {
+          "bytes": 858152,
+          "sha256": "54a625a3d4c26e1d5f6bb4101f55ce7894fc187b3f869505b0a5bc66e879b296"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-snapshot-20-browser",
+        "firstRow": 501,
+        "lastAttempt": "rich-50000-edit-29-native",
+        "lastRow": 520,
+        "packed": {
+          "bytes": 96789,
+          "sha256": "6aba9ae16706139eeec6c735d4756460bdfb20037b3e4683fa05797cfdceb6ad"
+        },
+        "path": "formal-26.jsonl.gz",
+        "raw": {
+          "bytes": 864794,
+          "sha256": "00b62c7cbbc425357b989a2e02650c28b04b9026cf00b750d9c64bead37d3513"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-cold-open-24-browser",
+        "firstRow": 521,
+        "lastAttempt": "rich-10000-snapshot-09-browser",
+        "lastRow": 540,
+        "packed": {
+          "bytes": 93009,
+          "sha256": "dc8522909a09503f065c9502f2c2c696494051b92b85c36af05edb6a34346e58"
+        },
+        "path": "formal-27.jsonl.gz",
+        "raw": {
+          "bytes": 847443,
+          "sha256": "df07180ecd385c78607d2b0ddb8de77258f0aa876cb8fa9576a763a1d1530fb7"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-edit-28-native",
+        "firstRow": 541,
+        "lastAttempt": "rich-10000-warm-open-01-native",
+        "lastRow": 560,
+        "packed": {
+          "bytes": 101240,
+          "sha256": "550ba36e2b44b05e1684666fbff57c7a371ae43bb0a9d84b57112b826de41bdd"
+        },
+        "path": "formal-28.jsonl.gz",
+        "raw": {
+          "bytes": 917803,
+          "sha256": "07e2187b2e6edabcf763a889618b315f46df5cc6d8fe829e8406a892050ff797"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-edit-28-native",
+        "firstRow": 561,
+        "lastAttempt": "rich-50000-warm-open-03-native",
+        "lastRow": 580,
+        "packed": {
+          "bytes": 99279,
+          "sha256": "7226968b52dc0596efaf19312f1f467eba402ba385502ed9257432ecfc555f7f"
+        },
+        "path": "formal-29.jsonl.gz",
+        "raw": {
+          "bytes": 884784,
+          "sha256": "aab4be136b270499b4ac9a3ac010f49f21983228ee3b3cc41976c181e3e0a4bd"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-warm-open-21-native",
+        "firstRow": 581,
+        "lastAttempt": "rich-10000-cold-open-07-browser",
+        "lastRow": 600,
+        "packed": {
+          "bytes": 96038,
+          "sha256": "df836b8aa22f2c92ef5673c16929280e62e57354d04de5f4b7a12c3e4934b15a"
+        },
+        "path": "formal-30.jsonl.gz",
+        "raw": {
+          "bytes": 857601,
+          "sha256": "ab080eb1ee25336dba03d13b178632df07b4c5eb5e85a746aa14aa12976a574b"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-edit-13-native",
+        "firstRow": 601,
+        "lastAttempt": "rich-1000-warm-open-01-browser",
+        "lastRow": 620,
+        "packed": {
+          "bytes": 94461,
+          "sha256": "6c3c07ba511b8e09c38c8980bdddaa178bfdd1c3a4b1b2e8a16d69aa501bb7bc"
+        },
+        "path": "formal-31.jsonl.gz",
+        "raw": {
+          "bytes": 854948,
+          "sha256": "8b0f16eddd2ba6b95d18c51f5e4cea0bae2ba0f86d452456838b9f34ea6d4742"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-snapshot-12-native",
+        "firstRow": 621,
+        "lastAttempt": "rich-1000-edit-18-browser",
+        "lastRow": 640,
+        "packed": {
+          "bytes": 95596,
+          "sha256": "b8731ab88c14d794060219a2dff96faa499fa2057be94e882b8ccd95bb354e75"
+        },
+        "path": "formal-32.jsonl.gz",
+        "raw": {
+          "bytes": 850712,
+          "sha256": "63dbdd553a6c5182e5193b8bb5d69553ce7c18d9403b7090d63a1aeac37810fa"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-50000-warm-open-01-native",
+        "firstRow": 641,
+        "lastAttempt": "rich-50000-warm-open-14-native",
+        "lastRow": 660,
+        "packed": {
+          "bytes": 105151,
+          "sha256": "7204b579ff663e2430e73b48066d1f75aa51eb8e5dd1b5550c0fa1c89f0fba02"
+        },
+        "path": "formal-33.jsonl.gz",
+        "raw": {
+          "bytes": 946138,
+          "sha256": "2537891e50d1c7e3374d2154fdb474ae51a85e1f309bde33f49612f83bcfec65"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-cold-open-25-browser",
+        "firstRow": 661,
+        "lastAttempt": "rich-50000-cold-open-27-native",
+        "lastRow": 680,
+        "packed": {
+          "bytes": 95250,
+          "sha256": "961f349c7787920bfee53cda0e13f451ab15c90be2d3a08bbd73eb1728afb927"
+        },
+        "path": "formal-34.jsonl.gz",
+        "raw": {
+          "bytes": 836280,
+          "sha256": "8bdf958b3d7f88a190a7cbe64c0332c1cba25eee05a910b8ed36f117b467dc4f"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-10000-edit-23-browser",
+        "firstRow": 681,
+        "lastAttempt": "rich-10000-cold-open-15-browser",
+        "lastRow": 700,
+        "packed": {
+          "bytes": 92509,
+          "sha256": "3f1c2e50498adf725be11201fd887b97a22fecb37798b8658c068d7233aa375e"
+        },
+        "path": "formal-35.jsonl.gz",
+        "raw": {
+          "bytes": 826988,
+          "sha256": "bb6fe0f0d21409131e69f1c32bb0920dda82d51bbe4a781b198aedda297e37fb"
+        },
+        "rows": 20
+      },
+      {
+        "firstAttempt": "rich-1000-warm-open-26-native",
+        "firstRow": 701,
+        "lastAttempt": "rich-50000-snapshot-10-browser",
+        "lastRow": 720,
+        "packed": {
+          "bytes": 94731,
+          "sha256": "98df76307bdc3abdb25734e4707dbe54b433be549625103a66610d44193e0717"
+        },
+        "path": "formal-36.jsonl.gz",
+        "raw": {
+          "bytes": 841931,
+          "sha256": "1bee866ea016ecee22f6087b78eabc0a8066efd2890ab2f5c5fd062360f96aff"
+        },
+        "rows": 20
+      }
+    ],
+    "raw": {
+      "bytes": 30814333,
+      "sha256": "117f1191fedebc3c7fcdafd92a33a916462c8103ad69d7e385ec65c5321dc812"
+    },
+    "result": {
+      "bytes": 61228,
+      "path": "result.json",
+      "sha256": "01cab5d7424df892f6a9823b3c4ab3e92b896a6b34a4e0def3bf69112aa7eaab"
+    },
+    "rows": 720,
+    "status": "Pass"
+  },
+  "host": {
+    "affinityCount": 9,
+    "cachePolicy": "No OS cache flush; cold/warm process reset as preregistered; no HTTP cache claim.",
+    "cgroup": {
+      "cpuMax": null,
+      "memoryMax": null
+    },
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "logicalCpus": 9,
+    "machine": "x86_64",
+    "memory": "10206448 kB",
+    "python": "3.12.16",
+    "release": "6.18.64",
+    "sharedHost": true,
+    "system": "Linux"
+  },
+  "measuredSource": {
+    "acceptedBase": "94617214076777e227b282d3a77c9b1db8cd4314",
+    "attribution": "Formal and actual equivalence measured on this exact frozen tree. Later evidence packaging, independent review and disjoint accepted QA137 paths are not newly measured source.",
+    "revision": "78a4fc94aa42f95435681f839745e092b0b2efc7",
+    "tree": "86686305fcea113e210a00365961b4127121fe53"
+  },
+  "negativeControls": [
+    {
+      "bytes": 817,
+      "path": "negative-profile.json",
+      "sha256": "aba94686e7d25f3ca13286ee31a5d634e55b00833a36b53eb2bce090b3312ccd"
+    },
+    {
+      "bytes": 2215,
+      "path": "negative-corpus.json",
+      "sha256": "6b21bd14a23ae4f21076bde91dd8f14a072a5d4c5879f47ebd65564910cf9275"
+    }
+  ],
+  "referencePins": [
+    {
+      "bytes": 17629,
+      "path": "benchmarks/wasm/fixture-pins-v1.json",
+      "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+    },
+    {
+      "bytes": 11604,
+      "path": "benchmarks/wasm/reference-fixtures.py",
+      "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+    },
+    {
+      "bytes": 76206,
+      "path": "benchmarks/wasm/schedule-v1.json",
+      "sha256": "ebf9a3073ca6aca415dbb19fd8d040004f6be1618b1367eb7b404958759875a9"
+    },
+    {
+      "bytes": 2245,
+      "path": "benchmarks/wasm/schedule-v1.py",
+      "sha256": "d1b92cf4a9185827b42f965a1ae32e1a763fab5761be91dc05629759c19d3d6f"
+    },
+    {
+      "bytes": 17541,
+      "path": "benchmarks/wasm/measurement-protocol-v1.md",
+      "sha256": "535499089082cfa14913f85197fead682b0b479324ffaa95c943c01a3bba5682"
+    },
+    {
+      "bytes": 8891,
+      "path": "benchmarks/wasm/receipt-contract-v1.md",
+      "sha256": "a121676d5df6cb4233cabcd532b963b473ada8cfe48cb388fc43e5e1fa696ea3"
+    },
+    {
+      "bytes": 29814,
+      "path": "benchmarks/wasm/run-boundary-cost.py",
+      "sha256": "04a685accbd0e72160c26a4bf81482834dc5e3dc6b6df91f533c0c1faa3dcce6"
+    },
+    {
+      "bytes": 16372,
+      "path": "crates/solace-wasm/examples/boundary_cost_native.rs",
+      "sha256": "da8b65bfb6022b9fd79d5931f911a6200ac4b3dc19386dfb8cac44817ca8869d"
+    }
+  ],
+  "retention": "All actual chronological raw receipts and timings losslessly archived; complete contiguous original paired rows, no excluded/replaced observations. Metadata and reports separately identified.",
+  "schema": "solace.wasm011-lossless-matched-boundary-archive.v1",
+  "scope": "Actual original rich known-only matched native and isolated measurement browser owner calls; separate uninstrumented equivalence/negative controls, no released or general performance guarantee."
+}
