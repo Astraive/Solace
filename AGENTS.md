@@ -14,7 +14,9 @@ Solace. Read [CONTRIBUTING.md](CONTRIBUTING.md) for commit and review rules.
   original-asset rules, then complete the visual checklist and evidence
   record in the owning PR/issue. Obtain independent review before accepting
   the visual scope; report actual missing render/target checks as Not run.
-  Branding remains pending until the owner approves it. Treat external
+  Use the owner-supplied identity in [branding](docs/branding/README.md);
+  do not treat unfinished type designs or unreviewed product surfaces as
+  released. Treat external
   reference repositories as research only, never as installed skills,
   scripts, assets, themes or dependencies.
 - Use the responsible human's verified identity for the primary Git author

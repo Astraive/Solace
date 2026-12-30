@@ -17,7 +17,8 @@ Solace is in planning. Design documents describe intended capabilities and evide
 | [Locked verification lanes](release/build-matrix.md) | Scoped Bun, native Cargo and browser artifact build commands and evidence boundaries. |
 | [Benchmarking](guides/benchmarking.md) | Matched workloads, measurement boundaries, and performance acceptance. |
 | [Design system](standards/design-system.md) | Monochrome light/dark UI, accessibility, and original Phosphor-inspired SVG icons. |
-| [UI/UX handbook](uiux/README.md) | Required visual-work routing: brief, moodboard, pending branding, surface/component guidance, ten pinned references and independent visual evidence. |
+| [Brand identity](branding/README.md) | Approved source assets, palette, typography status and usage guidance. |
+| [UI/UX handbook](uiux/README.md) | Required visual-work routing: brief, moodboard, brand identity, surface/component guidance, ten pinned references and independent visual evidence. |
 | [Claim status](standards/claim-status.md) | What proposed, reviewed, implemented, verified, and released claims require. |
 | [Naming conventions](standards/naming-conventions.md) | Paths, identifiers, and compatibility conventions. |
 | [Project management](project/management/README.md) | Issues, planning, boards, and evidence-based delivery. |
