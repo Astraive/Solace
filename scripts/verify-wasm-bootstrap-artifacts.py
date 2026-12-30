@@ -30,6 +30,7 @@ class Refusal(Exception):
 
 
 PARITY_FIXTURE_SCOPE = "wasm010-sealed-parity-fixture-v1"
+BOUNDARY_COST_FIXTURE_SCOPE = "wasm011-boundary-cost-fixture-v1"
 
 SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1","wasm007-explicit-exchange-v1")
 def plan_for_scope(scope: str) -> dict[str, Any]:
@@ -49,9 +50,18 @@ def parity_fixture_plan() -> dict[str, Any]:
     return {**PLAN, "staticManifest": static, "cargoFlags": PLAN["cargoFlags"] + ["--features", "parity-verification"]}
 
 
+def boundary_cost_fixture_plan() -> dict[str, Any]:
+    """Explicit measurement-only scope, not selectable through SCOPES."""
+    static = json.loads((Path(__file__).resolve().parents[1] / "tests/browser/wasm/boundary-cost-fixture-contract.json").read_text())
+    require(static["scope"] == BOUNDARY_COST_FIXTURE_SCOPE, "unsupported-bootstrap-family")
+    return {**PLAN, "staticManifest": static, "cargoFlags": PLAN["cargoFlags"] + ["--features", "boundary-cost-verification"]}
+
+
+
 def approved_schema(plan: dict[str,Any]) -> str:
     scope=plan["staticManifest"]["scope"]
     if scope==PARITY_FIXTURE_SCOPE:return "solace.wasm-parity-fixture-approved-build.v1"
+    if scope==BOUNDARY_COST_FIXTURE_SCOPE:return "solace.wasm-boundary-cost-fixture-approved-build.v1"
     if scope==SCOPES[4]:return "solace.wasm-exchange-approved-build.v1"
     if scope==SCOPES[3]:return "solace.wasm-patches-approved-build.v1"
     if scope==SCOPES[2]:return "solace.wasm-dispatch-approved-build.v1"

@@ -1,0 +1,66 @@
+{
+  "schema": "solace.wasm011-boundary-cost-browser-attempt.v1",
+  "actualStatus": "Inconclusive",
+  "browserExecuted": false,
+  "profile": "measurement",
+  "scenario": "cold-open",
+  "size": 1000,
+  "attemptId": "negative-corpus",
+  "scope": "wasm011-boundary-cost-fixture-v1",
+  "sourceRevision": "78a4fc94aa42f95435681f839745e092b0b2efc7",
+  "sourceTree": "86686305fcea113e210a00365961b4127121fe53",
+  "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+  "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "manifestSha256": "40d2411f1523da883890845d36156d921357f81dc975fe052f27619c8d3210a8",
+  "buildPairId": "e506551d79640dc2faedc751d190ea9fc2545813074f57c0bdcfdb76a7f93291",
+  "approvedRecordSha256": "2628d056e9ea9136cbf0758853b61515628d264621182ef5f44aafb0004ecd44",
+  "artifacts": [
+    {
+      "kind": "wasm-module",
+      "sizeBytes": 702801,
+      "sha256": "f4256a037eb6ef89ebb7c7b851379eb38cde43ed9314f5938504f7ac8f69b37a"
+    },
+    {
+      "kind": "generated-glue",
+      "sizeBytes": 44554,
+      "sha256": "41f08029162cd014ea0ee63861836f1bcc6655cb6d97353e4de63ad61ac2961f"
+    },
+    {
+      "kind": "generated-js-types",
+      "sizeBytes": 12829,
+      "sha256": "b1c2858fffd67a571926b31cc0f612ec2adc2c50aeb94884e6084dc95063bf3c"
+    },
+    {
+      "kind": "generated-wasm-types",
+      "sizeBytes": 7557,
+      "sha256": "955f88e0414c4bae2f5e88b3c829a255d1fefb426a1163da273924e2722bc0cf"
+    },
+    {
+      "kind": "js-wrapper",
+      "sizeBytes": 75336,
+      "sha256": "2abe0a06e29477f820b2beac3fd8a44818e53c68e476f0a983ee0a960d4ef9df"
+    },
+    {
+      "kind": "js-wrapper-types",
+      "sizeBytes": 11294,
+      "sha256": "a316323e420243a7e0499eeb8e5aa85c7111a53e5465ee6dcfc6e97e83e29231"
+    }
+  ],
+  "cargoFlags": [
+    "--locked",
+    "--offline",
+    "--release",
+    "--target",
+    "wasm32-unknown-unknown",
+    "-p",
+    "solace-wasm",
+    "--jobs",
+    "2",
+    "--features",
+    "boundary-cost-verification"
+  ],
+  "measurementDeclarations": true,
+  "failureClass": "ValueError",
+  "reason": "fixture-digest"
+}

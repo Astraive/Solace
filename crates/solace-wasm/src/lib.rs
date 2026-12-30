@@ -24,3 +24,6 @@ mod bridge_exchange_tests;
 
 #[cfg(feature = "parity-verification")]
 pub mod parity;
+
+#[cfg(feature = "boundary-cost-verification")]
+pub mod boundary_cost;

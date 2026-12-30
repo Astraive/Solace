@@ -65,14 +65,15 @@ def artifact(kind:str,path:Path,base:Path)->dict[str,Any]:
     if not path.is_file() or path.is_symlink() or base.resolve() not in path.resolve().parents or path.stat().st_size<=0:
         raise RuntimeError("artifact-identity")
     return {"kind":kind,"path":path.relative_to(base).as_posix(),"sizeBytes":path.stat().st_size,"sha256":hfile(path)}
-def main(*, parity_fixture: bool = False)->int:
-    p=argparse.ArgumentParser(description="Build the isolated sealed synthetic WASM-010 verification artifact only." if parity_fixture else __doc__)
+def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->int:
+    if parity_fixture and boundary_cost_fixture:raise RuntimeError("exclusive-fixture-scope")
+    p=argparse.ArgumentParser(description="Build the isolated WASM-011 measurement-only artifact." if boundary_cost_fixture else "Build the isolated sealed synthetic WASM-010 verification artifact only." if parity_fixture else __doc__)
     for n in ("receipt-dir","toolchain-dir","wasm-bindgen-bin","bun-bin","cargo-cache-dir"):
         p.add_argument("--"+n,type=Path,required=True)
-    if not parity_fixture:
+    if not parity_fixture and not boundary_cost_fixture:
         p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
     a=p.parse_args()
-    PLAN=V.parity_fixture_plan() if parity_fixture else V.plan_for_scope(a.scope)
+    PLAN=V.boundary_cost_fixture_plan() if boundary_cost_fixture else V.parity_fixture_plan() if parity_fixture else V.plan_for_scope(a.scope)
     scope=PLAN["staticManifest"]["scope"]
     out=a.receipt_dir.resolve()
     if out.exists() or out==ROOT or ROOT in out.parents:raise SystemExit("fresh receipt directory outside repository required")
@@ -121,7 +122,16 @@ def main(*, parity_fixture: bool = False)->int:
         dist=out/"dist";generated=dist/"generated";generated.mkdir(parents=True)
         receipt["steps"].append(step([str(bindgen),*PLAN["generatorFlags"],"--out-dir",str(generated),str(raw_copy)],out/"wasm-bindgen.log",env))
         handle_profile=scope==V.SCOPES[1];dispatch_profile=scope==V.SCOPES[2];patch_profile=scope==V.SCOPES[3];exchange_profile=scope==V.SCOPES[4]
-        if parity_fixture:
+        if boundary_cost_fixture:
+            # Derive only the separately selected measurement artifact from
+            # the exact reviewed, byte-identical actual ABI5 owner wrapper.
+            spec=importlib.util.spec_from_file_location("boundary_wrapper",ROOT/"scripts/derive-wasm-boundary-cost-wrapper.py")
+            derive=importlib.util.module_from_spec(spec);spec.loader.exec_module(derive)
+            wrapper, declaration=derive.derive((ROOT/"crates/solace-wasm/browser/bootstrap.mjs").read_bytes(),
+                (ROOT/"crates/solace-wasm/browser/exchange.d.mts").read_bytes(),PLAN,pair,before["sourceRevision"])
+            (dist/"solace-bootstrap.mjs").write_bytes(wrapper)
+            (dist/"solace-bootstrap.d.mts").write_bytes(declaration)
+        elif parity_fixture:
             # Separate, test-only loader, never a product bridge wrapper.
             loader_dir=ROOT/"tests/browser/wasm"
             template=(loader_dir/"parity-fixture-loader.mjs").read_text()
@@ -148,7 +158,7 @@ def main(*, parity_fixture: bool = False)->int:
         receipt["artifacts"]=[artifact(k,dist/p,out) for k,p in PLAN["artifactPaths"].items()]+[artifact("artifact-manifest",dist/"artifact-manifest.json",out),artifact("raw-rust-wasm",raw_copy,out)]
         receipt["manifestSha256"]=approved["manifestSha256"];receipt["buildPairId"]=pair
         receipt["expectedRecordSha256"]=hfile(expected);receipt["independentByteCheck"]=verified
-        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM010 sealed synthetic verification-only artifact; browser runtime Not run" if parity_fixture else "actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run" if exchange_profile else "actual clean emitted WASM006 compact patch artifacts; browser runtime Not run" if patch_profile else "actual clean emitted WASM005 bounded dispatch control artifacts; browser runtime Not run" if dispatch_profile else "actual clean emitted WASM004 handle lifecycle artifacts; browser runtime Not run" if handle_profile else "actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
+        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM011 measurement-only equivalent artifact; browser runtime Not run" if boundary_cost_fixture else "actual clean emitted WASM010 sealed synthetic verification-only artifact; browser runtime Not run" if parity_fixture else "actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run" if exchange_profile else "actual clean emitted WASM006 compact patch artifacts; browser runtime Not run" if patch_profile else "actual clean emitted WASM005 bounded dispatch control artifacts; browser runtime Not run" if dispatch_profile else "actual clean emitted WASM004 handle lifecycle artifacts; browser runtime Not run" if handle_profile else "actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
     except (RuntimeError,OSError,ValueError,subprocess.SubprocessError,V.Refusal) as e:
         receipt["reason"]=e.code if isinstance(e,V.Refusal) else str(e) if isinstance(e,RuntimeError) else type(e).__name__
         receipt["artifacts"]=[];receipt["status"]="Fail"
