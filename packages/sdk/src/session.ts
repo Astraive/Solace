@@ -36,7 +36,8 @@ export interface BindingFactory<Input, Command, Reply, View, Event> {
 export type SessionLifecycleState = "open-needs-snapshot" | "ready" | "fenced-needs-snapshot" | "disposing" | "disposed";
 export type SessionLifecycleCode = "invalid-open" | "unsupported-contract" | "cancelled" | "invalid-binding"
   | "binding-in-use" | "scope-mismatch" | "not-ready" | "busy" | "disposed"
-  | "baseline-refused" | "listener-limit" | "cleanup-failed" | "foreign-session";
+  | "baseline-refused" | "listener-limit" | "cleanup-failed" | "foreign-session"
+  | "wrong-revision" | "unauthorized" | "binding-outcome-uncertain";
 
 export class SessionLifecycleError extends Error {
   constructor(readonly code: SessionLifecycleCode) {
@@ -256,6 +257,7 @@ export async function openSession<Input, C, R, V, E>(
 
 function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
   kind: "capture" | "operation", action: () => Promise<T>,
+  mode: "recording" | "checked" = "recording",
 ): Promise<T> {
   if (closed(runtime)) return Promise.reject(new SessionLifecycleError("disposed"));
   if (runtime.active) return Promise.reject(new SessionLifecycleError("busy"));
@@ -264,19 +266,23 @@ function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
   const work = Promise.resolve().then(async () => {
     try {
       if (closed(runtime)) fail("disposed");
-      runtime.activeKind = kind;
+      runtime.activeKind = mode === "checked" ? null : kind;
       runtime.captureInterrupted = false;
       const value = await action();
-      if (kind === "operation" && !closed(runtime) && runtime.state === "ready")
+      if (kind === "operation" && mode === "recording" && !closed(runtime) && runtime.state === "ready")
         runtime.state = "open-needs-snapshot";
       return value;
     } catch (error) {
-      fence(runtime);
+      // Only checked pre-entry refusals may preserve an otherwise admitted
+      // baseline. The checked authority call wraps uncertain failures.
+      if (!(mode === "checked" && error instanceof SessionLifecycleError
+          && ["wrong-revision", "scope-mismatch", "not-ready", "cancelled", "unauthorized", "disposed"].includes(error.code))) fence(runtime);
       throw error;
     } finally {
       runtime.activeKind = null;
       // The active gate remains set during callback delivery; no reentry.
-      if (kind === "operation") flush(runtime);
+      if (kind === "operation" && mode === "recording") flush(runtime);
+      else if (kind === "operation") runtime.pending.length = 0;
       runtime.active = null;
     }
   });
@@ -326,4 +332,41 @@ export function subscribeSessionBinding<C, R, V, E>(
   const subscription = { listener };
   r.subscribers.add(subscription);
   return () => { r.subscribers.delete(subscription); };
+}
+
+// Checked command facade's private authority bridge. Classification belongs
+// to the checked envelope, not the binding notification or lifecycle cursor.
+export function runCheckedSessionOperation<C, R, V, E, Result>(
+  session: EditingSession<C, R, V, E>,
+  expected: BindingContext,
+  command: C,
+  beforeEntry: () => void,
+  evaluate: (reply: R) => { readonly value: Result; readonly disposition: "keep" | "snapshot" | "fence" },
+): Promise<Result> {
+  const r = runtimeFor(session);
+  return start(r, "operation", async () => {
+    if (r.state !== "ready" || !r.baseline) fail("not-ready");
+    if (!sameScope(r.baseline, expected)) fail("scope-mismatch");
+    if (r.baseline.revision !== expected.revision) fail("wrong-revision");
+    beforeEntry();
+    if (closed(r)) fail("disposed");
+    if (r.state !== "ready") fail("not-ready");
+    let result: ReturnType<typeof evaluate>;
+    try {
+      r.activeKind = "operation";
+      const reply = await r.port.invoke(Object.freeze({ context: r.baseline, command }));
+      result = evaluate(reply);
+    } catch {
+      fence(r);
+      fail("binding-outcome-uncertain");
+    }
+    if (!closed(r) && !deliveryStopped(r)) {
+      if (result.disposition === "fence" || (result.disposition === "keep" && r.pending.length !== 0)) fence(r);
+      else if (result.disposition === "snapshot") r.state = "open-needs-snapshot";
+    }
+    // SDK-004 does not install or publish a projected state. Keep the
+    // authority result but deliver no optimistic change notification.
+    r.pending.length = 0;
+    return result.value;
+  }, "checked");
 }

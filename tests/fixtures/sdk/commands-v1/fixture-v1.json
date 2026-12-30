@@ -1,0 +1,295 @@
+{
+  "abiRevision": 5,
+  "artifactScope": "wasm007-explicit-exchange-v1",
+  "expected": {
+    "hostStale": {
+      "actualAdmittedBaseRevision": "1",
+      "after": "expected",
+      "before": "expected",
+      "bindingInvocations": 0,
+      "requestedBaseRevision": "0",
+      "reuseCommand": "command",
+      "scope": "After explicit B context admission, SDK host checks stale revision before actual binding invocation. Stable typed SDK host-stage rejection to be pinned by reviewed actual owner API; not fabricated engine diagnostic or ordinary browser authority call."
+    },
+    "lateDuplicate": {
+      "after": "expected",
+      "baseRevision": "1",
+      "before": "expected",
+      "bindingInvocations": 1,
+      "browserCoreDiagnostic": {
+        "class": "invalid-target",
+        "code": "dispatch-rejected",
+        "operationIndex": 1,
+        "phase": "core",
+        "profile": "core-validation-v1",
+        "reason": "duplicate-block-id"
+      },
+      "command": "lateDuplicate",
+      "edits": [
+        {
+          "blockId": "P3",
+          "endByte": 5,
+          "kind": "replace-text",
+          "startByte": 0,
+          "text": "lunar"
+        },
+        {
+          "block": {
+            "childIds": [],
+            "id": "P2",
+            "markRuns": [],
+            "properties": {},
+            "text": "keep",
+            "type": "paragraph"
+          },
+          "index": 1,
+          "kind": "insert",
+          "parentId": "G1"
+        }
+      ],
+      "recordingCoreRefusal": {
+        "class": "invalid-target",
+        "operationIndex": 1,
+        "profile": "core-validation-v1",
+        "quota": null,
+        "reason": "duplicate-block-id"
+      },
+      "requestedCaret": {
+        "adjusted": false,
+        "affinity": "after",
+        "blockId": "P1",
+        "graphemeOrdinal": 5,
+        "lastMechanicalByte": 5,
+        "utf16CodeUnit": 5,
+        "utf8Byte": 5
+      },
+      "stateInvariant": "Exact prior B semantic bytes/context revision1, held selection marker and recording authority history/subscriber values remain unchanged. Browser ordinary API has no public history observation; record actual scope/unchanged canonical state and SDK no optimistic change/selection/history notification, do not infer authoritative browser history."
+    },
+    "positive": {
+      "affectedBlockIds": [
+        "G3",
+        "G1",
+        "P3"
+      ],
+      "after": "expected",
+      "baseRevision": "0",
+      "before": "seed",
+      "bindingInvocations": 1,
+      "command": "command",
+      "compact": "compact",
+      "mappedSelection": {
+        "adjusted": false,
+        "affinity": "after",
+        "blockId": "P1",
+        "graphemeOrdinal": 5,
+        "lastMechanicalByte": 5,
+        "utf16CodeUnit": 5,
+        "utf8Byte": 5
+      },
+      "orderedCompactRecords": [
+        "insert|G1|1|G3|group|-|-|-|-",
+        "insert|G3|0|P3|paragraph|-|-|solar ink|-"
+      ],
+      "orderedEdits": [
+        {
+          "block": {
+            "childIds": [],
+            "id": "G3",
+            "markRuns": [],
+            "properties": {},
+            "text": null,
+            "type": "group"
+          },
+          "index": 1,
+          "kind": "insert",
+          "parentId": "G1"
+        },
+        {
+          "block": {
+            "childIds": [],
+            "id": "P3",
+            "markRuns": [],
+            "properties": {},
+            "text": "solar ink",
+            "type": "paragraph"
+          },
+          "index": 0,
+          "kind": "insert",
+          "parentId": "G3"
+        }
+      ],
+      "recordingOperationCounts": [
+        {
+          "liveBlocks": 6,
+          "operationIndex": 0,
+          "propertyBytes": 21,
+          "textBytes": 14
+        },
+        {
+          "liveBlocks": 7,
+          "operationIndex": 1,
+          "propertyBytes": 22,
+          "textBytes": 23
+        }
+      ],
+      "revision": "1",
+      "rootListChanged": false,
+      "stamp": "1"
+    }
+  },
+  "fixtureId": "sdk004-nested-command-atomicity",
+  "fixtureRevision": 1,
+  "inputs": {
+    "command": {
+      "bytes": 199,
+      "path": "examples/portable-exchange/insert-nested.bin",
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    "compact": {
+      "bytes": 234,
+      "path": "examples/portable-exchange/evidence/browser-actual-patch.scp1",
+      "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+    },
+    "expected": {
+      "bytes": 920,
+      "path": "examples/portable-exchange/expected-edited.solace.json",
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    "lateDuplicate": {
+      "bytes": 200,
+      "origin": "New independent original SDK-004 synthetic contrast: same accepted staged-duplicate semantic operations, explicit base1 and mapped P1 caret appropriate to state B. Independently encoded literal grammar calibrated byte-identical to original known positive SDP1; not regenerated by engine.",
+      "path": "tests/fixtures/sdk/commands-v1/failed-nested-duplicate-r1.bin",
+      "sha256": "f715cfc3eb4a6e110ae36dd837664c4b79a028f38ed7da6584cb9920c3cbc86d"
+    },
+    "seed": {
+      "bytes": 750,
+      "path": "examples/portable-exchange/example.solace.json",
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    }
+  },
+  "issue": "https://github.com/Astraive/Solace/issues/170",
+  "limitations": [
+    "No checked host-side model mutation algorithm or optimistic authoritative projection.",
+    "No production real browser history API or full SDK projection/observer qualification.",
+    "No native parity, release/platform, persistence or generalized portability claim."
+  ],
+  "productSource": {
+    "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+    "tree": "4cf917b000f2088984ac591e807fd5f3c1925323"
+  },
+  "provenance": {
+    "creator": "Original Solace synthetic CORE026 and WASM-010/codec-011 reference plus one new independently authored literal transport contrast for this task.",
+    "disposition": "Eligible exact input and test-only reference scope; new actual SDK target evidence still Not run at authoring. Historical actual compact output retained only as independent expected bytes for new actual run, not substitute for it.",
+    "permission": "Owner-authorized SDK-004 contribution admits exact original fixtures and independent derived semantic contrast solely for scoped recording-Bun and actual ordinary ABI5 SDK-binding browser test targets. No private/user content, external assets, broad fixture target or release license claim.",
+    "reviewDate": "2026-12-30",
+    "reviewerRole": "independent QA"
+  },
+  "retention": "Preserve original source pins/exact input bytes and actual measured source/producer/runtime/receipt identities; any semantic, target, scope or provenance change requires new reviewed qualification.",
+  "schema": "solace.sdk004-command-reference.v1",
+  "sourcePins": {
+    "Cargo.lock": {
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "Cargo.toml": {
+      "bytes": 143,
+      "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+    },
+    "bun.lock": {
+      "bytes": 1429,
+      "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+    },
+    "crates/solace-wasm/browser/bootstrap.mjs": {
+      "bytes": 75702,
+      "sha256": "06e003d239cf9de4b606bb21d8d2ce0fc97b69b7068745904ccb3df406d9a9fb"
+    },
+    "crates/solace-wasm/browser/exchange-contract.json": {
+      "bytes": 1827,
+      "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+    },
+    "crates/solace-wasm/browser/exchange.d.mts": {
+      "bytes": 11058,
+      "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+    },
+    "docs/architecture/adr/sdk-engine-boundary.md": {
+      "bytes": 23533,
+      "sha256": "27e32dc745c88fd3e891ebf3208629dd189446310e52c07e042e0046922cb8b4"
+    },
+    "docs/architecture/contracts/validation-contract.md": {
+      "bytes": 16850,
+      "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+    },
+    "docs/architecture/contracts/wasm-dispatch.md": {
+      "bytes": 9847,
+      "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2"
+    },
+    "docs/architecture/contracts/wasm-exchange.md": {
+      "bytes": 7521,
+      "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+    },
+    "docs/architecture/contracts/wasm-patches.md": {
+      "bytes": 10211,
+      "sha256": "c99b642c895a822f12273d46dca45e54ce7ed467e41a1d75411a28d4fa6f846e"
+    },
+    "examples/portable-exchange/evidence/owner-qualification-v1.json": {
+      "bytes": 4967,
+      "sha256": "fe226c508ad67826a7dbbbe4d0ef908c35223e9499bfd282b2be04becd6a00e1"
+    },
+    "examples/portable-exchange/evidence/reader-qualification-v1.json": {
+      "bytes": 4900,
+      "sha256": "e5b1ca4a135f152e7b90206c16bb4df742c9aba983ea7044fd4d31e98e45efee"
+    },
+    "examples/portable-exchange/fixture-pins-v1.json": {
+      "bytes": 8606,
+      "sha256": "cd7eca4bae6690d9256e2619dbccc97ae00dc67a94cadba16ff1be08f2ed8b8b"
+    },
+    "package.json": {
+      "bytes": 471,
+      "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+    },
+    "packages/sdk/package.json": {
+      "bytes": 755,
+      "sha256": "8ebcc5b3d0b16f792c0e5b22f9d35a256c72479f3d0707951a053de921d30521"
+    },
+    "packages/sdk/src/index.ts": {
+      "bytes": 380,
+      "sha256": "bcbe352cd70665ea899727939efecf3dfd74317c1d2a91b354b18b3fbd2c6eea"
+    },
+    "packages/sdk/src/session.ts": {
+      "bytes": 13678,
+      "sha256": "e1a92102354b6fdc6193a6e41dff245a766a6214f79643616ee2038742906dc5"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 87,
+      "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+    },
+    "scripts/build-wasm-bootstrap.py": {
+      "bytes": 14293,
+      "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+    },
+    "scripts/verify-wasm-bootstrap-artifacts.py": {
+      "bytes": 11555,
+      "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+    },
+    "tests/editor/wasm010-parity/expected-v1.json": {
+      "bytes": 63968,
+      "sha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b"
+    },
+    "tests/fixtures/wasm/parity-v1/failed-staged-duplicate.bin": {
+      "bytes": 214,
+      "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+    },
+    "tests/fixtures/wasm/parity-v1/inputs-v1.json": {
+      "bytes": 2740,
+      "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+    },
+    "tests/fixtures/wasm/parity-v1/reject-stale.bin": {
+      "bytes": 164,
+      "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+    }
+  },
+  "targets": [
+    "bun-recording-sdk-command-lifecycle",
+    "sandboxed-chromium-abi5-real-sdk-command-binding"
+  ]
+}
