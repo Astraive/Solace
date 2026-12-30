@@ -223,12 +223,27 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
     throw new SelectionStateError("unsupported-reader");
   let closed = false, busy = false, emitting = false, inReaderEntry = false;
   let streamEpoch = 0, publication = 0;
+  let observedContext: BindingContext | null = null;
   let values: MutableValues = {
     selection: unavailable(null, "initial-read"), marks: unavailable(null, "initial-read"),
     availability: unavailable(null, "initial-read"),
   };
   const subscribers = new Set<Sub>();
   const isClosed = () => closed || stream.state === "disposed";
+  const current = <K extends SelectionChannel>(name: K): SelectionChannelValues[K] => {
+    if (isClosed()) return unavailable(null, "disposed");
+    const c = stream.context;
+    if (stream.state !== "ready") {
+      const prior = values[name];
+      return prior.kind === "unavailable" && prior.reason === "stream-gap"
+        ? prior : unavailable(observedContext, "stream-gap");
+    }
+    // A prior document subscriber can run after atomic view publication but
+    // before this observer's callback. Never present the old state as ready.
+    if (!c || !observedContext || !same(c, observedContext))
+      return unavailable(c, "revision-advanced");
+    return values[name];
+  };
   const channel = (name: unknown): name is SelectionChannel =>
     typeof name === "string" && (CHANNELS as readonly string[]).includes(name);
   const emit = () => {
@@ -241,11 +256,11 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
         for (const sub of [...subscribers]) {
           if (isClosed() || version !== publication) break;
           if (!subscribers.has(sub)) continue;
-          const current = values[sub.channel];
-          if (equal(sub.last, current)) continue;
-          sub.last = current;
+          const value = current(sub.channel);
+          if (equal(sub.last, value)) continue;
+          sub.last = value;
           try {
-            const result: unknown = sub.deliver(current);
+            const result: unknown = sub.deliver(value);
             if (result && (typeof result === "object" || typeof result === "function")
                 && typeof (result as { then?: unknown }).then === "function") {
               subscribers.delete(sub);
@@ -265,6 +280,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
   const onStream = (event: ChangeNotification): void => {
     if (isClosed()) return;
     streamEpoch++;
+    observedContext = event.kind === "resnapshot-required" ? event.heldContext : event.context;
     if (event.kind === "resnapshot-required") {
       const u = unavailable(event.heldContext, "stream-gap");
       publish({ selection: u, marks: u, availability: u });
@@ -293,7 +309,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
   const observer: SelectionObserver = Object.freeze({
     state<K extends SelectionChannel>(name: K): SelectionChannelValues[K] {
       if (!channel(name)) throw new SelectionStateError("invalid-channel");
-      return isClosed() ? unavailable(null, "disposed") : values[name];
+      return current(name);
     },
     subscribe<K extends SelectionChannel>(name: K, listener: (value: SelectionChannelValues[K]) => void) {
       if (isClosed()) throw new SelectionStateError("disposed");
@@ -313,7 +329,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
       try { request = checkedRequest(input); }
       catch { return refusal("invalid-envelope"); }
       const c = stream.context, view = stream.view;
-      if (stream.state !== "ready" || !c || !view) return refusal("not-ready");
+      if (stream.state !== "ready" || !c || !view || !observedContext || !same(c, observedContext)) return refusal("not-ready");
       if (!sameScope(c, request.context)) return refusal("scope-mismatch");
       if (c.revision !== request.context.revision) return refusal("wrong-revision");
       const epoch = streamEpoch;
@@ -356,6 +372,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
     dispose() {
       if (closed) return;
       closed = true;
+      observedContext = null;
       subscribers.clear();
       detach();
       const u = unavailable(null, "disposed");

@@ -228,3 +228,25 @@ test("gap fences all selector channels until explicit document recovery and new 
   expect(await observer.read(request("initial",selectionCaret))).toEqual({kind:"host-refused",reason:"disposed"});
   observer.dispose();
 });
+test("an earlier document subscriber cannot observe a stale known selector value before selector notification",async()=>{
+  const port=new RecordingPort();
+  const factory:BindingFactory<null,CommandBatch,BindingCommandReply,ProjectionSnapshot,CompactDeliveryV1>={
+    contract:SDK_SESSION_CONTRACT,profile:"sdk006-reentry-recording",open:()=>port};
+  const session=await openSession(factory,{kind:"open",documentId:port.identity.documentId,input:null});
+  const stream=await attachChanges(session);
+  const reader=new Reader();
+  let observer:ReturnType<typeof observeSelection>;
+  let actual:SelectionChannelValues["selection"]|undefined, pending:ReturnType<typeof observer.read>|undefined;
+  stream.subscribe(e=>{if(e.kind==="delta"){
+    actual=observer.state("selection");
+    pending=observer.read(request("next",selectionQ));
+  }});
+  observer=observeSelection(stream,reader);
+  await observer.read(request("initial",selectionCaret));
+  port.remove();
+  expect(actual).toEqual({kind:"unavailable",context:ctx("next"),reason:"revision-advanced"});
+  expect(await pending).toEqual({kind:"host-refused",reason:"not-ready"});
+  expect(reader.requests).toHaveLength(1);
+  expect(observer.state("selection")).toEqual({kind:"lost",context:ctx("next"),reason:"block-removed",affected:[{role:"caret",blockId:"P"}]});
+  observer.dispose();await session.dispose();
+});
