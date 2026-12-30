@@ -1,0 +1,170 @@
+{
+  "formatVersion": 1,
+  "format": "solace.document",
+  "encoding": "utf8-json",
+  "schema": {
+    "version": 1,
+    "id": "solace.review-core"
+  },
+  "documentId": "qa-codec-roundtrip-nested",
+  "segmentationProfile": "uax29-17.0.0-default-egc",
+  "validationProfile": "core-validation-v1",
+  "optionalFeatures": [
+    "example.meta-note@1",
+    "example.geometry-note@2",
+    "example.empty@1"
+  ],
+  "requiredFeatures": [],
+  "rootChildIds": [
+    "G2",
+    "H1",
+    "G1"
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "blockId": "P1",
+      "text": "line\n\"\\end",
+      "markRuns": [],
+      "childIds": [],
+      "properties": {},
+      "extensionData": {
+        "example.geometry-note@2": {
+          "sequence": [
+            "é",
+            "é",
+            "​",
+            [
+              "👩‍💻",
+              null
+            ]
+          ],
+          "opaqueId": "fixture-stable-P1",
+          "uri": "https://example.invalid/no-read",
+          "number": -17
+        }
+      }
+    },
+    {
+      "childIds": [
+        "P1"
+      ],
+      "type": "group",
+      "blockId": "G1",
+      "properties": {}
+    },
+    {
+      "text": "é 👩‍💻",
+      "type": "paragraph",
+      "childIds": [],
+      "blockId": "P2",
+      "properties": {},
+      "markRuns": [
+        {
+          "startByte": 4,
+          "marks": [
+            "emphasis",
+            "bold"
+          ],
+          "endByte": 15
+        },
+        {
+          "marks": [
+            "emphasis"
+          ],
+          "endByte": 3,
+          "startByte": 0
+        }
+      ]
+    },
+    {
+      "properties": {
+        "level": 2
+      },
+      "text": "Résumé",
+      "markRuns": [
+        {
+          "marks": [
+            "bold"
+          ],
+          "startByte": 1,
+          "endByte": 3
+        },
+        {
+          "marks": [
+            "bold"
+          ],
+          "startByte": 0,
+          "endByte": 1
+        }
+      ],
+      "blockId": "H1",
+      "childIds": [],
+      "type": "heading"
+    },
+    {
+      "blockId": "G3",
+      "properties": {},
+      "type": "group",
+      "childIds": [
+        "P2"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "childIds": [],
+      "text": "A​B",
+      "markRuns": [
+        {
+          "marks": [
+            "emphasis"
+          ],
+          "startByte": 4,
+          "endByte": 5
+        },
+        {
+          "startByte": 0,
+          "endByte": 1,
+          "marks": [
+            "bold"
+          ]
+        }
+      ],
+      "properties": {},
+      "blockId": "P3"
+    },
+    {
+      "type": "group",
+      "childIds": [
+        "P3",
+        "G3"
+      ],
+      "properties": {},
+      "blockId": "G2"
+    }
+  ],
+  "extensionData": {
+    "example.meta-note@1": {
+      "": "literal BMP key",
+      "𐀀": "literal supplementary key",
+      "safe": [
+        9007199254740991,
+        -9007199254740991,
+        0,
+        true,
+        false,
+        null
+      ],
+      "neutral": {
+        "__proto__": [
+          "é",
+          "é",
+          "​"
+        ],
+        "uri": "https://example.invalid/neutral"
+      },
+      "string": "label\n\"\\\u0000"
+    },
+    "example.undeclared@1": "independent undeclared neutral key"
+  }
+}
