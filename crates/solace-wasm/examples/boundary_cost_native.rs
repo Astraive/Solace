@@ -49,6 +49,8 @@ struct Row {
 struct Calls {
     selected: bool,
     rows: Vec<Row>,
+    selected_inputs: Vec<usize>,
+    selected_outputs: Vec<usize>,
 }
 impl Calls {
     fn call<T>(&mut self, stage: &'static str, tags: &[Tag], owner: impl FnOnce() -> T) -> T {
@@ -171,6 +173,9 @@ fn open(c: &mut Calls, r: &mut HandleRegistry, f: &Fixture) -> HandleKey {
             })
             .expect("push-import")
         });
+        if c.selected {
+            c.selected_inputs.push(source.len());
+        }
     }
     let preview = c.call("preview-import", &[Tag::PreviewImport], || {
         measure(Tag::PreviewImport, || r.preview_import(&upload)).expect("preview-import")
@@ -269,6 +274,9 @@ fn capture(
             .expect("read-chunk")
         });
         assert_eq!(chunk, pin, "capture-chunk-mismatch");
+        if c.selected {
+            c.selected_outputs.push(chunk.len());
+        }
         bytes.extend(chunk);
     }
     c.call("complete-transfer", &[Tag::FinishOutput], || {
@@ -369,6 +377,8 @@ fn main() {
                     .expect("dispatch")
                 },
             );
+            c.selected_inputs.push(f.command.len());
+            c.selected_outputs.push(response.len());
             c.selected = false;
             assert_eq!(response, f.response, "compact-mismatch");
             context(&r, &h, &f, 1);
@@ -425,6 +435,6 @@ fn main() {
         )
         .unwrap();
     }
-    out.push_str("],\"actualLiveAfterTeardown\":0,\"actualOutputFilesVerified\":true}");
+    write!(&mut out, "],\"selectedBinaryInputBodies\":{:?},\"selectedBinaryOutputBodies\":{:?},\"actualLiveAfterTeardown\":0,\"actualOutputFilesVerified\":true}}", c.selected_inputs, c.selected_outputs).unwrap();
     println!("{out}");
 }

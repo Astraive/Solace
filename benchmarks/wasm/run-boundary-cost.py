@@ -341,6 +341,10 @@ def run_attempt(a,where,attempt,target,scenario,size,pins,identity,artifacts,nat
         if process["exitCode"]!=0 or receipt["actualStatus"]!="Pass":
             row.update(status="Inconclusive",reason="actual-attempt-not-pass");return row
         require(receipt["attemptId"]==attempt and receipt["scenario"]==scenario and receipt["size"]==size,"attempt-identity")
+        expected_inputs=([fixture["command"]["bytes"]] if scenario=="edit" else
+                         [x["bytes"] for x in fixture["initialPortable"]["chunks"]] if scenario in ("cold-open","warm-open") else [])
+        expected_outputs_binary=([fixture["response"]["bytes"]] if scenario=="edit" else
+                                 [x["bytes"] for x in fixture["initialSnapshot"]["chunks"]] if scenario=="snapshot" else [])
         if target=="native":
             require(receipt["target"]=="native" and receipt["actualLiveAfterTeardown"]==0 and receipt["actualOutputFilesVerified"] is True,"native-outcome")
             c=receipt["clock"]
@@ -349,6 +353,8 @@ def run_attempt(a,where,attempt,target,scenario,size,pins,identity,artifacts,nat
             if scenario=="edit":files["response"]="response.bin"
             observed={k:record(work/"outputs"/v) for k,v in files.items()}
             require(set(p.name for p in (work/"outputs").iterdir())==set(files.values()),"native-output-inventory")
+            require(receipt["selectedBinaryInputBodies"]==expected_inputs and receipt["selectedBinaryOutputBodies"]==expected_outputs_binary,"binary-transfer-scope")
+            row["actualSelectedBinaryTraffic"]={"inputs":receipt["selectedBinaryInputBodies"],"outputs":receipt["selectedBinaryOutputBodies"]}
         else:
             ident=artifacts[target]
             require(receipt["sourceRevision"]==identity["sourceRevision"] and receipt["sourceTree"]==identity["sourceTree"]
@@ -362,10 +368,6 @@ def run_attempt(a,where,attempt,target,scenario,size,pins,identity,artifacts,nat
             browser_clock(receipt)
             observed={k:exact_pin(v) for k,v in receipt["outputs"].items()}
             selected=receipt["selectedSummary"]
-            expected_inputs=([fixture["command"]["bytes"]] if scenario=="edit" else
-                             [x["bytes"] for x in fixture["initialPortable"]["chunks"]] if scenario in ("cold-open","warm-open") else [])
-            expected_outputs_binary=([fixture["response"]["bytes"]] if scenario=="edit" else
-                                     [x["bytes"] for x in fixture["initialSnapshot"]["chunks"]] if scenario=="snapshot" else [])
             require(selected["binaryInputBodies"]==expected_inputs and selected["binaryOutputBodies"]==expected_outputs_binary,"binary-transfer-scope")
             row["actualSelectedBinaryTraffic"]={"inputs":selected["binaryInputBodies"],"outputs":selected["binaryOutputBodies"]}
         require(observed==expected,"output-oracle")
