@@ -1,0 +1,210 @@
+{
+  "abiRevision": 5,
+  "artifactScope": "wasm007-explicit-exchange-v1",
+  "creator": "Original independently authored Solace WASM-004 fixture records; independent QA source and semantic admission for this distinct target.",
+  "exclusions": [
+    "No new product cancellation API, route/switching policy or framework mount semantics.",
+    "No actual resource/memory claim absent exact observed binding cleanup.",
+    "No native desktop, mobile, broad platform or release qualification."
+  ],
+  "expected": {
+    "afterHandleCanceled": {
+      "input": "B",
+      "meaning": "Open real B in its own newly initialized binding, hold the observed real opened handle before publication; cancellation releases and invalidates that exact handle once and tears down the originating binding. Late completion cannot publish B or replace a newer current session. A typed retired-handle read must refuse."
+    },
+    "beforeReadyCanceled": {
+      "input": "A",
+      "meaning": "Mark the attempt canceled before the delayed actual verified initialization completes; do not open or publish A. If a ready binding arrives late, explicitly tear it down, prove zero live handles. No fabricated A revision or handle where none was opened."
+    },
+    "currentFresh": {
+      "input": "C",
+      "meaning": "A new valid session opens in a fresh binding, exact lexical doc-w/P1 and text new (revision zero, fresh stamp one for that instance). Remains the actual current session and unchanged through stale callbacks/foreign-handle probes; release only its own handle at explicit close. End all instantiated bindings zero live when cleanup succeeds."
+    },
+    "foreignOrRetiredHandleDiagnostic": {
+      "class": "invalid-target",
+      "code": "invalid-handle",
+      "profile": "wasm-bridge-v1",
+      "reason": "invalid-handle"
+    },
+    "order": "Actual gate/event ordering and live-handle counts must be captured; expected invariants above do not substitute for observed events. The caller owns attempt cancellation, slot publication and explicit cleanup; no new public cancellation API, route policy, hidden retries or guessed success for uncertain cleanup."
+  },
+  "fixtureId": "wasm013-initialize-cancel-original-handles",
+  "fixtureRevision": 1,
+  "fixtures": {
+    "A": {
+      "bytes": 399,
+      "expected": {
+        "blockId": "P1",
+        "blockType": "paragraph",
+        "documentId": "doc-w",
+        "freshOpenedContext": {
+          "baseRevision": "0",
+          "documentId": "doc-w",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "markRuns": [],
+        "rootChildIds": [
+          "P1"
+        ],
+        "text": "ink"
+      },
+      "path": "tests/fixtures/wasm/handles-v1/A-ink.json",
+      "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+    },
+    "B": {
+      "bytes": 399,
+      "expected": {
+        "blockId": "P1",
+        "blockType": "paragraph",
+        "documentId": "doc-w",
+        "freshOpenedContext": {
+          "baseRevision": "0",
+          "documentId": "doc-w",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "markRuns": [],
+        "rootChildIds": [
+          "P1"
+        ],
+        "text": "sun"
+      },
+      "path": "tests/fixtures/wasm/handles-v1/B-sun.json",
+      "sha256": "28052c155a315d62801ccbaab54c91933fa754580c72d5573c0bfd01795f1639"
+    },
+    "C": {
+      "bytes": 399,
+      "expected": {
+        "blockId": "P1",
+        "blockType": "paragraph",
+        "documentId": "doc-w",
+        "freshOpenedContext": {
+          "baseRevision": "0",
+          "documentId": "doc-w",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "markRuns": [],
+        "rootChildIds": [
+          "P1"
+        ],
+        "text": "new"
+      },
+      "path": "tests/fixtures/wasm/handles-v1/C-new.json",
+      "sha256": "dc3297dfb01256481110c1d8ec5882424613f76c7c04df5b57ef64c41c1131c4"
+    }
+  },
+  "issue": "https://github.com/Astraive/Solace/issues/258",
+  "originalSource": {
+    "bytes": 10610,
+    "class": "Known-only synthetic native registry and actual emitted browser lifecycle cases, not real user documents or external content.",
+    "fixtureRevision": "wasm004-original-handles-v1",
+    "issue": 130,
+    "provenancePath": "tests/fixtures/wasm/handles-v1/provenance.json",
+    "sha256": "3a9d0a0c4ccb4ac58d749fe7f07807ce18d0c1880bdf81defaa7469c07f42168"
+  },
+  "permission": "Original synthetic known-only fixture bytes from accepted WASM-004 #130, newly admitted for the owner-authorized WASM-013 #258 narrow actual cancellation lifecycle browser target. No user data, external assets, wider license grant or broad QA005 target widening. No copied geometry or new fixture bytes.",
+  "productSource": {
+    "revision": "8f7d2e4d2576cacc38de720390a21dd9d9128021",
+    "tree": "23b497594f8f5d928020c786f2b303b0f389144e"
+  },
+  "retention": "Keep original pinned bytes and exact actual source, artifact, runner and event/cleanup receipts; recheck any changed input, fixture identity, selected artifact/profile, target or procedure. Separate historic admitted source from future actual measured runner source.",
+  "review": {
+    "date": "2026-12-30",
+    "disposition": "Eligible exact input/provenance for the scoped browser qualification, actual new target evidence still Not run when authored.",
+    "role": "qa_matrix independent QA"
+  },
+  "schema": "solace.wasm013-initialize-cancel-fixtures.v1",
+  "sourcePins": {
+    "Cargo.lock": {
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "Cargo.toml": {
+      "bytes": 143,
+      "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+    },
+    "bun.lock": {
+      "bytes": 1293,
+      "sha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da"
+    },
+    "crates/solace-wasm/browser/bootstrap.mjs": {
+      "bytes": 75702,
+      "sha256": "06e003d239cf9de4b606bb21d8d2ce0fc97b69b7068745904ccb3df406d9a9fb"
+    },
+    "crates/solace-wasm/browser/exchange-contract.json": {
+      "bytes": 1827,
+      "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+    },
+    "crates/solace-wasm/browser/exchange.d.mts": {
+      "bytes": 11058,
+      "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+    },
+    "docs/architecture/contracts/portable-format.md": {
+      "bytes": 20417,
+      "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+    },
+    "docs/architecture/contracts/wasm-bootstrap.md": {
+      "bytes": 4842,
+      "sha256": "7d294feec1dc3fd80e642556bc54c01311325e66c09b36431123db97ccff465e"
+    },
+    "docs/architecture/contracts/wasm-boundary.md": {
+      "bytes": 23051,
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84"
+    },
+    "docs/architecture/contracts/wasm-errors.md": {
+      "bytes": 6364,
+      "sha256": "f8e689e0aef504af21cf4868cc5e671a630289d18640db98c9bfbec5b864dd50"
+    },
+    "docs/architecture/contracts/wasm-exchange.md": {
+      "bytes": 7521,
+      "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+    },
+    "docs/architecture/contracts/wasm-handles.md": {
+      "bytes": 5786,
+      "sha256": "a621c43846252a6c7f0693b016c2836e58fe175122aafaf0c80666b40f8589bf"
+    },
+    "docs/architecture/contracts/wasm-versioning.md": {
+      "bytes": 18741,
+      "sha256": "17ee53faae9dd51aae9f7153b0e9cb9615e9d3d6c1ed898cad34c2d14411c7df"
+    },
+    "package.json": {
+      "bytes": 471,
+      "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 87,
+      "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+    },
+    "scripts/build-wasm-bootstrap.py": {
+      "bytes": 14293,
+      "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+    },
+    "scripts/verify-wasm-bootstrap-artifacts.py": {
+      "bytes": 11555,
+      "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+    },
+    "tests/browser/wasm/exchange-fixture.mjs": {
+      "bytes": 23775,
+      "sha256": "47f07a953c88842bc133b5d86cc891960c25345dcad9b3b1aac96ceaaa226e1d"
+    },
+    "tests/fixtures/wasm/handles-v1/provenance.json": {
+      "bytes": 10610,
+      "sha256": "3a9d0a0c4ccb4ac58d749fe7f07807ce18d0c1880bdf81defaa7469c07f42168"
+    }
+  },
+  "target": "sandboxed-chromium-wasm013-initialize-cancellation"
+}
