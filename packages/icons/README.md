@@ -1,11 +1,13 @@
 # First-party icon source registry
 
 [ICON-002](https://github.com/Astraive/Solace/issues/162) implements
-**static source admission only**. The initial catalog is intentionally
-empty. Future drawing issues admit independently created and reviewed
-sources; neither original brand assets nor any external catalog are glyph
-inputs. There is no package export, browser renderer, visual result,
-supported target, licence selection or package publication in this slice.
+**static source admission**. Its initial catalog was intentionally
+empty. Drawing issues independently create and review source revisions;
+neither original brand assets nor any external catalog are glyph inputs.
+[ICON-003](https://github.com/Astraive/Solace/issues/163) admits the five
+default edit-action sources and separate sandboxed browser-board evidence
+below. No package export, product renderer, complete target support,
+licence selection or package publication is implied.
 
 ## Registry
 
@@ -91,3 +93,51 @@ keys, path/case/linked-file and digest/size refusal, missing provenance,
 viewport, finite geometry/commands, inherited paint, instance-unsafe or
 external/unsupported markup and unregistered files. Do not use the
 synthetic fixture as a stock editor glyph.
+
+## Original editing actions (ICON-003)
+
+The five catalog names are `undo`, `redo`, `insert-block`, `remove-block`
+and `drag-handle`. The concrete ICON-003 task uses `remove-block` for the
+earlier grammar's proposed `remove` shorthand; it is not the distinct
+destructive trash action. Paths follow the accepted ICON-002 registry
+`glyphs/<concept>.svg`, not the planning-only source layout. The two history
+directions are fixed semantics, not blanket RTL navigation mirroring.
+
+Each geometry is independently constructed from its action description on
+the 24-unit grammar grid, with the exact source digest, construction notes,
+assistance and author recorded in the manifest. The verification fixture
+pairs every graphic with a named host button; drag-handle denotes **Move
+block**, a meaningful equivalent host action rather than an unlabeled
+mouse-only affordance. The fixture doesn't implement editing or keyboard
+reordering and no labels are encoded into stock SVG paths.
+
+The shared test-only board consumes only exact validated original default
+sources, at actual 16/20/24 CSS px, DPR 1 and 2, normal zoom 1, both UI-001
+light/dark colors. It compares static normal, hover-color, pressed-color
+and inverse-color host samples, not interactive editor state machines.
+The separate 240 px geometry diagnostic checks visible painted support in
+the protected two-unit inset, and mutates a disposable copy of the first
+drag-handle line to x=0 to prove the clipping refusal. No deliberately bad
+source is admitted. Pixel comparison and contrast arithmetic complement
+rather than replace independent optical/source review. See
+[the exact evidence](tests/visual/evidence/edit-actions/README.md).
+
+Run with the previously verified pinned Bun 1.5.0+9749a871a, the exact reviewed
+Chromium headless shell 156.0.8078.159 executable (see the
+[build guide](../../docs/guides/build-from-source.md)), Python Playwright
+1.62.0 and Pillow 13.0.0. Use a fresh external receipt directory whose
+parent exists. No network resources are requested by the board:
+
+```sh
+python3 -B packages/icons/tests/visual/test_render_glyph_board.py
+bun test --check packages/icons/tests
+python3 -B packages/icons/tests/render-glyph-board.py \
+  --bun-executable "$BUN" --browser-executable "$BROWSER_EXECUTABLE" \
+  --suite packages/icons/tests/visual/edit-actions.json \
+  --receipt-dir "$EXTERNAL_RECEIPT"
+```
+
+The visual review records actual Linux Chromium only. Desktop WebView,
+other browser/OS/assistive-technology targets and product interaction
+remain Not run. Static palette samples are not a shipped accessibility
+or complete optical/platform qualification.
