@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build and exercise the private SDK lifecycle and checked command entry in a fresh external consumer.
+"""Build and exercise the private SDK change stream entry in a fresh external consumer.
 
-This verifies the scoped recording-binding lifecycle entry, not a registry
-release, real engine binding, installed model projection or browser runtime.
+This verifies scoped recording-binding lifecycle and projection, not a
+registry release, real engine binding or browser runtime.
 """
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ EXPECTED_ENTRIES = {
     "package/dist/index.d.ts": "dist/index.d.ts",
     "package/dist/session.d.ts": "dist/session.d.ts",
     "package/dist/commands.d.ts": "dist/commands.d.ts",
+    "package/dist/changes.d.ts": "dist/changes.d.ts",
 }
 
 
@@ -136,21 +137,22 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["SDK_SESSION_CONTRACT", "SessionLifecycleError", "openSession", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["SDK_COMPACT_DELIVERY_VERSION", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "openSession", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
-let released = 0, detached = 0, authorityCalls = 0;
+let released = 0, detached = 0, authorityCalls = 0, captureCalls = 0, notify;
 const factory = {
-  contract: sdk.SDK_SESSION_CONTRACT, profile: "packed-recording-lifecycle-v1",
+  contract: sdk.SDK_SESSION_CONTRACT, profile: "packed-recording-stream-v1",
   open(req) {
     assert.equal(req.kind, "create");
     const context = Object.freeze({documentId:req.documentId,lineageId:"packed-lineage",revision:"0"});
     return {
       identity: context,
-      capture() { authorityCalls++; throw Error("no public capture"); },
+      capture() { captureCalls++; return {context,value:{rootChildIds:["G"],
+        blocks:[{id:"G",type:"group",headingLevel:0,text:"",markRuns:[],properties:[],childIds:[]}]}}; },
       invoke() { authorityCalls++; throw Error("no public operation"); },
-      subscribe() { return () => { detached++; }; },
+      subscribe(listener) { notify=listener; return () => { detached++; notify=undefined; }; },
       release() { released++; }
     };
   }
@@ -160,10 +162,29 @@ assert.deepEqual(Object.keys(session).sort(), ["dispose","lastAdmittedContext","
 assert.deepEqual(session.openContext,{documentId:"packed-doc",lineageId:"packed-lineage",revision:"0"});
 assert.equal(session.state,"open-needs-snapshot");
 assert.equal(session.lastAdmittedContext,null);
+assert.equal(sdk.SDK_COMPACT_DELIVERY_VERSION,"sdk-compact-v1");
+const stream=await sdk.attachChanges(session);
+const events=[];
+const unsubscribe=stream.subscribe(e=>events.push(e.kind));
+assert.equal(stream.context.revision,"0");
+const prior=stream.view;
+const delivery={context:{...session.openContext,revision:"next"},value:{version:sdk.SDK_COMPACT_DELIVERY_VERSION,baseRevision:"0",
+  changes:{rootListChanged:false,affectedIds:["P","G"],records:[{kind:"Insert",id:"P",parent:"G",index:0,
+  block:{type:"paragraph",headingLevel:0,text:"ink",markRuns:[]}}],selection:{kind:"unrequested"}}}};
+notify(delivery);notify(delivery);
+assert.equal(stream.context.revision,"next");
+assert.deepEqual(stream.view.rootChildIds,["G"]);
+assert.deepEqual(stream.view.blocks.map(b=>b.id),["G","P"]);
+assert.deepEqual(prior.blocks[0].childIds,[]);
+assert.deepEqual(events,["snapshot","delta"]);
+unsubscribe();
+assert.equal(captureCalls,1);
 const done = session.dispose();
 assert.equal(session.dispose(),done);
 await done;
 assert.equal(session.state,"disposed");
+assert.equal(stream.state,"disposed");
+assert.equal(stream.view,null);
 assert.equal(released,1);
 assert.equal(detached,1);
 assert.equal(authorityCalls,0);
@@ -173,7 +194,7 @@ assert.equal(fileURLToPath(import.meta.resolve("solace-sdk")),
              join(process.cwd(), "node_modules/solace-sdk/dist/index.js"));
 console.log(JSON.stringify({contract:sdk.SDK_SESSION_CONTRACT,domFree:true,
   resolved:"node_modules/solace-sdk/dist/index.js",runtime:process.versions.bun?"bun":"node",
-  disposed:session.state,releaseCount:released,detachCount:detached,authorityCalls}));
+  disposed:session.state,releaseCount:released,detachCount:detached,authorityCalls,captureCalls,events}));
 """
     (consumer / "consumer.mjs").write_text(consumer_test)
     observed = {}
@@ -181,11 +202,13 @@ console.log(JSON.stringify({contract:sdk.SDK_SESSION_CONTRACT,domFree:true,
         body = json.loads(run(f"{name}-consumer", executable, ["consumer.mjs"], consumer, child_env=consumer_env))
         require(body == {"contract": "sdk-session-v1", "domFree": True,
                 "resolved": "node_modules/solace-sdk/dist/index.js", "runtime": name,
-                "disposed": "disposed", "releaseCount": 1, "detachCount": 1, "authorityCalls": 0}, "consumer-observation")
+                "disposed": "disposed", "releaseCount": 1, "detachCount": 1, "authorityCalls": 0,
+                "captureCalls": 1, "events": ["snapshot", "delta"]}, "consumer-observation")
         observed[name] = body
 
     types = """import { SDK_SESSION_CONTRACT, openSession, type SdkSessionContract,
-  submitBatch, submitCommand, type BindingFactory, type EditingSession,
+  submitBatch, submitCommand, attachChanges, type BindingFactory, type EditingSession,
+  type ProjectionSnapshot, type CompactDeliveryV1, type ChangeStream, type ChangeNotification,
   type CommandBatch, type BindingCommandReply, type CommandOutcome } from "solace-sdk";
 const contract: SdkSessionContract = SDK_SESSION_CONTRACT;
 const factory: BindingFactory<null, CommandBatch, BindingCommandReply, unknown, unknown> = {
@@ -207,10 +230,16 @@ const probe = (session: Awaited<typeof opened>, batch: CommandBatch): Promise<Co
 const single = (session: Awaited<typeof opened>, context: CommandBatch["context"]): Promise<CommandOutcome> =>
   submitCommand(session, {context, operation:{kind:"insert",parent:{kind:"root"},index:0,id:"g",block:{type:"group"}},
     selection:{kind:"unrequested"},history:{kind:"command"}});
+const observe = async (session: EditingSession<CommandBatch, BindingCommandReply, ProjectionSnapshot, CompactDeliveryV1>):
+  Promise<ChangeStream> => {
+  const stream = await attachChanges(session);
+  const listener = (event: ChangeNotification): void => { if (event.kind === "delta") { const revision:string = event.baseRevision; void revision; } };
+  const unsubscribe = stream.subscribe(listener); unsubscribe(); return stream;
+};
 """
     (consumer / "positive.ts").write_text(types)
     (consumer / "negative.ts").write_text(types + 'const invalid: SdkSessionContract = "wrong-contract";\n')
-    (consumer / "private-negative.ts").write_text('import { runSessionOperation, runCheckedSessionOperation } from "solace-sdk";\n')
+    (consumer / "private-negative.ts").write_text('import { runSessionOperation, runCheckedSessionOperation, captureProjectedBaseline, registerSessionProjection, readCompactDelivery } from "solace-sdk";\n')
     strict = {"target": "ESNext", "module": "Preserve", "moduleResolution": "bundler",
               "lib": ["ESNext"], "types": [], "strict": True, "noEmit": True,
               "noUncheckedIndexedAccess": True, "skipLibCheck": False}
@@ -224,8 +253,12 @@ const single = (session: Awaited<typeof opened>, context: CommandBatch["context"
     private_diagnostic = run("private-type-negative", bun,
         ["check", "--no-script", "-p", "private-negative.json"], consumer,
         expected=1, child_env=consumer_env).decode()
-    require("TS2305" in private_diagnostic and "runSessionOperation" in private_diagnostic and "runCheckedSessionOperation" in private_diagnostic,
-            "private-operation-type-negative-diagnostic")
+    private_lines = private_diagnostic.splitlines()
+    for code, name in (("TS2305", "runSessionOperation"), ("TS2305", "runCheckedSessionOperation"),
+                       ("TS2305", "captureProjectedBaseline"), ("TS2305", "registerSessionProjection"),
+                       ("TS2724", "readCompactDelivery")):
+        require(sum(f"error {code}:" in line and f"'{name}'" in line for line in private_lines) == 1,
+                "private-operation-type-negative-diagnostic")
 
     # No UI dependency install or attempted publication. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
@@ -251,10 +284,12 @@ const single = (session: Awaited<typeof opened>, context: CommandBatch["context"
                  "packages/sdk/scripts/check-headless.ts", "packages/sdk/test/headless.test.ts",
                  "packages/sdk/src/index.ts", "packages/sdk/src/session.ts", "packages/sdk/test/session.test.ts",
                  "packages/sdk/src/commands.ts", "packages/sdk/test/commands.test.ts",
+                 "packages/sdk/src/changes.ts", "packages/sdk/test/changes.test.ts", "packages/sdk/test/stream-trace.test.ts",
+                 "tests/fixtures/sdk/changes-v1/recording-stream-v1.json",
                  "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts"]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-command-entry-receipt.v1",
-        "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle and checked command declarations; command recording tests separate",
+        "schema": "solace.sdk-change-stream-entry-receipt.v1",
+        "scope": "Private local tarball, isolated DOM-free Node/Bun ESM public lifecycle, command and recording change stream declarations; independent literal recording trace in package tests",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -264,15 +299,15 @@ const single = (session: Awaited<typeof opened>, context: CommandBatch["context"
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
         "consumers": observed,
         "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1",
-        "privateOperationTypeNegative": "TS2305 no public runSessionOperation or runCheckedSessionOperation export",
+        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery); all five absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
         "browserRuntime": "Not run", "registryPublication": "Not run",
         "sessionLifecycle": "Pass: scoped recording binding only",
         "realEngineBindingInPackedConsumer": "Not run", "checkedCommandSurface": "Pass",
-        "projection": "Not run",
+        "projection": "Pass: scoped recording binding only; real engine binding/browser Not run",
     })
-    print("SDK packed public lifecycle, recording factory and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream and boundary checks: Pass")
 
 
 if __name__ == "__main__":

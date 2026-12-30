@@ -1,0 +1,173 @@
+{
+  "acceptedPrerequisite": {
+    "issue": 170,
+    "revision": "662c464b857d91cf712d838ab7ee4f79d23a8b51",
+    "tree": "71c485b0f523b9e2c6508f2823887a3c961a1aa7"
+  },
+  "actualChecks": [
+    {
+      "id": "sdk-type-and-tests",
+      "observed": "79 passed, 0 failed (24 projection/trace, 14 commands, 16 lifecycle, 25 headless fence); 470 expectations; strict ES-only production and separate test compiler",
+      "sha256": "6a6eb263604b722d32d1b3c16a6e32ba3c3651059463d4bb295a2e478f7d4c3d",
+      "sizeBytes": 8711
+    },
+    {
+      "id": "root-bootstrap",
+      "observed": "17 passed, 0 failed; unchanged root lock and forbidden import/link controls",
+      "sha256": "0e370471a94a37f44241aeea172015e22c1c9b51dceb8cb2dfa1095126c92be6",
+      "sizeBytes": 1442
+    },
+    {
+      "id": "root-hooks",
+      "observed": "19 actual hook tests passed",
+      "sha256": "54b14a1552c0ca783ad5ad89035473413df1e1bb7fdcac9428e57eebb6b2ab8b",
+      "sizeBytes": 2666
+    },
+    {
+      "id": "existing-test-kit-strict",
+      "observed": "265 files; no type errors",
+      "sha256": "c5df503761f0f461c12c39f80ca92ae4b8d511fe316b7b36694fdc34bf448035",
+      "sizeBytes": 43
+    },
+    {
+      "id": "root-check",
+      "observed": "exact headless scope and root lock confirmed",
+      "sha256": "926196e6ac141ba584008fa8fe6ce58b476e5cf3f3493c71f8c0db74394d3d1f",
+      "sizeBytes": 283
+    }
+  ],
+  "actualTargets": {
+    "actualRustEngineBinding": "Not run",
+    "browserRuntime": "Not run",
+    "distributedSync": "Not applicable",
+    "hostedCI": "Not run for this measured source",
+    "isolatedLocalNodeBunPackedConsumer": "Pass",
+    "pinnedBunRecording": "Pass",
+    "registryPublication": "Not run"
+  },
+  "criteria": [
+    {
+      "id": "contiguous-ordered-compact",
+      "observed": "Actual A→B nested inserts/G3,G1,P3, B→C root move G3/G1, C→D marked UTF8 splice+MarkRuns P3; exact root/row preorder, affected IDs and unchanged row references; one initial binding capture through all three, no capture per ordinary delta.",
+      "status": "Pass"
+    },
+    {
+      "id": "versioned-snapshot-subscribe-and-gap",
+      "observed": "Actual matching checked reply and versioned notification deduplicated; exact late replay ignored; held D receives base E/successor F, emits one recovery, preserves old view/cursor, blocks stale command before authority; fresh explicit F captures second time and equals independent full literal, next contiguous splice proceeds without third capture.",
+      "status": "Pass"
+    },
+    {
+      "id": "atomicity-and-cleanup-controls",
+      "observed": "Actual late invalid record, mismatched summary, scalar interior, malformed capture, wrong lineage, stale/context conflict, unsupported Split, known oversized/uncertain result, bounded pending queue, delivery crossing capture, late post-reply microtask, throwing/thenable subscriber, per-subscriber recovery cursor, unsubscribe during notification, disposal/one detach+release.",
+      "status": "Pass"
+    },
+    {
+      "id": "packed-headless-surface",
+      "observed": "Actual separate local Bun/Node installed tar with one initial snapshot and one deduplicated delta, no authority invoke, capture1 and detach/release1; strict ES-only public declaration, TS2322 wrong identity, TS2305 four private functions and TS2724 internal decoder, presentation prepack exit1 no output.",
+      "status": "Pass"
+    }
+  ],
+  "files": {
+    "declared-graph.json": {
+      "sha256": "2e4660950d64e6f4f66bd859310bfb3eea22736431d09f99b8aa2c9fde026b16",
+      "sizeBytes": 2686
+    },
+    "packed-stream-receipt.json": {
+      "sha256": "94efe7b689b4660c66a60448ae437b772a027feff3e09b2cee2e1e2f919ad048",
+      "sizeBytes": 10742
+    },
+    "recording-observation.json": {
+      "sha256": "85ac39c6908ff9aea9bcc902c44b3e9866f0e583d1b488ebc4c50725368b1e6c",
+      "sizeBytes": 697
+    }
+  },
+  "fixture": {
+    "path": "tests/fixtures/sdk/changes-v1/recording-stream-v1.json",
+    "scope": "Original independently authored QA literal recording semantics; accepted five historical pins, no observed Rust engine/browser trace.",
+    "sha256": "91d421478b57361cdff57756515dbb815d9fb7b1e268f7246ee47d5c8e6a1183",
+    "sizeBytes": 19617
+  },
+  "issue": 171,
+  "measuredSource": {
+    "bunLockSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+    "revision": "dad158c7fdf01b2e55461298db857a8242cdb575",
+    "tree": "24f2d4f7f67a737ec693808b91c777262d665bbe"
+  },
+  "observedPriorNegativeControls": [
+    {
+      "id": "missing-public-attachment",
+      "observed": "missing actual attachChanges export before implementation",
+      "sha256": "806206f289dac889aeff28b536e610c646b74a0492d7117271bf78c62fb531fe",
+      "sizeBytes": 370
+    },
+    {
+      "id": "initial-callback-reentry",
+      "observed": "actual recursion depth2 vs required1",
+      "sha256": "8bbb367565c3ab47459a6968c4424cb176bf276fd0c7df8ebd322db903a2cd77",
+      "sizeBytes": 1557
+    },
+    {
+      "id": "canonical-preorder",
+      "observed": "actual incorrect order and admitted reordered capture before correction",
+      "sha256": "8eb55d88fe29aa8c3242c19db029e3953c8a6b8af6615f407cbd6793b3f9d68c",
+      "sizeBytes": 2816
+    },
+    {
+      "id": "pending-charge",
+      "observed": "actual second retained notice not fenced before cumulative bound",
+      "sha256": "108b78133dd212b38262fd06e9d53f0942b4f2de07c6efe4bbbe54b6df68b6cf",
+      "sizeBytes": 2213
+    },
+    {
+      "id": "subscriber-local-recovery",
+      "observed": "actual missing local recovery notice for throw/thenable",
+      "sha256": "a4941c07c68222f676bfff783ac4dbb021259f168a4a044b6758ebff80581b6c",
+      "sizeBytes": 3218
+    },
+    {
+      "id": "binding-authority-window",
+      "observed": "actual recovery callback observed inside binding before correction",
+      "sha256": "5db27bc6a91e0e264678b112720ab87881685fa79194fcafcbf611d5f9ee9ad9",
+      "sizeBytes": 3942
+    },
+    {
+      "id": "subscriber-cursor",
+      "observed": "actual subscriber that missed a delta incorrectly reported newer held context",
+      "sha256": "8e26c0cfb39c507f398fe479d63a8e303075b7ee341fcd88c40eb303c07afd7d",
+      "sizeBytes": 3080
+    },
+    {
+      "id": "heading-shape",
+      "observed": "actual impossible heading level admitted before correction",
+      "sha256": "87dc71383658a3975d90cadd19ff1aa26e10e7daced521984912bc05139a6ba5",
+      "sizeBytes": 3089
+    },
+    {
+      "id": "post-reply-microtask",
+      "observed": "actual late valid successor silently queued/cleared: held B not C before correction",
+      "sha256": "21bc3bc7ec69597a4f8c3f92b767945cb7ceb42ae87d6fc3ba5fcafbbc53e795",
+      "sizeBytes": 3323
+    },
+    {
+      "id": "root-check-old-scope",
+      "observed": "actual clean frozen prepack stopped before pack because root exact message expected SDK004 output",
+      "sha256": "88eaa5b9ee4c5bb29dcfe609405c0442aab1a2af09b44a76ab39e9b9a4bd1dc5",
+      "sizeBytes": 135
+    },
+    {
+      "id": "root-bootstrap-old-inventory",
+      "observed": "actual root 16/17 after only literal change, missing new changes.ts in positive fixture; negative controls retained",
+      "sha256": "02d666dbb10591e3547ddbf8e4813f0ed1e05b977de01f0e9e012bafe30a2fb0",
+      "sizeBytes": 2070
+    }
+  ],
+  "priorPackPreflight": {
+    "resolution": "Exact root expected literal and unchanged positive fixture copy inventory updated; final independent actual checks Pass.",
+    "revision": "fad28c0c21ca3be2488650cfb18f0f36d004a450",
+    "status": "Fail before pack",
+    "tree": "90680b9f83ca6673de4bd6d07ce5043733afbe2f"
+  },
+  "schema": "solace.sdk005-scoped-qualification.v1",
+  "scope": "SDK projection cache of authority-supplied records; not semantic engine, renderer approval, physical memory/latency, full Unicode/profile or platform qualification. The SDK performs full cache preorder/reference/charge traversal locally, not full binding snapshot on each edit.",
+  "status": "Pass"
+}

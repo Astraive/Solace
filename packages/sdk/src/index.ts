@@ -41,3 +41,12 @@ export {
   type HostCommandReason,
   type CommandOutcome,
 } from "./commands.js";
+export {
+  SDK_COMPACT_DELIVERY_VERSION,
+  attachChanges,
+  type CompactDeliveryV1,
+  type ProjectionSnapshot,
+  type ProjectionBlock,
+  type ChangeNotification,
+  type ChangeStream,
+} from "./changes.js";

@@ -1,0 +1,835 @@
+{
+  "acceptedSource": {
+    "revision": "662c464b857d91cf712d838ab7ee4f79d23a8b51",
+    "tree": "71c485b0f523b9e2c6508f2823887a3c961a1aa7"
+  },
+  "deliveries": {
+    "AB": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "B"
+      },
+      "value": {
+        "baseRevision": "A",
+        "changes": {
+          "affectedIds": [
+            "G3",
+            "G1",
+            "P3"
+          ],
+          "records": [
+            {
+              "block": {
+                "headingLevel": 0,
+                "markRuns": [],
+                "text": "",
+                "type": "group"
+              },
+              "id": "G3",
+              "index": 1,
+              "kind": "Insert",
+              "parent": "G1"
+            },
+            {
+              "block": {
+                "headingLevel": 0,
+                "markRuns": [],
+                "text": "solar ink",
+                "type": "paragraph"
+              },
+              "id": "P3",
+              "index": 0,
+              "kind": "Insert",
+              "parent": "G3"
+            }
+          ],
+          "rootListChanged": false,
+          "selection": {
+            "kind": "unrequested"
+          }
+        },
+        "version": "sdk-compact-v1"
+      }
+    },
+    "BC": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "C"
+      },
+      "value": {
+        "baseRevision": "B",
+        "changes": {
+          "affectedIds": [
+            "G3",
+            "G1"
+          ],
+          "records": [
+            {
+              "id": "G3",
+              "kind": "Move",
+              "newIndex": 1,
+              "newParent": null,
+              "oldIndex": 1,
+              "oldParent": "G1"
+            }
+          ],
+          "rootListChanged": true,
+          "selection": {
+            "kind": "unrequested"
+          }
+        },
+        "version": "sdk-compact-v1"
+      }
+    },
+    "CD": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "D"
+      },
+      "value": {
+        "baseRevision": "C",
+        "changes": {
+          "affectedIds": [
+            "P3"
+          ],
+          "records": [
+            {
+              "endByte": 9,
+              "id": "P3",
+              "insertedText": "café",
+              "kind": "TextSplice",
+              "markAdjustments": [],
+              "startByte": 6
+            },
+            {
+              "adjustment": {
+                "endByte": 11,
+                "runs": [
+                  {
+                    "endByte": 11,
+                    "marks": [
+                      "bold"
+                    ],
+                    "startByte": 6
+                  }
+                ],
+                "startByte": 6
+              },
+              "id": "P3",
+              "kind": "MarkRuns"
+            }
+          ],
+          "rootListChanged": false,
+          "selection": {
+            "kind": "unrequested"
+          }
+        },
+        "version": "sdk-compact-v1"
+      }
+    },
+    "DE-intentionally-not-delivered": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "E"
+      },
+      "value": {
+        "baseRevision": "D",
+        "changes": {
+          "affectedIds": [
+            "P2"
+          ],
+          "records": [
+            {
+              "endByte": 4,
+              "id": "P2",
+              "insertedText": "t",
+              "kind": "TextSplice",
+              "markAdjustments": [],
+              "startByte": 3
+            }
+          ],
+          "rootListChanged": false,
+          "selection": {
+            "kind": "unrequested"
+          }
+        },
+        "version": "sdk-compact-v1"
+      }
+    },
+    "EF-gap": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "F"
+      },
+      "value": {
+        "baseRevision": "E",
+        "changes": {
+          "affectedIds": [
+            "P1"
+          ],
+          "records": [
+            {
+              "endByte": 4,
+              "id": "P1",
+              "insertedText": "H",
+              "kind": "TextSplice",
+              "markAdjustments": [],
+              "startByte": 3
+            }
+          ],
+          "rootListChanged": false,
+          "selection": {
+            "kind": "unrequested"
+          }
+        },
+        "version": "sdk-compact-v1"
+      }
+    }
+  },
+  "expected": {
+    "contiguous": [
+      "delta-B",
+      "delta-C",
+      "delta-D"
+    ],
+    "engineHistory": "Not applicable; recording scope only",
+    "freshRecovery": "snapshot-F",
+    "gapBase": "E",
+    "gapEvent": "resnapshot-required-once",
+    "gapIncoming": "F",
+    "gapWhileHeld": "D",
+    "initialEvent": "snapshot-A",
+    "keepHeldViewIdentity": true,
+    "selection": "unrequested",
+    "suppressFurtherDeltas": true
+  },
+  "expectedChangedRowIds": {
+    "AB": [
+      "G1",
+      "G3",
+      "P3"
+    ],
+    "BC": [
+      "G1"
+    ],
+    "CD": [
+      "P3"
+    ]
+  },
+  "expectedUnaffectedRowIds": {
+    "AB": [
+      "P1",
+      "G2",
+      "P2",
+      "H1"
+    ],
+    "BC": [
+      "P1",
+      "P3",
+      "G2",
+      "P2",
+      "H1"
+    ],
+    "CD": [
+      "G1",
+      "P1",
+      "G3",
+      "G2",
+      "P2",
+      "H1"
+    ]
+  },
+  "fixtureId": "sdk005-localized-projection-gap@1",
+  "fixtureRevision": 1,
+  "issue": 171,
+  "provenance": {
+    "origin": "Original synthetic projection literal checkpoint/records independently hand-authored; A and B semantic rows checked against exact accepted SDK004/CODEC011 source. C–F authored only for recording SDK005, not an observed engine or browser trace.",
+    "permission": "Owner-authorized scoped review of original synthetic recording data for SDK005; no user data or real engine observation.",
+    "retention": "Retain literal+source pins and actual recorded binding witness; re-admit on input, target, permission or grammar change."
+  },
+  "schema": "solace.sdk005-recording-stream-oracle.v1",
+  "sourcePins": [
+    {
+      "bytes": 750,
+      "path": "examples/portable-exchange/example.solace.json",
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    },
+    {
+      "bytes": 920,
+      "path": "examples/portable-exchange/expected-edited.solace.json",
+      "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+    },
+    {
+      "bytes": 234,
+      "path": "examples/portable-exchange/evidence/browser-actual-patch.scp1",
+      "sha256": "47ac8e61d6bd5f67e2b186653d612d7b90b1a815117cf98e48ade9d67d46a467"
+    },
+    {
+      "bytes": 28111,
+      "path": "packages/sdk/src/commands.ts",
+      "sha256": "6854f8c63b6836914b9b7cec829251575d60e4448340235570851a122dce19ee"
+    },
+    {
+      "bytes": 7915,
+      "path": "docs/release/evidence/sdk-004/qualification-v1.json",
+      "sha256": "e9698fb97cdd9ff8719277ba496d9e007f8e7319fb20cda170bfb2ac3d548810"
+    }
+  ],
+  "states": {
+    "A": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "A"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpha",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "keep",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G2",
+          "H1"
+        ]
+      }
+    },
+    "B": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "B"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1",
+              "G3"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpha",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P3"
+            ],
+            "headingLevel": 0,
+            "id": "G3",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P3",
+            "markRuns": [],
+            "properties": [],
+            "text": "solar ink",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "keep",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G2",
+          "H1"
+        ]
+      }
+    },
+    "C": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "C"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpha",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P3"
+            ],
+            "headingLevel": 0,
+            "id": "G3",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P3",
+            "markRuns": [],
+            "properties": [],
+            "text": "solar ink",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "keep",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G3",
+          "G2",
+          "H1"
+        ]
+      }
+    },
+    "D": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "D"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpha",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P3"
+            ],
+            "headingLevel": 0,
+            "id": "G3",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P3",
+            "markRuns": [
+              {
+                "endByte": 11,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 6
+              }
+            ],
+            "properties": [],
+            "text": "solar café",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "keep",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G3",
+          "G2",
+          "H1"
+        ]
+      }
+    },
+    "E": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "E"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpha",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P3"
+            ],
+            "headingLevel": 0,
+            "id": "G3",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P3",
+            "markRuns": [
+              {
+                "endByte": 11,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 6
+              }
+            ],
+            "properties": [],
+            "text": "solar café",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "kept",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G3",
+          "G2",
+          "H1"
+        ]
+      }
+    },
+    "F": {
+      "context": {
+        "documentId": "doc-native-mixed",
+        "lineageId": "sdk005-recording-literal",
+        "revision": "F"
+      },
+      "value": {
+        "blocks": [
+          {
+            "childIds": [
+              "P1"
+            ],
+            "headingLevel": 0,
+            "id": "G1",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P1",
+            "markRuns": [],
+            "properties": [],
+            "text": "alpHa",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P3"
+            ],
+            "headingLevel": 0,
+            "id": "G3",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P3",
+            "markRuns": [
+              {
+                "endByte": 11,
+                "marks": [
+                  "bold"
+                ],
+                "startByte": 6
+              }
+            ],
+            "properties": [],
+            "text": "solar café",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [
+              "P2"
+            ],
+            "headingLevel": 0,
+            "id": "G2",
+            "markRuns": [],
+            "properties": [],
+            "text": "",
+            "type": "group"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 0,
+            "id": "P2",
+            "markRuns": [],
+            "properties": [],
+            "text": "kept",
+            "type": "paragraph"
+          },
+          {
+            "childIds": [],
+            "headingLevel": 2,
+            "id": "H1",
+            "markRuns": [],
+            "properties": [
+              [
+                "level",
+                2
+              ]
+            ],
+            "text": "Notes",
+            "type": "heading"
+          }
+        ],
+        "rootChildIds": [
+          "G1",
+          "G3",
+          "G2",
+          "H1"
+        ]
+      }
+    }
+  },
+  "target": "bun-recording-sdk005-localized-projection-only"
+}
