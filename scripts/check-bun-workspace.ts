@@ -116,4 +116,36 @@ try {
   fail("Cannot read root bun.lock.");
 }
 
+// The first SDK member has an intentionally narrow source/manifest fence.
+// Use the checker directly, not a potentially changed package script.
+const sdk = join(root, "packages/sdk");
+if (rootEntryExists(sdk) || [...visiblePaths].some(path => path.startsWith("packages/sdk/"))) {
+  try {
+    for (const directory of [join(root, "packages"), sdk, join(sdk, "scripts")]) {
+      if (!lstatSync(directory).isDirectory()) fail("SDK headless boundary checker path is not an ordinary directory.");
+    }
+  } catch {
+    fail("SDK headless boundary checker path is unavailable.");
+  }
+  const checker = join(sdk, "scripts/check-headless.ts");
+  regularFile(checker, "SDK headless boundary checker is missing or non-regular.");
+  try {
+    const checked = Bun.spawnSync([process.execPath, checker], {
+      cwd: root,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    if (checked.exitCode !== 0) {
+      const reason = new TextDecoder().decode(checked.stderr).trim();
+      fail(/^headless:[a-z-]+$/.test(reason) ? reason : "SDK headless boundary check failed.");
+    }
+    const output = new TextDecoder().decode(checked.stdout).trim();
+    if (output !== "SDK headless boundary: private dependency-free bootstrap entry") {
+      fail("SDK headless boundary checker result is invalid.");
+    }
+    console.log(output);
+  } catch {
+    fail("SDK headless boundary checker unavailable.");
+  }
+}
 console.log(`Bun ${Bun.version}; private workspace patterns checked; one root bun.lock SHA-256 ${digest}`);
