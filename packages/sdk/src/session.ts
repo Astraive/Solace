@@ -1,0 +1,329 @@
+export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;
+export type SdkSessionContract = typeof SDK_SESSION_CONTRACT;
+
+// Exact identities stay strings; the lifecycle does not interpret revision
+// order, select an engine, or own editing operations.
+export type BindingContext = Readonly<{
+  documentId: string;
+  lineageId: string;
+  revision: string;
+}>;
+export type SessionOpenRequest<Input> = Readonly<{
+  kind: "create" | "open";
+  documentId: string;
+  input: Input;
+}>;
+export type BindingSnapshot<View> = Readonly<{ context: BindingContext; value: View }>;
+export type BindingDelivery<Event> = Readonly<{ context: BindingContext; value: Event }>;
+export type BindingOperation<Command> = Readonly<{ context: BindingContext; command: Command }>;
+type MaybePromise<T> = T | Promise<T>;
+
+// A factory allocates a distinct port. The caller owns the factory, whereas
+// each successfully opened SDK facade exclusively owns its returned port.
+export interface ScopedSessionBinding<Command, Reply, View, Event> {
+  readonly identity: BindingContext;
+  capture(): MaybePromise<BindingSnapshot<View>>;
+  invoke(request: BindingOperation<Command>): MaybePromise<Reply>;
+  subscribe(deliver: (event: BindingDelivery<Event>) => void): () => void;
+  release(): MaybePromise<void>;
+}
+export interface BindingFactory<Input, Command, Reply, View, Event> {
+  readonly contract: SdkSessionContract;
+  readonly profile: string;
+  open(request: SessionOpenRequest<Input>): MaybePromise<ScopedSessionBinding<Command, Reply, View, Event>>;
+}
+
+export type SessionLifecycleState = "open-needs-snapshot" | "ready" | "fenced-needs-snapshot" | "disposing" | "disposed";
+export type SessionLifecycleCode = "invalid-open" | "unsupported-contract" | "cancelled" | "invalid-binding"
+  | "binding-in-use" | "scope-mismatch" | "not-ready" | "busy" | "disposed"
+  | "baseline-refused" | "listener-limit" | "cleanup-failed" | "foreign-session";
+
+export class SessionLifecycleError extends Error {
+  constructor(readonly code: SessionLifecycleCode) {
+    super(code);
+    this.name = "SessionLifecycleError";
+  }
+}
+
+declare const sessionTypes: unique symbol;
+export interface EditingSession<Command, Reply, View, Event> {
+  readonly [sessionTypes]?: (types: [Command, Reply, View, Event]) => [Command, Reply, View, Event];
+  readonly openContext: BindingContext;
+  readonly lastAdmittedContext: BindingContext | null;
+  readonly profile: string;
+  readonly state: SessionLifecycleState;
+  dispose(): Promise<void>;
+}
+
+type Subscription<Event> = { listener: (event: BindingDelivery<Event>) => void };
+type Runtime<Command, Reply, View, Event> = {
+  port: ScopedSessionBinding<Command, Reply, View, Event>;
+  context: BindingContext;
+  baseline: BindingContext | null;
+  state: SessionLifecycleState;
+  active: Promise<unknown> | null;
+  activeKind: "capture" | "operation" | null;
+  captureInterrupted: boolean;
+  cleanup: Promise<void> | null;
+  detach: (() => void) | null;
+  unregister: (() => void) | null;
+  subscribers: Set<Subscription<Event>>;
+  pending: BindingDelivery<Event>[];
+};
+
+const runtimes = new WeakMap<object, unknown>();
+const claimedPorts = new WeakSet<object>();
+const liveLineages = new WeakMap<object, Set<string>>();
+// These count bounds apply only to this internal lifecycle delivery seam.
+// They are not the future reconciled editing observer protocol or byte caps.
+const MAX_LISTENERS = 16;
+const MAX_PENDING = 16;
+
+function fail(code: SessionLifecycleCode): never {
+  throw new SessionLifecycleError(code);
+}
+function validIdentity(value: unknown): value is string {
+  return typeof value === "string" && value.length !== 0;
+}
+function checkedContext(value: BindingContext): BindingContext {
+  if (!value || !validIdentity(value.documentId) || !validIdentity(value.lineageId)
+      || !validIdentity(value.revision)) fail("invalid-binding");
+  return Object.freeze({
+    documentId: value.documentId, lineageId: value.lineageId, revision: value.revision,
+  });
+}
+function sameScope(a: BindingContext, b: BindingContext): boolean {
+  return a.documentId === b.documentId && a.lineageId === b.lineageId;
+}
+function runtimeFor<C, R, V, E>(session: EditingSession<C, R, V, E>): Runtime<C, R, V, E> {
+  const result = runtimes.get(session);
+  if (!result) return fail("foreign-session");
+  // The facade carries the port's invariant generic types.
+  return result as Runtime<C, R, V, E>;
+}
+function closed(runtime: { state: SessionLifecycleState }): boolean {
+  return runtime.state === "disposing" || runtime.state === "disposed";
+}
+function fence<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
+  if (!closed(runtime)) runtime.state = "fenced-needs-snapshot";
+  runtime.pending.length = 0;
+}
+function receive<C, R, V, E>(runtime: Runtime<C, R, V, E>, delivery: BindingDelivery<E>): void {
+  if (closed(runtime)) return;
+  if (runtime.activeKind === "capture") {
+    runtime.captureInterrupted = true;
+    fence(runtime);
+    return;
+  }
+  // Before the explicit baseline, no session event authority is admitted.
+  if (runtime.state === "open-needs-snapshot" && runtime.activeKind !== "operation") return;
+  if (runtime.state === "fenced-needs-snapshot") return;
+  try {
+    const context = checkedContext(delivery.context);
+    if (!sameScope(runtime.context, context) || runtime.activeKind !== "operation"
+        || runtime.pending.length >= MAX_PENDING) {
+      fence(runtime);
+      return;
+    }
+    // The binding owns the payload's immutable snapshot lifetime. Copy the
+    // small envelope and never deliver while its operation is active.
+    runtime.pending.push(Object.freeze({ context, value: delivery.value }));
+  } catch {
+    fence(runtime);
+  }
+}
+function deliveryStopped(runtime: { state: SessionLifecycleState }): boolean {
+  return closed(runtime) || runtime.state === "fenced-needs-snapshot";
+}
+function flush<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
+  const pending = runtime.pending.splice(0);
+  for (const delivery of pending) {
+    if (deliveryStopped(runtime)) return;
+    for (const subscription of [...runtime.subscribers]) {
+      if (deliveryStopped(runtime)) return;
+      if (!runtime.subscribers.has(subscription)) continue;
+      try {
+        const result = subscription.listener(delivery);
+        void Promise.resolve(result).catch(() => runtime.subscribers.delete(subscription));
+      } catch { runtime.subscribers.delete(subscription); }
+    }
+  }
+}
+function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void> {
+  if (runtime.cleanup) return runtime.cleanup;
+  runtime.state = "disposing";
+  runtime.subscribers.clear();
+  runtime.pending.length = 0;
+  // Install the unique cleanup promise before any host-supplied callback.
+  const active = runtime.active;
+  let resolve!: () => void;
+  let reject!: (error: SessionLifecycleError) => void;
+  runtime.cleanup = new Promise<void>((ok, no) => { resolve = ok; reject = no; });
+  let detachFailed = false;
+  const detach = runtime.detach;
+  runtime.detach = null;
+  try { detach?.(); }
+  catch { detachFailed = true; }
+  void (async () => {
+    if (active) {
+      try { await active; }
+      catch { /* The original operation still owns its result. */ }
+    }
+    let releaseFailed = false;
+    try { await runtime.port.release(); }
+    catch { releaseFailed = true; }
+    // A failed release has unknown ownership outcome. Keep its lineage
+    // reserved within this factory; independent factory recovery is needed.
+    // No second close or guessed allocation under that lineage.
+    if (!releaseFailed) runtime.unregister?.();
+    runtime.unregister = null;
+    runtime.state = "disposed";
+    if (detachFailed || releaseFailed) reject(new SessionLifecycleError("cleanup-failed"));
+    else resolve();
+  })();
+  return runtime.cleanup;
+}
+
+export async function openSession<Input, C, R, V, E>(
+  factory: BindingFactory<Input, C, R, V, E>,
+  request: SessionOpenRequest<Input>,
+  cancelled: () => boolean = () => false,
+): Promise<EditingSession<C, R, V, E>> {
+  if (!factory || factory.contract !== SDK_SESSION_CONTRACT || !validIdentity(factory.profile))
+    fail("unsupported-contract");
+  if (!request || !validIdentity(request.documentId)
+      || (request.kind !== "create" && request.kind !== "open")) fail("invalid-open");
+  if (cancelled()) fail("cancelled");
+  const requested = Object.freeze({ kind: request.kind, documentId: request.documentId, input: request.input });
+  const profile = factory.profile;
+  // A factory that rejects before handing over a port owns its failed-open
+  // cleanup. The SDK cannot guess a handle or close an unidentified resource.
+  const port = await factory.open(requested);
+  if (!port || typeof port !== "object" || typeof port.release !== "function") fail("invalid-binding");
+  if (claimedPorts.has(port)) fail("binding-in-use");
+  claimedPorts.add(port);
+  let context: BindingContext;
+  let unregister: (() => void) | null = null;
+  let mayRelease = true;
+  try {
+    context = checkedContext(port.identity);
+    let lineages = liveLineages.get(factory);
+    if (!lineages) { lineages = new Set(); liveLineages.set(factory, lineages); }
+    if (lineages.has(context.lineageId)) {
+      // A different port object with an already-live lineage is ambiguous:
+      // closing it might close the first session. Factory owns recovery.
+      mayRelease = false;
+      fail("binding-in-use");
+    }
+    lineages.add(context.lineageId);
+    unregister = () => { lineages.delete(context.lineageId); };
+    if (context.documentId !== requested.documentId) fail("scope-mismatch");
+    if (typeof port.capture !== "function" || typeof port.invoke !== "function"
+        || typeof port.subscribe !== "function") fail("invalid-binding");
+    if (cancelled()) fail("cancelled");
+  } catch (error) {
+    if (mayRelease) {
+      try { await port.release(); }
+      catch { fail("cleanup-failed"); }
+      unregister?.();
+    }
+    throw error;
+  }
+  const runtime: Runtime<C, R, V, E> = {
+    port, context, baseline: null, state: "open-needs-snapshot", active: null,
+    activeKind: null, captureInterrupted: false, cleanup: null, detach: null, unregister,
+    subscribers: new Set(), pending: [],
+  };
+  try {
+    const detach = port.subscribe(event => receive(runtime, event));
+    if (typeof detach !== "function") fail("invalid-binding");
+    runtime.detach = detach;
+    if (cancelled()) fail("cancelled");
+  } catch (error) {
+    await disposeRuntime(runtime);
+    throw error;
+  }
+  const session: EditingSession<C, R, V, E> = Object.freeze({
+    openContext: context,
+    profile,
+    get lastAdmittedContext() { return runtime.baseline; },
+    get state() { return runtime.state; },
+    dispose: () => disposeRuntime(runtime),
+  });
+  runtimes.set(session, runtime);
+  return session;
+}
+
+function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
+  kind: "capture" | "operation", action: () => Promise<T>,
+): Promise<T> {
+  if (closed(runtime)) return Promise.reject(new SessionLifecycleError("disposed"));
+  if (runtime.active) return Promise.reject(new SessionLifecycleError("busy"));
+  if (kind === "operation" && runtime.state !== "ready")
+    return Promise.reject(new SessionLifecycleError("not-ready"));
+  const work = Promise.resolve().then(async () => {
+    try {
+      if (closed(runtime)) fail("disposed");
+      runtime.activeKind = kind;
+      runtime.captureInterrupted = false;
+      const value = await action();
+      if (kind === "operation" && !closed(runtime) && runtime.state === "ready")
+        runtime.state = "open-needs-snapshot";
+      return value;
+    } catch (error) {
+      fence(runtime);
+      throw error;
+    } finally {
+      runtime.activeKind = null;
+      // The active gate remains set during callback delivery; no reentry.
+      if (kind === "operation") flush(runtime);
+      runtime.active = null;
+    }
+  });
+  runtime.active = work;
+  return work;
+}
+
+// Source-internal lifecycle seams. The package entry does not expose an
+// arbitrary command, capture, or reconciled notification API. SDK-004 and
+// later reconciliation work own those reviewed interfaces.
+export function captureSessionBaseline<C, R, V, E>(session: EditingSession<C, R, V, E>,
+  validateAndInstall: (snapshot: BindingSnapshot<V>) => boolean,
+): Promise<BindingContext> {
+  const r = runtimeFor(session);
+  return start(r, "capture", async () => {
+    const captured = await r.port.capture();
+    if (closed(r)) fail("disposed");
+    if (r.captureInterrupted) fail("baseline-refused");
+    const context = checkedContext(captured.context);
+    if (!sameScope(r.context, context)) fail("scope-mismatch");
+    if (!validateAndInstall(Object.freeze({ context, value: captured.value }))) fail("baseline-refused");
+    if (closed(r)) fail("disposed");
+    if (r.captureInterrupted) fail("baseline-refused");
+    r.baseline = context;
+    r.state = "ready";
+    return context;
+  });
+}
+
+export function runSessionOperation<C, R, V, E>(
+  session: EditingSession<C, R, V, E>, command: C,
+): Promise<R> {
+  const r = runtimeFor(session);
+  return start(r, "operation", async () => {
+    if (r.state !== "ready" || !r.baseline) fail("not-ready");
+    return await r.port.invoke(Object.freeze({ context: r.baseline, command }));
+  });
+}
+
+export function subscribeSessionBinding<C, R, V, E>(
+  session: EditingSession<C, R, V, E>, listener: (event: BindingDelivery<E>) => void,
+): () => void {
+  const r = runtimeFor(session);
+  if (closed(r)) fail("disposed");
+  if (r.state !== "ready") fail("not-ready");
+  if (r.subscribers.size >= MAX_LISTENERS) fail("listener-limit");
+  const subscription = { listener };
+  r.subscribers.add(subscription);
+  return () => { r.subscribers.delete(subscription); };
+}

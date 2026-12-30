@@ -8,7 +8,8 @@ import { SDK_SESSION_CONTRACT, type SdkSessionContract } from "../src/index.ts";
 
 const sdkRoot = fileURLToPath(new URL("../", import.meta.url));
 const temporary: string[] = [];
-const exactSource = 'export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;\nexport type SdkSessionContract = typeof SDK_SESSION_CONTRACT;\n';
+const exactSource = readFileSync(join(sdkRoot, "src/index.ts"), "utf8");
+const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8");
 
 function fixture(): string {
   const root = mkdtempSync(join(tmpdir(), "solace-sdk-headless-"));
@@ -18,6 +19,7 @@ function fixture(): string {
     writeFileSync(join(root, name), readFileSync(join(sdkRoot, name)));
   }
   writeFileSync(join(root, "src/index.ts"), exactSource);
+  writeFileSync(join(root, "src/session.ts"), exactSessionSource);
   return root;
 }
 
@@ -79,4 +81,26 @@ test("refuses ambiguous manifest fields", () => {
   const original = readFileSync(join(root, "package.json"), "utf8");
   writeFileSync(join(root, "package.json"), original.replace('  "private": true,', '  "private": false,\n  "private": true,'));
   expect(() => verifyHeadless(root)).toThrow("headless:manifest");
+});
+
+test.each([
+  ['import { createElement } from "react";\n', "headless:source-import"],
+  ['import type { ReactNode } from "react";\n', "headless:source-shape"],
+  ['export type { ReactNode } from "react";\n', "headless:source-shape"],
+  ['void import("react");\n', "headless:source-import"],
+  ['const dep = require("node:fs");\n', "headless:source-shape"],
+  ['/// <reference types="react" />\n', "headless:source-shape"],
+  ['const dom = globalThis.document;\n', "headless:source-shape"],
+])("refuses forbidden lifecycle-module syntax: %s", (prefix, diagnostic) => {
+  const root = fixture();
+  writeFileSync(join(root, "src/session.ts"), prefix + exactSessionSource);
+  expect(() => verifyHeadless(root)).toThrow(diagnostic);
+});
+
+test("refuses another local edge or private lifecycle seam in the package entry", () => {
+  const root = fixture();
+  writeFileSync(join(root, "src/index.ts"), exactSource.replace("./session.js", "../editor/index.js"));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-import");
+  writeFileSync(join(root, "src/index.ts"), exactSource.replace("  openSession,", "  openSession,\n  runSessionOperation,"));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
 });
