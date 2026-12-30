@@ -528,14 +528,14 @@
     },
     "scopedNativeBeforeO2FreshDecode": {
       "debug": {
-        "name": "o2-final-scoped-debug.log",
-        "bytes": 6666,
-        "sha256": "51ba2d72ced201b2e82fe7d4b8a21e63ce45c153696870c9b203a76bc5c9a444"
+        "name": "final-scoped-debug.log",
+        "bytes": 6778,
+        "sha256": "41c02b15a7c65f9d403dd958bd041cee30066a37b6b8a745c15497c615fc9e24"
       },
       "release": {
-        "name": "o2-final-scoped-release.log",
-        "bytes": 6781,
-        "sha256": "d09d303934b902c8f47e51ac2ffbb053f57e9fb6fe351da010cbefe1867fd8c9"
+        "name": "final-scoped-release.log",
+        "bytes": 7178,
+        "sha256": "5f7c396af95810135164355c2eb68bbd22f3c32ed56efc3f927c9571e431706d"
       },
       "totalEach": 52
     },
@@ -547,7 +547,7 @@
         "bytes": 1430,
         "sha256": "7663e3b241ca88fd60073dc87fb9d3e85dd484fc89a2f09cc716621ac56a961f"
       },
-      "scope": "actual initial exact test source before commit; procedure bytes retained unchanged"
+      "scope": "Actual initial exact test source before first test-source commit 6e1c601, before additional O2 fresh-reopen refinement; earlier procedure bytes then retained unchanged. Not attributed to final source."
     },
     "focusedO2AfterReview": {
       "status": "Pass",
