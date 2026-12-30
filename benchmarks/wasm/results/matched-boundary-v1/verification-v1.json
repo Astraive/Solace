@@ -1,0 +1,128 @@
+{
+  "checkedSource": {
+    "measuredRevision": "78a4fc94aa42f95435681f839745e092b0b2efc7",
+    "measuredTree": "86686305fcea113e210a00365961b4127121fe53",
+    "revision": "8e1e9d4416a0a535a2756871b6c624e6fea78a41",
+    "tree": "4325c122ba4fe00276de801573f081d5f17c5141"
+  },
+  "checks": [
+    {
+      "command": "cargo fmt --all -- --check",
+      "receipt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "scope": "Rust format",
+      "status": "Pass"
+    },
+    {
+      "command": "cargo metadata --locked --offline --format-version 1",
+      "receipt": {
+        "bytes": 104465,
+        "sha256": "15cdb1a709fe0dba8f16f9740eb1537603750cf83ac74bcf16dc745209f983a4"
+      },
+      "scope": "Locked Cargo metadata",
+      "status": "Pass"
+    },
+    {
+      "command": "cargo clippy --locked --offline -p solace-wasm --all-targets -- -D warnings",
+      "receipt": {
+        "bytes": 443,
+        "sha256": "b67c715aaf50eb2f625be3eba0270d3e6fd4cb43cea9f3089349ba84cb7ed93d"
+      },
+      "scope": "Default native strict compile",
+      "status": "Pass"
+    },
+    {
+      "command": "cargo clippy --locked --offline -p solace-wasm --features boundary-cost-verification --all-targets -- -D warnings",
+      "receipt": {
+        "bytes": 181,
+        "sha256": "f147ffba7faf71a6249d3071f93bfdd6b814f863e706334a8d76551c2f0da71a"
+      },
+      "scope": "Feature native strict compile",
+      "status": "Pass"
+    },
+    {
+      "command": "cargo clippy --locked --offline -p solace-wasm --target wasm32-unknown-unknown --release --features boundary-cost-verification -- -D warnings",
+      "receipt": {
+        "bytes": 810,
+        "sha256": "ce9714118b9d5445ef2b206946dbfd9892a4ae17457a229a1e5d5803f4d8ff4f"
+      },
+      "scope": "Feature wasm32 strict compile-only",
+      "status": "Pass"
+    },
+    {
+      "command": "python3 -B scripts/check-workspace-boundaries.py",
+      "receipt": {
+        "bytes": 2485,
+        "sha256": "46242bed1f7263628c1fce0c3053f5312e60d4b136d7592daed06821e7f62379"
+      },
+      "scope": "Workspace boundary graph",
+      "status": "Pass"
+    },
+    {
+      "command": "python3 -B scripts/check-repository.py",
+      "receipt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "scope": "Repository structure",
+      "status": "Pass"
+    },
+    {
+      "command": "python3 -B benchmarks/wasm/test-run-boundary-cost.py",
+      "receipt": {
+        "bytes": 101,
+        "sha256": "2c37d50a88147ca2ebd5197d74ee37d462dab650d793512e849814c28d5a38f0"
+      },
+      "scope": "Pure timing admission static controls 3/3",
+      "status": "Pass"
+    },
+    {
+      "command": "python3 -B benchmarks/wasm/package-boundary-evidence.py --verify --output benchmarks/wasm/results/matched-boundary-v1",
+      "receipt": {
+        "bytes": 269,
+        "sha256": "d38f39dce1088305f599e841651440df2b81a63ddd05273f0bb1d21cb5b35e8d"
+      },
+      "scope": "Exact archive reconstruction",
+      "status": "Pass"
+    }
+  ],
+  "earlierProbeControls": {
+    "actualNative2": {
+      "receipt": {
+        "bytes": 591,
+        "sha256": "0cfaedb7524621a56b70a753f882b71f05af0e11df9dcaf9a4bfd5f2e698c06b"
+      },
+      "status": "Pass"
+    },
+    "pureNumeric1": {
+      "receipt": {
+        "bytes": 530,
+        "sha256": "b5e27eaa814585577981e8e37294813109b207dd14ce7fb58fd7716d2ca635fd"
+      },
+      "status": "Pass"
+    },
+    "red": {
+      "receipt": {
+        "bytes": 780,
+        "sha256": "d81579f6007c82680f481995bdfa624a73db80453c872bbc075a3af40edf423c"
+      },
+      "status": "expected missing module compiler refusal"
+    },
+    "source": "cc95521d15a4b25227c7251f08dca625fc441cdc"
+  },
+  "independentQA": {
+    "bytes": 46150,
+    "path": "qa-review.json",
+    "sha256": "136a24690f529479aac0d91ebf5be13d04392c9af14f54ab4b80807cb7b04014"
+  },
+  "qualificationManifest": {
+    "bytes": 26029,
+    "path": "manifest-v1.json",
+    "sha256": "22220619e21aecc70d448a857e9a37c41e6bd456eeeebd7d0617d6b4b3c1e55c"
+  },
+  "schema": "solace.wasm011-postcollection-static-verification.v1",
+  "scope": "Postcollection static/strict/compile-only and raw archive checks; no product runtime or formal sample rerun.",
+  "status": "Pass"
+}
