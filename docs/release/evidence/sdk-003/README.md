@@ -45,15 +45,18 @@ tombstones.
 The actual evaluated clean source is
 `f3f09ca8c77a9d6d8de23de16cf67f851fac22e6`, tree
 `e880a90922653a95e67ee63fc24b747e5f399a4e`. Run the existing pinned
-Bun package/root checks, and the source-checkout local pack runner:
+Bun package/root checks, and the source-checkout local pack runner. Set
+the four shell variables to the exact verified Bun binary, observed Node
+binary, verified local Bun cache directory and a fresh absent external
+receipt directory before running:
 
 ```sh
 (cd packages/sdk && bun run test)
 bun run test:bootstrap
 python3 packages/sdk/test/verify-packed.py \
-  --bun <exact-pinned-bun> --node <actual-node> \
-  --bun-cache <verified-existing-bun-cache> \
-  --receipt-dir <fresh-absent-directory-outside-checkout>
+  --bun "$BUN" --node "$NODE" \
+  --bun-cache "$CACHE" \
+  --receipt-dir "$RECEIPT_DIR"
 ```
 
 The [qualification](qualification-v1.json), [actual packed
