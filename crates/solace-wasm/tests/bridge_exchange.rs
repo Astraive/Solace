@@ -286,3 +286,59 @@ fn actual_unsupported_and_opaque_native_preview_stay_inert_with_distinct_disposi
     );
     r.teardown().unwrap();
 }
+
+#[test]
+fn actual_full_handle_capacity_refusal_releases_pending_import() {
+    use solace_wasm::handles::HandleError;
+    let mut r = HandleRegistry::new();
+    let keys: Vec<_> = (0..16)
+        .map(|_| r.open_dispatch_known_portable(A).unwrap())
+        .collect();
+    let t = r
+        .begin_import(Some(EncodeTarget::v1()), NESTED.len() as u32)
+        .unwrap();
+    r.push_import_chunk(&t, 0, NESTED).unwrap();
+    assert!(r.preview_import(&t).unwrap().pending_known);
+    assert!(matches!(
+        r.accept_import(&t),
+        Err(ExchangeError::Handle(HandleError::LiveLimit))
+    ));
+    assert!(matches!(
+        r.accept_import(&t),
+        Err(ExchangeError::InvalidTransfer)
+    ));
+    assert_eq!(r.live_count(), 16);
+    r.close(&keys[15]).unwrap();
+    assert!(r.begin_snapshot(&keys[0]).is_ok());
+    r.teardown().unwrap();
+}
+
+#[test]
+fn explicit_native_import_target_preserves_finite_feature_limit_precedence() {
+    use solace_codec::encode::PortableLimit;
+    let mut r = HandleRegistry::new();
+    let many = vec!["x"; 257];
+    let target = EncodeTarget {
+        required_features: &many,
+        ..EncodeTarget::v1()
+    };
+    assert!(matches!(
+        r.begin_import(Some(target), 1),
+        Err(ExchangeError::Encode(EncodeError::Limit(
+            PortableLimit::Features
+        )))
+    ));
+    let oversized = "x".repeat(257);
+    let features = [oversized.as_str()];
+    let target = EncodeTarget {
+        optional_features: &features,
+        ..EncodeTarget::v1()
+    };
+    assert!(matches!(
+        r.begin_import(Some(target), 1),
+        Err(ExchangeError::Encode(EncodeError::Limit(
+            PortableLimit::IdentityBytes
+        )))
+    ));
+    assert_eq!(r.live_count(), 0);
+}

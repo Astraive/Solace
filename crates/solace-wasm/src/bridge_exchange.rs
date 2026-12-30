@@ -4,7 +4,10 @@
 use crate::dispatch::BULK_BYTES;
 use solace_codec::{
     decode_error::DecodeError,
-    encode::{ENCODING, EncodeError, EncodeTarget, FORMAT, FORMAT_VERSION, SEGMENTATION_PROFILE},
+    encode::{
+        ENCODING, EncodeError, EncodeTarget, FORMAT, FORMAT_VERSION, PortableLimit,
+        SEGMENTATION_PROFILE,
+    },
     import_preview::{
         Coverage, PreviewOutcome, PreviewReportLimit, SourceDigestStatus, ValidatedCurrentIdentity,
         preview_import,
@@ -117,6 +120,28 @@ pub(crate) fn known_import_target(target: Option<EncodeTarget<'_>>) -> Result<()
     }
     if target.encoding != ENCODING {
         return Err(ExchangeError::Encode(EncodeError::UnsupportedEncoding));
+    }
+    // The explicit native bridge target policy retains the shared
+    // portable feature-count/identity refusal order before meaning.
+    let feature_count = target
+        .required_features
+        .len()
+        .checked_add(target.optional_features.len())
+        .filter(|n| *n <= PortableLimit::Features.maximum())
+        .ok_or(ExchangeError::Encode(EncodeError::Limit(
+            PortableLimit::Features,
+        )))?;
+    debug_assert!(feature_count <= PortableLimit::Features.maximum());
+    for token in target
+        .required_features
+        .iter()
+        .chain(target.optional_features)
+    {
+        if token.len() > PortableLimit::IdentityBytes.maximum() {
+            return Err(ExchangeError::Encode(EncodeError::Limit(
+                PortableLimit::IdentityBytes,
+            )));
+        }
     }
     if !target.required_features.is_empty() {
         return Err(ExchangeError::Encode(

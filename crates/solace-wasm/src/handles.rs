@@ -465,18 +465,27 @@ impl HandleRegistry {
         })
     }
 
-    pub fn transfer_context_control(&self, key: &TransferKey) -> Result<Vec<u8>, ExchangeError> {
+    pub fn transfer_context_control(
+        &mut self,
+        key: &TransferKey,
+    ) -> Result<Vec<u8>, ExchangeError> {
         let t = self.checked_transfer(key)?;
-        let mut control = reserve_control().map_err(ExchangeError::Dispatch)?;
-        write_control(
-            &mut control,
-            2,
-            t.stamp,
-            &t.context,
-            t.context.base_revision,
-        )
-        .ok_or(ExchangeError::OutputUnavailable)?;
-        Ok(control)
+        let result = (|| {
+            let mut control = reserve_control().map_err(|_| ExchangeError::OutputUnavailable)?;
+            write_control(
+                &mut control,
+                2,
+                t.stamp,
+                &t.context,
+                t.context.base_revision,
+            )
+            .ok_or(ExchangeError::OutputUnavailable)?;
+            Ok(control)
+        })();
+        if result.is_err() {
+            self.active_transfer = None;
+        }
+        result
     }
 
     pub fn transfer_chunk(
@@ -582,7 +591,7 @@ impl HandleRegistry {
         {
             return Err(ExchangeError::StaleCapture);
         }
-        let mut control = reserve_control().map_err(ExchangeError::Dispatch)?;
+        let mut control = reserve_control().map_err(|_| ExchangeError::OutputUnavailable)?;
         write_control(
             &mut control,
             2,
@@ -702,14 +711,14 @@ impl HandleRegistry {
         if !self.checked_upload(key)?.pending {
             return Err(ExchangeError::InvalidTransfer);
         }
-        let index = self.available().map_err(ExchangeError::Handle)?;
-        let stamp = self
-            .next_stamp
-            .ok_or(ExchangeError::Handle(HandleError::GenerationExhausted))?;
         let upload = self
             .active_upload
             .take()
             .ok_or(ExchangeError::InvalidTransfer)?;
+        let index = self.available().map_err(ExchangeError::Handle)?;
+        let stamp = self
+            .next_stamp
+            .ok_or(ExchangeError::Handle(HandleError::GenerationExhausted))?;
         // Explicit acceptance revalidates precisely the retained bytes
         // through actual shared decoding and projected admission. Never
         // receives a new source/target, an existing live handle, or a
@@ -868,6 +877,28 @@ mod tests {
             fresh.context(&key).unwrap().base_revision.bridge_v1_bytes(),
             1u64.to_le_bytes()
         );
+    }
+
+    #[test]
+    fn inconsistent_capture_control_releases_only_matched_transfer() {
+        let mut r = HandleRegistry::new();
+        let a = r.open_dispatch_known_portable(A).unwrap();
+        let capture = r.begin_snapshot(&a).unwrap();
+        // Internal invariant calibration: impossible actual captured
+        // metadata cannot leave the originating handle permanently busy.
+        r.active_transfer
+            .as_mut()
+            .unwrap()
+            .context
+            .validation_profile
+            .clear();
+        assert_eq!(
+            r.transfer_context_control(&capture),
+            Err(ExchangeError::OutputUnavailable)
+        );
+        assert!(r.active_transfer.is_none());
+        assert!(r.begin_snapshot(&a).is_ok());
+        assert_eq!(r.live_count(), 1);
     }
 
     #[test]
