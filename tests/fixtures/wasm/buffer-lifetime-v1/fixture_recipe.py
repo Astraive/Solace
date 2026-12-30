@@ -137,6 +137,10 @@ def generate(ref):
         pin(raw,row,'portableBytes','portableSha256')
         projection = snapshot(raw,row['stamp'],row['revision'])
         pin(projection,row,'sps1Bytes','sps1Sha256')
+    reopened = ref['reopenedD']
+    raw = inputs[reopened['portable']]
+    pin(raw,reopened,'portableBytes','portableSha256')
+    pin(snapshot(raw,reopened['stamp'],reopened['revision']),reopened,'sps1Bytes','sps1Sha256')
     for row in rows[5:]:
         data = rebind(inputs[row['source']],row['oneChangedByteOffset'])
         pin(data,row,'stamp2ReboundBytes','stamp2ReboundSha256')
