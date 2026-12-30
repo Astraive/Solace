@@ -14,7 +14,7 @@ const manifest = {
     import: "./dist/index.js",
     default: "./dist/index.js",
   } },
-  files: ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts", "dist/commands.d.ts", "dist/changes.d.ts"],
+  files: ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts", "dist/commands.d.ts", "dist/changes.d.ts", "dist/extensions.d.ts"],
   scripts: {
     "check:boundary": "bun scripts/check-headless.ts",
     check: "bun run check:boundary && bun check --no-script -p tsconfig.json",
@@ -35,17 +35,19 @@ const compiler = {
     noUncheckedIndexedAccess: true,
     skipLibCheck: false,
   },
-  include: ["src/index.ts", "src/session.ts", "src/commands.ts", "src/changes.ts"],
+  include: ["src/index.ts", "src/session.ts", "src/commands.ts", "src/changes.ts", "src/extensions.ts"],
 };
 
-// Closed package entry and three owned modules with explicit local edges. The runtime
+// Closed package entry and four owned modules with explicit local edges. The runtime
 // scan sees actual value edges; the conservative source-token refusal also
 // covers erased type references and unscanned dependency syntax. This is a
 // scoped source/package fence, not a general hostile-code sandbox.
-const publicEntry = "export {\n  SDK_SESSION_CONTRACT,\n  SessionLifecycleError,\n  openSession,\n  type SdkSessionContract,\n  type BindingContext,\n  type SessionOpenRequest,\n  type BindingSnapshot,\n  type BindingDelivery,\n  type BindingOperation,\n  type ScopedSessionBinding,\n  type BindingFactory,\n  type SessionLifecycleState,\n  type SessionLifecycleCode,\n  type EditingSession,\n} from \"./session.js\";\nexport {\n  submitBatch,\n  submitCommand,\n  type BlockParent,\n  type MarkRunInput,\n  type InsertBlockInput,\n  type CommandPropertyValue,\n  type PropertyEntry,\n  type CommandOperation,\n  type CommandOffset,\n  type CommandEndpoint,\n  type CommandSelection,\n  type CommandHistory,\n  type CommandBatch,\n  type SingleCommand,\n  type CommandOptions,\n  type CommandDiagnostic,\n  type CompactMarkAdjustment,\n  type CompactBlock,\n  type CompactRecord,\n  type MappedEndpoint,\n  type CompactSelection,\n  type CompactChangeSet,\n  type BindingCommandReply,\n  type HostCommandReason,\n  type CommandOutcome,\n} from \"./commands.js\";\nexport {\n  SDK_COMPACT_DELIVERY_VERSION,\n  attachChanges,\n  type CompactDeliveryV1,\n  type ProjectionSnapshot,\n  type ProjectionBlock,\n  type ChangeNotification,\n  type ChangeStream,\n} from \"./changes.js\";";
+const publicEntry = "export {\n  SDK_SESSION_CONTRACT,\n  SessionLifecycleError,\n  openSession,\n  type SdkSessionContract,\n  type BindingContext,\n  type SessionOpenRequest,\n  type BindingSnapshot,\n  type BindingDelivery,\n  type BindingOperation,\n  type ScopedSessionBinding,\n  type BindingFactory,\n  type SessionLifecycleState,\n  type SessionLifecycleCode,\n  type EditingSession,\n} from \"./session.js\";\nexport {\n  submitBatch,\n  submitCommand,\n  type BlockParent,\n  type MarkRunInput,\n  type InsertBlockInput,\n  type CommandPropertyValue,\n  type PropertyEntry,\n  type CommandOperation,\n  type CommandOffset,\n  type CommandEndpoint,\n  type CommandSelection,\n  type CommandHistory,\n  type CommandBatch,\n  type SingleCommand,\n  type CommandOptions,\n  type CommandDiagnostic,\n  type CompactMarkAdjustment,\n  type CompactBlock,\n  type CompactRecord,\n  type MappedEndpoint,\n  type CompactSelection,\n  type CompactChangeSet,\n  type BindingCommandReply,\n  type HostCommandReason,\n  type CommandOutcome,\n} from \"./commands.js\";\nexport {\n  SDK_COMPACT_DELIVERY_VERSION,\n  attachChanges,\n  type CompactDeliveryV1,\n  type ProjectionSnapshot,\n  type ProjectionBlock,\n  type ChangeNotification,\n  type ChangeStream,\n} from \"./changes.js\";\nexport {\n  SDK_EXTENSION_CONTRACT,\n  ExtensionLifecycleError,\n  registerExtensions,\n  openRegisteredSession,\n  invokeRegisteredCommand,\n  resolveRegisteredRenderer,\n  type ExtensionOperation,\n  type ExtensionProposal,\n  type ExtensionCompatibility,\n  type ExtensionBindingCapabilities,\n  type ExtensionApiRange,\n  type ExtensionOrigin,\n  type ExtensionBlock,\n  type ExtensionCommand,\n  type ExtensionRenderer,\n  type ExtensionCodec,\n  type ExtensionManifest,\n  type RegisteredExtension,\n  type ExtensionRegistry,\n  type RegistrationRefusalReason,\n  type RegistrationResult,\n  type ExtensionRefusalReason,\n  type ExtensionRefusal,\n  type ExtensionCommandOutcome,\n  type RendererResolution,\n} from \"./extensions.js\";";
 const commandImport = "import { SessionLifecycleError, runCheckedSessionOperation,\n  type BindingContext, type EditingSession } from \"./session.js\";";
 const changeImports = "import { SessionLifecycleError, captureProjectedBaseline, deliverProjectionNotice, registerSessionProjection,\n  type BindingContext, type EditingSession } from \"./session.js\";\nimport { readCompactDelivery, readProjectionSnapshot,\n  type BindingCommandReply, type CommandBatch, type CommandPropertyValue, type CompactBlock, type CompactChangeSet,\n  type CompactMarkAdjustment, type CompactRecord, type MarkRunInput } from \"./commands.js\";";
-const publicValues = ["SDK_COMPACT_DELIVERY_VERSION", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "openSession", "submitBatch", "submitCommand"];
+const extensionImports = "import { SDK_SESSION_CONTRACT, openSession, SessionLifecycleError,\n  type BindingContext, type BindingFactory, type EditingSession, type SessionOpenRequest } from \"./session.js\";\nimport { submitBatch, type BindingCommandReply, type CommandBatch, type CommandOperation,\n  type CommandOptions, type CommandOutcome } from \"./commands.js\";";
+const extensionValues = ["ExtensionLifecycleError", "SDK_EXTENSION_CONTRACT", "invokeRegisteredCommand", "openRegisteredSession", "registerExtensions", "resolveRegisteredRenderer"];
+const publicValues = ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"];
 const ownedValues = [
   "SDK_SESSION_CONTRACT", "SessionLifecycleError", "captureProjectedBaseline", "captureSessionBaseline",
   "deliverProjectionNotice", "openSession", "registerSessionProjection", "runCheckedSessionOperation", "runSessionOperation", "subscribeSessionBinding",
@@ -82,7 +84,7 @@ export function verifyHeadless(root: string): void {
   const src = join(root, "src");
   try {
     if (!lstatSync(root).isDirectory() || !lstatSync(src).isDirectory()
-      || !isDeepStrictEqual(readdirSync(src).sort(), ["changes.ts", "commands.ts", "index.ts", "session.ts"])) fail("sources");
+      || !isDeepStrictEqual(readdirSync(src).sort(), ["changes.ts", "commands.ts", "extensions.ts", "index.ts", "session.ts"])) fail("sources");
   } catch {
     fail("sources");
   }
@@ -92,40 +94,55 @@ export function verifyHeadless(root: string): void {
   const owned = readRegular(join(src, "session.ts"), "sources");
   const commands = readRegular(join(src, "commands.ts"), "sources");
   const changes = readRegular(join(src, "changes.ts"), "sources");
+  const extensions = readRegular(join(src, "extensions.ts"), "sources");
   let scan: ReturnType<Bun.Transpiler["scan"]>;
   let ownedScan: ReturnType<Bun.Transpiler["scan"]>;
   let commandsScan: ReturnType<Bun.Transpiler["scan"]>;
   let changesScan: ReturnType<Bun.Transpiler["scan"]>;
+  let extensionScan: ReturnType<Bun.Transpiler["scan"]>;
   try {
     const transpiler = new Bun.Transpiler({ loader: "ts" });
     scan = transpiler.scan(source);
     ownedScan = transpiler.scan(owned);
     commandsScan = transpiler.scan(commands);
     changesScan = transpiler.scan(changes);
+    extensionScan = transpiler.scan(extensions);
   } catch {
     return fail("source-parse");
   }
-  if (!isDeepStrictEqual(scan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }, { kind: "import-statement", path: "./changes.js" }])
+  if (!isDeepStrictEqual(scan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }, { kind: "import-statement", path: "./changes.js" }, { kind: "import-statement", path: "./extensions.js" }])
     || ownedScan.imports.length !== 0
     || !isDeepStrictEqual(commandsScan.imports, [{ kind: "import-statement", path: "./session.js" }])
-    || !isDeepStrictEqual(changesScan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }])) fail("source-import");
+    || !isDeepStrictEqual(changesScan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }])
+    || !isDeepStrictEqual(extensionScan.imports, [{ kind: "import-statement", path: "./session.js" }, { kind: "import-statement", path: "./commands.js" }])) fail("source-import");
   if (source.trim() !== publicEntry || !isDeepStrictEqual(scan.exports.sort(), publicValues))
     fail("source-shape");
   // The owned module admits no dependency syntax at all, including erased
   // declarations, ambient references, dynamic loaders, or escaped tokens.
   // The ES-only strict library compiler is an independent positive check.
   const forbidden = /\b(?:import|require|from|eval|Function|globalThis|window|document|navigator|fetch|WebSocket|process|Bun|Deno|Buffer)\b|\\u|<reference\b/;
+  // One literal is the accepted portable-codec identity, not the browser
+  // global. Require its exact known-policy clause and a single occurrence;
+  // the conservative token fence remains unchanged everywhere else.
+  const extensionBody = extensions.slice(extensionImports.length);
+  const codecIdentity = '"solace.document"';
+  const codecClause = 'result.portable.format!=="solace.document" || result.portable.formatVersion!==1 ||';
+  const codecIdentityOnly = extensionBody.split(codecIdentity).length === 2
+    && extensionBody.includes(codecClause);
   if (forbidden.test(owned) || !isDeepStrictEqual(ownedScan.exports.sort(), ownedValues)
     || !commands.startsWith(commandImport) || forbidden.test(commands.slice(commandImport.length))
     || !isDeepStrictEqual(commandsScan.exports.sort(), ["readCompactChanges", "readCompactDelivery", "readProjectionSnapshot", "submitBatch", "submitCommand"])
     || !changes.startsWith(changeImports) || forbidden.test(changes.slice(changeImports.length))
-    || !isDeepStrictEqual(changesScan.exports.sort(), ["SDK_COMPACT_DELIVERY_VERSION", "attachChanges"])) fail("source-shape");
+    || !isDeepStrictEqual(changesScan.exports.sort(), ["SDK_COMPACT_DELIVERY_VERSION", "attachChanges"])
+    || !extensions.startsWith(extensionImports) || !codecIdentityOnly
+    || forbidden.test(extensionBody.replace(codecIdentity, '""'))
+    || !isDeepStrictEqual(extensionScan.exports.sort(), extensionValues)) fail("source-shape");
 }
 
 if (import.meta.main) {
   try {
     verifyHeadless(fileURLToPath(new URL("../", import.meta.url)));
-    console.log("SDK headless boundary: private dependency-free entry, lifecycle, commands and change stream modules");
+    console.log("SDK headless boundary: private dependency-free entry, lifecycle, commands, change stream and extension modules");
   } catch (error) {
     console.error(error instanceof Error ? error.message : "headless:invalid");
     process.exitCode = 1;
