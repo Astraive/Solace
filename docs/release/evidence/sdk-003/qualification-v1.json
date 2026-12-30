@@ -1,0 +1,125 @@
+{
+  "acceptedBase": {
+    "revision": "7f656a65265c017f41fc8d7ff0179b51266fb161",
+    "tree": "140ffc9ae9c3e2c4f88b6126da2d53c38c0e3cd8"
+  },
+  "actualChecks": [
+    {
+      "id": "sdk-fence-and-recording-lifecycle",
+      "observed": "39 passed, 0 failed (23 fence +16 lifecycle)",
+      "sha256": "7de1d696326a7e8104eba35e95ef8eab9f5e3a81829bf1fb9b6430eaca31184a",
+      "sizeBytes": 3797
+    },
+    {
+      "id": "root-bootstrap",
+      "observed": "17 passed, 0 failed",
+      "sha256": "4529d925a1436c47d129760e29f23f2e892790a946e7c5950d446498a4702156",
+      "sizeBytes": 1443
+    },
+    {
+      "id": "root-hooks",
+      "observed": "19 passed, 0 failed",
+      "sha256": "e26adb4624a0fef358145749d138803c6994f81832c4f7010bf151e014d3d80b",
+      "sizeBytes": 2666
+    },
+    {
+      "id": "existing-test-kit-strict",
+      "observed": "265 files no type errors",
+      "sha256": "a1792f99d437d348c28bc11e0ca6749b4c55fff47599a004237cbc0e2c5b2741",
+      "sizeBytes": 43
+    }
+  ],
+  "criteria": [
+    {
+      "id": "recording-session-isolation",
+      "observed": "Two simultaneously opened distinct document contexts and lineages with equal block ID P1. A single actual recording port invocation changes A revision 0 to 1, history [A] and event A!; B actual authority snapshot, revision, history and event list unchanged. B later independently invokes once and reaches B?.",
+      "status": "Pass"
+    },
+    {
+      "id": "dispose-and-late-delivery",
+      "observed": "Double A dispose same promise, one underlying release and detach; deliberate late delivery ignored, after disposal operation refuses without calling released port; B remains live.",
+      "status": "Pass"
+    },
+    {
+      "id": "ownership-races",
+      "observed": "Busy overlap, pre-entry closure, in-flight settle, capture-crossing delivery, wrong scope, failed baseline, cancelled/invalid open and duplicate port/lineage refusals; failed release and cancelled-open cleanup reserve ambiguous lineage, no reclose; explicit recording operation result remains authoritative.",
+      "status": "Pass"
+    },
+    {
+      "id": "packed-public-scope",
+      "observed": "Actual local tarball installs in external consumer; Node and Bun public open/dispose one release/detach, zero capture/invoke; exact declaration type pass, wrong identity TS2322, internal operation unexported TS2305, forbidden presentation prepack refuses before artifact.",
+      "status": "Pass"
+    }
+  ],
+  "exclusions": [
+    "No real engine binding or browser runtime",
+    "No checked public portable command or transaction API",
+    "No compact record/projection or reconciled document observer API",
+    "No workspace accounts, I/O, registry publication or platform/release support"
+  ],
+  "issue": 169,
+  "measuredSource": {
+    "bunLockSha256": "5c11b7ea25efbd959c5e818262f3295bc8097beaf662a7dac7418feec066d9da",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "45ff03b0f35136d6d7f7773099f0de171ae12b054f9fab422cd1d3355ec244c9",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "f3f09ca8c77a9d6d8de23de16cf67f851fac22e6",
+    "sourceTree": "e880a90922653a95e67ee63fc24b747e5f399a4e"
+  },
+  "packetFiles": [
+    {
+      "path": "packed-lifecycle-receipt.json",
+      "sha256": "a8b695d0659256c38732558c299444c11d16160854233ec128958f3ee91c3be5",
+      "sizeBytes": 9369
+    },
+    {
+      "path": "declared-graph.json",
+      "sha256": "6b55b75cb567da18ac8907d6a40de9055ba5f1c7866209b6c8568b62c5d7b5dd",
+      "sizeBytes": 2586
+    }
+  ],
+  "rootLockChange": "None; the separate UI registration is independent",
+  "schema": "solace.sdk003-qualification.v1",
+  "scope": "Actual recording-binding scoped SDK lifecycle, headless consumer and ownership refusal only",
+  "status": "Pass",
+  "testFirstContrasts": [
+    {
+      "exitCode": 1,
+      "id": "missing-lifecycle",
+      "observed": "SDK module unavailable",
+      "sha256": "26f4d93ff08c5d56e9c4b930b938008a12df51d7df52465b637194a64afd40ed",
+      "sizeBytes": 352
+    },
+    {
+      "exitCode": 1,
+      "id": "expanded-source-fence",
+      "observed": "old one-file fence fails to admit reviewed module and scoped controls",
+      "sha256": "c5624002eb8645840bc2daf5f6ca7c62d96951d109cd17fb909d2de3ab8140c2",
+      "sizeBytes": 18516
+    },
+    {
+      "exitCode": 1,
+      "id": "ownership-races",
+      "observed": "three failing controls: pre-entry notification, capture crossing, ambiguous lineage alias",
+      "sha256": "cfbf98216ccf5fd537447044e03ed476d35fd321d1eac88240041dfbb72b9b91",
+      "sizeBytes": 5655
+    },
+    {
+      "exitCode": 1,
+      "id": "failed-release-lineage",
+      "observed": "duplicate uncertain lineage incorrectly admitted before fix",
+      "sha256": "954e82035b9cb98f50efc3d5d68aa078dee8aeefc649271b73381ca043f4aeeb",
+      "sizeBytes": 1897
+    },
+    {
+      "exitCode": 1,
+      "id": "failed-open-cleanup",
+      "observed": "cancelled undelivered opening admitted an alias before fix",
+      "sha256": "58795f7d876fea513dd18eaa35add578cea40663107d9830204e7c697c4b382a",
+      "sizeBytes": 1895
+    }
+  ]
+}
