@@ -72,7 +72,10 @@ The declared extent is not allocation authority: only actual checked,
 copied sequential chunks may add bytes to the retained upload.
 `pushImportChunk` verifies exact next bounded extent and cumulative total,
 wrong order leaves the transfer unchanged, a genuine extent or copy
-failure discards it. No automatic import is triggered by bytes or preview.
+failure discards it. A proven bulk/chunk excess reports quota-rejected,
+limit-exceeded, `wasm-bridge-v1` and the exact named bound; malformed
+declared/observed extent is distinct malformed-data/invalid-field-shape,
+not a quota. No automatic import is triggered by bytes or preview.
 
 `previewImport(token)` uses the real native codec preview of the completed
 exact immutable upload. The finite summary includes its actual outcome,

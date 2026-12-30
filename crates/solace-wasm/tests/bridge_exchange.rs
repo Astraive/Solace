@@ -342,3 +342,24 @@ fn explicit_native_import_target_preserves_finite_feature_limit_precedence() {
     ));
     assert_eq!(r.live_count(), 0);
 }
+
+#[test]
+fn actual_over_chunk_cap_is_distinct_from_wrong_exact_extent() {
+    let mut r = HandleRegistry::new();
+    let t = r.begin_import(Some(EncodeTarget::v1()), 1_048_577).unwrap();
+    let source = vec![b'a'; 1_048_577];
+    assert_eq!(
+        r.push_import_chunk(&t, 0, &source),
+        Err(ExchangeError::ChunkLimit)
+    );
+    assert!(matches!(
+        r.preview_import(&t),
+        Err(ExchangeError::InvalidTransfer)
+    ));
+    let t = r.begin_import(Some(EncodeTarget::v1()), 2).unwrap();
+    assert_eq!(
+        r.push_import_chunk(&t, 0, b"a"),
+        Err(ExchangeError::ChunkExtent)
+    );
+    assert_eq!(r.live_count(), 0);
+}

@@ -48,6 +48,7 @@ pub enum ExchangeError {
     Incomplete,
     TransferExhausted,
     BulkLimit,
+    ChunkLimit,
     ChunkExtent,
     MissingTarget,
     StaleCapture,

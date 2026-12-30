@@ -239,8 +239,37 @@ pub(crate) fn encode_exchange(error: ExchangeError) -> String {
         ExchangeError::Sequence => "transfer-sequence".to_owned(),
         ExchangeError::Incomplete => "transfer-incomplete".to_owned(),
         ExchangeError::TransferExhausted => "transfer-generation-exhausted".to_owned(),
-        ExchangeError::BulkLimit => "exchange-bulk-limit".to_owned(),
-        ExchangeError::ChunkExtent => "exchange-chunk-extent".to_owned(),
+        ExchangeError::BulkLimit => bounded_frame(
+            &[
+                "exchange-bulk-limit",
+                "quota-rejected",
+                "limit-exceeded",
+                BRIDGE_PROFILE,
+                "bridge-bulk-bytes",
+                "134217728",
+            ],
+            "exchange-output-unavailable",
+        ),
+        ExchangeError::ChunkLimit => bounded_frame(
+            &[
+                "exchange-chunk-limit",
+                "quota-rejected",
+                "limit-exceeded",
+                BRIDGE_PROFILE,
+                "bridge-chunk-bytes",
+                "1048576",
+            ],
+            "exchange-output-unavailable",
+        ),
+        ExchangeError::ChunkExtent => bounded_frame(
+            &[
+                "exchange-chunk-extent",
+                "malformed-data",
+                "invalid-field-shape",
+                BRIDGE_PROFILE,
+            ],
+            "exchange-output-unavailable",
+        ),
         ExchangeError::MissingTarget => "missing-target".to_owned(),
         ExchangeError::StaleCapture => "stale-capture".to_owned(),
         ExchangeError::OutputUnavailable | ExchangeError::Snapshot(_) => {
@@ -293,6 +322,18 @@ mod frame_calibration {
         assert_eq!(
             encode_exchange(ExchangeError::Encode(EncodeError::OutputUnavailable)),
             "portable-encode-rejected|internal-fault|output-unavailable|portable-format-v1"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::BulkLimit),
+            "exchange-bulk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-bulk-bytes|134217728"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::ChunkLimit),
+            "exchange-chunk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-chunk-bytes|1048576"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::ChunkExtent),
+            "exchange-chunk-extent|malformed-data|invalid-field-shape|wasm-bridge-v1"
         );
         assert_eq!(
             encode_dispatch(DispatchHandleError::TransferBusy),

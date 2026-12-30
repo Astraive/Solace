@@ -174,6 +174,7 @@ def main():
                 "tests/browser/wasm/exchange-fixture.mjs",
                 "tests/browser/wasm/run-bootstrap-browser.py",
                 "tests/browser/wasm/bridge-exchange.test.ts",
+                "tests/browser/wasm/exchange-error-normalizer.test.ts",
                 "crates/solace-wasm/tests/bridge_exchange.rs",
                 "crates/solace-wasm/src/bridge_exchange_tests.rs",
             }

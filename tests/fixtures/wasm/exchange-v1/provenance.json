@@ -171,14 +171,14 @@
     },
     {
       "name": "exchange-fixture.mjs",
-      "bytes": 22363,
-      "sha256": "ae152d294db53b3976bf3d850b916d7ef3651a23449af307745c1b911796168b",
+      "bytes": 23775,
+      "sha256": "47f07a953c88842bc133b5d86cc891960c25345dcad9b3b1aac96ceaaa226e1d",
       "path": "tests/browser/wasm/exchange-fixture.mjs"
     },
     {
       "name": "run-bootstrap-browser.py",
-      "bytes": 22571,
-      "sha256": "a63518aef7422c4345dc3fd698eb2f9b0097703f84f7b1586cf9bdc16a1905b7",
+      "bytes": 22643,
+      "sha256": "c89c2c3724b2129be77ac141d8d30f33cf52b100d3cb3552c6adfe5452df968c",
       "path": "tests/browser/wasm/run-bootstrap-browser.py"
     },
     {
@@ -189,8 +189,8 @@
     },
     {
       "name": "bridge_exchange.rs",
-      "bytes": 12082,
-      "sha256": "05a2425852cda0e63fcf698039b11cb7add5bf95a44c62c7115434ae4c8b7d83",
+      "bytes": 12728,
+      "sha256": "70a2cb2290565879eacdacd414dcf7ff5d5923b671a818c0093ea405ecde0edc",
       "path": "crates/solace-wasm/tests/bridge_exchange.rs"
     },
     {
@@ -198,6 +198,12 @@
       "bytes": 2882,
       "sha256": "84bc944cdbd799149c6c3d95751ac98cb04877b50716d3c1c457f4ed98c73f73",
       "path": "crates/solace-wasm/src/bridge_exchange_tests.rs"
+    },
+    {
+      "name": "exchange-error-normalizer.test.ts",
+      "path": "tests/browser/wasm/exchange-error-normalizer.test.ts",
+      "bytes": 1542,
+      "sha256": "8ce7e14b17eee22a9c0a84484ed82b5c366e3b8f1c4ce46e937ee275d6cda688"
     }
   ],
   "scope": "SPS1 and portable bytes explicit separate from dispatch; exact known roundtrip, missed compact recovery, stale/foreign/cancel, actual dense SCR1 and verified recovery; not browser/device memory or performance qualification."

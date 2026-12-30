@@ -662,6 +662,9 @@ impl HandleRegistry {
                 .ok_or(ExchangeError::ChunkExtent)?;
             // Deterministic sequence: each chunk is the full bounded next
             // extent except the final remainder. No partial/mixed body.
+            if source.len() > CHUNK_BYTES {
+                return Err(ExchangeError::ChunkLimit);
+            }
             if remaining == 0 || source.len() != remaining.min(CHUNK_BYTES) {
                 return Err(ExchangeError::ChunkExtent);
             }

@@ -201,6 +201,17 @@ window.runExchangeCase=async({mode,approved,inputs,exchangePins,dense})=>{
     const b=await init(),canonical=source("nested-canonical.json"),h=opened(b.openKnownPortable(canonical),"active");
     refused(b.beginExport(h,null),"missing-target","missing-export-target");
     refused(b.beginImport(null,canonical.byteLength),"missing-target","missing-import-target");
+    const bulk=refused(b.beginImport(target,134217729),"exchange-bulk-limit","bulk-cap-plus-one");
+    eq([bulk.class,bulk.reason,bulk.profile,bulk.limit],["quota-rejected","limit-exceeded","wasm-bridge-v1",{id:"bridge-bulk-bytes",maximum:134217728}],"bulk-limit-diagnostic");
+    const malformed=refused(b.beginImport(target,-1),"exchange-invalid-extent","malformed-total");
+    eq([malformed.class,malformed.reason,malformed.profile],["malformed-data","invalid-field-shape","wasm-bridge-v1"],"malformed-not-quota");
+    const oversized=started(b.beginImport(target,1048577),"chunk-cap-start");
+    const chunkLimit=refused(b.pushImportChunk(oversized.transfer,0,new Uint8Array(1048577)),"exchange-chunk-limit","observed-chunk-cap");
+    eq([chunkLimit.class,chunkLimit.reason,chunkLimit.profile,chunkLimit.limit],["quota-rejected","limit-exceeded","wasm-bridge-v1",{id:"bridge-chunk-bytes",maximum:1048576}],"chunk-limit-diagnostic");
+    refused(b.previewImport(oversized.transfer),"invalid-transfer","over-chunk-canceled");
+    const short=started(b.beginImport(target,2),"short-start");
+    const chunkExtent=refused(b.pushImportChunk(short.transfer,0,new Uint8Array(1)),"exchange-chunk-extent","wrong-exact-extent");
+    eq([chunkExtent.class,chunkExtent.reason,chunkExtent.profile],["malformed-data","invalid-field-shape","wasm-bridge-v1"],"wrong-extent-not-quota");
     const wrong=refused(b.beginExport(h,{...target,formatVersion:2}),"portable-encode-rejected","bad-target");
     eq(wrong.reason,"unsupported-format-version","exact-target-reason");
     const bad=await upload(b,source("unsupported-version-input.json")),badPreview=b.previewImport(bad.transfer);
@@ -225,7 +236,7 @@ window.runExchangeCase=async({mode,approved,inputs,exchangePins,dense})=>{
     const exportBeforeClose=await receive(b,started(b.beginExport(h,target),"refusal-export"),pin("nested-canonical.json"),"unchanged-portable");
     eq(ok(b.liveDocumentCount(),"active-count"),1,"no-new-live");
     closed(b.close(h),"close-active");closed(other.close(otherHandle),"close-other");closed(b.teardown(),"teardown-active");closed(other.teardown(),"teardown-other");
-    return {wrong,badVersion:badPreview.summary,opaque:opaquePreview.summary,originalUnchanged:exportBeforeClose.witness,foreignHeld:true,liveAfterClose:0};
+    return {bulk,malformed,chunkLimit,chunkExtent,wrong,badVersion:badPreview.summary,opaque:opaquePreview.summary,originalUnchanged:exportBeforeClose.witness,foreignHeld:true,liveAfterClose:0};
   }
   if(mode==="multi-chunk-transfer"){
     const b=await init(),doc=source("multi.json"),begin=await upload(b,doc,true);

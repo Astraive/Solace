@@ -336,15 +336,30 @@ function normalizeNativeFailure(value, context) {
   return fallback();
 }
 
-const EXCHANGE_LOCAL=new Set(["exchange-busy","invalid-transfer","transfer-sequence","transfer-incomplete","transfer-generation-exhausted","exchange-bulk-limit","exchange-chunk-extent","missing-target","stale-capture","exchange-output-unavailable"]);
+const EXCHANGE_LOCAL=new Set(["exchange-busy","invalid-transfer","transfer-sequence","transfer-incomplete","transfer-generation-exhausted","missing-target","stale-capture","exchange-output-unavailable"]);
 const ENCODE_REASONS=reasonMap([
   ["schema-mismatch",["unsupported-format","unsupported-format-version","unsupported-format-encoding","unsupported-schema","unsupported-validation-profile","unsupported-required-feature","opaque-extension-preservation-required"]],
   ["quota-rejected",["limit-exceeded"]],["internal-fault",["output-unavailable"]],
 ]);
+function exchangeQuota(code,id,maximum){
+  return diagnosticResult({code,class:"quota-rejected",reason:"limit-exceeded",profile:BRIDGE,limit:{id,maximum}});
+}
+function exchangeMalformed(code){
+  return diagnosticResult({code,class:"malformed-data",reason:"invalid-field-shape",profile:BRIDGE});
+}
 function normalizeExchangeFailure(value){
   if(!rawBounded(value))return local("internal-bootstrap");
   if(EXCHANGE_LOCAL.has(value))return local(value);
   const parts=value.split("|");
+  if(parts[0]==="exchange-bulk-limit")
+    return value==="exchange-bulk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-bulk-bytes|134217728"
+      ?exchangeQuota(parts[0],"bridge-bulk-bytes",MAX_TOTAL):local("internal-bootstrap");
+  if(parts[0]==="exchange-chunk-limit")
+    return value==="exchange-chunk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-chunk-bytes|1048576"
+      ?exchangeQuota(parts[0],"bridge-chunk-bytes",MAX_CHUNK):local("internal-bootstrap");
+  if(parts[0]==="exchange-chunk-extent")
+    return value==="exchange-chunk-extent|malformed-data|invalid-field-shape|wasm-bridge-v1"
+      ?exchangeMalformed(parts[0]):local("internal-bootstrap");
   if(parts[0]==="portable-encode-rejected"){
     if(parts.length!==4&&parts.length!==6)return local("internal-bootstrap");
     const [,category,reason,profile]=parts;
@@ -957,6 +972,17 @@ function makeHandleBinding(registry){
         if(e!=="invalid-transfer")throw e;
       }}item.key.free();return true;}catch{state="poisoned";return false;}
     }
+    function matchedFailure(item,error,keepSequence=false){
+      const result=exchangeFailure(error);
+      if(keepSequence&&result.diagnostic.code==="transfer-sequence")return result;
+      const mismatch=result.diagnostic.code==="invalid-transfer";
+      if(!release(item,true))return registryFault();
+      // Authentic public active token was already checked. A raw native
+      // invalid-transfer here is an owner-state mismatch, not a second
+      // caller token refusal. Fail closed rather than leave stale busy.
+      if(mismatch){state="poisoned";return registryFault();}
+      return result;
+    }
     function startTransfer(native,kind,handle=null){
       if(state==="poisoned")return registryFault();
       if(state!=="live")return invalidHandle();
@@ -992,18 +1018,17 @@ function makeHandleBinding(registry){
     binding.beginImport=(target,total)=>{
       let args;try{args=targetArguments(target);}catch{return refused("invalid-target");}
       if(args.kind!=="ok")return args;
-      if(!validIndex(total))return refused("exchange-bulk-limit");
+      if(!Number.isSafeInteger(total)||total<0)return exchangeMalformed("exchange-invalid-extent");
+      // A finite numeric declaration larger than u32 is still a proven
+      // bulk quota excess; never coerce or allocate it.
+      if(total>0xffffffff)return exchangeQuota("exchange-bulk-limit","bridge-bulk-bytes",MAX_TOTAL);
       return startTransfer(()=>registry.begin_import(...args.value,total),"upload");
     };
     binding.readChunk=(token,index)=>{
       const checked=active(token,["snapshot","export"]);if(checked.kind!=="ok")return checked;
       const item=checked.value;if(!validIndex(index))return refused("transfer-sequence");
       let bytes;
-      try{bytes=registry.read_chunk(item.key,index);}catch(error){
-        const result=exchangeFailure(error);
-        if(result.diagnostic.code!=="transfer-sequence"&&result.diagnostic.code!=="invalid-transfer")release(item,true);
-        return result;
-      }
+      try{bytes=registry.read_chunk(item.key,index);}catch(error){return matchedFailure(item,error,true);}
       try{
         const expected=Math.min(item.total-item.offset,MAX_CHUNK);
         require(index===item.next&&expected>0&&typedTag.call(bytes)==="Uint8Array"&&typedLength.call(bytes)===expected,"exchange-invariant");
@@ -1015,7 +1040,7 @@ function makeHandleBinding(registry){
       const checked=active(token,["snapshot","export"]);if(checked.kind!=="ok")return checked;
       const item=checked.value;
       try{registry.finish_output(item.key);}catch(error){
-        const result=exchangeFailure(error);release(item,true);return result;
+        return matchedFailure(item,error);
       }
       try{
         require(item.offset===item.total,"exchange-invariant");
@@ -1061,13 +1086,10 @@ function makeHandleBinding(registry){
       const copied=captureOwned(bytes,MAX_CHUNK);
       if(copied.kind!=="ok"){
         if(!release(item,true))return registryFault();
-        return refused(copied.diagnostic.code==="internal-bootstrap"?"exchange-output-unavailable":"exchange-chunk-extent");
+        if(copied.diagnostic.code==="transfer-limit")return exchangeQuota("exchange-chunk-limit","bridge-chunk-bytes",MAX_CHUNK);
+        return copied.diagnostic.code==="internal-bootstrap"?refused("exchange-output-unavailable"):exchangeMalformed("exchange-chunk-extent");
       }
-      try{registry.push_import_chunk(item.key,index,copied.value);}catch(error){
-        const result=exchangeFailure(error);
-        if(result.diagnostic.code!=="transfer-sequence"&&result.diagnostic.code!=="invalid-transfer")release(item,true);
-        return result;
-      }
+      try{registry.push_import_chunk(item.key,index,copied.value);}catch(error){return matchedFailure(item,error,true);}
       item.next++;item.offset+=typedLength.call(copied.value);
       return ok({received:item.offset,total:item.total,end:item.offset===item.total});
     };
@@ -1075,7 +1097,7 @@ function makeHandleBinding(registry){
       const checked=active(token,["upload"]);if(checked.kind!=="ok")return checked;
       const item=checked.value;let observed;
       try{observed=registry.preview_import(item.key);}catch(error){
-        const result=exchangeFailure(error);release(item,true);return result;
+        return matchedFailure(item,error);
       }
       try{
         require(item.offset===item.total,"exchange-invariant");
@@ -1095,9 +1117,7 @@ function makeHandleBinding(registry){
     binding.acceptImport=token=>{
       const checked=active(token,["pending"]);if(checked.kind!=="ok")return checked;
       const item=checked.value;let key;
-      try{key=registry.accept_import(item.key);}catch(error){
-        const result=exchangeFailure(error);release(item,true);return result;
-      }
+      try{key=registry.accept_import(item.key);}catch(error){return matchedFailure(item,error);}
       if(!release(item)){
         try{registry.close(key);key.free();}catch{}
         return registryFault();
@@ -1107,7 +1127,7 @@ function makeHandleBinding(registry){
     binding.cancelTransfer=token=>{
       const checked=active(token);if(checked.kind!=="ok")return checked;
       const item=checked.value;
-      try{registry.cancel_transfer(item.key);}catch(error){const result=exchangeFailure(error);release(item);return result;}
+      try{registry.cancel_transfer(item.key);}catch(error){return matchedFailure(item,error);}
       return release(item)?{kind:"canceled"}:registryFault();
     };
   }
