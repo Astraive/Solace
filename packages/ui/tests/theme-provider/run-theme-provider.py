@@ -248,7 +248,7 @@ def main():
         stage = "actual-client-build"
         proc = subprocess.run([str(bun), "build", str(HERE / "client.tsx"), "--target=browser",
                                "--format=esm", "--production", "--outfile", str(out / "client.js"),
-                               "--metafile", str(out / "client-metafile.json")],
+                               "--metafile=" + str(out / "client-metafile.json")],
                               cwd=UI, env=env, capture_output=True, timeout=60)
         (out / "client-build.log").write_bytes(proc.stdout + proc.stderr)
         receipt["steps"].append({"id": stage, "exitCode": proc.returncode,
