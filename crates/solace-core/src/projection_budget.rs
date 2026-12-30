@@ -159,6 +159,21 @@ impl ProjectionState {
             bytes,
         })
     }
+    /// Explicit replay admits the complete historical candidate under
+    /// the original trusted projection configuration. No host budget.
+    pub(crate) fn remeasure_replay(
+        self,
+        old: &SchemaBoundSnapshot,
+        new: &SchemaBoundSnapshot,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        if old.schema_identity() != new.schema_identity()
+            || old.validation_profile() != new.validation_profile()
+            || old.model().document_id() != new.model().document_id()
+        {
+            return Err(ProjectionAdmissionError::UnsupportedProjection);
+        }
+        Self::new(new, self.budget)
+    }
     /// Actual unique touched IDs are obtained only from the native compact
     /// summary, not from caller-provided IDs, projected counts or replays.
     /// Each incoming edge's cost can be attributed to its one live row;
@@ -228,6 +243,28 @@ impl ProjectedTransactionSession {
     }
     pub fn outbound_handoffs(&self) -> &PendingOutboundTransitions {
         self.session.outbound_handoffs()
+    }
+    /// Off-default synthetic verification-only view. The browser fixture
+    /// runner owns the exact synthetic session and exposes no live handle.
+    #[cfg(feature = "parity-verification")]
+    pub fn verification_history(&self) -> Option<crate::undo::VerificationHistory> {
+        self.session.verification_history()
+    }
+
+    /// Off-default core seam for the sealed synthetic verifier, never a
+    /// production browser API or an unguarded inner-session escape.
+    #[cfg(feature = "parity-verification")]
+    pub fn verification_replay(
+        &mut self,
+        context: TransactionContext,
+        direction: crate::undo::HistoryDirection,
+    ) -> Result<crate::undo::UndoOutcome, ProjectedTransactionError> {
+        self.session
+            .replay_checked(context, direction, None, Some(&mut self.projection))
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
+                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+            })
     }
     pub fn is_retired_id(&self, id: &BlockId) -> bool {
         self.session.is_retired_id(id)

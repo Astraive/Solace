@@ -7,6 +7,10 @@ publish = false
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+# Separate original synthetic verification artifact only.
+parity-verification = ["solace-core/parity-verification"]
+
 [dependencies]
 solace-core = { path = "../solace-core" }
 solace-codec = { path = "../solace-codec" }
