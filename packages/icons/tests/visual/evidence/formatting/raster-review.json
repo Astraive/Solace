@@ -1,0 +1,37 @@
+{
+  "actualPairSupportDifferences": {
+    "inline-code/link": {
+      "comparisons": 48,
+      "maximum": 438,
+      "minimum": 64
+    },
+    "italic/underline": {
+      "comparisons": 48,
+      "maximum": 490,
+      "minimum": 76
+    },
+    "strikethrough/underline": {
+      "comparisons": 48,
+      "maximum": 556,
+      "minimum": 62
+    }
+  },
+  "actualReceipt": {
+    "bytes": 242567,
+    "sha256": "f4d5ad64b792989a1adf1c0aae1fc6996932ace8e5f8414b1b74457906acc074"
+  },
+  "actualSamplesChecked": 288,
+  "diagnosticOnly": "Eight-connected pixels at half relative foreground shade; separate from optical judgement",
+  "halfCoverageComponentsPerConcept": {
+    "bold": 1,
+    "inline-code": 3,
+    "italic": 1,
+    "link": 3,
+    "strikethrough": 1,
+    "underline": 2
+  },
+  "measuredSource": "4c48294b174b285a9080cd784a630f5704af2975",
+  "measuredTree": "d2888dc17a7557df0054a9940bea2f6160e494b9",
+  "schema": "solace.icons.formatting-raster-review.v1",
+  "status": "Pass"
+}
