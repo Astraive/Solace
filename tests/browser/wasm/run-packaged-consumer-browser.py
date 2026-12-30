@@ -102,7 +102,7 @@ def exact_bun(bun: Path, approved: dict) -> dict:
     return {"revision": revision, "binary": actual}
 
 
-def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, Path, bytes, dict, dict]:
+def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, Path, bytes, dict, dict, dict]:
     staged = out / "package-staging"
     P.stage_package(staged, files)
     tar = out / (P.PACKAGE_NAME + "-0.0.0.tgz")
@@ -110,7 +110,9 @@ def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, P
     require(record["exitCode"] == 0, "pack-failed")
     packed = P.verify_tarball(tar, files)
     P.verify_tree(staged, files)
-    packed_pin = pin(P.read_exact(tar, P.MAX_PACKAGE_BYTES))
+    tar_bytes = P.read_exact(tar, P.MAX_PACKAGE_BYTES)
+    packed_pin = pin(tar_bytes)
+    installed_expected = P.expected_installed(files, tar_bytes)
     consumer_json = (json.dumps({"name": "solace-wasm-local-consumer", "version": "0.0.0",
         "private": True, "type": "module", "dependencies": {P.PACKAGE_NAME: "file:../" + tar.name}}, indent=2) + "\n").encode()
     seed, frozen = out / "consumer-seed", out / "consumer-frozen"
@@ -139,16 +141,17 @@ def pack_install(out: Path, bun: Path, files: dict[str, bytes]) -> tuple[dict, P
         require(modules.is_dir() and not modules.is_symlink() and
                 {p.name for p in modules.iterdir()} == {P.PACKAGE_NAME}, "installed-dependency-inventory")
         installed = modules / P.PACKAGE_NAME
-        observed = P.verify_tree(installed, files)
+        observed = P.verify_tree(installed, installed_expected)
         installs[mode] = {"command": ["bun", "install", "--offline", "--ignore-scripts", "--save-text-lockfile"] +
-            (["--frozen-lockfile"] if mode == "frozen" else []), **result, "lock": pin(lock), "packageFiles": observed}
+            (["--frozen-lockfile"] if mode == "frozen" else []), **result, "lock": pin(lock), "packageFiles": {rel: observed[rel] for rel in files},
+            "installerMetadata": {".bun-tag": observed[".bun-tag"]}}
         if mode == "frozen":
             positive = installed
     require(positive is not None and expected_lock is not None and pin(P.read_exact(tar, P.MAX_PACKAGE_BYTES)) == packed_pin,
             "package-install-identity")
     installs["frozenLockUnchanged"] = True
     return {"name": P.PACKAGE_NAME, "version": "0.0.0", "private": True, "tarball": packed_pin,
-        "members": packed, "packCommand": ["bun", "pm", "pack", "--ignore-scripts", "--destination", "<local-output>"], "tarballFile": tar.name, **record}, positive, expected_lock, installs, pin(consumer_json)
+        "members": packed, "packCommand": ["bun", "pm", "pack", "--ignore-scripts", "--destination", "<local-output>"], "tarballFile": tar.name, **record}, positive, expected_lock, installs, pin(consumer_json), installed_expected
 
 
 def resolve_and_typecheck(out: Path, installed: Path, bun: Path):
@@ -319,7 +322,7 @@ def main():
             "inputPins": {key: pin(value) for key, value in inputs.items()}, "bun": tools,
             "browserSha256": BROWSER_SHA, "playwrightVersion": "1.62.0"})
         expected = P.expected_package(artifacts)
-        pack, installed, lock, installs, manifest_pin = pack_install(out, bun, expected)
+        pack, installed, lock, installs, manifest_pin, installed_expected = pack_install(out, bun, expected)
         receipt.update({"package": pack, "installs": installs, "consumerManifest": manifest_pin})
         resolver, checked = resolve_and_typecheck(out, installed, bun)
         receipt.update({"resolver": resolver, "declarationCheck": checked})
@@ -329,7 +332,7 @@ def main():
         for mode in ("missingWasm", "mismatchedWasm"):
             copy = out / mode
             shutil.copytree(installed, copy)
-            negative_files = dict(expected)
+            negative_files = dict(installed_expected)
             wasm = copy / P.WASM_FILE
             original = negative_files[P.WASM_FILE]
             if mode == "missingWasm":
@@ -358,11 +361,11 @@ def main():
                 require(browser.version == "156.0.8078.159" and not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in args),
                         "sandbox-browser")
                 receipt.update({"browserExecuted": True, "browserVersion": browser.version, "sandboxActualArgsVerified": True})
-                for mode, (root, files) in [("positive", (installed, expected)), *negatives.items()]:
+                for mode, (root, files) in [("positive", (installed, installed_expected)), *negatives.items()]:
                     receipt["observations"].append(browser_case(browser, out, root, files, approved, ref, inputs, mode))
             finally:
                 browser.close()
-        P.verify_tree(installed, expected)
+        P.verify_tree(installed, installed_expected)
         for root, files in negatives.values():
             P.verify_tree(root, files)
         require(pin(P.read_exact(out / pack["tarballFile"], P.MAX_PACKAGE_BYTES)) == pack["tarball"] and

@@ -75,6 +75,25 @@ class PackageAdmission(unittest.TestCase):
                 with self.assertRaisesRegex(P.Refusal, "^tar-member-inventory$"):
                     P.verify_tarball(path, files)
 
+    def test_installer_metadata_is_exact_tar_integrity_not_archive_member(self):
+        files = self.package_files()
+        installed = P.expected_installed(files, b"abc")
+        want = b"sha512-3a81oZNherrMQXNJriBBMRLm+k6JqX6iCp7u5ktV05ohkpkqJ0/BqDa6PCOj/uu9RU1EI2Q86A4qmslPpUyknw=="
+        self.assertEqual(installed, {**files, ".bun-tag": want})
+        self.assertNotIn(".bun-tag", files)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "package"
+            P.stage_package(root, files)
+            tag = root / ".bun-tag"
+            tag.write_bytes(want)
+            self.assertEqual(P.verify_tree(root, installed)[".bun-tag"], P.pin(want))
+            tag.write_bytes(want[:-1] + b"!")
+            with self.assertRaisesRegex(P.Refusal, "^package-file-identity$"):
+                P.verify_tree(root, installed)
+            tag.unlink()
+            with self.assertRaisesRegex(P.Refusal, "^package-file-inventory$"):
+                P.verify_tree(root, installed)
+
     def test_source_changes_must_be_reviewed_consumer_only(self):
         P.admit_changes(["tests/browser/wasm/packaged-consumer-support.py",
                          "tests/fixtures/wasm/packaged-consumer-v1/fixture-v1.json"])

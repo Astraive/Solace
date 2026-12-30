@@ -1,6 +1,7 @@
 """Local qualification package helpers; no distributable product entry or runtime claim."""
 from __future__ import annotations
 import hashlib
+import base64
 import importlib.util
 import json
 from pathlib import Path, PurePosixPath
@@ -75,6 +76,12 @@ def expected_package(artifacts: dict[str, bytes]) -> dict[str, bytes]:
     return {"package.json": (json.dumps(META, indent=2) + "\n").encode(),
             **{"dist/" + name: raw for name, raw in artifacts.items()}}
 
+
+def expected_installed(files: dict[str, bytes], tar: bytes) -> dict[str, bytes]:
+    # Bun 1.5 writes the exact tarball SRI to a regular .bun-tag at install
+    # time. It is not an archive member or a served package artifact.
+    require(".bun-tag" not in files and isinstance(tar, bytes) and tar, "installer-metadata")
+    return {**files, ".bun-tag": b"sha512-" + base64.b64encode(hashlib.sha512(tar).digest())}
 
 def stage_package(root: Path, files: dict[str, bytes]) -> None:
     require(not root.exists() and not root.is_symlink(), "fresh-package-directory")
