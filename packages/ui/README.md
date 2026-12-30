@@ -118,9 +118,9 @@ of four chromatic authored-content controls across ordinary modes.
 In forced-colors mode the browser is free to choose display colors;
 the authored inline declarations remain untouched.
 
-No typography, logo or global palette migration, no runtime persistence,
-no React wrappers, and no production editor or device qualification are
-in scope. The [approved branding](../../docs/branding/README.md) remains
+The original UI-002 token/CSS fixture did not include React wrappers.
+No typography, logo or global palette migration, runtime persistence,
+production editor or device qualification is in scope here. The [approved branding](../../docs/branding/README.md) remains
 separate.
 
 Reproduce focused checks with the exact workspace-pinned Bun and the
@@ -140,3 +140,40 @@ bun packages/ui/tests/token-observations.ts
 The actual qualification receipt records the reviewed source identity,
 observations and exclusions; source-level promises are not a rendered
 application, released API or broader platform claim.
+
+
+## Scoped React theme preference (UI-004)
+
+The separate local web entry `solace-ui/theme` supplies a controlled
+`ThemeProvider` with `preference="light" | "dark" | "system"`. The host
+explicitly imports the existing `solace-ui/theme.css` and uses its semantic
+variables for chrome. The provider renders only its own scoped wrapper; it
+does not set a theme on the host page or rewrite content.
+
+For SSR, supply the same `initialSystemTheme="light" | "dark"` on the server
+and first client render when the host already knows its system preference.
+The deterministic fallback is light. Explicit preferences ignore that hint.
+A system-controlled scope reads the real media preference after hydration
+and subscribes to its changes; switching that scope to an explicit mode
+or unmounting removes the media listener. No observer is registered for
+explicit preferences. Each root has its own controlled preference. The
+entry does not read global document or storage at import, persist a setting,
+or establish a global theme.
+
+```tsx
+import { ThemeProvider } from "solace-ui/theme";
+import "solace-ui/theme.css";
+
+<ThemeProvider preference="system" initialSystemTheme="light">
+  <section style={{ color: "var(--solace-text)", background: "var(--solace-canvas)" }}>
+    Editor chrome
+  </section>
+</ThemeProvider>
+```
+
+This private, source-only web entry has an exact React 19.3.1 peer and uses
+React itself. ReactDOM 19.3.1 and the exact matching type-development pins
+are test-host dependencies only; the platform-neutral `./tokens` export
+and standalone CSS are unchanged. The UI-004 local test does not establish
+desktop WebView, native, published package, Vercel UI SDK or actual editor
+support. See the [exact synthetic SSR/hydration qualification](tests/theme-provider/evidence/README.md).
