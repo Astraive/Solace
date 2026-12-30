@@ -1,0 +1,83 @@
+{
+  "schema": "solace.ui004-fixture-provenance.v1",
+  "fixtureId": "ui004-isolated-theme-ssr-media@1",
+  "fixtureRevision": 1,
+  "issue": 213,
+  "origin": "Original synthetic host-only React roots, literal authored color and two-band SVG designed for the UI-004 contribution under NeerajCodz. Canonical UI token oracle independently transcribed from accepted UI-001; no outside artwork or user data. Dependency metadata is exact official public registry version evidence, not third-party source copying.",
+  "permission": "Owner-authorized scope for UI-004 only; independent public fixture/source review required. No implicit license grant or wider target admission.",
+  "acceptedSource": {
+    "revision": "5356237bbc12eb20a836162423c492511a32494f",
+    "tree": "cefe9efcfb75d630e1323e3c4288f8f7d2520ba7"
+  },
+  "acceptedSourcePins": [
+    {
+      "path": "docs/design/monochrome-token-contract.md",
+      "bytes": 7980,
+      "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+    },
+    {
+      "path": "packages/ui/src/theme.css",
+      "bytes": 948,
+      "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+    },
+    {
+      "path": "packages/ui/src/tokens.ts",
+      "bytes": 2927,
+      "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+    },
+    {
+      "path": "packages/ui/src/token-data.ts",
+      "bytes": 1783,
+      "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "packages/ui/tests/theme-scope.test.tsx",
+      "bytes": 1782,
+      "sha256": "60bfefdfb9106dca3ea131632826a90c247461f7bac7d34e5f9476a653ae388a"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/fixture.tsx",
+      "bytes": 1299,
+      "sha256": "73775d6cfe8ab59e319015884f63f53eef8bb474ddfb3e7b74e1e171911d9db9"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/server.tsx",
+      "bytes": 1125,
+      "sha256": "f92718f87b82b7caa2b62aa55701492a9835397bc2d1fe94b9dbbc52cd45e0fd"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/client.tsx",
+      "bytes": 1643,
+      "sha256": "a74c71b232a6e17fd91a8313219812649292ef7b85ec764bc2beace06d54ffe1"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/authored-swatch.svg",
+      "bytes": 194,
+      "sha256": "19a9efb0acf4f35e7ce7aedd6460df21e57138b65ca5add8a1acf82bf8aa3421"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/run-theme-provider.py",
+      "bytes": 23784,
+      "sha256": "bc9fa5d0e9dffd8e0239c3d73a3398f9a97948e59ad3f6ac8fed4927fe4e76b9"
+    },
+    {
+      "path": "packages/ui/tests/theme-provider/dependency-pins-v1.json",
+      "bytes": 2604,
+      "sha256": "42eb641c07eafd9733835f1566c9788ccf8ef59f2f867a9988c8f6fc769aa900"
+    }
+  ],
+  "targets": [
+    "actual Bun 1.5.0 DOM-free React server render",
+    "actual local sandbox Chromium 156.0.8078.159 / Playwright 1.62.0 browser hydration and real emulated media preference"
+  ],
+  "notQualified": [
+    "desktop WebView",
+    "native device",
+    "product editor or document schema",
+    "general component accessibility",
+    "package publication"
+  ],
+  "retention": "Retain safe original fixtures and exact source-bound measured evidence; recheck origin, scope, bytes, dependency/tool/artifact or target changes. No raw third-party bundles committed."
+}
