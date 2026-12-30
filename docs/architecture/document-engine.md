@@ -9,7 +9,7 @@ for the invariant table, reference edit trace, and atomic rejection examples.
 
 Represent a document as a versioned tree of blocks. A block has stable identity, an ordered position within a parent, a type, and validated properties. Text content holds inline marks independently of its visual layout. Keep structural and content indexes separate so an edit can touch the affected blocks rather than traverse or clone the entire tree.
 
-Use a documented export representation independent of Rust memory layout, which may change as performance improves. Round-trip fixtures should cover nested and reordered blocks, inline marks, non-ASCII text, custom block data, and unsupported versions. Preserve opaque extensions when the contract permits; report incompatible content rather than silently dropping it.
+Use a documented export representation independent of Rust memory layout, which may change as performance improves. Round-trip fixtures should cover nested and reordered blocks, inline marks, non-ASCII text, custom block data, and unsupported versions. Preserve opaque extensions when the contract permits; report incompatible content rather than silently dropping it. The [native canonical round-trip evidence](contracts/codec-round-trip.md) records the scoped CODEC-009 proof separately from browser parity.
 
 ## Edits and history
 
