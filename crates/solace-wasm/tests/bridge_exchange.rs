@@ -127,3 +127,162 @@ fn actual_canonical_export_is_not_a_projection_or_implicit_target() {
     r.teardown().unwrap();
     assert_eq!(r.live_count(), 0);
 }
+
+const NESTED_INPUT: &[u8] =
+    include_bytes!("../../../tests/fixtures/codec/round-trip-v1/known/nested-input.json");
+const BAD_VERSION: &[u8] = include_bytes!(
+    "../../../tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json"
+);
+const OPAQUE: &[u8] = include_bytes!(
+    "../../../tests/fixtures/codec/import-preview-v1/qa-independent/opaque-nested-noncanonical-input.json"
+);
+
+#[test]
+fn actual_preview_never_adopts_and_explicit_accept_uses_exact_retained_bytes() {
+    use solace_codec::import_preview::{Coverage, PreviewOutcome, SourceDigestStatus};
+    let mut r = HandleRegistry::new();
+    let active = r.open_dispatch_known_portable(A).unwrap();
+    assert!(matches!(
+        r.begin_import(None, NESTED_INPUT.len() as u32),
+        Err(ExchangeError::MissingTarget)
+    ));
+    let incomplete = r
+        .begin_import(Some(EncodeTarget::v1()), NESTED_INPUT.len() as u32)
+        .unwrap();
+    assert_eq!(
+        r.preview_import(&incomplete).err(),
+        Some(ExchangeError::Incomplete)
+    );
+    assert_eq!(r.live_count(), 1);
+    let canceled = r
+        .begin_import(Some(EncodeTarget::v1()), NESTED_INPUT.len() as u32)
+        .unwrap();
+    assert_eq!(
+        r.push_import_chunk(&canceled, 1, NESTED_INPUT),
+        Err(ExchangeError::Sequence)
+    );
+    r.push_import_chunk(&canceled, 0, NESTED_INPUT).unwrap();
+    let preview = r.preview_import(&canceled).unwrap();
+    assert_eq!(preview.outcome, PreviewOutcome::ValidatedCompatible);
+    assert_eq!(preview.coverage, Coverage::Complete);
+    assert_eq!(preview.digest_status, SourceDigestStatus::NotComputed);
+    assert!(preview.pending_known);
+    assert_eq!(preview.source_byte_length, NESTED_INPUT.len());
+    assert_eq!(preview.finding_count, 0);
+    assert_eq!(r.live_count(), 1);
+    r.cancel_transfer(&canceled).unwrap();
+    assert!(matches!(
+        r.accept_import(&canceled),
+        Err(ExchangeError::InvalidTransfer)
+    ));
+    assert_eq!(
+        r.document(&active).unwrap().text("P1").unwrap(),
+        "Ae\u{301}🙂Z"
+    );
+    let chosen = r
+        .begin_import(Some(EncodeTarget::v1()), NESTED_INPUT.len() as u32)
+        .unwrap();
+    r.push_import_chunk(&chosen, 0, NESTED_INPUT).unwrap();
+    assert!(r.preview_import(&chosen).unwrap().pending_known);
+    let imported = r.accept_import(&chosen).unwrap();
+    assert_eq!(r.live_count(), 2);
+    assert!(
+        !r.context(&active)
+            .unwrap()
+            .same_lineage(&r.context(&imported).unwrap())
+    );
+    assert_eq!(
+        r.context(&active).unwrap().base_revision.bridge_v1_bytes(),
+        [0; 8]
+    );
+    assert_eq!(
+        r.context(&imported)
+            .unwrap()
+            .base_revision
+            .bridge_v1_bytes(),
+        [0; 8]
+    );
+    assert_eq!(r.document(&imported).unwrap().root_id(0).unwrap(), "G2");
+    assert_eq!(
+        r.document(&imported).unwrap().text("P1").unwrap(),
+        "line\n\"\\end"
+    );
+    let export = r.begin_export(&imported, Some(EncodeTarget::v1())).unwrap();
+    assert_eq!(r.transfer_chunk(&export, 0).unwrap(), NESTED);
+    r.finish_output(&export).unwrap();
+    assert_eq!(
+        r.document(&active).unwrap().text("P1").unwrap(),
+        "Ae\u{301}🙂Z"
+    );
+    assert!(matches!(
+        r.accept_import(&chosen),
+        Err(ExchangeError::InvalidTransfer)
+    ));
+    r.teardown().unwrap();
+}
+
+#[test]
+fn actual_unsupported_and_opaque_native_preview_stay_inert_with_distinct_disposition() {
+    use solace_codec::{
+        decode_error::DecodeError,
+        import_preview::{Coverage, PreviewOutcome},
+    };
+    let mut r = HandleRegistry::new();
+    let active = r.open_dispatch_known_portable(A).unwrap();
+    for (source, expected) in [
+        (BAD_VERSION, PreviewOutcome::RejectedUnsupported),
+        (OPAQUE, PreviewOutcome::InspectionOnlyPreserved),
+    ] {
+        let t = r
+            .begin_import(Some(EncodeTarget::v1()), source.len() as u32)
+            .unwrap();
+        r.push_import_chunk(&t, 0, source).unwrap();
+        let p = r.preview_import(&t).unwrap();
+        assert_eq!(p.outcome, expected);
+        assert!(!p.pending_known);
+        match expected {
+            PreviewOutcome::RejectedUnsupported => {
+                let Some(DecodeError::Rejected(d)) = p.diagnostic else {
+                    panic!("actual codec rejection")
+                };
+                assert_eq!(d.reason(), "unsupported-format-version");
+            }
+            PreviewOutcome::InspectionOnlyPreserved => {
+                assert_eq!(p.coverage, Coverage::Complete);
+                assert_eq!(p.finding_count, 3);
+                assert_eq!(p.diagnostic, None);
+                assert_ne!(p.identity.unwrap().optional_features, 0);
+            }
+            _ => unreachable!(),
+        }
+        assert!(matches!(
+            r.accept_import(&t),
+            Err(ExchangeError::InvalidTransfer)
+        ));
+        assert_eq!(r.live_count(), 1);
+        assert_eq!(
+            r.context(&active).unwrap().base_revision.bridge_v1_bytes(),
+            [0; 8]
+        );
+    }
+    assert!(matches!(
+        r.begin_import(Some(EncodeTarget::v1()), 134_217_729),
+        Err(ExchangeError::BulkLimit)
+    ));
+    let malformed = r
+        .begin_import(Some(EncodeTarget::v1()), NESTED.len() as u32)
+        .unwrap();
+    assert_eq!(
+        r.push_import_chunk(&malformed, 0, &NESTED[..NESTED.len() - 1]),
+        Err(ExchangeError::ChunkExtent)
+    );
+    assert!(matches!(
+        r.preview_import(&malformed),
+        Err(ExchangeError::InvalidTransfer)
+    ));
+    assert_eq!(
+        r.document(&active).unwrap().text("P1").unwrap(),
+        "Ae\u{301}🙂Z"
+    );
+    r.teardown().unwrap();
+}

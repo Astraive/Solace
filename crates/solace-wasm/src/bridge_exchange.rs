@@ -2,7 +2,14 @@
 //! one already committed authority-minted snapshot, not an edit, portable
 //! envelope, host adoption, or ordinary compact patch.
 use crate::dispatch::BULK_BYTES;
-use solace_codec::encode::{EncodeError, SEGMENTATION_PROFILE};
+use solace_codec::{
+    decode_error::DecodeError,
+    encode::{ENCODING, EncodeError, EncodeTarget, FORMAT, FORMAT_VERSION, SEGMENTATION_PROFILE},
+    import_preview::{
+        Coverage, PreviewOutcome, PreviewReportLimit, SourceDigestStatus, ValidatedCurrentIdentity,
+        preview_import,
+    },
+};
 use solace_core::{
     block_schema::CORE_VALIDATION_PROFILE,
     model::{Block, BlockProperties, BlockType},
@@ -24,6 +31,8 @@ pub const CHUNK_BYTES: usize = 1_048_576;
 pub enum TransferKind {
     Snapshot,
     PortableExport,
+    PortableUpload,
+    PendingImport,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -35,11 +44,91 @@ pub enum ExchangeError {
     Sequence,
     Incomplete,
     TransferExhausted,
+    BulkLimit,
+    ChunkExtent,
     MissingTarget,
     StaleCapture,
     OutputUnavailable,
     Snapshot(SnapshotEncodeError),
     Encode(EncodeError),
+}
+
+/// Only finite native assessment metadata, never source names, raw
+/// findings, document text, an editable model, or a permission to import.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PreviewSummary {
+    pub outcome: PreviewOutcome,
+    pub coverage: Coverage,
+    pub diagnostic: Option<DecodeError>,
+    pub report_limit: Option<PreviewReportLimit>,
+    pub identity: Option<ValidatedCurrentIdentity>,
+    pub source_byte_length: usize,
+    pub digest_status: SourceDigestStatus,
+    pub finding_count: usize,
+    pub pending_known: bool,
+}
+
+pub(crate) fn summarize_preview(source: &[u8]) -> PreviewSummary {
+    let actual = preview_import(source);
+    let identity = actual.validated_current_identity();
+    let outcome = actual.outcome();
+    let coverage = actual.coverage();
+    let diagnostic = actual.diagnostic();
+    let report_limit = actual.report_limit();
+    // Native inspection/preservation is a distinct actual disposition,
+    // not a grant for the known-only projected host to edit or discard it.
+    let pending_known = outcome == PreviewOutcome::ValidatedCompatible
+        && coverage == Coverage::Complete
+        && diagnostic.is_none()
+        && report_limit.is_none()
+        && identity.is_some_and(|i| {
+            i.format == FORMAT
+                && i.format_version == FORMAT_VERSION
+                && i.encoding == ENCODING
+                && i.schema_id == "solace.review-core"
+                && i.schema_version == 1
+                && i.validation_profile == CORE_VALIDATION_PROFILE
+                && i.segmentation_profile == SEGMENTATION_PROFILE
+                && i.required_features == 0
+                && i.optional_features == 0
+        });
+    PreviewSummary {
+        outcome,
+        coverage,
+        diagnostic,
+        report_limit,
+        identity,
+        source_byte_length: actual.source_byte_length(),
+        digest_status: actual.source_digest_status(),
+        finding_count: actual.finding_count(),
+        pending_known,
+    }
+}
+
+/// Explicit import destination as a current known portable identity. The
+/// source itself is evaluated only by the real shared preview/decode.
+pub(crate) fn known_import_target(target: Option<EncodeTarget<'_>>) -> Result<(), ExchangeError> {
+    let target = target.ok_or(ExchangeError::MissingTarget)?;
+    if target.format != FORMAT {
+        return Err(ExchangeError::Encode(EncodeError::UnsupportedFormat));
+    }
+    if target.format_version != FORMAT_VERSION {
+        return Err(ExchangeError::Encode(EncodeError::UnsupportedFormatVersion));
+    }
+    if target.encoding != ENCODING {
+        return Err(ExchangeError::Encode(EncodeError::UnsupportedEncoding));
+    }
+    if !target.required_features.is_empty() {
+        return Err(ExchangeError::Encode(
+            EncodeError::UnsupportedRequiredFeature,
+        ));
+    }
+    if !target.optional_features.is_empty() {
+        return Err(ExchangeError::Encode(
+            EncodeError::OpaqueExtensionPreservationRequired,
+        ));
+    }
+    Ok(())
 }
 
 /// Factual metadata only. It does not own an engine or grant adoption.

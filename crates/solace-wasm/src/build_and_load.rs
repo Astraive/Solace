@@ -2,7 +2,7 @@
 //! are authoritative; this is not the full WASM-001 dispatch/snapshot/close
 //! contract, a durable document, or an opaque-extension editing route.
 use crate::{
-    dispatch::{DispatchError, execute_dispatch, projection_budget_for},
+    dispatch::{BULK_BYTES, DispatchError, execute_dispatch, projection_budget_for},
     handles::{DispatchHandleError, HandleError},
 };
 use solace_codec::{
@@ -73,8 +73,11 @@ enum OwnedSession {
     Read(TransactionSession),
     Projected(ProjectedTransactionSession),
 }
-fn known_snapshot(source: &[u8]) -> Result<Arc<SchemaBoundSnapshot>, BootstrapError> {
-    if source.len() > BOOTSTRAP_CHUNK_BYTES {
+fn known_snapshot(
+    source: &[u8],
+    maximum: usize,
+) -> Result<Arc<SchemaBoundSnapshot>, BootstrapError> {
+    if source.len() > maximum {
         return Err(BootstrapError::TransferLimit);
     }
     match decode_snapshot(source) {
@@ -94,11 +97,25 @@ fn known_snapshot(source: &[u8]) -> Result<Arc<SchemaBoundSnapshot>, BootstrapEr
 impl BootstrapDocument {
     pub fn open_known_portable(source: &[u8]) -> Result<Self, BootstrapError> {
         Ok(Self {
-            session: OwnedSession::Read(TransactionSession::new(known_snapshot(source)?)),
+            session: OwnedSession::Read(TransactionSession::new(known_snapshot(
+                source,
+                BOOTSTRAP_CHUNK_BYTES,
+            )?)),
         })
     }
     pub(crate) fn open_projected(source: &[u8]) -> Result<Self, DispatchHandleError> {
-        let snapshot = known_snapshot(source)
+        Self::open_projected_with_limit(source, BOOTSTRAP_CHUNK_BYTES)
+    }
+    /// Used only by the explicit already-completed known import transfer.
+    /// Direct bootstrap/dispatch open retains its original 1 MiB bound.
+    pub(crate) fn open_projected_bulk(source: &[u8]) -> Result<Self, DispatchHandleError> {
+        Self::open_projected_with_limit(source, BULK_BYTES as usize)
+    }
+    fn open_projected_with_limit(
+        source: &[u8],
+        maximum: usize,
+    ) -> Result<Self, DispatchHandleError> {
+        let snapshot = known_snapshot(source, maximum)
             .map_err(|e| DispatchHandleError::Handle(HandleError::Open(e)))?;
         let budget = projection_budget_for(&snapshot).map_err(DispatchHandleError::Dispatch)?;
         let session = ProjectedTransactionSession::new(snapshot, budget)
