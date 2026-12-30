@@ -10,6 +10,8 @@ crate-type = ["cdylib", "rlib"]
 [features]
 # Separate original synthetic verification artifact only.
 parity-verification = ["solace-core/parity-verification"]
+# Isolated matched measurement artifact; absent from every product profile.
+boundary-cost-verification = []
 
 [dependencies]
 solace-core = { path = "../solace-core" }

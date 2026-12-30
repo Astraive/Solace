@@ -24,6 +24,21 @@ thread_local! {
     static ISSUED: Cell<bool> = const { Cell::new(false) };
 }
 
+// The product profile expands the original owner expression without a
+// timer. The isolated feature records only the actual nonnested call.
+#[cfg(feature = "boundary-cost-verification")]
+macro_rules! measured_owner {
+    ($tag:ident, $owner:expr) => {
+        crate::boundary_cost::measure(crate::boundary_cost::Tag::$tag, || $owner)
+    };
+}
+#[cfg(not(feature = "boundary-cost-verification"))]
+macro_rules! measured_owner {
+    ($tag:ident, $owner:expr) => {
+        $owner
+    };
+}
+
 fn handle_error(error: HandleError) -> JsValue {
     JsValue::from_str(&encode_handle(error))
 }
@@ -135,6 +150,34 @@ pub fn solace_exchange_registry() -> Result<WasmHandleRegistry, JsValue> {
     })
 }
 
+// Measurement-only metadata and registry configuration. The ordinary
+// product constructor still refuses this scope; the test artifact uses
+// the same existing exchange-capable registry and generated classes.
+#[cfg(feature = "boundary-cost-verification")]
+#[wasm_bindgen]
+pub fn solace_boundary_cost_build_metadata() -> String {
+    format!(
+        "wasm011-boundary-cost-fixture-v1|1|wasm011-boundary-cost-observation-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,carry-held-context-v1,close-handle-v1,teardown-handles-v1,begin-snapshot-v1,begin-portable-export-v1,read-exchange-chunk-v1,complete-exchange-transfer-v1,adopt-completed-snapshot-v1,begin-portable-import-v1,write-import-chunk-v1,preview-import-v1,accept-known-import-v1,cancel-exchange-transfer-v1,measure-boundary-cost-v1"
+    )
+}
+
+#[cfg(feature = "boundary-cost-verification")]
+#[wasm_bindgen]
+pub fn solace_boundary_cost_registry() -> Result<WasmHandleRegistry, JsValue> {
+    if !configured_identity() || SCOPE != "wasm011-boundary-cost-fixture-v1" {
+        return Err(JsValue::from_str("bootstrap-not-configured"));
+    }
+    if ISSUED.with(|issued| issued.replace(true)) {
+        return Err(JsValue::from_str("handle-registry-fault"));
+    }
+    Ok(WasmHandleRegistry {
+        registry: measured_owner!(RegistryNew, HandleRegistry::new()),
+        dispatch_profile: true,
+        compact_profile: true,
+        exchange_profile: true,
+    })
+}
+
 #[wasm_bindgen]
 pub struct WasmTransferKey {
     key: TransferKey,
@@ -240,8 +283,7 @@ impl WasmHandleRegistry {
 impl WasmHandleRegistry {
     pub fn begin_snapshot(&mut self, key: &WasmHandleKey) -> Result<WasmTransferKey, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .begin_snapshot(&key.key)
+        measured_owner!(BeginSnapshot, self.registry.begin_snapshot(&key.key))
             .map(|key| WasmTransferKey { key })
             .map_err(exchange_error)
     }
@@ -254,38 +296,38 @@ impl WasmHandleRegistry {
         encoding: &str,
     ) -> Result<WasmTransferKey, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .begin_export(
+        measured_owner!(
+            BeginExport,
+            self.registry.begin_export(
                 &key.key,
-                selected_target(present, format, version, encoding),
+                selected_target(present, format, version, encoding)
             )
-            .map(|key| WasmTransferKey { key })
-            .map_err(exchange_error)
+        )
+        .map(|key| WasmTransferKey { key })
+        .map_err(exchange_error)
     }
     pub fn transfer_total(&self, key: &WasmTransferKey) -> Result<u32, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .transfer_info(&key.key)
+        measured_owner!(TransferTotal, self.registry.transfer_info(&key.key))
             .map(|i| i.total)
             .map_err(exchange_error)
     }
     pub fn transfer_context(&mut self, key: &WasmTransferKey) -> Result<Vec<u8>, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .transfer_context_control(&key.key)
-            .map_err(exchange_error)
+        measured_owner!(
+            TransferContext,
+            self.registry.transfer_context_control(&key.key)
+        )
+        .map_err(exchange_error)
     }
     pub fn read_chunk(&mut self, key: &WasmTransferKey, index: u32) -> Result<Vec<u8>, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .transfer_chunk(&key.key, index)
+        measured_owner!(ReadChunk, self.registry.transfer_chunk(&key.key, index))
             .map_err(exchange_error)
     }
     pub fn finish_output(&mut self, key: &WasmTransferKey) -> Result<(), JsValue> {
         self.require_exchange()?;
-        self.registry
-            .finish_output(&key.key)
-            .map_err(exchange_error)
+        measured_owner!(FinishOutput, self.registry.finish_output(&key.key)).map_err(exchange_error)
     }
     pub fn adopt_snapshot(
         &mut self,
@@ -293,9 +335,11 @@ impl WasmHandleRegistry {
         transfer: &WasmTransferKey,
     ) -> Result<Vec<u8>, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .adopt_snapshot(&key.key, &transfer.key)
-            .map_err(exchange_error)
+        measured_owner!(
+            AdoptSnapshot,
+            self.registry.adopt_snapshot(&key.key, &transfer.key)
+        )
+        .map_err(exchange_error)
     }
     pub fn begin_import(
         &mut self,
@@ -306,10 +350,13 @@ impl WasmHandleRegistry {
         total: u32,
     ) -> Result<WasmTransferKey, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .begin_import(selected_target(present, format, version, encoding), total)
-            .map(|key| WasmTransferKey { key })
-            .map_err(exchange_error)
+        measured_owner!(
+            BeginImport,
+            self.registry
+                .begin_import(selected_target(present, format, version, encoding), total)
+        )
+        .map(|key| WasmTransferKey { key })
+        .map_err(exchange_error)
     }
     pub fn push_import_chunk(
         &mut self,
@@ -318,44 +365,42 @@ impl WasmHandleRegistry {
         source: &[u8],
     ) -> Result<(), JsValue> {
         self.require_exchange()?;
-        self.registry
-            .push_import_chunk(&key.key, index, source)
-            .map_err(exchange_error)
+        measured_owner!(
+            PushImportChunk,
+            self.registry.push_import_chunk(&key.key, index, source)
+        )
+        .map_err(exchange_error)
     }
     pub fn preview_import(&mut self, key: &WasmTransferKey) -> Result<WasmPreviewSummary, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .preview_import(&key.key)
+        measured_owner!(PreviewImport, self.registry.preview_import(&key.key))
             .map(|summary| WasmPreviewSummary { summary })
             .map_err(exchange_error)
     }
     pub fn accept_import(&mut self, key: &WasmTransferKey) -> Result<WasmHandleKey, JsValue> {
         self.require_exchange()?;
-        self.registry
-            .accept_import(&key.key)
+        measured_owner!(AcceptImport, self.registry.accept_import(&key.key))
             .map(|key| WasmHandleKey { key })
             .map_err(exchange_error)
     }
     pub fn cancel_transfer(&mut self, key: &WasmTransferKey) -> Result<(), JsValue> {
         self.require_exchange()?;
-        self.registry
-            .cancel_transfer(&key.key)
+        measured_owner!(CancelTransfer, self.registry.cancel_transfer(&key.key))
             .map_err(exchange_error)
     }
     pub fn live_count(&self) -> u32 {
-        self.registry.live_count() as u32
+        measured_owner!(LiveCount, self.registry.live_count()) as u32
     }
     pub fn check_open(&self) -> Result<(), JsValue> {
         if self.dispatch_profile {
-            self.registry.check_dispatch_open().map_err(dispatch_error)
+            measured_owner!(CheckOpen, self.registry.check_dispatch_open()).map_err(dispatch_error)
         } else {
             self.registry.check_open().map_err(handle_error)
         }
     }
     pub fn open(&mut self, source: &[u8]) -> Result<WasmHandleKey, JsValue> {
         let key = if self.dispatch_profile {
-            self.registry
-                .open_dispatch_known_portable(source)
+            measured_owner!(Open, self.registry.open_dispatch_known_portable(source))
                 .map_err(dispatch_error)?
         } else {
             self.registry
@@ -368,8 +413,7 @@ impl WasmHandleRegistry {
         if !self.dispatch_profile {
             return Err(JsValue::from_str("invalid-handle"));
         }
-        self.registry
-            .context_control(&key.key)
+        measured_owner!(ContextControl, self.registry.context_control(&key.key))
             .map_err(dispatch_error)
     }
     pub fn dispatch(
@@ -395,19 +439,22 @@ impl WasmHandleRegistry {
         if !self.compact_profile {
             return Err(JsValue::from_str("invalid-handle"));
         }
-        self.registry
-            .dispatch(&key.key, &lineage.key, source)
-            .and_then(|receipt| receipt.into_compact_bytes())
-            .map_err(dispatch_error)
+        measured_owner!(
+            DispatchCompact,
+            self.registry
+                .dispatch(&key.key, &lineage.key, source)
+                .and_then(|receipt| receipt.into_compact_bytes())
+        )
+        .map_err(dispatch_error)
     }
     pub fn check_handle(&self, key: &WasmHandleKey) -> Result<(), JsValue> {
-        self.registry.check_handle(&key.key).map_err(handle_error)
+        measured_owner!(CheckHandle, self.registry.check_handle(&key.key)).map_err(handle_error)
     }
     pub fn close(&mut self, key: &WasmHandleKey) -> Result<(), JsValue> {
-        self.registry.close(&key.key).map_err(handle_error)
+        measured_owner!(Close, self.registry.close(&key.key)).map_err(handle_error)
     }
     pub fn teardown(&mut self) -> Result<(), JsValue> {
-        self.registry.teardown().map_err(handle_error)
+        measured_owner!(Teardown, self.registry.teardown()).map_err(handle_error)
     }
     pub fn document_id(&self, key: &WasmHandleKey) -> Result<String, JsValue> {
         Ok(self
