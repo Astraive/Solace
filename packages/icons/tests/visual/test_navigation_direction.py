@@ -40,5 +40,29 @@ class DirectionTests(unittest.TestCase):
                 NAV.compare_masks(a,b,width,kind)
 
 
+    def test_fringe_calibration_retains_exact_failure_and_refuses_strong_or_excess_difference(self):
+        # Signal is measured channel distance from actual background.
+        # 200 is the fixture's observed foreground/background distance.
+        valid = bytes([200, 0, 0, 0, 0, 200, 0, 0])
+        weak = bytes([200, 0, 10, 0, 0, 200, 0, 12])
+        review = lambda other, relation="same": NAV.review_support(valid, other, 4, relation, 200)
+        self.assertTrue(review(valid)["accepted"])
+        self.assertTrue(review(weak)["accepted"])
+        self.assertFalse(review(weak)["exactMatch"])
+        self.assertEqual(review(weak)["supportXorPixels"], 2)
+        self.assertEqual(review(weak)["maximumXorSignal"], 12)
+        self.assertFalse(review(weak, "different")["accepted"])
+        self.assertFalse(review(bytes([0, 0, 0, 0, 0, 200, 0, 0]))["accepted"])
+        self.assertFalse(review(bytes([200, 0, 90, 0, 0, 200, 0, 0]))["accepted"])
+        self.assertFalse(review(bytes([200, 10, 10, 0, 0, 200, 0, 10]))["accepted"])
+        self.assertFalse(review(bytes([200, 13, 0, 0, 0, 200, 0, 0]))["accepted"])
+        reflected = bytes([0, 0, 0, 200, 0, 0, 200, 0])
+        self.assertTrue(review(reflected, "mirror")["accepted"])
+        self.assertFalse(review(valid, "mirror")["accepted"])
+        self.assertTrue(review(reflected, "different")["accepted"])
+        with self.assertRaises(ValueError):
+            NAV.review_support(valid, valid, 4, "same", 0)
+
+
 if __name__ == "__main__":
     unittest.main()

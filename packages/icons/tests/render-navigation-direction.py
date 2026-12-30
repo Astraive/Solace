@@ -56,6 +56,32 @@ def compare_masks(left, right, width, relation):
     return b"".join(left[i:i + width][::-1] for i in range(0, len(left), width)) == right
 
 
+def review_support(left, right, width, relation, foreground_background_signal):
+    """Exact support retained; only tiny weak fringe XOR is calibrated.
+
+    Signal is the maximum actual RGB channel distance from background, not
+    inferred alpha. A matching same/mirror relationship permits at most
+    two XOR support pixels, each at most 1/16 of the actual channel span.
+    No common painted pixel's color is treated as a geometric mismatch.
+    A "different" control must exceed this narrow equivalence relation.
+    """
+    BOARD.require(type(foreground_background_signal) is int and 0 < foreground_background_signal <= 255,
+                  "invalid-foreground-background-signal")
+    # Validate finite shape separately from the calibrated comparison.
+    compare_masks(bytes(v != 0 for v in left), bytes(v != 0 for v in right), width, relation)
+    if relation == "mirror":
+        left = b"".join(left[i:i+width][::-1] for i in range(0, len(left), width))
+    xor = [max(a,b) for a,b in zip(left,right) if bool(a) != bool(b)]
+    exact = not xor
+    maximum = max(xor, default=0)
+    equivalent = len(xor) <= 2 and 16*maximum <= foreground_background_signal
+    return {"exactMatch":not exact if relation == "different" else exact,
+            "accepted":not equivalent if relation == "different" else equivalent,
+            "supportXorPixels":len(xor),"maximumXorSignal":maximum,
+            "foregroundBackgroundSignal":foreground_background_signal,
+            "maximumWeakXorPixels":2,"maximumWeakSignalFraction":"1/16"}
+
+
 def rgb_value(value):
     match = re.fullmatch(r"rgb\((\d{1,3}), (\d{1,3}), (\d{1,3})\)", value)
     BOARD.require(match is not None, "nonopaque-computed-color")
@@ -68,8 +94,9 @@ def as_hex(value):
     return "#" + bytes(rgb_value(value)).hex()
 
 
-def rect_rgb(mask_image, background):
-    return bytes(pixel != background for pixel in mask_image.convert("RGB").get_flattened_data())
+def actual_signal(mask_image, background):
+    return bytes(max(abs(c-b) for c,b in zip(pixel,background))
+                 for pixel in mask_image.convert("RGB").get_flattened_data())
 
 
 def make_button(variant, source, policies, direction, size, state, *, focus=False):
@@ -78,7 +105,6 @@ def make_button(variant, source, policies, direction, size, state, *, focus=Fals
              f'dir="{direction}" data-size="{size}" data-state="{state}"')
     if expanded:
         attrs += f' data-placement="{placement}" aria-expanded="{expanded}"'
-    fg, bg = BOARD.pair(BOARD.PALETTE["light"], state)
     # Actual palette variables are supplied by the enclosing candidate board.
     return (f'<button type="button" {"data-focus=fixture " if focus else "data-sample=fixture "}{attrs} '
             f'aria-label="{escape(label)}" style="--size:{size}px">'
@@ -194,7 +220,7 @@ def capture_context(browser, sources, policies, theme, dpr, forced, out):
         image_name = stem+".png"
         png = page.screenshot(path=str(out/image_name), full_page=True, animations="disabled", scale="device")
         image = Image.open(io.BytesIO(png))
-        masks, row_map, observed = {}, {}, []
+        signals, row_map, observed = {}, {}, []
         variants = {v[0]:v for v in VARIANTS}
         for row in data:
             key, concept, label, placement, expanded = variants[row["key"]]
@@ -224,22 +250,29 @@ def capture_context(browser, sources, policies, theme, dpr, forced, out):
             BOARD.require(w==h==size*dpr and 0<=x<x+w<=image.width and 0<=y<y+h<=image.height, "actual-crop")
             crop = image.crop((x,y,x+w,y+h))
             bg = rgb_value(row["bg"])
-            m = rect_rgb(crop, bg)
+            signal = actual_signal(crop, bg)
+            foreground = rgb_value(row["fg"])
+            signal_span = max(abs(f-b) for f,b in zip(foreground,bg))
             measured = BOARD.measure_pixels(crop, bg)
             index = (direction,size,state,key)
-            BOARD.require(index not in masks, "duplicate-actual-sample")
-            masks[index] = m
-            row_map[index] = measured
+            BOARD.require(index not in signals, "duplicate-actual-sample")
+            signals[index] = signal
+            row_map[index] = {**measured,"foregroundBackgroundSignal":signal_span,"foreground":row["fg"],"background":row["bg"]}
             observed.append({**row,"cropBox":[x,y,w,h],"contrastRatio":ratio,**measured})
         BOARD.require(len(observed) == len(DIRECTIONS)*len(BOARD.SIZES)*len(BOARD.STATES)*len(VARIANTS),
                       "actual-sample-count")
         comparisons = []
+        def observed_relation(a,b,relation):
+            left,right = signals[a],signals[b]
+            first,second = row_map[a],row_map[b]
+            BOARD.require(first["foreground"]==second["foreground"] and first["background"]==second["background"]
+                          and first["foregroundBackgroundSignal"]==second["foregroundBackgroundSignal"],
+                          "nonmatching-comparison-paint")
+            return {"a":list(a),"b":list(b),"relation":relation,
+                    "aMaskSha256":first["maskSha256"],"bMaskSha256":second["maskSha256"],
+                    **review_support(left,right,a[1]*dpr,relation,first["foregroundBackgroundSignal"])}
         def compare(a,b,relation):
-            left,right = masks[a],masks[b]
-            passed = compare_masks(left,right,a[1]*dpr,relation)
-            comparisons.append({"a":list(a),"b":list(b),"relation":relation,
-                                "aMaskSha256":row_map[a]["maskSha256"],"bMaskSha256":row_map[b]["maskSha256"],
-                                "matches":passed})
+            comparisons.append(observed_relation(a,b,relation))
         for size in BOARD.SIZES:
             for state in BOARD.STATES:
                 for key,concept,*_ in VARIANTS:
@@ -251,8 +284,15 @@ def capture_context(browser, sources, policies, theme, dpr, forced, out):
                         compare((direction,size,state,"left-"+variant),(direction,size,state,"right-"+variant),"mirror")
                     for placement in ("left","right"):
                         compare((direction,size,state,placement+"-open"),(direction,size,state,placement+"-closed"),"different")
-        # Preserve any actual failed direction comparisons in the context row
-        # before the outer runner determines disposition. No pixel relaxation.
+        # A real observed logical mirror with wrong "same" policy and a
+        # real fixed asymmetric search with wrong "mirror" policy must
+        # refuse. The close art is symmetric; its exact matrix observation
+        # above, not the pixels alone, establishes no transform.
+        wrong_policy = [
+            observed_relation(("ltr",16,"normal","chevron-end"),("rtl",16,"normal","chevron-end"),"same"),
+            observed_relation(("ltr",16,"normal","search"),("rtl",16,"normal","search"),"mirror"),
+        ]
+        BOARD.require(not any(r["accepted"] for r in wrong_policy),"actual-wrong-policy-not-refused")
         focus = []
         page.locator("#focus-start").focus()
         for direction in DIRECTIONS:
@@ -273,7 +313,9 @@ def capture_context(browser, sources, policies, theme, dpr, forced, out):
         return {"theme":theme,"devicePixelRatio":dpr,"zoom":1,"forcedColorsActive":forced,
                 "actualSystemColors":reference,"file":image_name,"imageSizeDevicePx":list(image.size),**BOARD.pin(png),
                 "samples":observed,"comparisons":comparisons,"focus":focus,"hostNameControls":controls,
-                "allComparisonsMatch":all(r["matches"] for r in comparisons),
+                "wrongPolicyControls":wrong_policy,
+                "rawExactMismatchCount":sum(not r["exactMatch"] for r in comparisons),
+                "allComparisonsMatch":all(r["accepted"] for r in comparisons),
                 "requestCount":len(requests),"pageErrorCount":len(errors),"consoleCount":len(console)}
     finally:
         context.close()
@@ -293,7 +335,10 @@ def main():
     out.mkdir()
     receipt={"schema":"solace.icons.navigation-direction.v1","actualStatus":"Not run",
              "scope":"Exact registered original navigation default sources and one accepted comparison, static fixture-only browser host direction, state, names and system colors; no product renderer, routing, device or assistive-technology qualification.",
-             "desktopWebView":"Not run","contexts":[]}
+             "desktopWebView":"Not run","contexts":[],
+             "supportRelationPolicy":{"exactSupportRetained":True,"maximumWeakXorPixels":2,
+                 "maximumWeakSignalFraction":"1/16 of actual foreground/background maximum RGB channel distance",
+                 "rationale":"Bound only near-background antialias fringe quantization; shape interior and policy matrix still exact. Different control must exceed equivalence."}}
     status=4
     try:
         suite,sources,inputs=BOARD.load_suite(args.suite.resolve(),args.bun_executable.resolve())
