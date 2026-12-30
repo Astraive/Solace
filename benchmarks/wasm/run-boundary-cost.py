@@ -5,6 +5,7 @@ No product or general target qualification; no silent replacement/resume.
 """
 import argparse
 from collections import defaultdict
+from datetime import datetime, UTC
 import hashlib
 import json
 import math
@@ -17,6 +18,7 @@ import shutil
 import signal
 import subprocess
 import time
+import tomllib
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -101,7 +103,7 @@ def finite(x):
 def validate_calls(rows,expected,ordinary=False):
     require(isinstance(rows,list) and len(rows)==len(expected) and rows,"stage-inventory")
     prior=0.0; totals={"outerMs":0.0,"ownerMs":0.0,"residualMs":0.0,"unprobedHostMs":0.0,
-                       "resolutionLimitedIntervals":0,"stages":{}}
+                       "resolutionLimitedIntervals":0,"resolutionLimitedOuterCalls":0,"stages":{}}
     for row,(name,tags) in zip(rows,expected,strict=True):
         require(row["stage"]==name,"stage-order")
         start,end=row["startMs"],row["endMs"]
@@ -130,15 +132,18 @@ def validate_calls(rows,expected,ordinary=False):
         totals["ownerMs"]+=owner if owner is not None else 0.0
         totals["residualMs"]+=residual if residual is not None else 0.0
         totals["unprobedHostMs"]+=unprobed
+        totals["resolutionLimitedOuterCalls"]+=outer==0
         z=sum(v==0 for v in durations)
         totals["resolutionLimitedIntervals"]+=z
         s=totals["stages"].setdefault(name,{"calls":0,"outerMs":0.0,"ownerMs":None if owner is None else 0.0,
-                     "residualMs":None if residual is None else 0.0,"resolutionLimitedIntervals":0})
-        s["calls"]+=1;s["outerMs"]+=outer;s["resolutionLimitedIntervals"]+=z
+                     "residualMs":None if residual is None else 0.0,"resolutionLimitedIntervals":0,"resolutionLimitedOuterCalls":0})
+        s["calls"]+=1;s["outerMs"]+=outer;s["resolutionLimitedIntervals"]+=z;s["resolutionLimitedOuterCalls"]+=outer==0
         if owner is not None:s["ownerMs"]+=owner;s["residualMs"]+=residual
     require(totals["outerMs"]>0 and (ordinary or totals["ownerMs"]>0),"unresolved-selected-timing")
     if ordinary:
         totals["ownerMs"]=None;totals["residualMs"]=None
+    if not any(ordinary or tags is None or not tags for _,tags in expected):
+        totals["unprobedHostMs"]=None
     return totals
 
 
@@ -180,6 +185,7 @@ def external_new(path):
 
 
 def run_process(cmd,timeout,stdout_path,stderr_path,env=None):
+    started_utc=datetime.now(UTC).isoformat()
     started=time.monotonic_ns();timed_out=False
     with stdout_path.open("xb") as stdout,stderr_path.open("xb") as stderr:
         p=subprocess.Popen([str(x) for x in cmd],cwd=ROOT,env=env,stdout=stdout,stderr=stderr,start_new_session=True)
@@ -194,29 +200,57 @@ def run_process(cmd,timeout,stdout_path,stderr_path,env=None):
                 except ProcessLookupError:pass
                 p.wait()
     elapsed=time.monotonic_ns()-started
-    return {"exitCode":p.returncode,"timedOut":timed_out,"wallNs":elapsed,"stdout":record(stdout_path),"stderr":record(stderr_path)}
+    return {"exitCode":p.returncode,"timedOut":timed_out,"wallNs":elapsed,"startedUtc":started_utc,"finishedUtc":datetime.now(UTC).isoformat(),"stdout":record(stdout_path),"stderr":record(stderr_path)}
+
+
+def lock_archives(cache):
+    lock=tomllib.loads((ROOT/"Cargo.lock").read_text())
+    rows=[]
+    for x in lock["package"]:
+        if "checksum" not in x:continue
+        matches=list((cache/"registry/cache").glob("*/"+x["name"]+"-"+x["version"]+".crate"))
+        require(len(matches)==1 and matches[0].is_file() and not matches[0].is_symlink(),"native-lock-archive")
+        pin=record(matches[0]);require(pin["sha256"]==x["checksum"],"native-lock-checksum")
+        rows.append({"name":x["name"],"version":x["version"],**pin})
+    return rows
+
+
+def native_executable_from_log(out):
+    rows=[json.loads(line) for line in (out/"compiler.jsonl").read_text().splitlines()]
+    files=[x for x in rows if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="boundary_cost_native" and x.get("executable")]
+    require(len(files)==1 and files[0]["profile"]["opt_level"]=="3","native-compiler-artifact")
+    require(Path(files[0]["manifest_path"]).resolve()==ROOT/"crates/solace-wasm/Cargo.toml","native-manifest-path")
+    executable=Path(files[0]["executable"]).resolve();require(executable.is_relative_to(out/"target"),"native-executable-path")
+    return executable
 
 
 def prepare_native(a):
     out=external_new(a.receipt_dir);identity=source_identity()
     cargo=a.toolchain_dir.resolve()/"cargo";rustc=a.toolchain_dir.resolve()/"rustc"
+    source_cache=a.cargo_cache_dir.resolve();archives=lock_archives(source_cache)
+    cache=out/"cargo-home";cache.mkdir()
+    # Copy only the independently verified registry cache, not ambient
+    # credentials/config. Cargo writes only in this isolated build.
+    shutil.copytree(source_cache/"registry",cache/"registry")
+    require(lock_archives(cache)==archives,"native-cache-copy")
     env=os.environ.copy();env.update({"PATH":str(cargo.parent)+os.pathsep+env.get("PATH",""),
-         "CARGO_HOME":str(a.cargo_cache_dir.resolve()),"CARGO_TARGET_DIR":str(out/"target"),"CARGO_NET_OFFLINE":"true"})
-    require(not any(k in env for k in ("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS","RUSTC","RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER")),"ambient-compiler-overrides")
+         "CARGO_HOME":str(cache),"CARGO_TARGET_DIR":str(out/"target"),"CARGO_NET_OFFLINE":"true"})
+    require(not any(k in env for k in ("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS","RUSTC","RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CC","LD","CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER")),"ambient-compiler-overrides")
+    cc=Path(shutil.which("cc",path=env["PATH"])).resolve();ld=Path(shutil.which("ld",path=env["PATH"])).resolve()
+    tool_paths={"cargo":cargo,"rustc":rustc,"cc":cc,"ld":ld}
+    tools={k:{"pin":record(v),"version":subprocess.check_output([v,"--version"],env=env,text=True).splitlines()[0]} for k,v in tool_paths.items()}
     version=subprocess.check_output([rustc,"-vV"],env=env,text=True)
     require("release: 1.101.0" in version and "host: x86_64-unknown-linux-gnu" in version,"native-toolchain")
     command=[cargo,"build","--locked","--offline","--release","-p","solace-wasm","--features","boundary-cost-verification",
              "--example","boundary_cost_native","--jobs","2","--message-format=json"]
     facts=run_process(command,300,out/"compiler.jsonl",out/"compiler.log",env)
     require(facts["exitCode"]==0 and not facts["timedOut"],"native-compile")
-    rows=[json.loads(line) for line in (out/"compiler.jsonl").read_text().splitlines()]
-    files=[x for x in rows if x.get("reason")=="compiler-artifact" and x.get("target",{}).get("name")=="boundary_cost_native" and x.get("executable")]
-    require(len(files)==1 and files[0]["profile"]["opt_level"]=="3","native-compiler-artifact")
-    executable=Path(files[0]["executable"]).resolve();require(executable.is_relative_to(out/"target"),"native-executable-path")
-    require(source_identity()==identity,"source-changed")
+    executable=native_executable_from_log(out)
+    require(source_identity()==identity and lock_archives(cache)==archives
+            and all(record(v)==tools[k]["pin"] for k,v in tool_paths.items()),"source-or-tool-changed")
     receipt={"schema":"solace.wasm011-native-build.v1","status":"Pass","runtimeStatus":"Not run","identity":identity,"rustc":version,
              "cargoVersion":subprocess.check_output([cargo,"--version"],env=env,text=True).strip(),
-             "executable":str(executable.relative_to(out)),"executablePin":record(executable),
+             "tools":tools,"lockedArchives":archives,"executable":str(executable.relative_to(out)),"executablePin":record(executable),
              "compilerJSON":record(out/"compiler.jsonl"),"compilerLog":record(out/"compiler.log"),"actualBuildProcess":facts}
     seal(out/"native-build-receipt.json",receipt)
     return 0
@@ -227,7 +261,8 @@ def verified_native(out,identity):
     exe=(out/r["executable"]).resolve()
     require(r["status"]=="Pass" and r["runtimeStatus"]=="Not run" and r["identity"]==identity
             and exe.is_relative_to(out/"target") and record(exe)==r["executablePin"],"native-build-identity")
-    require(record(out/"compiler.jsonl")==r["compilerJSON"] and record(out/"compiler.log")==r["compilerLog"],"native-build-log")
+    require(record(out/"compiler.jsonl")==r["compilerJSON"] and record(out/"compiler.log")==r["compilerLog"]
+            and native_executable_from_log(out)==exe and lock_archives(out/"cargo-home")==r["lockedArchives"],"native-build-log")
     return exe,{"receipt":record(out/"native-build-receipt.json"),"executable":r["executablePin"]}
 
 
@@ -361,13 +396,16 @@ def summary(rows,pairs):
                 entry["metrics"]={}
                 for target in ("native","browser"):
                     metrics=[p[target]["metrics"] for p in pairs]
-                    def stats(v):return {"p50":nearest_rank(v,.5),"p95":nearest_rank(v,.95)}
-                    s={k:stats([m[k] for m in metrics]) for k in ("outerMs","ownerMs","residualMs","unprobedHostMs")}
+                    def stats(v):return {"count":len(v),"min":min(v),"p50":nearest_rank(v,.5),"p95":nearest_rank(v,.95),"max":max(v)}
+                    s={k:stats([m[k] for m in metrics]) for k in ("outerMs","ownerMs","residualMs","unprobedHostMs") if metrics[0][k] is not None}
                     s["resolutionLimitedIntervals"]=sum(m["resolutionLimitedIntervals"] for m in metrics)
+                    s["resolutionLimitedOuterCalls"]=sum(m["resolutionLimitedOuterCalls"] for m in metrics)
                     s["stages"]={}
                     for stage in metrics[0]["stages"]:
                         stage_values=[m["stages"][stage] for m in metrics]
                         s["stages"][stage]={k:stats([v[k] for v in stage_values]) for k in ("outerMs","ownerMs","residualMs") if stage_values[0][k] is not None}
+                        s["stages"][stage]["resolutionLimitedIntervals"]=sum(v["resolutionLimitedIntervals"] for v in stage_values)
+                        s["stages"][stage]["resolutionLimitedOuterCalls"]=sum(v["resolutionLimitedOuterCalls"] for v in stage_values)
                     entry["metrics"][target]=s
             cells.append(entry)
     return cells
@@ -385,7 +423,8 @@ def execute(a):
         require(a.equivalence_dir is not None,"equivalence-required")
         equivalence=parse((a.equivalence_dir/"result.json").read_bytes())
         require(equivalence["status"]=="Pass" and equivalence["mode"]=="equivalence" and equivalence["identity"]==identity
-                and equivalence["artifacts"]==builds and equivalence["raw"]==record(a.equivalence_dir/"attempts.jsonl"),"equivalence-gate")
+                and equivalence["artifacts"]==builds and equivalence["host"]==host
+                and equivalence["raw"]==record(a.equivalence_dir/"attempts.jsonl"),"equivalence-gate")
         shared=[parse(x) for x in (a.equivalence_dir/"attempts.jsonl").read_bytes().splitlines()]
         require(len(shared)==36 and all(r["status"]=="Pass" for r in shared)
                 and {(r["size"],r["scenario"],r["target"]) for r in shared}=={(n,s,t) for n in SIZES for s in SCENARIOS for t in ("native","browser","ordinary")},"equivalence-inventory")
@@ -394,13 +433,13 @@ def execute(a):
     seal(where/"identity.json",{"mode":a.mode,"identity":identity,"artifacts":builds,"host":host,"watchdogSeconds":ATTEMPT_TIMEOUT,"wholeRunSeconds":RUN_TIMEOUT})
     deadline=time.monotonic_ns()+RUN_TIMEOUT*1_000_000_000;rows=[]
     if a.mode=="equivalence":
-        specs=[(f"equiv-rich-{n}-{s}-{t}",t,s,n,None) for n in SIZES for s in SCENARIOS for t in ("native","ordinary","browser")]
+        specs=[(f"equiv-rich-{n}-{s}-{t}",t,s,n,None,None,None) for n in SIZES for s in SCENARIOS for t in ("native","ordinary","browser")]
     else:
-        specs=[(attempt,target,p["scenario"],p["size"],p["pairId"]) for p in plan["pairs"] for target,attempt in zip(p["order"],p["attemptIds"],strict=True)]
+        specs=[(attempt,target,p["scenario"],p["size"],p["pairId"],p["sequence"],i) for p in plan["pairs"] for i,(target,attempt) in enumerate(zip(p["order"],p["attemptIds"],strict=True),1)]
     with (where/"attempts.jsonl").open("x") as stream:
-        for attempt,target,scenario,size,pair_id in specs:
+        for attempt,target,scenario,size,pair_id,sequence,arm_order in specs:
             row=run_attempt(a,where,attempt,target,scenario,size,pins,identity,builds,exe,deadline)
-            row["pairId"]=pair_id
+            row["pairId"]=pair_id;row["pairSequence"]=sequence;row["armOrder"]=arm_order
             append_row(stream,row);rows.append(row)
             if row["status"]=="Pass":
                 # Only generated synthetic data already checked against
@@ -409,7 +448,7 @@ def execute(a):
                 shutil.rmtree(where/"work"/attempt)
             print(f"{len(rows)}/{len(specs)} {attempt} {row['status']}",flush=True)
     try:
-        unchanged=source_identity()==identity and verify_fixture_dir(a.fixture_dir)==pins
+        unchanged=source_identity()==identity and verify_fixture_dir(a.fixture_dir)==pins and host_identity()==host
         unchanged=unchanged and verified_native(a.native_build_dir,identity)[1]==builds["native"]
         unchanged=unchanged and verified_browser(a.measurement_build_dir,identity,MEASUREMENT)==builds["browser"]
         unchanged=unchanged and verified_browser(a.ordinary_build_dir,identity,ORDINARY)==builds["ordinary"]
@@ -418,7 +457,7 @@ def execute(a):
         unchanged=False
     ok=unchanged and len(rows)==len(specs) and all(r["status"]=="Pass" for r in rows)
     result={"schema":"solace.wasm011-matched-boundary-run.v1","mode":a.mode,"status":"Pass" if ok else "Incomplete" if unchanged else "Inconclusive",
-            "identity":identity,"artifacts":builds,"identityUnchanged":unchanged,"raw":record(where/"attempts.jsonl"),
+            "identity":identity,"artifacts":builds,"host":host,"identityUnchanged":unchanged,"raw":record(where/"attempts.jsonl"),
             "plannedAttempts":len(specs),"passed":sum(r["status"]=="Pass" for r in rows),
             "scope":"Exact original rich known-only measured owner calls; same-domain outer and inner residual, not pure JS/core or SLO."}
     if a.mode=="formal":
