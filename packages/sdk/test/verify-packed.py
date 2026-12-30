@@ -360,7 +360,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     private_lines = private_diagnostic.splitlines()
     for code, name in (("TS2305", "runSessionOperation"), ("TS2305", "runCheckedSessionOperation"),
                        ("TS2305", "captureProjectedBaseline"), ("TS2305", "registerSessionProjection"),
-                       ("TS2724", "readCompactDelivery"), ("TS2305", "registeredSessions")):
+                       ("TS2724", "readCompactDelivery"), ("TS2724", "registeredSessions")):
         require(sum(f"error {code}:" in line and f"'{name}'" in line for line in private_lines) == 1,
                 "private-operation-type-negative-diagnostic")
 
@@ -407,7 +407,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
         "consumers": observed,
         "typeNegative": "TS2322 wrong-contract and sdk-extension-v2 refuse exact public version contracts",
-        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports plus registeredSessions), TS2724 (readCompactDelivery); all six absent",
+        "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery and registeredSessions); all six absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
         "browserRuntime": "Not run", "registryPublication": "Not run",
