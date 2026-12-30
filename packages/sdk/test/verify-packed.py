@@ -116,8 +116,14 @@ def main() -> None:
     run("consumer-install", bun, ["install", "--ignore-scripts", "--prefer-offline"], consumer, child_env=consumer_env)
     installed = consumer / "node_modules/solace-sdk"
     require(installed.is_dir() and not installed.is_symlink(), "consumer-not-local-installed-package")
-    require(sorted(p.relative_to(installed).as_posix() for p in installed.rglob("*") if p.is_file())
-            == sorted(EXPECTED_ENTRIES.values()), "installed-file-inventory")
+    # Bun 1.5's installer adds a private .bun-tag bookkeeping file, not a
+    # tar member or SDK output. Keep its identity separate from package bytes.
+    tag = installed / ".bun-tag"
+    require(tag.is_file() and not tag.is_symlink(), "installer-tag")
+    require(not any(p.is_symlink() or not (p.is_file() or p.is_dir()) for p in installed.rglob("*"))
+            and sorted(p.relative_to(installed).as_posix() for p in installed.rglob("*") if p.is_file())
+            == sorted([*EXPECTED_ENTRIES.values(), ".bun-tag"]), "installed-file-inventory")
+    installer_metadata = {"name": ".bun-tag", "sizeBytes": tag.stat().st_size, "sha256": helper.hfile(tag)}
     for entry in artifacts:
         file = installed / entry["path"]
         require(file.is_file() and not file.is_symlink()
@@ -193,7 +199,8 @@ const contract: SdkSessionContract = SDK_SESSION_CONTRACT;
                   "node": {"version": node_version, "sha256": helper.hfile(node)}},
         "cache": cache_identity, "steps": steps,
         "archive": {"name": archive.name, "sizeBytes": archive.stat().st_size, "sha256": helper.hfile(archive)},
-        "artifacts": artifacts, "installedArtifactsMatch": True, "consumers": observed,
+        "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
+        "consumers": observed,
         "typeNegative": "TS2322 wrong-contract is not assignable to sdk-session-v1",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
         "procedure": {name: helper.hfile(ROOT / name) for name in procedure},
