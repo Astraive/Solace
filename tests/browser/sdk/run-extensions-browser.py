@@ -56,7 +56,8 @@ def source_value(path,cap=262144):
     return read_bounded(p,cap)
 
 def admitted():
-    raw=source_value(FIXTURE_REL,32768);require(pin(raw)["sha256"]==FIXTURE_SHA,"fixture-admission-digest")
+    raw=source_value(FIXTURE_REL,32768);fixture_pin=pin(raw)
+    require(fixture_pin["sha256"]==FIXTURE_SHA,"fixture-admission-digest")
     fixture=json.loads(raw)
     require(fixture["schema"]=="solace.sdk009-fixture-admission.v1" and fixture["fixtureId"]=="sdk009-explicit-known-extension-command@1" and
             fixture["acceptedSource"]==ACCEPTED and all(fixture["productSource"][k]==v for k,v in PRODUCT.items()) and
@@ -87,7 +88,7 @@ def admitted():
     values["descriptors"]=raw
     source["acceptedSdkSource"]=ACCEPTED
     source["extensionProcedurePins"]={p:pin(source_value(p)) for p in PROCEDURES}
-    return fixture,values,source,pin(raw)
+    return fixture,values,source,fixture_pin
 
 def exact_artifact(args,source):
     approved,served,identity=P.exact_artifact(args,source)
