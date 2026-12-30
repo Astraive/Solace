@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.web.json",
+  "compilerOptions": { "types": ["bun"] },
+  "include": ["../../src/StatusMessage.tsx", "../../src/NotificationRegion.tsx", "../../src/notification-state.ts", "../notification-state.test.ts", "../status.test.tsx", "./*.tsx"]
+}

@@ -1,0 +1,452 @@
+{
+  "acceptedMainSource": {
+    "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+    "revision": "88775e70f9efc6a81a045e1b359f6d3ad3ed9f8d",
+    "tree": "2f4f33440bfeabbff2c8bdac7346efc90d076076"
+  },
+  "actualBrowser": {
+    "actualIntendedTextAdditions": {
+      "polite": 5,
+      "urgent": 2
+    },
+    "browserVersion": "156.0.8078.159",
+    "clientClosure": {
+      "moduleCount": 13,
+      "outputImports": 0,
+      "sourceInputs": [
+        "src/NotificationRegion.tsx",
+        "src/StatusMessage.tsx",
+        "src/ThemeProvider.tsx",
+        "src/notification-state.ts",
+        "src/status.tsx",
+        "tests/status/client.tsx"
+      ],
+      "vendorUiSdkImported": false
+    },
+    "consoleCount": 0,
+    "focusEvidence": {
+      "dark-keyboard-focus": {
+        "action": "deliberate Tab navigation; no dismissal",
+        "normal": {
+          "adjacent": "rgb(29, 29, 29)",
+          "adjacentContrast": 15.46240087054905,
+          "focused": true,
+          "forcedColorAdjust": "auto",
+          "id": "save",
+          "name": "Dismiss Success: Changes saved",
+          "offset": "2px",
+          "outline": "solid",
+          "outlineColor": "rgb(245, 245, 245)",
+          "systemHighlight": "rgba(0, 65, 198, 0.8)",
+          "urgency": "polite",
+          "visible": true,
+          "width": "2px"
+        },
+        "urgent": {
+          "adjacent": "rgb(245, 245, 245)",
+          "adjacentContrast": 17.320238625461315,
+          "focused": true,
+          "forcedColorAdjust": "auto",
+          "id": "import",
+          "name": "Dismiss Error: Import failed",
+          "offset": "2px",
+          "outline": "solid",
+          "outlineColor": "rgb(17, 17, 17)",
+          "systemHighlight": "rgba(0, 65, 198, 0.8)",
+          "urgency": "urgent",
+          "visible": true,
+          "width": "2px"
+        }
+      },
+      "keyboard-dismiss-import": {
+        "action": "Enter on focused import dismissal",
+        "normal": {
+          "adjacent": "rgb(245, 245, 245)",
+          "adjacentContrast": 16.444075025960643,
+          "focused": true,
+          "forcedColorAdjust": "auto",
+          "id": "save",
+          "name": "Dismiss Success: Changes saved",
+          "offset": "2px",
+          "outline": "solid",
+          "outlineColor": "rgb(23, 23, 23)",
+          "systemHighlight": "rgba(0, 65, 198, 0.8)",
+          "urgency": "polite",
+          "visible": true,
+          "width": "2px"
+        },
+        "urgent": {
+          "adjacent": "rgb(23, 23, 23)",
+          "adjacentContrast": 17.9278402530276,
+          "focused": true,
+          "forcedColorAdjust": "auto",
+          "id": "import",
+          "name": "Dismiss Error: Import failed",
+          "offset": "2px",
+          "outline": "solid",
+          "outlineColor": "rgb(255, 255, 255)",
+          "systemHighlight": "rgba(0, 65, 198, 0.8)",
+          "urgency": "urgent",
+          "visible": true,
+          "width": "2px"
+        }
+      }
+    },
+    "forcedColorsSeparateObservation": true,
+    "forcedSystemHighlight": {
+      "normal": {
+        "adjacent": "rgb(255, 255, 255)",
+        "focused": true,
+        "forcedColorAdjust": "auto",
+        "id": "sync",
+        "name": "Dismiss Pending: Sync pending",
+        "offset": "2px",
+        "outline": "solid",
+        "outlineColor": "rgba(5, 0, 73, 0.8)",
+        "systemHighlight": "rgba(5, 0, 73, 0.8)",
+        "urgency": "polite",
+        "visible": true,
+        "width": "2px"
+      },
+      "urgent": {
+        "adjacent": "rgb(255, 255, 255)",
+        "focused": true,
+        "forcedColorAdjust": "auto",
+        "id": "import",
+        "name": "Dismiss Error: Import failed",
+        "offset": "2px",
+        "outline": "solid",
+        "outlineColor": "rgba(5, 0, 73, 0.8)",
+        "systemHighlight": "rgba(5, 0, 73, 0.8)",
+        "urgency": "urgent",
+        "visible": true,
+        "width": "2px"
+      }
+    },
+    "pageErrorCount": 0,
+    "requestPaths": [
+      "/",
+      "/theme.css",
+      "/status.css",
+      "/client.js"
+    ],
+    "sandbox": true,
+    "stages": 16,
+    "status": "Pass"
+  },
+  "actualLogPins": {
+    "final-bootstrap.log": {
+      "bytes": 1441,
+      "observation": "Pass 17/17 125 expectations",
+      "sha256": "eb50a2453f05a90ae3cd882496123ee1f48bfa6c9caf767736d6ffb22ffc686e"
+    },
+    "final-fixture-strict.log": {
+      "bytes": 43,
+      "observation": "Pass strict 270 files",
+      "sha256": "0f68002c8d410f636a7036646bc6daed67b80f77fda70c345868db0877024809"
+    },
+    "final-frozen-install.log": {
+      "bytes": 80,
+      "observation": "Pass exact root lock no changes",
+      "sha256": "4ec4d503d50335c06a89690cd25e63cf98293b8e337d1a42f8c54becccae6aa5"
+    },
+    "final-root-check.log": {
+      "bytes": 283,
+      "observation": "Pass exact accepted workspace SDK checker/root lock",
+      "sha256": "b2c48e2319d93efa81db95d6310c588ce57a5480480478b0478d24b651a0b585"
+    },
+    "final-ui-tests.log": {
+      "bytes": 4023,
+      "observation": "Pass standard UI 31/31 299 expectations",
+      "sha256": "f85d8de6d033b3571da240123053e466cf73e9b5c0a742f0c8388c18d49178b2"
+    },
+    "focus-style-red.log": {
+      "bytes": 3730,
+      "observation": "Actual outside-focus assertion RED; raw private absolute path omitted",
+      "sha256": "51f04d8d52691fe69233130f04cc69493c8347e78017d6ce8433cbdfeb3d2ce7"
+    },
+    "frozen-pre-registration.log": {
+      "bytes": 84,
+      "observation": "Pass frozen initially 12 installed",
+      "sha256": "73bdad7525c49175acc856106e05319e29e2c387c922066497613b567574f0ef"
+    },
+    "hooks.log": {
+      "bytes": 118,
+      "observation": "Pass 19 actual hooks",
+      "sha256": "bea14e338b58ce9a2c22cb10594a3973c88af465ac549de6ab4e93c0fffcb83d"
+    },
+    "missing-browser.log": {
+      "bytes": 43,
+      "observation": "Actual Not run exit4",
+      "sha256": "d73c26a107c7ad71165217bbaca597cad884bac14cf72618fe8c6c4c685c820e"
+    },
+    "optimized.log": {
+      "bytes": 58,
+      "observation": "Actual Not run exit4",
+      "sha256": "8d85ceba8865a9fdb7b61849e98b4322bf4b8a450ba5ab764443c37c74364199"
+    },
+    "public-entry-red.log": {
+      "bytes": 362,
+      "observation": "Actual missing public entry RED; raw private absolute path omitted",
+      "sha256": "06cca466d27622e3c93bd9daccd459331468f392163f284347712ed864d146fb"
+    },
+    "public-focus-green.log": {
+      "bytes": 589,
+      "observation": "Pass focused 4/4 33 expectations",
+      "sha256": "46ac799156d8f954cf89040c27867c22f0c18360c97f07e23270a44c4f5f7095"
+    },
+    "public-status-type.log": {
+      "bytes": 43,
+      "observation": "Pass strict 270 files",
+      "sha256": "1ea7d569d5fdb26f58b39f51529f4172974aebc355cdace517af04deeb786fe7"
+    }
+  },
+  "historicalProvisional": {
+    "measuredRevision": "8eb7ef8d9af85be307a40eb60aa90e1d37ec0d8b",
+    "measuredTree": "6289407afc59dd73094cbb34baf95f7beba07619",
+    "pins": {
+      "browser-receipt.json": {
+        "bytes": 47964,
+        "sha256": "5f01881d34726d4ba7a5eeaacda151238675b974bd43c3d8eace1b46e31ee3d6"
+      },
+      "provisional-source-README.txt": {
+        "bytes": 6896,
+        "sha256": "41610276afc473f276305e83ed7302719a5b4c1bbcc49aff7504f275c102a2fc"
+      },
+      "provisional-source-expected-v1.json": {
+        "bytes": 4054,
+        "sha256": "e3563976cd38b35315c6ebacf8467eef82055087a53f74c37c8d8e2a691ff129"
+      },
+      "provisional-source-provenance.json": {
+        "bytes": 6463,
+        "sha256": "29181185a3320057ca4444161f30eb3cbc27e96241d331fa1536be80faea13b0"
+      },
+      "qualification-v1.json": {
+        "bytes": 9561,
+        "sha256": "fb93f6046861ceafe985a72502ef05cdade2b35413122adf4b4818881f1ac207"
+      }
+    },
+    "status": "Pass provisional scoped source only, no public entry claim"
+  },
+  "issue": 225,
+  "measuredSource": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1116,
+        "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+      },
+      "packages/ui/src/NotificationRegion.tsx": {
+        "bytes": 3016,
+        "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+      },
+      "packages/ui/src/StatusMessage.tsx": {
+        "bytes": 1573,
+        "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/notification-state.ts": {
+        "bytes": 4574,
+        "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+      },
+      "packages/ui/src/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "packages/ui/src/status.tsx": {
+        "bytes": 470,
+        "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/notification-state.test.ts": {
+        "bytes": 8983,
+        "sha256": "5d21b63daaf82ed6e479d1f98487053325d9ed2baa79f84b668bcda290a26991"
+      },
+      "packages/ui/tests/status.test.tsx": {
+        "bytes": 4310,
+        "sha256": "9ec579524ad61c034cee6ceb574aadce420afe40f35621a28235c8ae1b6818e8"
+      },
+      "packages/ui/tests/status/client.tsx": {
+        "bytes": 3186,
+        "sha256": "382fa354c1a15bdbb3a45de8cef6186b0577ae59162eb5fc7ca75ab9ecb19487"
+      },
+      "packages/ui/tests/status/evidence/provisional-source-README.md": {
+        "bytes": 6896,
+        "sha256": "41610276afc473f276305e83ed7302719a5b4c1bbcc49aff7504f275c102a2fc"
+      },
+      "packages/ui/tests/status/evidence/provisional-source-expected-v1.json": {
+        "bytes": 4054,
+        "sha256": "e3563976cd38b35315c6ebacf8467eef82055087a53f74c37c8d8e2a691ff129"
+      },
+      "packages/ui/tests/status/evidence/provisional-source-provenance.json": {
+        "bytes": 6463,
+        "sha256": "29181185a3320057ca4444161f30eb3cbc27e96241d331fa1536be80faea13b0"
+      },
+      "packages/ui/tests/status/expected-v1.json": {
+        "bytes": 7892,
+        "sha256": "059f02f0d6c5249955f583ec6f9b39e4012652cabfce8d18ce675f293eff1c63"
+      },
+      "packages/ui/tests/status/provenance.json": {
+        "bytes": 8418,
+        "sha256": "7b66aa23e773dbc353fed35b1cb8fa569e61257a537d4ba89579550ae5709670"
+      },
+      "packages/ui/tests/status/run-status-browser.py": {
+        "bytes": 32342,
+        "sha256": "07224861d3def354a4cededa1ff7eb940d0384ad84d050ad88cf1c89b8a9e2ac"
+      },
+      "packages/ui/tests/status/tsconfig.json": {
+        "bytes": 269,
+        "sha256": "5ff5bfe0f12722c63602f98ecc8eb32d903de4354f1b738164fda883ab5b6181"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 515,
+        "sha256": "c199d43153d265e53d7f1da51795bfa84c16bcb14115774b4b40f9a28914b475"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 297,
+        "sha256": "e8bc8cac29080626d4ac7cbeb2f3e7e58a987e52294c3a4335d2809b1df99c11"
+      }
+    },
+    "revision": "5e15a9540467d87e6c7437541bb5c920b5c42870",
+    "tree": "dbbdf794b9f02ce27fd319c724dee137c9cca4bb"
+  },
+  "nativeFallback": {
+    "decision": "native passive live regions; no UI SDK import or second queue",
+    "packages": {
+      "@ui-sdk/core": {
+        "manifest": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "version": "0.1.0-beta.26"
+      },
+      "@ui-sdk/react": {
+        "manifest": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        },
+        "version": "0.1.0-beta.26"
+      },
+      "react": {
+        "manifest": {
+          "bytes": 1242,
+          "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+        },
+        "version": "19.3.1"
+      },
+      "react-dom": {
+        "manifest": {
+          "bytes": 3054,
+          "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+        },
+        "version": "19.3.1"
+      }
+    },
+    "reviewedToast": {
+      "dist/toast.d.ts": {
+        "bytes": 548,
+        "sha256": "e2b77d8a73053be034a7a0931735053f594a0bb468508738347bfc9adec177df"
+      },
+      "docs/components/toast.md": {
+        "bytes": 48230,
+        "sha256": "50dc42b565ae8ab233a41b9f224d97109f66773f8f236bd0cd6854029a625d19"
+      }
+    }
+  },
+  "notQualified": [
+    "physical screen reader speech",
+    "desktop/native device",
+    "vendor Toast/agent actions",
+    "production editor",
+    "registry distribution",
+    "generic accessibility certification"
+  ],
+  "postMeasurementMetadataOnly": {
+    "archivalTextRename": {
+      "exactSameBytes": {
+        "bytes": 6896,
+        "sha256": "41610276afc473f276305e83ed7302719a5b4c1bbcc49aff7504f275c102a2fc"
+      },
+      "finalPath": "packages/ui/tests/status/evidence/provisional-source-README.txt",
+      "measuredPath": "packages/ui/tests/status/evidence/provisional-source-README.md"
+    },
+    "finalProvenance": {
+      "bytes": 8419,
+      "sha256": "df0abc5a3ffbbe50fd10471ff5e1169a886bb774c49b0f3f0946abafc7a43c67"
+    },
+    "scope": "Path-only relocation of archived original README text to avoid presenting historical relative links as live Markdown; no content or production or runner algorithm reattribution."
+  },
+  "producedClientArtifact": {
+    "bytes": 217953,
+    "sha256": "3f5d5dbab09afdfc0e07ebf3492103a6111866db9971a97266c2c0ee2e2509c0"
+  },
+  "rawBrowserReceipt": {
+    "archive": "browser-receipt.json.gz",
+    "bytes": 66841,
+    "encoding": "Python gzip.compress level9 mtime0; exact original bytes independently compared",
+    "reconstruction": "gzip.decompress(archive_bytes)",
+    "sha256": "f5f8ca73a2a649c7cd5e0821a6fb199e750fd6a4904f7d42efdd7e62fb54041a"
+  },
+  "retainedActualFiles": {
+    "browser-receipt.json.gz": {
+      "bytes": 5787,
+      "sha256": "3362104d3d12fb36d331e5c2fbaf6c43aed3e48379aaa5ed2311669fb05fe28b"
+    },
+    "client-metafile.json": {
+      "bytes": 7675,
+      "sha256": "d27bdc37a55feb0c2dbd849c69e790977c05d0c92d5a2ace1b459776a5da0932"
+    },
+    "dark-keyboard-focus.png": {
+      "bytes": 37514,
+      "sha256": "3a59ac168a9cd9ec5bf0aac7ccdb2f4967126790a79887ba63569fdbbaaecdca"
+    },
+    "declared-graph.json": {
+      "bytes": 2686,
+      "sha256": "948cda07856030bf4d2d16e7fa38ba0cb4699a2b29d34b2e85903a7f0bbf96ec"
+    },
+    "forced-focus.png": {
+      "bytes": 35896,
+      "sha256": "b0717110392b75b1c1f220d7097d9813a9a00092101bf18bf88e5f63576030fc"
+    },
+    "missing-browser-receipt.json": {
+      "bytes": 3874,
+      "sha256": "eba715efb5bcacbcd9c2e8c801e68af03063b5db82a8ac513efd8a9113ad2c24"
+    },
+    "optimized-python-receipt.json": {
+      "bytes": 416,
+      "sha256": "4219a9ef921f856f2f3a7db1b6e17a7af5aad309ae616fb1c0f57ebe7051a265"
+    },
+    "urgent-import-error.png": {
+      "bytes": 29710,
+      "sha256": "b88f915bf12336bf20b01b3764d1fb319115ed996fd58a6c3dbf3e29041595d0"
+    }
+  },
+  "schema": "solace.ui012-status-joined-qualification.v1",
+  "scope": "Original joined public UI status entry only; actual pinned Chromium local target and explicit source/binding identity.",
+  "status": "Pass scoped actual joined public web entry"
+}

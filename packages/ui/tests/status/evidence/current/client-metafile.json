@@ -1,0 +1,237 @@
+{
+  "inputs": {
+    "tests/status/client.tsx": {
+      "bytes": 3186,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        },
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "src/ThemeProvider.tsx",
+          "kind": "import-statement",
+          "original": "solace-ui/theme"
+        },
+        {
+          "path": "src/status.tsx",
+          "kind": "import-statement",
+          "original": "solace-ui/status"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js": {
+      "bytes": 18040,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js": {
+      "bytes": 7326,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js": {
+      "bytes": 1359,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js": {
+      "bytes": 10181,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js": {
+      "bytes": 625168,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js",
+          "kind": "import-statement",
+          "original": "scheduler"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js": {
+      "bytes": 1373,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom-client.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "bytes": 976,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/ThemeProvider.tsx": {
+      "bytes": 1766,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/StatusMessage.tsx": {
+      "bytes": 1573,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/NotificationRegion.tsx": {
+      "bytes": 3016,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/StatusMessage.tsx",
+          "kind": "import-statement",
+          "original": "./StatusMessage"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "src/notification-state.ts": {
+      "bytes": 4574,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/status.tsx": {
+      "bytes": 470,
+      "imports": [
+        {
+          "path": "src/StatusMessage.tsx",
+          "kind": "import-statement",
+          "original": "./StatusMessage.js"
+        },
+        {
+          "path": "src/NotificationRegion.tsx",
+          "kind": "import-statement",
+          "original": "./NotificationRegion.js"
+        },
+        {
+          "path": "src/notification-state.ts",
+          "kind": "import-statement",
+          "original": "./notification-state.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./client.js": {
+      "bytes": 217953,
+      "inputs": {
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 1093
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 613
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js": {
+          "bytesInOutput": 207
+        },
+        "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 4336
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205004
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js": {
+          "bytesInOutput": 207
+        },
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 319
+        },
+        "src/ThemeProvider.tsx": {
+          "bytesInOutput": 544
+        },
+        "src/StatusMessage.tsx": {
+          "bytesInOutput": 688
+        },
+        "src/NotificationRegion.tsx": {
+          "bytesInOutput": 1478
+        },
+        "src/notification-state.ts": {
+          "bytesInOutput": 1569
+        },
+        "src/status.tsx": {
+          "bytesInOutput": 0
+        },
+        "tests/status/client.tsx": {
+          "bytesInOutput": 1774
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "tests/status/client.tsx"
+    }
+  }
+}
