@@ -174,6 +174,18 @@ window.runExchangeCase=async({mode,approved,inputs,exchangePins,dense})=>{
     eq(b.checkPatchContinuity(recovered,third),{kind:"contiguous-to-stage"},"post-resnapshot-contiguous");
     const actualText=ok(b.readText(h,"p000500"),"actual-third-text");
     eq(actualText,"Entry 000500 seed 20261228!?#","actual-third-value");
+    // Independently stage the genuine emitted local patch against the
+    // complete captured source model before acknowledging its carry.
+    const local=ok(b.readPatch(third),"third-actual-patch");
+    check(local.kind==="changed"&&local.records.length===1,"third-one-record");
+    const edit=local.records[0];
+    eq([edit.kind,edit.id,edit.startByte,edit.endByte,edit.insertedText,edit.markAdjustments],
+      ["TextSplice","p000500",28,28,"#",[]],"third-literal-fields");
+    const staged=JSON.parse(dec.decode(source("small-second.json"))),row=staged.blocks.find(x=>x.blockId===edit.id);
+    const before=enc.encode(row.text),add=enc.encode(edit.insertedText),after=new Uint8Array(before.length-(edit.endByte-edit.startByte)+add.length);
+    after.set(before.subarray(0,edit.startByte));after.set(add,edit.startByte);
+    after.set(before.subarray(edit.endByte),edit.startByte+add.length);row.text=dec.decode(after);
+    await exactBytes(enc.encode(JSON.stringify(normalized(staged))),pin("small-r3.json"),"third-staged-model");
     const held3=ok(b.carryPatchContext(recovered,third),"carry-third");
     const stale=await receive(b,started(b.beginSnapshot(h),"r3-start"),pin("small-r3.sps1"),"r3-capture");
     const fourth=b.dispatch(h,held3.lineage,source("small-fourth.bin"));check(fourth.kind==="accepted"&&fourth.projection==="compact","fourth-actual");
