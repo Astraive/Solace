@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "edit-actions",
+  "entries": [
+    {"concept":"undo","label":"Undo"},
+    {"concept":"redo","label":"Redo"},
+    {"concept":"insert-block","label":"Insert block"},
+    {"concept":"remove-block","label":"Remove block"},
+    {"concept":"drag-handle","label":"Move block"}
+  ],
+  "pairs": [["undo","redo"],["insert-block","remove-block"]],
+  "negative": {"concept":"drag-handle","kind":"clipped-line"}
+}

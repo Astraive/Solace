@@ -1,0 +1,101 @@
+{
+  "actualTests": {
+    "bootstrap": {
+      "expectations": 125,
+      "failed": 0,
+      "log": {
+        "bytes": 1367,
+        "sha256": "47cd7c20b06e616e0129b716b44b13539f14013367a26cd7cac3441064b4f7a9"
+      },
+      "passed": 17,
+      "status": "Pass"
+    },
+    "pixelCalibration": {
+      "failed": 0,
+      "log": {
+        "bytes": 100,
+        "sha256": "b72ec94cdbf0e57efb6483ae9167a0c56ba2e33d31f8f63ca1e40c7b0ee16f32"
+      },
+      "passed": 2,
+      "status": "Pass"
+    },
+    "registry": {
+      "expectations": 190,
+      "failed": 0,
+      "log": {
+        "bytes": 4313,
+        "sha256": "d998279107e66041258c71cf03c018846a4900b62ff3db30fbf8888d57756325"
+      },
+      "passed": 46,
+      "status": "Pass"
+    },
+    "strict": {
+      "log": {
+        "bytes": 42,
+        "sha256": "facfd3785216baf4e78cb14741b444e1be6fc5bd66743c7452ea02f1ffbcda6f"
+      },
+      "status": "Pass",
+      "typecheckedFiles": 255
+    }
+  },
+  "boardReceipt": {
+    "bytes": 203513,
+    "sha256": "d1b58b6fbc4c3f7c4af65b397171e7451e549fc943d30d492ba9e1cf7183c979"
+  },
+  "files": {
+    "board-dark-dpr1.png": {
+      "bytes": 50118,
+      "sha256": "505af97233b18fd5209e817c1377812c18e44622b65e4053244e8b6cbbab9c87"
+    },
+    "board-dark-dpr2.png": {
+      "bytes": 131514,
+      "sha256": "a1ca6a29161921f380da3137661cc09012523e3c8741a530774a757d4376b7a5"
+    },
+    "board-light-dpr1.png": {
+      "bytes": 50297,
+      "sha256": "ba7007d6c95abbddbe3ab909d6cda4b91808bbf5af465730ea606cbebe7a3c14"
+    },
+    "board-light-dpr2.png": {
+      "bytes": 131073,
+      "sha256": "73cef70d44d2c46ca5e0437b74dfd506c03420b56c1715ac06ee2d19cf267adc"
+    },
+    "geometry-240px.png": {
+      "bytes": 13718,
+      "sha256": "fa9571939aac74e15e630edc27107461acb76fbab22bec0a39b8aa89301b27c1"
+    }
+  },
+  "independentReview": {
+    "date": "2026-12-30",
+    "role": "QA matrix independent reviewer",
+    "scope": "Exact measured source and final actual PNG source pins, all240 actual crop supports and96 pairs, independent optical legibility of the five original default concepts, true clipping refusal; no desktop/browser product or licence claim.",
+    "status": "Pass"
+  },
+  "runtime": {
+    "actualSamples": 240,
+    "desktopWebView": "Not run",
+    "distinctPairComparisons": 96,
+    "geometryAdmitted": 5,
+    "geometryRefused": 1
+  },
+  "schema": "solace.icons.edit-actions-qualification.v1",
+  "scope": "Original default action glyphs and actual Linux sandboxed Chromium screenshot boards at explicit sizes and DPR; no desktop, product renderer, editor actions, package licence or release qualification.",
+  "sourceRevision": "037eb0fb25d5eda5c063fb9985c5cf1a8bc6e91b",
+  "sourceTree": "3605fb7f1857475998cc15b55b67c32bec4e8955",
+  "testFirstControls": {
+    "catalogMissingNamedRow": {
+      "log": {
+        "bytes": 794,
+        "sha256": "446f4e60deced28f7fcc12f19cf26bc5b9119f33bca02318c240494f1d93e660"
+      },
+      "observedExit": 1
+    },
+    "missingPixelInspector": {
+      "log": {
+        "bytes": 588,
+        "sha256": "fdde733596f1de7d0c87ae1b2efd93ea30d338448d8b5d05c9f6fd0259e9f9ad"
+      },
+      "observedExit": 1
+    }
+  },
+  "ticket": "ICON-003"
+}
