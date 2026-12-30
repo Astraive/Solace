@@ -62,6 +62,17 @@ pub struct HistoryGroupInfo {
     pub transactions: usize,
     pub logical_bytes: usize,
 }
+/// Original synthetic verification only: immutable scalar observations of
+/// the actual retained local history. No replay rows or pointer identity.
+#[cfg(feature = "parity-verification")]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct VerificationHistory {
+    pub summary: HistorySummary,
+    pub undo: Vec<HistoryGroupInfo>,
+    pub redo: Vec<HistoryGroupInfo>,
+    pub active_run: Option<u64>,
+}
+
 pub enum UndoOutcome {
     Restored(SelectionTransactionOutcome),
     EmptyHistory {
@@ -711,6 +722,33 @@ impl UndoHistory {
             evicted_through: self.evicted_through,
             typing_active: self.typing_active,
         }
+    }
+    #[cfg(feature = "parity-verification")]
+    pub(crate) fn verification_history(&self) -> Option<VerificationHistory> {
+        let summary = self.summary();
+        if self.undo.len().checked_add(self.redo.len())? > MAX_UNDO_GROUPS {
+            return None;
+        }
+        let undo: Vec<_> = self.undo.iter().map(|group| group.info()).collect();
+        let redo: Vec<_> = self.redo.iter().map(|group| group.info()).collect();
+        let total = undo
+            .iter()
+            .chain(&redo)
+            .try_fold(0usize, |sum, group| sum.checked_add(group.logical_bytes))?;
+        if total != summary.logical_bytes || total > MAX_UNDO_BYTES {
+            return None;
+        }
+        let active_run = if self.typing_active {
+            Some(self.undo.back()?.run?)
+        } else {
+            None
+        };
+        Some(VerificationHistory {
+            summary,
+            undo,
+            redo,
+            active_run,
+        })
     }
     pub(crate) fn top_info(&self, direction: HistoryDirection) -> Option<HistoryGroupInfo> {
         self.top(direction).map(|g| g.info())

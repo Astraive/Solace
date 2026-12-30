@@ -1,0 +1,89 @@
+{
+  "fixtureId": "wasm010-core026-portable-history",
+  "fixtureRevision": 1,
+  "scope": "Original synthetic CORE026 action transport only; native/browser observations separate.",
+  "files": [
+    {
+      "path": "portable-A.json",
+      "bytes": 750,
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    },
+    {
+      "path": "initial-selection.bin",
+      "bytes": 134,
+      "sha256": "b8667488f6e71c9e32f79348987f6566fa8e10336659381c2bfaed65652dc956"
+    },
+    {
+      "path": "fresh-import-selection.bin",
+      "bytes": 120,
+      "sha256": "af0bfe2bd475bcff7afff612bdf2a15e67d14c859cf3ed76e07d032a59715413"
+    },
+    {
+      "path": "insert-nested.bin",
+      "bytes": 199,
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    {
+      "path": "select-backward.bin",
+      "bytes": 148,
+      "sha256": "01f2c9e085aa9d2b2e2c05b80897f2614cf21840b0ada30f64ae6dc6d1643c8c"
+    },
+    {
+      "path": "move-subtree.bin",
+      "bytes": 167,
+      "sha256": "4e1ec33db0a09e5679cedc580d5851e5a2da120e633f39ae0aeafc53298a521e"
+    },
+    {
+      "path": "replace-and-format.bin",
+      "bytes": 249,
+      "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+    },
+    {
+      "path": "failed-staged-duplicate.bin",
+      "bytes": 214,
+      "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+    },
+    {
+      "path": "rejected-cycle.bin",
+      "bytes": 167,
+      "sha256": "251d901ef1b78eff2a101380cc9eb0b2db87593301844d8f34a342fae66dcdd9"
+    },
+    {
+      "path": "reject-stale.bin",
+      "bytes": 164,
+      "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+    },
+    {
+      "path": "legal-noop.bin",
+      "bytes": 180,
+      "sha256": "751d8eceb463344ac66e2bc9802f3ccf7a88adb103d0f6a4d039e496990649ce"
+    },
+    {
+      "path": "redo-retained-refusal.bin",
+      "bytes": 166,
+      "sha256": "4c032f927fb35b89e1fa6f19e591cd4c7e73c7f392af9ef0b2238db2e9e4acb9"
+    },
+    {
+      "path": "delete-anchored.bin",
+      "bytes": 158,
+      "sha256": "b4dbc2c58161c1f852756c1384a273cd3524170ece04e8c09c62324a04dbb7e8"
+    },
+    {
+      "path": "nochange-retains-redo.bin",
+      "bytes": 184,
+      "sha256": "2d695fecdd6c589408e42e97d529b312b3327e48732ab54bd5ea7f83eb34fb24"
+    },
+    {
+      "path": "divergent-property.bin",
+      "bytes": 178,
+      "sha256": "e457283d65c213196710e1da2b496b105f3e6b29a7d83123e01d903f8f2ab967"
+    }
+  ],
+  "acceptedSource": [
+    {
+      "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+      "bytes": 426,
+      "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+    }
+  ]
+}

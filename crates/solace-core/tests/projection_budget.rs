@@ -280,3 +280,89 @@ fn overflowing_configuration_is_not_a_measured_quota() {
         Err(ProjectionAdmissionError::UnsupportedProjection)
     ));
 }
+
+#[cfg(feature = "parity-verification")]
+#[test]
+fn actual_projected_history_replay_retains_identity_charge_and_projection() {
+    use solace_core::undo::{HistoryDirection, UndoOutcome};
+    let mut s = ProjectedTransactionSession::new(fixture(), budget(252)).unwrap();
+    let initial = s.context();
+    assert!(matches!(
+        s.verification_replay(initial.clone(), HistoryDirection::Undo)
+            .unwrap(),
+        UndoOutcome::EmptyHistory { .. }
+    ));
+    let original = s.revisioned_snapshot();
+    assert!(matches!(
+        apply(&mut s, vec![delete("P2")]).unwrap(),
+        TransactionOutcome::Changed(_)
+    ));
+    let after_delete = s.revisioned_snapshot();
+    let deleted_context = s.context();
+    assert_eq!(s.projection_bytes(), 227);
+    assert!(s.is_retired_id(&id("P2")));
+    let retained = s.verification_history().unwrap();
+    assert_eq!(retained.undo.len(), 1);
+    assert!(retained.redo.is_empty());
+    assert_eq!(
+        retained.undo[0].first_revision,
+        deleted_context.base_revision
+    );
+    let restored = s
+        .verification_replay(deleted_context, HistoryDirection::Undo)
+        .unwrap();
+    let UndoOutcome::Restored(restored) = restored else {
+        panic!("real undo")
+    };
+    let TransactionOutcome::Changed(t) = restored.transaction() else {
+        panic!("real replay change")
+    };
+    assert_eq!(
+        t.history_replay().unwrap().direction(),
+        HistoryDirection::Undo
+    );
+    assert!(t.change_set().is_err());
+    assert_eq!(s.projection_bytes(), 252);
+    assert!(!s.is_retired_id(&id("P2")));
+    assert_eq!(
+        s.revisioned_snapshot()
+            .view()
+            .model()
+            .lookup(&id("P2"))
+            .unwrap()
+            .text(),
+        Some("ink")
+    );
+    assert!(after_delete.view().model().lookup(&id("P2")).is_err());
+    assert_eq!(
+        original.view().model().lookup(&id("P2")).unwrap().text(),
+        Some("ink")
+    );
+    let undo = s.verification_history().unwrap();
+    assert!(undo.undo.is_empty());
+    assert_eq!(undo.redo, retained.undo);
+    assert_eq!(undo.summary.logical_bytes, retained.summary.logical_bytes);
+    assert!(Arc::ptr_eq(
+        s.history_handoffs().entries().back().unwrap(),
+        t
+    ));
+    assert!(Arc::ptr_eq(
+        s.outbound_handoffs().entries().back().unwrap(),
+        t
+    ));
+    let old = s.revisioned_snapshot();
+    assert!(
+        s.verification_replay(initial, HistoryDirection::Redo)
+            .is_err()
+    );
+    assert!(Arc::ptr_eq(s.revisioned_snapshot().view(), old.view()));
+    assert_eq!(s.verification_history().unwrap(), undo);
+    let ctx = s.context();
+    assert!(matches!(
+        s.verification_replay(ctx, HistoryDirection::Redo).unwrap(),
+        UndoOutcome::Restored(_)
+    ));
+    assert_eq!(s.projection_bytes(), 227);
+    assert!(s.is_retired_id(&id("P2")));
+    assert_eq!(s.verification_history().unwrap().undo, retained.undo);
+}

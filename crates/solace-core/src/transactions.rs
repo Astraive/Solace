@@ -611,6 +611,28 @@ impl TransactionSession {
         direction: HistoryDirection,
         guard: Option<&ProtectionGuard>,
     ) -> Result<UndoOutcome, GuardedError> {
+        self.replay_checked(context, direction, guard, None)
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => error,
+                DriverError::Projection(_) => internal(InternalFault::InconsistentStage).into(),
+            })
+    }
+
+    #[cfg(feature = "parity-verification")]
+    pub(crate) fn verification_history(&self) -> Option<crate::undo::VerificationHistory> {
+        self.undo_history.verification_history()
+    }
+
+    // The real native replay authority optionally checks the same trusted
+    // projected-owner budget before any publication. Ordinary and opaque
+    // callers retain their original unprojected/guarded behavior.
+    pub(crate) fn replay_checked(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+        guard: Option<&ProtectionGuard>,
+        projection: Option<&mut ProjectionState>,
+    ) -> Result<UndoOutcome, DriverError> {
         self.check_context(&context)?;
         let Some(group) = self.undo_history.top(direction) else {
             return Ok(UndoOutcome::EmptyHistory {
@@ -621,7 +643,7 @@ impl TransactionSession {
         if let Some(guard) = guard
             && !group.preserves_guard(guard)
         {
-            return Err(GuardedError::preservation(None));
+            return Err(GuardedError::preservation(None).into());
         }
         let revision = self
             .current
@@ -648,6 +670,13 @@ impl TransactionSession {
             &candidate.snapshot,
             destination_context,
         )?;
+        // History replay is an explicit, full final candidate. Measure it
+        // under the owner's original exact trusted projection budget before
+        // touching revision, retired IDs, stacks, queues or cached extent.
+        let next_projection = projection
+            .as_deref()
+            .map(|state| state.remeasure_replay(&self.current, &candidate.snapshot))
+            .transpose()?;
         let mut record = CommittedTransition {
             context,
             revision,
@@ -672,6 +701,9 @@ impl TransactionSession {
         self.undo_history.transfer(direction, &group);
         self.history.record(Arc::clone(&transition));
         self.outbound.record(Arc::clone(&transition));
+        if let (Some(state), Some(next)) = (projection, next_projection) {
+            *state = next;
+        }
         Ok(UndoOutcome::Restored(SelectionTransactionOutcome::new(
             TransactionOutcome::Changed(transition),
             selection,

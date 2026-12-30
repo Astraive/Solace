@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "revision": 1,
+      "class": "synthetic-trace",
+      "issue": "WASM-010",
+      "criterion": "paired-sealed-engine-observation",
+      "purpose": "sealed-engine-parity-reference",
+      "targets": [
+        "rust-native-debug",
+        "rust-native-release",
+        "sandboxed-chromium-wasm010-sealed-verification"
+      ],
+      "id": "wasm010-core026-portable-history",
+      "inputs": [
+        {
+          "label": "expected",
+          "path": "tests/editor/wasm010-parity/expected-v1.json",
+          "byteLength": 63968,
+          "sha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b"
+        },
+        {
+          "label": "portable-b",
+          "path": "tests/editor/wasm010-parity/portable-b.json",
+          "byteLength": 920,
+          "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+        },
+        {
+          "label": "portable-c",
+          "path": "tests/editor/wasm010-parity/portable-c.json",
+          "byteLength": 920,
+          "sha256": "53c0e076f983be04e40f9cda8f9ed26fdd8620791d25c201fca609f4cd1793f3"
+        },
+        {
+          "label": "portable-d",
+          "path": "tests/editor/wasm010-parity/portable-d.json",
+          "byteLength": 1026,
+          "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+        },
+        {
+          "label": "portable-f",
+          "path": "tests/editor/wasm010-parity/portable-f.json",
+          "byteLength": 1026,
+          "sha256": "a3fbd5be9740e5198528880d447ed148b8876cc0bbff1f2e32a2e67bf2dbda12"
+        },
+        {
+          "label": "action-manifest",
+          "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+          "byteLength": 2740,
+          "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+        },
+        {
+          "label": "unsupported-version",
+          "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+          "byteLength": 426,
+          "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Literal independent CORE-026 translation and accepted known canonical/unsupported version controls. Existing uppercase seed A is a separately exact pinned owner input referenced in the admitted input manifest; no relaxed QA005 locator. No runtime output used as expectation.",
+        "creator": "Solace WASM-010 authorized QA and native fixture contributors",
+        "originRef": "https://github.com/Astraive/Solace/issues/136",
+        "permissionRef": "Authorized original synthetic test-only narrow sealed verification and repository contribution; no external content.",
+        "permittedPurpose": "sealed-engine-parity-reference",
+        "permittedTargets": [
+          "rust-native-debug",
+          "rust-native-release",
+          "sandboxed-chromium-wasm010-sealed-verification"
+        ],
+        "redistributionPermitted": true,
+        "generation": {
+          "method": "authored-literal",
+          "encoding": "utf-8",
+          "lineEndings": "LF"
+        },
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "All 21 actual before/action/result/after rows, 14 QA007 representable subtrace rows and 7 explicit specialized replay recovery rows, plus known fresh import/export and incompatible version refusal.",
+        "contrast": "Valid changed mark member/span, exact late refusal index and raw frame span, history order, missing/reordered step and malformed receipt duplicate member.",
+        "limitation": "Sealed original synthetic verification only, not public replay, general host or S1 qualification."
+      }
+    },
+    {
+      "revision": 1,
+      "class": "synthetic-trace",
+      "issue": "WASM-010",
+      "criterion": "paired-sealed-engine-observation",
+      "purpose": "sealed-engine-parity-reference",
+      "targets": [
+        "rust-native-debug",
+        "rust-native-release",
+        "sandboxed-chromium-wasm010-sealed-verification"
+      ],
+      "id": "wasm010-core026-command-frames",
+      "inputs": [
+        {
+          "label": "initial-selection",
+          "path": "tests/fixtures/wasm/parity-v1/initial-selection.bin",
+          "byteLength": 134,
+          "sha256": "b8667488f6e71c9e32f79348987f6566fa8e10336659381c2bfaed65652dc956"
+        },
+        {
+          "label": "fresh-import-selection",
+          "path": "tests/fixtures/wasm/parity-v1/fresh-import-selection.bin",
+          "byteLength": 120,
+          "sha256": "af0bfe2bd475bcff7afff612bdf2a15e67d14c859cf3ed76e07d032a59715413"
+        },
+        {
+          "label": "insert-nested",
+          "path": "tests/fixtures/wasm/parity-v1/insert-nested.bin",
+          "byteLength": 199,
+          "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+        },
+        {
+          "label": "select-backward",
+          "path": "tests/fixtures/wasm/parity-v1/select-backward.bin",
+          "byteLength": 148,
+          "sha256": "01f2c9e085aa9d2b2e2c05b80897f2614cf21840b0ada30f64ae6dc6d1643c8c"
+        },
+        {
+          "label": "move-subtree",
+          "path": "tests/fixtures/wasm/parity-v1/move-subtree.bin",
+          "byteLength": 167,
+          "sha256": "4e1ec33db0a09e5679cedc580d5851e5a2da120e633f39ae0aeafc53298a521e"
+        },
+        {
+          "label": "replace-and-format",
+          "path": "tests/fixtures/wasm/parity-v1/replace-and-format.bin",
+          "byteLength": 249,
+          "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+        },
+        {
+          "label": "failed-staged-duplicate",
+          "path": "tests/fixtures/wasm/parity-v1/failed-staged-duplicate.bin",
+          "byteLength": 214,
+          "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+        },
+        {
+          "label": "rejected-cycle",
+          "path": "tests/fixtures/wasm/parity-v1/rejected-cycle.bin",
+          "byteLength": 167,
+          "sha256": "251d901ef1b78eff2a101380cc9eb0b2db87593301844d8f34a342fae66dcdd9"
+        },
+        {
+          "label": "reject-stale",
+          "path": "tests/fixtures/wasm/parity-v1/reject-stale.bin",
+          "byteLength": 164,
+          "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+        },
+        {
+          "label": "legal-noop",
+          "path": "tests/fixtures/wasm/parity-v1/legal-noop.bin",
+          "byteLength": 180,
+          "sha256": "751d8eceb463344ac66e2bc9802f3ccf7a88adb103d0f6a4d039e496990649ce"
+        },
+        {
+          "label": "redo-retained-refusal",
+          "path": "tests/fixtures/wasm/parity-v1/redo-retained-refusal.bin",
+          "byteLength": 166,
+          "sha256": "4c032f927fb35b89e1fa6f19e591cd4c7e73c7f392af9ef0b2238db2e9e4acb9"
+        },
+        {
+          "label": "delete-anchored",
+          "path": "tests/fixtures/wasm/parity-v1/delete-anchored.bin",
+          "byteLength": 158,
+          "sha256": "b4dbc2c58161c1f852756c1384a273cd3524170ece04e8c09c62324a04dbb7e8"
+        },
+        {
+          "label": "nochange-retains-redo",
+          "path": "tests/fixtures/wasm/parity-v1/nochange-retains-redo.bin",
+          "byteLength": 184,
+          "sha256": "2d695fecdd6c589408e42e97d529b312b3327e48732ab54bd5ea7f83eb34fb24"
+        },
+        {
+          "label": "divergent-property",
+          "path": "tests/fixtures/wasm/parity-v1/divergent-property.bin",
+          "byteLength": 178,
+          "sha256": "e457283d65c213196710e1da2b496b105f3e6b29a7d83123e01d903f8f2ab967"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Deterministic original authored CORE-026 transport of exact commands and initial/fresh markers by tests/fixtures/wasm/parity-v1/input_recipe.py; fixed seed 0 is an identifier, no randomized generation.",
+        "creator": "Solace WASM-010 authorized QA and native fixture contributors",
+        "originRef": "https://github.com/Astraive/Solace/issues/136",
+        "permissionRef": "Authorized original synthetic test-only narrow sealed verification and repository contribution; no external content.",
+        "permittedPurpose": "sealed-engine-parity-reference",
+        "permittedTargets": [
+          "rust-native-debug",
+          "rust-native-release",
+          "sandboxed-chromium-wasm010-sealed-verification"
+        ],
+        "redistributionPermitted": true,
+        "generation": {
+          "method": "deterministic-generator",
+          "generatorId": "wasm010-core026-command-recipe-v1",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "version": "1",
+          "seed": 0,
+          "parametersSha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b",
+          "encoding": "binary",
+          "lineEndings": "none"
+        },
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "Exact measured source request frame bytes and declaration order, paired fixture and fresh marker references.",
+        "contrast": "Any input byte/target/path/revision difference refuses admission before observation comparison.",
+        "limitation": "Only this fixed synthetic input bank, no caller-supplied data or broader bridge support."
+      }
+    }
+  ]
+}

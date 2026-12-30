@@ -159,6 +159,21 @@ impl ProjectionState {
             bytes,
         })
     }
+    /// Explicit replay admits the complete historical candidate under
+    /// the original trusted projection configuration. No host budget.
+    pub(crate) fn remeasure_replay(
+        self,
+        old: &SchemaBoundSnapshot,
+        new: &SchemaBoundSnapshot,
+    ) -> Result<Self, ProjectionAdmissionError> {
+        if old.schema_identity() != new.schema_identity()
+            || old.validation_profile() != new.validation_profile()
+            || old.model().document_id() != new.model().document_id()
+        {
+            return Err(ProjectionAdmissionError::UnsupportedProjection);
+        }
+        Self::new(new, self.budget)
+    }
     /// Actual unique touched IDs are obtained only from the native compact
     /// summary, not from caller-provided IDs, projected counts or replays.
     /// Each incoming edge's cost can be attributed to its one live row;
@@ -229,6 +244,28 @@ impl ProjectedTransactionSession {
     pub fn outbound_handoffs(&self) -> &PendingOutboundTransitions {
         self.session.outbound_handoffs()
     }
+    /// Off-default synthetic verification-only view. The browser fixture
+    /// runner owns the exact synthetic session and exposes no live handle.
+    #[cfg(feature = "parity-verification")]
+    pub fn verification_history(&self) -> Option<crate::undo::VerificationHistory> {
+        self.session.verification_history()
+    }
+
+    /// Off-default core seam for the sealed synthetic verifier, never a
+    /// production browser API or an unguarded inner-session escape.
+    #[cfg(feature = "parity-verification")]
+    pub fn verification_replay(
+        &mut self,
+        context: TransactionContext,
+        direction: crate::undo::HistoryDirection,
+    ) -> Result<crate::undo::UndoOutcome, ProjectedTransactionError> {
+        self.session
+            .replay_checked(context, direction, None, Some(&mut self.projection))
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
+                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+            })
+    }
     pub fn is_retired_id(&self, id: &BlockId) -> bool {
         self.session.is_retired_id(id)
     }
@@ -251,5 +288,100 @@ impl ProjectedTransactionSession {
                 DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
                 DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
             })
+    }
+}
+
+// Deliberately artificial internal lower-budget calibration, separate from
+// the real sealed browser owner whose trusted budget never changes.
+#[cfg(all(test, feature = "parity-verification"))]
+mod verification_refusal {
+    use super::*;
+    use crate::{
+        Revision,
+        block_deletion::DeletionTarget,
+        block_schema::{SchemaBlockInput, SchemaDefinition, SchemaRegistry},
+        model::DocumentId,
+        rich_text::RichText,
+        transactions::Operation,
+        undo::HistoryDirection,
+    };
+
+    #[test]
+    fn actual_replay_candidate_refused_before_any_publication() {
+        let definition = SchemaDefinition::review_core();
+        let identity = definition.identity.clone();
+        let schema = SchemaRegistry::new(vec![definition])
+            .unwrap()
+            .bind(&identity, CORE_VALIDATION_PROFILE)
+            .unwrap();
+        let id = BlockId::new("P1").unwrap();
+        let snapshot = schema
+            .admit_document(
+                DocumentId::new("qa-projection-refusal-calibration").unwrap(),
+                Revision::initial(),
+                vec![id.clone()],
+                vec![SchemaBlockInput {
+                    id: id.clone(),
+                    block_type: "paragraph".into(),
+                    properties: vec![],
+                    child_ids: vec![],
+                    text: Some(RichText::try_new("ink".into(), vec![]).unwrap()),
+                }],
+            )
+            .unwrap()
+            .snapshot();
+        let mut session = TransactionSession::new(snapshot);
+        let context = session.context();
+        assert!(matches!(
+            session
+                .apply(TransactionBatch {
+                    context,
+                    operations: vec![Operation::Delete {
+                        target: DeletionTarget::Block(id.clone())
+                    }]
+                })
+                .unwrap(),
+            TransactionOutcome::Changed(_)
+        ));
+        let old = session.revisioned_snapshot();
+        let context = session.context();
+        let history = session.verification_history().unwrap();
+        let old_history = session.history_handoffs().entries().back().unwrap().clone();
+        let old_outbound = session
+            .outbound_handoffs()
+            .entries()
+            .back()
+            .unwrap()
+            .clone();
+        let history_charge = session.history_handoffs().byte_charge();
+        let outbound_charge = session.outbound_handoffs().byte_charge();
+        let mut lower =
+            ProjectionState::new(old.view(), ProjectionBudget::new(0, 0, 18, 2, 1, 9)).unwrap();
+        assert!(matches!(
+            session.replay_checked(context, HistoryDirection::Undo, None, Some(&mut lower)),
+            Err(DriverError::Projection(
+                ProjectionAdmissionError::LimitExceeded { maximum: 0 }
+            ))
+        ));
+        assert_eq!(lower.bytes, 0);
+        assert!(Arc::ptr_eq(
+            session.revisioned_snapshot().view(),
+            old.view()
+        ));
+        assert_eq!(session.verification_history().unwrap(), history);
+        assert!(session.is_retired_id(&id));
+        assert_eq!(session.history_handoffs().entries().len(), 1);
+        assert_eq!(session.outbound_handoffs().entries().len(), 1);
+        assert!(Arc::ptr_eq(
+            session.history_handoffs().entries().back().unwrap(),
+            &old_history
+        ));
+        assert!(Arc::ptr_eq(
+            session.outbound_handoffs().entries().back().unwrap(),
+            &old_outbound
+        ));
+        assert_eq!(session.history_handoffs().byte_charge(), history_charge);
+        assert_eq!(session.outbound_handoffs().byte_charge(), outbound_charge);
+        assert_eq!(session.outbound_handoffs().gap(), None);
     }
 }

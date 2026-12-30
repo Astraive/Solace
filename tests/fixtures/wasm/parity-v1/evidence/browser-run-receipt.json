@@ -1,0 +1,313 @@
+{
+  "schema": "solace.wasm010-parity-browser-run-receipt.v1",
+  "actualStatus": "Pass",
+  "comparisonStatus": "Pass scoped common observable fields",
+  "scope": "Separate sealed synthetic engine-semantic verification and uninstrumented ABI5 common prefix; not public undo/redo or full S1 qualification.",
+  "targets": {
+    "sealed": {
+      "actualStatus": "Pass scoped observed execution",
+      "observationPath": "sealed-actual-observation.json",
+      "observationBytes": 209055,
+      "observationSha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21",
+      "allRequestsLocal": true,
+      "pageErrorCount": 0,
+      "consoleCount": 0
+    },
+    "ordinary": {
+      "actualStatus": "Pass scoped observed execution",
+      "observationPath": "ordinary-actual-observation.json",
+      "observationBytes": 57087,
+      "observationSha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9",
+      "allRequestsLocal": true,
+      "pageErrorCount": 0,
+      "consoleCount": 0
+    }
+  },
+  "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+  "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+  "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+  "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "fixtureId": "wasm010-core026-portable-history",
+  "fixtureRevision": 1,
+  "inputManifestSha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b",
+  "inputPins": [
+    {
+      "path": "portable-A.json",
+      "bytes": 750,
+      "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+    },
+    {
+      "path": "initial-selection.bin",
+      "bytes": 134,
+      "sha256": "b8667488f6e71c9e32f79348987f6566fa8e10336659381c2bfaed65652dc956"
+    },
+    {
+      "path": "fresh-import-selection.bin",
+      "bytes": 120,
+      "sha256": "af0bfe2bd475bcff7afff612bdf2a15e67d14c859cf3ed76e07d032a59715413"
+    },
+    {
+      "path": "insert-nested.bin",
+      "bytes": 199,
+      "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+    },
+    {
+      "path": "select-backward.bin",
+      "bytes": 148,
+      "sha256": "01f2c9e085aa9d2b2e2c05b80897f2614cf21840b0ada30f64ae6dc6d1643c8c"
+    },
+    {
+      "path": "move-subtree.bin",
+      "bytes": 167,
+      "sha256": "4e1ec33db0a09e5679cedc580d5851e5a2da120e633f39ae0aeafc53298a521e"
+    },
+    {
+      "path": "replace-and-format.bin",
+      "bytes": 249,
+      "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+    },
+    {
+      "path": "failed-staged-duplicate.bin",
+      "bytes": 214,
+      "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+    },
+    {
+      "path": "rejected-cycle.bin",
+      "bytes": 167,
+      "sha256": "251d901ef1b78eff2a101380cc9eb0b2db87593301844d8f34a342fae66dcdd9"
+    },
+    {
+      "path": "reject-stale.bin",
+      "bytes": 164,
+      "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+    },
+    {
+      "path": "legal-noop.bin",
+      "bytes": 180,
+      "sha256": "751d8eceb463344ac66e2bc9802f3ccf7a88adb103d0f6a4d039e496990649ce"
+    },
+    {
+      "path": "redo-retained-refusal.bin",
+      "bytes": 166,
+      "sha256": "4c032f927fb35b89e1fa6f19e591cd4c7e73c7f392af9ef0b2238db2e9e4acb9"
+    },
+    {
+      "path": "delete-anchored.bin",
+      "bytes": 158,
+      "sha256": "b4dbc2c58161c1f852756c1384a273cd3524170ece04e8c09c62324a04dbb7e8"
+    },
+    {
+      "path": "nochange-retains-redo.bin",
+      "bytes": 184,
+      "sha256": "2d695fecdd6c589408e42e97d529b312b3327e48732ab54bd5ea7f83eb34fb24"
+    },
+    {
+      "path": "divergent-property.bin",
+      "bytes": 178,
+      "sha256": "e457283d65c213196710e1da2b496b105f3e6b29a7d83123e01d903f8f2ab967"
+    }
+  ],
+  "procedurePins": [
+    {
+      "path": "scripts/build-wasm-bootstrap.py",
+      "bytes": 13097,
+      "sha256": "87792f48412f2a3babe4f3d647776911f1671b00b6fa55a420367ffe08c5c9b0"
+    },
+    {
+      "path": "scripts/build-wasm-parity-fixture.py",
+      "bytes": 429,
+      "sha256": "9a68aa8f0595f1d34df7693f4ab59e2e0b295abd9451010742716ceca14ff3f6"
+    },
+    {
+      "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+      "bytes": 10905,
+      "sha256": "62cddb54990ff674c701a7d3521a512f2b621b54cbf2062a3aa920e811f8a933"
+    },
+    {
+      "path": "scripts/verify-wasm-parity-fixture.py",
+      "bytes": 948,
+      "sha256": "15b5ba34fba1524d429b7b54d928c3162151df17a40601b35ff4885f0391bcc7"
+    },
+    {
+      "path": "tests/browser/wasm/parity-fixture-contract.json",
+      "bytes": 1104,
+      "sha256": "8af307a572553d9998a22535d3b0e4abf9f26be896d66f417348ef386f1d47c6"
+    },
+    {
+      "path": "tests/browser/wasm/parity-fixture-loader.mjs",
+      "bytes": 11552,
+      "sha256": "b2cb914190362754b809a07f09b099a1369d8eed2afda7d55c7d25866ac83ff3"
+    },
+    {
+      "path": "tests/browser/wasm/parity-fixture-loader.d.mts",
+      "bytes": 325,
+      "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+    },
+    {
+      "path": "tests/browser/wasm/parity-fixture-loader.test.ts",
+      "bytes": 1206,
+      "sha256": "ade08c4364a2baa0ede08eab59860533d2d91a34a6c0952eadcbbf1e00e475e4"
+    },
+    {
+      "path": "tests/browser/wasm/test-parity-fixture-artifacts.py",
+      "bytes": 5568,
+      "sha256": "0acd72136ee08ec707c4721b877f2aaffa0ded2633b64e7791319467bbeb1e1c"
+    },
+    {
+      "path": "tests/browser/wasm/parity-browser-fixture.mjs",
+      "bytes": 8747,
+      "sha256": "c7468e5586837661f77e637ddfd775c69b39c1e3460ea4a8df281b3e3d0df91f"
+    },
+    {
+      "path": "tests/browser/wasm/run-parity-browser.py",
+      "bytes": 22733,
+      "sha256": "604305e9b710c20c2a498bdc75e2fe7d2c3dc5cf7c3a4a4669d79397868354a6"
+    },
+    {
+      "path": "tests/browser/wasm/test-parity-browser-evidence.py",
+      "bytes": 3088,
+      "sha256": "b073aa65335591e9417d5b266ec5a1983cedc6c622e0ff967ddee45737fbc9ff"
+    },
+    {
+      "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+      "bytes": 2740,
+      "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+    },
+    {
+      "path": "tests/fixtures/wasm/parity-v1/input_recipe.py",
+      "bytes": 4061,
+      "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+    },
+    {
+      "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+      "bytes": 426,
+      "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+    }
+  ],
+  "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+  "playwrightVersion": "1.62.0",
+  "artifactIdentities": {
+    "sealed": {
+      "scope": "wasm010-sealed-parity-fixture-v1",
+      "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+      "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+      "manifestSha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+      "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+      "approvedRecordSha256": "9433cb1fa4afb896968ca87c6f3163d6ae66dcf47570d1645b786d2b77d18723",
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "sizeBytes": 770324,
+          "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f"
+        },
+        {
+          "kind": "generated-glue",
+          "sizeBytes": 43684,
+          "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18"
+        },
+        {
+          "kind": "generated-js-types",
+          "sizeBytes": 12667,
+          "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d"
+        },
+        {
+          "kind": "generated-wasm-types",
+          "sizeBytes": 7474,
+          "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2"
+        },
+        {
+          "kind": "js-wrapper",
+          "sizeBytes": 11609,
+          "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c"
+        },
+        {
+          "kind": "js-wrapper-types",
+          "sizeBytes": 325,
+          "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+        }
+      ],
+      "cargoFlags": [
+        "--locked",
+        "--offline",
+        "--release",
+        "--target",
+        "wasm32-unknown-unknown",
+        "-p",
+        "solace-wasm",
+        "--jobs",
+        "2",
+        "--features",
+        "parity-verification"
+      ],
+      "sealedExportDeclarations": true
+    },
+    "ordinary": {
+      "scope": "wasm007-explicit-exchange-v1",
+      "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+      "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+      "manifestSha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+      "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+      "approvedRecordSha256": "837dc5d52cbc34e320bac39e074d15c371b2fc050aca5d40135c3a9026dae362",
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "sizeBytes": 682792,
+          "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206"
+        },
+        {
+          "kind": "generated-glue",
+          "sizeBytes": 42955,
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+        },
+        {
+          "kind": "generated-js-types",
+          "sizeBytes": 12383,
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+        },
+        {
+          "kind": "generated-wasm-types",
+          "sizeBytes": 7316,
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+        },
+        {
+          "kind": "js-wrapper",
+          "sizeBytes": 75742,
+          "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee"
+        },
+        {
+          "kind": "js-wrapper-types",
+          "sizeBytes": 11058,
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+        }
+      ],
+      "cargoFlags": [
+        "--locked",
+        "--offline",
+        "--release",
+        "--target",
+        "wasm32-unknown-unknown",
+        "-p",
+        "solace-wasm",
+        "--jobs",
+        "2"
+      ],
+      "sealedExportDeclarations": false
+    }
+  },
+  "browserExecuted": true,
+  "browserVersion": "156.0.8078.159",
+  "sandboxActualArgsVerified": true,
+  "matchedCommonSteps": [
+    "initial-selection",
+    "insert-nested",
+    "select-backward",
+    "move-subtree",
+    "replace-and-format",
+    "failed-staged-duplicate",
+    "rejected-cycle",
+    "reject-stale",
+    "legal-noop"
+  ],
+  "identityUnchanged": true
+}

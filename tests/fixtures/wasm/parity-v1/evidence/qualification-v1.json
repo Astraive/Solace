@@ -1,0 +1,1691 @@
+{
+  "schema": "solace.wasm010-scoped-parity-qualification.v1",
+  "scope": "Matching actual core engine semantics in native Rust and separately emitted sealed synthetic browser WASM; ordinary uninstrumented ABI5 common observable prefix only. Not public browser undo/redo, general support, release or SQA-S1 owner disposition.",
+  "measuredSource": {
+    "revision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+    "tree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+    "acceptedBase": "61852f4ee193f3b6e5f9b9afbb4718ab1f3b4316",
+    "acceptedBaseTree": "578ad87c44bea0da33b2f732644e593e278d3fcf",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceChanges": [
+      {
+        "path": "crates/solace-core/Cargo.toml",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      {
+        "path": "crates/solace-core/src/projection_budget.rs",
+        "bytes": 14781,
+        "sha256": "ec7cb108a9384cde6986fa7fd9c58c29d3ac387390f8adb7586d160c762a58c7"
+      },
+      {
+        "path": "crates/solace-core/src/transactions.rs",
+        "bytes": 33173,
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      {
+        "path": "crates/solace-core/src/undo.rs",
+        "bytes": 40221,
+        "sha256": "fde0f0bbd80a757ee5a47fefde28c816831f5c6cc24de52a3e77461818aa3ab0"
+      },
+      {
+        "path": "crates/solace-core/tests/projection_budget.rs",
+        "bytes": 11965,
+        "sha256": "5f260da26802a2a314ce448cd5f79ef4a181cd972e820b457906e5398b423617"
+      },
+      {
+        "path": "crates/solace-wasm/Cargo.toml",
+        "bytes": 438,
+        "sha256": "fc3c05b983415aad5862b83d6c2e7a87679f98a6e66525f76b1dacef22d4bc27"
+      },
+      {
+        "path": "crates/solace-wasm/src/bridge_patches.rs",
+        "bytes": 20285,
+        "sha256": "cfedb74ffbcf0e01b1a5e9fc798d147e0e79ae0bf56f44a349328200ab8e8005"
+      },
+      {
+        "path": "crates/solace-wasm/src/build_and_load.rs",
+        "bytes": 11504,
+        "sha256": "255c34bf5726e3740e0a315f34a96573c3a5d8ea3b25419c7fa7bef50ee69dfc"
+      },
+      {
+        "path": "crates/solace-wasm/src/handles.rs",
+        "bytes": 37222,
+        "sha256": "b39e21b56b39026b292582d80a1a5f6d84a16d0bbff7d9c3dcbec6f2abc97a70"
+      },
+      {
+        "path": "crates/solace-wasm/src/lib.rs",
+        "bytes": 515,
+        "sha256": "99d72881671e8233be91962734ce768881757d3f774437d8b62a109733f89e31"
+      },
+      {
+        "path": "crates/solace-wasm/src/parity.rs",
+        "bytes": 30723,
+        "sha256": "11029950b24e7d263ae4cc09240249078c70afb4bc791d7a98fcc2dbc9914dc4"
+      },
+      {
+        "path": "crates/solace-wasm/tests/parity_fixture.rs",
+        "bytes": 996,
+        "sha256": "75e7a0c75a95a432305221d487c2f08b39ae1b6ea158c675c23bedfec63854ec"
+      },
+      {
+        "path": "scripts/build-wasm-bootstrap.py",
+        "bytes": 13097,
+        "sha256": "87792f48412f2a3babe4f3d647776911f1671b00b6fa55a420367ffe08c5c9b0"
+      },
+      {
+        "path": "scripts/build-wasm-parity-fixture.py",
+        "bytes": 429,
+        "sha256": "9a68aa8f0595f1d34df7693f4ab59e2e0b295abd9451010742716ceca14ff3f6"
+      },
+      {
+        "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+        "bytes": 10905,
+        "sha256": "62cddb54990ff674c701a7d3521a512f2b621b54cbf2062a3aa920e811f8a933"
+      },
+      {
+        "path": "scripts/verify-wasm-parity-fixture.py",
+        "bytes": 948,
+        "sha256": "15b5ba34fba1524d429b7b54d928c3162151df17a40601b35ff4885f0391bcc7"
+      },
+      {
+        "path": "tests/browser/wasm/parity-browser-fixture.mjs",
+        "bytes": 8747,
+        "sha256": "c7468e5586837661f77e637ddfd775c69b39c1e3460ea4a8df281b3e3d0df91f"
+      },
+      {
+        "path": "tests/browser/wasm/parity-fixture-contract.json",
+        "bytes": 1104,
+        "sha256": "8af307a572553d9998a22535d3b0e4abf9f26be896d66f417348ef386f1d47c6"
+      },
+      {
+        "path": "tests/browser/wasm/parity-fixture-loader.d.mts",
+        "bytes": 325,
+        "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+      },
+      {
+        "path": "tests/browser/wasm/parity-fixture-loader.mjs",
+        "bytes": 11552,
+        "sha256": "b2cb914190362754b809a07f09b099a1369d8eed2afda7d55c7d25866ac83ff3"
+      },
+      {
+        "path": "tests/browser/wasm/parity-fixture-loader.test.ts",
+        "bytes": 1206,
+        "sha256": "ade08c4364a2baa0ede08eab59860533d2d91a34a6c0952eadcbbf1e00e475e4"
+      },
+      {
+        "path": "tests/browser/wasm/run-parity-browser.py",
+        "bytes": 22733,
+        "sha256": "604305e9b710c20c2a498bdc75e2fe7d2c3dc5cf7c3a4a4669d79397868354a6"
+      },
+      {
+        "path": "tests/browser/wasm/test-parity-browser-evidence.py",
+        "bytes": 3088,
+        "sha256": "b073aa65335591e9417d5b266ec5a1983cedc6c622e0ff967ddee45737fbc9ff"
+      },
+      {
+        "path": "tests/browser/wasm/test-parity-fixture-artifacts.py",
+        "bytes": 5568,
+        "sha256": "0acd72136ee08ec707c4721b877f2aaffa0ded2633b64e7791319467bbeb1e1c"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/delete-anchored.bin",
+        "bytes": 158,
+        "sha256": "b4dbc2c58161c1f852756c1384a273cd3524170ece04e8c09c62324a04dbb7e8"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/divergent-property.bin",
+        "bytes": 178,
+        "sha256": "e457283d65c213196710e1da2b496b105f3e6b29a7d83123e01d903f8f2ab967"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/failed-staged-duplicate.bin",
+        "bytes": 214,
+        "sha256": "ba0d50a741b363a2e5fccc25bdf89bd64f85ad36195bca2ad96dbdbf787f4f38"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/fresh-import-selection.bin",
+        "bytes": 120,
+        "sha256": "af0bfe2bd475bcff7afff612bdf2a15e67d14c859cf3ed76e07d032a59715413"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/initial-selection.bin",
+        "bytes": 134,
+        "sha256": "b8667488f6e71c9e32f79348987f6566fa8e10336659381c2bfaed65652dc956"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/input_recipe.py",
+        "bytes": 4061,
+        "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+        "bytes": 2740,
+        "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/insert-nested.bin",
+        "bytes": 199,
+        "sha256": "8fe6baee48ca6b45ab9b0e4d845626c8da160cda91d681693e6d8b4159aa7f75"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/legal-noop.bin",
+        "bytes": 180,
+        "sha256": "751d8eceb463344ac66e2bc9802f3ccf7a88adb103d0f6a4d039e496990649ce"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/move-subtree.bin",
+        "bytes": 167,
+        "sha256": "4e1ec33db0a09e5679cedc580d5851e5a2da120e633f39ae0aeafc53298a521e"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/nochange-retains-redo.bin",
+        "bytes": 184,
+        "sha256": "2d695fecdd6c589408e42e97d529b312b3327e48732ab54bd5ea7f83eb34fb24"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/portable-A.json",
+        "bytes": 750,
+        "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/redo-retained-refusal.bin",
+        "bytes": 166,
+        "sha256": "4c032f927fb35b89e1fa6f19e591cd4c7e73c7f392af9ef0b2238db2e9e4acb9"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/reject-stale.bin",
+        "bytes": 164,
+        "sha256": "7d73ef76096a8af3b124f5a5e04d90aefba5457e6100dfce6e64259cbab02167"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/rejected-cycle.bin",
+        "bytes": 167,
+        "sha256": "251d901ef1b78eff2a101380cc9eb0b2db87593301844d8f34a342fae66dcdd9"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/replace-and-format.bin",
+        "bytes": 249,
+        "sha256": "634cdaf046b0ff97aca1d69a5f97b3e877335698d089e4630b8f358ad54f9d1e"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/select-backward.bin",
+        "bytes": 148,
+        "sha256": "01f2c9e085aa9d2b2e2c05b80897f2614cf21840b0ada30f64ae6dc6d1643c8c"
+      }
+    ]
+  },
+  "comparisonSource": {
+    "revision": "bdc17d7ce3ff9b506be92903628c91e0f0ddda06",
+    "tree": "735423d680afe8cbf0a34bc47545adc946a8f4df",
+    "scope": "Independent authored oracle, shared QA005 admission and QA007 plus lossless actual semantic comparison only; no measured engine or browser procedure mutation.",
+    "sourceChanges": [
+      {
+        "path": "tests/editor/wasm010-parity/README.md",
+        "bytes": 4370,
+        "sha256": "bf9e69839e905015f0720cbad2d7ab05a375412823bbcf72edc590fb2d1e1aba"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/calibrate.ts",
+        "bytes": 4834,
+        "sha256": "89e9a09d8db79b802dc1a4cf63c1428e1ff8ba3fb262ccef7c1def52956bf240"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/compare.ts",
+        "bytes": 23820,
+        "sha256": "90f93c6db1b607db6d377b3fdf9564af9e843255347576589a7b3466ac513436"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/expected-v1.json",
+        "bytes": 63968,
+        "sha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/portable-b.json",
+        "bytes": 920,
+        "sha256": "d1e346b888c20dc5b0b188025c1f31ac260f10032a1376bf57f79a3cf7633048"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/portable-c.json",
+        "bytes": 920,
+        "sha256": "53c0e076f983be04e40f9cda8f9ed26fdd8620791d25c201fca609f4cd1793f3"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/portable-d.json",
+        "bytes": 1026,
+        "sha256": "8f8b25364c76c4f3580f029e0fc68630ba72d3c1aa5a9cedc2329e6269788b09"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/portable-f.json",
+        "bytes": 1026,
+        "sha256": "a3fbd5be9740e5198528880d447ed148b8876cc0bbff1f2e32a2e67bf2dbda12"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/provenance.json",
+        "bytes": 3677,
+        "sha256": "1118716e7201e768ca3ac6eef0314756a2adc0a51c9d1f3f4430494884c6fb9f"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/registry-v1.json",
+        "bytes": 9468,
+        "sha256": "fd70a75854e915e12760843e8b672a6bb5e4bec32b69e07f5fd7d8732127f363"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/registry.ts",
+        "bytes": 2817,
+        "sha256": "7a17e8bb25e27d4a11901b37fe51557d808da1355f030f888ebe15674e78487f"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/tsconfig.json",
+        "bytes": 128,
+        "sha256": "46be4214b4462f3671993a70cf3f8764ce4691548b8d2c79464b0397a3872688"
+      },
+      {
+        "path": "tests/editor/wasm010-parity/wire.ts",
+        "bytes": 15050,
+        "sha256": "fdac8efb91582d8ebc11824a7db9b2904162d479d7d1ac4d76c86175012dc93a"
+      }
+    ]
+  },
+  "sourceAttribution": "Both native executables and both distinct emitted browser pairs were actually measured at the exact measured tree. The independent comparator and evidence documentation were integrated afterwards and do not reattribute those observations. Hosted topic/merge identities may differ; match the exact measured source tree.",
+  "fixture": {
+    "id": "wasm010-core026-portable-history",
+    "revision": 1,
+    "sourceProfile": "original synthetic CORE026 portable r0 translation",
+    "inputManifest": {
+      "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+      "bytes": 2740,
+      "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+    },
+    "expected": {
+      "path": "tests/editor/wasm010-parity/expected-v1.json",
+      "bytes": 63968,
+      "sha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b"
+    },
+    "registry": {
+      "path": "tests/editor/wasm010-parity/registry-v1.json",
+      "bytes": 9468,
+      "sha256": "fd70a75854e915e12760843e8b672a6bb5e4bec32b69e07f5fd7d8732127f363"
+    },
+    "provenance": {
+      "path": "tests/editor/wasm010-parity/provenance.json",
+      "bytes": 3677,
+      "sha256": "1118716e7201e768ca3ac6eef0314756a2adc0a51c9d1f3f4430494884c6fb9f"
+    },
+    "comparisonProcedure": {
+      "path": "tests/editor/wasm010-parity/compare.ts",
+      "bytes": 23820,
+      "sha256": "90f93c6db1b607db6d377b3fdf9564af9e843255347576589a7b3466ac513436"
+    },
+    "seedAdmissionNote": "Measured uppercase portable-A.json is not a direct QA005 locator. Its exact actual bytes and identity are separately pinned by the owner input manifest, which is itself admitted by unchanged QA005 scoped policy. No lowercase alias or shared policy relaxation."
+  },
+  "actualNative": {
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "observations": [
+      {
+        "actualExecutionSource": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "nativeReceipt": {
+          "path": "native-debug-receipt.json",
+          "bytes": 544,
+          "sha256": "9254c325f2c6e4ca01dede5299bc11d30b7284bfca94bcccc12058166cc53d4f"
+        },
+        "actual": {
+          "profile": "debug",
+          "artifact": {
+            "bytes": 21395488,
+            "sha256": "b53bace7392054771a945d9e8169b71504466884bd3ed26d4de3c0e7ef7cf2e4"
+          },
+          "actualObservation": {
+            "bytes": 209055,
+            "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+          },
+          "buildLog": {
+            "bytes": 465,
+            "sha256": "abe5f128c1acf75ed911f367af3dbd89591f9ddbd01aa643ab17a95ed4f0b345"
+          },
+          "testLog": {
+            "bytes": 209489,
+            "sha256": "25e3c05dfcd697b28baf84b666e668228e45658ee47e02d8783345d099ee1b91"
+          },
+          "status": "Pass"
+        },
+        "compilerArtifactRecord": {
+          "bytes": 5480,
+          "sha256": "59e7e60db6c2a211f325519f0f07b1c3e9488c9fd919965640137bdf9237fdbb"
+        },
+        "actualResult": "1 passed; 0 failed; 0 ignored"
+      },
+      {
+        "actualExecutionSource": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "nativeReceipt": {
+          "path": "native-release-receipt.json",
+          "bytes": 545,
+          "sha256": "1120cbfff8a35a2c87cd97e35101b347c3667f0a4f2a48a5736509cd7b386aac"
+        },
+        "actual": {
+          "profile": "release",
+          "artifact": {
+            "bytes": 2003640,
+            "sha256": "ed79177aa9e4963f0e49af7c0f6361f7ddfa228195ac6e0853690bb5c3212193"
+          },
+          "actualObservation": {
+            "bytes": 209055,
+            "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+          },
+          "buildLog": {
+            "bytes": 454,
+            "sha256": "2479adadd2d07be8e079474a16aa2a332ad70908dc146ad577f03243224581ed"
+          },
+          "testLog": {
+            "bytes": 209480,
+            "sha256": "5a233326e265a10dd3d9fccd838a17d52ce85fce5a1c39f46d5a646073ca4c12"
+          },
+          "status": "Pass"
+        },
+        "compilerArtifactRecord": {
+          "bytes": 5510,
+          "sha256": "2cf4c74b66d71d60a5025417bdf34528c40ed766fcda745254c58e2c4ec6f328"
+        },
+        "actualResult": "1 passed; 0 failed; 0 ignored"
+      }
+    ]
+  },
+  "actualBrowser": {
+    "runtimeReceipt": {
+      "path": "browser-run-receipt.json",
+      "bytes": 10854,
+      "sha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7"
+    },
+    "actualStatus": "Pass",
+    "browserExecuted": true,
+    "browserVersion": "156.0.8078.159",
+    "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+    "playwrightVersion": "1.62.0",
+    "sandboxActualArgsVerified": true,
+    "identityUnchanged": true,
+    "targets": {
+      "sealed": {
+        "actualStatus": "Pass scoped observed execution",
+        "observationPath": "sealed-actual-observation.json",
+        "observationBytes": 209055,
+        "observationSha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21",
+        "allRequestsLocal": true,
+        "pageErrorCount": 0,
+        "consoleCount": 0
+      },
+      "ordinary": {
+        "actualStatus": "Pass scoped observed execution",
+        "observationPath": "ordinary-actual-observation.json",
+        "observationBytes": 57087,
+        "observationSha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9",
+        "allRequestsLocal": true,
+        "pageErrorCount": 0,
+        "consoleCount": 0
+      }
+    },
+    "matchedCommonSteps": [
+      "initial-selection",
+      "insert-nested",
+      "select-backward",
+      "move-subtree",
+      "replace-and-format",
+      "failed-staged-duplicate",
+      "rejected-cycle",
+      "reject-stale",
+      "legal-noop"
+    ],
+    "artifactIdentities": {
+      "sealed": {
+        "scope": "wasm010-sealed-parity-fixture-v1",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "manifestSha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+        "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+        "approvedRecordSha256": "9433cb1fa4afb896968ca87c6f3163d6ae66dcf47570d1645b786d2b77d18723",
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "sizeBytes": 770324,
+            "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f"
+          },
+          {
+            "kind": "generated-glue",
+            "sizeBytes": 43684,
+            "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18"
+          },
+          {
+            "kind": "generated-js-types",
+            "sizeBytes": 12667,
+            "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d"
+          },
+          {
+            "kind": "generated-wasm-types",
+            "sizeBytes": 7474,
+            "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2"
+          },
+          {
+            "kind": "js-wrapper",
+            "sizeBytes": 11609,
+            "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c"
+          },
+          {
+            "kind": "js-wrapper-types",
+            "sizeBytes": 325,
+            "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504"
+          }
+        ],
+        "cargoFlags": [
+          "--locked",
+          "--offline",
+          "--release",
+          "--target",
+          "wasm32-unknown-unknown",
+          "-p",
+          "solace-wasm",
+          "--jobs",
+          "2",
+          "--features",
+          "parity-verification"
+        ],
+        "sealedExportDeclarations": true
+      },
+      "ordinary": {
+        "scope": "wasm007-explicit-exchange-v1",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "manifestSha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+        "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+        "approvedRecordSha256": "837dc5d52cbc34e320bac39e074d15c371b2fc050aca5d40135c3a9026dae362",
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "sizeBytes": 682792,
+            "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206"
+          },
+          {
+            "kind": "generated-glue",
+            "sizeBytes": 42955,
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+          },
+          {
+            "kind": "generated-js-types",
+            "sizeBytes": 12383,
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+          },
+          {
+            "kind": "generated-wasm-types",
+            "sizeBytes": 7316,
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+          },
+          {
+            "kind": "js-wrapper",
+            "sizeBytes": 75742,
+            "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee"
+          },
+          {
+            "kind": "js-wrapper-types",
+            "sizeBytes": 11058,
+            "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+          }
+        ],
+        "cargoFlags": [
+          "--locked",
+          "--offline",
+          "--release",
+          "--target",
+          "wasm32-unknown-unknown",
+          "-p",
+          "solace-wasm",
+          "--jobs",
+          "2"
+        ],
+        "sealedExportDeclarations": false
+      }
+    },
+    "producers": [
+      {
+        "target": "sealed",
+        "actualExecutionSource": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "producerReceipt": {
+          "bytes": 8964,
+          "sha256": "87046e7c3727fbbe08097abdcf034693975d3396f24a4e60d4501f1f583852c6"
+        },
+        "status": "Pass",
+        "browserRuntimeStatusAtBuild": "Not run",
+        "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+        "manifestSha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+        "approvedRecordSha256": "9433cb1fa4afb896968ca87c6f3163d6ae66dcf47570d1645b786d2b77d18723",
+        "buildTools": {
+          "bun": "1.5.0",
+          "cargo": "1.101.0",
+          "rustc": "1.101.0",
+          "wasmBindgenCli": "0.2.131"
+        },
+        "targetStdFileCount": 54,
+        "targetTriple": "wasm32-unknown-unknown",
+        "lockedArchives": [
+          {
+            "name": "block-buffer",
+            "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+            "sizeBytes": 16321,
+            "version": "0.12.3"
+          },
+          {
+            "name": "bumpalo",
+            "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+            "sizeBytes": 99233,
+            "version": "3.20.4"
+          },
+          {
+            "name": "cfg-if",
+            "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+            "sizeBytes": 9578,
+            "version": "1.0.5"
+          },
+          {
+            "name": "cpufeatures",
+            "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+            "sizeBytes": 26299,
+            "version": "0.3.2"
+          },
+          {
+            "name": "crypto-common",
+            "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+            "sizeBytes": 15449,
+            "version": "0.2.2"
+          },
+          {
+            "name": "digest",
+            "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+            "sizeBytes": 28955,
+            "version": "0.11.3"
+          },
+          {
+            "name": "hybrid-array",
+            "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+            "sizeBytes": 37092,
+            "version": "0.4.16"
+          },
+          {
+            "name": "libc",
+            "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+            "sizeBytes": 866801,
+            "version": "0.2.192"
+          },
+          {
+            "name": "proc-macro2",
+            "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+            "sizeBytes": 60603,
+            "version": "1.0.113"
+          },
+          {
+            "name": "quote",
+            "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+            "sizeBytes": 31622,
+            "version": "1.0.47"
+          },
+          {
+            "name": "rustversion",
+            "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+            "sizeBytes": 21013,
+            "version": "1.0.23"
+          },
+          {
+            "name": "sha2",
+            "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+            "sizeBytes": 33999,
+            "version": "0.11.3"
+          },
+          {
+            "name": "syn",
+            "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+            "sizeBytes": 314569,
+            "version": "3.0.12"
+          },
+          {
+            "name": "typenum",
+            "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "sizeBytes": 105479,
+            "version": "1.20.1"
+          },
+          {
+            "name": "unicode-ident",
+            "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+            "sizeBytes": 48807,
+            "version": "1.0.27"
+          },
+          {
+            "name": "unicode-segmentation",
+            "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+            "sizeBytes": 112325,
+            "version": "1.13.3"
+          },
+          {
+            "name": "wasm-bindgen",
+            "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+            "sizeBytes": 85905,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-macro",
+            "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+            "sizeBytes": 9627,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-macro-support",
+            "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+            "sizeBytes": 130896,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-shared",
+            "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+            "sizeBytes": 13715,
+            "version": "0.2.131"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f",
+            "sizeBytes": 770324
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18",
+            "sizeBytes": 43684
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d",
+            "sizeBytes": 12667
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2",
+            "sizeBytes": 7474
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c",
+            "sizeBytes": 11609
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504",
+            "sizeBytes": 325
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+            "sizeBytes": 4089
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "31d2ab929f8d68cba188c10406b65cca9d33cdf2b74ca2286e4b426264459fb6",
+            "sizeBytes": 822691
+          }
+        ],
+        "steps": [
+          {
+            "procedure": "cargo-build.log",
+            "exitCode": 0,
+            "log": {
+              "bytes": 835,
+              "sha256": "d32b4c35eed3d06fe23bb1362f9a8a7d58dddbfe8e10e850704dda2d0cebd953"
+            }
+          },
+          {
+            "procedure": "wasm-bindgen.log",
+            "exitCode": 0,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        ],
+        "independentByteCheck": {
+          "artifacts": [
+            {
+              "kind": "wasm-module",
+              "sha256": "b5c6cb263c6002923172dc0a582918cadf373d8b39118962ff89d1ca9c49c12f",
+              "sizeBytes": 770324
+            },
+            {
+              "kind": "generated-glue",
+              "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18",
+              "sizeBytes": 43684
+            },
+            {
+              "kind": "generated-js-types",
+              "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d",
+              "sizeBytes": 12667
+            },
+            {
+              "kind": "generated-wasm-types",
+              "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2",
+              "sizeBytes": 7474
+            },
+            {
+              "kind": "js-wrapper",
+              "sha256": "386a9bec41948b81718593ec38395a6484a86bd4e654b7f559defe24ee59a52c",
+              "sizeBytes": 11609
+            },
+            {
+              "kind": "js-wrapper-types",
+              "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504",
+              "sizeBytes": 325
+            }
+          ],
+          "browserRuntimeStatus": "Not run",
+          "buildPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+          "manifestSha256": "919ef29ab483367196dda00d87a07e77984602ef8eb14dd8ddbc3519484a993d",
+          "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "status": "Pass"
+        }
+      },
+      {
+        "target": "ordinary",
+        "actualExecutionSource": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "producerReceipt": {
+          "bytes": 8921,
+          "sha256": "5b6b7b6bfd73a54d56378b7486eef87e1428518e9ee5e2f0b07d5e9157c4454e"
+        },
+        "status": "Pass",
+        "browserRuntimeStatusAtBuild": "Not run",
+        "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+        "manifestSha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+        "approvedRecordSha256": "837dc5d52cbc34e320bac39e074d15c371b2fc050aca5d40135c3a9026dae362",
+        "buildTools": {
+          "bun": "1.5.0",
+          "cargo": "1.101.0",
+          "rustc": "1.101.0",
+          "wasmBindgenCli": "0.2.131"
+        },
+        "targetStdFileCount": 54,
+        "targetTriple": "wasm32-unknown-unknown",
+        "lockedArchives": [
+          {
+            "name": "block-buffer",
+            "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+            "sizeBytes": 16321,
+            "version": "0.12.3"
+          },
+          {
+            "name": "bumpalo",
+            "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+            "sizeBytes": 99233,
+            "version": "3.20.4"
+          },
+          {
+            "name": "cfg-if",
+            "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+            "sizeBytes": 9578,
+            "version": "1.0.5"
+          },
+          {
+            "name": "cpufeatures",
+            "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+            "sizeBytes": 26299,
+            "version": "0.3.2"
+          },
+          {
+            "name": "crypto-common",
+            "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+            "sizeBytes": 15449,
+            "version": "0.2.2"
+          },
+          {
+            "name": "digest",
+            "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+            "sizeBytes": 28955,
+            "version": "0.11.3"
+          },
+          {
+            "name": "hybrid-array",
+            "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+            "sizeBytes": 37092,
+            "version": "0.4.16"
+          },
+          {
+            "name": "libc",
+            "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+            "sizeBytes": 866801,
+            "version": "0.2.192"
+          },
+          {
+            "name": "proc-macro2",
+            "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+            "sizeBytes": 60603,
+            "version": "1.0.113"
+          },
+          {
+            "name": "quote",
+            "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+            "sizeBytes": 31622,
+            "version": "1.0.47"
+          },
+          {
+            "name": "rustversion",
+            "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+            "sizeBytes": 21013,
+            "version": "1.0.23"
+          },
+          {
+            "name": "sha2",
+            "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+            "sizeBytes": 33999,
+            "version": "0.11.3"
+          },
+          {
+            "name": "syn",
+            "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+            "sizeBytes": 314569,
+            "version": "3.0.12"
+          },
+          {
+            "name": "typenum",
+            "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+            "sizeBytes": 105479,
+            "version": "1.20.1"
+          },
+          {
+            "name": "unicode-ident",
+            "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+            "sizeBytes": 48807,
+            "version": "1.0.27"
+          },
+          {
+            "name": "unicode-segmentation",
+            "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+            "sizeBytes": 112325,
+            "version": "1.13.3"
+          },
+          {
+            "name": "wasm-bindgen",
+            "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+            "sizeBytes": 85905,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-macro",
+            "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+            "sizeBytes": 9627,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-macro-support",
+            "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+            "sizeBytes": 130896,
+            "version": "0.2.131"
+          },
+          {
+            "name": "wasm-bindgen-shared",
+            "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+            "sizeBytes": 13715,
+            "version": "0.2.131"
+          }
+        ],
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206",
+            "sizeBytes": 682792
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee",
+            "sizeBytes": 75742
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+            "sizeBytes": 11058
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+            "sizeBytes": 5110
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "5c8ffa2dff39d1745cc8363da760d61aac542be35bae6acfd171c9f8a5226cc3",
+            "sizeBytes": 734630
+          }
+        ],
+        "steps": [
+          {
+            "procedure": "cargo-build.log",
+            "exitCode": 0,
+            "log": {
+              "bytes": 835,
+              "sha256": "cbbbf820ab16f55de514ece7182245aade7184d7ec78f6812faad74b1f911014"
+            }
+          },
+          {
+            "procedure": "wasm-bindgen.log",
+            "exitCode": 0,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        ],
+        "independentByteCheck": {
+          "artifacts": [
+            {
+              "kind": "wasm-module",
+              "sha256": "541020e7812194d00e83fcb550b06c6e02b51170c9fc1a82072efbbe59bee206",
+              "sizeBytes": 682792
+            },
+            {
+              "kind": "generated-glue",
+              "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+              "sizeBytes": 42955
+            },
+            {
+              "kind": "generated-js-types",
+              "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+              "sizeBytes": 12383
+            },
+            {
+              "kind": "generated-wasm-types",
+              "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+              "sizeBytes": 7316
+            },
+            {
+              "kind": "js-wrapper",
+              "sha256": "1b0d99dd82290d75e1793d0fd3a0b79723ae124928214ad7f4dd14e1710067ee",
+              "sizeBytes": 75742
+            },
+            {
+              "kind": "js-wrapper-types",
+              "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+              "sizeBytes": 11058
+            }
+          ],
+          "browserRuntimeStatus": "Not run",
+          "buildPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+          "manifestSha256": "4b2acec8cc3e475e4ac467958b391ad9a76a9023192fa531c895901abf2013ee",
+          "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+          "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+          "status": "Pass"
+        }
+      }
+    ]
+  },
+  "rawObservations": {
+    "sealed": {
+      "path": "sealed-actual-observation.json.gz",
+      "compression": "gzip, mtime 0, empty original filename",
+      "packed": {
+        "bytes": 5742,
+        "sha256": "ed86a45a061a0336c43ef58ec97700bb8083f3c5fa9136b0554382f27c3fe40e"
+      },
+      "uncompressed": {
+        "bytes": 209055,
+        "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+      }
+    },
+    "ordinary": {
+      "path": "ordinary-actual-observation.json.gz",
+      "compression": "gzip, mtime 0, empty original filename",
+      "packed": {
+        "bytes": 2166,
+        "sha256": "ddaa0dd0164d72419989b48e13aa2f83cf5e7dc904b6670b37797f04d500a618"
+      },
+      "uncompressed": {
+        "bytes": 57087,
+        "sha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9"
+      }
+    }
+  },
+  "semanticComparison": {
+    "actualNativeDebugVersusActualSealedBrowser": {
+      "status": "Pass",
+      "report": {
+        "bytes": 2140,
+        "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+      }
+    },
+    "actualNativeReleaseVersusActualSealedBrowser": {
+      "status": "Pass",
+      "report": {
+        "bytes": 2140,
+        "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+      }
+    },
+    "actualReport": {
+      "scope": "sealed-fixed-fixture-semantic-comparison-only",
+      "fixtureSha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b",
+      "native": {
+        "status": "Pass",
+        "steps": 21,
+        "ordinary": 5,
+        "specializedReplay": 7,
+        "qa007Records": 14,
+        "exchange": "Pass",
+        "segments": [
+          {
+            "traceId": "wasm010-core026-initial",
+            "records": 9
+          },
+          {
+            "traceId": "wasm010-core026-retained-refusal",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-delete",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-divergence",
+            "records": 3
+          }
+        ],
+        "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+      },
+      "fixtureAdmissions": [
+        {
+          "target": "rust-native-debug",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "target": "rust-native-release",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "target": "sandboxed-chromium-wasm010-sealed-verification",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        }
+      ],
+      "browser": {
+        "status": "Pass",
+        "steps": 21,
+        "ordinary": 5,
+        "specializedReplay": 7,
+        "qa007Records": 14,
+        "exchange": "Pass",
+        "segments": [
+          {
+            "traceId": "wasm010-core026-initial",
+            "records": 9
+          },
+          {
+            "traceId": "wasm010-core026-retained-refusal",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-delete",
+            "records": 1
+          },
+          {
+            "traceId": "wasm010-core026-divergence",
+            "records": 3
+          }
+        ],
+        "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+      },
+      "browserBinding": {
+        "receiptSha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7",
+        "sourceRevision": "4cdcdc5787c68f4ed15504b4af7ad1a7eb1c87f5",
+        "sourceTree": "09e2a1868b43c129225b48bcab9e09d92cf8c5e0",
+        "sealedPairId": "c577d6b1cef4cfcddb5fd0c7ca8c8f20b079f540ec46e752a886bcc9177205c0",
+        "ordinaryPairId": "419d23c09e2a524acde17222917316da0628d0c64204ba74667f37568559c589",
+        "commonSteps": 9
+      },
+      "exactBoth": true,
+      "comparisonStatus": "Pass",
+      "limitation": "Native execution source/receipt and browser producer/artifact/runtime independently reviewed separately. Not general or product history parity."
+    },
+    "allThreeActualSealedRawIdentical": true,
+    "sharedQA005Registry": {
+      "status": "Pass",
+      "report": {
+        "bytes": 792,
+        "sha256": "daecdba0d5ec271b7ab8f1999797b713204f96eea843a84d32c1471969903504"
+      },
+      "actualRows": [
+        {
+          "admission": "Pass",
+          "target": "rust-native-debug",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "admission": "Pass",
+          "target": "rust-native-release",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "admission": "Pass",
+          "target": "sandboxed-chromium-wasm010-sealed-verification",
+          "fixtures": [
+            {
+              "id": "wasm010-core026-portable-history",
+              "revision": 1,
+              "inputs": 7
+            },
+            {
+              "id": "wasm010-core026-command-frames",
+              "revision": 1,
+              "inputs": 14
+            }
+          ]
+        },
+        {
+          "calibration": "altered-input",
+          "admissionCode": "digest-mismatch",
+          "status": "Pass"
+        },
+        {
+          "calibration": "unregistered-default-browser",
+          "admissionCode": "target-mismatch",
+          "status": "Pass"
+        }
+      ],
+      "uppercaseDirectLocatorControl": {
+        "scope": "Existing measured seed uppercase direct QA005 locator refused by existing grammar; exact seed identity separately pinned through admitted original input manifest. No policy change or alias.",
+        "actualControlLog": {
+          "bytes": 190,
+          "sha256": "50d66c8db2aabab19cc7132c8114f9462517b377aab99dbb429eb81200dcefa7"
+        },
+        "observed": {
+          "scope": "QA005 direct existing-uppercase-locator control; actual owner input remains unchanged and pinned by independently admitted manifest",
+          "status": "Pass",
+          "observedCode": "path-refused"
+        }
+      }
+    },
+    "disposableActualCopyCalibrations": {
+      "status": "Pass",
+      "cases": 14,
+      "report": {
+        "bytes": 2548,
+        "sha256": "7d163764497bfaaf52a3fb16f31e6a69d535dc15ba44f285a258ca51fce2a5ea"
+      },
+      "observedResults": [
+        {
+          "calibration": "qa007-valid-mark-member-drift",
+          "status": "Pass",
+          "actualSharedComparatorRefusal": {
+            "stepId": "replace-and-format",
+            "stepIndex": 4,
+            "field": "after.document.blocks.P3.markRuns[1].marks.length",
+            "code": "value-mismatch"
+          }
+        },
+        {
+          "calibration": "qa007-refused-index-drift",
+          "status": "Pass",
+          "actualSharedComparatorRefusal": {
+            "stepId": "failed-staged-duplicate",
+            "stepIndex": 5,
+            "field": "result.refusal.operationIndex",
+            "code": "value-mismatch"
+          }
+        },
+        {
+          "calibration": "qa007-same-membership-order-normalized",
+          "status": "Pass"
+        },
+        {
+          "calibration": "valid-mark-membership-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "replace-and-format",
+            "stepIndex": 4,
+            "field": "after.document.rows[4].markRuns[1].marks.length",
+            "matched": 4
+          }
+        },
+        {
+          "calibration": "valid-mark-span-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "replace-and-format",
+            "stepIndex": 4,
+            "field": "after.document.rows[4].markRuns[1].endByte",
+            "matched": 4
+          }
+        },
+        {
+          "calibration": "valid-compact-replaced-span-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "replace-and-format",
+            "stepIndex": 4,
+            "field": "result.response.records[0]",
+            "matched": 4
+          }
+        },
+        {
+          "calibration": "late-refusal-index-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "failed-staged-duplicate",
+            "stepIndex": 5,
+            "field": "result.refusal.operationIndex",
+            "matched": 5
+          }
+        },
+        {
+          "calibration": "actual-stage-count-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "replace-and-format",
+            "stepIndex": 4,
+            "field": "result.operationCounts[1].textBytes",
+            "matched": 4
+          }
+        },
+        {
+          "calibration": "group-order-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "undo-format",
+            "stepIndex": 9,
+            "field": "after.history.undo[0].firstRevision",
+            "matched": 9
+          }
+        },
+        {
+          "calibration": "specialized-replay-cause-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "undo-format",
+            "stepIndex": 9,
+            "field": "result.response.cause",
+            "matched": 9
+          }
+        },
+        {
+          "calibration": "reordered-step",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "failed-staged-duplicate",
+            "stepIndex": 5,
+            "field": "id",
+            "matched": 5
+          }
+        },
+        {
+          "calibration": "missing-final-step",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": "redo-empty",
+            "stepIndex": 20,
+            "field": "id.missing-step",
+            "matched": 20
+          }
+        },
+        {
+          "calibration": "fresh-export-target-refusal-drift",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": null,
+            "stepIndex": null,
+            "field": "exchange.badTargetDiagnostic",
+            "matched": 21
+          }
+        },
+        {
+          "calibration": "duplicate-json-key",
+          "status": "Pass",
+          "expectedRefusal": {
+            "status": "Fail",
+            "stepId": null,
+            "stepIndex": null,
+            "field": "receipt.duplicateKey",
+            "matched": 0
+          }
+        }
+      ]
+    },
+    "missingBrowserRunReceipt": {
+      "actualExitCode": 1,
+      "status": "Not run",
+      "report": {
+        "bytes": 1028,
+        "sha256": "e4e50a237dafd0602891952f3b4bb380010415192bf4d1ae62e40f5cccc1caa3"
+      },
+      "observed": {
+        "scope": "native-only-companion-audit-not-paired",
+        "fixtureSha256": "cceb5c9d8c4b1ef09128d6d72897accf16c5a6dce511dfea9ab0f2c5295b992b",
+        "native": {
+          "status": "Pass",
+          "steps": 21,
+          "ordinary": 5,
+          "specializedReplay": 7,
+          "qa007Records": 14,
+          "exchange": "Pass",
+          "segments": [
+            {
+              "traceId": "wasm010-core026-initial",
+              "records": 9
+            },
+            {
+              "traceId": "wasm010-core026-retained-refusal",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-delete",
+              "records": 1
+            },
+            {
+              "traceId": "wasm010-core026-divergence",
+              "records": 3
+            }
+          ],
+          "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+        },
+        "fixtureAdmissions": [
+          {
+            "target": "rust-native-debug",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          },
+          {
+            "target": "rust-native-release",
+            "fixtures": [
+              {
+                "id": "wasm010-core026-portable-history",
+                "revision": 1,
+                "inputs": 7
+              },
+              {
+                "id": "wasm010-core026-command-frames",
+                "revision": 1,
+                "inputs": 14
+              }
+            ]
+          }
+        ],
+        "browser": "Not run",
+        "comparisonStatus": "Not run",
+        "reason": "exact-browser-observation-and-run-receipt-required"
+      }
+    },
+    "archivalReadback": {
+      "status": "Pass",
+      "scope": "Read-only repetition of documented comparator on the retained pre-existing byte-identical raw observations and actual distinct execution receipts; not new target execution.",
+      "registry": {
+        "bytes": 792,
+        "sha256": "daecdba0d5ec271b7ab8f1999797b713204f96eea843a84d32c1471969903504"
+      },
+      "comparison": {
+        "bytes": 2140,
+        "sha256": "2f649dfdfbb130e9c2b89bd4610d6ff573ca003bcc2026d842e8b976e7a628b9"
+      },
+      "calibration": {
+        "bytes": 2548,
+        "sha256": "7d163764497bfaaf52a3fb16f31e6a69d535dc15ba44f285a258ca51fce2a5ea"
+      }
+    }
+  },
+  "defaultAndFeatureVerification": [
+    {
+      "scope": "Default native core unit/undo/redo/guarded/projected/original CORE026 scope",
+      "status": "Pass",
+      "tested": 46,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 6,
+      "log": {
+        "bytes": 5976,
+        "sha256": "699326df7ed37beb582c52a271e13bc76241007764791eb19285ae3ca05fce42"
+      }
+    },
+    {
+      "scope": "Feature native core unit/projection scope including artificial lower-budget real candidate control",
+      "status": "Pass",
+      "tested": 22,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 2,
+      "log": {
+        "bytes": 2781,
+        "sha256": "a3a74a7b0ce35776ff9b41f31d7d46369c3b8131fb863dc6119ea6dd7814d1e9"
+      }
+    },
+    {
+      "scope": "Default native WASM crate (parity feature absent)",
+      "status": "Pass",
+      "tested": 45,
+      "failed": 0,
+      "ignored": 0,
+      "suiteSummaries": 12,
+      "log": {
+        "bytes": 7217,
+        "sha256": "b329fc650da4715db3943993448123dc7dbf8645fc7ebb6f7763e013fda075be"
+      }
+    },
+    {
+      "scope": "Default native strict all targets",
+      "status": "Pass",
+      "log": {
+        "bytes": 464,
+        "sha256": "c8da8f30b2e376334aae32007f137bd47e16d738b0cdbfc69665cfe8532c5580"
+      }
+    },
+    {
+      "scope": "Feature native strict all targets",
+      "status": "Pass",
+      "log": {
+        "bytes": 422,
+        "sha256": "5155ffc0e6afbfcc51e75604ddc06b8c718709bcf0b3f68d5b002b50cd792e3b"
+      }
+    },
+    {
+      "scope": "Default wasm32 strict compile-only",
+      "status": "Pass",
+      "log": {
+        "bytes": 841,
+        "sha256": "1ac1c23bb1e682d10c170ccd2b2c80c4071183bbff6726dd17932f01d3c71a19"
+      }
+    },
+    {
+      "scope": "Feature wasm32 strict compile-only",
+      "status": "Pass",
+      "log": {
+        "bytes": 422,
+        "sha256": "03c892a880bd9963e6c4a2c06366610791bf914309a011f030660f1a6bb66d81"
+      }
+    },
+    {
+      "scope": "Rust format",
+      "status": "Pass",
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "scope": "Locked Cargo metadata",
+      "status": "Pass",
+      "log": {
+        "bytes": 103090,
+        "sha256": "33990c3874eaa28b71a468a20900dd8c1cc7e82c3edcc812e77adacffc7dff6c"
+      }
+    },
+    {
+      "scope": "Manifest boundary graph",
+      "status": "Pass",
+      "log": {
+        "bytes": 2485,
+        "sha256": "8292b3bb7b77895cc38dc7513a9b8abb7cbb4b41c8be12ebc7b2b2c539c03672"
+      }
+    },
+    {
+      "scope": "Repository structural check",
+      "status": "Pass",
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "scope": "Static artifact verifier controls (4 tests)",
+      "status": "Pass",
+      "log": {
+        "bytes": 102,
+        "sha256": "b6a161abed43b9a0dba9259cd451b39b20b10425ac13cc14786554c0e6fac7f1"
+      }
+    },
+    {
+      "scope": "Static browser receipt controls (3 tests)",
+      "status": "Pass",
+      "log": {
+        "bytes": 101,
+        "sha256": "33060fd73862c5e1af97335504d5b45211fce6d229657f556d8deceeadc52ce4"
+      }
+    },
+    {
+      "scope": "Static loader controls (3 tests, 7 expectations)",
+      "status": "Pass",
+      "log": {
+        "bytes": 426,
+        "sha256": "c1f6349eacfa8da3371d934b6bc9b63d7187f544072260d73e06c8d0c5fa1479"
+      }
+    }
+  ],
+  "priorPrerequisiteRefusals": [
+    {
+      "scope": "Initial manifest graph shell omitted pinned local Cargo; no graph qualification. Same exact source corrected with pinned invocation.",
+      "status": "Fail",
+      "log": {
+        "bytes": 1266,
+        "sha256": "639843950ff0fe0b112e485056564996298c7b948fbcf1a5d31072fd988ef2e6"
+      }
+    },
+    {
+      "scope": "Initial QA integration shell omitted frozen Bun declarations; TS2688; no comparison ran. Frozen offline dependency install with lock unchanged, then actual compare.",
+      "status": "Not run",
+      "detail": {
+        "bytes": 147,
+        "sha256": "328c24751340e8e0226e30cb8c097bf122408fc464d6da653797507f8c107a2f"
+      },
+      "correctedFrozenInstall": {
+        "bytes": 83,
+        "sha256": "fb28cf62467b5f4655485a0faf296522b7ed420157149efa95a326c91684a54c"
+      }
+    }
+  ],
+  "coverageLimits": {
+    "history": "21 actual steps with 12 Changed including seven genuine history replays, four typed rejections, three actual NoChange including one explicit selection-marker validation, two EmptyHistory. Actual specialized recovery uses complete projection/capture acknowledgement and restored selection. The original CORE026 tests of a consumer's unrecovered WrongBase and repeated reapply are inherited reference/provenance, not newly executed in this trace.",
+    "format": "Actual final canonical known same-fixture export/preview/explicit fresh import/re-export and incompatible format target/source refusal; no opaque edit/migration/loss or user data.",
+    "ordinaryBrowser": "Nine overlapping actual observable ABI5 prefix steps; default generated sealed exports absent, no public history access, no fabricated history observation in ordinary browser.",
+    "otherTargets": "Not run or Not applicable to this scope: mobile, DOM renderer, real IME, persistence, remote collaboration, general Unicode/performance/release/hosted qualification.",
+    "gateDecision": "Pending separate SQA-S1 independent required-row review and project owner decision."
+  }
+}
