@@ -6,10 +6,13 @@ const MAX_METADATA=16384, MAX_TOTAL=134217728, MAX_CHUNK=1048576, MAX_COMMAND=67
 // Unexpanded source template defaults to the original bootstrap. The
 // clean producer replaces this exact profile token.
 const PROFILE="__SOLACE_HANDLE_PROFILE__";
-const PATCH_PROFILE=PROFILE==="patches";
+const EXCHANGE_PROFILE=PROFILE==="exchange";
+const PATCH_PROFILE=PROFILE==="patches"||EXCHANGE_PROFILE;
 const DISPATCH_PROFILE=PROFILE==="dispatch"||PATCH_PROFILE;
 const HANDLE_PROFILE=PROFILE==="handles"||DISPATCH_PROFILE;
-const FAMILIES=PATCH_PROFILE
+const FAMILIES=EXCHANGE_PROFILE
+  ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-compact-v1","read-compact-result-v1","check-patch-continuity-v1","carry-held-context-v1","close-handle-v1","teardown-handles-v1","begin-snapshot-v1","begin-portable-export-v1","read-exchange-chunk-v1","complete-exchange-transfer-v1","adopt-completed-snapshot-v1","begin-portable-import-v1","write-import-chunk-v1","preview-import-v1","accept-known-import-v1","cancel-exchange-transfer-v1"]
+  :PATCH_PROFILE
   ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-compact-v1","read-compact-result-v1","check-patch-continuity-v1","carry-held-context-v1","close-handle-v1","teardown-handles-v1"]
   :DISPATCH_PROFILE
   ?["open-projected-known-portable-v1","read-known-handle-state-v1","read-dispatch-context-v1","dispatch-control-v1","close-handle-v1","teardown-handles-v1"]
@@ -17,16 +20,16 @@ const FAMILIES=PATCH_PROFILE
   ?["open-known-portable-handles-v1","read-known-handle-state-v1","close-handle-v1","teardown-handles-v1"]
   :["open-known-portable-v1","read-known-state-v1","cleanup-bootstrap-v1"];
 const STATIC={
-  schema:PATCH_PROFILE?"solace.wasm-patches-artifact.v1":DISPATCH_PROFILE?"solace.wasm-dispatch-artifact.v1":HANDLE_PROFILE?"solace.wasm-handles-artifact.v1":"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,
-  scope:PATCH_PROFILE?"wasm006-compact-patches-v1":DISPATCH_PROFILE?"wasm005-revisioned-dispatch-v1":HANDLE_PROFILE?"wasm004-handles-v1":"wasm003-bootstrap-v1",
-  bridgeDesign:"wasm-bridge-v1",abiRevision:PATCH_PROFILE?4:DISPATCH_PROFILE?3:HANDLE_PROFILE?2:1,
-  wireKind:PATCH_PROFILE?"wasm006-bounded-compact-patch-v1":DISPATCH_PROFILE?"wasm005-bounded-dispatch-v1":HANDLE_PROFILE?"wasm004-known-handle-read-close-v1":"wasm003-known-portable-read-v1",wireRevision:1,
-  actualFamilies:FAMILIES,unavailableFullFamilies:HANDLE_PROFILE?["dispatch","explicit-snapshot"]:["dispatch","explicit-snapshot","close"],
+  schema:EXCHANGE_PROFILE?"solace.wasm-exchange-artifact.v1":PATCH_PROFILE?"solace.wasm-patches-artifact.v1":DISPATCH_PROFILE?"solace.wasm-dispatch-artifact.v1":HANDLE_PROFILE?"solace.wasm-handles-artifact.v1":"solace.wasm-bootstrap-artifact.v1",metadataVersion:1,
+  scope:EXCHANGE_PROFILE?"wasm007-explicit-exchange-v1":PATCH_PROFILE?"wasm006-compact-patches-v1":DISPATCH_PROFILE?"wasm005-revisioned-dispatch-v1":HANDLE_PROFILE?"wasm004-handles-v1":"wasm003-bootstrap-v1",
+  bridgeDesign:"wasm-bridge-v1",abiRevision:EXCHANGE_PROFILE?5:PATCH_PROFILE?4:DISPATCH_PROFILE?3:HANDLE_PROFILE?2:1,
+  wireKind:EXCHANGE_PROFILE?"wasm007-bounded-snapshot-exchange-v1":PATCH_PROFILE?"wasm006-bounded-compact-patch-v1":DISPATCH_PROFILE?"wasm005-bounded-dispatch-v1":HANDLE_PROFILE?"wasm004-known-handle-read-close-v1":"wasm003-known-portable-read-v1",wireRevision:1,
+  actualFamilies:FAMILIES,unavailableFullFamilies:EXCHANGE_PROFILE?["dispatch"]:HANDLE_PROFILE?["dispatch","explicit-snapshot"]:["dispatch","explicit-snapshot","close"],
   validationProfile:"core-validation-v1",segmentationProfile:"uax29-17.0.0-default-egc",
   portableReader:{format:"solace.document",formatVersion:1,encoding:"utf8-json",editableScope:"known compatible schema with no opaque feature declarations"},
   initializationModes:["explicit-verified-local-resource-bytes"],
   limits:{metadataBytes:16384,artifactEntries:32,identityUtf8Bytes:256,initializationAggregateBinaryBytes:MAX_TOTAL,
-    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,...(HANDLE_PROFILE?{bridgeLiveHandles:16}:{bootstrapLiveSessions:1}),...(DISPATCH_PROFILE?{bridgeCommandBytes:MAX_COMMAND,bridgeBulkProjectionBytes:MAX_TOTAL}:{}),...(PATCH_PROFILE?{bridgeDeltaBytes:16777216}:{})}
+    singleChunkPortableOpenBytes:MAX_CHUNK,singleReadBodyBytes:MAX_CHUNK,controlBytes:4096,typedDiagnosticBytes:1024,...(HANDLE_PROFILE?{bridgeLiveHandles:16}:{bootstrapLiveSessions:1}),...(DISPATCH_PROFILE?{bridgeCommandBytes:MAX_COMMAND,bridgeBulkProjectionBytes:MAX_TOTAL}:{}),...(PATCH_PROFILE?{bridgeDeltaBytes:16777216}:{}),...(EXCHANGE_PROFILE?{bridgeBulkTransferBytes:MAX_TOTAL,bridgeChunkBytes:MAX_CHUNK,activeBulkTransfers:1}:{})}
 };
 const PATHS={
   "wasm-module":"generated/solace_wasm_bg.wasm","generated-glue":"generated/solace_wasm.js",
@@ -314,6 +317,7 @@ function normalizeNativeFailure(value, context) {
   const readOrOpen=context==="open-or-read";
   const fallback=()=>afterPossibleCommit || !readOrOpen ? uncertainDiagnostic() : local("internal-bootstrap");
   if((!afterPossibleCommit && !readOrOpen) || !rawBounded(value))return fallback();
+  if(EXCHANGE_PROFILE&&afterPossibleCommit&&value==="dispatch-busy")return local("dispatch-busy");
   if(value==="dispatch-outcome-uncertain")return afterPossibleCommit?uncertainDiagnostic():fallback();
   if(value==="invalid-handle")return invalidHandle();
   const parts=value.split("|");
@@ -330,6 +334,75 @@ function normalizeNativeFailure(value, context) {
   if(value==="live-handle-limit")return liveLimit();
   if(LOCAL_NATIVE.has(value))return local(value);
   return fallback();
+}
+
+const EXCHANGE_LOCAL=new Set(["exchange-busy","invalid-transfer","transfer-sequence","transfer-incomplete","transfer-generation-exhausted","missing-target","stale-capture","exchange-output-unavailable"]);
+const ENCODE_REASONS=reasonMap([
+  ["schema-mismatch",["unsupported-format","unsupported-format-version","unsupported-format-encoding","unsupported-schema","unsupported-validation-profile","unsupported-required-feature","opaque-extension-preservation-required"]],
+  ["quota-rejected",["limit-exceeded"]],["internal-fault",["output-unavailable"]],
+]);
+function exchangeQuota(code,id,maximum){
+  return diagnosticResult({code,class:"quota-rejected",reason:"limit-exceeded",profile:BRIDGE,limit:{id,maximum}});
+}
+function exchangeMalformed(code){
+  return diagnosticResult({code,class:"malformed-data",reason:"invalid-field-shape",profile:BRIDGE});
+}
+function normalizeExchangeFailure(value){
+  if(!rawBounded(value))return local("internal-bootstrap");
+  if(EXCHANGE_LOCAL.has(value))return local(value);
+  const parts=value.split("|");
+  if(parts[0]==="exchange-bulk-limit")
+    return value==="exchange-bulk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-bulk-bytes|134217728"
+      ?exchangeQuota(parts[0],"bridge-bulk-bytes",MAX_TOTAL):local("internal-bootstrap");
+  if(parts[0]==="exchange-chunk-limit")
+    return value==="exchange-chunk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-chunk-bytes|1048576"
+      ?exchangeQuota(parts[0],"bridge-chunk-bytes",MAX_CHUNK):local("internal-bootstrap");
+  if(parts[0]==="exchange-chunk-extent")
+    return value==="exchange-chunk-extent|malformed-data|invalid-field-shape|wasm-bridge-v1"
+      ?exchangeMalformed(parts[0]):local("internal-bootstrap");
+  if(parts[0]==="portable-encode-rejected"){
+    if(parts.length!==4&&parts.length!==6)return local("internal-bootstrap");
+    const [,category,reason,profile]=parts;
+    if(profile!==PORTABLE||ENCODE_REASONS.get(reason)!==category)return local("internal-bootstrap");
+    const limit=exactLimit(category,reason,parts[4]??"",parts[5]??"",PORTABLE_LIMITS);
+    if(limit===null||parts.length!==(limit?6:4))return local("internal-bootstrap");
+    return checked(diagnosticResult({code:"portable-encode-rejected",class:category,reason,profile,...(limit?{limit}:{})}))??local("internal-bootstrap");
+  }
+  return normalizeNativeFailure(value,"open-or-read");
+}
+function targetArguments(value){
+  if(value===undefined||value===null)return ok([false,"",0,""]);
+  if(!exactKeys(value,["format","formatVersion","encoding"]))return refused("invalid-target");
+  const f=Object.getOwnPropertyDescriptor(value,"format"),v=Object.getOwnPropertyDescriptor(value,"formatVersion"),e=Object.getOwnPropertyDescriptor(value,"encoding");
+  if(!f||!v||!e||!Object.hasOwn(f,"value")||!Object.hasOwn(v,"value")||!Object.hasOwn(e,"value")||!validId(f.value)||!validId(e.value)||!validIndex(v.value))return refused("invalid-target");
+  return ok([true,f.value,v.value,e.value]);
+}
+const previewOutcomes=new Set(["validated-compatible","inspection-only-preserved","rejected-unsupported","rejected-invalid","rejected-report-limit","unavailable"]);
+function safePreview(observed,total){
+  const outcome=observed.outcome(),coverage=observed.coverage(),sourceByteLength=observed.source_bytes(),
+    digestStatus=observed.digest_status(),findingCount=observed.finding_count(),pendingKnown=observed.pending_known(),rawLimit=observed.report_limit(),
+    rawDiagnostic=observed.diagnostic(),rawIdentity=observed.identity();
+  require(previewOutcomes.has(outcome)&&["complete","partial"].includes(coverage)&&sourceByteLength===total&&digestStatus==="not-computed"&&validIndex(findingCount)&&findingCount<=10000&&typeof pendingKnown==="boolean","exchange-preview");
+  require(["","records","bytes"].includes(rawLimit),"exchange-preview");
+  let diagnostic=null,identity=null;
+  if(rawDiagnostic==="preview-unavailable")diagnostic={code:"preview-unavailable"};
+  else if(rawDiagnostic!==""){
+    const result=normalizeNativeFailure(rawDiagnostic,"open-or-read");
+    require(result.kind==="refused"&&result.diagnostic.code==="portable-rejected","exchange-preview");
+    diagnostic=result.diagnostic;
+  }
+  if(rawIdentity!==""){
+    const fields=rawIdentity.split("|");
+    require(fields.length===9&&fields[0]==="solace.document"&&fields[1]==="1"&&fields[2]==="utf8-json"&&fields[3]==="solace.review-core"&&fields[4]==="1"&&fields[5]===STATIC.validationProfile&&fields[6]===STATIC.segmentationProfile&&/^\d+$/u.test(fields[7])&&/^\d+$/u.test(fields[8]),"exchange-preview");
+    const requiredFeatures=Number(fields[7]),optionalFeatures=Number(fields[8]);
+    require(validIndex(requiredFeatures)&&validIndex(optionalFeatures)&&requiredFeatures+optionalFeatures<=256&&fields[7]===String(requiredFeatures)&&fields[8]===String(optionalFeatures),"exchange-preview");
+    identity={format:fields[0],formatVersion:1,encoding:fields[2],schemaId:fields[3],schemaVersion:1,validationProfile:fields[5],segmentationProfile:fields[6],requiredFeatures,optionalFeatures};
+  }
+  const eligible=outcome==="validated-compatible"&&coverage==="complete"&&diagnostic===null&&rawLimit===""&&identity!==null&&identity.requiredFeatures===0&&identity.optionalFeatures===0;
+  require(pendingKnown===eligible,"exchange-preview");
+  return {outcome,coverage,sourceByteLength,digestStatus,findingCount,diagnostic,identity,
+    reportLimit:rawLimit===""?null:{kind:rawLimit,maximum:rawLimit==="records"?10000:8388608},
+    hostAdmission:pendingKnown?"known-pending":outcome==="inspection-only-preserved"?"preservation-required":"not-admitted"};
 }
 
 function normalizeLoaderCode(code) {
@@ -646,7 +719,9 @@ function makeHandleBinding(registry){
   const keys=new Map(),lineageKeys=new Map(),lineageTokens=new Map();
   const issuedResults=new WeakMap(),issuedContexts=new WeakMap(),recoveryFences=new WeakSet();
   const weakGet=WeakMap.prototype.get,weakSet=WeakMap.prototype.set;
-  const weakHas=WeakSet.prototype.has,weakAdd=WeakSet.prototype.add;
+  const weakHas=WeakSet.prototype.has,weakAdd=WeakSet.prototype.add,weakDelete=WeakSet.prototype.delete;
+  let activeExchange=null;
+  const completedCaptures=new Map();
   function mintContext(fields,lineage,heldEligible){
     const privateContext={...fields,lineage},publicContext={...privateContext};
     freezeHandleObject(publicContext);
@@ -678,6 +753,24 @@ function makeHandleBinding(registry){
       state="poisoned";return registryFault();
     }
     return result;
+  }
+  // Own only genuine native handles; imported sessions use the same
+  // exact wrapper publication and lineage identity as direct known opens.
+  function registerNativeHandle(key){
+    try{
+      const token={__proto__:null};freezeHandleObject(token);
+      if(mapHas.call(keys,token))throw new Refusal("handle-registry-fault");
+      mapSet.call(keys,token,key);
+      if(DISPATCH_PROFILE){
+        const lineage={__proto__:null};freezeHandleObject(lineage);
+        if(mapHas.call(lineageKeys,lineage))throw new Refusal("handle-registry-fault");
+        mapSet.call(lineageKeys,lineage,key);mapSet.call(lineageTokens,token,lineage);
+      }
+      return {kind:"opened",handle:token};
+    }catch{
+      try{registry.close(key);key.free();}catch{}
+      state="poisoned";return registryFault();
+    }
   }
   function lookup(token){
     if(state==="poisoned")return registryFault();
@@ -732,25 +825,7 @@ function makeHandleBinding(registry){
       if(captured.kind==="refused")return captured;
       let key;
       try{key=registry.open(captured.value);}catch(e){return failure(e);}
-      try{
-        // A new literal allocates a fresh identity for every real open. No
-        // external factory return value or previously issued key is reused.
-        const token={__proto__:null};
-        freezeHandleObject(token);
-        if(mapHas.call(keys,token))throw new Refusal("handle-registry-fault");
-        mapSet.call(keys,token,key);
-        if(DISPATCH_PROFILE){
-          const lineage={__proto__:null};freezeHandleObject(lineage);
-          if(mapHas.call(lineageKeys,lineage))throw new Refusal("handle-registry-fault");
-          mapSet.call(lineageKeys,lineage,key);mapSet.call(lineageTokens,token,lineage);
-        }
-        return {kind:"opened",handle:token};
-      }catch{
-        // No token was published. Release the real slot and generated key;
-        // an uncertain free poisons the instance instead of claiming success.
-        try{registry.close(key);key.free();}catch{}
-        state="poisoned";return registryFault();
-      }
+      return registerNativeHandle(key);
     },
     readMetadata:token=>read(token,key=>ok({documentId:registry.document_id(key),initialRevision:registry.is_initial_revision(key),rootCount:registry.root_count(key)})),
     readRootId:(token,index)=>indexRead(token,index,(key,i)=>registry.root_id(key,i)),
@@ -775,7 +850,13 @@ function makeHandleBinding(registry){
       // its generation and drops its owned session. Never release twice.
       mapDelete.call(keys,token);
       if(DISPATCH_PROFILE){const lineage=mapGet.call(lineageTokens,token);mapDelete.call(lineageTokens,token);mapDelete.call(lineageKeys,lineage);}
-      try{registry.close(key);key.free();return {kind:"closed"};}
+      const owned=[];
+      if(EXCHANGE_PROFILE){
+        if(activeExchange&&activeExchange.handle===token){owned.push(activeExchange.key);activeExchange=null;}
+        const complete=mapGet.call(completedCaptures,token);
+        if(complete){owned.push(complete.key);mapDelete.call(completedCaptures,token);}
+      }
+      try{registry.close(key);for(const item of owned)item.free();key.free();return {kind:"closed"};}
       catch{state="poisoned";return registryFault();}
     },
     teardown(){
@@ -786,7 +867,10 @@ function makeHandleBinding(registry){
       // native session is released; successful teardown frees generated
       // keys and registry exactly once and keeps no borrowed state.
       try{const retained=Array.from(mapValues.call(keys));mapClear.call(keys);mapClear.call(lineageTokens);mapClear.call(lineageKeys);
-        registry.teardown();for(const key of retained)key.free();registry.free();state="closed";return {kind:"closed"};}
+        const transfers=EXCHANGE_PROFILE?Array.from(mapValues.call(completedCaptures),item=>item.key):[];
+        if(activeExchange){transfers.push(activeExchange.key);activeExchange=null;}
+        mapClear.call(completedCaptures);
+        registry.teardown();for(const item of transfers)item.free();for(const key of retained)key.free();registry.free();state="closed";return {kind:"closed"};}
       catch{state="poisoned";return registryFault();}
     }
   };
@@ -800,6 +884,8 @@ function makeHandleBinding(registry){
     binding.dispatch=(token,lineage,input)=>{
       const checked=lookup(token);if(checked.kind!=="ok")return checked;
       const asserted=lookupLineage(lineage);if(asserted.kind!=="ok")return asserted;
+      // On this explicit profile refuse originating capture mutation before copying a command. Native rechecks.
+      if(EXCHANGE_PROFILE&&activeExchange&&activeExchange.handle===token)return refused("dispatch-busy");
       const captured=captureOwned(input,MAX_COMMAND);
       if(captured.kind==="refused")return normalizeCaptureFailure(captured.diagnostic.code);
       let raw;
@@ -863,6 +949,188 @@ function makeHandleBinding(registry){
       return ok(mintContext(issued.meta.context,actual.lineage,true));
     };
   }
+  if(EXCHANGE_PROFILE){
+    function exchangeFailure(error){
+      const result=normalizeExchangeFailure(error);
+      if(result.kind==="outcome-uncertain"||result.diagnostic.code==="internal-bootstrap"||result.diagnostic.code==="handle-registry-fault"){
+        state="poisoned";return registryFault();
+      }
+      return result;
+    }
+    function transferToken(){
+      const token={__proto__:null};freezeHandleObject(token);return token;
+    }
+    function active(token,kind){
+      if(state==="poisoned")return registryFault();
+      if(state!=="live"||activeExchange===null||activeExchange.token!==token)return refused("invalid-transfer");
+      if(kind&&!kind.includes(activeExchange.kind))return refused("invalid-transfer");
+      return ok(activeExchange);
+    }
+    function release(item,cancel=false){
+      if(activeExchange===item)activeExchange=null;
+      try{if(cancel){try{registry.cancel_transfer(item.key);}catch(e){
+        if(e!=="invalid-transfer")throw e;
+      }}item.key.free();return true;}catch{state="poisoned";return false;}
+    }
+    function matchedFailure(item,error,keepSequence=false){
+      const result=exchangeFailure(error);
+      if(keepSequence&&result.diagnostic.code==="transfer-sequence")return result;
+      const mismatch=result.diagnostic.code==="invalid-transfer";
+      if(!release(item,true))return registryFault();
+      // Authentic public active token was already checked. A raw native
+      // invalid-transfer here is an owner-state mismatch, not a second
+      // caller token refusal. Fail closed rather than leave stale busy.
+      if(mismatch){state="poisoned";return registryFault();}
+      return result;
+    }
+    function startTransfer(native,kind,handle=null){
+      if(state==="poisoned")return registryFault();
+      if(state!=="live")return invalidHandle();
+      let key;
+      try{key=native();}catch(error){return exchangeFailure(error);}
+      const item={key,kind,handle,token:transferToken(),total:0,next:0,offset:0,context:null};
+      try{
+        require(activeExchange===null,"exchange-invariant");
+        item.total=registry.transfer_total(key);
+        require(validIndex(item.total)&&item.total<=MAX_TOTAL,"exchange-invariant");
+        if(handle!==null){
+          const observation=decodeControl(registry.transfer_context(key));
+          require(observation.tag===2&&item.total>0,"exchange-invariant");
+          const lineage=mapGet.call(lineageTokens,handle);require(lineage!==undefined,"exchange-invariant");
+          item.context=mintContext(observation.context,lineage,false);
+        }
+        activeExchange=item;
+        return {kind:"started",transfer:item.token,total:item.total,context:item.context};
+      }catch{
+        release(item,true);state="poisoned";return registryFault();
+      }
+    }
+    binding.beginSnapshot=handle=>{
+      const checked=lookup(handle);if(checked.kind!=="ok")return checked;
+      return startTransfer(()=>registry.begin_snapshot(checked.value),"snapshot",handle);
+    };
+    binding.beginExport=(handle,target)=>{
+      const checked=lookup(handle);if(checked.kind!=="ok")return checked;
+      let args;try{args=targetArguments(target);}catch{return refused("invalid-target");}
+      if(args.kind!=="ok")return args;
+      return startTransfer(()=>registry.begin_export(checked.value,...args.value),"export",handle);
+    };
+    binding.beginImport=(target,total)=>{
+      let args;try{args=targetArguments(target);}catch{return refused("invalid-target");}
+      if(args.kind!=="ok")return args;
+      if(!Number.isSafeInteger(total)||total<0)return exchangeMalformed("exchange-invalid-extent");
+      // A finite numeric declaration larger than u32 is still a proven
+      // bulk quota excess; never coerce or allocate it.
+      if(total>0xffffffff)return exchangeQuota("exchange-bulk-limit","bridge-bulk-bytes",MAX_TOTAL);
+      return startTransfer(()=>registry.begin_import(...args.value,total),"upload");
+    };
+    binding.readChunk=(token,index)=>{
+      const checked=active(token,["snapshot","export"]);if(checked.kind!=="ok")return checked;
+      const item=checked.value;if(!validIndex(index))return refused("transfer-sequence");
+      let bytes;
+      try{bytes=registry.read_chunk(item.key,index);}catch(error){return matchedFailure(item,error,true);}
+      try{
+        const expected=Math.min(item.total-item.offset,MAX_CHUNK);
+        require(index===item.next&&expected>0&&typedTag.call(bytes)==="Uint8Array"&&typedLength.call(bytes)===expected,"exchange-invariant");
+        item.next++;item.offset+=expected;
+        return {kind:"chunk",index,bytes,total:item.total,end:item.offset===item.total};
+      }catch{release(item,true);state="poisoned";return registryFault();}
+    };
+    binding.completeTransfer=token=>{
+      const checked=active(token,["snapshot","export"]);if(checked.kind!=="ok")return checked;
+      const item=checked.value;
+      try{registry.finish_output(item.key);}catch(error){
+        return matchedFailure(item,error);
+      }
+      try{
+        require(item.offset===item.total,"exchange-invariant");
+        activeExchange=null;
+        if(item.kind==="export"){
+          item.key.free();return {kind:"complete",context:item.context,total:item.total,completion:null};
+        }
+        const previous=mapGet.call(completedCaptures,item.handle);
+        if(previous){mapDelete.call(completedCaptures,item.handle);previous.key.free();}
+        const completion=transferToken();
+        mapSet.call(completedCaptures,item.handle,{token:completion,key:item.key,context:item.context});
+        return {kind:"complete",context:item.context,total:item.total,completion};
+      }catch{state="poisoned";return registryFault();}
+    };
+    // Called only after the host has validated/installed all complete SPS1
+    // chunks. Native verifies the matching actual completed capture and
+    // still-current live owner; no claim that the host really installed it.
+    binding.adoptSnapshot=(handle,completion)=>{
+      const checked=lookup(handle);if(checked.kind!=="ok")return checked;
+      const item=mapGet.call(completedCaptures,handle);
+      if(!item||item.token!==completion)return refused("invalid-transfer");
+      let raw;
+      try{raw=registry.adopt_snapshot(checked.value,item.key);}catch(error){
+        const result=exchangeFailure(error);
+        if(result.diagnostic.code==="stale-capture"||result.diagnostic.code==="invalid-transfer"){
+          mapDelete.call(completedCaptures,handle);try{item.key.free();}catch{state="poisoned";return registryFault();}
+        }
+        return result;
+      }
+      try{
+        const observation=decodeControl(raw),lineage=mapGet.call(lineageTokens,handle),old=weakGet.call(issuedContexts,item.context);
+        require(observation.tag===2&&old!==undefined&&old.lineage===lineage&&Object.keys(observation.context).every(k=>old[k]===observation.context[k]),"exchange-invariant");
+        mapDelete.call(completedCaptures,handle);item.key.free();
+        const held=mintContext(observation.context,lineage,true);
+        weakDelete.call(recoveryFences,lineage);
+        return ok(held);
+      }catch{state="poisoned";return registryFault();}
+    };
+    binding.pushImportChunk=(token,index,bytes)=>{
+      const checked=active(token,["upload"]);if(checked.kind!=="ok")return checked;
+      const item=checked.value;
+      if(!validIndex(index)||index!==item.next)return refused("transfer-sequence");
+      const copied=captureOwned(bytes,MAX_CHUNK);
+      if(copied.kind!=="ok"){
+        if(!release(item,true))return registryFault();
+        if(copied.diagnostic.code==="transfer-limit")return exchangeQuota("exchange-chunk-limit","bridge-chunk-bytes",MAX_CHUNK);
+        return copied.diagnostic.code==="internal-bootstrap"?refused("exchange-output-unavailable"):exchangeMalformed("exchange-chunk-extent");
+      }
+      try{registry.push_import_chunk(item.key,index,copied.value);}catch(error){return matchedFailure(item,error,true);}
+      item.next++;item.offset+=typedLength.call(copied.value);
+      return ok({received:item.offset,total:item.total,end:item.offset===item.total});
+    };
+    binding.previewImport=token=>{
+      const checked=active(token,["upload"]);if(checked.kind!=="ok")return checked;
+      const item=checked.value;let observed;
+      try{observed=registry.preview_import(item.key);}catch(error){
+        return matchedFailure(item,error);
+      }
+      try{
+        require(item.offset===item.total,"exchange-invariant");
+        const summary=safePreview(observed,item.total);
+        observed.free();observed=null;
+        if(summary.hostAdmission==="known-pending"){
+          item.kind="pending";
+          return {kind:"previewed",summary,pending:item.token};
+        }
+        if(!release(item))return registryFault();
+        return {kind:"previewed",summary,pending:null};
+      }catch{
+        if(observed)try{observed.free();}catch{}
+        release(item,true);state="poisoned";return registryFault();
+      }
+    };
+    binding.acceptImport=token=>{
+      const checked=active(token,["pending"]);if(checked.kind!=="ok")return checked;
+      const item=checked.value;let key;
+      try{key=registry.accept_import(item.key);}catch(error){return matchedFailure(item,error);}
+      if(!release(item)){
+        try{registry.close(key);key.free();}catch{}
+        return registryFault();
+      }
+      return registerNativeHandle(key);
+    };
+    binding.cancelTransfer=token=>{
+      const checked=active(token);if(checked.kind!=="ok")return checked;
+      const item=checked.value;
+      try{registry.cancel_transfer(item.key);}catch(error){return matchedFailure(item,error);}
+      return release(item)?{kind:"canceled"}:registryFault();
+    };
+  }
   freezeHandleObject(binding);
   return binding;
 }
@@ -882,7 +1150,11 @@ export async function initializeDispatch(options){
   return initialize(options);
 }
 export async function initializePatches(options){
-  if(!PATCH_PROFILE)return refused("unsupported-bootstrap-family");
+  if(!PATCH_PROFILE||EXCHANGE_PROFILE)return refused("unsupported-bootstrap-family");
+  return initialize(options);
+}
+export async function initializeExchange(options){
+  if(!EXCHANGE_PROFILE)return refused("unsupported-bootstrap-family");
   return initialize(options);
 }
 async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={}){
@@ -894,7 +1166,7 @@ async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={})
     // first await. Later changes to any caller row/array cannot replace
     // resource paths, extents or digests during async loading.
     const stable=JSON.parse(canonical(approvedRecord,MAX_METADATA*2));
-    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema===(PATCH_PROFILE?"solace.wasm-patches-approved-build.v1":DISPATCH_PROFILE?"solace.wasm-dispatch-approved-build.v1":HANDLE_PROFILE?"solace.wasm-handles-approved-build.v1":"solace.wasm-bootstrap-approved-build.v1"),"expected-record-shape");
+    require(exactKeys(stable,["schema","manifestSha256","manifestSizeBytes","manifest"])&&stable.schema===(EXCHANGE_PROFILE?"solace.wasm-exchange-approved-build.v1":PATCH_PROFILE?"solace.wasm-patches-approved-build.v1":DISPATCH_PROFILE?"solace.wasm-dispatch-approved-build.v1":HANDLE_PROFILE?"solace.wasm-handles-approved-build.v1":"solace.wasm-bootstrap-approved-build.v1"),"expected-record-shape");
     const m=stable.manifest,rows=metadataShape(m);
     const expected=encoder.encode(canonical(m));
     require(Number.isSafeInteger(stable.manifestSizeBytes)&&stable.manifestSizeBytes===expected.byteLength&&typeof stable.manifestSha256==="string"&&HEX64.test(stable.manifestSha256)&&await sha256(expected)===stable.manifestSha256,"expected-record-mismatch");
@@ -915,6 +1187,11 @@ async function initialize({artifactBaseUrl,approvedRecord,requestedFamilies}={})
     const glue=await import(blob);
     await glue.default({module_or_path:wasmBytes});
     const identity=`${STATIC.scope}|${STATIC.abiRevision}|${STATIC.wireKind}|${STATIC.wireRevision}|${BUILD_PAIR}|${SOURCE_REVISION}|${FAMILIES.join(",")}`;
+    if(EXCHANGE_PROFILE){
+      require(typeof glue.solace_exchange_build_metadata==="function"&&typeof glue.solace_exchange_registry==="function","module-metadata-mismatch");
+      require(glue.solace_exchange_build_metadata()===identity,"module-metadata-mismatch");
+      return {kind:"ready",binding:makeHandleBinding(glue.solace_exchange_registry())};
+    }
     if(PATCH_PROFILE){
       require(typeof glue.solace_patches_build_metadata==="function"&&typeof glue.solace_patches_registry==="function","module-metadata-mismatch");
       require(glue.solace_patches_build_metadata()===identity,"module-metadata-mismatch");

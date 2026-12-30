@@ -2,10 +2,15 @@
 //! fully admitted core sessions through BootstrapDocument. A portable ID,
 //! a revision, a pointer or a serialized value is never a live handle.
 use crate::{
+    bridge_exchange::{
+        CHUNK_BYTES, ExchangeError, PreviewSummary, TransferInfo, TransferKind, encode_projection,
+        known_import_target, summarize_preview,
+    },
     bridge_patches::{CompactEncodeError, DELTA_BYTES, encode_with_maximum},
     build_and_load::{BootstrapDocument, BootstrapError},
-    dispatch::{CONTROL_BYTES, DispatchError, write_control},
+    dispatch::{BULK_BYTES, CONTROL_BYTES, DispatchError, write_control},
 };
+use solace_codec::encode::{EncodeTarget, encode_snapshot};
 use solace_core::{
     selection_mapping::SelectionTransactionOutcome,
     transactions::{TransactionContext, TransactionOutcome},
@@ -28,6 +33,7 @@ pub enum DispatchHandleError {
     Handle(HandleError),
     Dispatch(DispatchError),
     NotCommitted,
+    TransferBusy,
     OutcomeUncertain,
 }
 impl From<HandleError> for DispatchHandleError {
@@ -136,11 +142,43 @@ pub struct HandleKey {
     generation: u32,
 }
 
+/// Native capability separate from every handle, document ID or revision.
+pub struct TransferKey {
+    owner: Weak<()>,
+    serial: u64,
+}
+
+struct CompletedCapture {
+    serial: u64,
+    stamp: u64,
+    context: TransactionContext,
+}
+struct OutputTransfer {
+    serial: u64,
+    origin: usize,
+    kind: TransferKind,
+    stamp: u64,
+    context: TransactionContext,
+    total: usize,
+    next: u32,
+    offset: usize,
+    bytes: Vec<u8>,
+}
+
+struct UploadTransfer {
+    serial: u64,
+    total: usize,
+    next: u32,
+    bytes: Vec<u8>,
+    pending: bool,
+}
+
 struct Slot {
     generation: u32,
     retired: bool,
     document: Option<BootstrapDocument>,
     lineage_stamp: Option<u64>,
+    completed: Option<CompletedCapture>,
 }
 impl Slot {
     fn vacant() -> Self {
@@ -149,6 +187,7 @@ impl Slot {
             retired: false,
             document: None,
             lineage_stamp: None,
+            completed: None,
         }
     }
     fn invalidate(&mut self) -> Option<BootstrapDocument> {
@@ -158,6 +197,7 @@ impl Slot {
             None => self.retired = true,
         }
         self.lineage_stamp = None;
+        self.completed = None;
         self.document.take()
     }
 }
@@ -170,6 +210,9 @@ pub struct HandleRegistry {
     slots: [Slot; LIVE_HANDLE_LIMIT],
     disposed: bool,
     next_stamp: Option<u64>,
+    next_transfer: Option<u64>,
+    active_transfer: Option<OutputTransfer>,
+    active_upload: Option<UploadTransfer>,
 }
 impl Default for HandleRegistry {
     fn default() -> Self {
@@ -183,6 +226,9 @@ impl HandleRegistry {
             slots: std::array::from_fn(|_| Slot::vacant()),
             disposed: false,
             next_stamp: Some(1),
+            next_transfer: Some(1),
+            active_transfer: None,
+            active_upload: None,
         }
     }
 
@@ -293,6 +339,13 @@ impl HandleRegistry {
         let index = self.checked_slot(key)?;
         let stamp = self.dispatch_stamp(index)?;
         let asserted = self.dispatch_context(lineage)?;
+        if self
+            .active_transfer
+            .as_ref()
+            .is_some_and(|t| t.origin == index)
+        {
+            return Err(DispatchHandleError::TransferBusy);
+        }
         let control = reserve_control()?;
         let document = self.slots[index]
             .document
@@ -304,6 +357,390 @@ impl HandleRegistry {
             stamp,
             control,
         })
+    }
+
+    fn transfer_available(&self) -> Result<u64, ExchangeError> {
+        if self.disposed {
+            return Err(ExchangeError::Handle(HandleError::InvalidHandle));
+        }
+        if self.active_transfer.is_some() || self.active_upload.is_some() {
+            return Err(ExchangeError::Busy);
+        }
+        self.next_transfer.ok_or(ExchangeError::TransferExhausted)
+    }
+
+    fn checked_transfer(&self, key: &TransferKey) -> Result<&OutputTransfer, ExchangeError> {
+        if self.disposed || !Weak::ptr_eq(&key.owner, &Rc::downgrade(&self.owner)) {
+            return Err(ExchangeError::InvalidTransfer);
+        }
+        self.active_transfer
+            .as_ref()
+            .filter(|t| t.serial == key.serial)
+            .ok_or(ExchangeError::InvalidTransfer)
+    }
+
+    fn begin_output(
+        &mut self,
+        key: &HandleKey,
+        kind: TransferKind,
+        target: Option<EncodeTarget<'_>>,
+    ) -> Result<TransferKey, ExchangeError> {
+        let origin = self.checked_slot(key).map_err(ExchangeError::Handle)?;
+        let stamp = self
+            .dispatch_stamp(origin)
+            .map_err(ExchangeError::Dispatch)?;
+        let serial = self.transfer_available()?;
+        let (captured, charge) = self
+            .document(key)
+            .map_err(ExchangeError::Handle)?
+            .projected_capture()
+            .map_err(ExchangeError::Dispatch)?;
+        let bytes = match kind {
+            TransferKind::Snapshot => {
+                encode_projection(&captured, stamp, charge).map_err(ExchangeError::Snapshot)?
+            }
+            TransferKind::PortableExport => {
+                let target = target.ok_or(ExchangeError::MissingTarget)?;
+                encode_snapshot(captured.view(), target).map_err(ExchangeError::Encode)?
+            }
+            TransferKind::PortableUpload | TransferKind::PendingImport => {
+                return Err(ExchangeError::InvalidTransfer);
+            }
+        };
+        let total = bytes.len();
+        if total == 0 || total > BULK_BYTES as usize {
+            return Err(ExchangeError::OutputUnavailable);
+        }
+        // No live-state change or token publication before actual complete
+        // read-only encoding. Only small capture metadata outlives the body.
+        self.active_transfer = Some(OutputTransfer {
+            serial,
+            origin,
+            kind,
+            stamp,
+            context: captured.context().clone(),
+            total,
+            next: 0,
+            offset: 0,
+            bytes,
+        });
+        self.next_transfer = serial.checked_add(1);
+        Ok(TransferKey {
+            owner: Rc::downgrade(&self.owner),
+            serial,
+        })
+    }
+
+    pub fn begin_snapshot(&mut self, key: &HandleKey) -> Result<TransferKey, ExchangeError> {
+        self.begin_output(key, TransferKind::Snapshot, None)
+    }
+
+    pub fn begin_export(
+        &mut self,
+        key: &HandleKey,
+        target: Option<EncodeTarget<'_>>,
+    ) -> Result<TransferKey, ExchangeError> {
+        self.begin_output(key, TransferKind::PortableExport, target)
+    }
+
+    pub fn transfer_info(&self, key: &TransferKey) -> Result<TransferInfo, ExchangeError> {
+        if let Ok(t) = self.checked_transfer(key) {
+            return Ok(TransferInfo {
+                kind: t.kind,
+                total: u32::try_from(t.total).map_err(|_| ExchangeError::OutputUnavailable)?,
+                stamp: Some(t.stamp),
+                context: Some(t.context.clone()),
+            });
+        }
+        let upload = self.checked_upload(key)?;
+        Ok(TransferInfo {
+            kind: if upload.pending {
+                TransferKind::PendingImport
+            } else {
+                TransferKind::PortableUpload
+            },
+            total: u32::try_from(upload.total).map_err(|_| ExchangeError::OutputUnavailable)?,
+            stamp: None,
+            context: None,
+        })
+    }
+
+    pub fn transfer_context_control(
+        &mut self,
+        key: &TransferKey,
+    ) -> Result<Vec<u8>, ExchangeError> {
+        let t = self.checked_transfer(key)?;
+        let result = (|| {
+            let mut control = reserve_control().map_err(|_| ExchangeError::OutputUnavailable)?;
+            write_control(
+                &mut control,
+                2,
+                t.stamp,
+                &t.context,
+                t.context.base_revision,
+            )
+            .ok_or(ExchangeError::OutputUnavailable)?;
+            Ok(control)
+        })();
+        if result.is_err() {
+            self.active_transfer = None;
+        }
+        result
+    }
+
+    pub fn transfer_chunk(
+        &mut self,
+        key: &TransferKey,
+        index: u32,
+    ) -> Result<Vec<u8>, ExchangeError> {
+        let current = self.checked_transfer(key)?;
+        if index != current.next || current.offset == current.total {
+            return Err(ExchangeError::Sequence);
+        }
+        let result = (|| {
+            let t = self
+                .active_transfer
+                .as_mut()
+                .ok_or(ExchangeError::InvalidTransfer)?;
+            let end = t
+                .offset
+                .checked_add(CHUNK_BYTES)
+                .map(|n| n.min(t.total))
+                .ok_or(ExchangeError::OutputUnavailable)?;
+            let source = t
+                .bytes
+                .get(t.offset..end)
+                .ok_or(ExchangeError::OutputUnavailable)?;
+            let mut owned = Vec::new();
+            owned
+                .try_reserve_exact(source.len())
+                .map_err(|_| ExchangeError::OutputUnavailable)?;
+            owned.extend_from_slice(source);
+            t.next = t
+                .next
+                .checked_add(1)
+                .ok_or(ExchangeError::OutputUnavailable)?;
+            t.offset = end;
+            if end == t.total {
+                // Final copied chunk owns its data; release body even
+                // while awaiting the explicit finish.
+                t.bytes = Vec::new();
+            }
+            Ok(owned)
+        })();
+        if result.is_err() {
+            // A genuine matched output failure releases the capture.
+            // Foreign/sequence refusals above never consume a transfer.
+            self.active_transfer = None;
+        }
+        result
+    }
+
+    pub fn finish_output(&mut self, key: &TransferKey) -> Result<(), ExchangeError> {
+        self.checked_transfer(key)?;
+        let t = self
+            .active_transfer
+            .take()
+            .ok_or(ExchangeError::InvalidTransfer)?;
+        if t.offset != t.total {
+            return Err(ExchangeError::Incomplete);
+        }
+        if t.kind == TransferKind::Snapshot {
+            let slot = self
+                .slots
+                .get_mut(t.origin)
+                .ok_or(ExchangeError::InvalidTransfer)?;
+            if slot.lineage_stamp != Some(t.stamp) || slot.document.is_none() {
+                return Err(ExchangeError::InvalidTransfer);
+            }
+            slot.completed = Some(CompletedCapture {
+                serial: t.serial,
+                stamp: t.stamp,
+                context: t.context,
+            });
+        }
+        Ok(())
+    }
+
+    /// Validate an actual, completely transferred capture against its
+    /// still-current live owner. Consumes only the receipt on success.
+    /// This is not proof that a caller installed the host projection.
+    pub fn adopt_snapshot(
+        &mut self,
+        key: &HandleKey,
+        transfer: &TransferKey,
+    ) -> Result<Vec<u8>, ExchangeError> {
+        let index = self.checked_slot(key).map_err(ExchangeError::Handle)?;
+        if !Weak::ptr_eq(&transfer.owner, &Rc::downgrade(&self.owner)) {
+            return Err(ExchangeError::InvalidTransfer);
+        }
+        let stamp = self
+            .dispatch_stamp(index)
+            .map_err(ExchangeError::Dispatch)?;
+        let complete = self.slots[index]
+            .completed
+            .as_ref()
+            .filter(|c| c.serial == transfer.serial && c.stamp == stamp)
+            .ok_or(ExchangeError::InvalidTransfer)?;
+        let context = self.context(key).map_err(ExchangeError::Handle)?;
+        if !complete.context.same_lineage(&context)
+            || complete.context.base_revision != context.base_revision
+            || complete.context.document_id != context.document_id
+            || complete.context.schema_identity != context.schema_identity
+            || complete.context.validation_profile != context.validation_profile
+        {
+            return Err(ExchangeError::StaleCapture);
+        }
+        let mut control = reserve_control().map_err(|_| ExchangeError::OutputUnavailable)?;
+        write_control(
+            &mut control,
+            2,
+            stamp,
+            &complete.context,
+            complete.context.base_revision,
+        )
+        .ok_or(ExchangeError::OutputUnavailable)?;
+        self.slots[index].completed = None;
+        Ok(control)
+    }
+
+    fn checked_upload(&self, key: &TransferKey) -> Result<&UploadTransfer, ExchangeError> {
+        if self.disposed || !Weak::ptr_eq(&key.owner, &Rc::downgrade(&self.owner)) {
+            return Err(ExchangeError::InvalidTransfer);
+        }
+        self.active_upload
+            .as_ref()
+            .filter(|t| t.serial == key.serial)
+            .ok_or(ExchangeError::InvalidTransfer)
+    }
+
+    pub fn begin_import(
+        &mut self,
+        target: Option<EncodeTarget<'_>>,
+        total: u32,
+    ) -> Result<TransferKey, ExchangeError> {
+        known_import_target(target)?;
+        let serial = self.transfer_available()?;
+        let total = usize::try_from(total).map_err(|_| ExchangeError::BulkLimit)?;
+        if total > BULK_BYTES as usize {
+            return Err(ExchangeError::BulkLimit);
+        }
+        // The declared extent only bounds observed future chunks. No
+        // capacity allocation based on a caller's desired total.
+        self.active_upload = Some(UploadTransfer {
+            serial,
+            total,
+            next: 0,
+            bytes: Vec::new(),
+            pending: false,
+        });
+        self.next_transfer = serial.checked_add(1);
+        Ok(TransferKey {
+            owner: Rc::downgrade(&self.owner),
+            serial,
+        })
+    }
+
+    pub fn push_import_chunk(
+        &mut self,
+        key: &TransferKey,
+        index: u32,
+        source: &[u8],
+    ) -> Result<(), ExchangeError> {
+        let current = self.checked_upload(key)?;
+        if current.pending || index != current.next {
+            return Err(ExchangeError::Sequence);
+        }
+        let result = (|| {
+            let upload = self
+                .active_upload
+                .as_mut()
+                .ok_or(ExchangeError::InvalidTransfer)?;
+            let remaining = upload
+                .total
+                .checked_sub(upload.bytes.len())
+                .ok_or(ExchangeError::ChunkExtent)?;
+            // Deterministic sequence: each chunk is the full bounded next
+            // extent except the final remainder. No partial/mixed body.
+            if source.len() > CHUNK_BYTES {
+                return Err(ExchangeError::ChunkLimit);
+            }
+            if remaining == 0 || source.len() != remaining.min(CHUNK_BYTES) {
+                return Err(ExchangeError::ChunkExtent);
+            }
+            upload
+                .bytes
+                .try_reserve_exact(source.len())
+                .map_err(|_| ExchangeError::OutputUnavailable)?;
+            upload.bytes.extend_from_slice(source);
+            upload.next = upload
+                .next
+                .checked_add(1)
+                .ok_or(ExchangeError::ChunkExtent)?;
+            Ok(())
+        })();
+        if result.is_err() {
+            // Genuine invalid extent or inability to safely receive this
+            // upload aborts only that matched transfer, not a live session.
+            self.active_upload = None;
+        }
+        result
+    }
+
+    pub fn preview_import(&mut self, key: &TransferKey) -> Result<PreviewSummary, ExchangeError> {
+        let upload = self.checked_upload(key)?;
+        if upload.pending {
+            return Err(ExchangeError::InvalidTransfer);
+        }
+        if upload.bytes.len() != upload.total {
+            self.active_upload = None;
+            return Err(ExchangeError::Incomplete);
+        }
+        let summary = summarize_preview(&upload.bytes);
+        // Drop the borrowed report and all noneligible input. Retain only
+        // the exact immutable upload for explicit known-only acceptance.
+        if summary.pending_known {
+            self.active_upload
+                .as_mut()
+                .ok_or(ExchangeError::InvalidTransfer)?
+                .pending = true;
+        } else {
+            self.active_upload = None;
+        }
+        Ok(summary)
+    }
+
+    pub fn accept_import(&mut self, key: &TransferKey) -> Result<HandleKey, ExchangeError> {
+        if !self.checked_upload(key)?.pending {
+            return Err(ExchangeError::InvalidTransfer);
+        }
+        let upload = self
+            .active_upload
+            .take()
+            .ok_or(ExchangeError::InvalidTransfer)?;
+        let index = self.available().map_err(ExchangeError::Handle)?;
+        let stamp = self
+            .next_stamp
+            .ok_or(ExchangeError::Handle(HandleError::GenerationExhausted))?;
+        // Explicit acceptance revalidates precisely the retained bytes
+        // through actual shared decoding and projected admission. Never
+        // receives a new source/target, an existing live handle, or a
+        // caller-created codec report. No original session is replaced.
+        let document = BootstrapDocument::open_projected_bulk(&upload.bytes)
+            .map_err(ExchangeError::Dispatch)?;
+        let published = self.publish(index, document, Some(stamp));
+        self.next_stamp = stamp.checked_add(1);
+        Ok(published)
+    }
+
+    pub fn cancel_transfer(&mut self, key: &TransferKey) -> Result<(), ExchangeError> {
+        if self.checked_transfer(key).is_ok() {
+            self.active_transfer = None;
+        } else {
+            self.checked_upload(key)?;
+            self.active_upload = None;
+        }
+        Ok(())
     }
 
     fn checked_slot(&self, key: &HandleKey) -> Result<usize, HandleError> {
@@ -341,6 +778,13 @@ impl HandleRegistry {
 
     pub fn close(&mut self, key: &HandleKey) -> Result<(), HandleError> {
         let index = self.checked_slot(key)?;
+        if self
+            .active_transfer
+            .as_ref()
+            .is_some_and(|t| t.origin == index)
+        {
+            self.active_transfer = None;
+        }
         // checked_slot established presence; invalidate first, then release.
         drop(
             self.slots[index]
@@ -355,6 +799,8 @@ impl HandleRegistry {
             return Err(HandleError::InvalidHandle);
         }
         self.disposed = true;
+        self.active_transfer = None;
+        self.active_upload = None;
         // All keys are now invalid before any document is released.
         for slot in &mut self.slots {
             if slot.document.is_some() {
@@ -434,6 +880,49 @@ mod tests {
             fresh.context(&key).unwrap().base_revision.bridge_v1_bytes(),
             1u64.to_le_bytes()
         );
+    }
+
+    #[test]
+    fn inconsistent_capture_control_releases_only_matched_transfer() {
+        let mut r = HandleRegistry::new();
+        let a = r.open_dispatch_known_portable(A).unwrap();
+        let capture = r.begin_snapshot(&a).unwrap();
+        // Internal invariant calibration: impossible actual captured
+        // metadata cannot leave the originating handle permanently busy.
+        r.active_transfer
+            .as_mut()
+            .unwrap()
+            .context
+            .validation_profile
+            .clear();
+        assert_eq!(
+            r.transfer_context_control(&capture),
+            Err(ExchangeError::OutputUnavailable)
+        );
+        assert!(r.active_transfer.is_none());
+        assert!(r.begin_snapshot(&a).is_ok());
+        assert_eq!(r.live_count(), 1);
+    }
+
+    #[test]
+    fn inconsistent_owned_capture_releases_only_matched_transfer() {
+        let mut r = HandleRegistry::new();
+        let a = r.open_dispatch_known_portable(A).unwrap();
+        let capture = r.begin_snapshot(&a).unwrap();
+        // Internal invariant calibration only: corrupt the private
+        // retained body to exercise the real output-failure cleanup.
+        r.active_transfer.as_mut().unwrap().bytes.clear();
+        assert_eq!(
+            r.transfer_chunk(&capture, 0),
+            Err(ExchangeError::OutputUnavailable)
+        );
+        assert!(r.active_transfer.is_none());
+        assert_eq!(
+            r.transfer_chunk(&capture, 0),
+            Err(ExchangeError::InvalidTransfer)
+        );
+        assert!(r.begin_snapshot(&a).is_ok());
+        assert_eq!(r.live_count(), 1);
     }
 
     #[test]

@@ -29,19 +29,20 @@ class Refusal(Exception):
     def __init__(self,code:str):super().__init__(code);self.code=code
 
 
-SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1")
+SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1","wasm007-explicit-exchange-v1")
 def plan_for_scope(scope: str) -> dict[str, Any]:
     # Caller selects reviewed explicit scope, never the untrusted manifest.
     if scope==SCOPES[0]:
         return PLAN
     if scope in SCOPES[1:]:
-        name=("handles-contract.json" if scope==SCOPES[1] else "dispatch-contract.json" if scope==SCOPES[2] else "patches-contract.json")
+        name=("handles-contract.json" if scope==SCOPES[1] else "dispatch-contract.json" if scope==SCOPES[2] else "patches-contract.json" if scope==SCOPES[3] else "exchange-contract.json")
         static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser"/name).read_text())
         return {**PLAN,"staticManifest":static}
     raise Refusal("unsupported-bootstrap-family")
 
 def approved_schema(plan: dict[str,Any]) -> str:
     scope=plan["staticManifest"]["scope"]
+    if scope==SCOPES[4]:return "solace.wasm-exchange-approved-build.v1"
     if scope==SCOPES[3]:return "solace.wasm-patches-approved-build.v1"
     if scope==SCOPES[2]:return "solace.wasm-dispatch-approved-build.v1"
     return ("solace.wasm-handles-approved-build.v1" if scope==SCOPES[1]

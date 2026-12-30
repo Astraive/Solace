@@ -1,6 +1,7 @@
 //! Native and browser bootstrap boundary.
 #![forbid(unsafe_code)]
 
+pub mod bridge_exchange;
 pub mod bridge_patches;
 pub mod build_and_load;
 pub mod dispatch;
@@ -17,3 +18,6 @@ mod bootstrap_exports;
 
 #[cfg(target_arch = "wasm32")]
 mod handles_exports;
+
+#[cfg(test)]
+mod bridge_exchange_tests;

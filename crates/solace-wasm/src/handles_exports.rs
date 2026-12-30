@@ -5,8 +5,15 @@ use crate::{
     bootstrap_exports::{
         BootstrapMarkObservation, PAIR, SCOPE, SOURCE, configured_identity, js_error,
     },
-    bridge_errors::{encode_dispatch, encode_handle},
-    handles::{DispatchHandleError, HandleError, HandleKey, HandleRegistry},
+    bridge_errors::{encode_dispatch, encode_exchange, encode_handle},
+    bridge_exchange::{ExchangeError, PreviewSummary},
+    build_and_load::BootstrapError,
+    handles::{DispatchHandleError, HandleError, HandleKey, HandleRegistry, TransferKey},
+};
+use solace_codec::{
+    decode_error::DecodeError,
+    encode::EncodeTarget,
+    import_preview::{Coverage, PreviewOutcome, PreviewReportLimit, SourceDigestStatus},
 };
 use std::cell::Cell;
 use wasm_bindgen::prelude::*;
@@ -23,6 +30,16 @@ fn handle_error(error: HandleError) -> JsValue {
 
 fn dispatch_error(error: DispatchHandleError) -> JsValue {
     JsValue::from_str(&encode_dispatch(error))
+}
+fn exchange_error(error: ExchangeError) -> JsValue {
+    JsValue::from_str(&encode_exchange(error))
+}
+
+#[wasm_bindgen]
+pub fn solace_exchange_build_metadata() -> String {
+    format!(
+        "wasm007-explicit-exchange-v1|5|wasm007-bounded-snapshot-exchange-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,carry-held-context-v1,close-handle-v1,teardown-handles-v1,begin-snapshot-v1,begin-portable-export-v1,read-exchange-chunk-v1,complete-exchange-transfer-v1,adopt-completed-snapshot-v1,begin-portable-import-v1,write-import-chunk-v1,preview-import-v1,accept-known-import-v1,cancel-exchange-transfer-v1"
+    )
 }
 #[wasm_bindgen]
 pub fn solace_patches_build_metadata() -> String {
@@ -53,6 +70,7 @@ pub struct WasmHandleRegistry {
     registry: HandleRegistry,
     dispatch_profile: bool,
     compact_profile: bool,
+    exchange_profile: bool,
 }
 
 #[wasm_bindgen]
@@ -67,6 +85,7 @@ pub fn solace_handles_registry() -> Result<WasmHandleRegistry, JsValue> {
         registry: HandleRegistry::new(),
         dispatch_profile: false,
         compact_profile: false,
+        exchange_profile: false,
     })
 }
 #[wasm_bindgen]
@@ -81,6 +100,7 @@ pub fn solace_dispatch_registry() -> Result<WasmHandleRegistry, JsValue> {
         registry: HandleRegistry::new(),
         dispatch_profile: true,
         compact_profile: false,
+        exchange_profile: false,
     })
 }
 #[wasm_bindgen]
@@ -95,11 +115,233 @@ pub fn solace_patches_registry() -> Result<WasmHandleRegistry, JsValue> {
         registry: HandleRegistry::new(),
         dispatch_profile: true,
         compact_profile: true,
+        exchange_profile: false,
     })
 }
 
 #[wasm_bindgen]
+pub fn solace_exchange_registry() -> Result<WasmHandleRegistry, JsValue> {
+    if !configured_identity() || SCOPE != "wasm007-explicit-exchange-v1" {
+        return Err(JsValue::from_str("bootstrap-not-configured"));
+    }
+    if ISSUED.with(|issued| issued.replace(true)) {
+        return Err(JsValue::from_str("handle-registry-fault"));
+    }
+    Ok(WasmHandleRegistry {
+        registry: HandleRegistry::new(),
+        dispatch_profile: true,
+        compact_profile: true,
+        exchange_profile: true,
+    })
+}
+
+#[wasm_bindgen]
+pub struct WasmTransferKey {
+    key: TransferKey,
+}
+#[wasm_bindgen]
+pub struct WasmPreviewSummary {
+    summary: PreviewSummary,
+}
+#[wasm_bindgen]
+impl WasmPreviewSummary {
+    pub fn outcome(&self) -> String {
+        match self.summary.outcome {
+            PreviewOutcome::ValidatedCompatible => "validated-compatible",
+            PreviewOutcome::InspectionOnlyPreserved => "inspection-only-preserved",
+            PreviewOutcome::RejectedUnsupported => "rejected-unsupported",
+            PreviewOutcome::RejectedInvalid => "rejected-invalid",
+            PreviewOutcome::RejectedReportLimit => "rejected-report-limit",
+            PreviewOutcome::Unavailable => "unavailable",
+        }
+        .to_owned()
+    }
+    pub fn coverage(&self) -> String {
+        match self.summary.coverage {
+            Coverage::Complete => "complete",
+            Coverage::Partial => "partial",
+        }
+        .to_owned()
+    }
+    pub fn source_bytes(&self) -> u32 {
+        self.summary.source_byte_length as u32
+    }
+    pub fn digest_status(&self) -> String {
+        match self.summary.digest_status {
+            SourceDigestStatus::NotComputed => "not-computed",
+        }
+        .to_owned()
+    }
+    pub fn finding_count(&self) -> u32 {
+        self.summary.finding_count as u32
+    }
+    pub fn pending_known(&self) -> bool {
+        self.summary.pending_known
+    }
+    pub fn report_limit(&self) -> String {
+        match self.summary.report_limit {
+            None => "",
+            Some(PreviewReportLimit::Records) => "records",
+            Some(PreviewReportLimit::Bytes) => "bytes",
+        }
+        .to_owned()
+    }
+    pub fn diagnostic(&self) -> String {
+        match self.summary.diagnostic {
+            None => String::new(),
+            Some(DecodeError::Rejected(d)) => {
+                crate::bridge_errors::encode_bootstrap(BootstrapError::PortableRejected(d))
+            }
+            Some(DecodeError::Internal(_)) => "preview-unavailable".to_owned(),
+        }
+    }
+    pub fn identity(&self) -> String {
+        self.summary.identity.map_or_else(String::new, |i| {
+            format!(
+                "{}|{}|{}|{}|{}|{}|{}|{}|{}",
+                i.format,
+                i.format_version,
+                i.encoding,
+                i.schema_id,
+                i.schema_version,
+                i.validation_profile,
+                i.segmentation_profile,
+                i.required_features,
+                i.optional_features
+            )
+        })
+    }
+}
+
+fn selected_target<'a>(
+    present: bool,
+    format: &'a str,
+    version: u32,
+    encoding: &'a str,
+) -> Option<EncodeTarget<'a>> {
+    present.then_some(EncodeTarget {
+        format,
+        format_version: version,
+        encoding,
+        required_features: &[],
+        optional_features: &[],
+    })
+}
 impl WasmHandleRegistry {
+    fn require_exchange(&self) -> Result<(), JsValue> {
+        if !self.exchange_profile {
+            return Err(JsValue::from_str("bootstrap-not-configured"));
+        }
+        Ok(())
+    }
+}
+
+#[wasm_bindgen]
+impl WasmHandleRegistry {
+    pub fn begin_snapshot(&mut self, key: &WasmHandleKey) -> Result<WasmTransferKey, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .begin_snapshot(&key.key)
+            .map(|key| WasmTransferKey { key })
+            .map_err(exchange_error)
+    }
+    pub fn begin_export(
+        &mut self,
+        key: &WasmHandleKey,
+        present: bool,
+        format: &str,
+        version: u32,
+        encoding: &str,
+    ) -> Result<WasmTransferKey, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .begin_export(
+                &key.key,
+                selected_target(present, format, version, encoding),
+            )
+            .map(|key| WasmTransferKey { key })
+            .map_err(exchange_error)
+    }
+    pub fn transfer_total(&self, key: &WasmTransferKey) -> Result<u32, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .transfer_info(&key.key)
+            .map(|i| i.total)
+            .map_err(exchange_error)
+    }
+    pub fn transfer_context(&mut self, key: &WasmTransferKey) -> Result<Vec<u8>, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .transfer_context_control(&key.key)
+            .map_err(exchange_error)
+    }
+    pub fn read_chunk(&mut self, key: &WasmTransferKey, index: u32) -> Result<Vec<u8>, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .transfer_chunk(&key.key, index)
+            .map_err(exchange_error)
+    }
+    pub fn finish_output(&mut self, key: &WasmTransferKey) -> Result<(), JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .finish_output(&key.key)
+            .map_err(exchange_error)
+    }
+    pub fn adopt_snapshot(
+        &mut self,
+        key: &WasmHandleKey,
+        transfer: &WasmTransferKey,
+    ) -> Result<Vec<u8>, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .adopt_snapshot(&key.key, &transfer.key)
+            .map_err(exchange_error)
+    }
+    pub fn begin_import(
+        &mut self,
+        present: bool,
+        format: &str,
+        version: u32,
+        encoding: &str,
+        total: u32,
+    ) -> Result<WasmTransferKey, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .begin_import(selected_target(present, format, version, encoding), total)
+            .map(|key| WasmTransferKey { key })
+            .map_err(exchange_error)
+    }
+    pub fn push_import_chunk(
+        &mut self,
+        key: &WasmTransferKey,
+        index: u32,
+        source: &[u8],
+    ) -> Result<(), JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .push_import_chunk(&key.key, index, source)
+            .map_err(exchange_error)
+    }
+    pub fn preview_import(&mut self, key: &WasmTransferKey) -> Result<WasmPreviewSummary, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .preview_import(&key.key)
+            .map(|summary| WasmPreviewSummary { summary })
+            .map_err(exchange_error)
+    }
+    pub fn accept_import(&mut self, key: &WasmTransferKey) -> Result<WasmHandleKey, JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .accept_import(&key.key)
+            .map(|key| WasmHandleKey { key })
+            .map_err(exchange_error)
+    }
+    pub fn cancel_transfer(&mut self, key: &WasmTransferKey) -> Result<(), JsValue> {
+        self.require_exchange()?;
+        self.registry
+            .cancel_transfer(&key.key)
+            .map_err(exchange_error)
+    }
     pub fn live_count(&self) -> u32 {
         self.registry.live_count() as u32
     }

@@ -2,6 +2,7 @@
 //! Preserve finite native owner diagnostics in the existing private frame.
 //! Generated exports use these adapters without exposing arbitrary error text.
 use crate::{
+    bridge_exchange::ExchangeError,
     build_and_load::BootstrapError,
     dispatch::{BRIDGE_PROFILE, BULK_BYTES, DispatchError},
     handles::{DispatchHandleError, HandleError},
@@ -176,6 +177,7 @@ pub(crate) fn encode_dispatch(error: DispatchHandleError) -> String {
     match error {
         DispatchHandleError::Handle(error) => encode_handle(error),
         DispatchHandleError::NotCommitted => not_committed(None),
+        DispatchHandleError::TransferBusy => "dispatch-busy".to_owned(),
         DispatchHandleError::OutcomeUncertain => OUTCOME_UNCERTAIN.to_owned(),
         DispatchHandleError::Dispatch(DispatchError::Wire(d)) => rejected(
             DispatchPhase::Wire,
@@ -226,9 +228,118 @@ pub(crate) fn encode_dispatch(error: DispatchHandleError) -> String {
     }
 }
 
+/// Exchange is a separate read-only/explicit-open boundary; no codec
+/// failure or transfer refusal is mislabeled as a failed committed edit.
+pub(crate) fn encode_exchange(error: ExchangeError) -> String {
+    match error {
+        ExchangeError::Handle(error) => encode_handle(error),
+        ExchangeError::Dispatch(error) => encode_dispatch(error),
+        ExchangeError::Busy => "exchange-busy".to_owned(),
+        ExchangeError::InvalidTransfer => "invalid-transfer".to_owned(),
+        ExchangeError::Sequence => "transfer-sequence".to_owned(),
+        ExchangeError::Incomplete => "transfer-incomplete".to_owned(),
+        ExchangeError::TransferExhausted => "transfer-generation-exhausted".to_owned(),
+        ExchangeError::BulkLimit => bounded_frame(
+            &[
+                "exchange-bulk-limit",
+                "quota-rejected",
+                "limit-exceeded",
+                BRIDGE_PROFILE,
+                "bridge-bulk-bytes",
+                "134217728",
+            ],
+            "exchange-output-unavailable",
+        ),
+        ExchangeError::ChunkLimit => bounded_frame(
+            &[
+                "exchange-chunk-limit",
+                "quota-rejected",
+                "limit-exceeded",
+                BRIDGE_PROFILE,
+                "bridge-chunk-bytes",
+                "1048576",
+            ],
+            "exchange-output-unavailable",
+        ),
+        ExchangeError::ChunkExtent => bounded_frame(
+            &[
+                "exchange-chunk-extent",
+                "malformed-data",
+                "invalid-field-shape",
+                BRIDGE_PROFILE,
+            ],
+            "exchange-output-unavailable",
+        ),
+        ExchangeError::MissingTarget => "missing-target".to_owned(),
+        ExchangeError::StaleCapture => "stale-capture".to_owned(),
+        ExchangeError::OutputUnavailable | ExchangeError::Snapshot(_) => {
+            "exchange-output-unavailable".to_owned()
+        }
+        ExchangeError::Encode(error) => {
+            let class = error.class();
+            let reason = error.reason();
+            let profile = error.profile();
+            if let Some(limit) = error.limit() {
+                let maximum = limit.maximum().to_string();
+                bounded_frame(
+                    &[
+                        "portable-encode-rejected",
+                        class,
+                        reason,
+                        profile,
+                        limit.id(),
+                        &maximum,
+                    ],
+                    "exchange-output-unavailable",
+                )
+            } else {
+                bounded_frame(
+                    &["portable-encode-rejected", class, reason, profile],
+                    "exchange-output-unavailable",
+                )
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod frame_calibration {
     use super::*;
+
+    #[test]
+    fn explicit_exchange_errors_keep_finite_owner_reasons() {
+        use solace_codec::encode::{EncodeError, PortableLimit};
+        assert_eq!(
+            encode_exchange(ExchangeError::MissingTarget),
+            "missing-target"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::Encode(EncodeError::Limit(
+                PortableLimit::MarkRuns
+            ))),
+            "portable-encode-rejected|quota-rejected|limit-exceeded|portable-format-v1|portable-mark-runs|262144"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::Encode(EncodeError::OutputUnavailable)),
+            "portable-encode-rejected|internal-fault|output-unavailable|portable-format-v1"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::BulkLimit),
+            "exchange-bulk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-bulk-bytes|134217728"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::ChunkLimit),
+            "exchange-chunk-limit|quota-rejected|limit-exceeded|wasm-bridge-v1|bridge-chunk-bytes|1048576"
+        );
+        assert_eq!(
+            encode_exchange(ExchangeError::ChunkExtent),
+            "exchange-chunk-extent|malformed-data|invalid-field-shape|wasm-bridge-v1"
+        );
+        assert_eq!(
+            encode_dispatch(DispatchHandleError::TransferBusy),
+            "dispatch-busy"
+        );
+    }
 
     #[test]
     fn pure_local_writer_accepts_exact_extent_and_refuses_oversized_inert_value() {
