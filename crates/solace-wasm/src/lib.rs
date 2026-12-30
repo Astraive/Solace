@@ -7,7 +7,7 @@ pub mod build_and_load;
 pub mod dispatch;
 pub mod handles;
 
-#[cfg(any(test, target_arch = "wasm32"))]
+#[cfg(any(test, target_arch = "wasm32", feature = "parity-verification"))]
 mod bridge_errors;
 
 #[cfg(test)]
@@ -21,3 +21,6 @@ mod handles_exports;
 
 #[cfg(test)]
 mod bridge_exchange_tests;
+
+#[cfg(feature = "parity-verification")]
+pub mod parity;

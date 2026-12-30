@@ -136,6 +136,37 @@ impl BootstrapDocument {
             OwnedSession::Read(_) => Err(DispatchHandleError::Handle(HandleError::InvalidHandle)),
         }
     }
+    #[cfg(feature = "parity-verification")]
+    pub(crate) fn verification_projected(&self) -> Option<&ProjectedTransactionSession> {
+        match &self.session {
+            OwnedSession::Projected(session) => Some(session),
+            OwnedSession::Read(_) => None,
+        }
+    }
+
+    #[cfg(feature = "parity-verification")]
+    pub(crate) fn verification_replay(
+        &mut self,
+        context: TransactionContext,
+        direction: solace_core::undo::HistoryDirection,
+    ) -> Result<solace_core::undo::UndoOutcome, DispatchHandleError> {
+        let OwnedSession::Projected(session) = &mut self.session else {
+            return Err(HandleError::InvalidHandle.into());
+        };
+        session
+            .verification_replay(context, direction)
+            .map_err(|error| {
+                DispatchHandleError::Dispatch(match error {
+                    solace_core::projection_budget::ProjectedTransactionError::Core(error) => {
+                        DispatchError::Core(solace_core::public_errors::PublicError::from(error))
+                    }
+                    solace_core::projection_budget::ProjectedTransactionError::Projection(
+                        error,
+                    ) => DispatchError::Projection(error),
+                })
+            })
+    }
+
     pub(crate) fn context(&self) -> TransactionContext {
         match &self.session {
             OwnedSession::Read(session) => session.context(),

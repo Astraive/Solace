@@ -445,6 +445,30 @@ fn selection(w: &mut Writer, mapping: &SelectionMapping) -> WriteResult<()> {
         }
     }
 }
+/// Use the actual existing selection writer for a bounded verification
+/// observation, including true restored selection when compact is unavailable.
+#[cfg(feature = "parity-verification")]
+pub(crate) fn verification_selection(
+    mapping: &SelectionMapping,
+) -> WriteResult<(Vec<u8>, Option<Vec<u8>>)> {
+    fn bounded(write: impl Fn(&mut Writer) -> WriteResult<()>) -> WriteResult<Vec<u8>> {
+        let mut measure = Writer::measure(4096);
+        write(&mut measure)?;
+        let mut output = Writer::output(measure.len)?;
+        write(&mut output)?;
+        output.finish()
+    }
+    let ordinary = bounded(|w| selection(w, mapping))?;
+    let normalized = match mapping {
+        SelectionMapping::MappedRange(r) => Some(bounded(|w| {
+            endpoint(w, r.normalized_start())?;
+            endpoint(w, r.normalized_end())
+        })?),
+        _ => None,
+    };
+    Ok((ordinary, normalized))
+}
+
 fn context(
     w: &mut Writer,
     stamp: u64,

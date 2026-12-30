@@ -125,6 +125,28 @@ impl DispatchReceipt {
         Ok(self.control)
     }
 }
+#[cfg(feature = "parity-verification")]
+pub(crate) struct VerificationReplay {
+    pub outcome: solace_core::undo::UndoOutcome,
+    pub stamp: u64,
+    pub control: Vec<u8>,
+}
+
+#[cfg(feature = "parity-verification")]
+impl DispatchReceipt {
+    pub(crate) fn verification_restored(
+        outcome: SelectionTransactionOutcome,
+        stamp: u64,
+        control: Vec<u8>,
+    ) -> Self {
+        Self {
+            outcome,
+            stamp,
+            control,
+        }
+    }
+}
+
 fn reserve_control() -> Result<Vec<u8>, DispatchHandleError> {
     let mut bytes = Vec::new();
     bytes
@@ -353,6 +375,39 @@ impl HandleRegistry {
             .ok_or(HandleError::InvalidHandle)?;
         let outcome = document.dispatch(asserted.context, asserted.stamp, source)?;
         Ok(DispatchReceipt {
+            outcome,
+            stamp,
+            control,
+        })
+    }
+
+    // Only the sealed fixed-synthetic runner can call this feature-gated
+    // local method. No generated/public arbitrary replay handle.
+    #[cfg(feature = "parity-verification")]
+    pub(crate) fn verification_replay(
+        &mut self,
+        key: &HandleKey,
+        context: TransactionContext,
+        direction: solace_core::undo::HistoryDirection,
+    ) -> Result<VerificationReplay, DispatchHandleError> {
+        let index = self.checked_slot(key)?;
+        let stamp = self.dispatch_stamp(index)?;
+        if self
+            .active_transfer
+            .as_ref()
+            .is_some_and(|t| t.origin == index)
+        {
+            return Err(DispatchHandleError::TransferBusy);
+        }
+        let control = reserve_control()?;
+        let document = self.slots[index]
+            .document
+            .as_mut()
+            .ok_or(HandleError::InvalidHandle)?;
+        let outcome = document.verification_replay(context, direction)?;
+        // Keep the actual enum and already reserved control together; do
+        // not allocate a second boxed postcommit receipt.
+        Ok(VerificationReplay {
             outcome,
             stamp,
             control,
