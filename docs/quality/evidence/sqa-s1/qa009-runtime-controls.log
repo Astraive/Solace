@@ -1,0 +1,23 @@
+bun test v1.5.0 (9749a871a)
+
+tests/editor/receipt-validator.test.ts:
+(pass) exact synthetic run-receipt preserves Pass and complete Fail without qualification [7.77ms]
+(pass) wrong type and unknown schema revision refuse instead of coercing [1.15ms]
+(pass) wrong source/build and stale fixture bytes get distinct bounded reasons [1.14ms]
+(pass) procedure identity and simulator substitution do not match a real-target pin [1.09ms]
+(pass) interrupted or failed trace cannot be labeled Pass [1.45ms]
+(pass) complete receipt requires actual observation fields, nonempty limitations and evidence [2.10ms]
+(pass) only a captured intended refusal and unchanged state may support a recorded negative Pass [1.90ms]
+(pass) blocked receipt carries no fabricated observation, capture or artifact [1.11ms]
+(pass) Not applicable requires exact separately reviewed exclusion rather than missing target [1.02ms]
+(pass) UTC capture and record times must be explicit, valid and ordered where observed [0.69ms]
+(pass) pinned procedure/fixture/evidence/scope reference data cannot be silently substituted [2.83ms]
+(pass) comparator calibration provenance cannot be promoted by labeling a record observed [0.40ms]
+(pass) pinned decision review receipt is distinct from runtime artifact receipt [0.74ms]
+(pass) immutable ledger stores Fail; altered same ID cannot turn into Pass [2.47ms]
+(pass) malformed JSON shape is refused without invoking getters or exposing input content [0.49ms]
+(pass) fixture provenance/permission/expectation pin is distinct from identical input bytes [0.63ms]
+
+ 16 pass
+ 0 fail
+Ran 16 tests across 1 file. [87.00ms]

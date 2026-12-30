@@ -1,0 +1,710 @@
+{
+  "schema": "solace.wasm009-buffer-lifetime-browser-run-receipt.v1",
+  "scope": "wasm007-explicit-exchange-v1",
+  "actualStatus": "Pass",
+  "productStatus": "Pass scoped actual owned-buffer lifetime and private invalidation witness only",
+  "testScope": "Owned known-only ABI5 patch/exchange buffers; actual same-module private view length invalidation; no public borrowed memory API, general memory/performance or S1 claim.",
+  "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+  "sourceTree": "df492faa6c892b0e747a278cded27b891d86f110",
+  "acceptedBase": "987d07be228816c95ce0ea731398d4afc4e8682b",
+  "manifestSha256": "4b8dd484f3639a518e4c1752981c8de98e0e082a5b14c5f155872b38626b2a3f",
+  "buildPairId": "66569034ffa79b2fb23c68e2d0247f8943419ed66fa1c199ed2e0eed68b26dc1",
+  "approvedRecordSha256": "29b5fd28fcff3582461c47c6ce2e5082540e16d185c418a1db3d864159e4ac05",
+  "fixtureReferenceSha256": "4ae3ef2228780a03956d74ddd846569881fd0fb8bf215429ecac982ed54e1464",
+  "inputDigests": {
+    "small-before.json": {
+      "bytes": 131309,
+      "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+    },
+    "small-after.json": {
+      "bytes": 131310,
+      "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+    },
+    "small-second.json": {
+      "bytes": 131311,
+      "sha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5"
+    },
+    "small-first.bin": {
+      "bytes": 171,
+      "sha256": "9916e3808e224f1e08d17cdc62282949f5963770528551a3d527cb6548eb5f70"
+    },
+    "small-second.bin": {
+      "bytes": 171,
+      "sha256": "ef0c83a7d7b0876ef0f81f0c11c0eff10a7c807296109a7dcf5f5ad4ff5f9c3d"
+    },
+    "small-first.scp1": {
+      "bytes": 199,
+      "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468"
+    },
+    "small-second.scp1": {
+      "bytes": 199,
+      "sha256": "83f84800d842f74fc7bdf453c20b4abd9cd830bf96ad3f2f14f03338d9e0230e"
+    },
+    "other-first.bin": {
+      "bytes": 171,
+      "sha256": "ceb4e6c2e49e0345c5eb8736e1ca7cee415ac1f4f0c5057176dd8dc8474c0d53"
+    },
+    "other-first.scp1": {
+      "bytes": 199,
+      "sha256": "21e332ec0638ca12c9b50134212373cfa8af7b1b98ede364a92591503c8efcec"
+    },
+    "multi.json": {
+      "bytes": 2620308,
+      "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f"
+    }
+  },
+  "procedurePins": [
+    {
+      "path": "tests/fixtures/wasm/buffer-lifetime-v1/reference-v1.json",
+      "bytes": 7515,
+      "sha256": "4ae3ef2228780a03956d74ddd846569881fd0fb8bf215429ecac982ed54e1464"
+    },
+    {
+      "path": "tests/fixtures/wasm/buffer-lifetime-v1/fixture_recipe.py",
+      "bytes": 6886,
+      "sha256": "33c370dc86750c263d5302f8dafb267864612cf27f8f3be7458d5bee7bcad869"
+    },
+    {
+      "path": "tests/fixtures/wasm/buffer-lifetime-v1/test_reference.py",
+      "bytes": 1532,
+      "sha256": "89d0420deffd0392eb3bbf2eedfbf5fa83182e361eb75a1f4d6b37e4f00adbcc"
+    },
+    {
+      "path": "tests/browser/wasm/buffer-lifetime-fixture.mjs",
+      "bytes": 21460,
+      "sha256": "0f104ae2ef67e9bbc5feeca3c1169890de751ea3127acdc7f7db93451e1b966f"
+    },
+    {
+      "path": "tests/browser/wasm/run-buffer-lifetime-browser.py",
+      "bytes": 10105,
+      "sha256": "10482fc68e3bdad5db555f2e6439572ceca43e57e429fda5a61f28ea4450bd13"
+    },
+    {
+      "path": "tests/browser/wasm/buffer-lifetime.test.ts",
+      "bytes": 1712,
+      "sha256": "5035df6c51407b8b3f9c280d47798cd4f5785996a99000b8994a97325b703707"
+    }
+  ],
+  "acceptedSourcePins": [
+    {
+      "path": "tests/fixtures/wasm/compact-v1/provenance.json",
+      "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f"
+    },
+    {
+      "path": "tests/fixtures/wasm/compact-v1/fixture_recipe.py",
+      "sha256": "c476ca1aead6ef41d474c36c6bfa6d1d9f64a4a6739af666b4aadc42d42301e5"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/provenance.json",
+      "sha256": "accb6913679baa370715b0fb14c5aab081aff3816f19f4d3656350de7db527f7"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/fixture_recipe.py",
+      "sha256": "e22c26bb1a9d000409136fd0ceab13efe2577fc28d6176e15b3c1bfb330d4f03"
+    },
+    {
+      "path": "tests/fixtures/wasm/exchange-v1/qualification-v1.json",
+      "sha256": "378f08e063d55257f1db65fa586e2359e068a572b218604c53a6b9482a417a95"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-boundary.md",
+      "sha256": "d4270642f9a0980f57701e1bc180c3cd7bbee53c17039de656bf9bac5beefc84"
+    },
+    {
+      "path": "docs/architecture/contracts/wasm-exchange.md",
+      "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+    }
+  ],
+  "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+  "playwrightVersion": "1.62.0",
+  "browserVersion": "156.0.8078.159",
+  "sandboxActualArgsVerified": true,
+  "browserExecuted": true,
+  "observation": {
+    "case": "actual-growth-owned-exchange-and-detached-input",
+    "actual": {
+      "probe": {
+        "matchedInstances": 1,
+        "restored": true,
+        "moduleBytes": 682792,
+        "moduleSha256": "9e644c693cd24cfa44acbddf135ce2b690801cb535ecf4a370f336fad8a91b36"
+      },
+      "growth": {
+        "beforeBytes": 2228224,
+        "naturalAfterBytes": 9895936,
+        "afterBytes": 9895936,
+        "mechanism": "natural-verified-bulk-operation",
+        "growPreviousPages": null,
+        "oldViewBeforeBytes": 1,
+        "oldViewAfterBytes": 0,
+        "oldBufferAfterBytes": 0,
+        "bufferChanged": true,
+        "invalidReuseObserved": true,
+        "freshViewBytes": 1
+      },
+      "owned": {
+        "baseline": {
+          "patch": {
+            "bytes": 199,
+            "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468",
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "0",
+              "revision": "1"
+            }
+          },
+          "snapshot": {
+            "bytes": 58122,
+            "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 58122,
+                "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          },
+          "export": {
+            "bytes": 131310,
+            "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 131310,
+                "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          }
+        },
+        "afterGrowth": {
+          "patch": {
+            "bytes": 199,
+            "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468",
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "0",
+              "revision": "1"
+            }
+          },
+          "snapshot": {
+            "bytes": 58122,
+            "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 58122,
+                "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          },
+          "export": {
+            "bytes": 131310,
+            "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 131310,
+                "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          }
+        },
+        "afterClose": {
+          "patch": {
+            "bytes": 199,
+            "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468",
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "0",
+              "revision": "1"
+            }
+          },
+          "snapshot": {
+            "bytes": 58122,
+            "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 58122,
+                "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          },
+          "export": {
+            "bytes": 131310,
+            "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 131310,
+                "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          }
+        },
+        "afterTeardown": {
+          "patch": {
+            "bytes": 199,
+            "sha256": "fd87a97346dcf663f06f5de2084cb23d54bd90103347c840c5ab64913f095468",
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "0",
+              "revision": "1"
+            }
+          },
+          "snapshot": {
+            "bytes": 58122,
+            "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 58122,
+                "sha256": "1a54be1f6831bbcc9b58f8d416eb9972a1e4612456b48473a7297ec9abf3ac3e"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          },
+          "export": {
+            "bytes": 131310,
+            "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 131310,
+                "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "1"
+            }
+          }
+        },
+        "second": {
+          "patch": {
+            "bytes": 199,
+            "sha256": "83f84800d842f74fc7bdf453c20b4abd9cd830bf96ad3f2f14f03338d9e0230e",
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "1",
+              "revision": "2"
+            }
+          },
+          "snapshot": {
+            "bytes": 58123,
+            "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 58123,
+                "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "2",
+              "revision": "2"
+            }
+          },
+          "export": {
+            "bytes": 131311,
+            "sha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5",
+            "chunks": [
+              {
+                "index": 0,
+                "bytes": 131311,
+                "sha256": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5"
+              }
+            ],
+            "context": {
+              "stamp": "1",
+              "documentId": "doc-patch-01k",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "baseRevision": "2",
+              "revision": "2"
+            }
+          }
+        },
+        "callerCopyDetached": true
+      },
+      "large": {
+        "upload": [
+          {
+            "bytes": 1048576,
+            "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+          },
+          {
+            "bytes": 1048576,
+            "sha256": "8adac0cd2754d2f961bfbbce390ceb255cb756e76c8a05a1dc69096b3105a449"
+          },
+          {
+            "bytes": 523156,
+            "sha256": "9ce1ad3af6b51735b0a1a060c7ea1e30e994e3d1de19eb6fe2d7e1d2346c2eb4"
+          }
+        ],
+        "earlyDetach": {
+          "detachedBytes": 0,
+          "moved": {
+            "bytes": 1048576,
+            "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+          }
+        },
+        "snapshot": {
+          "bytes": 1160120,
+          "sha256": "f1c66a8595b9c29e986241532eff585bbdd958e4f3a80b251cd9604f0b97eceb",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1048576,
+              "sha256": "122cf8fc47b2a1ac64e6be6f6238400189dc47eebfc8ff0f3bde7f985077a1a1"
+            },
+            {
+              "index": 1,
+              "bytes": 111544,
+              "sha256": "6c724fd875270c24f0b53a140ede9a6a1a7408eda440ba69f7d83c054ec97fd8"
+            }
+          ],
+          "context": {
+            "stamp": "3",
+            "documentId": "qa-exchange1",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "export": {
+          "bytes": 2620308,
+          "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1048576,
+              "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+            },
+            {
+              "index": 1,
+              "bytes": 1048576,
+              "sha256": "8adac0cd2754d2f961bfbbce390ceb255cb756e76c8a05a1dc69096b3105a449"
+            },
+            {
+              "index": 2,
+              "bytes": 523156,
+              "sha256": "9ce1ad3af6b51735b0a1a060c7ea1e30e994e3d1de19eb6fe2d7e1d2346c2eb4"
+            }
+          ],
+          "context": {
+            "stamp": "3",
+            "documentId": "qa-exchange1",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "partialAfterTeardown": {
+          "bytes": 1048576,
+          "sha256": "122cf8fc47b2a1ac64e6be6f6238400189dc47eebfc8ff0f3bde7f985077a1a1"
+        }
+      },
+      "other": {
+        "wrongScope": true,
+        "detachedInputBytes": 0,
+        "diagnostic": {
+          "code": "dispatch-rejected",
+          "phase": "wire",
+          "class": "malformed-data",
+          "reason": "invalid-field-shape",
+          "profile": "wasm-bridge-v1"
+        },
+        "movedValid": {
+          "bytes": 171,
+          "sha256": "ceb4e6c2e49e0345c5eb8736e1ca7cee415ac1f4f0c5057176dd8dc8474c0d53"
+        },
+        "before": {
+          "bytes": 58121,
+          "sha256": "3fa2303951fcd7a8519850c87ec7c549208fecaa6c9b98fe20d9217bc94261ac",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58121,
+              "sha256": "3fa2303951fcd7a8519850c87ec7c549208fecaa6c9b98fe20d9217bc94261ac"
+            }
+          ],
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "beforeExport": {
+          "bytes": 131309,
+          "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 131309,
+              "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+            }
+          ],
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "afterRejection": {
+          "bytes": 131309,
+          "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 131309,
+              "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+            }
+          ],
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "accepted": {
+          "bytes": 199,
+          "sha256": "21e332ec0638ca12c9b50134212373cfa8af7b1b98ede364a92591503c8efcec",
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "1"
+          }
+        },
+        "after": {
+          "bytes": 58122,
+          "sha256": "9e61f8eb46e4048c13d60a48df40d6709e0a67ab0589f15a6b030cff3fdc83e5",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58122,
+              "sha256": "9e61f8eb46e4048c13d60a48df40d6709e0a67ab0589f15a6b030cff3fdc83e5"
+            }
+          ],
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "1",
+            "revision": "1"
+          }
+        },
+        "afterExport": {
+          "bytes": 131310,
+          "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 131310,
+              "sha256": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211"
+            }
+          ],
+          "context": {
+            "stamp": "2",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "1",
+            "revision": "1"
+          }
+        }
+      },
+      "reopen": {
+        "stamp": "4",
+        "revision": "0",
+        "staleRetiredRefused": true,
+        "snapshot": {
+          "bytes": 58121,
+          "sha256": "5bb082fc1d2a5a4459f7a8398058b4f238d456ebcff4bd815e41f0fbfa73325b",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58121,
+              "sha256": "5bb082fc1d2a5a4459f7a8398058b4f238d456ebcff4bd815e41f0fbfa73325b"
+            }
+          ],
+          "context": {
+            "stamp": "4",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        },
+        "export": {
+          "bytes": 131309,
+          "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 131309,
+              "sha256": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f"
+            }
+          ],
+          "context": {
+            "stamp": "4",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          }
+        }
+      },
+      "actualLiveAfterTeardown": 0
+    },
+    "allRequestsLocal": true,
+    "pageErrorCount": 0,
+    "consoleCount": 0
+  },
+  "identityUnchanged": true
+}
