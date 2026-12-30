@@ -1,0 +1,47 @@
+{
+  "inputs": {
+    "packages/ui/src/tokens.ts": {
+      "bytes": 2927,
+      "imports": [
+        {
+          "path": "packages/ui/src/token-data.ts",
+          "kind": "import-statement",
+          "original": "./token-data"
+        },
+        {
+          "path": "packages/ui/src/token-data.ts",
+          "kind": "import-statement",
+          "original": "./token-data"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/ui/src/token-data.ts": {
+      "bytes": 1783,
+      "imports": [
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./packed-tokens.mjs": {
+      "bytes": 2753,
+      "inputs": {
+        "packages/ui/src/token-data.ts": {
+          "bytesInOutput": 1028
+        },
+        "packages/ui/src/tokens.ts": {
+          "bytesInOutput": 1582
+        }
+      },
+      "imports": [
+      ],
+      "exports": [
+        "SEMANTIC_THEMES",
+        "SEMANTIC_TOKEN_ROLES",
+        "validateSemanticTokens"
+      ],
+      "entryPoint": "packages/ui/src/tokens.ts"
+    }
+  }
+}

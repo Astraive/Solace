@@ -1,0 +1,22 @@
+$ bun run check && bun check --no-script -p tsconfig.test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts
+$ bun check --no-script -p tsconfig.json
+✓ No type errors in 96 files [147.71ms]
+✓ No type errors in 259 files [605.13ms]
+bun test v1.5.0 (9749a871a)
+
+tests/consumer-import.test.ts:
+(pass) standalone subpath imports only platform-neutral tokens [45.78ms]
+(pass) a standalone token bundle has one JS entry and no stylesheet or component dependency [11.04ms]
+
+tests/tokens.test.ts:
+(pass) UI-001 semantic grayscale registry > exact two variants, thirteen ordered roles, immutable serializable data [1.23ms]
+(pass) UI-001 semantic grayscale registry > normalizes exact opaque uppercase hex without altering source or role order [0.65ms]
+(pass) UI-001 semantic grayscale registry > refuses one chromatic UI role exactly, without treating authored content as UI [0.09ms]
+(pass) UI-001 semantic grayscale registry > rejects missing, extra and malformed semantic roles explicitly [0.27ms]
+(pass) UI-001 semantic grayscale registry > CSS declares exactly the same variables under only two theme attributes [1.14ms]
+(pass) UI-001 semantic grayscale registry > all 37 accepted contrast input pairs meet their unrounded thresholds per variant [1.37ms]
+
+ 8 pass
+ 0 fail
+ 125 expect() calls
+Ran 8 tests across 2 files. [75.00ms]

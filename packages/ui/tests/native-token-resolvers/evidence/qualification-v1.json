@@ -1,0 +1,278 @@
+{
+  "schema": "solace.ui003-qualification.v1",
+  "ticket": "UI-003",
+  "scope": "Actual same packed data artifact compared in a synthetic native-style Bun resolver and actual local sandboxed browser CSSOM resolver. Native device/runtime, component rendering, package release and distribution not qualified.",
+  "measuredSource": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 1429,
+        "sha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "packages/ui/README.md": {
+        "bytes": 6730,
+        "sha256": "de760d4ce9129dd0d4a48ce1fb0830eb353384262c6b45359451b0dbc5c34c86"
+      },
+      "packages/ui/package.json": {
+        "bytes": 392,
+        "sha256": "ea7695608c5e977d2d91d3f67935640a7462a68d7f3d212c55c4a5706fad6c2b"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/native-token-entry.test.ts": {
+        "bytes": 1793,
+        "sha256": "be1214a7599fa9a4e2a7307eb8d2013511368f4e4d11e6106dfee904a80d7fbf"
+      },
+      "packages/ui/tests/native-token-resolvers/browser-resolver.mjs": {
+        "bytes": 2911,
+        "sha256": "c045c891ec5fe551d23df9f662affa04aaf390e35b33a875e994e5a5e0df99be"
+      },
+      "packages/ui/tests/native-token-resolvers/browser.html": {
+        "bytes": 345,
+        "sha256": "72b870d94cbf43946c46984853cfd151986dbc0b113ce3f19140ee67c4db0599"
+      },
+      "packages/ui/tests/native-token-resolvers/native-resolver.mjs": {
+        "bytes": 2155,
+        "sha256": "f415f296dcb64fd22262033068859ab66764d41bcfae8d23e87be0950c9198d9"
+      },
+      "packages/ui/tests/native-token-resolvers/provenance.json": {
+        "bytes": 3403,
+        "sha256": "98714851133341babc5df4fcf63ddfb84982de7e790c60569148b29219ab2dd2"
+      },
+      "packages/ui/tests/run-native-token-resolvers.py": {
+        "bytes": 17185,
+        "sha256": "db8478bbb187f86703b402ad084f8d3922ca665980eeef1356ae5672d87ba8d9"
+      },
+      "packages/ui/tsconfig.json": {
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      "packages/ui/tsconfig.test.json": {
+        "bytes": 131,
+        "sha256": "1d340f752656a9a55edba68d890cf16f8680fba75aa81dcd5ae6b74da49163fd"
+      }
+    },
+    "revision": "30aefc9d7ff5a62224b11bab28bd846d4ada3c9b",
+    "tree": "d6ff062af348813acad8d71335a06ffd276cfa63"
+  },
+  "acceptedBase": {
+    "revision": "8fde20e62154df3f7b58678d5c9e877722c5633d",
+    "tree": "4cf917b000f2088984ac591e807fd5f3c1925323"
+  },
+  "packageBoundary": {
+    "packageManifestUnchanged": true,
+    "existingExportUnchanged": "./tokens",
+    "rootLockUnchanged": true,
+    "lockSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+    "noNewDependency": true,
+    "existingThemeCssUnchanged": true,
+    "existingValidationSemanticsUnchanged": true,
+    "actualPackedArtifact": {
+      "bytes": 2753,
+      "sha256": "e7a30e176f53f821b52c3c29e470cbb33773a55f3264f4b3909463110d0080d9"
+    },
+    "actualCompilerManifest": {
+      "directImportStatements": 2,
+      "directModulePaths": [
+        "packages/ui/src/token-data.ts"
+      ],
+      "emittedExports": [
+        "SEMANTIC_THEMES",
+        "SEMANTIC_TOKEN_ROLES",
+        "validateSemanticTokens"
+      ],
+      "emittedImports": [],
+      "entryPoint": "packages/ui/src/tokens.ts",
+      "moduleClosure": [
+        "packages/ui/src/token-data.ts",
+        "packages/ui/src/tokens.ts"
+      ],
+      "outputs": 1,
+      "pin": {
+        "bytes": 1010,
+        "sha256": "c9fa5a4da9d4c0dd7d1a879ebbdbc60059a64b540a35f838110523db22a1d834"
+      },
+      "transitiveImportsBeyondDirect": []
+    }
+  },
+  "actualResults": {
+    "frozenInstall": {
+      "status": "Pass",
+      "freshSourceCheckout": true,
+      "lockUnchanged": true
+    },
+    "strictUiRegression": {
+      "status": "Pass",
+      "tests": 8,
+      "failed": 0,
+      "expectCalls": 125,
+      "productionAndTestTypes": true
+    },
+    "nativeEntryTests": {
+      "status": "Pass",
+      "tests": 2,
+      "failed": 0,
+      "expectCalls": 19
+    },
+    "packedEntry": {
+      "status": "Pass",
+      "outputs": 1,
+      "directStatements": 2,
+      "distinctDirectModules": 1,
+      "transitiveBeyondDirect": 0,
+      "emittedImports": 0
+    },
+    "nativeResolver": {
+      "status": "Pass",
+      "runtime": "synthetic native-style Bun, non-DOM; no device qualification"
+    },
+    "browserResolver": {
+      "status": "Pass",
+      "runtime": "actual pinned sandboxed Chromium and Playwright; original local CSSOM fixture",
+      "localRequests": 3,
+      "pageErrors": 0,
+      "consoleCount": 0
+    },
+    "pairedComparison": {
+      "status": "Pass",
+      "matchedModes": 2,
+      "matchedRoles": 26,
+      "luminanceTolerance": 1e-12,
+      "snapshotsExactlyEqual": true,
+      "negativeControls": 2,
+      "typedMissingRole": "selection-mark",
+      "acceptedSnapshotUnchanged": true,
+      "noFallback": true
+    },
+    "workspaceRepoAndGraph": {
+      "status": "Pass",
+      "inventoryComplete": true,
+      "violations": 0,
+      "members": 6,
+      "edges": 3
+    },
+    "documentationShellSyntax": {
+      "status": "Pass"
+    }
+  },
+  "commands": {
+    "install": "bun install --offline --frozen-lockfile --ignore-scripts (fresh isolated checkout and copied verified cache)",
+    "existingUiRegression": "bun run --cwd packages/ui test",
+    "newEntryTest": "bun test packages/ui/tests/native-token-entry.test.ts",
+    "actualPackedPair": "\"$PYTHON_WITH_PLAYWRIGHT\" packages/ui/tests/run-native-token-resolvers.py --bun-executable \"$BUN_EXECUTABLE\" --browser-executable \"$BROWSER_EXECUTABLE\" --receipt-dir \"$RECEIPT_DIR\"",
+    "workspace": "bun --check scripts/check-bun-workspace.ts",
+    "repository": "python3 scripts/check-repository.py",
+    "graph": "python3 scripts/check-workspace-boundaries.py (pinned offline Rust/Cargo)"
+  },
+  "retainedActualFiles": {
+    "browser-observation.json": {
+      "bytes": 2576,
+      "sha256": "c698ee221a423e02fc251c42cfd5f7aec386eac8d8376914a855c96608388511"
+    },
+    "frozen-install.log": {
+      "bytes": 83,
+      "sha256": "c461155d81a3ef0bb00f0a0e5a3a48bf6ff2cb7bc863ca277a32b172613ec012"
+    },
+    "native-observation.json": {
+      "bytes": 2570,
+      "sha256": "dd356a357d64d7e079068ffd90c418e22070bdc4f224cae8c05c52e56568ebc6"
+    },
+    "packed-entrypoint-manifest.json": {
+      "bytes": 1010,
+      "sha256": "c9fa5a4da9d4c0dd7d1a879ebbdbc60059a64b540a35f838110523db22a1d834"
+    },
+    "resolver-receipt.json": {
+      "bytes": 4629,
+      "sha256": "00efcc4fa3dd01938bb5b2872033542e7835ecb85dd9ed3c945489de5551340d"
+    },
+    "ui002-regression.log": {
+      "bytes": 1346,
+      "sha256": "4b0d4f25b3ed3de56d55a563009b5edde16ddbb284ee6de750c8c587e1a41299"
+    },
+    "ui003-entry.log": {
+      "bytes": 328,
+      "sha256": "8e27de808977bf8592075dd5f9e5d71add965d4d5dddf8b5450905e78672915e"
+    },
+    "workspace-boundaries.json": {
+      "bytes": 2686,
+      "sha256": "3006eb567df165ee97b92486f3cd0835ba4955833f985004c485e45a259ba29a"
+    },
+    "workspace-check.log": {
+      "bytes": 212,
+      "sha256": "00c29de2628931e314bd88ec3f5cd1b9adb310492febf663b238f940d3ce4dc9"
+    }
+  },
+  "actualEmptyLogs": {
+    "repository-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspace-boundaries.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resolvers/pack.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "resolvers/native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "testFirstRed": {
+    "bytes": 197,
+    "sha256": "e8a8d8a4a690fca90bb49de76f4d8190f86af55d0f847061456801a94eed0c5d"
+  },
+  "earlierActualPair": {
+    "revision": "9a3f602e94b8d1b0ca5cbf1d83402236b369fa44",
+    "receipt": {
+      "bytes": 4088,
+      "sha256": "758909a35af732aa2d4fccaa82ad6720947616683bc12f47a5b53b6ba16d5e14"
+    },
+    "packedArtifact": {
+      "bytes": 2753,
+      "sha256": "e7a30e176f53f821b52c3c29e470cbb33773a55f3264f4b3909463110d0080d9"
+    },
+    "native": {
+      "bytes": 2570,
+      "sha256": "dd356a357d64d7e079068ffd90c418e22070bdc4f224cae8c05c52e56568ebc6"
+    },
+    "browser": {
+      "bytes": 2576,
+      "sha256": "c698ee221a423e02fc251c42cfd5f7aec386eac8d8376914a855c96608388511"
+    },
+    "distinction": "Earlier actual pair passed before actual compiler import metafile was added. Current measured source reran the actual pair with compiler metadata; exact packed bytes and respective observation bytes unchanged. No prior result reattributed."
+  },
+  "fixtureReview": {
+    "reviewerRole": "independent QA",
+    "date": "2026-12-30",
+    "disposition": "eligible for scoped public admission of exact original synthetic UI-003 fixture/procedures and safe actual packed compiler/paired resolver evidence",
+    "scope": "Synthetic native-style Bun and actual sandboxed local Chromium CSSOM; all accepted and original input pins independently rehashed, all 26 role names/colors/luminance and 2 exact negative controls independently checked. No broader license, device, React Native, component or package distribution authority."
+  },
+  "exclusions": [
+    "React Native/device or desktop native renderer Not run",
+    "platform font metrics Not run",
+    "component accessibility or full editor/browser support Not run",
+    "no new package dependency, registry distribution, or root lock change"
+  ],
+  "attribution": "Actual measured source before evidence-only commit; no generated artifact published as an SDK or runtime package. Actual emitted artifact pin and compiler bytes retained for reproducibility.",
+  "actualPackLog": {
+    "bytes": 72,
+    "sha256": "34a07e0bf3a516dee583913067cea7c1694ccf533169927bb857ab81bf455df1",
+    "retention": "Original exact tool stdout retained with local measured receipt; its actual exit and hash already in resolver receipt. No whitespace rewrite or duplicate public log."
+  }
+}
