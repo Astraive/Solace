@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scope": "native-codec-only single optimized artifact",
+  "sourceRevision": "87b34eede52aa34632e95c172c014bf97e0acda1",
+  "sourceTree": "0833ac293a23eed7fcf69933a3e9190de18bd6ff",
+  "clean": true,
+  "sourcePins": {
+    "Cargo.toml": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "Cargo.lock": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "crates/solace-codec/Cargo.toml": "e81b735239aac3f9646d167dc410d0a118760c9528ba075d8cf4c55d61e91c0c",
+    "crates/solace-codec/benches/codec_cost.rs": "66eaafaebdb0dfa800e6f445d93a9507b4a5857aad77c43bbf310a0704f27f04",
+    "crates/solace-codec/benches/codec_cost/fixture.rs": "eab1bce99691cf63675b9561a940cd5f204ef2e945fdc4b331ea01885130d078",
+    "crates/solace-codec/src/encode.rs": "d81c4d232cd51578eb0ecfda63b1e0ff443d98ddfc5993f0fcff9a1243b2ab36",
+    "crates/solace-codec/src/decode.rs": "d88cc6b05602ee73670b5d83668b8b6b35c109193f1ae9dfd6a02f6f9a25a2c0",
+    "benchmarks/codec/run-codec-cost.py": "1f270b2e5fffe42be9e97b1d1f1dfb065dbefff85479a9e6dc52ebd67fec72ad",
+    "benchmarks/codec/test-run-codec-cost.py": "9b9434091aec3b78f61697c9a6c2d397aa8eae2d29cf1f77ade4668138e7d6dc",
+    "benchmarks/codec/fixture-pins-v1.json": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337",
+    "scripts/generate-s0-benchmark-inputs.py": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65",
+    "benchmarks/fixtures/s0-workload-reference-v1.json": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408",
+    "benchmarks/fixtures/workload-seeds.json": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd",
+    "docs/quality/performance-protocol.md": "736093d0c68d372ed1e7efd364a0fe367bce13594e310e555dd6e0da4e006b85"
+  },
+  "artifact": {
+    "bytes": 890208,
+    "sha256": "91df0a05d988685eb4ff80be887d09ac9f07dea9313133ce15a51a3db3954923",
+    "compilerMessagesSha256": "e5beb1bd2dddbeb15e297de542bf41bd7c4be2a139aca612452e82442c5fd43d"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)"
+  },
+  "target": {
+    "system": "Linux",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "cpuCount": 9,
+    "cpuAffinity": 9,
+    "memoryTotal": "10206448 kB",
+    "cgroupCpuMax": "unavailable",
+    "cgroupMemoryMax": "unavailable",
+    "addressSpaceLimit": [
+      -1,
+      -1
+    ],
+    "caveat": "shared Linux cloud, thermal/frequency/power/background load uncontrolled"
+  },
+  "procedure": {
+    "seed": 20261228,
+    "repetitionsPerCell": 30,
+    "cells": 24,
+    "attempts": 720,
+    "timeoutSeconds": 45,
+    "order": "seeded shuffled fixed schedule; sequential fresh process per observation; no replacement",
+    "cold": "first selected actual codec call after untimed fixture setup; OS page cache not flushed",
+    "warm": "one identical discarded checked call, fresh identical setup, then first timed call on reset",
+    "timer": "actual codec encode or decode including its integrated preflight/validation/admission only",
+    "memory": "Linux process VmRSS before/after while output retained; VmHWM coarse whole-process high-water, includes fixture, oracle, runtime and warmup; not codec allocation",
+    "percentiles": "nearest rank p50/p95; per-attempt MiB/s from exact portable bytes / stage ns",
+    "smoke": false
+  }
+}
