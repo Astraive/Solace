@@ -1,0 +1,14 @@
+{"calibration":"qa007-valid-mark-member-drift","status":"Pass","actualSharedComparatorRefusal":{"stepId":"replace-and-format","stepIndex":4,"field":"after.document.blocks.P3.markRuns[1].marks.length","code":"value-mismatch"}}
+{"calibration":"qa007-refused-index-drift","status":"Pass","actualSharedComparatorRefusal":{"stepId":"failed-staged-duplicate","stepIndex":5,"field":"result.refusal.operationIndex","code":"value-mismatch"}}
+{"calibration":"qa007-same-membership-order-normalized","status":"Pass"}
+{"calibration":"valid-mark-membership-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"replace-and-format","stepIndex":4,"field":"after.document.rows[4].markRuns[1].marks.length","matched":4}}
+{"calibration":"valid-mark-span-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"replace-and-format","stepIndex":4,"field":"after.document.rows[4].markRuns[1].endByte","matched":4}}
+{"calibration":"valid-compact-replaced-span-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"replace-and-format","stepIndex":4,"field":"result.response.records[0]","matched":4}}
+{"calibration":"late-refusal-index-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"failed-staged-duplicate","stepIndex":5,"field":"result.refusal.operationIndex","matched":5}}
+{"calibration":"actual-stage-count-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"replace-and-format","stepIndex":4,"field":"result.operationCounts[1].textBytes","matched":4}}
+{"calibration":"group-order-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"undo-format","stepIndex":9,"field":"after.history.undo[0].firstRevision","matched":9}}
+{"calibration":"specialized-replay-cause-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"undo-format","stepIndex":9,"field":"result.response.cause","matched":9}}
+{"calibration":"reordered-step","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"failed-staged-duplicate","stepIndex":5,"field":"id","matched":5}}
+{"calibration":"missing-final-step","status":"Pass","expectedRefusal":{"status":"Fail","stepId":"redo-empty","stepIndex":20,"field":"id.missing-step","matched":20}}
+{"calibration":"fresh-export-target-refusal-drift","status":"Pass","expectedRefusal":{"status":"Fail","stepId":null,"stepIndex":null,"field":"exchange.badTargetDiagnostic","matched":21}}
+{"calibration":"duplicate-json-key","status":"Pass","expectedRefusal":{"status":"Fail","stepId":null,"stepIndex":null,"field":"receipt.duplicateKey","matched":0}}

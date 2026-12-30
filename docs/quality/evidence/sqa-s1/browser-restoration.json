@@ -1,0 +1,29 @@
+{
+  "schema": "solace.restored-browser-scope.v1",
+  "status": "Pass",
+  "source": "official authenticated Debian trixie-security",
+  "releaseSha256": "2b234f4e3e53f8e9bacdd4eea57c6b8bd5c00cf80e35c84ad951482c70a21a02",
+  "signatureValidUntilUtc": "2027-01-05T23:52:43+00:00",
+  "signatureFingerprint": "89C87ACEA5DD6B8E6A7068808E9F831205B4BA95",
+  "indexSha256": "8f480d409eba429e019fd17aaaac1fdf162f82dd2e31a27ac49e45f4874be31d",
+  "packages": [
+    {
+      "package": "chromium-common",
+      "version": "156.0.8078.159-1~deb13u1",
+      "filename": "pool/updates/main/c/chromium/chromium-common_156.0.8078.159-1~deb13u1_amd64.deb",
+      "bytes": 31680608,
+      "sha256": "7264f9917907ecb3494f75d4a1b854afe53e5c2727c39dcab7aefa1c8ab6e780"
+    },
+    {
+      "package": "chromium-headless-shell",
+      "version": "156.0.8078.159-1~deb13u1",
+      "filename": "pool/updates/main/c/chromium/chromium-headless-shell_156.0.8078.159-1~deb13u1_amd64.deb",
+      "bytes": 69391268,
+      "sha256": "496deb568e17afb86ffa43f3e248c8f8cd9dc36fad20a48d47a3c520e0d78733"
+    }
+  ],
+  "chromiumVersion": "Chromium 156.0.8078.159",
+  "chromiumSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+  "playwrightVersion": "1.62.0",
+  "runtimeStatus": "Not run"
+}

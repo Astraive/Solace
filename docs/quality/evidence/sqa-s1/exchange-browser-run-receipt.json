@@ -1,0 +1,562 @@
+{
+  "schema": "solace.wasm-exchange-browser-run-receipt.v1",
+  "scope": "wasm007-explicit-exchange-v1",
+  "actualStatus": "Pass",
+  "productStatus": "Pass scoped explicit known snapshot/recovery and portable exchange only",
+  "observations": [
+    {
+      "case": "canonical-exchange",
+      "actual": {
+        "preview": {
+          "outcome": "validated-compatible",
+          "coverage": "complete",
+          "sourceByteLength": 1305,
+          "digestStatus": "not-computed",
+          "findingCount": 0,
+          "diagnostic": null,
+          "identity": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "requiredFeatures": 0,
+            "optionalFeatures": 0
+          },
+          "reportLimit": null,
+          "hostAdmission": "known-pending"
+        },
+        "canceledNoAdmission": true,
+        "original": {
+          "bytes": 370,
+          "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646",
+          "context": {
+            "stamp": "1",
+            "documentId": "qa-codec-roundtrip-nested",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 370,
+              "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646"
+            }
+          ],
+          "hex": "5350533101000000720100000100000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000a0000006c696e650a225c656e6400000000"
+        },
+        "originalExport": {
+          "bytes": 1189,
+          "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+          "context": {
+            "stamp": "1",
+            "documentId": "qa-codec-roundtrip-nested",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1189,
+              "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+            }
+          ]
+        },
+        "fresh": {
+          "bytes": 370,
+          "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990",
+          "context": {
+            "stamp": "2",
+            "documentId": "qa-codec-roundtrip-nested",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 370,
+              "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990"
+            }
+          ],
+          "hex": "5350533101000000720100000200000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000a0000006c696e650a225c656e6400000000"
+        },
+        "freshExport": {
+          "bytes": 1189,
+          "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+          "context": {
+            "stamp": "2",
+            "documentId": "qa-codec-roundtrip-nested",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1189,
+              "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+            }
+          ]
+        },
+        "originalUnchanged": true,
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    },
+    {
+      "case": "gap-recovery-and-stale",
+      "actual": {
+        "missed": [
+          "1",
+          "2"
+        ],
+        "heldBefore": "0",
+        "actualR2": {
+          "bytes": 58123,
+          "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a",
+          "context": {
+            "stamp": "1",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "2",
+            "revision": "2"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58123,
+              "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+            }
+          ]
+        },
+        "afterAdopt": "2",
+        "third": "3",
+        "staleR3": {
+          "bytes": 58124,
+          "sha256": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4",
+          "context": {
+            "stamp": "1",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "3",
+            "revision": "3"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58124,
+              "sha256": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4"
+            }
+          ]
+        },
+        "freshR4": {
+          "bytes": 58125,
+          "sha256": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3",
+          "context": {
+            "stamp": "1",
+            "documentId": "doc-patch-01k",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "4",
+            "revision": "4"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 58125,
+              "sha256": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3"
+            }
+          ]
+        },
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    },
+    {
+      "case": "unsupported-cancel-and-foreign",
+      "actual": {
+        "bulk": {
+          "code": "exchange-bulk-limit",
+          "class": "quota-rejected",
+          "reason": "limit-exceeded",
+          "profile": "wasm-bridge-v1",
+          "limit": {
+            "id": "bridge-bulk-bytes",
+            "maximum": 134217728
+          }
+        },
+        "malformed": {
+          "code": "exchange-invalid-extent",
+          "class": "malformed-data",
+          "reason": "invalid-field-shape",
+          "profile": "wasm-bridge-v1"
+        },
+        "chunkLimit": {
+          "code": "exchange-chunk-limit",
+          "class": "quota-rejected",
+          "reason": "limit-exceeded",
+          "profile": "wasm-bridge-v1",
+          "limit": {
+            "id": "bridge-chunk-bytes",
+            "maximum": 1048576
+          }
+        },
+        "chunkExtent": {
+          "code": "exchange-chunk-extent",
+          "class": "malformed-data",
+          "reason": "invalid-field-shape",
+          "profile": "wasm-bridge-v1"
+        },
+        "wrong": {
+          "code": "portable-encode-rejected",
+          "class": "schema-mismatch",
+          "reason": "unsupported-format-version",
+          "profile": "portable-format-v1"
+        },
+        "badVersion": {
+          "outcome": "rejected-unsupported",
+          "coverage": "partial",
+          "sourceByteLength": 426,
+          "digestStatus": "not-computed",
+          "findingCount": 1,
+          "diagnostic": {
+            "code": "portable-rejected",
+            "class": "schema-mismatch",
+            "reason": "unsupported-format-version",
+            "profile": "portable-format-v1"
+          },
+          "identity": null,
+          "reportLimit": null,
+          "hostAdmission": "not-admitted"
+        },
+        "opaque": {
+          "outcome": "inspection-only-preserved",
+          "coverage": "complete",
+          "sourceByteLength": 3165,
+          "digestStatus": "not-computed",
+          "findingCount": 3,
+          "diagnostic": null,
+          "identity": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "requiredFeatures": 0,
+            "optionalFeatures": 3
+          },
+          "reportLimit": null,
+          "hostAdmission": "preservation-required"
+        },
+        "originalUnchanged": {
+          "bytes": 1189,
+          "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+          "context": {
+            "stamp": "1",
+            "documentId": "qa-codec-roundtrip-nested",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1189,
+              "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+            }
+          ]
+        },
+        "foreignHeld": true,
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    },
+    {
+      "case": "multi-chunk-transfer",
+      "actual": {
+        "preview": {
+          "outcome": "validated-compatible",
+          "coverage": "complete",
+          "sourceByteLength": 2620308,
+          "digestStatus": "not-computed",
+          "findingCount": 0,
+          "diagnostic": null,
+          "identity": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "requiredFeatures": 0,
+            "optionalFeatures": 0
+          },
+          "reportLimit": null,
+          "hostAdmission": "known-pending"
+        },
+        "uploadBytes": 2620308,
+        "uploadChunkBytes": [
+          1048576,
+          1048576,
+          523156
+        ],
+        "snapshot": {
+          "bytes": 1160120,
+          "sha256": "cd56b8b287f4dd10f709fef629bb6abe29b38ab893900578ac57e5d2a1f03238",
+          "context": {
+            "stamp": "1",
+            "documentId": "qa-exchange1",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1048576,
+              "sha256": "8ab963a65a05a80784ba839ef1fc011d672a688a78e1d435b465ed5e92b7439b"
+            },
+            {
+              "index": 1,
+              "bytes": 111544,
+              "sha256": "6c724fd875270c24f0b53a140ede9a6a1a7408eda440ba69f7d83c054ec97fd8"
+            }
+          ]
+        },
+        "exported": {
+          "bytes": 2620308,
+          "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f",
+          "context": {
+            "stamp": "1",
+            "documentId": "qa-exchange1",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "0",
+            "revision": "0"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1048576,
+              "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+            },
+            {
+              "index": 1,
+              "bytes": 1048576,
+              "sha256": "8adac0cd2754d2f961bfbbce390ceb255cb756e76c8a05a1dc69096b3105a449"
+            },
+            {
+              "index": 2,
+              "bytes": 523156,
+              "sha256": "9ce1ad3af6b51735b0a1a060c7ea1e30e994e3d1de19eb6fe2d7e1d2346c2eb4"
+            }
+          ]
+        },
+        "partialClose": true,
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    },
+    {
+      "case": "sticky-recovery-capture",
+      "actual": {
+        "acceptedRecovery": {
+          "bytes": 118,
+          "sha256": "8ff0a7acaad449afdc721d1b99849a90b62df8148651fa97f76294f3ea17d04c",
+          "revision": "1"
+        },
+        "capture": {
+          "bytes": 16777194,
+          "sha256": "b4ade21d55289be08dbccaf10121fa2b7b1723bc4d77f17e536904abe39eea4c",
+          "context": {
+            "stamp": "1",
+            "documentId": "doc-patch-cap",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc",
+            "baseRevision": "1",
+            "revision": "1"
+          },
+          "chunks": [
+            {
+              "index": 0,
+              "bytes": 1048576,
+              "sha256": "d78cfc4fe335db2a6070812e6269c07a474f836e3ea89dad922eb3fffdc2ce47"
+            },
+            {
+              "index": 1,
+              "bytes": 1048576,
+              "sha256": "2deb42fd40c30e4ef73917fecd47fa257b710ea5a9d40dae1a1b7417da96ba97"
+            },
+            {
+              "index": 2,
+              "bytes": 1048576,
+              "sha256": "fbaa13ebe6a3205f19891647b8084c19716362dec3f612758de4aa1845aa2d62"
+            },
+            {
+              "index": 3,
+              "bytes": 1048576,
+              "sha256": "f5dda32733e8f8654fa0e4a215ad70294d7a5aad6fa9c8e8f81bd620b8da785c"
+            },
+            {
+              "index": 4,
+              "bytes": 1048576,
+              "sha256": "3257d3a7188418d69fbf8a1e405305e85d64c0e4b17c7501eace990aecc064ba"
+            },
+            {
+              "index": 5,
+              "bytes": 1048576,
+              "sha256": "1fe13b53c77791de7b11e6889173ae13ca8894c1e9edac2f123008e38f795320"
+            },
+            {
+              "index": 6,
+              "bytes": 1048576,
+              "sha256": "f6d973d1324ddab10654eb249efb947a0a11209685751d3ac3b9870c0cf8453c"
+            },
+            {
+              "index": 7,
+              "bytes": 1048576,
+              "sha256": "1cb3f8304631c8acf5a64a83cbf9534c17f1807355c744885f0675e83593cc42"
+            },
+            {
+              "index": 8,
+              "bytes": 1048576,
+              "sha256": "a91f74373d5874f158e9c5a1fa70775f43c9392f88270c1c3401be6b424ac969"
+            },
+            {
+              "index": 9,
+              "bytes": 1048576,
+              "sha256": "b3b4fed0230d2ca89a5fe41297bfe1110b557a21f3f8f11c249f97e641869a2d"
+            },
+            {
+              "index": 10,
+              "bytes": 1048576,
+              "sha256": "c5dbdd4616f4ac65f601cd018a75f77e5b7deb01097e674a7a88345e10a9ec25"
+            },
+            {
+              "index": 11,
+              "bytes": 1048576,
+              "sha256": "b8aafc9d1b6cc7ae5b3b45d6cdba0d2bdce01eb4608222e9e7fe4a04599b3d65"
+            },
+            {
+              "index": 12,
+              "bytes": 1048576,
+              "sha256": "3f66cad792af6bec7e944f25ac1111e0dd2514f649738c5a9f60d0229e933051"
+            },
+            {
+              "index": 13,
+              "bytes": 1048576,
+              "sha256": "4cf4e98f5e48a58af31376f192d49245f7cab6519f3a4f3984ecf8706a81e86a"
+            },
+            {
+              "index": 14,
+              "bytes": 1048576,
+              "sha256": "2cd10ab0777ba170687f2b961c5af62215b321b9287981f822d49932f9835e12"
+            },
+            {
+              "index": 15,
+              "bytes": 1048554,
+              "sha256": "b513263c6ef802afd3175fa0b416bdee73a1c7b0cd623cdbdfcd572d1f499889"
+            }
+          ]
+        },
+        "explicitAdoption": "1",
+        "actualNext": "2",
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    },
+    {
+      "case": "profile-mismatch",
+      "actual": {
+        "previousRefusals": 4,
+        "fullRefused": true,
+        "liveAfterClose": 0
+      },
+      "console": [],
+      "pageErrors": [],
+      "allRequestsLocal": true
+    }
+  ],
+  "fixtureManifestSha256": "accb6913679baa370715b0fb14c5aab081aff3816f19f4d3656350de7db527f7",
+  "fixtureDigests": {
+    "nested-canonical.json": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+    "nested-input.json": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef",
+    "unsupported-version-input.json": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21",
+    "opaque-nested-noncanonical-input.json": "b1abae13297bd6aac3c695b419e28ffd1159ed7cb038cdcb9d55fa366ab260b5",
+    "dense-empty.json": "f0cb5bbf51b2728572d7a4deaf48c6754011fc72daefcdffdf6aeb72a5152105",
+    "multi.json": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f",
+    "small-after.json": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+    "small-before.json": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+    "small-first.bin": "9916e3808e224f1e08d17cdc62282949f5963770528551a3d527cb6548eb5f70",
+    "small-fourth.bin": "aa9645e762a1cc2ba138d5ae95fefba2bdb87603ef87a7466f7aa893e210ce96",
+    "small-second.bin": "ef0c83a7d7b0876ef0f81f0c11c0eff10a7c807296109a7dcf5f5ad4ff5f9c3d",
+    "small-second.json": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5",
+    "small-third.bin": "12d90da3ebeb2e0828fe149f90164127ecaa2e9c4d243f1492f8b47f058c798e",
+    "dense-r1.sps1": "b4ade21d55289be08dbccaf10121fa2b7b1723bc4d77f17e536904abe39eea4c",
+    "multi-r0.sps1": "cd56b8b287f4dd10f709fef629bb6abe29b38ab893900578ac57e5d2a1f03238",
+    "nested-fresh-r0.sps1": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990",
+    "nested-r0.sps1": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646",
+    "small-r2.sps1": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a",
+    "small-r3.json": "33c882452cb3fadfaf42d57dcae2ddaa4e9c5e136ddb040afcec288facedcac6",
+    "small-r3.sps1": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4",
+    "small-r4.json": "10719bc40009c6fc637caad76071e13bdbf3752c00de343d2ec127cc4720fc8f",
+    "small-r4.sps1": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3"
+  },
+  "browserVersion": "156.0.8078.159",
+  "playwrightVersion": "1.62.0",
+  "sandboxActualArgsVerified": true,
+  "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+  "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+  "manifestSha256": "4b8dd484f3639a518e4c1752981c8de98e0e082a5b14c5f155872b38626b2a3f",
+  "buildPairId": "66569034ffa79b2fb23c68e2d0247f8943419ed66fa1c199ed2e0eed68b26dc1",
+  "knownFixtureSha256": "f8c59b456c868107a93934d8143c2a72a47ed99e2d5a981d90f829ce023e36b4",
+  "inspectionFixtureSha256": "50606ea736f445d63b3f5f38eda3dac641dc0a5b133064769e884c89e8a4f2e5"
+}

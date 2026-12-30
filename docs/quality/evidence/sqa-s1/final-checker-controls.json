@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "candidateRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+  "candidateTree": "df492faa6c892b0e747a278cded27b891d86f110",
+  "exactInputs": {
+    "checker": {
+      "bytes": 23011,
+      "sha256": "1cd69fe0d93009955472ee5fb630cd35b22301150052eeca6e359ea6313b8d72"
+    },
+    "qualificationBeforeControlMetadata": {
+      "bytes": 29796,
+      "sha256": "38287755a196dfc935eb1ab8cd5fc165b51ce77008338ad099bb024ef94ae4e3"
+    },
+    "historicalBrowserReceipt": {
+      "bytes": 10854,
+      "sha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7"
+    }
+  },
+  "beforeAfterUnchanged": true,
+  "scope": "Actual final checker execution, no synthetic engine runtime; stale uses genuine earlier accepted receipt, missing path absent, other controls use discarded copy of final pre-control packet.",
+  "cases": [
+    {
+      "case": "exact-current-owner-reviewed-packet",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "observed": {
+        "acceptedPaths": 741,
+        "auditStatus": "Pass",
+        "candidateRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+        "criterionTargets": 12,
+        "gateDecision": "Accepted for named S1 synthetic scope",
+        "laterChangedPaths": 163,
+        "requiredPredecessors": 55
+      },
+      "actualStdout": {
+        "bytes": 246,
+        "sha256": "e055f966ccd41693c4bdc1bbb37ca08bdea1e8625e7178b2644c7e0a9f09efe3"
+      },
+      "testedInput": {
+        "bytes": 29796,
+        "sha256": "38287755a196dfc935eb1ab8cd5fc165b51ce77008338ad099bb024ef94ae4e3"
+      },
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "genuine-stale-browser",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "stale-browser-source"
+      },
+      "actualStdout": {
+        "bytes": 90,
+        "sha256": "4b5145fee2e5a5821079a71078f9f8d7baeb272b307a6154b539aec350f083a2"
+      },
+      "testedInput": {
+        "bytes": 10854,
+        "sha256": "3450faf6fef2b756067cd5dfa1b0ed2063627b4f9393cdf2dd3751f62cd753a7"
+      },
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "missing-browser-receipt",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "required-file-missing"
+      },
+      "actualStdout": {
+        "bytes": 91,
+        "sha256": "0a2307dc7bb5181c0db62fa3ab58e131582abdaa267b86a7df210f3afe830ec4"
+      },
+      "testedInput": null,
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "missing-required-target",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "required-criterion-target-missing"
+      },
+      "actualStdout": {
+        "bytes": 103,
+        "sha256": "55d560d8c0c729e0762adb4da4e27a920e7d444e25f5e019d3cc387d3f6fcb7f"
+      },
+      "testedInput": {
+        "bytes": 28830,
+        "sha256": "95b81b5d1832ee4150ee497e82468aed764bd84972fb81e3db48cce4da09c4a1"
+      },
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "duplicate-independent-reviewer",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "independent-review-missing"
+      },
+      "actualStdout": {
+        "bytes": 96,
+        "sha256": "d0207c570598df592b6ac4eb7573823b48d65e44fcdb9e1af01d91b11cad9e27"
+      },
+      "testedInput": {
+        "bytes": 30833,
+        "sha256": "0e677a02ef293b608668cabb8645109cf3305ff9f76e5ec71bd769f3eefa6d69"
+      },
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "missing-owner-scope-decision",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "owner-scoped-decision-missing-or-inconsistent"
+      },
+      "actualStdout": {
+        "bytes": 115,
+        "sha256": "0a8b9097e3440d8ec265a57e655271dffc3a6f84aaa34b0383eed158e04a4346"
+      },
+      "testedInput": {
+        "bytes": 29779,
+        "sha256": "d1360ca9fe8963c206fe0a1475e02d5147f907461e671777ef4688799f0ac649"
+      },
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    },
+    {
+      "case": "optimized-python-refused",
+      "actualExitCode": 4,
+      "expectedExitCode": 4,
+      "observed": {
+        "auditStatus": "Not admitted",
+        "gateDecision": "Hold",
+        "reason": "optimized-python-refused"
+      },
+      "actualStdout": {
+        "bytes": 94,
+        "sha256": "417929b3170858512e879fe7537fd1b494afbbd32ceebdedc98efe921283b889"
+      },
+      "testedInput": null,
+      "scope": "Read-only identity audit / disposable metadata calibration; not product execution."
+    }
+  ]
+}

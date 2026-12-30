@@ -1,0 +1,279 @@
+{
+  "originalReceipt": {
+    "bytes": 8960,
+    "sha256": "b7f6c51abc6baee265325341d16b954a7ba3906c5fef435b053d81ad4be93c70"
+  },
+  "projectionNote": "Only private absolute executable/artifact paths in observed producer commands replaced by role-relative labels. All other observed fields exact; original log and artifact pins retained. This is a static projection, not a new run.",
+  "observedSanitized": {
+    "artifacts": [
+      {
+        "kind": "wasm-module",
+        "path": "dist/generated/solace_wasm_bg.wasm",
+        "sha256": "80520f03c731c0025812eb9be9818852978b85f2c3bb443244679d8a26c8a4a6",
+        "sizeBytes": 770316
+      },
+      {
+        "kind": "generated-glue",
+        "path": "dist/generated/solace_wasm.js",
+        "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18",
+        "sizeBytes": 43684
+      },
+      {
+        "kind": "generated-js-types",
+        "path": "dist/generated/solace_wasm.d.ts",
+        "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d",
+        "sizeBytes": 12667
+      },
+      {
+        "kind": "generated-wasm-types",
+        "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+        "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2",
+        "sizeBytes": 7474
+      },
+      {
+        "kind": "js-wrapper",
+        "path": "dist/solace-bootstrap.mjs",
+        "sha256": "cb7c1314322ecd069f4d79a8de4215ab3fdcd99e6702c68a15da33fbf4a2b906",
+        "sizeBytes": 11609
+      },
+      {
+        "kind": "js-wrapper-types",
+        "path": "dist/solace-bootstrap.d.mts",
+        "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504",
+        "sizeBytes": 325
+      },
+      {
+        "kind": "artifact-manifest",
+        "path": "dist/artifact-manifest.json",
+        "sha256": "ef52f36c9a28ad30085e5987c5594b3e6b8a7b6505677f8db33086b8f74d73f7",
+        "sizeBytes": 4089
+      },
+      {
+        "kind": "raw-rust-wasm",
+        "path": "producer/raw-solace-wasm.wasm",
+        "sha256": "eadb76931ff413cc2aa76e05dafd5ff5d492cbee9b2e6710ae2d8cc17f4f5d4f",
+        "sizeBytes": 822684
+      }
+    ],
+    "browserRuntimeStatus": "Not run",
+    "buildPairId": "01a36f4be3293297d3b3b1cc7973cfb72cf166e09d779ab5cecd7b5bb06fe7d6",
+    "buildTools": {
+      "bun": "1.5.0",
+      "cargo": "1.101.0",
+      "rustc": "1.101.0",
+      "wasmBindgenCli": "0.2.131"
+    },
+    "bunLockSha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "expectedRecordSha256": "154a97526cc4fbde152d236cce2a18cdd760cbe00518f3b68b644b0f3ee4f1d9",
+    "independentByteCheck": {
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "sha256": "80520f03c731c0025812eb9be9818852978b85f2c3bb443244679d8a26c8a4a6",
+          "sizeBytes": 770316
+        },
+        {
+          "kind": "generated-glue",
+          "sha256": "8fd3d1ff65b408137619c4284b9115318b0b84e8ebc10d631902b27810533c18",
+          "sizeBytes": 43684
+        },
+        {
+          "kind": "generated-js-types",
+          "sha256": "a7c3e4f7ba5bf86b0d0ea3f6e6cfc2acc8ff9537fd4a717814ed6b57003e080d",
+          "sizeBytes": 12667
+        },
+        {
+          "kind": "generated-wasm-types",
+          "sha256": "4f9e6b49f1816c12663e03934e28363333364abb8ac629625c4b464eeb31f1f2",
+          "sizeBytes": 7474
+        },
+        {
+          "kind": "js-wrapper",
+          "sha256": "cb7c1314322ecd069f4d79a8de4215ab3fdcd99e6702c68a15da33fbf4a2b906",
+          "sizeBytes": 11609
+        },
+        {
+          "kind": "js-wrapper-types",
+          "sha256": "b2544bc5728f8e5104e6d9fcd9edb61cfe5c9c5297d838b9109746c83a5c4504",
+          "sizeBytes": 325
+        }
+      ],
+      "browserRuntimeStatus": "Not run",
+      "buildPairId": "01a36f4be3293297d3b3b1cc7973cfb72cf166e09d779ab5cecd7b5bb06fe7d6",
+      "manifestSha256": "ef52f36c9a28ad30085e5987c5594b3e6b8a7b6505677f8db33086b8f74d73f7",
+      "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "status": "Pass"
+    },
+    "lockedArchives": [
+      {
+        "name": "block-buffer",
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+        "sizeBytes": 16321,
+        "version": "0.12.3"
+      },
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "cpufeatures",
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+        "sizeBytes": 26299,
+        "version": "0.3.2"
+      },
+      {
+        "name": "crypto-common",
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+        "sizeBytes": 15449,
+        "version": "0.2.2"
+      },
+      {
+        "name": "digest",
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+        "sizeBytes": 28955,
+        "version": "0.11.3"
+      },
+      {
+        "name": "hybrid-array",
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+        "sizeBytes": 37092,
+        "version": "0.4.16"
+      },
+      {
+        "name": "libc",
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "sizeBytes": 866801,
+        "version": "0.2.192"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "sha2",
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+        "sizeBytes": 33999,
+        "version": "0.11.3"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "typenum",
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "sizeBytes": 105479,
+        "version": "1.20.1"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ],
+    "manifestSha256": "ef52f36c9a28ad30085e5987c5594b3e6b8a7b6505677f8db33086b8f74d73f7",
+    "mode": "browser-artifact-build",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "schema": "solace.browser-build-receipt.v1",
+    "scope": "actual clean emitted WASM010 sealed synthetic verification-only artifact; browser runtime Not run",
+    "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+    "sourceTree": "df492faa6c892b0e747a278cded27b891d86f110",
+    "status": "Pass",
+    "steps": [
+      {
+        "command": [
+          "pinned:cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "--release",
+          "--target",
+          "wasm32-unknown-unknown",
+          "-p",
+          "solace-wasm",
+          "--jobs",
+          "2",
+          "--features",
+          "parity-verification"
+        ],
+        "exitCode": 0,
+        "log": "cargo-build.log",
+        "logSha256": "c82e5e462dccb1dc23eab62038d67c1d2797ceb54e2fac5e466994d10e22f9cd"
+      },
+      {
+        "command": [
+          "pinned:wasm-bindgen",
+          "--target",
+          "web",
+          "--out-name",
+          "solace_wasm",
+          "--out-dir",
+          "artifact-root/dist/generated",
+          "artifact-root/producer/raw-solace-wasm.wasm"
+        ],
+        "exitCode": 0,
+        "log": "wasm-bindgen.log",
+        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "targetStdFileCount": 54,
+    "targetTriple": "wasm32-unknown-unknown"
+  }
+}

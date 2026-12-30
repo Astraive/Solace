@@ -1,0 +1,3005 @@
+{
+  "schemaVersion": 1,
+  "gate": "SQA-S1",
+  "issue": 160,
+  "candidateRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+  "candidateTree": "df492faa6c892b0e747a278cded27b891d86f110",
+  "observedUtc": "2026-12-30T08:16:41Z",
+  "requiredPredecessorCount": 55,
+  "liveClosedCompletedCount": 55,
+  "dependencyListFrom": "https://github.com/Astraive/Solace/issues/160#dependencies",
+  "reviewScope": "Historical accepted PR/source/receipt evidence only. No current artifact Pass inferred from this ledger. Fresh target-matrix decision separate.",
+  "policyAndFixturePins": [
+    {
+      "path": "docs/quality/target-matrix.md",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 15051,
+      "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+    },
+    {
+      "path": "docs/project/management/delivery/acceptance-gates.md",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 3320,
+      "sha256": "3c257770642b646628b2d8a66e433f97c7d73fd68cebd4a366a58e8653cd82b2"
+    },
+    {
+      "path": "docs/project/management/delivery/verification-receipts.md",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 4028,
+      "sha256": "63a80054c5ec591d0e92d78ee93258ccedc55f83fdcb21328d9e92a0f615d399"
+    },
+    {
+      "path": "docs/quality/evidence-schema.md",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 12975,
+      "sha256": "78de6f00dfd02ad010f354285ba7a5491da93bf20d8004722af8c62b8cde6b67"
+    },
+    {
+      "path": "docs/quality/fixture-provenance.md",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416"
+    },
+    {
+      "path": "Cargo.lock",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    {
+      "path": "bun.lock",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 1152,
+      "sha256": "5933a62b18dc1594179f4308c7bfe9fffaca0282dc0adb09de7e1425429cd52b"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 87,
+      "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+    },
+    {
+      "path": "tests/fixtures/wasm/parity-v1/inputs-v1.json",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 2740,
+      "sha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+    },
+    {
+      "path": "tests/editor/wasm010-parity/provenance.json",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 3677,
+      "sha256": "1118716e7201e768ca3ac6eef0314756a2adc0a51c9d1f3f4430494884c6fb9f"
+    },
+    {
+      "path": "tests/editor/qualification/parity-review.ts",
+      "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "bytes": 12211,
+      "sha256": "cfb148e11637ede9cd0f8ec1288c24cc6324520b20112cbc0c96665a4bf0e0f0"
+    }
+  ],
+  "predecessors": [
+    {
+      "issue": 106,
+      "ticket": "CODEC-003",
+      "title": "[CODEC-003] Encode canonical Solace snapshots in the portable representation",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/106",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:17:17Z",
+      "acceptedPr": {
+        "number": 891,
+        "url": "https://github.com/Astraive/Solace/pull/891",
+        "mergeRevision": "19bb5542f4efa059aebdfb489f8b11c497637cc5",
+        "mergeTree": "e08d0d5402bc72f3b802a2425e75b1cf891c0483",
+        "firstParent": "934b3d43feaf5f366a31d72d2f64d47c494b14df",
+        "reviewedTopic": "cc8c9f7a603c6aec501d4d5206d93d6b323c324e",
+        "observedPrBodySha256": "1390cd5af1085756fb1c13cd22a8e9b740e69ac7f692d691cc095b2473c1e8df",
+        "observedMergedInto": "main",
+        "topicTree": "e08d0d5402bc72f3b802a2425e75b1cf891c0483",
+        "acceptedPathCount": 10,
+        "acceptedAndFinalPathInventorySha256": "04c33b9bfd5469444f8cb6ff16d693045d13c843fe57c4d9f7c5148786905eb2",
+        "laterChangedPaths": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "crates/solace-codec/Cargo.toml",
+          "crates/solace-codec/src/encode.rs",
+          "crates/solace-codec/src/lib.rs"
+        ],
+        "unchangedPathCount": 5,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/106#issuecomment-8171482925",
+          "observedBodySha256": "d77bf84ee5a6ed93ce8406b97cbce6e5d396a86a618ceac48888f7bd1f37d3de"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/106#issuecomment-8171500151",
+          "observedBodySha256": "7117fbaa848ebd8f7aaf4523a634bcb52e85e1b945275d61bc3d92816a0d5825"
+        }
+      ],
+      "historicalObservation": "Native known writer 9/9 each; actual 939B original/restored canonical with distinct intervening state, bounded supported target and no partial output.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/canonical-v1-provenance.json",
+          "revision": "19bb5542f4efa059aebdfb489f8b11c497637cc5",
+          "bytes": 3543,
+          "sha256": "9516bb4eca65e1f43ec73a39c27ac656fe8709b6db22640f2234b3757529ca3b",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 112,
+      "ticket": "CODEC-004",
+      "title": "[CODEC-004] Decode compatible envelopes into a validated document",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/112",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:22:06Z",
+      "acceptedPr": {
+        "number": 892,
+        "url": "https://github.com/Astraive/Solace/pull/892",
+        "mergeRevision": "34fd00fbd6e6481f1e2405ad3c3e201eea03ccf7",
+        "mergeTree": "eba825e17cf64e9bacdd5a02ef1e9abb7a149449",
+        "firstParent": "19bb5542f4efa059aebdfb489f8b11c497637cc5",
+        "reviewedTopic": "bd15584696137e57c8a12115bd9c1a9b8647e1c9",
+        "observedPrBodySha256": "59b4bd31b926105f4d7ab934eb0413f9259c2b14c114ab7f640c8e384cae6cb5",
+        "observedMergedInto": "main",
+        "topicTree": "eba825e17cf64e9bacdd5a02ef1e9abb7a149449",
+        "acceptedPathCount": 8,
+        "acceptedAndFinalPathInventorySha256": "400e298ae5b67bbd4aef9d76e8a0c43e4c89b1ada993b96b6a6aae3c81df2d06",
+        "laterChangedPaths": [
+          "crates/solace-codec/src/decode.rs",
+          "crates/solace-codec/src/decode_error.rs",
+          "crates/solace-codec/src/encode.rs",
+          "crates/solace-codec/src/lib.rs",
+          "crates/solace-codec/src/strict_json.rs"
+        ],
+        "unchangedPathCount": 3,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/112#issuecomment-8171582335",
+          "observedBodySha256": "a72b11d5d1fc864ffcbaa502eba2edded42ebdc89fe40ae860379f168b2b2674"
+        }
+      ],
+      "historicalObservation": "Native strict known decode/inspection 50 exact input/reference payloads (43 refusals), integrated 264/264 each; unknown optional preservation inspection only.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/decode-v1-provenance.json",
+          "revision": "34fd00fbd6e6481f1e2405ad3c3e201eea03ccf7",
+          "bytes": 27609,
+          "sha256": "8882a85b03709de42f758c855ea7d6de2102eb6955e6b635b4f8028312adf394",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 113,
+      "ticket": "CODEC-005",
+      "title": "[CODEC-005] Enforce structured limits before codec allocation and validation",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/113",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:36:52Z",
+      "acceptedPr": {
+        "number": 895,
+        "url": "https://github.com/Astraive/Solace/pull/895",
+        "mergeRevision": "4b59a0c46f61390ebfb96bd6d6c814628e4c3323",
+        "mergeTree": "88ba59969a4c050b22ed1088e25064b082ab4ee0",
+        "firstParent": "93fbf5e1d8c8845b16fe82e3b0896a2046f795d1",
+        "reviewedTopic": "55d4ba071c4141ec2bf8d439da5ab8f68c765a54",
+        "observedPrBodySha256": "f0c8694f3b28b0a8e64037ae5b7d967cb8ad7e2128fa53cdbc682fa1ee4ce820",
+        "observedMergedInto": "main",
+        "topicTree": "88ba59969a4c050b22ed1088e25064b082ab4ee0",
+        "acceptedPathCount": 10,
+        "acceptedAndFinalPathInventorySha256": "bb86384d4d5d906d4aa9d3dcc7ed53c2287d5d8c95421894a53305251c752c93",
+        "laterChangedPaths": [
+          "crates/solace-codec/src/decode.rs",
+          "crates/solace-codec/src/lib.rs",
+          "crates/solace-codec/src/strict_json.rs"
+        ],
+        "unchangedPathCount": 7,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/113#issuecomment-8171790327",
+          "observedBodySha256": "18f8b98f965370dbef069b2aaf5e652c1255e6f3ec8dae058f5952ab3ea01ee1"
+        }
+      ],
+      "historicalObservation": "Native resource study 14/14 release pairs, exact limit/max+1 and invalid-property precedence, process RSS references only; no new limits.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/decode-limit-v1-provenance.json",
+          "revision": "4b59a0c46f61390ebfb96bd6d6c814628e4c3323",
+          "bytes": 20440,
+          "sha256": "d7d245c5c0799db5d4766d54b9f4022b1cbf20166ddfa9c8ecd1fca01df4a2ad",
+          "atFinalMatches": true
+        },
+        {
+          "path": "tests/fixtures/codec/decode-limit-native-receipt.json",
+          "revision": "4b59a0c46f61390ebfb96bd6d6c814628e4c3323",
+          "bytes": 4134,
+          "sha256": "01978ed0701b723649253b8eaf958b618614a4192dc9d4042360aa66989e3577",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 114,
+      "ticket": "CODEC-006",
+      "title": "[CODEC-006] Round-trip authorized opaque extension data without execution",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/114",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T03:00:51Z",
+      "acceptedPr": {
+        "number": 899,
+        "url": "https://github.com/Astraive/Solace/pull/899",
+        "mergeRevision": "22307be0c86d609c409eda8bb6a199d951c5132c",
+        "mergeTree": "71b254353e4f3e668bc53c3f6972a945d7c54dbe",
+        "firstParent": "ee6586812f70122760d0e102af7127178db4a0d8",
+        "reviewedTopic": "dee8256722f99a3bbdf7ba26a56dafbb87df1444",
+        "observedPrBodySha256": "edb2dd35aae25d725fe5fe728f541d775b1cd51485cd458e72ae8a56494846be",
+        "observedMergedInto": "main",
+        "topicTree": "4d216d5af5eb369f765dbc8a43908f7e757a857d",
+        "acceptedPathCount": 22,
+        "acceptedAndFinalPathInventorySha256": "8cceaa97e2454450cb0ba85b49f33a4699c5ccbeea51359a625aed3d7a207ed2",
+        "laterChangedPaths": [
+          "crates/solace-codec/src/decode.rs",
+          "crates/solace-codec/src/lib.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/transactions.rs",
+          "crates/solace-core/src/undo.rs"
+        ],
+        "unchangedPathCount": 17,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/114#issuecomment-8172324624",
+          "observedBodySha256": "23934d20223dc1eb5eb6816046b63f855594ec90c0f6cf34b03401498ddf0b98"
+        }
+      ],
+      "historicalObservation": "Native guarded opaque carrier core 5/5, opaque 7/7, shared actual stage/replay guard and exact sidecars; browser opaque editing not qualified.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/opaque-guard-v1/provenance.json",
+          "revision": "22307be0c86d609c409eda8bb6a199d951c5132c",
+          "bytes": 10355,
+          "sha256": "8013dfb6ab5b5eb1f6e4d1cc8a589b175ab10b02e7082fb9000ce84d50cbcdba",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 115,
+      "ticket": "CODEC-007",
+      "title": "[CODEC-007] Implement an explicit portable format migration pipeline",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/115",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T06:35:23Z",
+      "acceptedPr": {
+        "number": 908,
+        "url": "https://github.com/Astraive/Solace/pull/908",
+        "mergeRevision": "23532f8fb37b504d08ec2dd2d3458e5927380e62",
+        "mergeTree": "8ced9a357fbe4ec449d469815369e94c5efcf3b6",
+        "firstParent": "1d279c56380458b6967464879e5b8dbc05d2d206",
+        "reviewedTopic": "5ebb99921bbe489d3c15a835c6dd63e3e7c5a965",
+        "observedPrBodySha256": "667dc469b0bffbea5119266e9ade07be2b855e7fbef60c3627e60bb1fe512fc5",
+        "observedMergedInto": "main",
+        "topicTree": "8ced9a357fbe4ec449d469815369e94c5efcf3b6",
+        "acceptedPathCount": 34,
+        "acceptedAndFinalPathInventorySha256": "7cfaf1b61310bfea5cf74fea1f4a1b3ef2d774f93e163c6da790dd36afc9ef54",
+        "laterChangedPaths": [
+          "crates/solace-codec/Cargo.toml",
+          "crates/solace-codec/src/decode.rs",
+          "crates/solace-codec/src/lib.rs",
+          "crates/solace-codec/src/migration/fixture.rs",
+          "crates/solace-codec/src/strict_json.rs",
+          "docs/architecture/contracts/codec-compatibility.md"
+        ],
+        "unchangedPathCount": 28,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/115#issuecomment-8176091154",
+          "observedBodySha256": "4897f573a17c9314082b5d646d5d8ff7a861cfbf8b58d298dba78c4fc01c7b6c"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/115#issuecomment-8176125249",
+          "observedBodySha256": "25b42cb63671fb194d8a42933712c15752452871723e563ad102e7ab952c68c5"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/115#issuecomment-8176562600",
+          "observedBodySha256": "e4b7286864c6a2373d61fa316120773d27800f247634604c4ed0f33262475dea"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/115#issuecomment-8176606350",
+          "observedBodySha256": "f0e4797821fa13eea1da76ab53315d95f36370483016ede32efb6b38931707ba"
+        }
+      ],
+      "historicalObservation": "Native test-only synthetic route units 5/5 and public production registry refusal 2/2 each; exact source-bound candidate consent/loss, v1-only empty runtime legacy registry.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/migration-v1/provenance.json",
+          "revision": "23532f8fb37b504d08ec2dd2d3458e5927380e62",
+          "bytes": 11467,
+          "sha256": "35cdd0999977f5cc3527e9670b0896a22fa984e0ca79a6aa2d61c1a306514d06",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 116,
+      "ticket": "CODEC-008",
+      "title": "[CODEC-008] Expose safe preview and actionable loss diagnostics before import",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/116",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T02:02:12Z",
+      "acceptedPr": {
+        "number": 909,
+        "url": "https://github.com/Astraive/Solace/pull/909",
+        "mergeRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+        "mergeTree": "d846dddc10be023c33735dca6a72b500deb3bab5",
+        "firstParent": "23532f8fb37b504d08ec2dd2d3458e5927380e62",
+        "reviewedTopic": "629a73e930b76a2e565879d0dbd2871835c87932",
+        "observedPrBodySha256": "bb94fa53d17538db6fdaf0e378b3057b0d9f955e8dd79ebb5aa71ddced390cd6",
+        "observedMergedInto": "main",
+        "topicTree": "d846dddc10be023c33735dca6a72b500deb3bab5",
+        "acceptedPathCount": 34,
+        "acceptedAndFinalPathInventorySha256": "e4f45808e2e96e153d4cf13ed7c412fcb3e4373711417c73e5c469126f4ff941",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 34,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/116#issuecomment-8176124274",
+          "observedBodySha256": "e04c947e72b463bce00e0762d4d1b0ee1b6ee9c820a036cb5802eb080d61c8e5"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/116#issuecomment-8177051044",
+          "observedBodySha256": "391d339d264648e207ec17892dbe6ced9f2bbda06e41b35c7d3c3c77fb9f4410"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/116#issuecomment-8177269574",
+          "observedBodySha256": "bf58428b828176357f75485cbf0b72b8c416f5c514fd2a3a6a16f476f37e6eb3"
+        }
+      ],
+      "historicalObservation": "Native scoped 45/45 each, docs 5/5, actual 10k/10,001 report record and bounded read-only preview/cancel/refusal; arithmetic-only 8MiB control.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/import-preview-v1/provenance.json",
+          "revision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+          "bytes": 27877,
+          "sha256": "0fe6246c782a24352c4b7e12ddff3b105c0b8d349014ad98cb04f97564620658",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 117,
+      "ticket": "CODEC-009",
+      "title": "[CODEC-009] Check canonical export/import parity over rich synthetic documents",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/117",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T02:19:40Z",
+      "acceptedPr": {
+        "number": 912,
+        "url": "https://github.com/Astraive/Solace/pull/912",
+        "mergeRevision": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+        "mergeTree": "6b026c9e1ea1f2a614c7cf3d0f3c64128d2463fa",
+        "firstParent": "c28fa1d46c51e24de75ad44e05f0d804ace31a00",
+        "reviewedTopic": "871b7d236abc8b64cb5749bac3b0fdd83c492a5a",
+        "observedPrBodySha256": "ed1ae1b667ccec17c3c9ecea01716d44187b6e9e4b5a31643008424d6edbf627",
+        "observedMergedInto": "main",
+        "topicTree": "3aca0b11d23a37158d1dbab2f2fa9d1a84cb7b8e",
+        "acceptedPathCount": 19,
+        "acceptedAndFinalPathInventorySha256": "d84d95bfaf56bba755af03f9b17198ad0552240e4b3706e5a6fe702f352f81cb",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 19,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/117#issuecomment-8207032446",
+          "observedBodySha256": "188deae4abd472a0520ab5d9b495c5873131c8c47823edde546178daec67c0ad"
+        }
+      ],
+      "historicalObservation": "Native rich known/guarded optional round trips 52/52 each, docs5/5; seven canonical states and exact sidecars, no browser opaque support.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/codec/round-trip-v1/provenance.json",
+          "revision": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+          "bytes": 23979,
+          "sha256": "21040eab1e4867ac44cf67d7992fa04b1ddec8a805b1516662e56d720682645f",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 118,
+      "ticket": "CODEC-010",
+      "title": "[CODEC-010] Measure codec cost independently from interactive edit cost",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/118",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T02:41:30Z",
+      "acceptedPr": {
+        "number": 913,
+        "url": "https://github.com/Astraive/Solace/pull/913",
+        "mergeRevision": "36ab0967a8d5f325b65eec27df09256696818f96",
+        "mergeTree": "2ff29b7a768350566c2c448a3cee64dd02c7ce97",
+        "firstParent": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+        "reviewedTopic": "eb4f5a34ea27bbb03d664bd225507df5f9b9665d",
+        "observedPrBodySha256": "a2f880ba9731501bd956f36fbb88bad4d39ca0e3b9680ccc5e7b6deb2f4961af",
+        "observedMergedInto": "main",
+        "topicTree": "2ff29b7a768350566c2c448a3cee64dd02c7ce97",
+        "acceptedPathCount": 24,
+        "acceptedAndFinalPathInventorySha256": "c9b36668402fbc94823f0002bfe26008f5a4ba25d94e902f15e81e41ceb990d9",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 24,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/118#issuecomment-8207535658",
+          "observedBodySha256": "aedb7d4d70c28759d9ebd2c48e41294002f4367f56321913f0bb99f380317e3a"
+        }
+      ],
+      "historicalObservation": "Native optimized codec 720/720, 24 cells x30; exact separate encode/decode and coarse process memory; no interactive edit or browser timing.",
+      "acceptedReceiptPins": [
+        {
+          "path": "benchmarks/codec/results/native-cost-v1/manifest-v1.json",
+          "revision": "36ab0967a8d5f325b65eec27df09256696818f96",
+          "bytes": 12465,
+          "sha256": "0ced1d4be54cdd4b3680529d5fc0d3e938c96269d96afb1288e914a06ad16983",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 86,
+      "ticket": "CORE-006",
+      "title": "[CORE-006] Implement typed block records and revision identity",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/86",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:07:33Z",
+      "acceptedPr": {
+        "number": 864,
+        "url": "https://github.com/Astraive/Solace/pull/864",
+        "mergeRevision": "59171ff09ba30d621ab5c039e8c23fa8de38c002",
+        "mergeTree": "0aab614e3b8fd6ff0d75f65bc800c1f94bbbc9c2",
+        "firstParent": "cd9dea2854552f6adcf91866db0856a81222208f",
+        "reviewedTopic": "0f9528f95b0623450ddf1d4523fe6e35c5fd5ebc",
+        "observedPrBodySha256": "fa9a28d0ab9a5c42c985c92f2fefbe4407e009b517b5dc35ce936174150ebe5b",
+        "observedMergedInto": "main",
+        "topicTree": "0aab614e3b8fd6ff0d75f65bc800c1f94bbbc9c2",
+        "acceptedPathCount": 3,
+        "acceptedAndFinalPathInventorySha256": "6ca75a3788665022c309058687564211f68676a7a23ca21a4c17523d108dd5a7",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/86#issuecomment-8148195333",
+          "observedBodySha256": "47ff10ea5660b0cf69387f8002cc59cdef94938b22410a9aaeb6c15c61d12728"
+        }
+      ],
+      "historicalObservation": "Native typed model scoped 15/15, workspace 17/17; nested r7/preorder and immutable malformed controls.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 87,
+      "ticket": "CORE-007",
+      "title": "[CORE-007] Maintain indexed block lookup and ordered child access",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/87",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:11:51Z",
+      "acceptedPr": {
+        "number": 867,
+        "url": "https://github.com/Astraive/Solace/pull/867",
+        "mergeRevision": "31271f60b0fc2dec09aa79c01e1272caff0b9f0d",
+        "mergeTree": "d53c0abc5c0dd8677167f74e5ec652d9d97a508c",
+        "firstParent": "f8792bb378a3e3824af7e170b83e797b7b39f9b4",
+        "reviewedTopic": "f3526a70ea26b2ed0fe5d52713a52e13b3a449c5",
+        "observedPrBodySha256": "5c5f78a06a993fc01a7fb2fb2df33f8b07811268f696fb6312d33fe0b8fd141b",
+        "observedMergedInto": "main",
+        "topicTree": "98ad6c02471eaeaf76737cf954dfd20889ec77dd",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "91a850f3176886593ccf384b69269674d280c1e3b3bb7d9e166a39ee98ff786e",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/87#issuecomment-8148263586",
+          "observedBodySha256": "c10d167276ef9d8323c2fe52f89b725a87b266428b9c64b59bcda5945bb9173f"
+        }
+      ],
+      "historicalObservation": "Native indexed lookup/ordered child access scoped 7/7, workspace 24/24; root/detached/unknown misses, unchanged refusals.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 88,
+      "ticket": "CORE-008",
+      "title": "[CORE-008] Validate structural trees during document construction",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/88",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:21:17Z",
+      "acceptedPr": {
+        "number": 870,
+        "url": "https://github.com/Astraive/Solace/pull/870",
+        "mergeRevision": "fc2ca8597ae9f987cc2af8afa2ee75d4ea8af005",
+        "mergeTree": "f26d820b619534fc837f6186c34edd9499704ead",
+        "firstParent": "f1a37d87bdf5d382296df8c347b745d4e6a1ca77",
+        "reviewedTopic": "e26537343337a1c30b752fdd95e5a90b6daddb40",
+        "observedPrBodySha256": "3f01767eef69f6026e10e2152b29ec11f10ca862abbdcde74c829a1d5d1890bc",
+        "observedMergedInto": "main",
+        "topicTree": "dff882709782129145a45b44bae9104500d1249b",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "8793db065317505f0c6d60a5e8881529784ce89866483573cc788d5f86e28aaa",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs",
+          "crates/solace-core/src/tree_validation.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/88#issuecomment-8148588886",
+          "observedBodySha256": "86e04f99c9867e24622abf2c3c85b57fe1617e31d2f40c2ca8cdd073c3197cb7"
+        }
+      ],
+      "historicalObservation": "Native structural admission 10/10 each, workspace 46/46; 100k/depth128 max, one-above and rootless cycle, no partial.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 89,
+      "ticket": "CORE-009",
+      "title": "[CORE-009] Implement typed schema validation for block properties",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/89",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:31:21Z",
+      "acceptedPr": {
+        "number": 873,
+        "url": "https://github.com/Astraive/Solace/pull/873",
+        "mergeRevision": "4655a91c7d39725e0398cab9e94bde0da0c068b0",
+        "mergeTree": "0defdd56e1f6d68b8771d6033568f586f4be640c",
+        "firstParent": "d9e5767da6caabca9e25ac9817d4694df4204b9a",
+        "reviewedTopic": "c525727eda1ab872a3c1db215a1f20a0d56ea272",
+        "observedPrBodySha256": "8ca37358b5c5e3d9c0bdcbc2b0b3a25bf96f325e7c4309a9c1f8d6d11922354c",
+        "observedMergedInto": "main",
+        "topicTree": "0defdd56e1f6d68b8771d6033568f586f4be640c",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "950025ec996a56b9e03423934ce210054191c175171a6a3a37105ad8e2db2798",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_schema.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/tree_validation.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [],
+      "historicalObservation": "Native typed review-core schema 17/17, workspace 73/73 each; exact schema bound, known types/marks/properties, invalid shape.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 90,
+      "ticket": "CORE-010",
+      "title": "[CORE-010] Implement per-block text and inline mark representation",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/90",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:16:49Z",
+      "acceptedPr": {
+        "number": 868,
+        "url": "https://github.com/Astraive/Solace/pull/868",
+        "mergeRevision": "965cb15c038f6b322b9137b972e89a56c872d47d",
+        "mergeTree": "6fc990bb6c1b16dfcd2c7d3dc23c40c449ff18d7",
+        "firstParent": "31271f60b0fc2dec09aa79c01e1272caff0b9f0d",
+        "reviewedTopic": "2b90bba5686db961dbda2ecdb4171d2f6a047786",
+        "observedPrBodySha256": "9c071e9f516a54c078c5f0031d96dd1ce0f3e501272411eb1c8b67342fb463cd",
+        "observedMergedInto": "main",
+        "topicTree": "6fc990bb6c1b16dfcd2c7d3dc23c40c449ff18d7",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "fe8e727e3f608a1ce9a5c39f775c879280eb5ef5633d4ca8c4c11bea1d9408a2",
+        "laterChangedPaths": [
+          "Cargo.lock",
+          "crates/solace-core/Cargo.toml",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/90#issuecomment-8148424983",
+          "observedBodySha256": "2246f07b741ec089258d9257b7b07941686fe358b69e9e89094ec130e281e30e"
+        }
+      ],
+      "historicalObservation": "Native 36/36 each, Unicode17 official 766 rows, canonical sparse runs and scalar/EGC refusals; wasm32 compile-only.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 91,
+      "ticket": "CORE-011",
+      "title": "[CORE-011] Convert UTF-8, UTF-16 and grapheme offsets safely",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/91",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:25:54Z",
+      "acceptedPr": {
+        "number": 871,
+        "url": "https://github.com/Astraive/Solace/pull/871",
+        "mergeRevision": "af583df9a70c8d3d4b6b104f1c13cdd9c75d5015",
+        "mergeTree": "7a504adc22b8c1f983405df549989bd3f0a1f329",
+        "firstParent": "fc2ca8597ae9f987cc2af8afa2ee75d4ea8af005",
+        "reviewedTopic": "d47f71ac6ec430f2f2846ffa8b3acc9cdb104dcd",
+        "observedPrBodySha256": "3373a53e97d9e87215044501005b1d578c1bcf56cbfc072020b9b44933ea1d0b",
+        "observedMergedInto": "main",
+        "topicTree": "7a504adc22b8c1f983405df549989bd3f0a1f329",
+        "acceptedPathCount": 3,
+        "acceptedAndFinalPathInventorySha256": "28d236ba019846dd0562e6458ca23c28886bcced26c645a295ffaf13a322ed47",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/text_offsets.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/91#issuecomment-8148571552",
+          "observedBodySha256": "293350fa746b510fa4ab9ac54aacbdbf2a247b3c257559828e78f458ceee9081"
+        }
+      ],
+      "historicalObservation": "Native 46/46 each, official Unicode17 2,157 boundary triplets, 6,471 tagged resolutions, 19,413 conversions, interior rejects; logical not visual.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 92,
+      "ticket": "CORE-012",
+      "title": "[CORE-012] Apply bounded text insertion and replacement within one block",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/92",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:36:26Z",
+      "acceptedPr": {
+        "number": 875,
+        "url": "https://github.com/Astraive/Solace/pull/875",
+        "mergeRevision": "3706096aa3b5f4c3efd25f36f1cdf92a335c801a",
+        "mergeTree": "6a23430e8c66c15045fe49455517969601173090",
+        "firstParent": "e26be0d67de42dbd4e118590a528ffbd126e2165",
+        "reviewedTopic": "67659d72362e09dc6d80d12030e7bcc06f8509ad",
+        "observedPrBodySha256": "68cdc51ee6eb96d758232f2433b6f06f21ddf8b8417735f84bd2cdcbe11bac8c",
+        "observedMergedInto": "main",
+        "topicTree": "04c38f2a8b4752b79072137bf348752a00ccefad",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "6c2f6bde5cee113ea775a7cb2f018a6b9e6bef961f839783384ef77b42e44f61",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs",
+          "crates/solace-core/src/text_edits.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/92#issuecomment-8148451895",
+          "observedBodySha256": "8fdcb92cc7363289f9458694833cd1acddb317542fd6994724ed84ac4ccf2a36"
+        }
+      ],
+      "historicalObservation": "Native final 88/88 each, 15 scoped, independent 11,520 ASCII cases and combining/ZWJ/CRLF/RI regrouping; immutable local text candidate.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 93,
+      "ticket": "CORE-013",
+      "title": "[CORE-013] Apply and remove inline marks over canonical ranges",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/93",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:47:40Z",
+      "acceptedPr": {
+        "number": 877,
+        "url": "https://github.com/Astraive/Solace/pull/877",
+        "mergeRevision": "22ea69ae1c0fffbfe7ba765c303d7264cc4a3256",
+        "mergeTree": "f7fea2494b7e0b3737854fc1b8eb89b055e69182",
+        "firstParent": "36eea89ce93cb62e9984f4645062fd0b9bc320e1",
+        "reviewedTopic": "432018ba554cbcd8ecda6c45eff76527ec64d9ca",
+        "observedPrBodySha256": "04b3ec419a3da2a003ca59088a2f5daf3bd8d3d023e855b3c56c7087f89e8e5e",
+        "observedMergedInto": "main",
+        "topicTree": "f7fea2494b7e0b3737854fc1b8eb89b055e69182",
+        "acceptedPathCount": 3,
+        "acceptedAndFinalPathInventorySha256": "4a16e59441b0e66806946dd7cd29985e325b0f5f2248fd678f4c0842e9228052",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/mark_edits.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/93#issuecomment-8148966932",
+          "observedBodySha256": "3573722b523561c883848b217d0b5aca618ed58fae9eb92f4b0a023682f21eea"
+        }
+      ],
+      "historicalObservation": "Native mark edits 9/9 focused, workspace 104/104 each; independent 10,240 mask cases, Unicode/invalid range, unchanged source.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 94,
+      "ticket": "CORE-014",
+      "title": "[CORE-014] Insert blocks while keeping identity and sibling order stable",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/94",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:40:39Z",
+      "acceptedPr": {
+        "number": 876,
+        "url": "https://github.com/Astraive/Solace/pull/876",
+        "mergeRevision": "36eea89ce93cb62e9984f4645062fd0b9bc320e1",
+        "mergeTree": "82eb72a746cac4cd5cfffe54fcb1efac4ba803be",
+        "firstParent": "3706096aa3b5f4c3efd25f36f1cdf92a335c801a",
+        "reviewedTopic": "00ff57c3ddcf67427c45611e05efc26d630541e7",
+        "observedPrBodySha256": "7f11d53062c4c601a0e15e063ffa903c9df3610d2ea18e9a88828de220ce20bc",
+        "observedMergedInto": "main",
+        "topicTree": "82eb72a746cac4cd5cfffe54fcb1efac4ba803be",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "2eb17740fac0cdd8b87f03f9154cdba3504339af2ddde6120cd1fb83ea45306c",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/94#issuecomment-8149019712",
+          "observedBodySha256": "2b8aac9368b6c9639c2d1af7bf392d6b1b62b37dd5a9edd781335d0e82060984"
+        }
+      ],
+      "historicalObservation": "Native staged insertion 7/7 focused each, workspace 95/95; prospective count/depth/resource and duplicate/index refusal.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 95,
+      "ticket": "CORE-015",
+      "title": "[CORE-015] Delete an owned subtree without orphaning children",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/95",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:55:54Z",
+      "acceptedPr": {
+        "number": 879,
+        "url": "https://github.com/Astraive/Solace/pull/879",
+        "mergeRevision": "ea7898af6530f983f0b1503981e5b4154585fc16",
+        "mergeTree": "74d80b8da899b0e94d78557a92b7a226cc383d23",
+        "firstParent": "e620d2a9b7a7bc571a43003c72006c695e2c5a91",
+        "reviewedTopic": "7d2a0495ce1dbb79ade265f62fcdb41ab779cfe9",
+        "observedPrBodySha256": "b3709ef2ce59072a2acb5f5d5b97ce2b73810c708999f0b59cd7aba0aef470ce",
+        "observedMergedInto": "main",
+        "topicTree": "74d80b8da899b0e94d78557a92b7a226cc383d23",
+        "acceptedPathCount": 5,
+        "acceptedAndFinalPathInventorySha256": "c55c70ace335c620b1be28567719c1624f313e1391901d5aa4a98b863e3b8362",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/95#issuecomment-8149296433",
+          "observedBodySha256": "efae3ec793aea43a2f383e171738b1b854044f3c6a1639d41884bfc08f663317"
+        }
+      ],
+      "historicalObservation": "Native deletion 7 integration +2 internal, workspace 121/121 each; nested/100k subtree, 127 slot contrasts, retired identity distinction.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 96,
+      "ticket": "CORE-016",
+      "title": "[CORE-016] Move a block across parents with stable descendant identity",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/96",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T12:11:12Z",
+      "acceptedPr": {
+        "number": 881,
+        "url": "https://github.com/Astraive/Solace/pull/881",
+        "mergeRevision": "bf7e6f76496ea49668f07661f2f6b0501b2f1824",
+        "mergeTree": "39c778261ca3767da9204ec49cca7bf076693040",
+        "firstParent": "a436f42614c5d5c11bfc49407134014c631e3ac0",
+        "reviewedTopic": "4e2b1e611d24f8b738d8e0dd73548e0656cb7db5",
+        "observedPrBodySha256": "a7a3dad366ccc7ca0d1150c081def782222712b0195e3fa60ce1b2954841188b",
+        "observedMergedInto": "main",
+        "topicTree": "39c778261ca3767da9204ec49cca7bf076693040",
+        "acceptedPathCount": 5,
+        "acceptedAndFinalPathInventorySha256": "6df8094aaaec9aa3404b2807c29ccf99887671dfd4fe05faf2600b2408715aad",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/96#issuecomment-8149772147",
+          "observedBodySha256": "d24d66ab1bca3981f4bd71219902307dc23894156900215f1f64be1e9be966c5"
+        }
+      ],
+      "historicalObservation": "Native move 8/8; prior behavior same-code full 142/142, final focused after comment-only change; cycle/order/depth/retired controls.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 97,
+      "ticket": "CORE-017",
+      "title": "[CORE-017] Split a text block and preserve ordered formatting",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/97",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T12:03:44Z",
+      "acceptedPr": {
+        "number": 880,
+        "url": "https://github.com/Astraive/Solace/pull/880",
+        "mergeRevision": "a436f42614c5d5c11bfc49407134014c631e3ac0",
+        "mergeTree": "6f5a5de2380020fa345916e7c26cd9ded72a1585",
+        "firstParent": "ea7898af6530f983f0b1503981e5b4154585fc16",
+        "reviewedTopic": "fb181afdb20e83a7ca53c53757136b1f9f510278",
+        "observedPrBodySha256": "2c9a99a2b5d126ca03d040b6e7f0ccb99f3f47170ed61851038ab804009afcca",
+        "observedMergedInto": "main",
+        "topicTree": "6f5a5de2380020fa345916e7c26cd9ded72a1585",
+        "acceptedPathCount": 5,
+        "acceptedAndFinalPathInventorySha256": "1e3dd6d3a8a76cd447590363e05b686bfb3ba5fa26069661c71d3150b2a6fbfd",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/97#issuecomment-8149601190",
+          "observedBodySha256": "13d49bee4498afbe49387a6140070e50d3ebf3096d86762d5ec2f31fd0de92f7"
+        }
+      ],
+      "historicalObservation": "Native split 13/13 and workspace 134/134 each; exact multilingual runs, same type/identity, prospective count, retired ID guard.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 98,
+      "ticket": "CORE-018",
+      "title": "[CORE-018] Join compatible adjacent text blocks without dropping formatting",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/98",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T12:17:28Z",
+      "acceptedPr": {
+        "number": 882,
+        "url": "https://github.com/Astraive/Solace/pull/882",
+        "mergeRevision": "c3dcdd7df6a7f1decdcaa445809b3c3e6e4bb580",
+        "mergeTree": "295fa34ae55cb080007f9d3b3583127ef45a6c54",
+        "firstParent": "bf7e6f76496ea49668f07661f2f6b0501b2f1824",
+        "reviewedTopic": "2f11bad070e58a7bceae3eac543e2f397930b1eb",
+        "observedPrBodySha256": "f1ac8fcb17c3f984d55875ee987f3fb11f8f1af92d8543958dd6773165d70fc7",
+        "observedMergedInto": "main",
+        "topicTree": "295fa34ae55cb080007f9d3b3583127ef45a6c54",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "fdf54f70f7d6eecd862a968ebe2ca8b4e9cfdd71d72770b27ac667041bf2f983",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_store.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/text_edits.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [],
+      "historicalObservation": "Native join 9/9 +2 internal, workspace 153/153 each, 1,600 mask cases, Unicode seam/size/adjacency/survivor controls.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 99,
+      "ticket": "CORE-019",
+      "title": "[CORE-019] Apply a validated property update without altering block identity",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/99",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:51:15Z",
+      "acceptedPr": {
+        "number": 878,
+        "url": "https://github.com/Astraive/Solace/pull/878",
+        "mergeRevision": "e620d2a9b7a7bc571a43003c72006c695e2c5a91",
+        "mergeTree": "d3f521033922e6adeadcf183d12c81c45550df2e",
+        "firstParent": "22ea69ae1c0fffbfe7ba765c303d7264cc4a3256",
+        "reviewedTopic": "396946263c043ac6f3b3ec9d6f08a9f312fa3d21",
+        "observedPrBodySha256": "7b017cddd2fd093523214845b7edf72fc52aa93c1827e5d8b492e1a7c1e9aa11",
+        "observedMergedInto": "main",
+        "topicTree": "d3f521033922e6adeadcf183d12c81c45550df2e",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "a8595b05ace184b21b55951091f3f4934ba37ae6f057883767835f24c4d2b268",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_schema.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/property_edits.rs"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/99#issuecomment-8148937743",
+          "observedBodySha256": "bd333c79a731e49ba082dbb9b85a1f9cc802c3d546b8cda167ab64fdbf33574c"
+        }
+      ],
+      "historicalObservation": "Native properties 8/8 and workspace 112/112 each; known heading levels, Set/Unset+quota/refusal and immutable model.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 100,
+      "ticket": "CORE-020",
+      "title": "[CORE-020] Apply bounded revision-checked transactions atomically",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/100",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T12:43:31Z",
+      "acceptedPr": {
+        "number": 883,
+        "url": "https://github.com/Astraive/Solace/pull/883",
+        "mergeRevision": "20ae7f5153c16a61d26e87885ebc604c52450418",
+        "mergeTree": "48d74d367d4a064973b1e15f8d0c9c8c1bcf5de9",
+        "firstParent": "c3dcdd7df6a7f1decdcaa445809b3c3e6e4bb580",
+        "reviewedTopic": "9479e6644ab68b8e3ec9281062a0d9c3c97417ba",
+        "observedPrBodySha256": "7dc3987a206113cf128ea56026813d63eb2a1a3fb8c45c5fb16636782889e271",
+        "observedMergedInto": "main",
+        "topicTree": "48d74d367d4a064973b1e15f8d0c9c8c1bcf5de9",
+        "acceptedPathCount": 17,
+        "acceptedAndFinalPathInventorySha256": "2a725414dd958005bf87801111f64712e99721734d392787165fc222511174f8",
+        "laterChangedPaths": [
+          "crates/solace-core/src/block_insertion.rs",
+          "crates/solace-core/src/block_schema.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/model.rs",
+          "crates/solace-core/src/transaction_handoff.rs",
+          "crates/solace-core/src/transactions.rs",
+          "crates/solace-core/tests/transaction_handoff_retention.rs"
+        ],
+        "unchangedPathCount": 10,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/100#issuecomment-8150373575",
+          "observedBodySha256": "efa9bc1b8d7a8396610a5a1e0b5d26e30ac4c75b5500b40fb4cbfdb04f8b8f6c"
+        }
+      ],
+      "historicalObservation": "Native driver 182/182 each; real atomic batch and 1,024/1,025 ops, 8MiB/+1, stage limits, exact retirement and unchanged intake/outbound.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 101,
+      "ticket": "CORE-021",
+      "title": "[CORE-021] Map stable selection anchors through text and structural edits",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/101",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T12:52:30Z",
+      "acceptedPr": {
+        "number": 884,
+        "url": "https://github.com/Astraive/Solace/pull/884",
+        "mergeRevision": "0d1e6f4bf410e98d1b9ef3f84e7caff1ee617c7d",
+        "mergeTree": "3179d26304e63d1c6384c70a1d7e372266007e71",
+        "firstParent": "20ae7f5153c16a61d26e87885ebc604c52450418",
+        "reviewedTopic": "3fffb53fe1ad896e5588dc1716293cd32f296d73",
+        "observedPrBodySha256": "fa1b353358efcc7a3704880b41e4e4d51efcfd77bbaf5d3e843d740b73fb1fea",
+        "observedMergedInto": "main",
+        "topicTree": "3179d26304e63d1c6384c70a1d7e372266007e71",
+        "acceptedPathCount": 7,
+        "acceptedAndFinalPathInventorySha256": "637b567e747ef1422e348616d86b1bac5b184ccdb232db62d61de82f1bdee0bd",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/selection_mapping.rs",
+          "crates/solace-core/src/transactions.rs"
+        ],
+        "unchangedPathCount": 4,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/101#issuecomment-8150768521",
+          "observedBodySha256": "493439173a2635e1bb68e4ab3e5ef10cebed1565972229590380f3e6b81dbd4e"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/101#issuecomment-8150813607",
+          "observedBodySha256": "ba4dc720e18dc0ddd37f33deb53970c7417f86ba6ad4467f806192d53f8debd1"
+        }
+      ],
+      "historicalObservation": "Native selection 191/191 debug, focused release 9/9 and 51 literal cases, roles/affinity/direction/resegmentation/unresolved and rollback.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 102,
+      "ticket": "CORE-022",
+      "title": "[CORE-022] Emit compact ordered changes without cloning full documents",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/102",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T13:19:15Z",
+      "acceptedPr": {
+        "number": 886,
+        "url": "https://github.com/Astraive/Solace/pull/886",
+        "mergeRevision": "1ba87e5848b30dcbec4d6be632a98ad7361f1ea7",
+        "mergeTree": "05ee6d34900dc5f6f38616c3183f6389fc9da648",
+        "firstParent": "ce1d12c9528ba984a640b5682ff3c5e036b240de",
+        "reviewedTopic": "5c33104b7af77c48e11b2783fa468f5989794def",
+        "observedPrBodySha256": "c284d4632e139f21e02547f3ce9e5d9e11fe6aee7158807b9a98a29b77310efb",
+        "observedMergedInto": "main",
+        "topicTree": "05ee6d34900dc5f6f38616c3183f6389fc9da648",
+        "acceptedPathCount": 9,
+        "acceptedAndFinalPathInventorySha256": "f0df9ff4d415f05fab53d4fe6b7ed029573c496e329fbb3ddf24d8f76abe5475",
+        "laterChangedPaths": [
+          "crates/solace-core/src/change_sets.rs",
+          "crates/solace-core/src/change_sets/fixture_trace.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/transaction_handoff.rs",
+          "crates/solace-core/src/transactions.rs"
+        ],
+        "unchangedPathCount": 4,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/102#issuecomment-8151512611",
+          "observedBodySha256": "51904ed64329e9fcaa5bdc4902cc3910608e36a9fd84026d760bcf2d50390937"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/102#issuecomment-8151566149",
+          "observedBodySha256": "38c1270d8b768c07fbbe506cc6ea393386a5aa2bf70d2d5faf883b9d6fe99c2a"
+        }
+      ],
+      "historicalObservation": "Native compact transitions 213/213 each; local actual ordered effects/selection; emitter 0 Block clones in 1k/50k cases while stage clones full model.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 103,
+      "ticket": "CORE-023",
+      "title": "[CORE-023] Persist bounded undo records for committed transactions",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/103",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T13:25:57Z",
+      "acceptedPr": {
+        "number": 887,
+        "url": "https://github.com/Astraive/Solace/pull/887",
+        "mergeRevision": "3b51caa78ffdb6e865538a86bc08e3b09723d233",
+        "mergeTree": "d8f3c6b764f5696aea521786af795b818f55f1be",
+        "firstParent": "1ba87e5848b30dcbec4d6be632a98ad7361f1ea7",
+        "reviewedTopic": "154899894b83695470bd512e343b35a5a1380383",
+        "observedPrBodySha256": "1beaf97e2b27dc6d10fd43e57ee533ec5da72e9682279b80f189e02cf8bc2196",
+        "observedMergedInto": "main",
+        "topicTree": "d8f3c6b764f5696aea521786af795b818f55f1be",
+        "acceptedPathCount": 11,
+        "acceptedAndFinalPathInventorySha256": "84e6addeadee56fb417777999579c5a4f0c5eb5c54b1704e65d1450af5c4296b",
+        "laterChangedPaths": [
+          "crates/solace-core/src/change_sets/fixture_trace.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/transactions.rs",
+          "crates/solace-core/src/undo.rs"
+        ],
+        "unchangedPathCount": 7,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/103#issuecomment-8151639425",
+          "observedBodySha256": "b200a90d5894760fe9007613b48f04e78e3583b8f7ec11039aad520746f16be6"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/103#issuecomment-8151757638",
+          "observedBodySha256": "126c7b8c30a6eba8a91a0c139c9c13bf78142b94b13fe5ad82781d16c1590b40"
+        }
+      ],
+      "historicalObservation": "Native undo 13/13 each focused, full 228/228 same-tree; true bounded group/history retention, guarded replay and compact-unavailable recovery.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 104,
+      "ticket": "CORE-024",
+      "title": "[CORE-024] Replay redo groups and invalidate them only when appropriate",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/104",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T13:38:41Z",
+      "acceptedPr": {
+        "number": 888,
+        "url": "https://github.com/Astraive/Solace/pull/888",
+        "mergeRevision": "1bab644a04c5051ade181d221b44cc17275f31f3",
+        "mergeTree": "8fb535eb064b1bbf7d7c41afd386e08ade37e090",
+        "firstParent": "3b51caa78ffdb6e865538a86bc08e3b09723d233",
+        "reviewedTopic": "2c3834771aec8ab09d269dea6f9f59965937b5f0",
+        "observedPrBodySha256": "0c4df4f0370375bb3dbcdaee2bfdbd8ef30f5fa81eec6e4900c34dc524a454d7",
+        "observedMergedInto": "main",
+        "topicTree": "8fb535eb064b1bbf7d7c41afd386e08ade37e090",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "54b45cddd20b3d92147767224bd8139f05e5b0724d33a3b4f444a7f823be8165",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/transactions.rs"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/104#issuecomment-8152026972",
+          "observedBodySha256": "8b1b2f8956fe423a407b2e002d8c9898fbceca689e2ba571fd0fe835e76aee4a"
+        }
+      ],
+      "historicalObservation": "Native redo full 235/235 each; exact group transfer/selection/retirement, redo cut only on actual changed divergence, typed recovery.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 105,
+      "ticket": "CORE-025",
+      "title": "[CORE-025] Build revisioned snapshots for explicit recovery",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/105",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:09:11Z",
+      "acceptedPr": {
+        "number": 889,
+        "url": "https://github.com/Astraive/Solace/pull/889",
+        "mergeRevision": "af4c47daedc8f450c8148d66c3511c476162e939",
+        "mergeTree": "6deee78acdcd012a2a831c8df04117f4f03e46e3",
+        "firstParent": "1bab644a04c5051ade181d221b44cc17275f31f3",
+        "reviewedTopic": "7b3e3763cc458e6e6624afc214e55050c4ae60ff",
+        "observedPrBodySha256": "493f23a2ac00a6a017eb997f2b4f378613bf253768c558b2e087a6c27aa33184",
+        "observedMergedInto": "main",
+        "topicTree": "6deee78acdcd012a2a831c8df04117f4f03e46e3",
+        "acceptedPathCount": 7,
+        "acceptedAndFinalPathInventorySha256": "8c4696245b5ceb82c6f8b0c0e6a2a8447cb6b736a9edb5c6b992e6bbef5080eb",
+        "laterChangedPaths": [
+          "crates/solace-core/src/change_sets/fixture_trace.rs",
+          "crates/solace-core/src/lib.rs"
+        ],
+        "unchangedPathCount": 5,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/105#issuecomment-8171255650",
+          "observedBodySha256": "bba1410947d438991ec69421c5353c4678d9fd73f73fdb958dae9119525909e0"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/105#issuecomment-8171326397",
+          "observedBodySha256": "e5893b46e9cdb92593d293c675e5295baf854d954b7a77da01884ff774e51035"
+        }
+      ],
+      "historicalObservation": "Native revisioned snapshot 5/5 focused, 241/241 each full, actual read-counter and undo/redo capture recovery; no caller constructor.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 107,
+      "ticket": "CORE-026",
+      "title": "[CORE-026] Verify deterministic engine traces against an independent oracle",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/107",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:13:15Z",
+      "acceptedPr": {
+        "number": 890,
+        "url": "https://github.com/Astraive/Solace/pull/890",
+        "mergeRevision": "934b3d43feaf5f366a31d72d2f64d47c494b14df",
+        "mergeTree": "63f6cceadbe3856205af54df93a73a48e8da4dd7",
+        "firstParent": "af4c47daedc8f450c8148d66c3511c476162e939",
+        "reviewedTopic": "afce5a04115d17cf7f59c3a8e493b4f86016e6b7",
+        "observedPrBodySha256": "b38f39567643ac4ffb63d54a4ae7b714ce5b7f944fe956c1db41d3efcc9f99f4",
+        "observedMergedInto": "main",
+        "topicTree": "63f6cceadbe3856205af54df93a73a48e8da4dd7",
+        "acceptedPathCount": 5,
+        "acceptedAndFinalPathInventorySha256": "1b77b9b35dddfa9e1b6c87e7469a89794dd0fbe4ff2d50674253d9d22c62236e",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 5,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/107#issuecomment-8171385938",
+          "observedBodySha256": "6ccc50fefe7834306407cf03d69195547662303055a4084f830dc48ff58deca2"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/107#issuecomment-8171419082",
+          "observedBodySha256": "2a0854d39a3c210ccb96d802f6e005a4dcdfb3d629fa3b117fc6b646089f807b"
+        }
+      ],
+      "historicalObservation": "Native actual 21 ordered steps, seven explicit resnapshots, 243/243 each full, independent history group charges and stale controls.",
+      "acceptedReceiptPins": [
+        {
+          "path": "crates/solace-core/tests/trace_replay_fixtures/manifest-v1.json",
+          "revision": "934b3d43feaf5f366a31d72d2f64d47c494b14df",
+          "bytes": 3115,
+          "sha256": "f54e84fe264c86280eb8667935f68bc393ac020e3dd25e83abd824f1890769c5",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 108,
+      "ticket": "CORE-027",
+      "title": "[CORE-027] Bound engine behavior on malformed and oversized input",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/108",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:28:08Z",
+      "acceptedPr": {
+        "number": 893,
+        "url": "https://github.com/Astraive/Solace/pull/893",
+        "mergeRevision": "9dd4297f1e765c4213d9db41dad3e53c7de915d0",
+        "mergeTree": "623bbc97d461e58d386e964b4b74ab52c20fcc77",
+        "firstParent": "34fd00fbd6e6481f1e2405ad3c3e201eea03ccf7",
+        "reviewedTopic": "a74dec12dc3178f99a1546509c5c523d3cef3f3c",
+        "observedPrBodySha256": "e0a874faab89129c48a3b3297b32ea56ac682d7fbd152debcf42f3606cfa24ff",
+        "observedMergedInto": "main",
+        "topicTree": "623bbc97d461e58d386e964b4b74ab52c20fcc77",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "ed62927f13ebfbf41b040e7c7a287ce207b10fd4409be4b886b922864115565f",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/108#issuecomment-8171695028",
+          "observedBodySha256": "04e12e5c06ddd536b05ad1c93de2c1dcda0c80c0cf1953201c1bfa77d67a8bad"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/108#issuecomment-8171727202",
+          "observedBodySha256": "2fce432c7f6d2f4a962f8f8200835dd46aea9233c6607b5cf5ad5c9d3c676796"
+        }
+      ],
+      "historicalObservation": "Native actual 81/81 each guarded corpus and timeout/zero-selection/dirty controls; engineering watchdog not latency target. Hosted schedule distinct.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 109,
+      "ticket": "CORE-028",
+      "title": "[CORE-028] Measure localized edit cost across deterministic document sizes",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/109",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:32:33Z",
+      "acceptedPr": {
+        "number": 894,
+        "url": "https://github.com/Astraive/Solace/pull/894",
+        "mergeRevision": "93fbf5e1d8c8845b16fe82e3b0896a2046f795d1",
+        "mergeTree": "c87144325c87e80ad9fa14bfb3183e8cc108e9a0",
+        "firstParent": "9dd4297f1e765c4213d9db41dad3e53c7de915d0",
+        "reviewedTopic": "d9989619caa608ac3cbf4658838a096459091025",
+        "observedPrBodySha256": "223619d007d312ee556a0bf9d34f87a4e24ff51845c1f3476c489ea3b6bc6ff6",
+        "observedMergedInto": "main",
+        "topicTree": "b499feb0d14f18e895eec507e28ca1e6bc7994f4",
+        "acceptedPathCount": 18,
+        "acceptedAndFinalPathInventorySha256": "4366123461b84836b73ee86a8a4cf05dc2c02b9e319c603c662a500b3459c341",
+        "laterChangedPaths": [
+          "crates/solace-core/Cargo.toml"
+        ],
+        "unchangedPathCount": 17,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/109#issuecomment-8171585720",
+          "observedBodySha256": "6349e837abbc8098b2afa66663d1c7236f8a926d5f364b5b90f91fabaa547e9e"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/109#issuecomment-8171784480",
+          "observedBodySha256": "e9c89c8e70ef852a3d4090c1e82691fb739bf02705a387488047b5e05db36b15"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/109#issuecomment-8171785721",
+          "observedBodySha256": "e609ed23cdf70cfffe709eefb3f2b0fbb85c2b2495f98d2c44cfb8720f44bc87"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/109#issuecomment-8171824035",
+          "observedBodySha256": "76515d5f3faee5b1567684f3d8706919da838a85eb0b97c60b5390c4b0e1dae6"
+        }
+      ],
+      "historicalObservation": "Native optimized 1080/1080, 540 pairs, 18 cells x30; actual stage and emitter/copy/history/RSS descriptive, no zero-copy or causal claims.",
+      "acceptedReceiptPins": [
+        {
+          "path": "benchmarks/engine/results/native-cost-v1/manifest-v1.json",
+          "revision": "93fbf5e1d8c8845b16fe82e3b0896a2046f795d1",
+          "bytes": 2254,
+          "sha256": "f477a4ca5821ff36e5d088cef3d7c53b3b452d9f389e1c58ecd9dcc5cdd5ca81",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 110,
+      "ticket": "CORE-029",
+      "title": "[CORE-029] Evaluate segmented storage for long text using existing edit contracts",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/110",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:59:19Z",
+      "acceptedPr": {
+        "number": 897,
+        "url": "https://github.com/Astraive/Solace/pull/897",
+        "mergeRevision": "ee6586812f70122760d0e102af7127178db4a0d8",
+        "mergeTree": "499fdc5243c5077fea241e940b1e8c8bbbec3436",
+        "firstParent": "02210a9ae69fd1549a721f9ba4bfd52791ee8487",
+        "reviewedTopic": "dcd9302b7ba7f1b12d8d0e6504c0ba23e3eb1cd4",
+        "observedPrBodySha256": "d1ce645a3c37212df752b08cacf6dbfca07b6785f49a9bcb5a7b18ffaa88539f",
+        "observedMergedInto": "main",
+        "topicTree": "a066e1dfb73e92a78b50c60f55734a5c5b5375a3",
+        "acceptedPathCount": 17,
+        "acceptedAndFinalPathInventorySha256": "53422934f621295e52f9ace82bc0ebf05a36e6157d563438c8b7f12c8748d009",
+        "laterChangedPaths": [
+          "crates/solace-core/Cargo.toml",
+          "docs/architecture/document-engine.md"
+        ],
+        "unchangedPathCount": 15,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/110#issuecomment-8172050630",
+          "observedBodySha256": "7e202eeb834468e808527ba757676684e290168d4c82293c945b0a2bd15ee84f"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/110#issuecomment-8172064581",
+          "observedBodySha256": "cf2c09d8d5fb68976002eedef69edd5ea5a364324f1ef4f93dab8e4120d3e0fc"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/110#issuecomment-8172103024",
+          "observedBodySha256": "4c77870195b16ed70bcbfd600d69b22d6bd7977c5a28e8c463996635ecab77ab"
+        }
+      ],
+      "historicalObservation": "Native experimental unmarked leaf study, 360/360, 180 pairs across 6 cells; all cells miss preregistered advantage rule, retain simple representation; no production adoption.",
+      "acceptedReceiptPins": [
+        {
+          "path": "benchmarks/long-text/results/native-study-v1/manifest-v1.json",
+          "revision": "ee6586812f70122760d0e102af7127178db4a0d8",
+          "bytes": 1351,
+          "sha256": "74feec17346d43e6496b8414cf916a6cf4d599bd33abb3c405d8d3f38ccf7d53",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 111,
+      "ticket": "CORE-030",
+      "title": "[CORE-030] Generate portable typed SDK-facing errors from model failures",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/111",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T13:02:24Z",
+      "acceptedPr": {
+        "number": 885,
+        "url": "https://github.com/Astraive/Solace/pull/885",
+        "mergeRevision": "ce1d12c9528ba984a640b5682ff3c5e036b240de",
+        "mergeTree": "8e3441028d4eb498839feef0a0301e868225531f",
+        "firstParent": "0d1e6f4bf410e98d1b9ef3f84e7caff1ee617c7d",
+        "reviewedTopic": "9e2b328087c45dbec8f90202eeb5fb84813a0868",
+        "observedPrBodySha256": "fe451fe9e04657950ea4f07871272bcbece7224e505abf660bb853082c3934be",
+        "observedMergedInto": "main",
+        "topicTree": "8e3441028d4eb498839feef0a0301e868225531f",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "b3e4a4be8b04dfdbdc7d3ab81bab9ac129c62b0113f00813df4455ddacfc76e4",
+        "laterChangedPaths": [
+          "crates/solace-core/src/lib.rs"
+        ],
+        "unchangedPathCount": 3,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/111#issuecomment-8151175647",
+          "observedBodySha256": "8aa44caf4400c10a63531921c586aa5d1d31acf1d8866349f555916165d857a5"
+        }
+      ],
+      "historicalObservation": "Native public typed map 8/8 +3 calibration each, full 202/202 each, bounded finite diagnostics, actual operation index and unchanged refusal.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 119,
+      "ticket": "CORE-031",
+      "title": "[CORE-031] Verify long-run revision and history bounds under interrupted sequences",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/119",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:40:58Z",
+      "acceptedPr": {
+        "number": 896,
+        "url": "https://github.com/Astraive/Solace/pull/896",
+        "mergeRevision": "b65f68a8b73d4f42a40ae7b016740a5f6b75942c",
+        "mergeTree": "201d217626e47bc64569e0abaaa5fea028915219",
+        "firstParent": "4b59a0c46f61390ebfb96bd6d6c814628e4c3323",
+        "reviewedTopic": "fdd55c8c36f5469578879a0550f850b68ce83529",
+        "observedPrBodySha256": "9e370bdeb0958be7df7b89d47940bf8cc3e20080a67aa81dd4eae7c643ce994d",
+        "observedMergedInto": "main",
+        "topicTree": "52d6655b93f83dd5ebc49cdb05319d9b790aca73",
+        "acceptedPathCount": 8,
+        "acceptedAndFinalPathInventorySha256": "2f6c79c36d363d720a9e26035eb877e2c91f830d9a21466296093652c31cd99f",
+        "laterChangedPaths": [
+          "crates/solace-core/src/transactions.rs",
+          "crates/solace-core/src/undo.rs"
+        ],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/119#issuecomment-8172018506",
+          "observedBodySha256": "dc920e2be0e35121aea41eb1ddbd4a3ee11c77a89187d2f87d88dd849d8a3d69"
+        }
+      ],
+      "historicalObservation": "Native 610/610 ordered observations each, 536 Changed, 224 groups, peak retained100/30492 logical bytes; explicit incomplete/cancel boundaries.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/core/history-stress/fixture-v1-provenance.json",
+          "revision": "b65f68a8b73d4f42a40ae7b016740a5f6b75942c",
+          "bytes": 23976,
+          "sha256": "fa1209f71db74f88b8aaa9b3f2f5f7db03639197a1dceb041bf6b74b203d8c0d",
+          "atFinalMatches": true
+        },
+        {
+          "path": "tests/fixtures/core/history-stress/native-receipt-v1.json",
+          "revision": "b65f68a8b73d4f42a40ae7b016740a5f6b75942c",
+          "bytes": 7281,
+          "sha256": "8bdc83eb26d05c523f2a78d316ad7f71b3619115e19a8a1b3be4dd1f3e872fa6",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic exact native/codec scoped observation retained; later modified paths explicitly inventoried and superseded through reviewed ticket chain. Core/codec byte-identical to accepted #136 during #137/#138; fresh sealed/native semantic recheck addresses current mandatory rows, no rerun or relabel of all heavy historic tests.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 129,
+      "ticket": "DOC-002",
+      "title": "[DOC-002] Write and replay contributor setup with pinned Bun, Cargo and browser tooling",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/129",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T03:54:11Z",
+      "acceptedPr": {
+        "number": 903,
+        "url": "https://github.com/Astraive/Solace/pull/903",
+        "mergeRevision": "7686f421a21ea3c7366b43afaebb09a753540549",
+        "mergeTree": "68aa78bfee25b4e88aaa3ccc8de8abfa740638a6",
+        "firstParent": "805995be626271ae478bb86fff477ff87a0b2ffc",
+        "reviewedTopic": "3023de9c277280089ec4b068eaf78c88259987a3",
+        "observedPrBodySha256": "64bc6dbaf22b4c6acf1fe3caeb14584c21c0dbcaace11adf19685e5e7e5a771f",
+        "observedMergedInto": "main",
+        "topicTree": "68aa78bfee25b4e88aaa3ccc8de8abfa740638a6",
+        "acceptedPathCount": 7,
+        "acceptedAndFinalPathInventorySha256": "4344d6ad71ed6731ada356df8c6a865303832c3e270faaadb00430475fe84ffb",
+        "laterChangedPaths": [
+          "docs/README.md"
+        ],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/129#issuecomment-8173371985",
+          "observedBodySha256": "deaae0660c0520ba544641991cca8ffc794a901fff7fd1af05dbe2e480f1ad35"
+        }
+      ],
+      "historicalObservation": "Actual local source guide fresh tool provisioning, 3+3+7 focused native debug, Bun57/16/15, cold ABI1 build and separate real bootstrap11/11; lock/wrong-Bun/missing generator refused.",
+      "acceptedReceiptPins": [
+        {
+          "path": "docs/guides/evidence/doc-002/replay-v1.json",
+          "revision": "7686f421a21ea3c7366b43afaebb09a753540549",
+          "bytes": 17503,
+          "sha256": "e0ca1de265d403b1acde9a62d8efe25ec122ddcf968c99b5aaf69c5fdb585aef",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic foundation/setup acceptance retained; current locks/tools/source/graph and final producer scopes separately checked. No prior full-profile or browser execution reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 85,
+      "ticket": "FND-003",
+      "title": "[FND-003] Bootstrap Cargo with the first usable Rust document primitive",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/85",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:04:44Z",
+      "acceptedPr": {
+        "number": 863,
+        "url": "https://github.com/Astraive/Solace/pull/863",
+        "mergeRevision": "cd9dea2854552f6adcf91866db0856a81222208f",
+        "mergeTree": "3773d84487ebb7876c3668959092c40992db3357",
+        "firstParent": "5d3929f4c7ee2375df6a558638e4d42a21bd796c",
+        "reviewedTopic": "27781ce225e80bf75b0d81d3a2a2bb806c769134",
+        "observedPrBodySha256": "f8c283a52376c5eff82ac25f87979f80a322549bbfa2bdae5ca9c879668d9353",
+        "observedMergedInto": "main",
+        "topicTree": "c0f8ae6058ff1ddb88cb87737a8bb323910c9ea8",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "af7cbd3328a8feab54de6eee60eb8a9e3b8b5e07ea25ccf97aaf6ba0df9198a8",
+        "laterChangedPaths": [
+          "Cargo.lock",
+          "Cargo.toml",
+          "crates/solace-core/Cargo.toml",
+          "crates/solace-core/src/lib.rs",
+          "docs/guides/contributor-preflight.md"
+        ],
+        "unchangedPathCount": 1,
+        "topicMergePathsExact": false,
+        "topicMergeDifferences": [
+          "docs/guides/contributor-preflight.md"
+        ],
+        "topicMergeDifferenceReview": "Actual normal combined PR863 tree retains accepted FND004 Bun contributor guide section in addition to FND003 native scope; no Rust code or lock difference within affected paths. Combined tree separately verified before closure; see PR863 and PR862."
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/85#issuecomment-8144215004",
+          "observedBodySha256": "f0796b7f36db9164ce180b02ac47e5606ba15187c488273476573e4ff8585349"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/85#issuecomment-8148121894",
+          "observedBodySha256": "5c8417e977973222afd98d3ce3a059f5c2d6d6d38dadd6024b1f4f003bd0c04f"
+        }
+      ],
+      "historicalObservation": "Native bootstrap actual 2/2; missing member exit 101; Rust/Cargo pin and strict. No editor/runtime.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic foundation/setup acceptance retained; current locks/tools/source/graph and final producer scopes separately checked. No prior full-profile or browser execution reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 120,
+      "ticket": "FND-004",
+      "title": "[FND-004] Bootstrap a Bun-first workspace with a real development command",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/120",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:03:59Z",
+      "acceptedPr": {
+        "number": 862,
+        "url": "https://github.com/Astraive/Solace/pull/862",
+        "mergeRevision": "5d3929f4c7ee2375df6a558638e4d42a21bd796c",
+        "mergeTree": "f8974a81b17a9f014d3fec2405ff113099312c87",
+        "firstParent": "9213574936a92e56c0b83b2a07e0368ed577f66e",
+        "reviewedTopic": "cc565f71da46cce6d951447b7a2631bb842663bf",
+        "observedPrBodySha256": "4edbb011cc3b49d8ea1cf6341aec6b09138e1ba498421bd2bbb8c5e56a7e2bbe",
+        "observedMergedInto": "main",
+        "topicTree": "f8974a81b17a9f014d3fec2405ff113099312c87",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "ac6a80091a83d587baa343310057fa3bb7a045f5ad908e34445de84fb9b160ec",
+        "laterChangedPaths": [
+          "bun.lock",
+          "docs/guides/contributor-preflight.md"
+        ],
+        "unchangedPathCount": 4,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [],
+      "historicalObservation": "Bun1.5.0 frozen root actual 15/15 and 109 assertions, single lock and mismatch refusal; no product runtime.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic foundation/setup acceptance retained; current locks/tools/source/graph and final producer scopes separately checked. No prior full-profile or browser execution reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 121,
+      "ticket": "FND-005",
+      "title": "[FND-005] Enforce editor dependency direction in the workspace graph",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/121",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:09:20Z",
+      "acceptedPr": {
+        "number": 865,
+        "url": "https://github.com/Astraive/Solace/pull/865",
+        "mergeRevision": "7e59b03b83111a8d2716aaadbe2c4d751c05eafe",
+        "mergeTree": "d1273dc2e15e8107fb794c7c9c5a21e859e735ff",
+        "firstParent": "59171ff09ba30d621ab5c039e8c23fa8de38c002",
+        "reviewedTopic": "61aecf17918a3a635244f37baf3d3fff8700d375",
+        "observedPrBodySha256": "bdd9720fb00e32544db7039e4abbf9d796335b56e5587ec5b3b183e3e45e0e6a",
+        "observedMergedInto": "main",
+        "topicTree": "71f838e8d30e07cf7682c9c5303f1108e19cc7f3",
+        "acceptedPathCount": 4,
+        "acceptedAndFinalPathInventorySha256": "180942bfcad686406b64d71dab9335b5a0efb969273861a408b90ce8ebb4992e",
+        "laterChangedPaths": [
+          "docs/guides/contributor-preflight.md"
+        ],
+        "unchangedPathCount": 3,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [],
+      "historicalObservation": "Declared graph actual one core and 20 planned omissions at its reviewed source, 7 groups/21 contrasts incl SDK→workspace refused; current graph separately rechecked.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic foundation/setup acceptance retained; current locks/tools/source/graph and final producer scopes separately checked. No prior full-profile or browser execution reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 127,
+      "ticket": "FND-006",
+      "title": "[FND-006] Build scoped clean-checkout preflight for Rust and WASM",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/127",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T03:16:20Z",
+      "acceptedPr": {
+        "number": 900,
+        "url": "https://github.com/Astraive/Solace/pull/900",
+        "mergeRevision": "3eb83c9da6c1eb18c23ab10a53d1596210bd91eb",
+        "mergeTree": "84c029b449c649589ec5baee0106b89204f78288",
+        "firstParent": "22307be0c86d609c409eda8bb6a199d951c5132c",
+        "reviewedTopic": "07f350c379f006da940c7901de65bbcae5722dca",
+        "observedPrBodySha256": "42e62cb51a5ce5929689bdb47f4a16197aba852af15f49df61e0ddeb90539226",
+        "observedMergedInto": "main",
+        "topicTree": "84c029b449c649589ec5baee0106b89204f78288",
+        "acceptedPathCount": 3,
+        "acceptedAndFinalPathInventorySha256": "ee567849abb2fa7e7062813538a311e3aabc4020c9efc037da59bc386a20a8eb",
+        "laterChangedPaths": [
+          "docs/guides/contributor-preflight.md"
+        ],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/127#issuecomment-8172307668",
+          "observedBodySha256": "5cea9d2d656c1f909729e6f12a3a4f9a7b4332423176253f2ea09583f61af71a"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/127#issuecomment-8172567575",
+          "observedBodySha256": "9e76a08554c7df62c42f0a89f22fb005f68679e790ecd7d3c355f3bed65fe404"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/127#issuecomment-8172686270",
+          "observedBodySha256": "b42f7c9933e072f6ede8eb0bbff3eac696e0b508ed4c72c42c612aa0a80b62cc"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/127#issuecomment-8172725714",
+          "observedBodySha256": "5b5f3705e3c78416c477570e6239db508a820d4ed0f8039da5d45e0fccd73c91"
+        }
+      ],
+      "historicalObservation": "Actual local selected optimized native306/306, debug Not run, native artifact receipts; Bun frozen and default ABI1 build, runtime Not run then.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic foundation/setup acceptance retained; current locks/tools/source/graph and final producer scopes separately checked. No prior full-profile or browser execution reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 122,
+      "ticket": "QA-005",
+      "title": "[QA-005] Build a fixture registry reader with immutable admission checks",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/122",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:11:06Z",
+      "acceptedPr": {
+        "number": 866,
+        "url": "https://github.com/Astraive/Solace/pull/866",
+        "mergeRevision": "f8792bb378a3e3824af7e170b83e797b7b39f9b4",
+        "mergeTree": "bdcc4bf0a2b833a3e9e772a2bca444b378c50925",
+        "firstParent": "7e59b03b83111a8d2716aaadbe2c4d751c05eafe",
+        "reviewedTopic": "4a4d1981cf8b7e692cdbd6b49abeeda0d06cc533",
+        "observedPrBodySha256": "f79bc9d15c52a5074cfda75b948c33116a358055662e883b775622f2d2fc6478",
+        "observedMergedInto": "main",
+        "topicTree": "e4817b4df9fe9f9109713db914bddb535bc9d676",
+        "acceptedPathCount": 12,
+        "acceptedAndFinalPathInventorySha256": "ffc056fe55da1ac338d71a1680a2331ebab61f5db901831c97b5f197cdbad3a3",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 12,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/122#issuecomment-8148261455",
+          "observedBodySha256": "6cbb036faf37fc80b6f593287b424b632366ea2f485224179310991df6ddcdf9"
+        }
+      ],
+      "historicalObservation": "Pure fixture registry actual Bun23/23, Node23/23, sandbox browser9/9; exact path/SHA/revision/target, prior byte copies; no editor.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic pure test-kit scope retained; actual gate fixture admission and comparator/negative controls used again on final-source observations, not inferred engine execution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 123,
+      "ticket": "QA-006",
+      "title": "[QA-006] Generate deterministic plain and mixed large-document fixtures",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/123",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:26:58Z",
+      "acceptedPr": {
+        "number": 872,
+        "url": "https://github.com/Astraive/Solace/pull/872",
+        "mergeRevision": "d9e5767da6caabca9e25ac9817d4694df4204b9a",
+        "mergeTree": "9143f543ef290322bf35b4a1809db7c8a01eab58",
+        "firstParent": "af583df9a70c8d3d4b6b104f1c13cdd9c75d5015",
+        "reviewedTopic": "7d8d76468fba502e8b59bf29629910cefc211497",
+        "observedPrBodySha256": "468faabafb266c215d9fdeaf024ef0c589402f1ebdb620edbea2dc6a7eaae8bc",
+        "observedMergedInto": "main",
+        "topicTree": "9787aa789e420e2150c7fe915f9523fb2ca913dc",
+        "acceptedPathCount": 5,
+        "acceptedAndFinalPathInventorySha256": "0c9a0d982dc56e4e9485c875d9f9f173cca4c9c5365001213316674cb490f0f8",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 5,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/123#issuecomment-8148452893",
+          "observedBodySha256": "15d94ebc0a1f4118cd8c9b1b6f2a393ebec50b2d4edd863c20238d368d8c8376"
+        }
+      ],
+      "historicalObservation": "Pure deterministic recipe actual Bun8/8 Node8/8 browser11/11; nine exact seeds/workloads totaling 27,247,123B; list-intent portable v2 Hold.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic pure test-kit scope retained; actual gate fixture admission and comparator/negative controls used again on final-source observations, not inferred engine execution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 124,
+      "ticket": "QA-007",
+      "title": "[QA-007] Define reusable trace assertions for document, history and selection outcomes",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/124",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:18:05Z",
+      "acceptedPr": {
+        "number": 869,
+        "url": "https://github.com/Astraive/Solace/pull/869",
+        "mergeRevision": "f1a37d87bdf5d382296df8c347b745d4e6a1ca77",
+        "mergeTree": "517d15bccfdd9951067c15d033cc03cbd3962bdd",
+        "firstParent": "965cb15c038f6b322b9137b972e89a56c872d47d",
+        "reviewedTopic": "843333f9df387318d58fd8bdb830463228cae6a7",
+        "observedPrBodySha256": "21c862fad5a997980dbeb9a82e67f4397065b5322222a725cb4fc1ca9433942d",
+        "observedMergedInto": "main",
+        "topicTree": "510cbbcb669df8fe6b5e56533b77ac7fdd381b88",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "4944a5ce0a87a5dcc464b9afa6e8447e6399a68ad53ed0685a55ff54b12255a0",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [],
+      "historicalObservation": "Pure comparator actual Bun49/49 Node49/49, 11-step supplied trace and typed mismatches; no mock editor or engine execution.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic pure test-kit scope retained; actual gate fixture admission and comparator/negative controls used again on final-source observations, not inferred engine execution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 137,
+      "ticket": "QA-008",
+      "title": "[QA-008] Independently reconcile native and actual browser WASM parity receipts",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/137",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T07:12:19Z",
+      "acceptedPr": {
+        "number": 917,
+        "url": "https://github.com/Astraive/Solace/pull/917",
+        "mergeRevision": "1878c20d0cce30423867b644c8ad3e6c5d96efc1",
+        "mergeTree": "4b72e3058ddeb4090e05c699cce71974ad31adc8",
+        "firstParent": "94617214076777e227b282d3a77c9b1db8cd4314",
+        "reviewedTopic": "1d3f438e4eafd15d6d516c3155c185c7cdf64202",
+        "observedPrBodySha256": "6c8bab03d60945d9b36c3ac068a82d2a7ac72bc17a3a8aa1b311c8ad81a8afcb",
+        "observedMergedInto": "main",
+        "topicTree": "4b72e3058ddeb4090e05c699cce71974ad31adc8",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "4def0e5d711b38024bae7c83a73415bb196c3d6c775537c450a8ec8bcc3de374",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/137#issuecomment-8213282206",
+          "observedBodySha256": "87ef080e0ef6f6353ed39ccebdebc04e8ad6453328b0deac7c5a6c4ec41d27c7"
+        }
+      ],
+      "historicalObservation": "Independent fresh process replay exact earlier binaries/approved artifacts; sealed21 and ordinary9, selected positive/refusal, drift, actual missing/wrong binding Not run.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/editor/qualification/parity-calibration.json",
+          "revision": "1878c20d0cce30423867b644c8ad3e6c5d96efc1",
+          "bytes": 87665,
+          "sha256": "c8837331e51be99ea0f4ba3c001339fbd6a6a0eda8196e24e59e3cc8b8786ad7",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Prior exact scope retained; shared WASM owner wrapper/producer changed. Fresh final-source targeted native/actual sealed and ordinary browser, independent comparator, exchange and lifetime receipts required. No prior artifact reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 125,
+      "ticket": "QA-009",
+      "title": "[QA-009] Validate evidence provenance, run status and observation completeness",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/125",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:33:57Z",
+      "acceptedPr": {
+        "number": 874,
+        "url": "https://github.com/Astraive/Solace/pull/874",
+        "mergeRevision": "e26be0d67de42dbd4e118590a528ffbd126e2165",
+        "mergeTree": "776d6db137371bee2b80e3e48c161313fcbd3305",
+        "firstParent": "4655a91c7d39725e0398cab9e94bde0da0c068b0",
+        "reviewedTopic": "53de3d0e6056aaf24eea05fddb260492bf837137",
+        "observedPrBodySha256": "4896e65fb65e690ea828bf8f4e144a11fd0c84851c10216dd4d36059a91719ea",
+        "observedMergedInto": "main",
+        "topicTree": "34c01bd46f51e43f215b2f8e51ad5382cb608e40",
+        "acceptedPathCount": 2,
+        "acceptedAndFinalPathInventorySha256": "1e959da2929e2d2e389a85bb80f0c5ac09911fcb94b84447073e80d815cc8d71",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 2,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/125#issuecomment-8148868603",
+          "observedBodySha256": "3c6b9e765551c13cdbaa4bc2b762647d26994cd1220e1750098d8f0d21d01fe3"
+        }
+      ],
+      "historicalObservation": "Pure receipt validator actual Bun65/65 and Node16/16; stale/missing/target and incomplete refusal; cannot authenticate actual observations alone.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Historic pure test-kit scope retained; actual gate fixture admission and comparator/negative controls used again on final-source observations, not inferred engine execution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 128,
+      "ticket": "REL-002",
+      "title": "[REL-002] Prove locked Bun and Cargo builds in isolated CI lanes",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/128",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T03:35:59Z",
+      "acceptedPr": {
+        "number": 902,
+        "url": "https://github.com/Astraive/Solace/pull/902",
+        "mergeRevision": "805995be626271ae478bb86fff477ff87a0b2ffc",
+        "mergeTree": "dbf00a94a32161c0b2a59283f6cf43f13594ade8",
+        "firstParent": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+        "reviewedTopic": "4e6638f925828ac7c3f7fbd38d837c3a78132363",
+        "observedPrBodySha256": "a89aec38bb0826eae15eb7fb10897ae8ec4645c5bd37416cbb95a36abada0d30",
+        "observedMergedInto": "main",
+        "topicTree": "dbf00a94a32161c0b2a59283f6cf43f13594ade8",
+        "acceptedPathCount": 14,
+        "acceptedAndFinalPathInventorySha256": "1160c75d5bc170cb36ceace611e1ebb232170fe30a70f7132058076f9097e4f4",
+        "laterChangedPaths": [
+          ".github/workflows/verify.yml",
+          "docs/README.md",
+          "docs/release/build-matrix.md",
+          "scripts/run-locked-verification.py",
+          "scripts/test-locked-verification.py"
+        ],
+        "unchangedPathCount": 9,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/128#issuecomment-8148243009",
+          "observedBodySha256": "8f5d94810745772fd629ec531e7d0d0a315bb08cd2e16a1f66fabe76f7ec597d"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/128#issuecomment-8173008619",
+          "observedBodySha256": "3e77650f84b02de6f7f281a2fc5784340d48ff24bc827efd8199f82865d42515"
+        }
+      ],
+      "historicalObservation": "Actual isolated REL matrix local selected native311/311 optimized plus 13 named debug, Bun57/16/15, eight-role default ABI1 build only. Original hosted Fail preserved; correction PR904 separate.",
+      "acceptedReceiptPins": [
+        {
+          "path": "docs/release/evidence/rel-002/manifest.json",
+          "revision": "805995be626271ae478bb86fff477ff87a0b2ffc",
+          "bytes": 2401,
+          "sha256": "b4b0b7704ef9b191c28fb90c037eef100ee709ac46c35a9ca7548b0295ca7c64",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historical local verification and separately reviewed hosted correction retained; updated actual hosted lane outcomes recorded independently, browser build-only not runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 84,
+      "ticket": "SQA-S0",
+      "title": "[SQA-S0] Independently qualify Foundation decisions",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/84",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-28T11:00:29Z",
+      "acceptedPr": {
+        "number": 861,
+        "url": "https://github.com/Astraive/Solace/pull/861",
+        "mergeRevision": "9213574936a92e56c0b83b2a07e0368ed577f66e",
+        "mergeTree": "f0dcea556e2edf0c4b0d88789353845eb964506d",
+        "firstParent": "269a5166b2e4057630d30a9131f5dd11b72fd5ed",
+        "reviewedTopic": "0d04f728f1b18743f6cbe2884ad654b08d329819",
+        "observedPrBodySha256": "de7825bceb6355a231809f4f9a819b3114f847c3b00170e0adf6134acfe1772e",
+        "observedMergedInto": "main",
+        "topicTree": "f0dcea556e2edf0c4b0d88789353845eb964506d",
+        "acceptedPathCount": 6,
+        "acceptedAndFinalPathInventorySha256": "bae6693786fd8b213bf059f0e7274b0f377864d9bf4e7f108aff64a450715cdf",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 6,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8144203179",
+          "observedBodySha256": "6dec7803cd40767564764da8df6fa1a7b5c3ed0adf9c8f5d7032c876bcc7c3c3"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8145034014",
+          "observedBodySha256": "fccdb0ed3efcf22dddf5aef67ac8b6d639c5d5e6bfe8176b1b9b17ed4b7e1e75"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8145377783",
+          "observedBodySha256": "e0b07e0d3cd11739ac4ea26de235154d5e4d2c3bbba8a41f9b938881f5741f35"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147755017",
+          "observedBodySha256": "2545856dddcd3572364764f97bea962a2a785e9c5399e2f64116560807ca6820"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147786988",
+          "observedBodySha256": "9921c543db404cf853513b56e4568c9f9dc9b2afb79424ede8361e2ba78a48ea"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147822023",
+          "observedBodySha256": "cdced99ad26f97b93d1d611ed2b9b2a2f489baa15bf88c6d9c7c51ffa3bcfe57"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/84#issuecomment-8147858489",
+          "observedBodySha256": "48c777a3588116626d0c87f1052d5cebf1feef22128706c65be1152f47f1756c"
+        }
+      ],
+      "historicalObservation": "S0 design-only decision: 37/37 predecessors, 30 design fixture families, 198 mappings, 10 Hold controls, three independent design reviews and explicit scoped owner receipt; no runtime.",
+      "acceptedReceiptPins": [
+        {
+          "path": "docs/quality/sqa-s0-evidence-v1.json",
+          "revision": "9213574936a92e56c0b83b2a07e0368ed577f66e",
+          "bytes": 153572,
+          "sha256": "f97d04cc847a28f90ef4ed39e4c97505dbcbbd442bc527df96e9b9eadd38586a",
+          "atFinalMatches": true
+        },
+        {
+          "path": "docs/quality/sqa-s0-fixture-plan-v1.json",
+          "revision": "9213574936a92e56c0b83b2a07e0368ed577f66e",
+          "bytes": 77647,
+          "sha256": "500061662cfb09d4fe70c4c890bd30eae49bad1583fbb904bf8a54dd2a293c1a",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Historic explicit design-only acceptance serves phase prerequisite; no runtime assumption.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 126,
+      "ticket": "WASM-003",
+      "title": "[WASM-003] Build and load the first real WASM document binding",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/126",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T02:57:44Z",
+      "acceptedPr": {
+        "number": 898,
+        "url": "https://github.com/Astraive/Solace/pull/898",
+        "mergeRevision": "02210a9ae69fd1549a721f9ba4bfd52791ee8487",
+        "mergeTree": "97bf2b88f0ee9e5f238ff1a9e6c3578f1641683d",
+        "firstParent": "b65f68a8b73d4f42a40ae7b016740a5f6b75942c",
+        "reviewedTopic": "c2e8b03217015604ec459844a14569dcb6b1968c",
+        "observedPrBodySha256": "7bb810795b00ead9fce6f6e1e894e6219ee95fa1674ba38120b72e10cc427ba1",
+        "observedMergedInto": "main",
+        "topicTree": "97bf2b88f0ee9e5f238ff1a9e6c3578f1641683d",
+        "acceptedPathCount": 18,
+        "acceptedAndFinalPathInventorySha256": "88a33c6c574c2f9515b4dc743763ca2179fea612c90f7badb3807ba4c3a7264e",
+        "laterChangedPaths": [
+          "Cargo.lock",
+          "crates/solace-wasm/Cargo.toml",
+          "crates/solace-wasm/browser/bootstrap.mjs",
+          "crates/solace-wasm/src/bootstrap_exports.rs",
+          "crates/solace-wasm/src/build_and_load.rs",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py",
+          "tests/browser/wasm/run-bootstrap-browser.py"
+        ],
+        "unchangedPathCount": 9,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/126#issuecomment-8172000637",
+          "observedBodySha256": "dc64a86ab1957a805e6cc4187e38c0e9ebcf370e87d16bfdc59fe4517ba74125"
+        }
+      ],
+      "historicalObservation": "Actual default ABI1 known bootstrap 11/11 separate sandboxed runtime plus approved emitted artifact; no full bridge. Historical profile only.",
+      "acceptedReceiptPins": [],
+      "currentEvidenceRule": "Earlier ABI1-4 exact scoped emitted profile only; historical acceptance retained, no current artifact identity or full runtime claim. Current mandatory engine semantics rechecked with the separate sealed fixture and ordinary ABI5 comparable prefix, not a relabeled legacy runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 130,
+      "ticket": "WASM-004",
+      "title": "[WASM-004] Manage independent document handles and deterministic disposal",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/130",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T03:24:25Z",
+      "acceptedPr": {
+        "number": 901,
+        "url": "https://github.com/Astraive/Solace/pull/901",
+        "mergeRevision": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+        "mergeTree": "2d8767e67c25e90b2ca385176f9f20db832cdb53",
+        "firstParent": "3eb83c9da6c1eb18c23ab10a53d1596210bd91eb",
+        "reviewedTopic": "9ee9fcd5fc186b3b2fc7a9fc102d9f9d86917055",
+        "observedPrBodySha256": "5e1ee27e4ca23424c7e940013811ec8a22d6d3d15ceb4a079ee0f8512735d0d0",
+        "observedMergedInto": "main",
+        "topicTree": "2d8767e67c25e90b2ca385176f9f20db832cdb53",
+        "acceptedPathCount": 37,
+        "acceptedAndFinalPathInventorySha256": "59787041933df0bf129a9fb6e8b9a348b4040f51b32fdf9a642670dc34ea8328",
+        "laterChangedPaths": [
+          "crates/solace-wasm/browser/bootstrap.mjs",
+          "crates/solace-wasm/src/bootstrap_exports.rs",
+          "crates/solace-wasm/src/build_and_load.rs",
+          "crates/solace-wasm/src/handles.rs",
+          "crates/solace-wasm/src/handles_exports.rs",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py",
+          "tests/browser/wasm/run-bootstrap-browser.py",
+          "tests/browser/wasm/test-handles-verifier.py"
+        ],
+        "unchangedPathCount": 27,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/130#issuecomment-8172839606",
+          "observedBodySha256": "465c30d3592f33b8a6e4b67d46fc232af57ff63453bcf7c22f45c29517d91437"
+        }
+      ],
+      "historicalObservation": "Actual ABI2 lifecycle 6/6, default ABI1 11/11; 16 live/17 issued tokens, exact cleanup/refusal, no generic dispatch.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/handles-v1/provenance.json",
+          "revision": "0c6bbdf7c6214aa923708279d11c6623001fecda",
+          "bytes": 10610,
+          "sha256": "3a9d0a0c4ccb4ac58d749fe7f07807ce18d0c1880bdf81defaa7469c07f42168",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Earlier ABI1-4 exact scoped emitted profile only; historical acceptance retained, no current artifact identity or full runtime claim. Current mandatory engine semantics rechecked with the separate sealed fixture and ordinary ABI5 comparable prefix, not a relabeled legacy runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 131,
+      "ticket": "WASM-005",
+      "title": "[WASM-005] Dispatch bounded revisioned edits over the WASM bridge",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/131",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T04:16:25Z",
+      "acceptedPr": {
+        "number": 905,
+        "url": "https://github.com/Astraive/Solace/pull/905",
+        "mergeRevision": "6be143deeded1f3094bbfd418bdbe420d5fbd07c",
+        "mergeTree": "48913133aa05624c3a5218075ab0fec525da882c",
+        "firstParent": "371123a52c72093c33846629b0c574a124536400",
+        "reviewedTopic": "ccb27f770b0e01cb3008277e80d1c13ecd012def",
+        "observedPrBodySha256": "1310b1cf39c84da738c79fad9b8d2486068b2975431b4fd3034ba17f5f11cb0d",
+        "observedMergedInto": "main",
+        "topicTree": "48913133aa05624c3a5218075ab0fec525da882c",
+        "acceptedPathCount": 32,
+        "acceptedAndFinalPathInventorySha256": "c07ce127cd62b3002c9bb584225383160ba8eb55147b95f7eba75b4fc34ba3a2",
+        "laterChangedPaths": [
+          "crates/solace-core/src/projection_budget.rs",
+          "crates/solace-core/src/transactions.rs",
+          "crates/solace-core/tests/projection_budget.rs",
+          "crates/solace-wasm/browser/bootstrap.mjs",
+          "crates/solace-wasm/src/build_and_load.rs",
+          "crates/solace-wasm/src/handles.rs",
+          "crates/solace-wasm/src/handles_exports.rs",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py",
+          "tests/browser/wasm/run-bootstrap-browser.py"
+        ],
+        "unchangedPathCount": 21,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/131#issuecomment-8173715457",
+          "observedBodySha256": "ed0a546cc5c3c90263139f9d35d40592e89ca4ca77f7a20ed88bb920c1d5c2b3"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/131#issuecomment-8173717331",
+          "observedBodySha256": "554a349f8762074afce4308fe8c16a6067b511b508aa31b4312e4b408d2514c3"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/131#issuecomment-8173808072",
+          "observedBodySha256": "645dfc167045e217003832a4850bbb878a7c3ececb68786e5e3805b94f07f366"
+        }
+      ],
+      "historicalObservation": "Actual emitted ABI3 revisioned dispatch5/5, ABI2 6/6, ABI1 11/11; projected precommit bound, typed late rollback; no compact/explicit exchange claim.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/dispatch-v1/provenance.json",
+          "revision": "6be143deeded1f3094bbfd418bdbe420d5fbd07c",
+          "bytes": 8058,
+          "sha256": "2fd0c7fde1af5832b94d5415bf2d8c3d132efd5ac35fd8507c6a2d10fa648514",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Earlier ABI1-4 exact scoped emitted profile only; historical acceptance retained, no current artifact identity or full runtime claim. Current mandatory engine semantics rechecked with the separate sealed fixture and ordinary ABI5 comparable prefix, not a relabeled legacy runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 132,
+      "ticket": "WASM-006",
+      "title": "[WASM-006] Return ordered compact patches and mapped anchors to JS hosts",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/132",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T04:54:50Z",
+      "acceptedPr": {
+        "number": 906,
+        "url": "https://github.com/Astraive/Solace/pull/906",
+        "mergeRevision": "3294b8372e1436971d2d1b960e9968589563e7af",
+        "mergeTree": "e94270fe09a7c9345a687c0c63844235d361816e",
+        "firstParent": "6be143deeded1f3094bbfd418bdbe420d5fbd07c",
+        "reviewedTopic": "8b2f22691677b1582a1752c3dff388cbc7409df1",
+        "observedPrBodySha256": "cb11dffde4d5543937269e829b87cb40cc265db39c484c84d5fd2f967dd7793e",
+        "observedMergedInto": "main",
+        "topicTree": "e94270fe09a7c9345a687c0c63844235d361816e",
+        "acceptedPathCount": 36,
+        "acceptedAndFinalPathInventorySha256": "9730e564551ba28a9ddf537b89f7ec077d69daa8b26b0581db6446f08af93935",
+        "laterChangedPaths": [
+          "crates/solace-wasm/browser/bootstrap.mjs",
+          "crates/solace-wasm/src/bridge_patches.rs",
+          "crates/solace-wasm/src/handles.rs",
+          "crates/solace-wasm/src/handles_exports.rs",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py",
+          "tests/browser/wasm/run-bootstrap-browser.py",
+          "tests/browser/wasm/test-handles-verifier.py"
+        ],
+        "unchangedPathCount": 27,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/132#issuecomment-8174160525",
+          "observedBodySha256": "c7df4ab8bdb8c27ed7ccd9924fcec93aeaa58bc16421899995ffbf7b03803b71"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/132#issuecomment-8174547604",
+          "observedBodySha256": "e8ca47d2efe1d7750ef8b1b88f8419eb9104bbf028c60cab16e3b1869b123ebc"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/132#issuecomment-8174547629",
+          "observedBodySha256": "0e7d8d6c187f20e9b792a5986c158bfd1ff213bef7a187b2b3815e129d7456da"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/132#issuecomment-8174569258",
+          "observedBodySha256": "319700e31b050efc4e852cd73d6ac4370c3b6e7608559a4f5b92141cf147f1f8"
+        }
+      ],
+      "historicalObservation": "Actual ABI4 compact5/5; predecessor ABI1-3 11/6/5 on earlier measured source; actual compact record and selection, sticky accepted SCR1, exact 16MiB/max+1.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/compact-v1/provenance.json",
+          "revision": "3294b8372e1436971d2d1b960e9968589563e7af",
+          "bytes": 18118,
+          "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Earlier ABI1-4 exact scoped emitted profile only; historical acceptance retained, no current artifact identity or full runtime claim. Current mandatory engine semantics rechecked with the separate sealed fixture and ordinary ABI5 comparable prefix, not a relabeled legacy runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 133,
+      "ticket": "WASM-007",
+      "title": "[WASM-007] Expose explicit WASM snapshot reads and portable exchange",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/133",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T06:09:32Z",
+      "acceptedPr": {
+        "number": 914,
+        "url": "https://github.com/Astraive/Solace/pull/914",
+        "mergeRevision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+        "mergeTree": "bafddba1bd42dcbb92b79402be0ce06b58cc207b",
+        "firstParent": "36ab0967a8d5f325b65eec27df09256696818f96",
+        "reviewedTopic": "3542a5fb464c7aba9277b9a9575a5a6a7ec30b5b",
+        "observedPrBodySha256": "13dba56e9db6fb7d9fd811c9a3db45332f3135e02470df701470f83272d89bfa",
+        "observedMergedInto": "main",
+        "topicTree": "1eea2c2f749ac9e11c1913d160ef7657339a5b5c",
+        "acceptedPathCount": 31,
+        "acceptedAndFinalPathInventorySha256": "6eea03eb77e3a088d391da8daa8c5a5daec9f0628c5f395c2e221eec4e005520",
+        "laterChangedPaths": [
+          "crates/solace-wasm/src/build_and_load.rs",
+          "crates/solace-wasm/src/handles.rs",
+          "crates/solace-wasm/src/handles_exports.rs",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py"
+        ],
+        "unchangedPathCount": 25,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/133#issuecomment-8211945836",
+          "observedBodySha256": "cab9e652d560f1bd97084900bd265382eff6cb5ab82a09b5debecf99aa923af4"
+        }
+      ],
+      "historicalObservation": "Actual ABI5 exchange6/6, native45/46; explicit captured revision/chunks/preview/accept/recovery/diagnostics and retained original; older profiles separate.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/exchange-v1/qualification-v1.json",
+          "revision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+          "bytes": 39194,
+          "sha256": "378f08e063d55257f1db65fa586e2359e068a572b218604c53a6b9482a417a95",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Prior exact scope retained; shared WASM owner wrapper/producer changed. Fresh final-source targeted native/actual sealed and ordinary browser, independent comparator, exchange and lifetime receipts required. No prior artifact reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 134,
+      "ticket": "WASM-008",
+      "title": "[WASM-008] Translate typed bridge errors with bounded diagnostics",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/134",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-29T06:12:20Z",
+      "acceptedPr": {
+        "number": 907,
+        "url": "https://github.com/Astraive/Solace/pull/907",
+        "mergeRevision": "1d279c56380458b6967464879e5b8dbc05d2d206",
+        "mergeTree": "704c1a7ee8be49e71d9d68e85817459bf4d990c8",
+        "firstParent": "3294b8372e1436971d2d1b960e9968589563e7af",
+        "reviewedTopic": "89b51658797ca86e01f6733d9cb0e2c666eefd2e",
+        "observedPrBodySha256": "8bd8865ea1537f0d7f8570af5243d3211fd4590357685bf80bf4d3a3a49780f5",
+        "observedMergedInto": "main",
+        "topicTree": "704c1a7ee8be49e71d9d68e85817459bf4d990c8",
+        "acceptedPathCount": 15,
+        "acceptedAndFinalPathInventorySha256": "adffd4faf139b58525cf1de99755f601fccf7fbfe0e83ebeebaf31399e2ad37e",
+        "laterChangedPaths": [
+          "crates/solace-wasm/browser/bootstrap.mjs",
+          "crates/solace-wasm/src/bridge_errors.rs",
+          "crates/solace-wasm/src/handles_exports.rs",
+          "crates/solace-wasm/src/lib.rs"
+        ],
+        "unchangedPathCount": 11,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/134#issuecomment-8174865890",
+          "observedBodySha256": "77de8bbbb3af64fe60494d09c7640237faabfa95ef2f4317d973fda0dd3a5ff5"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/134#issuecomment-8175103883",
+          "observedBodySha256": "505c8b87ac0ee86689f4662709e4206897634ca0906689bb9d81eff6932475cb"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/134#issuecomment-8175107007",
+          "observedBodySha256": "28aa42735c971cdbc62f489e017da4b2febdfc844ccd2231c67b40fecb62640e"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/134#issuecomment-8175113350",
+          "observedBodySha256": "22740828bf8b1e3fe622d2021cff3ad1c86d1b1daa0dd64bfead5cc2e4cd59c4"
+        },
+        {
+          "url": "https://github.com/Astraive/Solace/issues/134#issuecomment-8175159257",
+          "observedBodySha256": "ba4e945e364149017087211b47400f39418dba17d341dc1e40180de415b83e24"
+        }
+      ],
+      "historicalObservation": "Actual ABI4 ordinary diagnostics3/3; ABI1-4 11/6/5/5, native32/33; finite normal diagnostics, pure calibration separately, missing runtime Not run.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/diagnostics-v1/provenance.json",
+          "revision": "1d279c56380458b6967464879e5b8dbc05d2d206",
+          "bytes": 7212,
+          "sha256": "4615cddacc342d79fee8fa4d88816fd64543f05a03b68f709717724890790e75",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Earlier ABI1-4 exact scoped emitted profile only; historical acceptance retained, no current artifact identity or full runtime claim. Current mandatory engine semantics rechecked with the separate sealed fixture and ordinary ABI5 comparable prefix, not a relabeled legacy runtime.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 135,
+      "ticket": "WASM-009",
+      "title": "[WASM-009] Validate bridge buffer ownership under reuse and memory growth",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/135",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T06:26:45Z",
+      "acceptedPr": {
+        "number": 915,
+        "url": "https://github.com/Astraive/Solace/pull/915",
+        "mergeRevision": "61852f4ee193f3b6e5f9b9afbb4718ab1f3b4316",
+        "mergeTree": "578ad87c44bea0da33b2f732644e593e278d3fcf",
+        "firstParent": "987d07be228816c95ce0ea731398d4afc4e8682b",
+        "reviewedTopic": "c7be20edcc7635bfa22b883a84037e78fbb6d859",
+        "observedPrBodySha256": "95fc49072a987e6d736492a0be093d5b07d410fb9f37663d1fede713a75b043b",
+        "observedMergedInto": "main",
+        "topicTree": "578ad87c44bea0da33b2f732644e593e278d3fcf",
+        "acceptedPathCount": 9,
+        "acceptedAndFinalPathInventorySha256": "c001990c41b422a21c3f0f767fd88dd585c1965a4f9af2133e933ecc1436acc8",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 9,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/135#issuecomment-8212357612",
+          "observedBodySha256": "d61fd6d085ece22a49317bd8efaacb95c829ec8667798044786ae2e648aa7293"
+        }
+      ],
+      "historicalObservation": "Actual emitted ABI5 one sandbox test (12 assertions), same module growth 34→151 pages, old outputs owned, detached caller input and teardown.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/buffer-lifetime-v1/qualification-v1.json",
+          "revision": "61852f4ee193f3b6e5f9b9afbb4718ab1f3b4316",
+          "bytes": 42987,
+          "sha256": "a871143cd4c582b3c63f67dd782baa5af5dc8135dbdb41b5f5592542c3b734ed",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Prior exact scope retained; shared WASM owner wrapper/producer changed. Fresh final-source targeted native/actual sealed and ordinary browser, independent comparator, exchange and lifetime receipts required. No prior artifact reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 136,
+      "ticket": "WASM-010",
+      "title": "[WASM-010] Replay identical portable editing fixtures in Rust and real browser WASM",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/136",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T06:56:30Z",
+      "acceptedPr": {
+        "number": 916,
+        "url": "https://github.com/Astraive/Solace/pull/916",
+        "mergeRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+        "mergeTree": "5b58e9837b2c5bf3f31cf295e9b00fb1743800ab",
+        "firstParent": "61852f4ee193f3b6e5f9b9afbb4718ab1f3b4316",
+        "reviewedTopic": "e56050aa1f591a91ae0029541e26809c39314f53",
+        "observedPrBodySha256": "e7a8167aa42b66b02ebfbe8878904e8ac99446f08d25833fb9048b51f88dab92",
+        "observedMergedInto": "main",
+        "topicTree": "5b58e9837b2c5bf3f31cf295e9b00fb1743800ab",
+        "acceptedPathCount": 62,
+        "acceptedAndFinalPathInventorySha256": "4a379d0e545f05bae6749e72054d5b16fe470209e8f1285e5de5087fa04b9ef0",
+        "laterChangedPaths": [
+          "crates/solace-wasm/Cargo.toml",
+          "crates/solace-wasm/src/lib.rs",
+          "scripts/build-wasm-bootstrap.py",
+          "scripts/verify-wasm-bootstrap-artifacts.py"
+        ],
+        "unchangedPathCount": 58,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/136#issuecomment-8212948155",
+          "observedBodySha256": "37682fc68170e48a8875091f17b0e2d9c7ae8af9a6fdfd36f0fc7863e5f10e4c"
+        }
+      ],
+      "historicalObservation": "Actual same sealed 21 rows native debug/optimized and real browser, including seven real replay, four refusals, two empty, exchange; shared QA007 14 and companion 7. Ordinary ABI5 nine overlaps only.",
+      "acceptedReceiptPins": [
+        {
+          "path": "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json",
+          "revision": "94617214076777e227b282d3a77c9b1db8cd4314",
+          "bytes": 60347,
+          "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Prior exact scope retained; shared WASM owner wrapper/producer changed. Fresh final-source targeted native/actual sealed and ordinary browser, independent comparator, exchange and lifetime receipts required. No prior artifact reattribution.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    },
+    {
+      "issue": 138,
+      "ticket": "WASM-011",
+      "title": "[WASM-011] Attribute WASM and JavaScript boundary costs with matched native traces",
+      "issueUrl": "https://github.com/Astraive/Solace/issues/138",
+      "liveState": "closed",
+      "stateReason": "completed",
+      "closedUtc": "2026-12-30T08:07:55Z",
+      "acceptedPr": {
+        "number": 918,
+        "url": "https://github.com/Astraive/Solace/pull/918",
+        "mergeRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+        "mergeTree": "df492faa6c892b0e747a278cded27b891d86f110",
+        "firstParent": "1878c20d0cce30423867b644c8ad3e6c5d96efc1",
+        "reviewedTopic": "1da59d723a82629b4640af856353bbff35bc4863",
+        "observedPrBodySha256": "70f5ab381e9cb865eeced14c015efcc8277ffdcbed05518789ad695e8e22806d",
+        "observedMergedInto": "main",
+        "topicTree": "e214e6a44ed614521722f68f6c280453b8fe10e2",
+        "acceptedPathCount": 88,
+        "acceptedAndFinalPathInventorySha256": "931d1c67a2a440fe9c53af59ce9ba4cb5fca664c0e2b8236986710e3daba4751",
+        "laterChangedPaths": [],
+        "unchangedPathCount": 88,
+        "topicMergePathsExact": true,
+        "topicMergeDifferences": []
+      },
+      "reviewComments": [
+        {
+          "url": "https://github.com/Astraive/Solace/issues/138#issuecomment-8214552807",
+          "observedBodySha256": "559e471c77b40914303dea65752bbc7d30f460cc5afd53ba4a81ef6caded5d73"
+        }
+      ],
+      "historicalObservation": "Actual 720/720 formal, 360 pairs, 12 cells×30 and 36 equivalence; descriptive matched native vs measurement browser boundary, ordinary control, clocks and resolution limits; no retiming.",
+      "acceptedReceiptPins": [
+        {
+          "path": "benchmarks/wasm/results/matched-boundary-v1/manifest-v1.json",
+          "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+          "bytes": 26029,
+          "sha256": "22220619e21aecc70d448a857e9a37c41e6bd456eeeebd7d0617d6b4b3c1e55c",
+          "atFinalMatches": true
+        },
+        {
+          "path": "benchmarks/wasm/results/matched-boundary-v1/verification-v1.json",
+          "revision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+          "bytes": 4306,
+          "sha256": "41ea86a2a067ddb5fef9eaca9dd7bc84cfbf821d0bd70a58d84b2fe0ee32fcc8",
+          "atFinalMatches": true
+        }
+      ],
+      "currentEvidenceRule": "Separate accepted historical measured source, 720 formal and 36 equivalence; later disjoint evidence and QA metadata not retimed. Descriptive only; cannot substitute mandatory semantic rechecks.",
+      "historicalEvidenceDisposition": "Accepted at recorded reviewed scope, not a current runtime claim"
+    }
+  ],
+  "releaseCorrection": {
+    "number": 904,
+    "url": "https://github.com/Astraive/Solace/pull/904",
+    "mergeRevision": "371123a52c72093c33846629b0c574a124536400",
+    "mergeTree": "013475c5e0aa401a68f1fed3b7ef431c675bd416",
+    "firstParent": "7686f421a21ea3c7366b43afaebb09a753540549",
+    "reviewedTopic": "3fcf478bbf9cba85b472d42e1178241fe90ab0f8",
+    "observedPrBodySha256": "c013804a19b4b835da53aaf1c7916f6cce00883b80329a95414a94591ea1ba1c",
+    "observedMergedInto": "main",
+    "topicTree": "013475c5e0aa401a68f1fed3b7ef431c675bd416",
+    "acceptedPathCount": 6,
+    "acceptedAndFinalPathInventorySha256": "839bb4468aebacfc3dcfa78824f295c328322ad5ed05e90475658a61daa36156",
+    "laterChangedPaths": [],
+    "unchangedPathCount": 6,
+    "topicMergePathsExact": true,
+    "topicMergeDifferences": [],
+    "acceptedReceiptPins": [
+      {
+        "path": "docs/release/evidence/rel-002-hosted-checkout/bun-lane-receipt.json",
+        "revision": "371123a52c72093c33846629b0c574a124536400",
+        "bytes": 4798,
+        "sha256": "90d54b030f54d5d0394feb9e1cca370fa823d319c68364d9a131c37c50fe6d85",
+        "atFinalMatches": true
+      },
+      {
+        "path": "docs/release/evidence/rel-002-hosted-checkout/README.md",
+        "revision": "371123a52c72093c33846629b0c574a124536400",
+        "bytes": 6265,
+        "sha256": "e2e16d18770261a50647476ee213a7878570fbffaa193e375628b2adc2e9129a",
+        "atFinalMatches": true
+      }
+    ]
+  },
+  "laterChangeOwners": [
+    {
+      "path": ".github/workflows/verify.yml",
+      "lastAcceptedRevision": "371123a52c72093c33846629b0c574a124536400",
+      "ticket": "REL-002 correction",
+      "issue": 128,
+      "pr": "https://github.com/Astraive/Solace/pull/904"
+    },
+    {
+      "path": "Cargo.lock",
+      "lastAcceptedRevision": "23532f8fb37b504d08ec2dd2d3458e5927380e62",
+      "ticket": "CODEC-007",
+      "issue": 115,
+      "pr": "https://github.com/Astraive/Solace/pull/908"
+    },
+    {
+      "path": "Cargo.toml",
+      "lastAcceptedRevision": "02210a9ae69fd1549a721f9ba4bfd52791ee8487",
+      "ticket": "WASM-003",
+      "issue": 126,
+      "pr": "https://github.com/Astraive/Solace/pull/898"
+    },
+    {
+      "path": "bun.lock",
+      "lastAcceptedRevision": "f8792bb378a3e3824af7e170b83e797b7b39f9b4",
+      "ticket": "QA-005",
+      "issue": 122,
+      "pr": "https://github.com/Astraive/Solace/pull/866"
+    },
+    {
+      "path": "crates/solace-codec/Cargo.toml",
+      "lastAcceptedRevision": "36ab0967a8d5f325b65eec27df09256696818f96",
+      "ticket": "CODEC-010",
+      "issue": 118,
+      "pr": "https://github.com/Astraive/Solace/pull/913"
+    },
+    {
+      "path": "crates/solace-codec/src/decode.rs",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "crates/solace-codec/src/decode_error.rs",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "crates/solace-codec/src/encode.rs",
+      "lastAcceptedRevision": "22307be0c86d609c409eda8bb6a199d951c5132c",
+      "ticket": "CODEC-006",
+      "issue": 114,
+      "pr": "https://github.com/Astraive/Solace/pull/899"
+    },
+    {
+      "path": "crates/solace-codec/src/lib.rs",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "crates/solace-codec/src/migration/fixture.rs",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "crates/solace-codec/src/strict_json.rs",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "crates/solace-core/Cargo.toml",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-core/src/block_insertion.rs",
+      "lastAcceptedRevision": "1ba87e5848b30dcbec4d6be632a98ad7361f1ea7",
+      "ticket": "CORE-022",
+      "issue": 102,
+      "pr": "https://github.com/Astraive/Solace/pull/886"
+    },
+    {
+      "path": "crates/solace-core/src/block_schema.rs",
+      "lastAcceptedRevision": "6be143deeded1f3094bbfd418bdbe420d5fbd07c",
+      "ticket": "WASM-005",
+      "issue": 131,
+      "pr": "https://github.com/Astraive/Solace/pull/905"
+    },
+    {
+      "path": "crates/solace-core/src/block_store.rs",
+      "lastAcceptedRevision": "20ae7f5153c16a61d26e87885ebc604c52450418",
+      "ticket": "CORE-020",
+      "issue": 100,
+      "pr": "https://github.com/Astraive/Solace/pull/883"
+    },
+    {
+      "path": "crates/solace-core/src/change_sets.rs",
+      "lastAcceptedRevision": "3b51caa78ffdb6e865538a86bc08e3b09723d233",
+      "ticket": "CORE-023",
+      "issue": 103,
+      "pr": "https://github.com/Astraive/Solace/pull/887"
+    },
+    {
+      "path": "crates/solace-core/src/change_sets/fixture_trace.rs",
+      "lastAcceptedRevision": "93fbf5e1d8c8845b16fe82e3b0896a2046f795d1",
+      "ticket": "CORE-028",
+      "issue": 109,
+      "pr": "https://github.com/Astraive/Solace/pull/894"
+    },
+    {
+      "path": "crates/solace-core/src/lib.rs",
+      "lastAcceptedRevision": "6be143deeded1f3094bbfd418bdbe420d5fbd07c",
+      "ticket": "WASM-005",
+      "issue": 131,
+      "pr": "https://github.com/Astraive/Solace/pull/905"
+    },
+    {
+      "path": "crates/solace-core/src/mark_edits.rs",
+      "lastAcceptedRevision": "20ae7f5153c16a61d26e87885ebc604c52450418",
+      "ticket": "CORE-020",
+      "issue": 100,
+      "pr": "https://github.com/Astraive/Solace/pull/883"
+    },
+    {
+      "path": "crates/solace-core/src/model.rs",
+      "lastAcceptedRevision": "1ba87e5848b30dcbec4d6be632a98ad7361f1ea7",
+      "ticket": "CORE-022",
+      "issue": 102,
+      "pr": "https://github.com/Astraive/Solace/pull/886"
+    },
+    {
+      "path": "crates/solace-core/src/projection_budget.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-core/src/property_edits.rs",
+      "lastAcceptedRevision": "20ae7f5153c16a61d26e87885ebc604c52450418",
+      "ticket": "CORE-020",
+      "issue": 100,
+      "pr": "https://github.com/Astraive/Solace/pull/883"
+    },
+    {
+      "path": "crates/solace-core/src/selection_mapping.rs",
+      "lastAcceptedRevision": "3b51caa78ffdb6e865538a86bc08e3b09723d233",
+      "ticket": "CORE-023",
+      "issue": 103,
+      "pr": "https://github.com/Astraive/Solace/pull/887"
+    },
+    {
+      "path": "crates/solace-core/src/text_edits.rs",
+      "lastAcceptedRevision": "20ae7f5153c16a61d26e87885ebc604c52450418",
+      "ticket": "CORE-020",
+      "issue": 100,
+      "pr": "https://github.com/Astraive/Solace/pull/883"
+    },
+    {
+      "path": "crates/solace-core/src/text_offsets.rs",
+      "lastAcceptedRevision": "0d1e6f4bf410e98d1b9ef3f84e7caff1ee617c7d",
+      "ticket": "CORE-021",
+      "issue": 101,
+      "pr": "https://github.com/Astraive/Solace/pull/884"
+    },
+    {
+      "path": "crates/solace-core/src/transaction_handoff.rs",
+      "lastAcceptedRevision": "3b51caa78ffdb6e865538a86bc08e3b09723d233",
+      "ticket": "CORE-023",
+      "issue": 103,
+      "pr": "https://github.com/Astraive/Solace/pull/887"
+    },
+    {
+      "path": "crates/solace-core/src/transactions.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-core/src/tree_validation.rs",
+      "lastAcceptedRevision": "36eea89ce93cb62e9984f4645062fd0b9bc320e1",
+      "ticket": "CORE-014",
+      "issue": 94,
+      "pr": "https://github.com/Astraive/Solace/pull/876"
+    },
+    {
+      "path": "crates/solace-core/src/undo.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-core/tests/projection_budget.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-core/tests/transaction_handoff_retention.rs",
+      "lastAcceptedRevision": "1ba87e5848b30dcbec4d6be632a98ad7361f1ea7",
+      "ticket": "CORE-022",
+      "issue": 102,
+      "pr": "https://github.com/Astraive/Solace/pull/886"
+    },
+    {
+      "path": "crates/solace-wasm/Cargo.toml",
+      "lastAcceptedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "ticket": "WASM-011",
+      "issue": 138,
+      "pr": "https://github.com/Astraive/Solace/pull/918"
+    },
+    {
+      "path": "crates/solace-wasm/browser/bootstrap.mjs",
+      "lastAcceptedRevision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+      "ticket": "WASM-007",
+      "issue": 133,
+      "pr": "https://github.com/Astraive/Solace/pull/914"
+    },
+    {
+      "path": "crates/solace-wasm/src/bootstrap_exports.rs",
+      "lastAcceptedRevision": "1d279c56380458b6967464879e5b8dbc05d2d206",
+      "ticket": "WASM-008",
+      "issue": 134,
+      "pr": "https://github.com/Astraive/Solace/pull/907"
+    },
+    {
+      "path": "crates/solace-wasm/src/bridge_errors.rs",
+      "lastAcceptedRevision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+      "ticket": "WASM-007",
+      "issue": 133,
+      "pr": "https://github.com/Astraive/Solace/pull/914"
+    },
+    {
+      "path": "crates/solace-wasm/src/bridge_patches.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-wasm/src/build_and_load.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-wasm/src/handles.rs",
+      "lastAcceptedRevision": "94617214076777e227b282d3a77c9b1db8cd4314",
+      "ticket": "WASM-010",
+      "issue": 136,
+      "pr": "https://github.com/Astraive/Solace/pull/916"
+    },
+    {
+      "path": "crates/solace-wasm/src/handles_exports.rs",
+      "lastAcceptedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "ticket": "WASM-011",
+      "issue": 138,
+      "pr": "https://github.com/Astraive/Solace/pull/918"
+    },
+    {
+      "path": "crates/solace-wasm/src/lib.rs",
+      "lastAcceptedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "ticket": "WASM-011",
+      "issue": 138,
+      "pr": "https://github.com/Astraive/Solace/pull/918"
+    },
+    {
+      "path": "docs/README.md",
+      "lastAcceptedRevision": "431b4a4b00a84bdb3417782a1fdc98ec1055c627",
+      "ticket": "Branding documentation integration (non-gate, no engine source)",
+      "issue": null,
+      "pr": "https://github.com/Astraive/Solace/pull/910"
+    },
+    {
+      "path": "docs/architecture/contracts/codec-compatibility.md",
+      "lastAcceptedRevision": "42dbb289c7ad48f7304fdb3a0ff31556d19c7928",
+      "ticket": "CODEC-008",
+      "issue": 116,
+      "pr": "https://github.com/Astraive/Solace/pull/909"
+    },
+    {
+      "path": "docs/architecture/document-engine.md",
+      "lastAcceptedRevision": "7a27df1afa1c6406d6d7565c91169ca5809f50cd",
+      "ticket": "CODEC-009",
+      "issue": 117,
+      "pr": "https://github.com/Astraive/Solace/pull/912"
+    },
+    {
+      "path": "docs/guides/contributor-preflight.md",
+      "lastAcceptedRevision": "7686f421a21ea3c7366b43afaebb09a753540549",
+      "ticket": "DOC-002",
+      "issue": 129,
+      "pr": "https://github.com/Astraive/Solace/pull/903"
+    },
+    {
+      "path": "docs/release/build-matrix.md",
+      "lastAcceptedRevision": "371123a52c72093c33846629b0c574a124536400",
+      "ticket": "REL-002 correction",
+      "issue": 128,
+      "pr": "https://github.com/Astraive/Solace/pull/904"
+    },
+    {
+      "path": "scripts/build-wasm-bootstrap.py",
+      "lastAcceptedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "ticket": "WASM-011",
+      "issue": 138,
+      "pr": "https://github.com/Astraive/Solace/pull/918"
+    },
+    {
+      "path": "scripts/run-locked-verification.py",
+      "lastAcceptedRevision": "371123a52c72093c33846629b0c574a124536400",
+      "ticket": "REL-002 correction",
+      "issue": 128,
+      "pr": "https://github.com/Astraive/Solace/pull/904"
+    },
+    {
+      "path": "scripts/test-locked-verification.py",
+      "lastAcceptedRevision": "371123a52c72093c33846629b0c574a124536400",
+      "ticket": "REL-002 correction",
+      "issue": 128,
+      "pr": "https://github.com/Astraive/Solace/pull/904"
+    },
+    {
+      "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+      "lastAcceptedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "ticket": "WASM-011",
+      "issue": 138,
+      "pr": "https://github.com/Astraive/Solace/pull/918"
+    },
+    {
+      "path": "tests/browser/wasm/run-bootstrap-browser.py",
+      "lastAcceptedRevision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+      "ticket": "WASM-007",
+      "issue": 133,
+      "pr": "https://github.com/Astraive/Solace/pull/914"
+    },
+    {
+      "path": "tests/browser/wasm/test-handles-verifier.py",
+      "lastAcceptedRevision": "987d07be228816c95ce0ea731398d4afc4e8682b",
+      "ticket": "WASM-007",
+      "issue": 133,
+      "pr": "https://github.com/Astraive/Solace/pull/914"
+    }
+  ]
+}

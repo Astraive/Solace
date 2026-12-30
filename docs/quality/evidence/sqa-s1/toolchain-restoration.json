@@ -1,0 +1,103 @@
+{
+  "schema": "solace.verification-toolchain.v1",
+  "scope": "browser",
+  "status": "Pass",
+  "archives": [
+    {
+      "component": "rustc",
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustc-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e4b015cbd2cc8abd44ab79e97f813e9f6053069ef1cb3093829d2f25e1a6baed",
+      "bytes": 84501412
+    },
+    {
+      "component": "cargo",
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/cargo-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "3e345d27736d3fd84da125f6d9023c493bceaa3a8a6d5007cb3988a28fbca20e",
+      "bytes": 10823024
+    },
+    {
+      "component": "rust-std",
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "6114df92459b012144a6cdefd7779549344a115cb145d55541a51cba7719b3b4",
+      "bytes": 31844388
+    },
+    {
+      "component": "rustfmt-preview",
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rustfmt-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e7e9e6336f64abfb6931ebf86fe53f0f5a335d9f839b7e0f8e0a50ad2ea98e05",
+      "bytes": 2522384
+    },
+    {
+      "component": "clippy-preview",
+      "target": "x86_64-unknown-linux-gnu",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/clippy-1.101.0-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "f5c4516c2e69d95a10ee2103d723470654b9b8ab17c499827736df52299ea40f",
+      "bytes": 5292428
+    },
+    {
+      "component": "rust-std",
+      "target": "wasm32-unknown-unknown",
+      "url": "https://static.rust-lang.org/dist/2026-12-24/rust-std-1.101.0-wasm32-unknown-unknown.tar.xz",
+      "sha256": "1ab16d107993f17138ce172dcb414fa9d382b05e937e6467847008dff3bf801a",
+      "bytes": 23380576
+    },
+    {
+      "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64.zip",
+      "sha256": "a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e",
+      "bytes": 79855488
+    },
+    {
+      "url": "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.131/wasm-bindgen-0.2.131-x86_64-unknown-linux-musl.tar.gz",
+      "sha256": "98086fb6ceb07d67906c476c7d1ea86fa1a0c6b8ccf5d1023acdaf7088fec862",
+      "bytes": 17060830
+    }
+  ],
+  "binaries": {
+    "rustc": {
+      "path": "rust/bin/rustc",
+      "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+    },
+    "cargo": {
+      "path": "rust/bin/cargo",
+      "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+    },
+    "rustdoc": {
+      "path": "rust/bin/rustdoc",
+      "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+    },
+    "rustfmt": {
+      "path": "rust/bin/rustfmt",
+      "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+    },
+    "cargo-fmt": {
+      "path": "rust/bin/cargo-fmt",
+      "sha256": "3520452b153bfc37d750eb8a7780ac5329306d70c425745c515790cd5a2d73d4"
+    },
+    "cargo-clippy": {
+      "path": "rust/bin/cargo-clippy",
+      "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+    },
+    "clippy-driver": {
+      "path": "rust/bin/clippy-driver",
+      "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+    },
+    "bun": {
+      "path": "bun/bin/bun",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "wasm-bindgen": {
+      "path": "wasm-bindgen/bin/wasm-bindgen",
+      "sha256": "0b63180ed8a197a600c71eac02812f2e3157c0e14b28c11b952c047a04eb8549"
+    }
+  },
+  "rustcExact": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+  "cargoExact": "cargo 1.101.0 (6b5fa4792 2026-12-16)\nrelease: 1.101.0\ncommit-hash: 6b5fa4792519f6f5da5af5cc67d7f00ae8170532\ncommit-date: 2026-12-16\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]",
+  "hostCcBinarySha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+  "hostCcVersion": "cc (Debian 14.2.0-19) 14.2.0",
+  "targetStdTreeSha256": "0edfd5017b06d8257cde913ee7f4a9040d4df2c66d22587e620819dfd593ac13",
+  "targetStdFileCount": 54
+}

@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "gate": "SQA-S1",
+  "issue": 160,
+  "candidateRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+  "candidateTree": "df492faa6c892b0e747a278cded27b891d86f110",
+  "observedDateUtc": "2026-12-30",
+  "predecessorLedger": {
+    "bytes": 155411,
+    "sha256": "16936ca9e6429545db58f93aefb60badce3906a072b932c249a5f03c2de98775"
+  },
+  "checker": {
+    "bytes": 23011,
+    "sha256": "1cd69fe0d93009955472ee5fb630cd35b22301150052eeca6e359ea6313b8d72"
+  },
+  "fixture": {
+    "id": "wasm010-core026-portable-history",
+    "revision": 1,
+    "provenance": "Accepted original synthetic fixed semantic engine verification fixture; no real user document. Independent QA005 exact target records, no authorization to expose arbitrary public replay.",
+    "inputManifestSha256": "25b2ffe53b782703a73549a04670383469568ed09c28461a6a27439860d1f47b"
+  },
+  "actualCoverage": {
+    "sealedTargets": 3,
+    "nativeTestsEach": 1,
+    "actualStepsEach": 21,
+    "ordinaryChanged": 5,
+    "specializedReplay": 7,
+    "rejected": 4,
+    "noChange": 3,
+    "emptyHistory": 2,
+    "qa007Representable": 14,
+    "actualFreshKnownExchange": true,
+    "ordinaryUninstrumentedCommonSteps": 9,
+    "ordinaryExchangeCases": 6,
+    "ordinaryLifetimeCases": 1,
+    "rawSealed": {
+      "bytes": 209055,
+      "sha256": "b791c96a7ab58930db296ac109fabece685dbeaeff93816809738c1064c85d21"
+    },
+    "rawOrdinary": {
+      "bytes": 57087,
+      "sha256": "074c447f77d873ac5a212b2b1ef5c9c82b7c7018ead29925b234682b0e953da9"
+    }
+  },
+  "criterionTargets": [
+    {
+      "criterion": "S1.1",
+      "target": "native-debug",
+      "status": "Pass",
+      "expected": "Valid insert/delete/move/edit match canonical state at every checkpoint.",
+      "observed": "5 real Changed at r1,2,3,10,12; typed canonical/ordered state, marks, exact actual selection and effects matched and independently reviewed.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-debug-receipt.json",
+        "native-debug-test.stdout.gz",
+        "qa-paired-debug.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.1",
+      "target": "native-release",
+      "status": "Pass",
+      "expected": "Valid insert/delete/move/edit match canonical state at every checkpoint.",
+      "observed": "5 real Changed at r1,2,3,10,12; typed canonical/ordered state, marks, exact actual selection and effects matched and independently reviewed.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-release-receipt.json",
+        "native-release-test.stdout.gz",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.1",
+      "target": "browser-sealed",
+      "status": "Pass",
+      "expected": "Valid insert/delete/move/edit match canonical state at every checkpoint.",
+      "observed": "5 real Changed at r1,2,3,10,12; typed canonical/ordered state, marks, exact actual selection and effects matched and independently reviewed.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "sealed-approved.json",
+        "sealed-producer.json",
+        "qa-paired-debug.json",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.2",
+      "target": "native-debug",
+      "status": "Pass",
+      "expected": "Invalid edit expected typed refusal and no partial document, revision or history.",
+      "observed": "Four typed rejected: late duplicate op1, cycle op0, stale envelope (no operation index), retained-redo duplicate op0; complete before==after. 3 NoChange/2 EmptyHistory separate.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-debug-receipt.json",
+        "native-debug-test.stdout.gz",
+        "qa-paired-debug.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.2",
+      "target": "native-release",
+      "status": "Pass",
+      "expected": "Invalid edit expected typed refusal and no partial document, revision or history.",
+      "observed": "Four typed rejected: late duplicate op1, cycle op0, stale envelope (no operation index), retained-redo duplicate op0; complete before==after. 3 NoChange/2 EmptyHistory separate.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-release-receipt.json",
+        "native-release-test.stdout.gz",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.2",
+      "target": "browser-sealed",
+      "status": "Pass",
+      "expected": "Invalid edit expected typed refusal and no partial document, revision or history.",
+      "observed": "Four typed rejected: late duplicate op1, cycle op0, stale envelope (no operation index), retained-redo duplicate op0; complete before==after. 3 NoChange/2 EmptyHistory separate.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "sealed-approved.json",
+        "sealed-producer.json",
+        "qa-paired-debug.json",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.3",
+      "target": "native-debug",
+      "status": "Pass",
+      "expected": "Genuine undo/redo matching state/history/selection.",
+      "observed": "Seven actual retained group transfers at r4–9/11, actual selection and retirement/restored group/queues, actual SCR1 specialized compact unavailable and explicit capture/adoption. Sealed verification-only, no public ordinary undo/redo.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-debug-receipt.json",
+        "native-debug-test.stdout.gz",
+        "qa-paired-debug.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.3",
+      "target": "native-release",
+      "status": "Pass",
+      "expected": "Genuine undo/redo matching state/history/selection.",
+      "observed": "Seven actual retained group transfers at r4–9/11, actual selection and retirement/restored group/queues, actual SCR1 specialized compact unavailable and explicit capture/adoption. Sealed verification-only, no public ordinary undo/redo.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-release-receipt.json",
+        "native-release-test.stdout.gz",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.3",
+      "target": "browser-sealed",
+      "status": "Pass",
+      "expected": "Genuine undo/redo matching state/history/selection.",
+      "observed": "Seven actual retained group transfers at r4–9/11, actual selection and retirement/restored group/queues, actual SCR1 specialized compact unavailable and explicit capture/adoption. Sealed verification-only, no public ordinary undo/redo.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "sealed-approved.json",
+        "sealed-producer.json",
+        "qa-paired-debug.json",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.4",
+      "target": "native-debug",
+      "status": "Pass",
+      "expected": "Supported portable export/import/reimport; incompatible input explicitly refused/reported.",
+      "observed": "Actual final r12 export, complete preview and separate fresh r0 known import with empty history and same canonical reexport; v2 source unsupported-format-version no pending/adoption and original full state exact.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-debug-receipt.json",
+        "native-debug-test.stdout.gz",
+        "qa-paired-debug.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.4",
+      "target": "native-release",
+      "status": "Pass",
+      "expected": "Supported portable export/import/reimport; incompatible input explicitly refused/reported.",
+      "observed": "Actual final r12 export, complete preview and separate fresh r0 known import with empty history and same canonical reexport; v2 source unsupported-format-version no pending/adoption and original full state exact.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "native-release-receipt.json",
+        "native-release-test.stdout.gz",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    },
+    {
+      "criterion": "S1.4",
+      "target": "browser-sealed",
+      "status": "Pass",
+      "expected": "Supported portable export/import/reimport; incompatible input explicitly refused/reported.",
+      "observed": "Actual final r12 export, complete preview and separate fresh r0 known import with empty history and same canonical reexport; v2 source unsupported-format-version no pending/adoption and original full state exact.",
+      "reviewerRoles": [
+        "semantic-comparison",
+        "criteria-and-predecessors",
+        "artifact-provenance"
+      ],
+      "reviewEvidence": [
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "qa-selected-review.json",
+        "sealed-approved.json",
+        "sealed-producer.json",
+        "qa-paired-debug.json",
+        "qa-paired-release.json"
+      ],
+      "sourceRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "fixture": "wasm010-core026-portable-history@1"
+    }
+  ],
+  "independentReviews": [
+    {
+      "role": "semantic-comparison",
+      "reviewer": "qa_matrix",
+      "scope": "Independent shared QA005 admission, QA007 14 representable + typed replay companion seven, both current native vs sealed browser 21/21, selected positive+late-refusal with exact typed state and three actual-copy mark/selection/class contrasts, 14 companion calibrations; ordinary comparable nine only. S1.1–S1.4 each of three declared targets Pass. Negative current gate stale/missing Hold. No owner or general product parity.",
+      "reviewEvidence": [
+        "qa-paired-debug.json",
+        "qa-paired-release.json",
+        "qa-selected-review.json",
+        "qa-companion-calibration.jsonl",
+        "qa-registry.jsonl",
+        "qa-gate-final-stale-browser.json",
+        "qa-gate-final-missing-browser.json"
+      ],
+      "status": "Pass",
+      "reviewedDateUtc": "2026-12-30",
+      "reviewedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "reviewedTree": "df492faa6c892b0e747a278cded27b891d86f110"
+    },
+    {
+      "role": "criteria-and-predecessors",
+      "reviewer": "integration_review",
+      "scope": "Independent all55 historical scoped prerequisites, normal ancestry/tree and 741 source path occurrences / 163 changed, all55 live retrieved PR body digests, 30 historical and 11 policy/fixture pins, six correction paths and combined FND003 guide delta. Independently reviewed all 42 observed checkpoints and 21 actual raw states on each target, five valid Changed, four exact refusals, seven true replay and fresh import/incompatible source with retained original. Each of 12 mandatory rows Pass; ordinary nine common only. No owner or public history claim.",
+      "reviewEvidence": [
+        "native-parity-summary.json",
+        "browser-run-receipt.json",
+        "sealed-actual-observation.json.gz",
+        "ordinary-actual-observation.json.gz",
+        "qa-paired-debug.json",
+        "qa-paired-release.json"
+      ],
+      "status": "Pass",
+      "reviewedDateUtc": "2026-12-30",
+      "reviewedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "reviewedTree": "df492faa6c892b0e747a278cded27b891d86f110",
+      "reviewedPredecessorLedger": {
+        "bytes": 155411,
+        "sha256": "16936ca9e6429545db58f93aefb60badce3906a072b932c249a5f03c2de98775"
+      }
+    },
+    {
+      "role": "artifact-provenance",
+      "reviewer": "release_contract",
+      "scope": "Independent exact current native compiler artifacts, locks/cache/tools, both approved emitted distinct feature scopes, 16 role bytes/40 archive copies and four build logs, actual real sandbox and runtime identity, both native raw vs real browser raw, same current ordinary pair exchange6/lifetime1. Historical REL evidence and separate actual hosted current PR918 all6, browser lane build-only. All12 criterion/target identity bindings Pass, no owner or release approval.",
+      "reviewEvidence": [
+        "native-parity-summary.json",
+        "native-debug-receipt.json",
+        "native-release-receipt.json",
+        "sealed-producer.json",
+        "ordinary-producer.json",
+        "sealed-approved.json",
+        "ordinary-approved.json",
+        "browser-run-receipt.json",
+        "exchange-browser-run-receipt.json",
+        "lifetime-browser-run-receipt.json"
+      ],
+      "status": "Pass",
+      "reviewedDateUtc": "2026-12-30",
+      "reviewedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+      "reviewedTree": "df492faa6c892b0e747a278cded27b891d86f110"
+    }
+  ],
+  "supplementalOrdinary": {
+    "status": "Pass scoped observed common and separate risk controls only",
+    "scope": "Not a mandatory sealed target; no public arbitrary replay, history observation, generalized parity or runtime support list.",
+    "evidence": [
+      "ordinary-approved.json",
+      "ordinary-producer.json",
+      "ordinary-actual-observation.json.gz",
+      "exchange-browser-run-receipt.json",
+      "lifetime-browser-run-receipt.json"
+    ]
+  },
+  "negativeControls": {
+    "actualMissingWrongArtifactPreflight": {
+      "status": "Not run",
+      "expectedExit": 4,
+      "receipts": [
+        "negative-missing-browser-run-receipt.json",
+        "negative-mismatch-browser-run-receipt.json"
+      ]
+    },
+    "actualMissingComparatorReceipt": {
+      "status": "Not run",
+      "exit": 1,
+      "report": "qa-missing-receipt-comparison.json"
+    },
+    "actualQAStaleOrMissingGatePriorDraft": {
+      "status": "Hold both",
+      "exit": 4,
+      "checkerAndPacketOriginalPin": "qa-gate-control-inputs-before.txt",
+      "unchangedPin": "qa-gate-control-inputs-after.txt",
+      "reports": [
+        "qa-gate-stale-browser.json",
+        "qa-gate-missing-browser.json"
+      ]
+    },
+    "actualQAStaleOrMissingGateAfterPairBinding": {
+      "status": "Hold both",
+      "exit": 4,
+      "checkerAndPacketOriginalPin": "qa-gate-final-control-inputs-before.txt",
+      "unchangedPin": "qa-gate-final-control-inputs-after.txt",
+      "reports": [
+        "qa-gate-final-stale-browser.json",
+        "qa-gate-final-missing-browser.json"
+      ],
+      "note": "Exact then-current checker 6075c723; subsequent final script tightens reviewer role/evidence names and will receive separate final static controls. Not a new product execution."
+    },
+    "selectedActualCopyCalibrations": 3,
+    "companionActualCopyCalibrations": 14,
+    "qa005AlteredAndTargetRefusals": 2,
+    "qa009RuntimeControls": 16,
+    "actualFinalChecker": {
+      "report": "final-checker-controls.json",
+      "reportPin": {
+        "bytes": 5314,
+        "sha256": "d4ed34922b87dc6567fdf8ad712e8f78b18ea1d6af94dcffdb249700df146e27"
+      },
+      "runs": 7,
+      "positive": 1,
+      "hold": 6,
+      "attribution": "Exact checker and owner-reviewed packet before this distinct control metadata addition."
+    }
+  },
+  "historicHosted": {
+    "originalRel002Failure": "https://github.com/Astraive/Solace/pull/902#issuecomment-8173200118",
+    "laterRelCorrection": "https://github.com/Astraive/Solace/pull/904#issuecomment-8173795815",
+    "currentPr918AllSixPass": "https://github.com/Astraive/Solace/pull/918#issuecomment-8214704288",
+    "scope": "Separate historical and current actual hosted verification; current native382/383 in 58 suites, default browser ABI1 emitted build only, runtime Not run."
+  },
+  "scopeLimits": {
+    "ordinaryPublicHistory": "Not exposed / Not measured; not a mandatory sealed proof substitute.",
+    "priorAbi1Through4": "Historical profile evidence at exact prior source only; no current runtime result for those profiles.",
+    "otherTargets": "Not run/outside this gate candidate: native/mobile/desktop ABI, other browser/OS, renderer, OS IME/AT, SDK/package/consumer, persistent storage/workspace/server, collaboration, security/support, general performance, deployment or release.",
+    "opaqueAndMigration": "Guarded optional native evidence and test-only synthetic loss/migration remain distinct; no public browser opaque editing or production historical migration.",
+    "optionalExpansion": "QA-025 #159 outside required S1, not a mandatory predecessor.",
+    "measurement": "#138 historical measured source and descriptive 720/360 paired receipts retained, no retiming and no causal/comparative/SLO inference."
+  },
+  "ownerDecision": {
+    "state": "Accepted for named S1 synthetic scope",
+    "scopeApprovalExplicit": true,
+    "decisionMaker": "Jarvis",
+    "delegatedOwnerRole": "Delegated Solace project orchestrator; not a personal human artifact evaluation",
+    "authorizationBasis": "Neeraj ongoing Solace engineering authorization and explicit broad ongoing Solace approval on 2026-12-30; Jarvis made the exact scoped gate decision after actual independent technical review. This is not a representation that Neeraj personally ran the verifier or evaluated artifacts.",
+    "decisionDateUtc": "2026-12-30",
+    "reviewedRevision": "2070485c1e39ce8d73248817d8c309e0bc7d9ea9",
+    "reviewedTree": "df492faa6c892b0e747a278cded27b891d86f110",
+    "fixtureId": "wasm010-core026-portable-history",
+    "fixtureRevision": 1,
+    "mandatoryCriteria": [
+      "S1.1",
+      "S1.2",
+      "S1.3",
+      "S1.4"
+    ],
+    "mandatoryTargets": [
+      "native-debug",
+      "native-release",
+      "browser-sealed"
+    ],
+    "independentReviewerRoles": [
+      "semantic-comparison",
+      "criteria-and-predecessors",
+      "artifact-provenance"
+    ],
+    "decisionScope": "Original fixed sealed synthetic actual x86_64 Linux native Rust debug+optimized and genuine sandboxed Chromium 156 browser, 21 same fixture rows including seven true core history replays and explicit typed refusal/import-export. Ordinary independently emitted ABI5 nine comparable common observable rows and six exchange/recovery + one lifetime supplemental only.",
+    "ordinarySupplemental": {
+      "commonSteps": 9,
+      "exchangeCases": 6,
+      "lifetimeCases": 1
+    },
+    "ordinaryPublicHistory": "Not exposed / Not measured",
+    "outOfScopeExclusionsApproved": true,
+    "approvedExclusions": {
+      "ordinaryPublicHistory": "Not exposed / Not measured; not a mandatory sealed proof substitute.",
+      "priorAbi1Through4": "Historical profile evidence at exact prior source only; no current runtime result for those profiles.",
+      "otherTargets": "Not run/outside this gate candidate: native/mobile/desktop ABI, other browser/OS, renderer, OS IME/AT, SDK/package/consumer, persistent storage/workspace/server, collaboration, security/support, general performance, deployment or release.",
+      "opaqueAndMigration": "Guarded optional native evidence and test-only synthetic loss/migration remain distinct; no public browser opaque editing or production historical migration.",
+      "optionalExpansion": "QA-025 #159 outside required S1, not a mandatory predecessor.",
+      "measurement": "#138 historical measured source and descriptive 720/360 paired receipts retained, no retiming and no causal/comparative/SLO inference."
+    },
+    "releaseOrDeploymentAuthorized": false,
+    "residualCondition": "Independent final exact metadata readback, normal main gate evidence integration and verified issue closure remain required; if any current required identity or evidence scope changes, Hold and recheck. No S2 implementation before closure; no registry publication or unrelated optional expansion authorized."
+  },
+  "files": {
+    "browser-restoration.json": {
+      "bytes": 1272,
+      "sha256": "4c26354171271a4cd80e8234e1ba6b6048d70c80a2b53dca5c2400344a872d3c"
+    },
+    "browser-run-receipt.json": {
+      "bytes": 10854,
+      "sha256": "7e4e1ee7f814d8875d6844379ecf64cb484e952eaa8c7f0606e977adafc7d31e"
+    },
+    "exchange-browser-run-receipt.json": {
+      "bytes": 21460,
+      "sha256": "59070ad515ad01b6979e40adb7d5038333991587ae514a3918a65b160531712a"
+    },
+    "lifetime-browser-run-receipt.json": {
+      "bytes": 25192,
+      "sha256": "add8c12b30735674a144c3fa81c190c9ca29bb0a232f3890aa7c1cd81b64ac60"
+    },
+    "locked-archives-restoration.json": {
+      "bytes": 3792,
+      "sha256": "244a4ac79788ee663c62e542b1e11908eec49386f7bb4f94adab5fb0ea2a7c8d"
+    },
+    "native-debug-receipt.json": {
+      "bytes": 2172,
+      "sha256": "99150e8161de1f4d62173badd2f4a225ceaf93f4bab3484e3b289ead0764dcf5"
+    },
+    "native-debug-test.stdout.gz": {
+      "bytes": 5897,
+      "sha256": "0e1c153666ae4ad3b4cdae3598edf63915aa28e79df10734e2cd667312ce7344"
+    },
+    "native-parity-summary.json": {
+      "bytes": 7298,
+      "sha256": "5ab1103af8ff98d740ee5c54a047bbc665aa465dfce02b4fe75453acfffa4931"
+    },
+    "native-release-receipt.json": {
+      "bytes": 2191,
+      "sha256": "99c168d81ab4e8644392d1d595a898a118050f8c6a87c4c201db7abbb1697ec5"
+    },
+    "native-release-test.stdout.gz": {
+      "bytes": 5897,
+      "sha256": "e6fb107ec7869b11d5f4afd59f540b0c334de6b084757e0a0c1e24fa7aff4a35"
+    },
+    "negative-mismatch-browser-run-receipt.json": {
+      "bytes": 482,
+      "sha256": "0d2dfc7c5701d9ef95e2e31390cec0b41da3e83c592b285f2cd5d111cc45f452"
+    },
+    "negative-missing-browser-run-receipt.json": {
+      "bytes": 477,
+      "sha256": "f57ba98806d8d6f24b08d19c9ad4df6e324d44a31f4c02e7d5c681cd30786096"
+    },
+    "ordinary-actual-observation.json.gz": {
+      "bytes": 2166,
+      "sha256": "ddaa0dd0164d72419989b48e13aa2f83cf5e7dc904b6670b37797f04d500a618"
+    },
+    "ordinary-approved.json": {
+      "bytes": 5282,
+      "sha256": "29b5fd28fcff3582461c47c6ce2e5082540e16d185c418a1db3d864159e4ac05"
+    },
+    "ordinary-manifest.json": {
+      "bytes": 5110,
+      "sha256": "4b8dd484f3639a518e4c1752981c8de98e0e082a5b14c5f155872b38626b2a3f"
+    },
+    "ordinary-producer.json": {
+      "bytes": 9571,
+      "sha256": "4155bc85e844d38901e2b4d21ebe7bef59d09430a407ea1838dc66e4bbf6f62c"
+    },
+    "qa-bun-version.txt": {
+      "bytes": 22,
+      "sha256": "9037ed7de572167858ab5679246660da1f00aea2e92f8e8428a9b3c0c064da83"
+    },
+    "qa-companion-calibration.jsonl": {
+      "bytes": 2548,
+      "sha256": "7d163764497bfaaf52a3fb16f31e6a69d535dc15ba44f285a258ca51fce2a5ea"
+    },
+    "qa-frozen-install.log": {
+      "bytes": 83,
+      "sha256": "67fd80c3611dbfdcfa30e58581836f2740420148818b38b3e94166807fdb74d7"
+    },
+    "qa-gate-control-inputs-after.txt": {
+      "bytes": 343,
+      "sha256": "569433e11c6cc233ddb6a367d9b3dd582ab8498c869c351791bb28321f7bb142"
+    },
+    "qa-gate-control-inputs-before.txt": {
+      "bytes": 343,
+      "sha256": "569433e11c6cc233ddb6a367d9b3dd582ab8498c869c351791bb28321f7bb142"
+    },
+    "qa-gate-final-control-inputs-after.txt": {
+      "bytes": 343,
+      "sha256": "ee8c68e57156b7ea06c258f0bffd8723868768c58c841002218dcf3be6279095"
+    },
+    "qa-gate-final-control-inputs-before.txt": {
+      "bytes": 343,
+      "sha256": "ee8c68e57156b7ea06c258f0bffd8723868768c58c841002218dcf3be6279095"
+    },
+    "qa-gate-final-missing-browser.exit": {
+      "bytes": 2,
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "qa-gate-final-missing-browser.json": {
+      "bytes": 91,
+      "sha256": "0a2307dc7bb5181c0db62fa3ab58e131582abdaa267b86a7df210f3afe830ec4"
+    },
+    "qa-gate-final-stale-browser.exit": {
+      "bytes": 2,
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "qa-gate-final-stale-browser.json": {
+      "bytes": 90,
+      "sha256": "4b5145fee2e5a5821079a71078f9f8d7baeb272b307a6154b539aec350f083a2"
+    },
+    "qa-gate-missing-browser.exit": {
+      "bytes": 2,
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "qa-gate-missing-browser.json": {
+      "bytes": 91,
+      "sha256": "0a2307dc7bb5181c0db62fa3ab58e131582abdaa267b86a7df210f3afe830ec4"
+    },
+    "qa-gate-stale-browser.exit": {
+      "bytes": 2,
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "qa-gate-stale-browser.json": {
+      "bytes": 90,
+      "sha256": "4b5145fee2e5a5821079a71078f9f8d7baeb272b307a6154b539aec350f083a2"
+    },
+    "qa-missing-receipt-comparison.exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "qa-missing-receipt-comparison.json": {
+      "bytes": 1028,
+      "sha256": "e4e50a237dafd0602891952f3b4bb380010415192bf4d1ae62e40f5cccc1caa3"
+    },
+    "qa-paired-debug.json": {
+      "bytes": 2140,
+      "sha256": "0b979274e6111647fbb8c424ddd35af0a854ab6d1b9263327a0835b8f950d06a"
+    },
+    "qa-paired-release.json": {
+      "bytes": 2140,
+      "sha256": "0b979274e6111647fbb8c424ddd35af0a854ab6d1b9263327a0835b8f950d06a"
+    },
+    "qa-registry.jsonl": {
+      "bytes": 792,
+      "sha256": "daecdba0d5ec271b7ab8f1999797b713204f96eea843a84d32c1471969903504"
+    },
+    "qa-selected-review.json": {
+      "bytes": 18758,
+      "sha256": "8b2be61d9025ee3554682f4692c3ed6604ff4c5751aeccf5e8a2d36f8f104035"
+    },
+    "qa-source-after.txt": {
+      "bytes": 476,
+      "sha256": "a3ad5b9354fb9f6c248ab9f742596768913ec43c88efb01340b2d892b9abcacb"
+    },
+    "qa-source-before.txt": {
+      "bytes": 476,
+      "sha256": "a3ad5b9354fb9f6c248ab9f742596768913ec43c88efb01340b2d892b9abcacb"
+    },
+    "qa009-initial-check-refusal.log": {
+      "bytes": 654,
+      "sha256": "fb68f8a72b0bbd5b400e8b8c1e42205517cf89435aadb8b94db4e90c69a32fbe"
+    },
+    "qa009-runtime-controls.log": {
+      "bytes": 1623,
+      "sha256": "bda3eb9fbd920ae79f52782c6ffd662bb6c74702c0e7c70cae1e974d2f79c7e0"
+    },
+    "sealed-actual-observation.json.gz": {
+      "bytes": 5742,
+      "sha256": "ed86a45a061a0336c43ef58ec97700bb8083f3c5fa9136b0554382f27c3fe40e"
+    },
+    "sealed-approved.json": {
+      "bytes": 4267,
+      "sha256": "154a97526cc4fbde152d236cce2a18cdd760cbe00518f3b68b644b0f3ee4f1d9"
+    },
+    "sealed-manifest.json": {
+      "bytes": 4089,
+      "sha256": "ef52f36c9a28ad30085e5987c5594b3e6b8a7b6505677f8db33086b8f74d73f7"
+    },
+    "sealed-producer.json": {
+      "bytes": 9622,
+      "sha256": "495f60dc4f715336366cc8120b388b8d0d7b97a720c6b0eb9dd762a558b572e4"
+    },
+    "toolchain-restoration.json": {
+      "bytes": 4586,
+      "sha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464"
+    },
+    "workspace-graph-pinned.json": {
+      "bytes": 2485,
+      "sha256": "46242bed1f7263628c1fce0c3053f5312e60d4b136d7592daed06821e7f62379"
+    },
+    "workspace-graph.json": {
+      "bytes": 1266,
+      "sha256": "639843950ff0fe0b112e485056564996298c7b948fbcf1a5d31072fd988ef2e6"
+    },
+    "final-checker-controls.json": {
+      "bytes": 5314,
+      "sha256": "d4ed34922b87dc6567fdf8ad712e8f78b18ea1d6af94dcffdb249700df146e27"
+    }
+  }
+}

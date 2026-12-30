@@ -16,7 +16,7 @@ A failed mandatory criterion or missing mandatory verification holds acceptance 
 ## What qualifies as evidence?
 
 - **S0:** reviewed document format, engine/SDK boundary, target matrix, expected fixture records and explicitly unresolved choices; not a functioning editor. See the [SQA-S0 scoped evidence record](../../../quality/sqa-s0-review-record.md) for its separate decision status.
-- **S1:** reproducible semantic parity for native Rust and browser WASM, with reference and negative transaction/history/format cases. A Rust-only test does not establish browser behavior.
+- **S1:** reproducible semantic parity for native Rust and browser WASM, with reference and negative transaction/history/format cases. A Rust-only test does not establish browser behavior. See the [SQA-S1 scoped evidence record](../../../quality/sqa-s1-review-record.md) for its separate decision status.
 - **S2:** packaged TypeScript consumer evidence, actual web input, selection, accessibility and comparable performance receipts; do not wave through correctness regressions on a fast benchmark.
 - **S3:** release-build real iOS/Android observations on declared devices; keep simulator and desktop viewport evidence separate.
 - **S4:** demonstrate authorization, durable edits, offline/reconnect behavior within agreed scope and backup restoration on disposable data. A successful mock login is not a live workspace access proof.
