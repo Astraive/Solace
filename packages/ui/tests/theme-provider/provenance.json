@@ -59,13 +59,13 @@
     },
     {
       "path": "packages/ui/tests/theme-provider/run-theme-provider.py",
-      "bytes": 23784,
-      "sha256": "bc9fa5d0e9dffd8e0239c3d73a3398f9a97948e59ad3f6ac8fed4927fe4e76b9"
+      "bytes": 23800,
+      "sha256": "d8dec017126e2e62c7b16d2078379a6bd641570ffa949160fc036c87fd6e06b2"
     },
     {
       "path": "packages/ui/tests/theme-provider/dependency-pins-v1.json",
-      "bytes": 2604,
-      "sha256": "42eb641c07eafd9733835f1566c9788ccf8ef59f2f867a9988c8f6fc769aa900"
+      "bytes": 2700,
+      "sha256": "82da877bd8202c60292a2f344f7eef510d5a7edb06369b902318a43bad97b413"
     }
   ],
   "targets": [
@@ -79,5 +79,6 @@
     "general component accessibility",
     "package publication"
   ],
-  "retention": "Retain safe original fixtures and exact source-bound measured evidence; recheck origin, scope, bytes, dependency/tool/artifact or target changes. No raw third-party bundles committed."
+  "retention": "Retain safe original fixtures and exact source-bound measured evidence; recheck origin, scope, bytes, dependency/tool/artifact or target changes. No raw third-party bundles committed.",
+  "dependencyMetadataScope": "Exact registry version dependency/peer/license/integrity and only preinstall/install/postinstall script fields; other author scripts may exist. Bun installation is explicitly --ignore-scripts, including all other script names."
 }

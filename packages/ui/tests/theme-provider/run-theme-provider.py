@@ -73,7 +73,7 @@ def installed_dependencies():
     for row in rows:
         name, version = row["name"], row["version"]
         require(row["integrity"] in lock and name + "@" + version in lock
-                and row["license"] == "MIT" and not row["scripts"], "locked-dependency")
+                and row["license"] == "MIT" and not row["installLifecycleScripts"], "locked-dependency")
         candidates = list((ROOT / "node_modules/.bun").glob(
             name.replace("/", "+") + "@" + version + "*/node_modules/" + name + "/package.json"))
         require(len(candidates) == 1 and candidates[0].is_file()
