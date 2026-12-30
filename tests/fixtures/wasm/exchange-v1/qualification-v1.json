@@ -1,0 +1,1093 @@
+{
+  "actualFinalAbi5": {
+    "producer": {
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "path": "dist/generated/solace_wasm_bg.wasm",
+          "sha256": "debd4dca91f1339c6217146f7cb040e63ab6d580cc7df7990409221e9f1798e9",
+          "sizeBytes": 685608
+        },
+        {
+          "kind": "generated-glue",
+          "path": "dist/generated/solace_wasm.js",
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+          "sizeBytes": 42955
+        },
+        {
+          "kind": "generated-js-types",
+          "path": "dist/generated/solace_wasm.d.ts",
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+          "sizeBytes": 12383
+        },
+        {
+          "kind": "generated-wasm-types",
+          "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+          "sizeBytes": 7316
+        },
+        {
+          "kind": "js-wrapper",
+          "path": "dist/solace-bootstrap.mjs",
+          "sha256": "236cad7cb842d946857f09b326bb5dfb9f335d8ceee4edb1840a75379fd00ed8",
+          "sizeBytes": 75742
+        },
+        {
+          "kind": "js-wrapper-types",
+          "path": "dist/solace-bootstrap.d.mts",
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+          "sizeBytes": 11058
+        },
+        {
+          "kind": "artifact-manifest",
+          "path": "dist/artifact-manifest.json",
+          "sha256": "10449d21f0ed1f08063e72bbdb06a4247507453980f13e76f9fb7dd381926be4",
+          "sizeBytes": 5110
+        },
+        {
+          "kind": "raw-rust-wasm",
+          "path": "producer/raw-solace-wasm.wasm",
+          "sha256": "41c6269960ff0cf64f138262edc16cc021cb43f501f29e578e9191fa9d804db2",
+          "sizeBytes": 736376
+        }
+      ],
+      "browserRuntimeStatus": "Not run",
+      "buildPairId": "6757c7223ff1139eec130e86749a9415519ade96cdcfccc235e16636c16b57c2",
+      "expectedRecordSha256": "0ae51728ab5132a29eea292d1c4e7e02792e254e37341b1ba3ca55df35ae77f7",
+      "lockedArchives": 20,
+      "manifestSha256": "10449d21f0ed1f08063e72bbdb06a4247507453980f13e76f9fb7dd381926be4",
+      "receipt": {
+        "bytes": 8903,
+        "sha256": "4f4af5713b97cae31d933d30e7d50a4fa7c5fe85e2eb63d8fd9e25ec98023ec9"
+      },
+      "status": "Pass"
+    },
+    "runtime": {
+      "allRequestsLocal": true,
+      "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+      "browserVersion": "156.0.8078.159",
+      "cases": [
+        "canonical-exchange",
+        "gap-recovery-and-stale",
+        "unsupported-cancel-and-foreign",
+        "multi-chunk-transfer",
+        "sticky-recovery-capture",
+        "profile-mismatch"
+      ],
+      "observedCaseCount": 6,
+      "pageErrorCount": 0,
+      "playwrightVersion": "1.62.0",
+      "receipt": {
+        "bytes": 21460,
+        "sha256": "62b6b6f3286410cb394b4847fd5a1a3b55e0bcfd39f0d776af9ac7613121e41c"
+      },
+      "sandboxActualArgsVerified": true,
+      "status": "Pass"
+    },
+    "scope": "wasm007-explicit-exchange-v1",
+    "sourceRevision": "a5d12d220397b57d6592828f19085c757a2f58e2",
+    "sourceTree": "30e96a1787e0e482be6e8b9523bbeb677aa83192"
+  },
+  "actualPreCorrectionAbi5": {
+    "producer": {
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "path": "dist/generated/solace_wasm_bg.wasm",
+          "sha256": "a92b296260cb566a2d4ff84a67782afb2202f32f49851164fa6982efe6c644c5",
+          "sizeBytes": 685488
+        },
+        {
+          "kind": "generated-glue",
+          "path": "dist/generated/solace_wasm.js",
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+          "sizeBytes": 42955
+        },
+        {
+          "kind": "generated-js-types",
+          "path": "dist/generated/solace_wasm.d.ts",
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+          "sizeBytes": 12383
+        },
+        {
+          "kind": "generated-wasm-types",
+          "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+          "sizeBytes": 7316
+        },
+        {
+          "kind": "js-wrapper",
+          "path": "dist/solace-bootstrap.mjs",
+          "sha256": "b12e3f4ff9be58062bcad6a3682a1a9f4cd1e43025efc87c3fd5363d5a4aef9a",
+          "sizeBytes": 74247
+        },
+        {
+          "kind": "js-wrapper-types",
+          "path": "dist/solace-bootstrap.d.mts",
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+          "sizeBytes": 11058
+        },
+        {
+          "kind": "artifact-manifest",
+          "path": "dist/artifact-manifest.json",
+          "sha256": "87a445c1962abc6509f63faf913dbd4ebf2b23349a66bf340e5e722388d13090",
+          "sizeBytes": 5110
+        },
+        {
+          "kind": "raw-rust-wasm",
+          "path": "producer/raw-solace-wasm.wasm",
+          "sha256": "ef03df725a18be43cec49bdc8c6229e0abdb6872befc5f36cb4802ef1ef90296",
+          "sizeBytes": 736259
+        }
+      ],
+      "browserRuntimeStatus": "Not run",
+      "buildPairId": "2916130ffdd79972960e1d49e2356d5ed8093969341aa7386680b9a955264c54",
+      "expectedRecordSha256": "10a9562aba1187d1c05e876b4999e463ef2515c052f7265c74c2fbf42d21bf5e",
+      "lockedArchives": 20,
+      "manifestSha256": "87a445c1962abc6509f63faf913dbd4ebf2b23349a66bf340e5e722388d13090",
+      "receipt": {
+        "bytes": 8905,
+        "sha256": "9fc0ba75b4cdabc1b960e0a566237993776086b4c73c0121623e8b013a1f895d"
+      },
+      "status": "Pass"
+    },
+    "runtime": {
+      "allRequestsLocal": true,
+      "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+      "browserVersion": "156.0.8078.159",
+      "cases": [
+        "canonical-exchange",
+        "gap-recovery-and-stale",
+        "unsupported-cancel-and-foreign",
+        "multi-chunk-transfer",
+        "sticky-recovery-capture",
+        "profile-mismatch"
+      ],
+      "observedCaseCount": 6,
+      "pageErrorCount": 0,
+      "playwrightVersion": "1.62.0",
+      "receipt": {
+        "bytes": 20482,
+        "sha256": "69039361166f4d8c93fa3cd0c370298551ac75dd8a4765ec3e559af2b5e93f74"
+      },
+      "sandboxActualArgsVerified": true,
+      "status": "Pass"
+    },
+    "scope": "wasm007-explicit-exchange-v1",
+    "sourceRevision": "c967e9f2b3b5b867740636b065d637c138db007e",
+    "sourceTree": "af754604189a83ee126e00c4a308fe575ad1473c"
+  },
+  "actualPriorProfileRegressions": [
+    {
+      "producer": {
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "674ec6ebf81d200ccebb2b0bc842c5e6f4bf2f2fe87c989841cd55296a1a704c",
+            "sizeBytes": 684627
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "5a5fe54e1bdf8835baaddbba6b14aeb414d305c11d38082c71072979c6ec036f",
+            "sizeBytes": 74248
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "808e698ba830bf2bfb9525d57c01a5be6fa4770b6ae72b84656057ce1269b2f1",
+            "sizeBytes": 2917
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "8864ad2f582a8ed29572b7262983952daa88cdfcb9c9b6eedb9cbff5be81505b",
+            "sizeBytes": 4090
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "b0e0de73c99b433455b89b5f516f3e937c706bb13ed34959bb4273b63a7840c7",
+            "sizeBytes": 735352
+          }
+        ],
+        "browserRuntimeStatus": "Not run",
+        "buildPairId": "10eed3953d69c350be122d2981b27c618e0ae8419fe486ccbdc3317f192c54f4",
+        "expectedRecordSha256": "bd0e2b5113ee47eb77c75ecef7768c5436b2666d0f7728ef09c0206bebd03a79",
+        "lockedArchives": 20,
+        "manifestSha256": "8864ad2f582a8ed29572b7262983952daa88cdfcb9c9b6eedb9cbff5be81505b",
+        "receipt": {
+          "bytes": 8879,
+          "sha256": "1e4326a05b70b132281a5378a0233fd374b0a60b69e235a2f02ff6b9ed244ffa"
+        },
+        "status": "Pass"
+      },
+      "runtime": {
+        "allRequestsLocal": true,
+        "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+        "browserVersion": "156.0.8078.159",
+        "cases": [
+          "positive",
+          "missing-module",
+          "wrong-module",
+          "wrong-glue",
+          "wrong-wrapper",
+          "invalid-manifest",
+          "full-host-required",
+          "mutable-expected-record",
+          "shared-spoof",
+          "intrinsic-getter-read",
+          "open-negative-recovery"
+        ],
+        "observedCaseCount": 11,
+        "pageErrorCount": 0,
+        "playwrightVersion": "1.62.0",
+        "receipt": {
+          "bytes": 15136,
+          "sha256": "0e8fcae8f619ce95c967e9b3032613aedd4e2a137b8667060049a33a921939c5"
+        },
+        "sandboxActualArgsVerified": true,
+        "status": "Pass"
+      },
+      "scope": "wasm003-bootstrap-v1",
+      "sourceRevision": "c967e9f2b3b5b867740636b065d637c138db007e",
+      "sourceTree": "af754604189a83ee126e00c4a308fe575ad1473c"
+    },
+    {
+      "producer": {
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "3d94b90c627f63fc4f0b41d46e71d1542dc677d12556853a7909e0980d386372",
+            "sizeBytes": 685485
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "2e221f6ca567a01364b4eff7736cf40315851f2afeff1ccbacd1642cc3c34e80",
+            "sizeBytes": 74246
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "46347d65a09bd7b55a320264cc4d99b75da0edd1e3c2140009edf6c89c82a74a",
+            "sizeBytes": 3523
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "711dbabcdf251663277a2d602c8c03dd8b7c20cdf06870c39e7e036dcb6e0d7b",
+            "sizeBytes": 4145
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "070d40fcebde7910427b4b58c313924dc2a2a4a3d6d23666789e4be2070a98e2",
+            "sizeBytes": 736241
+          }
+        ],
+        "browserRuntimeStatus": "Not run",
+        "buildPairId": "9f24e0514dc76d837da72c3baba70ce05883249c60d967b2c5c290fd6e5f03bd",
+        "expectedRecordSha256": "ceb21a7005121113a0fd116936707e0fc03cb84daa449964104c27f91e542cfc",
+        "lockedArchives": 20,
+        "manifestSha256": "711dbabcdf251663277a2d602c8c03dd8b7c20cdf06870c39e7e036dcb6e0d7b",
+        "receipt": {
+          "bytes": 8882,
+          "sha256": "ebc05d325a387d670e4acec4d4e7daf07947217d7544d0b53d05eb4f0c4f06ff"
+        },
+        "status": "Pass"
+      },
+      "runtime": {
+        "allRequestsLocal": true,
+        "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+        "browserVersion": "156.0.8078.159",
+        "cases": [
+          "same-identity-disposal-reuse",
+          "foreign-forged",
+          "capacity-failed-open",
+          "teardown-no-revival",
+          "profile-mismatch",
+          "opaque-and-transfer"
+        ],
+        "observedCaseCount": 6,
+        "pageErrorCount": 0,
+        "playwrightVersion": "1.62.0",
+        "receipt": {
+          "bytes": 7250,
+          "sha256": "7f642e27fba57077a91d5066ecb28e6979dd92e80a4be54fd71da415af6c81f2"
+        },
+        "sandboxActualArgsVerified": true,
+        "status": "Pass"
+      },
+      "scope": "wasm004-handles-v1",
+      "sourceRevision": "c967e9f2b3b5b867740636b065d637c138db007e",
+      "sourceTree": "af754604189a83ee126e00c4a308fe575ad1473c"
+    },
+    {
+      "producer": {
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "8f4cdb275cd5d78886fdb675b5ec51184074f0fecd0d8002f9b1d6bbbe10a4f5",
+            "sizeBytes": 685487
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "53fe1f304226d7b04aa07388484e5a6170125d1f3239f8098c1f6ba750ba692c",
+            "sizeBytes": 74247
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "4d6d03e8a2507b4e42c86ab6240bd5829f457939fe22e47225ca4854b2deacc4",
+            "sizeBytes": 5045
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "9ce54f667fc16a137f3e70c8b90db3ffdb43d2612e1498250df8985cfba5539c",
+            "sizeBytes": 4326
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "13ab84a1c5957c71c981bfbe42b57cfb9b1f0bcd97aabd800e69ab83944da56f",
+            "sizeBytes": 736247
+          }
+        ],
+        "browserRuntimeStatus": "Not run",
+        "buildPairId": "03c460897ea38959dc19c40ca6378b304dfc8542a0c5472187af463b9f98baf0",
+        "expectedRecordSha256": "76aa21f2c4a5fecdc4ce7fb3ef7d4202583c18959036a14ce8be331039022415",
+        "lockedArchives": 20,
+        "manifestSha256": "9ce54f667fc16a137f3e70c8b90db3ffdb43d2612e1498250df8985cfba5539c",
+        "receipt": {
+          "bytes": 8892,
+          "sha256": "c2236271c54c272ba2bbc2dbaadf1706682df6eba7e4f517b0338de94bb7a823"
+        },
+        "status": "Pass"
+      },
+      "runtime": {
+        "allRequestsLocal": true,
+        "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+        "browserVersion": "156.0.8078.159",
+        "cases": [
+          "mixed-revision-and-rollback",
+          "lineage-lifecycle",
+          "bounded-and-opaque",
+          "exact-leading-identity",
+          "profile-mismatch"
+        ],
+        "observedCaseCount": 5,
+        "pageErrorCount": 0,
+        "playwrightVersion": "1.62.0",
+        "receipt": {
+          "bytes": 20171,
+          "sha256": "d1972182bf38b29af5fb57b21c7874d60635258f5ad20bdc4f6f32bc7b676b1d"
+        },
+        "sandboxActualArgsVerified": true,
+        "status": "Pass"
+      },
+      "scope": "wasm005-revisioned-dispatch-v1",
+      "sourceRevision": "c967e9f2b3b5b867740636b065d637c138db007e",
+      "sourceTree": "af754604189a83ee126e00c4a308fe575ad1473c"
+    },
+    {
+      "producer": {
+        "artifacts": [
+          {
+            "kind": "wasm-module",
+            "path": "dist/generated/solace_wasm_bg.wasm",
+            "sha256": "9cb48245e30c91ed7c7925fdd6c66c0ac30ba4ce481957bf11f93d7e9581e2fa",
+            "sizeBytes": 685486
+          },
+          {
+            "kind": "generated-glue",
+            "path": "dist/generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "dist/generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "dist/solace-bootstrap.mjs",
+            "sha256": "83262af68b405053bfcf93e08fa557486c80f0c8b024db5af1b19ebf7ec7f41b",
+            "sizeBytes": 74246
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "dist/solace-bootstrap.d.mts",
+            "sha256": "11bce0dd1731eeabf0b33d89f4d82d3fe8eec678fef492fa4d76fcdc149e372c",
+            "sizeBytes": 8368
+          },
+          {
+            "kind": "artifact-manifest",
+            "path": "dist/artifact-manifest.json",
+            "sha256": "ee7aad16146f54c651b721b247ad709dd0a70deb6a6954fcadd386bf71aaf164",
+            "sizeBytes": 4509
+          },
+          {
+            "kind": "raw-rust-wasm",
+            "path": "producer/raw-solace-wasm.wasm",
+            "sha256": "be38416d06d54c3fa82d3699ae3582066738853d83ea1a8ad93070e1a440cb65",
+            "sizeBytes": 736247
+          }
+        ],
+        "browserRuntimeStatus": "Not run",
+        "buildPairId": "f4115fdfaa18ad981f6c6917aef6e7a6d445f0f84808255c64c0f6bc07c8b5da",
+        "expectedRecordSha256": "869ab0ba0df71e1cd24e5e5928a5e1531b4b9fce6434233664e893fe847d9e5e",
+        "lockedArchives": 20,
+        "manifestSha256": "ee7aad16146f54c651b721b247ad709dd0a70deb6a6954fcadd386bf71aaf164",
+        "receipt": {
+          "bytes": 8879,
+          "sha256": "ef468b736c17ea93812915516790a66fc5fca215562bac67065cb8fb16929330"
+        },
+        "status": "Pass"
+      },
+      "runtime": {
+        "allRequestsLocal": true,
+        "browserSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+        "browserVersion": "156.0.8078.159",
+        "cases": [
+          "locality-gap-ownership",
+          "mixed-and-refusal",
+          "selection-and-leading-scalar",
+          "actual-dense-limit-and-recovery",
+          "profile-mismatch"
+        ],
+        "observedCaseCount": 5,
+        "pageErrorCount": 0,
+        "playwrightVersion": "1.62.0",
+        "receipt": {
+          "bytes": 44710,
+          "sha256": "96f13658e37ce70fc7b11d33f5dcecb3e527e730bcf61b9765f96e34624a9f67"
+        },
+        "sandboxActualArgsVerified": true,
+        "status": "Pass"
+      },
+      "scope": "wasm006-compact-patches-v1",
+      "sourceRevision": "c967e9f2b3b5b867740636b065d637c138db007e",
+      "sourceTree": "af754604189a83ee126e00c4a308fe575ad1473c"
+    }
+  ],
+  "actualWitness": {
+    "canonical": {
+      "canceledNoAdmission": true,
+      "fresh": {
+        "bytes": 370,
+        "chunks": [
+          {
+            "bytes": 370,
+            "index": 0,
+            "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-codec-roundtrip-nested",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "2",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990"
+      },
+      "freshExport": {
+        "bytes": 1189,
+        "chunks": [
+          {
+            "bytes": 1189,
+            "index": 0,
+            "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-codec-roundtrip-nested",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "2",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+      },
+      "original": {
+        "bytes": 370,
+        "chunks": [
+          {
+            "bytes": 370,
+            "index": 0,
+            "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-codec-roundtrip-nested",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646"
+      },
+      "originalExport": {
+        "bytes": 1189,
+        "chunks": [
+          {
+            "bytes": 1189,
+            "index": 0,
+            "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-codec-roundtrip-nested",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+      },
+      "preview": {
+        "coverage": "complete",
+        "diagnostic": null,
+        "digestStatus": "not-computed",
+        "findingCount": 0,
+        "hostAdmission": "known-pending",
+        "identity": {
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1,
+          "optionalFeatures": 0,
+          "requiredFeatures": 0,
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "validationProfile": "core-validation-v1"
+        },
+        "outcome": "validated-compatible",
+        "reportLimit": null,
+        "sourceByteLength": 1305
+      }
+    },
+    "dense": {
+      "acceptedRecovery": {
+        "bytes": 118,
+        "revision": "1",
+        "sha256": "8ff0a7acaad449afdc721d1b99849a90b62df8148651fa97f76294f3ea17d04c"
+      },
+      "actualNext": "2",
+      "capture": {
+        "bytes": 16777194,
+        "chunks": [
+          {
+            "bytes": 1048576,
+            "index": 0,
+            "sha256": "d78cfc4fe335db2a6070812e6269c07a474f836e3ea89dad922eb3fffdc2ce47"
+          },
+          {
+            "bytes": 1048576,
+            "index": 1,
+            "sha256": "2deb42fd40c30e4ef73917fecd47fa257b710ea5a9d40dae1a1b7417da96ba97"
+          },
+          {
+            "bytes": 1048576,
+            "index": 2,
+            "sha256": "fbaa13ebe6a3205f19891647b8084c19716362dec3f612758de4aa1845aa2d62"
+          },
+          {
+            "bytes": 1048576,
+            "index": 3,
+            "sha256": "f5dda32733e8f8654fa0e4a215ad70294d7a5aad6fa9c8e8f81bd620b8da785c"
+          },
+          {
+            "bytes": 1048576,
+            "index": 4,
+            "sha256": "3257d3a7188418d69fbf8a1e405305e85d64c0e4b17c7501eace990aecc064ba"
+          },
+          {
+            "bytes": 1048576,
+            "index": 5,
+            "sha256": "1fe13b53c77791de7b11e6889173ae13ca8894c1e9edac2f123008e38f795320"
+          },
+          {
+            "bytes": 1048576,
+            "index": 6,
+            "sha256": "f6d973d1324ddab10654eb249efb947a0a11209685751d3ac3b9870c0cf8453c"
+          },
+          {
+            "bytes": 1048576,
+            "index": 7,
+            "sha256": "1cb3f8304631c8acf5a64a83cbf9534c17f1807355c744885f0675e83593cc42"
+          },
+          {
+            "bytes": 1048576,
+            "index": 8,
+            "sha256": "a91f74373d5874f158e9c5a1fa70775f43c9392f88270c1c3401be6b424ac969"
+          },
+          {
+            "bytes": 1048576,
+            "index": 9,
+            "sha256": "b3b4fed0230d2ca89a5fe41297bfe1110b557a21f3f8f11c249f97e641869a2d"
+          },
+          {
+            "bytes": 1048576,
+            "index": 10,
+            "sha256": "c5dbdd4616f4ac65f601cd018a75f77e5b7deb01097e674a7a88345e10a9ec25"
+          },
+          {
+            "bytes": 1048576,
+            "index": 11,
+            "sha256": "b8aafc9d1b6cc7ae5b3b45d6cdba0d2bdce01eb4608222e9e7fe4a04599b3d65"
+          },
+          {
+            "bytes": 1048576,
+            "index": 12,
+            "sha256": "3f66cad792af6bec7e944f25ac1111e0dd2514f649738c5a9f60d0229e933051"
+          },
+          {
+            "bytes": 1048576,
+            "index": 13,
+            "sha256": "4cf4e98f5e48a58af31376f192d49245f7cab6519f3a4f3984ecf8706a81e86a"
+          },
+          {
+            "bytes": 1048576,
+            "index": 14,
+            "sha256": "2cd10ab0777ba170687f2b961c5af62215b321b9287981f822d49932f9835e12"
+          },
+          {
+            "bytes": 1048554,
+            "index": 15,
+            "sha256": "b513263c6ef802afd3175fa0b416bdee73a1c7b0cd623cdbdfcd572d1f499889"
+          }
+        ],
+        "context": {
+          "baseRevision": "1",
+          "documentId": "doc-patch-cap",
+          "revision": "1",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "b4ade21d55289be08dbccaf10121fa2b7b1723bc4d77f17e536904abe39eea4c"
+      },
+      "explicitAdoption": "1"
+    },
+    "gap": {
+      "actualR2": {
+        "bytes": 58123,
+        "chunks": [
+          {
+            "bytes": 58123,
+            "index": 0,
+            "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+          }
+        ],
+        "context": {
+          "baseRevision": "2",
+          "documentId": "doc-patch-01k",
+          "revision": "2",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a"
+      },
+      "actualThird": "3",
+      "explicitAdoptionR2": "2",
+      "freshR4": {
+        "bytes": 58125,
+        "chunks": [
+          {
+            "bytes": 58125,
+            "index": 0,
+            "sha256": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3"
+          }
+        ],
+        "context": {
+          "baseRevision": "4",
+          "documentId": "doc-patch-01k",
+          "revision": "4",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3"
+      },
+      "staleR3": {
+        "bytes": 58124,
+        "chunks": [
+          {
+            "bytes": 58124,
+            "index": 0,
+            "sha256": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4"
+          }
+        ],
+        "context": {
+          "baseRevision": "3",
+          "documentId": "doc-patch-01k",
+          "revision": "3",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4"
+      }
+    },
+    "multichunk": {
+      "exported": {
+        "bytes": 2620308,
+        "chunks": [
+          {
+            "bytes": 1048576,
+            "index": 0,
+            "sha256": "18bc31f1654d42dc38b66eb13bba099fa604d6ba36d4d06bb77499d50024d241"
+          },
+          {
+            "bytes": 1048576,
+            "index": 1,
+            "sha256": "8adac0cd2754d2f961bfbbce390ceb255cb756e76c8a05a1dc69096b3105a449"
+          },
+          {
+            "bytes": 523156,
+            "index": 2,
+            "sha256": "9ce1ad3af6b51735b0a1a060c7ea1e30e994e3d1de19eb6fe2d7e1d2346c2eb4"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-exchange1",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f"
+      },
+      "partialClose": true,
+      "snapshot": {
+        "bytes": 1160120,
+        "chunks": [
+          {
+            "bytes": 1048576,
+            "index": 0,
+            "sha256": "8ab963a65a05a80784ba839ef1fc011d672a688a78e1d435b465ed5e92b7439b"
+          },
+          {
+            "bytes": 111544,
+            "index": 1,
+            "sha256": "6c724fd875270c24f0b53a140ede9a6a1a7408eda440ba69f7d83c054ec97fd8"
+          }
+        ],
+        "context": {
+          "baseRevision": "0",
+          "documentId": "qa-exchange1",
+          "revision": "0",
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "stamp": "1",
+          "validationProfile": "core-validation-v1"
+        },
+        "sha256": "cd56b8b287f4dd10f709fef629bb6abe29b38ab893900578ac57e5d2a1f03238"
+      },
+      "uploadChunkBytes": [
+        1048576,
+        1048576,
+        523156
+      ]
+    },
+    "portableRefusals": {
+      "badVersion": {
+        "coverage": "partial",
+        "diagnostic": {
+          "class": "schema-mismatch",
+          "code": "portable-rejected",
+          "profile": "portable-format-v1",
+          "reason": "unsupported-format-version"
+        },
+        "digestStatus": "not-computed",
+        "findingCount": 1,
+        "hostAdmission": "not-admitted",
+        "identity": null,
+        "outcome": "rejected-unsupported",
+        "reportLimit": null,
+        "sourceByteLength": 426
+      },
+      "bulk": {
+        "class": "quota-rejected",
+        "code": "exchange-bulk-limit",
+        "limit": {
+          "id": "bridge-bulk-bytes",
+          "maximum": 134217728
+        },
+        "profile": "wasm-bridge-v1",
+        "reason": "limit-exceeded"
+      },
+      "chunkExtent": {
+        "class": "malformed-data",
+        "code": "exchange-chunk-extent",
+        "profile": "wasm-bridge-v1",
+        "reason": "invalid-field-shape"
+      },
+      "chunkLimit": {
+        "class": "quota-rejected",
+        "code": "exchange-chunk-limit",
+        "limit": {
+          "id": "bridge-chunk-bytes",
+          "maximum": 1048576
+        },
+        "profile": "wasm-bridge-v1",
+        "reason": "limit-exceeded"
+      },
+      "malformed": {
+        "class": "malformed-data",
+        "code": "exchange-invalid-extent",
+        "profile": "wasm-bridge-v1",
+        "reason": "invalid-field-shape"
+      },
+      "opaque": {
+        "coverage": "complete",
+        "diagnostic": null,
+        "digestStatus": "not-computed",
+        "findingCount": 3,
+        "hostAdmission": "preservation-required",
+        "identity": {
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1,
+          "optionalFeatures": 3,
+          "requiredFeatures": 0,
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "validationProfile": "core-validation-v1"
+        },
+        "outcome": "inspection-only-preserved",
+        "reportLimit": null,
+        "sourceByteLength": 3165
+      },
+      "wrong": {
+        "class": "schema-mismatch",
+        "code": "portable-encode-rejected",
+        "profile": "portable-format-v1",
+        "reason": "unsupported-format-version"
+      }
+    }
+  },
+  "fixtureDigests": {
+    "dense-empty.json": "f0cb5bbf51b2728572d7a4deaf48c6754011fc72daefcdffdf6aeb72a5152105",
+    "dense-r1.sps1": "b4ade21d55289be08dbccaf10121fa2b7b1723bc4d77f17e536904abe39eea4c",
+    "multi-r0.sps1": "cd56b8b287f4dd10f709fef629bb6abe29b38ab893900578ac57e5d2a1f03238",
+    "multi.json": "bbae7534f7748e26e091b931c7b17980e4b0ee0639479ee46f2648f325ee6a4f",
+    "nested-canonical.json": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+    "nested-fresh-r0.sps1": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990",
+    "nested-input.json": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef",
+    "nested-r0.sps1": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646",
+    "opaque-nested-noncanonical-input.json": "b1abae13297bd6aac3c695b419e28ffd1159ed7cb038cdcb9d55fa366ab260b5",
+    "small-after.json": "cc5363eedf81278f861c971a4618bbd6586af195ec94ca80f117177862a9c211",
+    "small-before.json": "ec77471393fb0f10f3c97a260937318300034f5581a6b7f48448317a099cdf2f",
+    "small-first.bin": "9916e3808e224f1e08d17cdc62282949f5963770528551a3d527cb6548eb5f70",
+    "small-fourth.bin": "aa9645e762a1cc2ba138d5ae95fefba2bdb87603ef87a7466f7aa893e210ce96",
+    "small-r2.sps1": "290670c91ae5b6645ad3ab9ca13a9d37064473de05c783256030ce646265386a",
+    "small-r3.json": "33c882452cb3fadfaf42d57dcae2ddaa4e9c5e136ddb040afcec288facedcac6",
+    "small-r3.sps1": "2d2c33c2cccfc78e547391e18da07c5aa1add45f2b063683ad4e3bcfc5755ff4",
+    "small-r4.json": "10719bc40009c6fc637caad76071e13bdbf3752c00de343d2ec127cc4720fc8f",
+    "small-r4.sps1": "5f6fc6bda688a13db6a8e8c5fcf15a7fa053daec59e9defd0597fbbe2a3763a3",
+    "small-second.bin": "ef0c83a7d7b0876ef0f81f0c11c0eff10a7c807296109a7dcf5f5ad4ff5f9c3d",
+    "small-second.json": "7af804ffe3fcfa3c68c8993000173008a40ee2031599160b7afeb38b27941ca5",
+    "small-third.bin": "12d90da3ebeb2e0828fe149f90164127ecaa2e9c4d243f1492f8b47f058c798e",
+    "unsupported-version-input.json": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+  },
+  "fixtureManifestSha256": "accb6913679baa370715b0fb14c5aab081aff3816f19f4d3656350de7db527f7",
+  "native": [
+    {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "bytes": 47464,
+        "sha256": "af82edca9137e294f950066aaf3cca52aabb5bdf33373f1082c5922185daad08"
+      },
+      "passed": 382,
+      "scope": "c967e9f actual optimized native workspace",
+      "status": "Pass",
+      "suiteSummaries": 56
+    },
+    {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "bytes": 6943,
+        "sha256": "8d26b3024f5681b08432e1483e05137d0c320d3850d933f529c2eda1d457d76c"
+      },
+      "passed": 44,
+      "scope": "c967e9f actual WASM crate native debug",
+      "status": "Pass",
+      "suiteSummaries": 11
+    },
+    {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "bytes": 7000,
+        "sha256": "094ac7ab57ffbbc10ca803d7b77b6b6a8dc85e8ecbdd70e620b6d79833d1bc4b"
+      },
+      "passed": 45,
+      "scope": "a5d12d2 actual corrected WASM crate native debug",
+      "status": "Pass",
+      "suiteSummaries": 11
+    },
+    {
+      "failed": 0,
+      "ignored": 0,
+      "log": {
+        "bytes": 7344,
+        "sha256": "f835afbf02b4761e995a9aa7423f9b1d13705636fa19431ca873972a840120cd"
+      },
+      "passed": 46,
+      "scope": "a5d12d2 actual corrected WASM crate native optimized",
+      "status": "Pass",
+      "suiteSummaries": 11
+    }
+  ],
+  "schema": "solace.wasm007-scoped-qualification.v1",
+  "scope": "Original synthetic known-only explicit SPS1 snapshot/portable exchange, actual separate browser and native verification; no full bridge/parity/device-performance/opaque edit/migration/history claim.",
+  "sourceAttribution": "ABI1–4 and full optimized workspace used actual c967e9f source (pre-ABI5 diagnostic refinement). Final ABI5 and final scoped native WASM used actual a5d12d2. The later metadata-only slice is not a newly measured artifact.",
+  "verification": [
+    {
+      "log": {
+        "bytes": 434,
+        "sha256": "f760d0f171130935255b08eb3c1198a2519ca55f854a857471e36aa3ae0977b8"
+      },
+      "scope": "a5d12d2 strict native WASM all targets",
+      "status": "Pass"
+    },
+    {
+      "log": {
+        "bytes": 812,
+        "sha256": "849b4268b974c395d92be38fd831fc872489ed14f02bfb3e466a1e22834cc584"
+      },
+      "scope": "a5d12d2 strict wasm32 compile-only (not browser runtime)",
+      "status": "Pass"
+    },
+    {
+      "log": {
+        "bytes": 101426,
+        "sha256": "eee81c550463c8df53d70d4eb4e94f165cde6c1702e73421d20e77771c9a16e6"
+      },
+      "scope": "a5d12d2 locked metadata",
+      "status": "Pass"
+    },
+    {
+      "log": {
+        "bytes": 2485,
+        "sha256": "52f1108e71c0b9519c8df81f504550fcfdc47e690866e967c002675f5167f7f8"
+      },
+      "scope": "a5d12d2 workspace manifest graph",
+      "status": "Pass"
+    },
+    {
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "scope": "a5d12d2 repository structural check",
+      "status": "Pass"
+    },
+    {
+      "log": {
+        "bytes": 1718,
+        "sha256": "9c90c2d90675440bdf9a675a194b912684a21b968ca3c7bed7074c55039615af"
+      },
+      "scope": "a5d12d2 Bun static profile/diagnostic calibration only",
+      "status": "Pass"
+    }
+  ]
+}
