@@ -15,13 +15,13 @@ class SelectionAuditCalibration(unittest.TestCase):
         originals = {"paragraph": b"<svg>original P</svg>\n", "quote": b"<svg>original Q</svg>\n",
                      "heading": b"<svg>original H</svg>\n"}
         meta = {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {}, "glyphs/quote.svg": {}},
-                "outputs": {"dist/index.js": {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {},
+                "outputs": {"./index.js": {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {},
                                                           "glyphs/quote.svg": {}}, "imports": []}}}
         actual = [[key, originals[key].decode()] for key in selected]
         self.assertEqual(MODULE.audit_selection(meta, actual, selected, originals),
                          {"selectedSources": ["paragraph", "quote"], "extraSources": []})
         meta["inputs"]["glyphs/heading.svg"] = {}
-        meta["outputs"]["dist/index.js"]["inputs"]["glyphs/heading.svg"] = {}
+        meta["outputs"]["./index.js"]["inputs"]["glyphs/heading.svg"] = {}
         actual.append(["heading", originals["heading"].decode()])
         with self.assertRaisesRegex(ValueError, "unused-source-in-output"):
             MODULE.audit_selection(meta, actual, selected, originals)
@@ -30,11 +30,11 @@ class SelectionAuditCalibration(unittest.TestCase):
         selected = ["paragraph", "quote"]
         originals = {"paragraph": b"P", "quote": b"Q"}
         meta = {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {}, "glyphs/quote.svg": {}},
-                "outputs": {"dist/index.js": {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {},
+                "outputs": {"./index.js": {"inputs": {"consumer.ts": {}, "glyphs/paragraph.svg": {},
                                                           "glyphs/quote.svg": {}}, "imports": []}}}
         with self.assertRaisesRegex(ValueError, "selected-source-byte-mismatch"):
             MODULE.audit_selection(meta, [["paragraph", "P"], ["quote", "changed"]], selected, originals)
-        meta["outputs"]["dist/index.js"]["imports"] = [{"path": "outside", "external": True}]
+        meta["outputs"]["./index.js"]["imports"] = [{"path": "outside", "external": True}]
         with self.assertRaisesRegex(ValueError, "external-import-in-output"):
             MODULE.audit_selection(meta, [["paragraph", "P"], ["quote", "Q"]], selected, originals)
 

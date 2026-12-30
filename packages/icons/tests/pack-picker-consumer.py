@@ -56,7 +56,9 @@ def audit_selection(meta, actual, selected, originals):
     expected = {"consumer.ts"} | {f"glyphs/{name}.svg" for name in wanted}
     top = normalized_paths(meta["inputs"])
     outputs = meta["outputs"]
-    require(normalized_paths(outputs) == {"dist/index.js"}, "unexpected-bundle-output")
+    # Bun 1.5 reports the outfile basename relative to the output directory.
+    # The physical dist/index.js is verified separately against the tar member.
+    require(normalized_paths(outputs) == {"index.js"}, "unexpected-bundle-output")
     output = next(iter(outputs.values()))
     observed = normalized_paths(output["inputs"])
     require(output["imports"] == [], "external-import-in-output")
@@ -148,11 +150,12 @@ def exercise(out, bun, originals, requested):
     graph_raw = bounded(project/"metafile.json")
     graph = json.loads(graph_raw)
     built = bounded(project/"dist/index.js")
-    _, step = run([str(bun),"pm","pack","--ignore-scripts","--destination",str(pack),
-                   "--filename","consumer.tgz"],project,env,logs,"pack")
+    _, step = run([str(bun),"pm","pack","--ignore-scripts","--destination",str(pack)],
+                  project,env,logs,"pack")
     steps.append(step)
-    require([p.name for p in pack.iterdir()] == ["consumer.tgz"], "pack-directory-inventory")
-    archived, archive = archive_contents(pack/"consumer.tgz",built)
+    tarball = "solace-icon005-local-consumer-proof-0.0.0.tgz"
+    require([p.name for p in pack.iterdir()] == [tarball], "pack-directory-inventory")
+    archived, archive = archive_contents(pack/tarball,built)
     # Execute the exact archived member, not a reconstruction or the source
     # entrypoint. Retain its digest, finite stdout and actual import graph.
     unpacked = out/"packed-index.mjs"
