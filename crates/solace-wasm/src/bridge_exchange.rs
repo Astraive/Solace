@@ -2,12 +2,13 @@
 //! one already committed authority-minted snapshot, not an edit, portable
 //! envelope, host adoption, or ordinary compact patch.
 use crate::dispatch::BULK_BYTES;
-use solace_codec::encode::SEGMENTATION_PROFILE;
+use solace_codec::encode::{EncodeError, SEGMENTATION_PROFILE};
 use solace_core::{
     block_schema::CORE_VALIDATION_PROFILE,
     model::{Block, BlockProperties, BlockType},
     rich_text::Mark,
     snapshot::RevisionedSnapshot,
+    transactions::TransactionContext,
 };
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -16,6 +17,38 @@ pub enum SnapshotEncodeError {
     OutputUnavailable,
 }
 type EncodeResult<T> = Result<T, SnapshotEncodeError>;
+
+pub const CHUNK_BYTES: usize = 1_048_576;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum TransferKind {
+    Snapshot,
+    PortableExport,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ExchangeError {
+    Handle(crate::handles::HandleError),
+    Dispatch(crate::handles::DispatchHandleError),
+    Busy,
+    InvalidTransfer,
+    Sequence,
+    Incomplete,
+    TransferExhausted,
+    MissingTarget,
+    StaleCapture,
+    OutputUnavailable,
+    Snapshot(SnapshotEncodeError),
+    Encode(EncodeError),
+}
+
+/// Factual metadata only. It does not own an engine or grant adoption.
+pub struct TransferInfo {
+    pub kind: TransferKind,
+    pub total: u32,
+    pub stamp: Option<u64>,
+    pub context: Option<TransactionContext>,
+}
 
 /// Same bounded field walk measures first, then emits into one exactly
 /// reserved vector. Projected-session accounting is an independent check;

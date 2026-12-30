@@ -107,6 +107,18 @@ impl BootstrapDocument {
             session: OwnedSession::Projected(session),
         })
     }
+    /// Exact immutable snapshot and cached projected extent from one
+    /// borrow of the same real projected authority.
+    pub(crate) fn projected_capture(
+        &self,
+    ) -> Result<(RevisionedSnapshot, u64), DispatchHandleError> {
+        match &self.session {
+            OwnedSession::Projected(session) => {
+                Ok((session.revisioned_snapshot(), session.projection_bytes()))
+            }
+            OwnedSession::Read(_) => Err(DispatchHandleError::Handle(HandleError::InvalidHandle)),
+        }
+    }
     pub(crate) fn context(&self) -> TransactionContext {
         match &self.session {
             OwnedSession::Read(session) => session.context(),

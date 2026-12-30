@@ -176,6 +176,7 @@ pub(crate) fn encode_dispatch(error: DispatchHandleError) -> String {
     match error {
         DispatchHandleError::Handle(error) => encode_handle(error),
         DispatchHandleError::NotCommitted => not_committed(None),
+        DispatchHandleError::TransferBusy => "dispatch-busy".to_owned(),
         DispatchHandleError::OutcomeUncertain => OUTCOME_UNCERTAIN.to_owned(),
         DispatchHandleError::Dispatch(DispatchError::Wire(d)) => rejected(
             DispatchPhase::Wire,
