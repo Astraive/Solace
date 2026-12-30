@@ -1,0 +1,282 @@
+{
+  "acceptedSourceRevision": "e43d980d8a05007ebe9092ec4a4c1a9841c0880d",
+  "acceptedSourceTree": "1d190aaaf2e913e652cccf28f121e245867916a2",
+  "expectedNegative": {
+    "mismatchedWasm": {
+      "contrast": "Change one byte without changing the extent of the exact declared wasm-module served role in a separate disposable installed copy; keep original approved record/manifest and all unrelated bytes. Run genuine browser loader.",
+      "liveBinding": false,
+      "outcome": {
+        "diagnostic": {
+          "code": "artifact-mismatch"
+        },
+        "kind": "refused"
+      },
+      "retryOrRemoteFallback": false
+    },
+    "missingWasm": {
+      "contrast": "Remove exactly the declared wasm-module served role from a disposable copy of the same installed package; keep exact approved record and other bytes. Run genuine browser loader.",
+      "liveBinding": false,
+      "outcome": {
+        "diagnostic": {
+          "code": "artifact-missing"
+        },
+        "kind": "refused"
+      },
+      "retryOrRemoteFallback": false
+    }
+  },
+  "fixture": {
+    "baseRevision": 0,
+    "command": {
+      "bytes": 177,
+      "file": "edit-rich-1000.bin",
+      "hex": "5344503101000000b100000001000000000000001300646f632d62656e63682d726963682d313030301200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000001070070303030343834000e00000000000000010100041e0000000700703030303438340e000000000000000e000000000000000100000021",
+      "sha256": "c1f9fdae298ca48bf2475ac5af14ab6273537578afdd15d8e9c47376e9c558d6"
+    },
+    "documentId": "doc-bench-rich-1000",
+    "edit": {
+      "blockId": "p000484",
+      "expectedText": "Heading 000484!",
+      "insertText": "!",
+      "resultByteOffset": 15,
+      "selection": {
+        "adjusted": false,
+        "affinity": "after",
+        "graphemeOrdinal": 15,
+        "lastMechanicalByte": 15,
+        "utf16CodeUnit": 15,
+        "utf8Byte": 15
+      },
+      "sourceByteOffset": 14
+    },
+    "editedPortable": {
+      "bytes": 207299,
+      "chunks": [
+        {
+          "bytes": 207299,
+          "offset": 0,
+          "sha256": "01c1e10ad6a18df4afdfd8f62f234c62e8f3615a5b1df3d00f7285c9f71629ec"
+        }
+      ],
+      "sha256": "01c1e10ad6a18df4afdfd8f62f234c62e8f3615a5b1df3d00f7285c9f71629ec"
+    },
+    "editedSnapshot": {
+      "bytes": 124146,
+      "chunks": [
+        {
+          "bytes": 124146,
+          "offset": 0,
+          "sha256": "2b8047ea448ebee699355ef9056220966cbbf04bff2e93129656214547c1fa4c"
+        }
+      ],
+      "sha256": "2b8047ea448ebee699355ef9056220966cbbf04bff2e93129656214547c1fa4c"
+    },
+    "fixtureId": "s0-benchmark-rich-1000",
+    "fixtureRevision": 1,
+    "initialPortable": {
+      "bytes": 207298,
+      "chunks": [
+        {
+          "bytes": 207298,
+          "offset": 0,
+          "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373"
+        }
+      ],
+      "file": "portable-rich-1000.json",
+      "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373"
+    },
+    "initialSnapshot": {
+      "bytes": 124145,
+      "chunks": [
+        {
+          "bytes": 124145,
+          "offset": 0,
+          "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928"
+        }
+      ],
+      "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928"
+    },
+    "markRuns": 294,
+    "plan": {
+      "bytes": 212812,
+      "sha256": "e6417e264d217d9f3c3d0499f103ba6e9a8f37a11f41ca3debb914d78f2dd489"
+    },
+    "preview": {
+      "coverage": "complete",
+      "diagnostic": null,
+      "digestStatus": "not-computed",
+      "findingCount": 0,
+      "hostAdmission": "known-pending",
+      "outcome": "validated-compatible",
+      "reportLimit": null,
+      "sourceByteLength": 207298
+    },
+    "response": {
+      "bytes": 205,
+      "hex": "5343503101000000cd0000000101000000000000001300646f632d62656e63682d726963682d313030301200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000001000000000000000001000000070070303030343834010700703030303438340f0000000f0000000f00000001000f00000001000000041a0000000700703030303438340e0000000e000000010000002100000000",
+      "sha256": "404f861f2268c159c522e5b3f298ac74befe4d4d3c011caef14daf749d5a9618"
+    },
+    "seed": 20261228,
+    "selection": {
+      "bytes": 28,
+      "hex": "010700703030303438340f0000000f0000000f00000001000f000000",
+      "sha256": "0686cfd291dafcd3773f4292daec2f869f7b1f5ece722f7ca04c7e1269bdb7a6"
+    },
+    "size": 1000,
+    "stamp": 1,
+    "stats": {
+      "depth": 17,
+      "groupBlocks": 32,
+      "headingBlocks": 86,
+      "maxBlockTextBytes": 65536,
+      "paragraphBlocks": 882,
+      "textBytes": 89628,
+      "totalBlocks": 1000
+    },
+    "successorRevision": 1
+  },
+  "fixtureId": "wasm012-packaged-rich-1000",
+  "fixtureRevision": 1,
+  "procedurePins": {
+    "benchmarks/wasm/reference-fixtures.py": {
+      "bytes": 11604,
+      "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+    },
+    "crates/solace-wasm/browser/bootstrap.mjs": {
+      "bytes": 75702,
+      "sha256": "06e003d239cf9de4b606bb21d8d2ce0fc97b69b7068745904ccb3df406d9a9fb"
+    },
+    "crates/solace-wasm/browser/exchange-contract.json": {
+      "bytes": 1827,
+      "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+    },
+    "crates/solace-wasm/browser/exchange.d.mts": {
+      "bytes": 11058,
+      "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+    },
+    "scripts/build-wasm-bootstrap.py": {
+      "bytes": 14293,
+      "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+    },
+    "scripts/generate-s0-benchmark-inputs.py": {
+      "bytes": 6112,
+      "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+    },
+    "scripts/verify-wasm-bootstrap-artifacts.py": {
+      "bytes": 11555,
+      "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+    }
+  },
+  "provenance": {
+    "creator": "Solace authorized synthetic fixture contributors; independent #233 admission reviewer qa_matrix.",
+    "disposition": "Eligible for public repository fixture metadata and deterministic disposable generated input/expected-output reproduction in this exact #233 scope; prior source pin and expectations retain their accepted identities.",
+    "newPurposeIssue": "https://github.com/Astraive/Solace/issues/233",
+    "origin": "Original authorized SQA-S0 rich workload plan, independently authored deterministic known-only portable/workload bytes and literal command/response bank from accepted CODEC-010 #118 and WASM-011 #138; no external art, user document, account data or opaque content.",
+    "permission": "Maintainer-delegated Solace #233 task authorization on 2026-12-30 expressly admits these exact original synthetic bytes for the new isolated installed-package local sandbox browser target and its missing/mismatched asset controls. Existing #118/#138 narrow source admission remains historical; no generic reuse or licensing expansion, no registry publication.",
+    "priorEvidence": "https://github.com/Astraive/Solace/issues/138",
+    "priorFixture": "s0-benchmark-rich-1000@1",
+    "recheck": "Hold for any source, generator, fixture, expected behavior, procedure, approval scope or target/artifact identity change. Independently compare exact actual new artifact and receipt; no historic runtime substitution.",
+    "retention": "Retain exact compact manifest, source/generator pins and reviewed procedure/actual new target receipts; materialize generated bytes only in fresh disposable local consumer directory, no derived expectation rewrite.",
+    "reviewedDateUtc": "2026-12-30"
+  },
+  "qualificationLimits": [
+    "Exact new installed immutable artifact identity and actual browser load/edit/full snapshot+canonical export/cleanup required.",
+    "Expected values are not observed results; contrast must not use mocked loader or compile-only result.",
+    "No native/mobile/other browser, bundler, public history, rendering, performance, persistence, release or registry claim."
+  ],
+  "recipe": {
+    "bytes": 11604,
+    "materializationEntry": "derive(1000, generatedPlan, sourceGeneratorNamespace)",
+    "outputNames": {
+      "edit-rich-1000.bin": "command",
+      "portable-edited-rich-1000.json": "editedPortable",
+      "portable-rich-1000.json": "initialPortable",
+      "response-rich-1000.bin": "response",
+      "snapshot-edited-rich-1000.bin": "editedSnapshot",
+      "snapshot-initial-rich-1000.bin": "initialSnapshot"
+    },
+    "path": "benchmarks/wasm/reference-fixtures.py",
+    "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b",
+    "sourceGenerator": "scripts/generate-s0-benchmark-inputs.py",
+    "sourceGeneratorEntry": "make(1000, \"rich\")"
+  },
+  "schemaVersion": 1,
+  "scope": "Original synthetic known-only ABI5 standalone installed-package browser admission; independently pinned semantic and byte expectations, not a runtime observation, timing result, published package, general browser support or product history API.",
+  "sourcePins": {
+    "benchmarks/codec/fixture-pins-v1.json": {
+      "bytes": 4656,
+      "sha256": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337"
+    },
+    "benchmarks/fixtures/s0-workload-reference-v1.json": {
+      "bytes": 3303,
+      "sha256": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408"
+    },
+    "benchmarks/fixtures/workload-seeds.json": {
+      "bytes": 36380,
+      "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+    },
+    "benchmarks/wasm/fixture-pins-v1.json": {
+      "bytes": 17629,
+      "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+    },
+    "benchmarks/wasm/measurement-protocol-v1.md": {
+      "bytes": 17541,
+      "sha256": "535499089082cfa14913f85197fead682b0b479324ffaa95c943c01a3bba5682"
+    },
+    "benchmarks/wasm/results/matched-boundary-v1/manifest-v1.json": {
+      "bytes": 26029,
+      "sha256": "22220619e21aecc70d448a857e9a37c41e6bd456eeeebd7d0617d6b4b3c1e55c"
+    },
+    "benchmarks/wasm/results/matched-boundary-v1/qa-review.json": {
+      "bytes": 46150,
+      "sha256": "136a24690f529479aac0d91ebf5be13d04392c9af14f54ab4b80807cb7b04014"
+    },
+    "crates/solace-wasm/src/bridge_exchange.rs": {
+      "bytes": 11530,
+      "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+    },
+    "crates/solace-wasm/src/bridge_patches.rs": {
+      "bytes": 20285,
+      "sha256": "cfedb74ffbcf0e01b1a5e9fc798d147e0e79ae0bf56f44a349328200ab8e8005"
+    },
+    "crates/solace-wasm/src/dispatch.rs": {
+      "bytes": 23408,
+      "sha256": "70ed59ba6507e041cbd32e9a14f8ef8524a31eace589cf4191c8299085a82bf2"
+    },
+    "docs/architecture/contracts/wasm-exchange.md": {
+      "bytes": 7521,
+      "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+    },
+    "docs/quality/evidence/sqa-s1/qualification-v1.json": {
+      "bytes": 30330,
+      "sha256": "c656dfc17aa046e01aeb27e00cb9f4f2d8c90133cfcde2cfc448dc2152eca8eb"
+    },
+    "docs/quality/fixture-conventions.md": {
+      "bytes": 6333,
+      "sha256": "e9992c1ef5998d3aff70eb9fa7b6e845f0219755d3ad63500cbc049b67a0d5ef"
+    },
+    "docs/quality/fixture-provenance.md": {
+      "bytes": 8795,
+      "sha256": "cbc2186a88d1406a1e5e3f861cebce973cb3e438ae2dd905cc18dbab69931416"
+    },
+    "scripts/generate-s0-benchmark-inputs.py": {
+      "bytes": 6112,
+      "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+    },
+    "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json": {
+      "bytes": 60347,
+      "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+    },
+    "tests/fixtures/wasm/parity-v1/input_recipe.py": {
+      "bytes": 4061,
+      "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+    }
+  },
+  "target": "sandboxed-chromium-wasm012-packaged-consumer",
+  "wire": {
+    "chunkBytes": 1048576,
+    "contract": "wasm007-bounded-snapshot-exchange-v1",
+    "productAbi": 5,
+    "productScope": "wasm007-explicit-exchange-v1"
+  }
+}
