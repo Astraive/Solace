@@ -1,0 +1,362 @@
+{
+  "acceptedBase": {
+    "revision": "5356237bbc12eb20a836162423c492511a32494f",
+    "tree": "cefe9efcfb75d630e1323e3c4288f8f7d2520ba7"
+  },
+  "actualChecks": {
+    "bootstrap": "17 passed, 0 failed, 125 expectations",
+    "bootstrapLogRetention": "Exact original raw digest and observed counts retained; raw omitted to avoid a redundant log. No rewritten raw log.",
+    "bootstrapOriginalLog": {
+      "bytes": 1442,
+      "sha256": "2eadb6d79525b71a430b991fc9307f1d66a9010984d04baf53f3328783ce791e"
+    },
+    "browserClientBuildOriginalLog": {
+      "bytes": 67,
+      "sha256": "b750fb237fd03b69d953481034f5c2e077e25fdd61964ca27f0a8dcb780d753d"
+    },
+    "browserLogRetention": "Original browser terminal and client-build logs contain trailing whitespace; digest/size and actual exit are retained, raw omitted rather than altered to satisfy hooks. Browser receipt binds exact client-build log.",
+    "browserTerminalOriginalLog": {
+      "bytes": 15,
+      "sha256": "20c185bc7cf0956e3447321658425c84d54798f7cb75fac42783d7f3d2be5051"
+    },
+    "frozenInstall": "Pass --frozen-lockfile --offline --ignore-scripts; exact copied cache",
+    "graphEdges": 3,
+    "graphInventoryComplete": true,
+    "graphStatus": "Pass",
+    "graphViolationCount": 0,
+    "hooks": "19 passed",
+    "repositoryExit": 0,
+    "repositoryOriginalLog": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ui": "13 passed, 0 failed, 151 expectations (includes UI003 native token-entry)",
+    "workspaceCheck": "Pass"
+  },
+  "actualStatus": "Pass",
+  "browser": {
+    "activeAtEnd": 0,
+    "browserVersion": "156.0.8078.159",
+    "clientArtifact": {
+      "bytes": 213657,
+      "sha256": "77bba4477d985af965b9a55d7df31e9fadd4663ee107eb45c24cbd7f47f7cd80"
+    },
+    "clientMetafile": {
+      "bytes": 5968,
+      "sha256": "b5c49c4de79f7c842432ddf153a19461f5d388e46d71fb95f9975004d0d1ae31"
+    },
+    "consoleCount": 0,
+    "hydrationRecoverableErrors": 0,
+    "liveScopeObservations": 47,
+    "localRequestPaths": [
+      "/",
+      "/theme.css",
+      "/authored-swatch.svg",
+      "/client.js"
+    ],
+    "mediaAdds": 2,
+    "mediaRemoves": 2,
+    "pageErrorCount": 0,
+    "phases": 11,
+    "playwright": "1.62.0",
+    "receipt": {
+      "bytes": 44772,
+      "sha256": "0df671b3c03c397117b2efd5bc9d62caa2892c93c540d723e9b7c77b56b240dd"
+    },
+    "screenshots": {
+      "before-hydration.png": {
+        "bytes": 14824,
+        "sha256": "1ca0b5294f1110f6d4c0d9af7dd429f15e494851444a1cb8cbee9c068d79b44f"
+      },
+      "hydrated-system-dark.png": {
+        "bytes": 14868,
+        "sha256": "3e7eac86e2f11d3b46ead5910171caf44226764fbdd1fad3f440fb1785b77d64"
+      },
+      "system-light.png": {
+        "bytes": 14824,
+        "sha256": "1ca0b5294f1110f6d4c0d9af7dd429f15e494851444a1cb8cbee9c068d79b44f"
+      }
+    },
+    "sourceInputsArtifactsUnchanged": true,
+    "ssrHtml": {
+      "bytes": 2557,
+      "sha256": "bcacdc7a5dd846c70377de2fb619c52fc4906f1280eca56d2e11a7235b110a02"
+    },
+    "tokenVariableObservations": 611
+  },
+  "dependencyReview": {
+    "installed": [
+      {
+        "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==",
+        "name": "react",
+        "packageManifest": {
+          "bytes": 1242,
+          "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+        },
+        "version": "19.3.1"
+      },
+      {
+        "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==",
+        "name": "react-dom",
+        "packageManifest": {
+          "bytes": 3054,
+          "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+        },
+        "version": "19.3.1"
+      },
+      {
+        "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==",
+        "name": "@types/react",
+        "packageManifest": {
+          "bytes": 6108,
+          "sha256": "9aeee42f96066513780793a7a736e13fc8db731d6f04fed2f73b0d30bb6a8de9"
+        },
+        "version": "19.3.4"
+      },
+      {
+        "integrity": "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==",
+        "name": "@types/react-dom",
+        "packageManifest": {
+          "bytes": 3383,
+          "sha256": "4a2052bb362c34f1d39cfe0818b6fe01a9f988b609e8b7e4832aff7dbf2f7180"
+        },
+        "version": "19.3.0"
+      },
+      {
+        "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+        "name": "scheduler",
+        "packageManifest": {
+          "bytes": 558,
+          "sha256": "06290718f22bcd93f29eaa1ac8d2ec9a7592ba4fec12bf1230e7cdd9a871b324"
+        },
+        "version": "0.28.0"
+      },
+      {
+        "integrity": "sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==",
+        "name": "csstype",
+        "packageManifest": {
+          "bytes": 1975,
+          "sha256": "37cc471a78ee0c3605071d308b7f124632afd134bf053d01f6151a51f2b63eb6"
+        },
+        "version": "3.2.4"
+      }
+    ],
+    "metadata": {
+      "bytes": 2700,
+      "sha256": "82da877bd8202c60292a2f344f7eef510d5a7edb06369b902318a43bad97b413"
+    },
+    "review": "Independent Integration verified all six exact official metadata pins against fresh registry read, actual installed manifest pins; separately actual SHA512 official TAR of react-dom and csstype confirmed their differing author script inventory. MIT metadata, only preinstall/install/postinstall projected; other author scripts may exist, install explicitly --ignore-scripts."
+  },
+  "earlierAttempts": [
+    {
+      "correctedLog": {
+        "bytes": 1346,
+        "sha256": "0d6f62f8e48f7eb59843f64a52af4b9ac24951c6c426de4c6f5d7b92fd6e6d08"
+      },
+      "firstLog": {
+        "bytes": 297,
+        "sha256": "c1bfb85620bd9a7d1f32db2b11081c1231a5618e248a1a6a2b234c22b94076f6"
+      },
+      "sourceRevision": "5356237bbc12eb20a836162423c492511a32494f",
+      "status": "Pass after correcting invocation PATH; earlier actual launch exit127 from bun script unable to locate bun."
+    },
+    {
+      "greenLog": {
+        "bytes": 1820,
+        "sha256": "95050085d5217c12a3ca6f7cd3f8b4af46421cda26647292a1a66468fadd058a"
+      },
+      "greenSource": "First candidate provider/SSR test sources subsequently committed in af606f1 (dependency metadata added after observed green).",
+      "redPrivateLog": {
+        "bytes": 361,
+        "sha256": "f78fbcd5d500e10196d1715487a06806622f40f79212a3a5a677e7de84b4d123"
+      },
+      "redRetention": "Executor-local paths, raw digest only.",
+      "redSource": "Accepted 5356237 with uncommitted manifest/test delta; missing provider implementation/export target.",
+      "status": "Genuine missing-theme-module RED exit1, then 11 actual tests Pass"
+    },
+    {
+      "clientBuildLog": {
+        "bytes": 68,
+        "sha256": "ee3b903e8c54662447bfb826b6c9ce90b501cf87cd1f1fd40f80b16d12e7c61c"
+      },
+      "correctedDirectLog": {
+        "bytes": 358,
+        "sha256": "3a357e504068f10148a79443b3d93930ce617e3ba3c345ac3caaa9b6f9881389"
+      },
+      "originalDirectLog": {
+        "bytes": 361,
+        "sha256": "b4490b252f998755ac7827b3c9de84a1050b4b8d776e27de8759eda6d3833ad9"
+      },
+      "receipt": {
+        "bytes": 5288,
+        "sha256": "f454c5b05846988b15c1142b53ff1ba5217ce66b6ce526e36bc5b4ac07c99607"
+      },
+      "separateNativeEntryInvocation": "Prior --check direct command selected DOM-free data config and reported TS2307; corrected explicit tsconfig.test strict + actual 2/2, both logs preserved by exact hashes",
+      "sourceRevision": "67637ef55557d7ac252842b363fb95287a6d41bf",
+      "status": "Not run browser, exit4 actual server succeeded, client build refused pinned Bun CLI form"
+    },
+    {
+      "actualSeparateCanvasCalibration": {
+        "bytes": 739,
+        "sha256": "7ed334fbdae11c0ffeb20ba1a4681d220eb957fd3202cbaee32c0d319a9f96a6"
+      },
+      "precision": "Actual separate image-only two-read warning reproduction and one-read identical RGBA, not earlier warning text. No console filtering.",
+      "receipt": {
+        "bytes": 44942,
+        "sha256": "4df968baaa1614b5d67089056d6036a88a63b2e44a8d0e9165bb75e9ab56b138"
+      },
+      "sourceRevision": "1c6deff4035a17357266072ad5ad0b14b3a5ceff",
+      "status": "Fail exit2 browser executed all11 but console count47 warnings, no page errors; not Pass"
+    }
+  ],
+  "fixtureAdmission": {
+    "provenance": {
+      "bytes": 3626,
+      "sha256": "a7c77cea8960acb8f5571fe2b3ed62c9cf2a98b1ab275029ff3ad9130c7273ef"
+    },
+    "review": "Owner authorization and independent Foundation source and actual browser/visual admission limited to original synthetic controlled React roots, authored colors and exact two-band SVG, independent UI-001 token oracle. No user material or copied art; no widened platform/license."
+  },
+  "independentReview": {
+    "Foundation": "Actual exact same-source receipt/procedure/fixture/SSR/client and all 47 scope observations/611 role values, actual image and hydration/2+2/zero live, all three real optical PNGs, exact UI13/bootstrap17. PASS scoped; no desktop/accessibility claim.",
+    "Integration": "Exact six official dependency/version/license/peer/dependency/tar/integrity metadata, all six installed manifest pins, 21 additive lock lines/trustedDependencies unchanged, current source and actual 11 phase receipt. PASS scoped.",
+    "reviewDate": "2026-12-30"
+  },
+  "issue": 213,
+  "measuredSource": {
+    "revision": "e3ffb4810497fa2bb064c549a362bcba85469555",
+    "tree": "401b69a56cc1a8c4aeee8077dac64ea2e6590b8d"
+  },
+  "negativeControls": [
+    {
+      "actualExitCode": 4,
+      "actualStatus": "Not run",
+      "id": "browser-missing",
+      "receipt": {
+        "bytes": 3059,
+        "sha256": "02275d575140afb09c8ea3d094cb5f299b7a6ae7bf3c7361385fb32dcecd9573"
+      }
+    },
+    {
+      "actualExitCode": 4,
+      "actualStatus": "Not run",
+      "id": "optimized-python",
+      "receipt": {
+        "bytes": 385,
+        "sha256": "06941d87d8b0f28e6f37b3810621e02a840041c35b617b5c64210f8cdba671eb"
+      }
+    }
+  ],
+  "notQualified": [
+    "desktop WebView",
+    "native device",
+    "production editor",
+    "general SSR framework support",
+    "product accessibility/assistive technology",
+    "performance",
+    "registry or product publication",
+    "Vercel SDK"
+  ],
+  "publicReadme": {
+    "bytes": 8564,
+    "sha256": "795e67880b64353a5e29fffba086b5fb74a3aeeeb9b6fe0bd0477bdcbdee7a31"
+  },
+  "retainedFiles": {
+    "README.md": {
+      "bytes": 5958,
+      "sha256": "efa0b5c73b6e64fc372ab5786ee13d74674b21f1335c781a68c50991e17c3fa4"
+    },
+    "before-hydration.png": {
+      "bytes": 14824,
+      "sha256": "1ca0b5294f1110f6d4c0d9af7dd429f15e494851444a1cb8cbee9c068d79b44f"
+    },
+    "browser-receipt.json": {
+      "bytes": 44772,
+      "sha256": "0df671b3c03c397117b2efd5bc9d62caa2892c93c540d723e9b7c77b56b240dd"
+    },
+    "canvas-warning-reproduction.json": {
+      "bytes": 739,
+      "sha256": "7ed334fbdae11c0ffeb20ba1a4681d220eb957fd3202cbaee32c0d319a9f96a6"
+    },
+    "client-metafile.json": {
+      "bytes": 5968,
+      "sha256": "b5c49c4de79f7c842432ddf153a19461f5d388e46d71fb95f9975004d0d1ae31"
+    },
+    "dependency-install.log": {
+      "bytes": 139,
+      "sha256": "edacafee208b79ff97d6e35786f817745464d276797e08071b3598cd51e2caca"
+    },
+    "frozen-install.log": {
+      "bytes": 84,
+      "sha256": "6592d6a2ccabe1afd8b824fc338cf3ad86856e3ed54eaf3e97eaa5e65aeaa3f1"
+    },
+    "graph.json": {
+      "bytes": 2686,
+      "sha256": "2d33f5cdc46524c21311e2c038061984e5e6fc3fed7d857aa6571c7f8837c508"
+    },
+    "hooks.log": {
+      "bytes": 2666,
+      "sha256": "a82c563c132255f0463f754f8df729d83defebc28961b9baa11486eccb6ad863"
+    },
+    "hydrated-system-dark.png": {
+      "bytes": 14868,
+      "sha256": "3e7eac86e2f11d3b46ead5910171caf44226764fbdd1fad3f440fb1785b77d64"
+    },
+    "missing-browser-not-run.json": {
+      "bytes": 3059,
+      "sha256": "02275d575140afb09c8ea3d094cb5f299b7a6ae7bf3c7361385fb32dcecd9573"
+    },
+    "missing-browser.log": {
+      "bytes": 43,
+      "sha256": "d73c26a107c7ad71165217bbaca597cad884bac14cf72618fe8c6c4c685c820e"
+    },
+    "optimized-python-not-run.json": {
+      "bytes": 385,
+      "sha256": "06941d87d8b0f28e6f37b3810621e02a840041c35b617b5c64210f8cdba671eb"
+    },
+    "optimized-python.log": {
+      "bytes": 58,
+      "sha256": "8d85ceba8865a9fdb7b61849e98b4322bf4b8a450ba5ab764443c37c74364199"
+    },
+    "prior-browser-warning-fail.json": {
+      "bytes": 44942,
+      "sha256": "4df968baaa1614b5d67089056d6036a88a63b2e44a8d0e9165bb75e9ab56b138"
+    },
+    "prior-client-build-not-run.json": {
+      "bytes": 5288,
+      "sha256": "f454c5b05846988b15c1142b53ff1ba5217ce66b6ce526e36bc5b4ac07c99607"
+    },
+    "prior-client-build.log": {
+      "bytes": 68,
+      "sha256": "ee3b903e8c54662447bfb826b6c9ce90b501cf87cd1f1fd40f80b16d12e7c61c"
+    },
+    "ssr.html": {
+      "bytes": 2557,
+      "sha256": "bcacdc7a5dd846c70377de2fb619c52fc4906f1280eca56d2e11a7235b110a02"
+    },
+    "system-light.png": {
+      "bytes": 14824,
+      "sha256": "1ca0b5294f1110f6d4c0d9af7dd429f15e494851444a1cb8cbee9c068d79b44f"
+    },
+    "ui-tests.log": {
+      "bytes": 2069,
+      "sha256": "b49ee48ac238ebca4e433b60fafa6b7e8dfa9d0faa312049b694b71ffef6e7e0"
+    },
+    "workspace-check.log": {
+      "bytes": 257,
+      "sha256": "9f73f47ba7f77036ba8bed38844f3066881527140e0cf0f7bf3937d29d719436"
+    }
+  },
+  "rootLock": {
+    "additiveLines": 21,
+    "new": {
+      "bytes": 2728,
+      "sha256": "5829aa1bd3599f12338aa7f7a71fbb013d55442993e9793a59caf2a9cbe50317"
+    },
+    "newRegistryRows": 6,
+    "oldSha256": "5de0679e3f600e4bfbf8a6e253957f9ab8840918c438fd85f99a3e2b10b36656",
+    "removedLines": 0,
+    "scope": "UI workspace only: exact React peer+dev and ReactDOM/@types development; no Vercel or other root manifest/lock registration",
+    "trustedDependencies": []
+  },
+  "scope": "UI-004 private local React web theme provider, original synthetic SSR and actual ordinary Chromium only"
+}

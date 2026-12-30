@@ -1,0 +1,175 @@
+{
+  "inputs": {
+    "tests/theme-provider/client.tsx": {
+      "bytes": 1643,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "tests/theme-provider/fixture.tsx",
+          "kind": "import-statement",
+          "original": "./fixture"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js": {
+      "bytes": 10181,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js": {
+      "bytes": 18040,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js": {
+      "bytes": 7326,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js": {
+      "bytes": 1359,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js": {
+      "bytes": 625168,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js",
+          "kind": "import-statement",
+          "original": "scheduler"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js": {
+      "bytes": 1373,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom-client.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "bytes": 976,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "src/ThemeProvider.tsx": {
+      "bytes": 1766,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    },
+    "tests/theme-provider/fixture.tsx": {
+      "bytes": 1299,
+      "imports": [
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "src/ThemeProvider.tsx",
+          "kind": "import-statement",
+          "original": "solace-ui/theme"
+        },
+        {
+          "path": "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./client.js": {
+      "bytes": 213657,
+      "inputs": {
+        "../../node_modules/.bun/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 4336
+        },
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 1009
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 496
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/index.js": {
+          "bytesInOutput": 207
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205150
+        },
+        "../../node_modules/.bun/react-dom@19.3.1+0441d6f8f57aca1e/node_modules/react-dom/client.js": {
+          "bytesInOutput": 207
+        },
+        "../../node_modules/.bun/react@19.3.1/node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 282
+        },
+        "src/ThemeProvider.tsx": {
+          "bytesInOutput": 545
+        },
+        "tests/theme-provider/fixture.tsx": {
+          "bytesInOutput": 625
+        },
+        "tests/theme-provider/client.tsx": {
+          "bytesInOutput": 679
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "tests/theme-provider/client.tsx"
+    }
+  }
+}

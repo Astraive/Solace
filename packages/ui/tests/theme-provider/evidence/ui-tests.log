@@ -1,0 +1,33 @@
+$ bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts
+$ bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json
+✓ No type errors in 96 files [43.41ms]
+✓ No type errors in 101 files [253.68ms]
+✓ No type errors in 259 files [124.99ms]
+✓ No type errors in 266 files [274.97ms]
+bun test v1.5.0 (9749a871a)
+
+tests/theme-scope.test.tsx:
+(pass) explicit opposite SSR scopes apply only their own theme [17.61ms]
+(pass) system uses deterministic SSR fallback or the supplied hydration snapshot [0.77ms]
+(pass) nested theme boundary does not recolor authored content [0.63ms]
+
+tests/native-token-entry.test.ts:
+(pass) the existing token entry shares one platform-neutral data registry [18.25ms]
+(pass) a native consumer payload missing one role cannot silently resolve another state [0.16ms]
+
+tests/consumer-import.test.ts:
+(pass) standalone subpath imports only platform-neutral tokens [8.08ms]
+(pass) a standalone token bundle has one JS entry and no stylesheet or component dependency [6.66ms]
+
+tests/tokens.test.ts:
+(pass) UI-001 semantic grayscale registry > exact two variants, thirteen ordered roles, immutable serializable data [0.45ms]
+(pass) UI-001 semantic grayscale registry > normalizes exact opaque uppercase hex without altering source or role order [0.48ms]
+(pass) UI-001 semantic grayscale registry > refuses one chromatic UI role exactly, without treating authored content as UI [0.07ms]
+(pass) UI-001 semantic grayscale registry > rejects missing, extra and malformed semantic roles explicitly [0.16ms]
+(pass) UI-001 semantic grayscale registry > CSS declares exactly the same variables under only two theme attributes [1.22ms]
+(pass) UI-001 semantic grayscale registry > all 37 accepted contrast input pairs meet their unrounded thresholds per variant [1.27ms]
+
+ 13 pass
+ 0 fail
+ 151 expect() calls
+Ran 13 tests across 4 files. [121.00ms]
