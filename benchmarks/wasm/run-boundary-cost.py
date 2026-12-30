@@ -229,16 +229,24 @@ def prepare_native(a):
     cargo=a.toolchain_dir.resolve()/"cargo";rustc=a.toolchain_dir.resolve()/"rustc"
     source_cache=a.cargo_cache_dir.resolve();archives=lock_archives(source_cache)
     cache=out/"cargo-home";cache.mkdir()
-    # Copy only the independently verified registry cache, not ambient
-    # credentials/config. Cargo writes only in this isolated build.
-    shutil.copytree(source_cache/"registry",cache/"registry")
+    # Match accepted producer: copy archive cache and index only.
+    # Fresh Cargo extracts from verified archives, never stale unpacked
+    # source, ambient credentials or config.
+    for name in ("cache","index"):
+        src=source_cache/"registry"/name
+        require(src.is_dir() and not src.is_symlink() and not any(x.is_symlink() for x in src.rglob("*")),"native-cache-source")
+        shutil.copytree(src,cache/"registry"/name)
     require(lock_archives(cache)==archives,"native-cache-copy")
-    env=os.environ.copy();env.update({"PATH":str(cargo.parent)+os.pathsep+env.get("PATH",""),
+    env=os.environ.copy();env.update({"PATH":str(cargo.parent)+os.pathsep+"/usr/bin:/bin",
          "CARGO_HOME":str(cache),"CARGO_TARGET_DIR":str(out/"target"),"CARGO_NET_OFFLINE":"true"})
     require(not any(k in env for k in ("RUSTFLAGS","CARGO_ENCODED_RUSTFLAGS","RUSTC","RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CC","LD","CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER")),"ambient-compiler-overrides")
     cc=Path(shutil.which("cc",path=env["PATH"])).resolve();ld=Path(shutil.which("ld",path=env["PATH"])).resolve()
     tool_paths={"cargo":cargo,"rustc":rustc,"cc":cc,"ld":ld}
     tools={k:{"pin":record(v),"version":subprocess.check_output([v,"--version"],env=env,text=True).splitlines()[0]} for k,v in tool_paths.items()}
+    accepted_tools=parse((ROOT/"scripts/toolchain-pins-v1.json").read_bytes())
+    require(all(tools[k]["pin"]["sha256"]==accepted_tools["rust"]["binarySha256"][k] for k in ("cargo","rustc"))
+            and tools["cc"]["pin"]["sha256"]==accepted_tools["browserHostCandidate"]["hostCcBinarySha256"],"native-tool-pin")
+    env.update({"RUSTC":str(rustc),"RUSTDOC":str(cargo.parent/"rustdoc")})
     version=subprocess.check_output([rustc,"-vV"],env=env,text=True)
     require("release: 1.101.0" in version and "host: x86_64-unknown-linux-gnu" in version,"native-toolchain")
     command=[cargo,"build","--locked","--offline","--release","-p","solace-wasm","--features","boundary-cost-verification",
