@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Original synthetic Solace theme scope fixture</title>
+</head>
+<body>
+  <main id="primary" data-solace-theme="light">
+    <div id="primary-control" style="color:var(--solace-text);background-color:var(--solace-canvas)">UI control</div>
+    <p id="primary-content" style="color:#224466;background-color:#f2ddbd">Authored teal text</p>
+    <section id="nested" data-solace-theme="dark">
+      <div id="nested-control" style="color:var(--solace-text);background-color:var(--solace-canvas)">Nested UI control</div>
+      <p id="nested-content" style="color:#ad1859;background-color:#e5c871">Authored colored paragraph</p>
+    </section>
+  </main>
+  <aside id="sibling" data-solace-theme="dark">
+    <div id="sibling-control" style="color:var(--solace-text);background-color:var(--solace-canvas)">Sibling UI control</div>
+    <p id="sibling-content" style="color:#117733;background-color:#b3cfdf">Authored green text</p>
+  </aside>
+  <main id="outside">
+    <p id="outside-content" style="color:#8c44c2;background-color:#f5e3aa">Unscoped host content</p>
+  </main>
+</body>
+</html>
