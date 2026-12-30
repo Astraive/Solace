@@ -227,3 +227,30 @@ test("frozen install rejects a new local dependency without altering the origina
     expect(existsSync(join(f.cwd, name))).toBe(false);
   }
 }, 30_000);
+
+test("root check runs the headless SDK boundary for a visible package", () => {
+  const f = fixture();
+  for (const name of ["package.json", "tsconfig.json", "src/index.ts", "scripts/check-headless.ts"]) {
+    f.write(`packages/sdk/${name}`, readFileSync(join(root, "packages/sdk", name), "utf8"));
+  }
+  const accepted = f.check();
+  expect(accepted.code).toBe(0);
+  expect(accepted.output).toContain("SDK headless boundary");
+  f.write("packages/sdk/src/index.ts",
+    'import { createElement } from "react";\n' + readFileSync(join(root, "packages/sdk/src/index.ts"), "utf8"));
+  const forbidden = f.check();
+  expect(forbidden.code).toBe(1);
+  expect(forbidden.output).toContain("headless:source-import");
+});
+
+test.skipIf(process.platform === "win32")("root check refuses a linked SDK tooling directory", () => {
+  const f = fixture();
+  f.write("packages/sdk/package.json", "{}");
+  const source = mkdtempSync(join(tmpdir(), "solace-sdk-checker-"));
+  temporary.push(source);
+  writeFileSync(join(source, "check-headless.ts"), 'console.log("SDK headless boundary: private dependency-free bootstrap entry");');
+  symlinkSync(source, join(f.cwd, "packages/sdk/scripts"));
+  const result = f.check();
+  expect(result.code).toBe(1);
+  expect(result.output).toContain("SDK headless boundary checker path");
+});
