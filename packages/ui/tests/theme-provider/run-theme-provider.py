@@ -148,7 +148,9 @@ def observe(page):
         const canvas = document.createElement('canvas');
         canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
         const ctx = canvas.getContext('2d'); ctx.drawImage(image,0,0);
-        const rgba = x => [...ctx.getImageData(x,8,1,1).data];
+        // One actual row read preserves both pixel witnesses without repeated-readback advisory.
+        const pixels = ctx.getImageData(0,8,image.naturalWidth,1).data;
+        const rgba = x => [...pixels.slice(4*x,4*x+4)];
         rows[name] = {
           theme:section.closest('[data-solace-theme]')?.getAttribute('data-solace-theme') ?? null,
           tokens:Object.fromEntries(roles.map(role=>[role,scopeStyle.getPropertyValue('--solace-'+role).trim()])),
