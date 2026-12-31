@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { verifyHeadless } from "../scripts/check-headless.ts";
 import { SDK_SESSION_CONTRACT, type SdkSessionContract } from "../src/index.ts";
+import * as publicIdentity from "../src/index.ts";
 
 const sdkRoot = fileURLToPath(new URL("../", import.meta.url));
 const temporary: string[] = [];
@@ -12,6 +13,7 @@ const exactSource = readFileSync(join(sdkRoot, "src/index.ts"), "utf8");
 const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8");
 const exactChangesSource = readFileSync(join(sdkRoot, "src/changes.ts"), "utf8");
 const exactSelectionSource = readFileSync(join(sdkRoot, "src/selection.ts"), "utf8");
+const exactEffectsSource = readFileSync(join(sdkRoot, "src/effects.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
@@ -28,6 +30,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/changes.ts"), exactChangesSource);
   writeFileSync(join(root, "src/extensions.ts"), exactExtensionSource);
   writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
+  writeFileSync(join(root, "src/effects.ts"), exactEffectsSource);
   return root;
 }
 
@@ -175,4 +178,24 @@ test("refuses a build manifest that omits the required built-output closure chec
   manifest.scripts.build = "bun run check && bun build src/index.ts --dts --format=esm --target=browser --packages=external --outdir=dist";
   writeFileSync(join(root, "package.json"), JSON.stringify(manifest));
   expect(() => verifyHeadless(root)).toThrow("headless:manifest");
+});
+
+
+test("root publicly admits only the named opt-in effects entry, not private scheduler state", () => {
+  expect(Object.keys(publicIdentity)).toContain("attachHostEffects");
+  expect(Object.keys(publicIdentity)).not.toContain("offer");
+});
+
+test("host effects admits only its exact type-only local imports and public factory", () => {
+  const root = fixture();
+  expect(verifyHeadless(root)).toBeUndefined();
+  const effectPath = join(root, "src/effects.ts");
+  writeFileSync(effectPath, 'import type { ReactNode } from "react";\n' + exactEffectsSource);
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(effectPath, exactEffectsSource + '\nvoid import("react");');
+  expect(() => verifyHeadless(root)).toThrow("headless:source-import");
+  writeFileSync(effectPath, exactEffectsSource + '\nconst raw = globalThis.document;');
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(effectPath, exactEffectsSource + '\nexport const internal = true;');
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
 });

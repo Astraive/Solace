@@ -95,3 +95,13 @@ export {
   type SelectionChannel,
   type SelectionObserver,
 } from "./selection.js";
+export {
+  attachHostEffects,
+  type EffectToken,
+  type TelemetryEffect,
+  type DocumentEffect,
+  type EffectLane,
+  type EffectSettlement,
+  type HostEffectOptions,
+  type HostEffects,
+} from "./effects.js";
