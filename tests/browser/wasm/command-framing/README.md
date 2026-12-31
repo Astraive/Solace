@@ -52,3 +52,29 @@ unchanged, explicitly attribute earlier build and new actual run separately.
 Default decision retains the existing typed baseline unless evidence justifies
 more complex opt-in conversion; even favorable small-frame observations cannot
 claim product/network savings without an actual compatible transport decision.
+
+## Protocol revision 2 (separate, predeclared after genuine incomplete run)
+
+The original measured single-page protocol at `9415b89` concluded
+**Inconclusive**, stopped after 62 complete pairs and 125 attempted arms;
+55 arms were not run. The first failed ordinary initialization did not retain
+its loader diagnostic, so its underlying reason is unknown. That first run
+and its earlier six-arm calibration remain immutable distinct evidence. No
+failed arm is replaced, and no missing timing is filled from a new run.
+Repeated fresh glue imports in one page could interact with page lifetime;
+this is an unverified motivation to evaluate a separate bounded setup, not a
+cause established for the prior failure or a product defect claim.
+
+This wholly separate revision keeps the exact original 3 fixtures and full
+90-pair ordered balanced schedule, but creates one fresh sandboxed page/context
+for each matched pair, then closes it after the two arms. Both arms in that
+pair share the same verified local artifact and initial setup; each opens its
+own actual fresh registry/handle and independently closes it. Candidate
+controls use a separate fresh local page/context. Record actual clock sample
+calibration per page, outside timing; record structured bounded actual loader
+refusal if available, cleanup and local traffic/source/artifact postflight even
+on failure. The separate new six-arm calibration must pass and be independently
+reviewed before a new complete 180-arm formal run. Failure still stops the
+entire run with original observed/missing slots; no replacement or resume.
+Report previous prefix as descriptive incomplete only, never as a qualified
+comparison or concatenate the two protocols.

@@ -25,10 +25,20 @@ async function loader(approved,base){
 }
 async function fresh(caseRow){
  const initialized=await env.mod.initializeExchange({approvedRecord:env.approved,artifactBaseUrl:env.base,requestedFamilies:env.approved.manifest.actualFamilies.slice()});
- req(initialized.kind==="ready","ordinary-initialize");const b=initialized.binding;
- const opened=b.openKnownPortable(env.inputs[caseRow.initial.file].slice());req(opened.kind==="opened","actual-known-open");const h=opened.handle;
- const context=ok(b.readContext(h),"initial-context");eq([context.stamp,context.revision,context.documentId],[caseRow.stamp,caseRow.baseRevision,caseRow.documentId],"initial-context-value");
- req(ok(b.liveDocumentCount(),"initial-live")==1,"initial-live-one");return {b,h,context};
+ if(initialized.kind!=="ready"){
+  const e=Error("ordinary-initialize"),d=initialized.diagnostic;
+  // The genuine verified wrapper emits bounded finite diagnostics. No raw
+  // exception text or arbitrary object is treated as a classification.
+  const keys=["code","phase","class","reason","profile","operationIndex","limit"];
+  const safe=d&&typeof d==="object"&&!Array.isArray(d)&&Object.keys(d).every(k=>keys.includes(k))&&new TextEncoder().encode(JSON.stringify(d)).byteLength<=1024;
+  e.loaderRefusal={kind:initialized.kind==="refused"?"refused":"unexpected",diagnostic:safe?d:null,actualBindingCreated:false};throw e;
+ }
+ const b=initialized.binding;let h;
+ try{const opened=b.openKnownPortable(env.inputs[caseRow.initial.file].slice());req(opened.kind==="opened","actual-known-open");h=opened.handle;
+  const context=ok(b.readContext(h),"initial-context");eq([context.stamp,context.revision,context.documentId],[caseRow.stamp,caseRow.baseRevision,caseRow.documentId],"initial-context-value");
+  req(ok(b.liveDocumentCount(),"initial-live")==1,"initial-live-one");return {b,h,context};
+ }catch(error){error.actualFailureCleanup=cleanupFailure(b,h);throw error;}
+
 }
 async function exportExact(b,h,expected,ctx){
  const start=b.beginExport(h,target);req(start.kind==="started"&&start.total===expected.byteLength,"actual-export-start");eq(contextOnly(start.context),ctx,"actual-export-context");
@@ -79,11 +89,19 @@ window.prepare=async({approved,manifest,inputs})=>{
  const samples=Array.from({length:513},()=>clock()), steps=samples.slice(1).map((x,i)=>x-samples[i]), positive=steps.filter(x=>x>0);
  return {samples,nondecreasing:steps.every(x=>x>=0),minimumPositiveStepMs:positive.length?Math.min(...positive):null,equalSteps:steps.filter(x=>x===0).length,crossOriginIsolated:window.crossOriginIsolated,deflateSupported:typeof CompressionStream==="function"&&typeof DecompressionStream==="function"};
 };
+function cleanupFailure(b,h){
+ if(!b)return {status:"Not run",reason:"no-binding"};
+ let close=null,teardown=null,liveAfter=null;
+ try{if(h)close=b.close(h).kind;}catch{}
+ try{teardown=b.teardown().kind;}catch{}
+ try{const x=b.liveDocumentCount();if(x.kind==="ok")liveAfter=x.value;}catch{}
+ return {status:teardown==="closed"&&liveAfter===0?"Pass":"Inconclusive",close,teardown,liveAfter};
+}
 window.attempt=async(caseId,arm)=>{
  const caseRow=env.manifest.cases.find(x=>x.id===caseId);req(caseRow&&["baseline","candidate"].includes(arm),"attempt-identity");
- const {b,h,context}=await fresh(caseRow);
- try{const initial=await exportExact(b,h,env.inputs[caseRow.initial.file],contextOnly(context));const initialSnapshot=await snapshotExact(b,h,env.inputs[caseRow.initialSnapshot.file],contextOnly(context));const result=await dispatchActual(b,h,context,env.inputs[caseRow.command.file],caseRow,arm,true);const cleanup=closed(b,h);return {status:"Pass",caseId,arm,initial,initialSnapshot,...result,cleanup};}
- catch(e){try{b.teardown();}catch{} throw e;}
+ let b,h,initial,initialSnapshot,result;
+ try{const created=await fresh(caseRow);b=created.b;h=created.h;const context=created.context;initial=await exportExact(b,h,env.inputs[caseRow.initial.file],contextOnly(context));initialSnapshot=await snapshotExact(b,h,env.inputs[caseRow.initialSnapshot.file],contextOnly(context));result=await dispatchActual(b,h,context,env.inputs[caseRow.command.file],caseRow,arm,true);const cleanup=closed(b,h);return {status:"Pass",caseId,arm,initial,initialSnapshot,...result,cleanup};}
+ catch(e){const failure=typeof e.message==="string"&&/^[a-z][a-z0-9-]{0,100}$/.test(e.message)?e.message:"unexpected-local-failure";return {status:"Fail",caseId,arm,failure,loaderRefusal:e.loaderRefusal??null,cleanup:e.actualFailureCleanup??cleanupFailure(b,h),...(initial?{initial}:{}),...(initialSnapshot?{initialSnapshot}:{}),...(result?{result}:{})};}
 };
 window.negativeControls=async()=>{
  const c=env.manifest.cases.find(x=>x.id==="rich-1k"), raw=env.inputs[c.command.file], original=await pack(raw,1), {b,h,context}=await fresh(c);
