@@ -1,0 +1,412 @@
+{
+  "schema": "solace.sdk007-independent-owner-scope-expectations.v1",
+  "fixtureId": "sdk007-factory-collision-and-forged-stream-v1",
+  "ticket": "#187 SDK-007",
+  "status": "Not run",
+  "scope": "Original independent finite local recording fixture for root-authorized SDK-007 ownership hardening only. No implementation or product engine/browser execution; no public API or generic authority exposure. Current accepted registration and exact measured source required before actual qualification.",
+  "basis": {
+    "sourceRevision": "3f6aad22c060a22ca7fb2b3039830c6dcf7dbf74",
+    "sourceTree": "32aa397c41ffa1be5793fd8ab5308b05dd6f47e0",
+    "sourcePins": {
+      "packages/sdk/src/session.ts": {
+        "bytes": 22515,
+        "sha256": "d572cf98e5be81350427c5b7423bc70e372b80694a1c7899849f496958716c39"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 21570,
+        "sha256": "3267899a6f556f178673c765d113105c9827d387ccb71e766156e35792f20680"
+      },
+      "packages/sdk/src/document-io.ts": {
+        "bytes": 22466,
+        "sha256": "e35f2b6b331b2ad038adf4802b76d0a11ee12dd8b94d824a1787946383a35cd6"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 12238,
+        "sha256": "590c2bc3a1073a588432cdd658bd4a6304e81f7bd1046f3762bf86a5d0967841"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 2392,
+        "sha256": "eae53554da237ebbbfe541a31d00b7698ddbccde3adbafdd8c8da3eda7970e48"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 845,
+        "sha256": "17495ddf0aed0d616f7bba59b0126640bec64e67b7c7b8f8cd1058650ac1894d"
+      },
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      }
+    },
+    "fixtures": {
+      "A": {
+        "text": "north",
+        "utf8Hex": "6e6f727468",
+        "portableLiteral": "{\"blocks\":[{\"blockId\":\"P\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"north\",\"type\":\"paragraph\"}],\"documentId\":\"sdk007-owner-scope\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+        "portablePin": {
+          "bytes": 412,
+          "sha256": "ec4de9fa01fb57fea936fb83210045277ea3b8131d49d19abc7fb538286b66ea"
+        }
+      },
+      "B": {
+        "text": "south",
+        "utf8Hex": "736f757468",
+        "portableLiteral": "{\"blocks\":[{\"blockId\":\"P\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"south\",\"type\":\"paragraph\"}],\"documentId\":\"sdk007-owner-scope\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"P\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+        "portablePin": {
+          "bytes": 412,
+          "sha256": "9ebf64e491a70185748f42cd3975ab71892f0affa14da78ff0f42a676fc25386"
+        }
+      }
+    }
+  },
+  "commonContext": {
+    "documentId": "sdk007-owner-scope",
+    "lineageId": "same-lexical-lineage",
+    "revision": "r0"
+  },
+  "commonFactoryProfile": "sdk007-owner-recording-v1",
+  "target": {
+    "format": "solace.document",
+    "formatVersion": 1,
+    "encoding": "utf8-json"
+  },
+  "setup": {
+    "A": {
+      "factory": "independent genuine factory object A",
+      "port": "distinct actual recording port",
+      "io": "createDocumentIO(authorityA)",
+      "projection": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "north",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      }
+    },
+    "B": {
+      "factory": "independent genuine factory object B (same profile and lexical tuple, not same object)",
+      "port": "distinct actual recording port",
+      "io": "createDocumentIO(authorityB)",
+      "projection": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "south",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      }
+    },
+    "ownership": "Actual openSession(A/B) and attachChanges genuine streams. Both same lexical docId/lineageId/revision/profile deliberately; text/portable differ. Distinct exact factory, port, facade, stream and view identities. Both attached ready, each initial actual capture once; each subscribed recorder gets exactly one immediate snapshot. Record own initial context and view pointer for both.",
+    "forged": "A plain structural lookalike with accessor traps state/context/view/recover/subscribe; each getter increments named counter and throws or returns a malicious callback if touched. Use an explicit local cast only to exercise runtime refusal. Optional distinct Proxy wrapping genuine stream A with get/has/ownKeys/getPrototypeOf/getOwnPropertyDescriptor traps all increment/throw; not genuine WeakMap key. Do not read any forged property in the harness to verify result, only separate counter object.",
+    "beforeCounters": {
+      "A": {
+        "opens": 1,
+        "captures": 1,
+        "exports": 0,
+        "invokes": 0,
+        "detaches": 0,
+        "releases": 0,
+        "previews": 0,
+        "cancels": 0,
+        "accepts": 0
+      },
+      "B": {
+        "opens": 1,
+        "captures": 1,
+        "exports": 0,
+        "invokes": 0,
+        "detaches": 0,
+        "releases": 0,
+        "previews": 0,
+        "cancels": 0,
+        "accepts": 0
+      },
+      "forged": {
+        "stateGetter": 0,
+        "contextGetter": 0,
+        "viewGetter": 0,
+        "recoverGetter": 0,
+        "subscribeGetter": 0,
+        "recoverCalls": 0,
+        "subscribeCalls": 0
+      },
+      "proxyTrapCount": 0
+    },
+    "beforeEvents": {
+      "A": [
+        "snapshot"
+      ],
+      "B": [
+        "snapshot"
+      ]
+    }
+  },
+  "expectedRefusal": {
+    "kind": "host-refused",
+    "reason": "scope-mismatch"
+  },
+  "rows": [
+    {
+      "id": "foreign-capture",
+      "call": "ioA.captureSnapshot(genuine stream B, B held context exactly equal lexical A tuple)",
+      "result": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noStreamStateOrViewMutation": true,
+      "noObserverEvent": true
+    },
+    {
+      "id": "foreign-export",
+      "call": "ioA.exportPortable(genuine stream B,{context:B held, target:exact})",
+      "result": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noStreamStateOrViewMutation": true,
+      "noObserverEvent": true
+    },
+    {
+      "id": "symmetric-foreign-refusal",
+      "call": "ioB.captureSnapshot(stream A, A held) and ioB.exportPortable(stream A,{context:A held,target})",
+      "eachResult": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noStreamStateOrViewMutation": true,
+      "noObserverEvent": true
+    },
+    {
+      "id": "forged-accessors-capture",
+      "call": "ioA.captureSnapshot(forged stream, valid independent lexical held tuple)",
+      "result": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "allForgedGetterAndMethodCounts": 0,
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noSideEffect": true
+    },
+    {
+      "id": "forged-accessors-export",
+      "call": "ioA.exportPortable(forged stream,{context:valid held,target})",
+      "result": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "allForgedGetterAndMethodCounts": 0,
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noSideEffect": true
+    },
+    {
+      "id": "optional-proxy-alias",
+      "call": "Capture/export on Proxy wrapping actual stream A with get, has, ownKeys, getPrototypeOf and getOwnPropertyDescriptor throwing counters; explicit proxy is not registered stream identity",
+      "eachResult": {
+        "kind": "host-refused",
+        "reason": "scope-mismatch"
+      },
+      "proxyTraps": 0,
+      "bothCaptures": [
+        1,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "noSideEffect": true,
+      "optional": true
+    },
+    {
+      "id": "same-factory-A-capture",
+      "call": "ioA.captureSnapshot(genuine stream A, exact current A context)",
+      "result": {
+        "kind": "captured",
+        "context": "current A lexical exact; returned context equals stream context",
+        "view": "same new admitted immutable A stream view",
+        "text": "north"
+      },
+      "bothCaptures": [
+        2,
+        1
+      ],
+      "bothExports": [
+        0,
+        0
+      ],
+      "events": {
+        "A": [
+          "snapshot",
+          "snapshot"
+        ],
+        "B": [
+          "snapshot"
+        ]
+      },
+      "BContextAndViewSameIdentity": true,
+      "noInvokes": true
+    },
+    {
+      "id": "same-factory-A-export",
+      "call": "ioA.exportPortable(genuine stream A,{context:actual current A,target})",
+      "result": {
+        "kind": "exported",
+        "target": "exact",
+        "bytes": "A literal north 412-byte pin in basis"
+      },
+      "bothCaptures": [
+        2,
+        1
+      ],
+      "bothExports": [
+        1,
+        0
+      ],
+      "mutateReturnedByteNoAuthorityBufferMutation": true,
+      "events": {
+        "A": [
+          "snapshot",
+          "snapshot"
+        ],
+        "B": [
+          "snapshot"
+        ]
+      },
+      "noStreamViewOrContextChange": true
+    },
+    {
+      "id": "same-factory-B-capture",
+      "call": "ioB.captureSnapshot(genuine stream B, current B context)",
+      "result": {
+        "kind": "captured",
+        "text": "south",
+        "view": "same new admitted immutable B stream view"
+      },
+      "bothCaptures": [
+        2,
+        2
+      ],
+      "bothExports": [
+        1,
+        0
+      ],
+      "events": {
+        "A": [
+          "snapshot",
+          "snapshot"
+        ],
+        "B": [
+          "snapshot",
+          "snapshot"
+        ]
+      },
+      "AContextAndViewSameIdentity": true,
+      "noInvokes": true
+    },
+    {
+      "id": "same-factory-B-export",
+      "call": "ioB.exportPortable(stream B,{context:current B,target})",
+      "result": {
+        "kind": "exported",
+        "target": "exact",
+        "bytes": "B literal south 412-byte pin in basis"
+      },
+      "bothCaptures": [
+        2,
+        2
+      ],
+      "bothExports": [
+        1,
+        1
+      ],
+      "events": {
+        "A": [
+          "snapshot",
+          "snapshot"
+        ],
+        "B": [
+          "snapshot",
+          "snapshot"
+        ]
+      },
+      "noStreamViewOrContextChange": true
+    },
+    {
+      "id": "owner-cleanup",
+      "call": "Dispose actual genuine A and B once each, repeat disposal if desired; no foreign cleanup calls",
+      "eachFinal": {
+        "opens": 1,
+        "captures": 2,
+        "exports": 1,
+        "invokes": 0,
+        "detaches": 1,
+        "releases": 1,
+        "previews": 0,
+        "cancels": 0,
+        "accepts": 0
+      },
+      "allForeignAndForgedTouchCounts": 0
+    }
+  ],
+  "acceptanceNotes": [
+    "Factory identity must be checked by internal genuine membership, not text tuple, structural duck typing, profile, or public marker. Guard before any forged stream getter/method and before recover or adapter export. If a different finite host diagnostic is chosen by root/owner, re-pin this desk bank before actual run.",
+    "Initial owner guards should not fence real controllers upon ordinary foreign-stream refusal. Both same-owner positives after all refusals prove continued usability; no reentry or recovery needed to make a refusal safe.",
+    "Use exact context/view object identity and complete own counters before/after refusal, not only equal text or revision. Every refused operation must neither invoke/capture/export nor notify/dispose/close anyone. For forged test record trap counts independently, not the forged object properties.",
+    "Actual factory scope is factory-local; distinct genuine factory objects may share same lexical lineage and profile, so both must be actually opened simultaneously for meaningful negative. Merely using distinct lineage ID is weaker and does not demonstrate this defect.",
+    "Recording literals are canonical-sorted synthetic data selected for exact independent byte discrimination, not actual codec validation. No new product authority, persistence route, real browser or engine claim. Actual packed/browser run separately after eligible gate."
+  ]
+}
