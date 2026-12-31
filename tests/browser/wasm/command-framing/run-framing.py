@@ -25,7 +25,7 @@ def source():
 def artifacts(root,approved,producer):
     v=runpy.run_path(str(ROOT/"scripts/verify-wasm-bootstrap-artifacts.py")); data=v["verify"](root,approved,v["plan_for_scope"](SCOPE)); a=json.loads(read(approved)); m=a["manifest"]; r=json.loads(read(producer));
     need(data["status"]=="Pass" and data["sourceRevision"]==EARLIER and data["manifestSha256"]==MANIFEST and data["buildPairId"]==PAIR,"ordinary-approved-identity")
-    need(r["status"]=="Pass" and r["browserRuntimeStatus"]=="Not run" and r["sourceRevision"]==EARLIER and r["sourceTree"]==git("rev-parse",EARLIER+"^{tree}") and r["scope"]==SCOPE and r["manifestSha256"]==MANIFEST and r["buildPairId"]==PAIR,"earlier-producer-identity")
+    need(r["status"]=="Pass" and r["browserRuntimeStatus"]=="Not run" and r["sourceRevision"]==EARLIER and r["sourceTree"]==git("rev-parse",EARLIER+"^{tree}") and r["mode"]=="browser-artifact-build" and r["scope"]=="actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run" and m["scope"]==SCOPE and pin(read(producer))["sha256"]=="73566faa2b3463314ebd69443f2291f159964d63e3730a0d9b339843a2334b8e" and pin(read(approved))["sha256"]=="33cb9a2e00b0bd37b2556498883df3346b62f3816d910dc063054d831052f48e" and r["manifestSha256"]==MANIFEST and r["buildPairId"]==PAIR,"earlier-producer-identity")
     for row in r["artifacts"]:
         if row["path"].startswith("dist/"):p=root/row["path"].removeprefix("dist/")
         else:p=producer.parent/row["path"]
