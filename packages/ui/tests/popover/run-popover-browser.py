@@ -29,22 +29,89 @@ def pin(path):
 
 def source_identity():
     def git(*args): return subprocess.check_output(["git",*args],cwd=ROOT,text=True).strip()
-    require(not git("status","--porcelain=v1","--untracked-files=all"),"dirty-source")
-    provenance=json.loads((HERE/"provenance.json").read_text())
-    require(provenance["issue"]==219 and provenance["target"]=="original-local-react-popover-browser-v1","provenance-scope")
-    base=provenance["acceptedSource"]
-    require(git("rev-parse",base["revision"]+"^{tree}")==base["tree"] and subprocess.run(["git","merge-base","--is-ancestor",base["revision"],"HEAD"],cwd=ROOT).returncode==0,"accepted-source")
-    pins={}
-    for name,expected in provenance["sourcePins"].items():
+    def source_bytes(revision,name):
+        return subprocess.check_output(["git","show",revision+":"+name],cwd=ROOT)
+    def bytes_pin(data):return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+    def checked_local(name,expected):
         path=ROOT/name
-        require(path.resolve().is_relative_to(ROOT) and not path.is_symlink() and pin(path)==expected,"source-pin")
-        pins[name]=expected
-    require(pin(ROOT/"bun.lock")["sha256"]==base["bunLockSha256"],"exact-lock")
-    for name,expected in provenance["acceptedSourcePins"].items():
-        raw=subprocess.check_output(["git","show",base["revision"]+":"+name],cwd=ROOT)
-        require({"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==expected==pins[name],"exact-accepted-input")
-    pins[str((HERE/"provenance.json").relative_to(ROOT))]=pin(HERE/"provenance.json")
-    return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"pins":pins,"acceptedSource":base}
+        require(path.resolve().is_relative_to(ROOT) and path.is_file() and not path.is_symlink() and pin(path)==expected,"joined-source-pin")
+        return expected
+    require(not git("status","--porcelain=v1","--untracked-files=all"),"dirty-source")
+    historic_path=HERE/"provenance.json";historic=json.loads(historic_path.read_bytes())
+    admission_path=HERE/"joined-admission-v1.json";admission_pin=pin(admission_path)
+    require(admission_pin=={"bytes":4694,"sha256":"0c069bacfbe08a7622d895c57abeb598366c5aae2fa0cc4fa357b416ca6e317a"},"independent-joined-admission")
+    admission=json.loads(admission_path.read_bytes())
+    require(admission["schema"]=="solace.ui008-joined-admission.v1" and admission["issue"]==219 and admission["status"]=="Not run","joined-admission-scope")
+    require(historic["issue"]==219 and historic["target"]=="original-local-react-popover-browser-v1" and
+      pin(historic_path)==admission["historical"]["provenance"],"exact-historical-provenance")
+    # Historic original source is distinct. Only its accepted Git base is
+    # required to be present on a public replay; c2f6 local evidence remains
+    # an explicitly pinned historical identity, not a current Git claim.
+    old=historic["acceptedSource"];base=admission["acceptedSource"]
+    for accepted in (old,base):
+        require(git("rev-parse",accepted["revision"]+"^{tree}")==accepted["tree"] and
+          subprocess.run(["git","merge-base","--is-ancestor",accepted["revision"],"HEAD"],cwd=ROOT).returncode==0,"exact-accepted-tree")
+    prior=historic["acceptedSourcePins"];current=admission["acceptedSourcePins"]
+    require(set(prior)==set(current)=={"bun.lock","docs/design/interaction-state-matrix.md","docs/design/monochrome-token-contract.md","docs/standards/design-system.md","packages/ui/package.json",
+      "packages/ui/src/ThemeProvider.tsx","packages/ui/src/theme.css","packages/ui/src/token-data.ts","packages/ui/src/tokens.ts"},"exact-accepted-inventory")
+    require(prior["bun.lock"]["sha256"]==old["bunLockSha256"] and current["bun.lock"]["sha256"]==base["bunLockSha256"],"distinct-lock-identities")
+    pins={}
+    for name,expected in prior.items():
+        require(bytes_pin(source_bytes(old["revision"],name))==expected,"historical-accepted-input")
+        require(bytes_pin(source_bytes(base["revision"],name))==current[name],"joined-accepted-input")
+        if name not in {"bun.lock","packages/ui/package.json"}:require(current[name]==expected,"preserved-historical-input")
+        if name!="packages/ui/package.json":pins[name]=checked_local(name,current[name])
+    # Only these exact reviewed registrations differ from accepted current
+    # base. Check both byte identities and the actual additive JSON delta.
+    registration=admission["registrationPins"]
+    additions={"packages/ui/tsconfig.web.json":["src/Popover.tsx"],"packages/ui/tsconfig.web-test.json":["src/Popover.tsx","tests/popover-focus.test.tsx","tests/popover/fixture.tsx"]}
+    require(set(registration)=={"packages/ui/package.json",*additions},"exact-registration-inventory")
+    for name,item in registration.items():
+        raw=source_bytes(base["revision"],name)
+        require(bytes_pin(raw)==item["before"],"registration-before-pin")
+        if name=="packages/ui/package.json":require(item["before"]==current[name],"package-before-pin")
+        pins[name]=checked_local(name,item["after"]);expected=json.loads(raw)
+        if name=="packages/ui/package.json":
+            require("./popover" not in expected["exports"] and "./popover.css" not in expected["exports"],"registration-duplicate")
+            expected["exports"].update({"./popover":"./src/Popover.tsx","./popover.css":"./src/popover.css"})
+            require("tests/popover-focus.test.tsx" not in expected["scripts"]["test"].split(),"registration-test-duplicate")
+            expected["scripts"]["test"]+=" tests/popover-focus.test.tsx"
+        else:
+            require(not set(additions[name])&set(expected["include"]),"registration-config-duplicate")
+            expected["include"].extend(additions[name])
+        require(json.loads((ROOT/name).read_bytes())==expected,"exact-additive-registration")
+    immutable=admission["fixturePins"]
+    unchanged={"packages/ui/src/Popover.tsx","packages/ui/src/popover.css","packages/ui/tests/popover/expectations-v1.json","packages/ui/tests/popover/fixture.html","packages/ui/tests/popover/tsconfig.json"}
+    adapted={"packages/ui/tests/popover-focus.test.tsx","packages/ui/tests/popover/fixture.tsx"}
+    require(set(immutable)==unchanged|adapted,"exact-current-fixture-inventory")
+    for name,expected in immutable.items():
+        if name in unchanged:require(historic["sourcePins"][name]==expected,"unchanged-original-fixture")
+        pins[name]=checked_local(name,expected)
+    require(pin(HERE/"expectations-v1.json")==admission["historical"]["expectations"],"exact-original-expectations")
+    proc_path=HERE/"joined-procedure-v1.json";proced=json.loads(proc_path.read_bytes())
+    require(proced["schema"]=="solace.ui008-joined-procedure.v1" and proced["issue"]==219 and proced["admission"]==admission_pin,"joined-procedure-scope")
+    runner_name=str(Path(__file__).relative_to(ROOT))
+    pins[runner_name]=checked_local(runner_name,proced["runner"])
+    for path in (historic_path,admission_path,proc_path):pins[str(path.relative_to(ROOT))]=pin(path)
+    return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"pins":pins,"acceptedSource":base,
+      "historicalSource":admission["historical"],"registrationSource":admission["registrationSource"],"joinedAdmission":admission_pin}
+
+def public_styles(bun,out,pins):
+    # Resolve exactly the declared self-reference style exports inside the
+    # package. A relative-only result keeps incidental local paths out of
+    # the actual receipt. Serve those verified bytes, not another CSS file.
+    script="""import {relative} from 'node:path'; const entries=['solace-ui/theme.css','solace-ui/popover.css']; console.log(JSON.stringify(Object.fromEntries(entries.map(entry=>[entry,relative(process.cwd(),Bun.resolveSync(entry,process.cwd()))]))));"""
+    p=subprocess.run([str(bun),"--eval",script],cwd=UI,capture_output=True,timeout=30)
+    log=out/"public-style-resolution.log";log.write_bytes(p.stdout+p.stderr)
+    require(p.returncode==0 and not p.stderr,"public-style-resolver")
+    observed=json.loads(p.stdout);expected={"solace-ui/theme.css":"src/theme.css","solace-ui/popover.css":"src/popover.css"}
+    require(observed==expected,"public-style-role")
+    result={}
+    for entry,relative in observed.items():
+        path=UI/relative;repo_path=str(path.relative_to(ROOT))
+        require(path.is_file() and not path.is_symlink() and pin(path)==pins[repo_path],"public-style-pin")
+        result[entry]={"path":repo_path,"identity":pin(path)}
+    return result,{"id":"public-style-resolution","exitCode":p.returncode,"log":pin(log)}
 
 def dependencies():
     result={}
@@ -144,7 +211,8 @@ def main():
         require({"tests/popover/fixture.tsx","src/Popover.tsx","src/ThemeProvider.tsx"}<=inputs and any("@ui-sdk/react" in path and "/popover.js" in path for path in inputs) and any("@ui-sdk/core" in path and "/popover/popover.js" in path for path in inputs),"actual-sdk-fixture-closure")
         require(not any("packages/sdk/" in path or "packages/icons/" in path or "solace-wasm" in path for path in inputs) and len(meta["outputs"])==1 and not next(iter(meta["outputs"].values()))["imports"],"closed-asset-editor-boundary")
         receipt["artifact"]={"js":pin(out/"fixture.js"),"metafile":pin(out/"metafile.json"),"inputCount":len(inputs),"sdkCoreAndReact":True,"outputImports":0}
-        served={"/":((HERE/"fixture.html").read_bytes(),"text/html; charset=utf-8"),"/fixture.js":((out/"fixture.js").read_bytes(),"text/javascript; charset=utf-8"),"/theme.css":((UI/"src/theme.css").read_bytes(),"text/css; charset=utf-8"),"/popover.css":((UI/"src/popover.css").read_bytes(),"text/css; charset=utf-8")}
+        stage="public-style-resolution";styles,step=public_styles(bun,out,receipt["source"]["pins"]);receipt["publicStyles"]=styles;receipt["steps"].append(step)
+        served={"/":((HERE/"fixture.html").read_bytes(),"text/html; charset=utf-8"),"/fixture.js":((out/"fixture.js").read_bytes(),"text/javascript; charset=utf-8"),"/theme.css":((ROOT/styles["solace-ui/theme.css"]["path"]).read_bytes(),"text/css; charset=utf-8"),"/popover.css":((ROOT/styles["solace-ui/popover.css"]["path"]).read_bytes(),"text/css; charset=utf-8")}
         receipt["served"]={name:{"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"mime":mime} for name,(data,mime) in served.items()}
         actual_requests=[]
         class Handler(BaseHTTPRequestHandler):
