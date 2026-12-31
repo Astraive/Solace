@@ -504,7 +504,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     io_negative = run("io-type-negative", bun,
         ["check", "--no-script", "-p", "io-negative.json"], consumer,
         expected=1, child_env=consumer_env).decode().splitlines()
-    for code, term in (("TS2322", "sdk-document-io-v2"), ("TS2322", "Type '2'"), ("TS2345", "PendingPortableImport")):
+    for code, term in (("TS2322", "sdk-document-io-v2"), ("TS2322", "Type '2'"), ("TS2741", "PendingPortableImport")):
         require(sum(f"error {code}:" in line and term in line for line in io_negative) == 1,
                 "io-type-negative-diagnostic")
     require(sum("error TS" in line for line in io_negative) == 3, "io-type-negative-count")
@@ -513,8 +513,8 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         expected=1, child_env=consumer_env).decode().splitlines()
     io_private_codes = {}
     for name in ("Row", "Staged", "Refused", "sessionHasFactory", "changeStreamHasFactory"):
-        matches = [code for code in ("TS2305", "TS2724") for line in io_private
-                   if f"error {code}:" in line and f"'{name}'" in line]
+        matches = ["TS2305" for line in io_private
+                   if "error TS2305:" in line and f"'{name}'" in line]
         require(len(matches) == 1, "io-private-negative-diagnostic")
         io_private_codes[name] = matches[0]
     require(sum("error TS" in line for line in io_private) == 5, "io-private-negative-count")
@@ -584,7 +584,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "effectsConsumers": effects_observed,
         "ioConsumers": io_observed,
         "ioFixtureAdmissionSha256": helper.hfile(io_fixture / "fixture-admission-v1.json"),
-        "ioTypeNegative": "TS2322 wrong authority and target version, TS2345 opaque pending token",
+        "ioTypeNegative": "TS2322 wrong authority and target version, TS2741 missing opaque pendingBrand",
         "ioPrivateTypeNegative": io_private_codes,
         "documentIO": "Pass: explicit scoped recording capture/portable exchange only; real codec/browser proof separate",
         "effectsFixtureAdmissionSha256": helper.hfile(effects_fixture / "fixture-admission-v1.json"),
