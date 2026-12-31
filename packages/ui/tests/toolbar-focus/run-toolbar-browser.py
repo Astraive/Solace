@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-import hashlib, importlib.metadata, json, os, subprocess, threading, sys
+import hashlib, importlib.metadata, json, math, os, re, subprocess, threading, sys
 
 HERE=Path(__file__).resolve().parent; UI=HERE.parents[1]; ROOT=HERE.parents[3]
 BUN_SHA="323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
@@ -74,9 +74,51 @@ def check_row(actual,expectedActive,expectedStops,expectedLedger):
     require(actual["ledger"]==expectedLedger,"no-unrequested-host-action")
     require(actual["note"]=={"text":"Original sample note","color":"rgb(43, 110, 145)"} and actual["rootTheme"]==[None,None],"authored-sibling-unchanged")
 
+def forced_readability(page, screenshot, expected):
+    # Fixed original labels, actual computed native system-button reference,
+    # and real rendered text-span pixels, not a CSS-only contrast inference.
+    from PIL import Image
+    observed=page.evaluate("""ids=>{
+      const read=id=>document.querySelector('[data-solace-toolbar-tool="'+id+'"]');
+      const button=read('read-note'), style=getComputedStyle(button);
+      return {reference:{color:style.color,background:style.backgroundColor},ledger:window.toolbarFixture.ledger(),
+        rows:ids.map(id=>{const el=read(id),s=getComputedStyle(el);return {id,pressed:el.getAttribute('aria-pressed'),color:s.color,background:s.backgroundColor,
+          spans:[...el.children].map(span=>{const r=span.getBoundingClientRect();return {text:span.textContent,color:getComputedStyle(span).color,
+            rect:{left:r.left,top:r.top,right:r.right,bottom:r.bottom}};})};})};
+    }""",list(expected))
+    page.screenshot(path=str(screenshot))
+    observed["screenshot"]=pin(screenshot)
+    observed["pixelReader"]={"name":"Pillow","version":importlib.metadata.version("pillow")}
+    def rgb(value):
+        match=re.fullmatch(r"rgb\((\d+), (\d+), (\d+)\)",value)
+        require(match is not None,"actual-opaque-system-color")
+        return tuple(int(x) for x in match.groups())
+    foreground=rgb(observed["reference"]["color"]);background=rgb(observed["reference"]["background"])
+    require(foreground!=background,"distinct-forced-system-colors")
+    valid=observed["ledger"]==[] and len(observed["rows"])==len(expected)
+    with Image.open(screenshot) as image:
+        im=image.convert("RGB")
+        require(im.size==(900,650),"forced-actual-raster-extent")
+        for row in observed["rows"]:
+            wanted=expected[row["id"]]
+            valid &= row["pressed"]==wanted[0] and [v["text"] for v in row["spans"]]==wanted[1]
+            valid &= row["color"]==observed["reference"]["color"] and row["background"]==observed["reference"]["background"]
+            for span in row["spans"]:
+                r=span["rect"];box=(math.floor(r["left"]),math.floor(r["top"]),math.ceil(r["right"]),math.ceil(r["bottom"]))
+                require(0<=box[0]<box[2]<=im.width and 0<=box[1]<box[3]<=im.height,"actual-text-crop-in-viewport")
+                pixels=im.crop(box).getcolors(maxcolors=(box[2]-box[0])*(box[3]-box[1]))
+                require(pixels is not None,"actual-text-crop-colors")
+                counts={color:count for count,color in pixels}
+                span["cropPixels"]={"bounds":list(box),"total":(box[2]-box[0])*(box[3]-box[1]),"systemTextInk":counts.get(foreground,0),"systemFace":counts.get(background,0)}
+                # Minimum actual full system-text and face pixels inside
+                # every small text-span crop; not OCR or broad AT coverage.
+                valid &= span["color"]==observed["reference"]["color"] and span["cropPixels"]["systemTextInk"]>=8 and span["cropPixels"]["systemFace"]>=8
+    observed["readable"]=bool(valid)
+    return observed
+
 def main():
-    parser=ArgumentParser();parser.add_argument("--browser-executable",type=Path,required=True);parser.add_argument("--bun-executable",type=Path,required=True);parser.add_argument("--receipt-dir",type=Path,required=True);args=parser.parse_args();out=args.receipt_dir.resolve()
-    require(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-receipt-dir");out.mkdir();receipt={"schema":"solace.ui010-toolbar-browser.v1","actualStatus":"Not run","browserExecuted":False,"scope":"Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.","observations":[],"steps":[]};stage="optimized-python-refused";server=None
+    parser=ArgumentParser();parser.add_argument("--browser-executable",type=Path,required=True);parser.add_argument("--bun-executable",type=Path,required=True);parser.add_argument("--receipt-dir",type=Path,required=True);parser.add_argument("--forced-only",action="store_true",help="Focused actual forced color correction; default still executes the whole bank.");args=parser.parse_args();out=args.receipt_dir.resolve()
+    require(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-receipt-dir");out.mkdir();receipt={"schema":"solace.ui010-toolbar-browser.v1","actualStatus":"Not run","browserExecuted":False,"scope":"Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.","runSelection":"forced-only" if args.forced_only else "whole-bank","observations":[],"steps":[]};stage="optimized-python-refused";server=None
     try:
         require(__debug__,stage);stage="independent-oracle";bankpath=HERE/"independent-expectation-v1.json";require(pin(bankpath)["sha256"]==BANK_SHA,"exact-qa-bank");bank=json.loads(bankpath.read_text());require(bank["disposition"]=="Not run" and len(bank["trace"])==8,"expected-only-bank");receipt["independentBank"]=pin(bankpath)
         stage="source-identity";receipt["source"]=identity(bank);receipt["dependencies"]=dependencies(bank)
@@ -113,7 +155,7 @@ def main():
                     if sys.exc_info()[0] is None:return
                     try:receipt["failureObservation"]=observe(page);page.screenshot(path=str(out/"failure.png"));receipt["failureScreenshot"]=pin(out/"failure.png")
                     except Exception:pass
-                for scenario in bank["trace"]:
+                for scenario in ([] if args.forced_only else bank["trace"]):
                     stage=scenario["id"];config={"mode":scenario["mode"],"orientation":scenario.get("orientation","horizontal"),"direction":scenario.get("direction","ltr"),"loop":scenario.get("loop",True)}
                     ctx,page=context(config);row={"id":stage,"config":config,"rows":[]};receipt["observations"].append(row)
                     try:
@@ -170,7 +212,13 @@ def main():
                 try:
                     page.locator("#before-tools").focus();key(page,"Tab");key(page,"End");observed=page.evaluate("""()=>{const el=document.activeElement,s=getComputedStyle(el);return {active:el.dataset.solaceToolbarTool,forced:matchMedia('(forced-colors: active)').matches,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,outline:s.outlineStyle,width:s.outlineWidth,color:s.outlineColor,transition:s.transitionDuration,animation:s.animationDuration,pressed:el.getAttribute('aria-pressed'),cue:el.querySelector('[data-solace-toolbar-cue]').textContent};}""")
                     require(observed["active"]=="show-guide" and observed["forced"] and observed["reduced"] and observed["outline"]!="none" and observed["width"]=="2px" and observed["transition"]=="0s" and observed["animation"]=="0s" and observed["cue"]=="Mixed" and observed["pressed"]=="mixed","forced-reduced-cue-focus")
-                    page.screenshot(path=str(out/"forced.png"));receipt["forcedReduced"]={**observed,"screenshot":pin(out/"forced.png")}
+                    stage="forced-readable-labels"
+                    off_mixed=forced_readability(page,out/"forced.png",{"show-grid":("false",["Off","Show grid"]),"show-guide":("mixed",["Mixed","Show guide"])})
+                    receipt["forcedReduced"]={**observed,"screenshot":off_mixed["screenshot"]}
+                    apply(page,"adopt-grid")
+                    on_mixed=forced_readability(page,out/"forced-on.png",{"show-grid":("true",["On","Show grid"]),"show-guide":("mixed",["Mixed","Show guide"])})
+                    receipt["forcedReadability"]={"offMixed":off_mixed,"onMixed":on_mixed}
+                    require(off_mixed["readable"] and on_mixed["readable"],"forced-text-raster-ink")
                 finally:record_failure(page);ctx.close()
                 stage="local-clean-browser";receipt.update({"allRequestsLocal":all(r in allowed for r in requests),"requestPaths":[urlsplit(r).path for r in requests],"servedPaths":actual_requests,"console":console,"pageErrors":errors});require(receipt["allRequestsLocal"] and not errors and not console and set(actual_requests)==set(served),stage)
             finally:browser.close()
