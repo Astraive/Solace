@@ -1,0 +1,89 @@
+"""Independent finite packaging-policy controls; no product execution."""
+import copy
+import json
+from pathlib import Path
+import unittest
+from package_stage import (admit_source_manifest, artifact_manifest, audit_producer,
+                           audit_consumer, expected_installed, Refusal)
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = json.loads((ROOT / "packages/ui/package.json").read_bytes())
+
+
+def graph(inputs, output, imports=(), export_names=()):
+    return {"inputs": {name: {"bytes": 12, "imports": []} for name in inputs},
+            "outputs": {output: {"bytes": 4, "entryPoint": inputs[0],
+                                 "imports": [{"path": p, "external": True} for p in imports],
+                                 "inputs": {name: {"bytesInOutput": 1} for name in inputs},
+                                 "exports": list(export_names)}}}
+
+
+class PolicyTests(unittest.TestCase):
+    def test_manifest_is_explicit_and_preserves_runtime_contract(self):
+        admitted = admit_source_manifest(SOURCE)
+        result = artifact_manifest(admitted)
+        self.assertEqual(set(result["exports"]), set(SOURCE["exports"]))
+        self.assertEqual(len(result["exports"]), 9)
+        self.assertEqual(result["dependencies"], SOURCE["dependencies"])
+        self.assertEqual(result["peerDependencies"], SOURCE["peerDependencies"])
+        self.assertNotIn("scripts", result)
+        self.assertNotIn("devDependencies", result)
+        self.assertNotIn(".", result["exports"])
+        self.assertEqual(result["exports"]["./tokens"]["import"], "./dist/tokens/tokens.js")
+        self.assertEqual(result["exports"]["./tokens"]["types"], "./dist/tokens/tokens.d.ts")
+        self.assertEqual(result["exports"]["./buttons.css"], "./dist/css/buttons.css")
+        self.assertTrue(all(path.startswith("dist/") for path in result["files"]))
+        self.assertEqual(len(result["files"]), len(set(result["files"])))
+
+    def test_manifest_never_silently_admits_new_entry_or_dependency(self):
+        for kind in ("new", "source-drift", "wild", "engine", "sdk-drift", "peer-drift"):
+            candidate = copy.deepcopy(SOURCE)
+            if kind == "new":
+                candidate["exports"]["./new"] = "./src/new.ts"
+            elif kind == "source-drift":
+                candidate["exports"]["./tokens"] = "./src/ThemeProvider.tsx"
+            elif kind == "wild":
+                candidate["exports"]["./*"] = "./src/*"
+            elif kind == "engine":
+                candidate["dependencies"]["solace-sdk"] = "workspace:*"
+            elif kind == "sdk-drift":
+                candidate["dependencies"]["@ui-sdk/react"] = "^0.1.0-beta.26"
+            else:
+                candidate["peerDependencies"]["react"] = "*"
+            with self.subTest(kind=kind), self.assertRaises(Refusal):
+                admit_source_manifest(candidate)
+
+    def test_token_graph_accepts_only_data(self):
+        files = ["packages/ui/src/tokens.ts", "packages/ui/src/token-data.ts"]
+        meta = graph(files, "tokens.js")
+        self.assertEqual(audit_producer(meta, "tokens")["inputs"], sorted(files))
+        for extra in ("packages/sdk/src/session.ts", "packages/test-kit/src/fixture-registry.ts",
+                      "packages/ui/src/ThemeProvider.tsx", "packages/ui/src/theme.css"):
+            with self.subTest(extra=extra), self.assertRaises(Refusal):
+                audit_producer(graph(files+[extra], "tokens.js"), "tokens")
+        for spec in ("react", "react-dom/client", "@ui-sdk/react/button", "solace-sdk"):
+            with self.subTest(spec=spec), self.assertRaises(Refusal):
+                audit_producer(graph(files, "tokens.js", [spec]), "tokens")
+        bad = copy.deepcopy(meta)
+        bad["outputs"]["leak.css"] = {"bytes": 1}
+        with self.assertRaises(Refusal):
+            audit_producer(bad, "tokens")
+
+    def test_consumer_exact_selected_inputs_and_no_stray_css(self):
+        token = ["tokens.mjs", "node_modules/solace-ui/dist/tokens/tokens.js"]
+        self.assertEqual(audit_consumer(graph(token, "token.js"), "tokens")["inputs"], sorted(token))
+        for path in ("node_modules/react-dom/index.js", "node_modules/@ui-sdk/core/index.js",
+                     "node_modules/solace-sdk/dist/index.js", "node_modules/solace-test-kit/src/fixture-registry.ts",
+                     "node_modules/solace-ui/dist/css/theme.css"):
+            with self.subTest(path=path), self.assertRaises(Refusal):
+                audit_consumer(graph(token+[path], "token.js"), "tokens")
+
+    def test_installer_tag_bound_to_archive(self):
+        self.assertEqual(expected_installed({"package.json": b"x"}, b"tar")[".bun-tag"],
+                         b"sha512-" + __import__("base64").b64encode(__import__("hashlib").sha512(b"tar").digest()))
+        with self.assertRaises(Refusal):
+            expected_installed({".bun-tag": b"malicious"}, b"tar")
+
+
+if __name__ == "__main__":
+    unittest.main()

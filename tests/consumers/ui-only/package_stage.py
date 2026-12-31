@@ -1,0 +1,180 @@
+"""Finite UI-015 external staged artifact policy.
+
+This version intentionally admits the nine accepted UI subpaths only. Adding
+an accepted component requires a separately reviewed policy update and fresh
+qualification; it never guesses a public entry from a source filename.
+"""
+import base64
+import hashlib
+import json
+from pathlib import PurePosixPath
+
+PACKAGE = "solace-ui"
+VERSION = "0.0.0"
+VENDOR = {"@ui-sdk/core": "0.1.0-beta.26", "@ui-sdk/react": "0.1.0-beta.26"}
+PEER = {"react": "19.3.1"}
+DEV = {"@types/react": "19.3.4", "@types/react-dom": "19.3.0",
+       "react": "19.3.1", "react-dom": "19.3.1"}
+# Keys are PUBLIC names, not an inferred source glob.
+ENTRIES = {
+    "tokens": ("tokens.ts", ("tokens.d.ts", "token-data.d.ts"),
+               ("tokens.ts", "token-data.ts"), ()),
+    "theme": ("ThemeProvider.tsx", ("ThemeProvider.d.ts",),
+              ("ThemeProvider.tsx",), ("react", "react/jsx-runtime")),
+    "buttons": ("buttons.tsx", ("buttons.d.ts", "Button.d.ts", "IconButton.d.ts"),
+                ("buttons.tsx", "Button.tsx", "IconButton.tsx"),
+                ("react", "react/jsx-runtime", "@ui-sdk/react/button")),
+    "selection-controls": ("selection-controls.tsx", ("selection-controls.d.ts", "Checkbox.d.ts",
+                             "ToggleButton.d.ts", "selection-control.d.ts"),
+                            ("selection-controls.tsx", "Checkbox.tsx", "ToggleButton.tsx", "selection-control.tsx"),
+                            ("react", "react/jsx-runtime", "@ui-sdk/react/checkbox", "@ui-sdk/react/toggle")),
+    "status": ("status.tsx", ("status.d.ts", "StatusMessage.d.ts", "NotificationRegion.d.ts", "notification-state.d.ts"),
+               ("status.tsx", "StatusMessage.tsx", "NotificationRegion.tsx", "notification-state.ts"),
+               ("react", "react/jsx-runtime")),
+}
+CSS = ("theme.css", "buttons.css", "selection-controls.css", "status.css")
+SOURCE_EXPORTS = {
+    "./" + name: "./src/" + row[0] for name, row in ENTRIES.items()
+} | {"./" + name: "./src/" + name for name in CSS}
+
+
+class Refusal(ValueError):
+    """Finite staged-packaging qualification refusal, not an engine diagnostic."""
+
+
+def require(ok, code):
+    if not ok:
+        raise Refusal(code)
+
+
+def admit_source_manifest(manifest):
+    require(isinstance(manifest, dict) and manifest.get("name") == PACKAGE
+            and manifest.get("version") == VERSION and manifest.get("private") is True
+            and manifest.get("type") == "module", "source-package-identity")
+    require(manifest.get("exports") == SOURCE_EXPORTS, "unreviewed-source-export")
+    require(manifest.get("dependencies") == VENDOR and manifest.get("peerDependencies") == PEER
+            and manifest.get("devDependencies") == DEV, "unreviewed-dependency")
+    require(set(manifest) == {"name","version","private","type","exports","scripts",
+                             "peerDependencies","devDependencies","dependencies"}, "unreviewed-manifest-role")
+    # Return only admitted immutable scalar roles: never copy script bodies.
+    return PACKAGE, VERSION
+
+
+def artifact_manifest(admitted):
+    require(admitted == (PACKAGE, VERSION), "source-not-admitted")
+    exports, files = {}, []
+    for name, (entry, declarations, _, _) in ENTRIES.items():
+        stem = PurePosixPath(entry).stem
+        base = "dist/" + name + "/"
+        exports["./" + name] = {"types": "./" + base + stem + ".d.ts",
+                              "import": "./" + base + stem + ".js",
+                              "default": "./" + base + stem + ".js"}
+        files.extend([base + stem + ".js", *(base + d for d in declarations)])
+    for name in CSS:
+        exports["./" + name] = "./dist/css/" + name
+        files.append("dist/css/" + name)
+    require(len(files) == len(set(files)), "duplicate-artifact-role")
+    return {"name": PACKAGE, "version": VERSION, "private": True, "type": "module",
+            "exports": exports, "files": sorted(files), "peerDependencies": dict(PEER),
+            "dependencies": dict(VENDOR)}
+
+
+def pin(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def expected_installed(files, raw):
+    require(".bun-tag" not in files and isinstance(raw, bytes) and raw, "installer-metadata")
+    return {**files, ".bun-tag": b"sha512-" + base64.b64encode(hashlib.sha512(raw).digest())}
+
+
+def canonical_input(path):
+    require(isinstance(path, str) and path and "\\" not in path
+            and not path.startswith("/") and not path.startswith("./")
+            and not any(part in ("", ".", "..") for part in path.split("/")),
+            "noncanonical-module-path")
+    return path
+
+
+def forbid(path):
+    parts = path.split("/")
+    return (any(p in {"solace-sdk", "solace-wasm", "solace-core", "solace-native", "solace-editor",
+                      "solace-test-kit", "solace-workspace", "solace-codec"} for p in parts)
+            or any(token in "/" + path for token in ("/packages/sdk/", "/packages/test-kit/",
+                                                      "/packages/editor/", "/crates/", "/apps/")))
+
+
+def _meta(meta):
+    require(isinstance(meta, dict) and set(meta) == {"inputs","outputs"}
+            and isinstance(meta["inputs"], dict) and isinstance(meta["outputs"], dict)
+            and 0 < len(meta["inputs"]) <= 4096 and 0 < len(meta["outputs"]) <= 8,
+            "compiler-graph-shape")
+    for path in meta["inputs"]:
+        require(not forbid(path), "forbidden-engine-workspace-testkit-input")
+        canonical_input(path)
+    for data in meta["outputs"].values():
+        require(isinstance(data, dict) and isinstance(data.get("imports"), list)
+                and isinstance(data.get("inputs"), dict), "compiler-output-shape")
+        require(set(data["inputs"]) <= set(meta["inputs"]), "unbound-output-input")
+        for item in data["imports"]:
+            require(isinstance(item, dict) and isinstance(item.get("path"), str)
+                    and not forbid(item["path"]), "forbidden-engine-workspace-testkit-import")
+    return meta["inputs"], meta["outputs"]
+
+
+def audit_producer(meta, name):
+    require(name in ENTRIES, "unknown-producer-entry")
+    inputs, outputs = _meta(meta)
+    _, _, names, allowable = ENTRIES[name]
+    expected = {"packages/ui/src/" + p for p in names}
+    require(set(inputs) == expected, "unexpected-producer-input")
+    require(len(outputs) == 1, "unexpected-producer-output")
+    path, output = next(iter(outputs.items()))
+    require(path.endswith(".js"), "unexpected-producer-output")
+    # Compiler entry identity is a stronger condition than basename alone.
+    require(output.get("entryPoint") == "packages/ui/src/" + ENTRIES[name][0], "wrong-producer-entry")
+    for name, row in inputs.items():
+        require(isinstance(row.get("imports"), list), "compiler-input-shape")
+        for item in row["imports"]:
+            require(isinstance(item, dict) and isinstance(item.get("path"), str), "compiler-import-shape")
+            require(not forbid(item["path"]), "forbidden-engine-workspace-testkit-import")
+            require(item["path"] in expected or item["path"] in allowable, "unexpected-producer-import")
+    paths = []
+    for item in output["imports"]:
+        require(item.get("external") is True and item["path"] in allowable, "unexpected-producer-import")
+        paths.append(item["path"])
+    return {"inputs": sorted(inputs), "output": path, "externalImports": sorted(set(paths))}
+
+
+def audit_consumer(meta, role):
+    inputs, outputs = _meta(meta)
+    package_prefix = "node_modules/solace-ui/"
+    token_paths = {"tokens.mjs", package_prefix + "dist/tokens/tokens.js"}
+    selected = {"host.tsx", package_prefix + "dist/theme/ThemeProvider.js",
+                package_prefix + "dist/buttons/buttons.js", package_prefix + "dist/css/theme.css",
+                package_prefix + "dist/css/buttons.css"}
+    permitted_deps = ("node_modules/react/", "node_modules/react-dom/", "node_modules/scheduler/",
+                      "node_modules/@ui-sdk/core/", "node_modules/@ui-sdk/react/")
+    require(role in {"tokens","host"}, "unknown-consumer-role")
+    if role == "tokens":
+        require(set(inputs) == token_paths, "unexpected-token-consumer-input")
+        require(len(outputs) == 1 and next(iter(outputs)).endswith(".js"), "unexpected-token-output")
+    else:
+        require(selected <= set(inputs), "missing-selected-consumer-input")
+        require(all(p in selected or p.startswith(permitted_deps) for p in inputs),
+                "unexpected-host-consumer-input")
+        require({PurePosixPath(p).suffix for p in outputs} == {".js",".css"} and len(outputs) == 2,
+                "unexpected-host-output")
+    for path, data in inputs.items():
+        require(isinstance(data.get("imports"), list), "compiler-input-shape")
+        for item in data["imports"]:
+            require(isinstance(item, dict) and item.get("path") in inputs, "unexpected-consumer-import")
+    for path, data in outputs.items():
+        # Browser executable/stylesheet must have no unbound imports. A CSS
+        # sidecar is explicit, not an accidental implicit dependency.
+        require(not data["imports"], "unexpected-consumer-output-import")
+    return {"inputs": sorted(inputs), "outputs": sorted(outputs)}
+
+
+def manifest_bytes(manifest):
+    return (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
