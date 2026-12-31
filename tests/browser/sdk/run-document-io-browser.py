@@ -36,6 +36,7 @@ PROCEDURES = (
     "tests/fixtures/sdk/document-io-v1/browser-admission-v1.json",
     "packages/sdk/src/index.ts", "packages/sdk/src/session.ts", "packages/sdk/src/commands.ts",
     "packages/sdk/src/changes.ts", "packages/sdk/src/document-io.ts", "packages/sdk/test/document-io.test.ts",
+    "packages/sdk/test/document-io-owner.test.ts", "tests/fixtures/sdk/document-io-v1/owner-scope-expectations-v1.json",
     "packages/sdk/tsconfig.json", "packages/sdk/package.json", "packages/sdk/scripts/check-headless.ts",
 )
 # Existing accepted verifier; no copy or weakening of actual product source

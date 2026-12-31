@@ -1,6 +1,6 @@
 // Test-only scoped ordinary ABI5 host. No product SDK binding dependency or
-// second document mutation engine. Actual public entry admission is pending
-// the serialized SDK registration; this isolated source is not runtime proof.
+// second document mutation engine. Public SDK entry only; actual runtime
+// attribution comes from the exact external producer and browser receipt.
 import {
   openSession, SDK_SESSION_CONTRACT, submitBatch, attachChanges, SDK_COMPACT_DELIVERY_VERSION,
   type BindingContext, type CommandBatch, type BindingCommandReply, type BindingDelivery, type BindingOperation,
@@ -10,7 +10,7 @@ import {
 import { createDocumentIO, SDK_DOCUMENT_IO_VERSION, PortableImportRefusal,
   type DocumentIOAuthority, type PortableImportRequest, type PortableExportRequest,
   type PortablePreviewBindingReply, type PortableExportBindingReply, type PortableCancelBindingReply
-} from "../../../packages/sdk/src/document-io.ts";
+} from "../../../packages/sdk/src/index.ts";
 import type {
   ExchangeBinding, ExchangeInitializationOptions, ExchangeInitialization, DispatchContext, DocumentHandle,
   PortableTarget, SnapshotCompletion, TransferStarted, IssuedPatchResult, ExchangeTransfer,
