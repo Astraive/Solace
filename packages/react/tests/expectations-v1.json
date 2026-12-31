@@ -1,0 +1,698 @@
+{
+  "acceptedSource": {
+    "revision": "52f0216ccf8c46ad9237d6f0aabe75211a79a619",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 15163,
+        "sha256": "4ae0e3d064b9a44511cbe355e11d4be46c62f3d562ca18ced1e2d93babd123ff"
+      },
+      "packages/dom/tests/evidence/mount/qualification-v1.json": {
+        "bytes": 67499,
+        "sha256": "0a364d1f95f9938bf23ce9463b8dacc2ef14755520332a6113930e742e85698c"
+      },
+      "packages/dom/tests/mount-expectations-v1.json": {
+        "bytes": 1157,
+        "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+      },
+      "packages/dom/tests/mount-fixture.ts": {
+        "bytes": 9709,
+        "sha256": "b34416443161f4ecdd3353bdc5b7c697f23710dedf1079882359f771c181c413"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1372,
+        "sha256": "ebbecd1e62d601cb1978d01e5d45bc11dfe1ee069dc9b46cf64b025432ab4148"
+      }
+    },
+    "tree": "e01869b6e696dbd3450964f7030f5f60b03bf817"
+  },
+  "issue": 174,
+  "measurementNotes": [
+    "Captures, invokes and caller session binding subscriptions/releases are genuine recording counters; DOM mount local listener proof is actual owned surface count, exact one new native input→one checked command and retired node inert, separate from binding detaches. Distinguish React effect setups from visible connected current attachment and only count actually observed ready notifications.",
+    "Current-ready notification count is per declared scenario, not all render commits or generic lifecycle guarantee. Instrument successful current attachment readiness only, not parent renders or callback identity; if API omits notification then prove current-ready marker/DOM and mark callback count Not applicable. Do not fabricate effect schedule or exact number of transient pending DOM nodes; enforce maximum1 and zero after cleanup.",
+    "Use explicit deterministic capture gates and actual same document different port identities. No timer-based readiness inference. Fresh source/fixture/artifact/package/docs identity reviewed before formal actual; exact history/current state and genuine failures retained.",
+    "The C and D port states have no permitted command. Any observed invocation is a genuine failure, never a fabricated no-change or fixture auto-accept. Counts A/B versus C/D readiness are separately reset explicitly for the separate fixture scenarios."
+  ],
+  "ports": {
+    "A": {
+      "edits": [
+        {
+          "base": "a0",
+          "byte": 3,
+          "insert": "!",
+          "mappedByte": 4,
+          "mappedGrapheme": 3,
+          "mappedUnit": 3,
+          "next": "a1",
+          "unit": 2
+        },
+        {
+          "base": "a1",
+          "byte": 4,
+          "insert": "+",
+          "mappedByte": 5,
+          "mappedGrapheme": 4,
+          "mappedUnit": 4,
+          "next": "a2",
+          "unit": 3
+        }
+      ],
+      "exactCommands": [
+        {
+          "context": {
+            "documentId": "dom-mount-recording",
+            "lineageId": "react-a",
+            "revision": "a0"
+          },
+          "history": {
+            "kind": "command"
+          },
+          "operations": [
+            {
+              "endByte": 3,
+              "id": "P",
+              "kind": "replace-text",
+              "startByte": 3,
+              "text": "!"
+            }
+          ],
+          "selection": {
+            "endpoint": {
+              "affinity": "after",
+              "blockId": "P",
+              "offset": {
+                "position": 2,
+                "unit": "utf16-code-unit"
+              }
+            },
+            "kind": "caret"
+          }
+        },
+        {
+          "context": {
+            "documentId": "dom-mount-recording",
+            "lineageId": "react-a",
+            "revision": "a1"
+          },
+          "history": {
+            "kind": "command"
+          },
+          "operations": [
+            {
+              "endByte": 4,
+              "id": "P",
+              "kind": "replace-text",
+              "startByte": 4,
+              "text": "+"
+            }
+          ],
+          "selection": {
+            "endpoint": {
+              "affinity": "after",
+              "blockId": "P",
+              "offset": {
+                "position": 3,
+                "unit": "utf16-code-unit"
+              }
+            },
+            "kind": "caret"
+          }
+        }
+      ],
+      "lineageId": "react-a",
+      "states": [
+        {
+          "revision": "a0",
+          "text": "Aé"
+        },
+        {
+          "revision": "a1",
+          "text": "Aé!"
+        },
+        {
+          "revision": "a2",
+          "text": "Aé!+"
+        }
+      ]
+    },
+    "B": {
+      "edits": [
+        {
+          "base": "b0",
+          "byte": 3,
+          "insert": "?",
+          "mappedByte": 4,
+          "mappedGrapheme": 4,
+          "mappedUnit": 4,
+          "next": "b1",
+          "unit": 3
+        }
+      ],
+      "exactCommands": [
+        {
+          "context": {
+            "documentId": "dom-mount-recording",
+            "lineageId": "react-b",
+            "revision": "b0"
+          },
+          "history": {
+            "kind": "command"
+          },
+          "operations": [
+            {
+              "endByte": 3,
+              "id": "P",
+              "kind": "replace-text",
+              "startByte": 3,
+              "text": "?"
+            }
+          ],
+          "selection": {
+            "endpoint": {
+              "affinity": "after",
+              "blockId": "P",
+              "offset": {
+                "position": 3,
+                "unit": "utf16-code-unit"
+              }
+            },
+            "kind": "caret"
+          }
+        }
+      ],
+      "lineageId": "react-b",
+      "states": [
+        {
+          "revision": "b0",
+          "text": "sun"
+        },
+        {
+          "revision": "b1",
+          "text": "sun?"
+        }
+      ]
+    },
+    "C": {
+      "edits": [],
+      "exactCommands": [],
+      "lineageId": "react-remount-c",
+      "states": [
+        {
+          "revision": "c0",
+          "text": "Aé"
+        }
+      ]
+    },
+    "D": {
+      "edits": [],
+      "exactCommands": [],
+      "lineageId": "react-unmount-d",
+      "states": [
+        {
+          "revision": "d0",
+          "text": "Aé"
+        }
+      ]
+    }
+  },
+  "schema": "solace.react001-independent-commit-lifetime-expectation.v1",
+  "scope": "Independent original synthetic recording fixture reuse only, actual future React development StrictMode and local Chromium commit/ref/DOM002 lifecycle and native ordinary checked input. No Rust, actual WASM, generic render, controlled JSX model, persistence, device or physical AT claim.",
+  "sourceFixture": {
+    "blockId": "P",
+    "documentId": "dom-mount-recording",
+    "origin": "Exact known accepted DOM002 literal A/B state/command semantics reused under new explicit REACT001 synthetic target; fresh scoped distinct port identities, no user data."
+  },
+  "status": "Not run",
+  "steps": [
+    {
+      "activeContext": null,
+      "activePort": "A",
+      "actor": "Actual React development StrictMode commit with A capture held",
+      "captures": {
+        "A": 1,
+        "B": 0
+      },
+      "expected": "After actual StrictMode cleanup/replay, first pending attachment is retired; second cancellable effect waits on same own retired pending settlement. One genuine capture, no active ready child, no stale callback or extra capture. Initial transient max one owned surface.",
+      "id": "strict-pending",
+      "invokes": {
+        "A": 0,
+        "B": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 0
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-b",
+        "revision": "b0"
+      },
+      "activePort": "B",
+      "actor": "Switch supplied session to B while A held, await B readiness",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Distinct actual supplied lineage B, current sun, caller-owned A capture still held. Actual B ready once. No waiting on unrelated A session.",
+      "id": "pending-switch-b",
+      "invokes": {
+        "A": 0,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": "A",
+      "actor": "Switch B to A before releasing A",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "B owned attachment removed, actual retired listener inert. Same A waits on original capture; no second A capture or stale ready callback.",
+      "id": "pending-return-a",
+      "invokes": {
+        "A": 0,
+        "B": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a0"
+      },
+      "activePort": "A",
+      "actor": "Release A capture gate, await actual current ready",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Exact Aé connected owned current surface. Ready notification only from current A; stale StrictMode A and retired B never notify again.",
+      "id": "strict-settle-a",
+      "invokes": {
+        "A": 0,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 2
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a1"
+      },
+      "activePort": "A",
+      "actor": "Native trusted collapsed insertText !",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Actual Aé!, exact checked A command a0→a1 and caret4/3/3. B stays b0 sun. No full capture.",
+      "id": "edit-a",
+      "invokes": {
+        "A": 1,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 2
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a1"
+      },
+      "activePort": "A",
+      "actor": "Change editable false; actual attempted input",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Same owned surface and Text node. Noneditable means no new actual command, exact Aé!, no detach/release.",
+      "id": "permission-off",
+      "invokes": {
+        "A": 1,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 2
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a1"
+      },
+      "activePort": "A",
+      "actor": "Change editable true",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Same surface, selection/text identity, no remount/capture.",
+      "id": "permission-on",
+      "invokes": {
+        "A": 1,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 2
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a1"
+      },
+      "activePort": "A",
+      "actor": "Change label on same live A; await current ready",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Old surface removed, new actual label and current Aé!; same session already admitted stream reused, no new authority capture.",
+      "id": "label-remount",
+      "invokes": {
+        "A": 1,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 3
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a1"
+      },
+      "activePort": "A",
+      "actor": "Dispatch synthetic beforeinput against detached old A element",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "No old listener/command or ghost edit; actual new surface remains unchanged. Synthetic not trusted native input.",
+      "id": "stale-old-event",
+      "invokes": {
+        "A": 1,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 3
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-a",
+        "revision": "a2"
+      },
+      "activePort": "A",
+      "actor": "Native trusted collapsed insertText +",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Aé!+, exact a1→a2 byte4/unit3 & caret5/4/4, no duplicate command or capture.",
+      "id": "edit-a-plus",
+      "invokes": {
+        "A": 2,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 3
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-b",
+        "revision": "b0"
+      },
+      "activePort": "B",
+      "actor": "Switch supplied B again; await actual ready",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "B already captured b0 sun; new B attachment reuses it. A stays a2.",
+      "id": "switch-b",
+      "invokes": {
+        "A": 2,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 4
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-b",
+        "revision": "b0"
+      },
+      "activePort": "B",
+      "actor": "Attempt secondary plain React same B session and direct DOM duplicate caller root",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "React finite session-in-use once for new conflicting attachment; direct accepted mountDom on already-owned actual root finite root-in-use. Neither opens second surface, captures, sends command, releases owner, nor removes current B.",
+      "id": "duplicate-boundary",
+      "invokes": {
+        "A": 2,
+        "B": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 4
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-b",
+        "revision": "b1"
+      },
+      "activePort": "B",
+      "actor": "Native trusted collapsed insertText ?",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Actual sun?, b0→b1 byte3/unit3 caret4/4/4, A exact a2.",
+      "id": "edit-b",
+      "invokes": {
+        "A": 2,
+        "B": 1
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 4
+    },
+    {
+      "activeContext": null,
+      "activePort": "B",
+      "actor": "Actual React root unmount",
+      "captures": {
+        "A": 1,
+        "B": 1
+      },
+      "expected": "Zero owned surface, no caller-binding detaches/releases before explicit session owner dispose. Host siblings remain.",
+      "id": "normal-unmount",
+      "invokes": {
+        "A": 2,
+        "B": 1
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 4
+    },
+    {
+      "activeContext": null,
+      "activePort": "C",
+      "actor": "Fresh actual root with C capture held",
+      "captures": {
+        "C": 1,
+        "D": 0
+      },
+      "expected": "Fresh distinct actual lineage C/Aé, capture one held, no current ready. Transient pending surface may be connected, not editable.",
+      "id": "pending-c",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": "<=1",
+      "readyNotifications": 0
+    },
+    {
+      "activeContext": null,
+      "activePort": "C",
+      "actor": "Unmount actual C root before release",
+      "captures": {
+        "C": 1,
+        "D": 0
+      },
+      "expected": "Own pending attachment retired, removed ref no callbacks/invokes.",
+      "id": "pending-c-unmount",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 0
+    },
+    {
+      "activeContext": null,
+      "activePort": "C",
+      "actor": "Actual new React root/container with same C still held",
+      "captures": {
+        "C": 1,
+        "D": 0
+      },
+      "expected": "Wait original own pending settle; zero ready/surface until released; no new C capture.",
+      "id": "pending-c-remount",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 0
+    },
+    {
+      "activeContext": {
+        "documentId": "dom-mount-recording",
+        "lineageId": "react-remount-c",
+        "revision": "c0"
+      },
+      "activePort": "C",
+      "actor": "Release C, await replacement ready",
+      "captures": {
+        "C": 1,
+        "D": 0
+      },
+      "expected": "Correct replacement current Aé one active attachment, only current ready notification. Old C ref remains disconnected and inert.",
+      "id": "pending-c-settle",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 1,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": "C",
+      "actor": "Unmount actual replacement C",
+      "captures": {
+        "C": 1,
+        "D": 0
+      },
+      "expected": "Attachment only disposal, preserve C caller-owned binding.",
+      "id": "c-normal-unmount",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": "D",
+      "actor": "Fresh actual D root with capture held",
+      "captures": {
+        "C": 1,
+        "D": 1
+      },
+      "expected": "Fresh distinct D/Aé, new actual one capture held; no ready.",
+      "id": "pending-d",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": "<=1",
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": "D",
+      "actor": "Unmount D before release",
+      "captures": {
+        "C": 1,
+        "D": 1
+      },
+      "expected": "Zero active root/owned surface, no stale callback.",
+      "id": "pending-d-unmount",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": "D",
+      "actor": "Release D after genuine unmount",
+      "captures": {
+        "C": 1,
+        "D": 1
+      },
+      "expected": "D caller-owned SDK may settle state ready but no removed-ref attachment or current-ready notification, no ghost command/unhandled rejection.",
+      "id": "pending-d-release",
+      "invokes": {
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": 1
+    },
+    {
+      "activeContext": null,
+      "activePort": null,
+      "actor": "Caller explicitly disposes A,B,C,D once each",
+      "captures": {
+        "A": 1,
+        "B": 1,
+        "C": 1,
+        "D": 1
+      },
+      "expected": "Each of four caller-owned actual binding subscriptions detach once, releases once. React wrapper never auto-closes sessions. All local DOM ownership retired; no late callbacks/invokes.",
+      "id": "final-owner-dispose",
+      "invokes": {
+        "A": 2,
+        "B": 1,
+        "C": 0,
+        "D": 0
+      },
+      "ownedSurfaceCount": 0,
+      "readyNotifications": null
+    }
+  ]
+}
