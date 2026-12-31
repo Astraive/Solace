@@ -280,9 +280,14 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
                     "runtimeRefusals":runtime_refusals,"actualNativeToken":token})
     graphs={}
     bundles={}
+    # The exact installed core physical tree was already verified against
+    # the approved immutable cache. Only regular inventoried files can
+    # justify a noncontributing same-package source edge.
+    verified_core={"node_modules/@ui-sdk/core/"+name for name in
+                   inventory((clean/"node_modules/@ui-sdk/core").resolve())}
     for role,entry in (("tokens","tokens.mjs"),("host","host.tsx")):
         meta,files,info=build_consumer(bun,clean,out,env,logs,steps,role,entry)
-        info["audit"]=audit_consumer(meta,role)
+        info["audit"]=audit_consumer(meta,role,verified_core if role=="host" else ())
         require(not info["actualEmittedImports"],"unresolved-positive-consumer-import")
         graphs[role]=info;bundles[role]=files
     for control,entry,external,role in (("engine","engine-leak.mjs",True,"host"),

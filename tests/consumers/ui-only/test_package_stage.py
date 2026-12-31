@@ -100,6 +100,31 @@ class PolicyTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(Refusal):
                 audit_consumer(graph(token+[path], "token.js"), "tokens")
 
+    def test_host_only_real_pruned_core_edges(self):
+        core="node_modules/@ui-sdk/core/dist/renderer.js"
+        omitted="node_modules/@ui-sdk/core/dist/foundation/value.js"
+        chosen=["host.tsx","node_modules/solace-ui/dist/theme/ThemeProvider.js",
+                "node_modules/solace-ui/dist/buttons/buttons.js","node_modules/solace-ui/dist/css/theme.css",
+                "node_modules/solace-ui/dist/css/buttons.css",core]
+        meta=graph(chosen,"host.js")
+        meta["outputs"]["host.css"]={"bytes":5,"imports":[],"inputs":{
+            "node_modules/solace-ui/dist/css/theme.css":{"bytesInOutput":1}}}
+        edge={"path":omitted,"kind":"import-statement","original":"./foundation/value.js"}
+        meta["inputs"][core]["imports"]=[edge]
+        result=audit_consumer(meta,"host",{core,omitted})
+        self.assertEqual(result["prunedVendorEdges"],[{"source":core,"target":omitted,"original":"./foundation/value.js"}])
+        with self.assertRaises(Refusal):audit_consumer(meta,"host",{core})
+        with self.assertRaises(Refusal):audit_consumer(meta,"host",{omitted})
+        for change in ({"external":True},{"original":"./other.js"},
+                       {"path":"node_modules/solace-ui/dist/status/status.js"},
+                       {"path":"node_modules/@ui-sdk/core/dist/foundation/style.css",
+                        "original":"./foundation/style.css"}):
+            candidate=copy.deepcopy(meta)
+            candidate["inputs"][core]["imports"]=[edge|change]
+            with self.assertRaises(Refusal):audit_consumer(candidate,"host",{core,omitted,change.get("path",omitted)})
+        candidate=copy.deepcopy(meta);candidate["outputs"]["host.js"]["inputs"][omitted]={"bytesInOutput":3}
+        with self.assertRaises(Refusal):audit_consumer(candidate,"host",{core,omitted})
+
     def test_installer_tag_bound_to_archive(self):
         self.assertEqual(expected_installed({"package.json": b"x"}, b"tar")[".bun-tag"],
                          b"sha512-" + __import__("base64").b64encode(__import__("hashlib").sha512(b"tar").digest()))

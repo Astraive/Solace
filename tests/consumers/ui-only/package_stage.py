@@ -7,6 +7,7 @@ qualification; it never guesses a public entry from a source filename.
 import base64
 import hashlib
 import json
+import posixpath
 from pathlib import PurePosixPath
 
 PACKAGE = "solace-ui"
@@ -164,7 +165,7 @@ def audit_producer(meta, name, emitted_imports=()):
             "reportedOutputExternalImports": sorted(set(output_report)), "emittedImports": emitted}
 
 
-def audit_consumer(meta, role):
+def audit_consumer(meta, role, verified_core_files=()):
     inputs, outputs = _meta(meta)
     package_prefix = "node_modules/solace-ui/"
     token_paths = {"tokens.mjs", package_prefix + "dist/tokens/tokens.js"}
@@ -183,15 +184,33 @@ def audit_consumer(meta, role):
                 "unexpected-host-consumer-input")
         require({PurePosixPath(p).suffix for p in outputs} == {".js",".css"} and len(outputs) == 2,
                 "unexpected-host-output")
+    pruned=[]
+    verified=set(verified_core_files)
+    core_prefix="node_modules/@ui-sdk/core/dist/"
+    contributions={p for data in outputs.values() for p in data["inputs"]}
     for path, data in inputs.items():
-        require(isinstance(data.get("imports"), list), "compiler-input-shape")
         for item in data["imports"]:
-            require(isinstance(item, dict) and item.get("path") in inputs, "unexpected-consumer-import")
+            target=item["path"]
+            if target in inputs:
+                continue
+            original=item.get("original")
+            # Bun 1.5 may retain source-only relative import edges to an
+            # actual same-package tree-shaken core file. Do not generalize
+            # to data-token, other vendor, CSS, workspace or external edges.
+            require(role=="host" and path.startswith(core_prefix) and target.startswith(core_prefix)
+                    and path.endswith(".js") and target.endswith(".js")
+                    and path in verified and target in verified and target not in contributions
+                    and item.get("kind")=="import-statement" and item.get("external") is not True
+                    and isinstance(original,str) and original.startswith(("./","../"))
+                    and posixpath.normpath(posixpath.join(posixpath.dirname(path),original))==target,
+                    "unexpected-consumer-import")
+            canonical_input(target)
+            pruned.append({"source":path,"target":target,"original":original})
     for path, data in outputs.items():
         # Browser executable/stylesheet must have no unbound imports. A CSS
         # sidecar is explicit, not an accidental implicit dependency.
         require(not data["imports"], "unexpected-consumer-output-import")
-    return {"inputs": sorted(inputs), "outputs": sorted(outputs)}
+    return {"inputs": sorted(inputs), "outputs": sorted(outputs),"prunedVendorEdges":pruned}
 
 
 def manifest_bytes(manifest):
