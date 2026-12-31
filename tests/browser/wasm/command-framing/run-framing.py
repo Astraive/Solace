@@ -118,19 +118,23 @@ def main():
                 cmd=br.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"];need(br.version=="156.0.8078.159" and not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in cmd),"sandbox-verification");receipt.update(browserExecuted=True,sandboxActualArgsVerified=True,actualStatus="Inconclusive")
                 ctx=br.new_context(viewport={"width":900,"height":650},device_scale_factor=1)
                 try:
-                    local=lambda url:url==origin or url.startswith(origin+"/");ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="networkidle");page.wait_for_function("()=>typeof window.prepare==='function'");stage="clock-and-runtime-prepare";receipt["clock"]=bounded_call(page,"prepare",[{"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}]);need(receipt["clock"]["deflateSupported"] and receipt["clock"]["crossOriginIsolated"] and len(receipt["clock"]["samples"])==513,"native-compression-or-clock-unsupported")
+                    local=lambda url:url==origin or url.startswith(origin+"/");ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="networkidle");page.wait_for_function("()=>typeof window.prepare==='function'");stage="clock-and-runtime-prepare";receipt["clock"]=bounded_call(page,"prepare",[{"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}]);need(receipt["clock"]["deflateSupported"] and receipt["clock"]["crossOriginIsolated"] and receipt["clock"]["nondecreasing"] and receipt["clock"]["minimumPositiveStepMs"] is not None and len(receipt["clock"]["samples"])==513,"native-compression-or-clock-unsupported")
                     if a.mode=="calibration":stage="candidate-negative-controls";receipt["negativeControls"]=bounded_call(page,"negativeControls",[])
                     for pair in schedule:
                         actual=[]
                         for arm,attempt_id in zip(pair["order"],pair["attemptIds"],strict=True):
                             need(time.monotonic()-begin<1800,"whole-run-watchdog");stage="attempt-"+attempt_id;start=utc();wall=time.monotonic_ns();row={"sequence":pair["sequence"],"pairId":pair["id"],"attemptId":attempt_id,"case":pair["case"],"arm":arm,"order":pair["order"],"startUTC":start}
                             try:
-                                value=verify_attempt(bounded_call(page,"attempt",[pair["case"],arm]),case_map[pair["case"]],arm);row.update(status="Pass",actual=value);actual.append(value)
+                                observed=bounded_call(page,"attempt",[pair["case"],arm]);row["actual"]=observed
+                                value=verify_attempt(observed,case_map[pair["case"]],arm)
+                                elapsed_wall=time.monotonic_ns()-wall;need(sum(value[k][st]["elapsedMs"] for k in ("command","delta") for st in ("pack","unpack"))<=elapsed_wall/1e6+4*receipt["clock"]["minimumPositiveStepMs"],"conversion-outside-wall")
+                                row.update(status="Pass");actual.append(value)
                             except Exception as error:
                                 row.update(status="Fail",failure=finite_error(error));record({**row,"finishUTC":utc(),"wallNs":time.monotonic_ns()-wall});raise Stop(row["failure"])
-                            elapsed_wall=time.monotonic_ns()-wall; need(sum(row["actual"][k][st]["elapsedMs"] for k in ("command","delta") for st in ("pack","unpack"))<=elapsed_wall/1e6+4*receipt["clock"]["minimumPositiveStepMs"],"conversion-outside-wall")
                             record({**row,"finishUTC":utc(),"wallNs":elapsed_wall})
-                        equivalent(*actual);receipt["admittedPairs"]+=1
+                        try:equivalent(*actual)
+                        except Stop:receipt["failedPair"]=pair["id"];raise
+                        receipt["admittedPairs"]+=1
                         if receipt["admittedPairs"]%10==0:print("actual admitted pairs",receipt["admittedPairs"],"of",len(schedule),flush=True)
                     receipt.update(allRequestsLocal=all(map(local,traffic)),requestCounts=dict(requests),consoleCount=len(console),pageErrorCount=len(errors));need(receipt["allRequestsLocal"] and not console and not errors,"local-browser-clean")
                 finally:ctx.close()

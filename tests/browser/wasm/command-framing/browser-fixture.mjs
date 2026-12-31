@@ -76,8 +76,8 @@ window.prepare=async({approved,manifest,inputs})=>{
  for(const c of manifest.cases)for(const key of ["initial","command","delta","final","initialSnapshot","finalSnapshot"])await checkPin(all[c[key].file],c[key],"original-"+key);
  await checkPin(all[manifest.ordinaryInvalid.file],manifest.ordinaryInvalid,"original-invalid");
  const mod=await loader(approved,base);env={approved,manifest,inputs:all,mod,base};
- const samples=Array.from({length:513},()=>clock()), steps=samples.slice(1).map((x,i)=>x-samples[i]);req(steps.every(x=>x>=0)&&steps.some(x=>x>0),"unresolved-clock");
- return {samples,minimumPositiveStepMs:Math.min(...steps.filter(x=>x>0)),equalSteps:steps.filter(x=>x===0).length,crossOriginIsolated:window.crossOriginIsolated,deflateSupported:typeof CompressionStream==="function"&&typeof DecompressionStream==="function"};
+ const samples=Array.from({length:513},()=>clock()), steps=samples.slice(1).map((x,i)=>x-samples[i]), positive=steps.filter(x=>x>0);
+ return {samples,nondecreasing:steps.every(x=>x>=0),minimumPositiveStepMs:positive.length?Math.min(...positive):null,equalSteps:steps.filter(x=>x===0).length,crossOriginIsolated:window.crossOriginIsolated,deflateSupported:typeof CompressionStream==="function"&&typeof DecompressionStream==="function"};
 };
 window.attempt=async(caseId,arm)=>{
  const caseRow=env.manifest.cases.find(x=>x.id===caseId);req(caseRow&&["baseline","candidate"].includes(arm),"attempt-identity");
