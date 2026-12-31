@@ -7,7 +7,7 @@ import { openSession, SDK_SESSION_CONTRACT, type BindingContext, type BindingFac
   type ProjectionSnapshot, type CompactDeliveryV1 } from "../src/index.ts";
 import { createDocumentIO, SDK_DOCUMENT_IO_VERSION, PortableImportRefusal,
   type DocumentIOAuthority, type PortableExportRequest, type PortableImportRequest, type PortableAssessment,
-  type PortablePreviewBindingReply, type PortableExportBindingReply, type PortableCancelBindingReply } from "../src/document-io.ts";
+  type PortablePreviewBindingReply, type PortableExportBindingReply, type PortableCancelBindingReply } from "../src/index.ts";
 
 const root=new URL("../../../tests/fixtures/",import.meta.url);
 const read=(name:string)=>new Uint8Array(readFileSync(new URL(name,root)));

@@ -5,13 +5,13 @@ import { openSession, attachChanges, SDK_SESSION_CONTRACT,
   type BindingContext, type ChangeStream, type ProjectionSnapshot,
   type CommandBatch, type BindingCommandReply, type CompactDeliveryV1, type BindingFactory } from "../src/index.ts";
 import { createDocumentIO, SDK_DOCUMENT_IO_VERSION, type DocumentIOAuthority,
-  type PortableTarget } from "../src/document-io.ts";
+  type PortableTarget } from "../src/index.ts";
 
 type Counter = {opens:number;captures:number;exports:number;invokes:number;detaches:number;releases:number;previews:number;cancels:number;accepts:number};
 type Fixture = {text:string;utf8Hex:string;portableLiteral:string;portablePin:{bytes:number;sha256:string}};
 type Bank = {commonContext:BindingContext;commonFactoryProfile:string;target:PortableTarget;
   expectedRefusal:{kind:"host-refused";reason:"scope-mismatch"};basis:{fixtures:Record<"A"|"B",Fixture>};
-  setup:Record<"A"|"B",{projection:ProjectionSnapshot}> & {beforeCounters:{A:Counter;B:Counter;forged:Record<string,number>;proxyTrapCount:number}};
+  setup:Record<"A"|"B",{projection:ProjectionSnapshot}> & {beforeCounters:{A:Counter;B:Counter;forged:{stateGetter:number;contextGetter:number;viewGetter:number;recoverGetter:number;subscribeGetter:number;recoverCalls:number;subscribeCalls:number};proxyTrapCount:number}};
   rows:readonly {id:string;eachFinal?:Counter}[]};
 const bank=JSON.parse(readFileSync(new URL("../../../tests/fixtures/sdk/document-io-v1/owner-scope-expectations-v1.json",import.meta.url),"utf8")) as Bank;
 const encoder=new TextEncoder();
@@ -97,7 +97,7 @@ test("exact genuine factory membership precedes foreign or forged stream propert
     // capture/reexport from each actual stream continues through its own port.
     const ca=await a.io.captureSnapshot(as,ac);expect(ca.kind).toBe("captured");
     if(ca.kind!=="captured")throw Error("own A capture");
-    expect(ca.context).toBe(as.context);expect(ca.view).toBe(as.view);expect(ca.view.blocks[0]?.text).toBe(a.fixture.text);
+    expect(as.context).toBe(ca.context);expect(as.view).toBe(ca.view);expect(ca.view.blocks[0]?.text).toBe(a.fixture.text);
     expect(bs.context).toBe(bc);expect(bs.view).toBe(bv);
     const xa=await a.io.exportPortable(as,{context:ca.context,target:bank.target});expect(xa.kind).toBe("exported");
     if(xa.kind!=="exported")throw Error("own A export");
@@ -106,7 +106,7 @@ test("exact genuine factory membership precedes foreign or forged stream propert
     expect(as.context).toBe(ca.context);expect(as.view).toBe(ca.view);
     const cb=await b.io.captureSnapshot(bs,bc);expect(cb.kind).toBe("captured");
     if(cb.kind!=="captured")throw Error("own B capture");
-    expect(cb.context).toBe(bs.context);expect(cb.view).toBe(bs.view);expect(cb.view.blocks[0]?.text).toBe(b.fixture.text);
+    expect(bs.context).toBe(cb.context);expect(bs.view).toBe(cb.view);expect(cb.view.blocks[0]?.text).toBe(b.fixture.text);
     expect(as.context).toBe(ca.context);expect(as.view).toBe(ca.view);
     const xb=await b.io.exportPortable(bs,{context:cb.context,target:bank.target});expect(xb.kind).toBe("exported");
     if(xb.kind!=="exported")throw Error("own B export");

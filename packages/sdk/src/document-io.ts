@@ -56,7 +56,7 @@ export interface DocumentIOAuthority {
  * candidate. Throwing anything else leaves handoff uncertainty. */
 export class PortableImportRefusal extends Error {
   constructor(readonly diagnostic: PortableDiagnostic) {
-    super("portable-import-refused");
+    super("portable-open-refused");
     this.name = "PortableImportRefusal";
   }
 }
