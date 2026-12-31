@@ -160,6 +160,19 @@
       "request": {
         "kind": "confirm"
       }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
     }
   ]
 }

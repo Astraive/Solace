@@ -200,7 +200,7 @@ def run(args):
                                 "confirm-open":"Discard local draft","explicit-confirm":"Discard draft",
                                 "removed-open":"Discard local draft","fallback-restore":"Keep draft","dark-open":"Review local draft",
                                 "parent-outer-open":"Review local draft","parent-reopen":"Review local draft",
-                                "keyboard-confirm-open":"Discard local draft"}
+                                "keyboard-confirm-open":"Discard local draft","hidden-open":"Discard local draft","hidden-restore":"Keep draft"}
                             if name=="untrusted-confirm-refused":
                                 require(len(events)==1 and events[0]["type"]=="click"
                                         and events[0]["name"]=="Discard draft" and not events[0]["trusted"],"actual-untrusted-refusal")
@@ -323,6 +323,16 @@ def run(args):
                         tab();step("keyboard-confirm-tab",["remove"],"Discard draft")
                         page.keyboard.press("Enter");a=step("keyboard-confirm",[],"Discard local draft",1)
                         require(sum(f["name"]=="Discard local draft" for f in a["focusedIn"])==1,"keyboard-confirm-restore")
+                        click("Discard local draft");step("hidden-open",["remove"],"Keep draft",1)
+                        invoker=page.locator("#remove > [data-solace-dialog-intent] > button.solace-dialog-action")
+                        actual_hidden=invoker.evaluate("el=>{el.style.visibility='hidden';return {connected:el.isConnected,visibility:getComputedStyle(el).visibility,rects:el.getClientRects().length};}")
+                        receipt["hiddenInvoker"]=actual_hidden
+                        require(actual_hidden["connected"] and actual_hidden["visibility"]=="hidden" and actual_hidden["rects"]>0,"connected-css-hidden-invoker")
+                        step("invoker-css-hidden",["remove"],"Keep draft")
+                        click("Keep draft");a=step("hidden-restore",[],"Return to outline",1)
+                        require(sum(f["name"]=="Return to outline" for f in a["focusedIn"])==1
+                                and not invoker.evaluate("el=>document.activeElement===el"),"hidden-fallback-once")
+                        invoker.evaluate("el=>el.style.removeProperty('visibility')")
                         require(count==len(expected["requests"]),"all-exact-requests")
                         receipt.update({"allRequestsLocal":all(map(local,requests)),
                                         "requestPaths":[v[len(origin):] for v in requests if local(v)],
