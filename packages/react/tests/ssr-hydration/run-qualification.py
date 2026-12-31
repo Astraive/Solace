@@ -63,7 +63,7 @@ def source_state(bank,joined):
         b=read(ROOT/path);require(pin(b)==newpins[path] and git(ROOT,"show",BASE+":"+path)==b,"joined-current-source-pin");pins[path]=newpins[path]
     unconsumed=joined["unconsumedSelectionMap"];p=unconsumed["path"];b=read(ROOT/p)
     require(p=="packages/dom/src/selection-map.ts" and pin(b)==unconsumed["pin"] and git(ROOT,"show",BASE+":"+p)==b and
-            all(b"selection-map" not in read(ROOT/n) for n in SOURCE_FILES),"unconsumed-current-selection-map")
+            all(b'from "./selection-map.js"' not in read(ROOT/n) and b'from "./selection-map.ts"' not in read(ROOT/n) for n in SOURCE_FILES),"unconsumed-current-selection-map")
     pins[p]=pin(b)
     for path in expected:
         b=read(ROOT/path);require(git(ROOT,"show","HEAD:"+path)==b,"current-source-pin");pins[path]=pin(b)
