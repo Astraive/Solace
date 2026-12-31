@@ -24,7 +24,13 @@ type OwnedOpen = Readonly<{
 }>;
 type Restore = Readonly<{ owner: OwnedOpen; panel: HTMLElement | null }>;
 
-const themeSelector = '[data-solace-theme="light"], [data-solace-theme="dark"]';
+// Inspect the nearest owner itself; never skip an intervening malformed
+// theme scope to borrow a more distant admitted ancestor.
+const themeSelector = "[data-solace-theme]";
+function admittedTheme(theme: Element): boolean {
+  const value = theme.getAttribute("data-solace-theme");
+  return value === "light" || value === "dark";
+}
 const excludedSelector = '[hidden], [inert], [aria-hidden="true"]';
 function meaningful(value: string, name: string): string {
   if (typeof value !== "string" || !value.trim()) throw new TypeError("Solace popover requires a nonblank " + name);
@@ -37,7 +43,7 @@ function validTrigger(element: HTMLButtonElement): boolean {
     && element.ownerDocument.defaultView?.getComputedStyle(element).visibility === "visible";
 }
 function scopedHost(trigger: HTMLButtonElement, host: HTMLElement, theme: Element): boolean {
-  return trigger.ownerDocument === host.ownerDocument && theme.isConnected
+  return trigger.ownerDocument === host.ownerDocument && theme.isConnected && admittedTheme(theme)
     && trigger.closest(themeSelector) === theme && host.closest(themeSelector) === theme
     && host.isConnected && !trigger.contains(host) && !host.closest(excludedSelector);
 }
