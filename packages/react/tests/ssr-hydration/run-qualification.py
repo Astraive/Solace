@@ -54,20 +54,44 @@ def source_state(bank):
         b=read(ROOT/path);require(git(ROOT,"show","HEAD:"+path)==b,"current-source-pin");pins[path]=pin(b)
     return {"sourceRevision":gstr(ROOT,"rev-parse","HEAD"),"sourceTree":gstr(ROOT,"rev-parse","HEAD^{tree}"),"acceptedSource":BASE,"acceptedTree":TREE,"pins":pins}
 def copied_cache(source,target):
-    def inventory(root):
-        root=root.resolve();rows=[]
-        for p in sorted(root.rglob("*")):
-            name=p.relative_to(root).as_posix()
-            if p.is_symlink():
-                require(p.resolve(strict=True).is_relative_to(root),"cache-link-escape")
-                rows.append({"path":name,"relativeLink":os.readlink(p)})
-            elif p.is_file():
-                b=read(p);rows.append({"path":name,"sizeBytes":len(b),"sha256":pin(b)["sha256"]})
-            else:require(p.is_dir(),"cache-file-role")
-        return {"entries":len(rows),"sha256":hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()}
-    expected=inventory(source);require(expected=={"entries":2822,"sha256":"fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08"},"cache-provenance")
-    shutil.copytree(source,target,symlinks=True);require(inventory(target)==expected,"cache-copy-drift")
-    return expected,lambda:inventory(target)
+    original=cache_inventory(source);expected=cache_identity(original)
+    require(expected=={"entries":2822,"sha256":"fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08"},"cache-provenance")
+    shutil.copytree(source,target,symlinks=True);require(cache_inventory(target)==original,"cache-copy-drift")
+    return expected,lambda tars,files: verify_local_cache_additions(source,target,original,tars,files)
+
+def cache_inventory(root):
+    root=root.resolve();rows={}
+    for p in sorted(root.rglob("*")):
+        name=p.relative_to(root).as_posix()
+        if p.is_symlink():
+            require(p.resolve(strict=True).is_relative_to(root),"cache-link-escape")
+            rows[name]={"path":name,"relativeLink":os.readlink(p)}
+        elif p.is_file():
+            b=read(p);rows[name]={"path":name,"sizeBytes":len(b),"sha256":pin(b)["sha256"]}
+        else:require(p.is_dir(),"cache-file-role")
+    return rows
+
+def cache_identity(rows):
+    return {"entries":len(rows),"sha256":hashlib.sha256(json.dumps(list(rows.values()),sort_keys=True,separators=(",",":")).encode()).hexdigest()}
+
+def verify_local_cache_additions(source,target,original,tars,files):
+    # Bun caches the three local tarballs on install. No registry row or
+    # original physical file/link may change; no other addition is allowed.
+    actual=cache_inventory(target)
+    require(cache_inventory(source)==original and all(actual.get(k)==v for k,v in original.items()),"registry-cache-drift")
+    added=set();records={}
+    require(set(tars)==set(files)=={"solace-sdk","solace-react",P.PACKAGE_NAME},"exact-local-cache-tar-list")
+    for name,tar in sorted(tars.items()):
+        raw=read(tar);directory="@T@sha512-"+hashlib.sha512(raw).hexdigest()[:32]+"@@@1"
+        physical=target/directory;alias=target/name/directory
+        require(alias.is_symlink() and alias.resolve(strict=True)==physical.resolve(strict=True) and physical.resolve(strict=True).is_relative_to(target.resolve()),"exact-local-tar-cache-alias")
+        expected=P.expected_installed(files[name],raw);observed=P.verify_tree(physical,expected)
+        added.update(directory+"/"+role for role in expected);added.add(name+"/"+directory)
+        records[name]={"tar":pin(raw),"directory":directory,"roleCount":len(observed),
+            "roleInventory":pin(encoded(observed)),"aliasRelative":name+"/"+directory,"containedTarget":directory,
+            "integrityMetadata":pin(expected[".bun-tag"])}
+    require(set(actual)-set(original)==added and len(added)==28 and len(actual)==2850,"exact-local-cache-additions")
+    return {"originalRegistryIdentity":cache_identity(original),"originalRegistryUnchanged":True,"postEntries":len(actual),"localTarAdditions":len(added),"localTarRecords":records}
 def actual_historical_producer(build,bank):
     row=bank["proposedProducerReuse"]
     revision=row["sourceRevision"];tree=row["sourceTree"]
@@ -315,7 +339,7 @@ def main():
         stage="actual-local-installed-hydration";browser_case(out,consumer,browser,read(browser_js),html,bankraw,read(a.wasm_build_dir/"approved-build-candidate.json"),read(ROOT/"tests/fixtures/wasm/handles-v1/A-ink.json"),receipt)
         for name,tar in tars.items():require(P.verify_tree(consumer/"node_modules"/name,P.expected_installed(files[name],read(tar)))==installs["frozen"]["packages"][name],"installed-consumer-after-drift")
         require(read(consumer/"bun.lock")==initial_lock and R.registry_tree(consumer,out/"cache")==installs["frozen"]["registry"],"installed-after-lock")
-        receipt["cacheAfter"]=post_cache();require(receipt["cacheAfter"]==cache_record,"registry-cache-drift")
+        receipt["cacheAfter"]=post_cache(tars,files);require(receipt["cacheAfter"]["originalRegistryIdentity"]==cache_record,"registry-cache-drift")
         require(source_state(bank)==receipt["source"],"source-after-drift");receipt["sourceUnchanged"]=True;receipt["actualStatus"]="Pass"
     except Exception as e:
         receipt.update({"failureStage":stage,"failureCode":str(e) if isinstance(e,ValueError) and len(str(e))<100 and "\n" not in str(e) else type(e).__name__})
