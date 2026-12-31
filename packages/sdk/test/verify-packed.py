@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build and exercise the private SDK selection/extension/change stream entry in a fresh external consumer.
+"""Build and exercise the private SDK effects/selection/extension/change stream entry in a fresh external consumer.
 
-This verifies scoped recording-binding lifecycle, projection and selection, not a
+This verifies scoped recording-binding lifecycle, projection, selection and opt-in effects, not a
 registry release, real engine binding or browser runtime.
 """
 from __future__ import annotations
@@ -30,6 +30,7 @@ EXPECTED_ENTRIES = {
     "package/dist/changes.d.ts": "dist/changes.d.ts",
     "package/dist/extensions.d.ts": "dist/extensions.d.ts",
     "package/dist/selection.d.ts": "dist/selection.d.ts",
+    "package/dist/effects.d.ts": "dist/effects.d.ts",
 }
 
 
@@ -167,7 +168,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -415,6 +416,57 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     require(sum("error TS" in line for line in selector_private) == 3,
             "selector-private-negative-count")
 
+    # Separate original host effects recording; exact independent expected
+    # observations, no actual host I/O or engine initialization.
+    effects_fixture = ROOT / "tests/fixtures/sdk/effects-v1"
+    effects_admission = json.loads((effects_fixture / "fixture-admission-v1.json").read_bytes())
+    effects_files = {
+        "consumer-effects.mjs": "consumer-effects.mjs",
+        "expected-observation-v1.json": "effects-expected.json",
+        "positive.ts": "effects-positive.ts",
+        "type-negative.ts": "effects-negative.ts",
+        "private-negative.ts": "effects-private-negative.ts",
+    }
+    effects_originals = set(effects_files) | {"recording-effects-v1.json"}
+    require(set(effects_admission["files"]) == effects_originals
+            and effects_admission["schema"] == "solace.sdk008-private-packed-observation-plan.v1"
+            and {file.name for file in effects_fixture.iterdir()}
+                == effects_originals | {"fixture-admission-v1.json"}, "effects-fixture-inventory")
+    for name in sorted(effects_originals):
+        file = effects_fixture / name
+        require(file.is_file() and not file.is_symlink(), "effects-fixture-regular")
+        content = file.read_bytes()
+        require(effects_admission["files"][name] == {"bytes": len(content), "sha256": helper.hbytes(content)},
+                "effects-fixture-identity")
+        if name in effects_files:
+            (consumer / effects_files[name]).write_bytes(content)
+    expected_effects = json.loads((consumer / "effects-expected.json").read_bytes())
+    effects_observed = {}
+    for name, executable in [("node", node), ("bun", bun)]:
+        body = json.loads(run(f"{name}-effects-consumer", executable,
+                              ["consumer-effects.mjs"], consumer, child_env=consumer_env))
+        require(body == {**expected_effects, "runtime": name}, "effects-consumer-observation")
+        effects_observed[name] = body
+    for case in ("effects-positive", "effects-negative", "effects-private-negative"):
+        helper.write(consumer / f"{case}.json", {"compilerOptions": strict, "include": [f"{case}.ts"]})
+    run("effects-type-positive", bun, ["check", "--no-script", "-p", "effects-positive.json"],
+        consumer, child_env=consumer_env)
+    effects_negative = run("effects-type-negative", bun,
+        ["check", "--no-script", "-p", "effects-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    for code, term in (("TS2339", "projection"), ("TS2540", "cancelled"), ("TS2322", "renderer")):
+        require(sum(f"error {code}:" in line and term in line for line in effects_negative) == 1,
+                "effects-type-negative-diagnostic")
+    require(sum("error TS" in line for line in effects_negative) == 3, "effects-type-negative-count")
+    effects_private = run("effects-private-type-negative", bun,
+        ["check", "--no-script", "-p", "effects-private-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    for name in ("Lane", "Notice", "Offer"):
+        require(sum("error TS2305:" in line and f"'{name}'" in line for line in effects_private) == 1,
+                "effects-private-negative-diagnostic")
+    require(sum("error TS" in line for line in effects_private) == 3,
+            "effects-private-negative-count")
+
     # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
     # emitting JS, declaration or tarball.
@@ -450,10 +502,14 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
                  "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts",
                  "packages/sdk/src/selection.ts", "packages/sdk/test/selection.test.ts",
                  *[str((selector_fixture / name).relative_to(ROOT))
-                   for name in sorted([*selector_files, "fixture-admission-v1.json"])]]
+                   for name in sorted([*selector_files, "fixture-admission-v1.json"])],
+                 "packages/sdk/src/effects.ts", "packages/sdk/test/effects.test.ts",
+                 "packages/sdk/test/tsconfig.effects-source.json", "packages/sdk/test/tsconfig.effects.json",
+                 *[str((effects_fixture / name).relative_to(ROOT))
+                   for name in sorted(effects_originals | {"fixture-admission-v1.json"})]]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-selection-entry-receipt.v1",
-        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension and selection recording only; no engine/browser or renderer execution",
+        "schema": "solace.sdk-effects-entry-receipt.v1",
+        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection and effects recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -466,6 +522,11 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "selectorFixtureAdmissionSha256": helper.hfile(selector_fixture / "fixture-admission-v1.json"),
         "selectorTypeNegative": "two TS2322 wrong selector contract and one TS2345 invalid history channel",
         "selectorPrivateTypeNegative": "TS2305 checkedReply, checkedRequest, requestedEndpoint",
+        "effectsConsumers": effects_observed,
+        "effectsFixtureAdmissionSha256": helper.hfile(effects_fixture / "fixture-admission-v1.json"),
+        "effectsTypeNegative": "TS2339 no telemetry projection, TS2540 readonly cancellation, TS2322 finite lane",
+        "effectsPrivateTypeNegative": "TS2305 Lane, Notice, Offer",
+        "effects": "Pass: opt-in latest-only synthetic installed host Promise ordering, advisory cancellation and stale completion suppression; no host service or elapsed-time performance",
         "typeNegative": "TS2322 wrong-contract and sdk-extension-v2 refuse exact public version contracts",
         "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery and registeredSessions); all six absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
@@ -477,7 +538,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "extension": "Pass: installed public extension registration and checked recording command only; real ordinary browser proof separate",
         "selection": "Pass: installed read-only injected recording authority, backward multibyte range, anchor deletion and explicit observer disposal only",
     })
-    print("SDK packed public lifecycle, recording change stream, extensions, selectors and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream, extensions, selectors, effects and boundary checks: Pass")
 
 
 if __name__ == "__main__":

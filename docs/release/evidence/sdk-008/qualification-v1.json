@@ -1,0 +1,555 @@
+{
+  "acceptedBase": {
+    "issue": 206,
+    "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+    "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+  },
+  "actualCurrent": {
+    "declaredGraph": {
+      "edges": 3,
+      "members": 6,
+      "violations": 0
+    },
+    "headless": {
+      "actualImportAttempts": {
+        "bun-installed": 0,
+        "node-installed": 0
+      },
+      "buildAuxiliary": "dist/index.aot.ts",
+      "declarations": 7,
+      "edges": 16,
+      "missingDeclaration": {
+        "checkerDiagnostic": "built-entry:missing-declaration:dist/extensions.d.ts",
+        "checkerExit": 1,
+        "otherRolesUnchanged": true,
+        "rebuildAttempted": false,
+        "removed": "dist/extensions.d.ts",
+        "stillAbsent": true,
+        "strictTypeDiagnostic": "TS2307: ./extensions.js",
+        "strictTypeExit": 1
+      },
+      "originalAndCopiedInstallUnchanged": true,
+      "publicTypes": 78,
+      "publicValues": 17,
+      "status": "Pass",
+      "steps": 10,
+      "watchpointCalibration": {
+        "bun-calibration": 15,
+        "node-calibration": 15
+      }
+    },
+    "hooks": {
+      "fail": 0,
+      "pass": 19
+    },
+    "packed": {
+      "nodeAndBunEffects": {
+        "bun": {
+          "domFree": true,
+          "fresh": {
+            "counts": {
+              "calls": 1,
+              "captures": 1,
+              "detached": 1,
+              "opens": 1,
+              "released": 1
+            },
+            "finalText": "seed1",
+            "oldCompletionChangedFresh": false,
+            "order": [
+              "visible:snapshot:zero",
+              "invoke:first",
+              "authority:first",
+              "visible:delta:first",
+              "confirmed:first",
+              "persistence:first",
+              "index:first",
+              "telemetry:first"
+            ],
+            "sameLexicalDistinctLineage": true,
+            "settlements": [
+              "persistence:first:fulfilled",
+              "index:first:fulfilled",
+              "telemetry:first:fulfilled"
+            ],
+            "starts": {
+              "index": [
+                "first"
+              ],
+              "persistence": [
+                "first"
+              ],
+              "telemetry": [
+                "first"
+              ]
+            },
+            "visible": [
+              "snapshot:zero",
+              "delta:first"
+            ]
+          },
+          "old": {
+            "counts": {
+              "calls": 2,
+              "captures": 1,
+              "detached": 1,
+              "opens": 1,
+              "released": 1
+            },
+            "finalText": "seed12",
+            "latestAfterClose": null,
+            "order": [
+              "visible:snapshot:zero",
+              "invoke:first",
+              "authority:first",
+              "visible:delta:first",
+              "confirmed:first",
+              "persistence:first",
+              "index:first",
+              "telemetry:first",
+              "invoke:second",
+              "authority:second",
+              "visible:delta:second",
+              "confirmed:second",
+              "index:second",
+              "telemetry:second"
+            ],
+            "settlements": [
+              "index:first:fulfilled",
+              "telemetry:first:fulfilled",
+              "index:second:fulfilled",
+              "telemetry:second:fulfilled"
+            ],
+            "starts": {
+              "index": [
+                "first",
+                "second"
+              ],
+              "persistence": [
+                "first"
+              ],
+              "telemetry": [
+                "first",
+                "second"
+              ]
+            },
+            "tokenCancelled": true,
+            "visible": [
+              "snapshot:zero",
+              "delta:first",
+              "delta:second"
+            ]
+          },
+          "privateSubpathRefused": true,
+          "resolved": "node_modules/solace-sdk/dist/index.js",
+          "runtime": "bun",
+          "scope": "installed local controlled recording effects only"
+        },
+        "node": {
+          "domFree": true,
+          "fresh": {
+            "counts": {
+              "calls": 1,
+              "captures": 1,
+              "detached": 1,
+              "opens": 1,
+              "released": 1
+            },
+            "finalText": "seed1",
+            "oldCompletionChangedFresh": false,
+            "order": [
+              "visible:snapshot:zero",
+              "invoke:first",
+              "authority:first",
+              "visible:delta:first",
+              "confirmed:first",
+              "persistence:first",
+              "index:first",
+              "telemetry:first"
+            ],
+            "sameLexicalDistinctLineage": true,
+            "settlements": [
+              "persistence:first:fulfilled",
+              "index:first:fulfilled",
+              "telemetry:first:fulfilled"
+            ],
+            "starts": {
+              "index": [
+                "first"
+              ],
+              "persistence": [
+                "first"
+              ],
+              "telemetry": [
+                "first"
+              ]
+            },
+            "visible": [
+              "snapshot:zero",
+              "delta:first"
+            ]
+          },
+          "old": {
+            "counts": {
+              "calls": 2,
+              "captures": 1,
+              "detached": 1,
+              "opens": 1,
+              "released": 1
+            },
+            "finalText": "seed12",
+            "latestAfterClose": null,
+            "order": [
+              "visible:snapshot:zero",
+              "invoke:first",
+              "authority:first",
+              "visible:delta:first",
+              "confirmed:first",
+              "persistence:first",
+              "index:first",
+              "telemetry:first",
+              "invoke:second",
+              "authority:second",
+              "visible:delta:second",
+              "confirmed:second",
+              "index:second",
+              "telemetry:second"
+            ],
+            "settlements": [
+              "index:first:fulfilled",
+              "telemetry:first:fulfilled",
+              "index:second:fulfilled",
+              "telemetry:second:fulfilled"
+            ],
+            "starts": {
+              "index": [
+                "first",
+                "second"
+              ],
+              "persistence": [
+                "first"
+              ],
+              "telemetry": [
+                "first",
+                "second"
+              ]
+            },
+            "tokenCancelled": true,
+            "visible": [
+              "snapshot:zero",
+              "delta:first",
+              "delta:second"
+            ]
+          },
+          "privateSubpathRefused": true,
+          "resolved": "node_modules/solace-sdk/dist/index.js",
+          "runtime": "node",
+          "scope": "installed local controlled recording effects only"
+        }
+      },
+      "privateTypeNegative": "TS2305 Lane, Notice, Offer",
+      "publicTypeNegative": "TS2339 no telemetry projection, TS2540 readonly cancellation, TS2322 finite lane",
+      "sourceProcedurePins": 43,
+      "status": "Pass",
+      "steps": 25
+    },
+    "repository": "Pass",
+    "rootBootstrap": {
+      "expectations": 125,
+      "fail": 0,
+      "pass": 17
+    },
+    "sdk": {
+      "expectations": 940,
+      "fail": 0,
+      "pass": 128,
+      "strictSourceFiles": 101,
+      "strictTestFiles": 272
+    }
+  },
+  "archive": {
+    "name": "solace-sdk-0.0.0.tgz",
+    "sha256": "b8d1b9d21054945314ca533971c70e783c2919c79d4dbcebf1ebd8aae34d8d9c",
+    "sha512Integrity": "sha512-l1psZXcXgF2yqYckUhS4WOewOeAYimKFQAX0bU4BQPXDWVL8+TLfTGMEsJAVKwOiLrwA/xgHWkbo2qWkonv1YA==",
+    "sizeBytes": 27083
+  },
+  "artifactRoles": [
+    {
+      "path": "dist/changes.d.ts",
+      "sha256": "2033fc61601b81cd967e917e17ab1d41bfff70465fabab7aa667379bd493e0c6",
+      "sizeBytes": 1771
+    },
+    {
+      "path": "dist/commands.d.ts",
+      "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+      "sizeBytes": 8953
+    },
+    {
+      "path": "dist/effects.d.ts",
+      "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+      "sizeBytes": 2457
+    },
+    {
+      "path": "dist/extensions.d.ts",
+      "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+      "sizeBytes": 6973
+    },
+    {
+      "path": "dist/index.d.ts",
+      "sha256": "17062b92d084feac548c0d7d8721b21bea42bcaded5b332b1f9e40a146d7baab",
+      "sizeBytes": 2412
+    },
+    {
+      "path": "dist/index.js",
+      "sha256": "2e7a0cfd5c62879a2bacd9282cacc4129ac117df92d8ee4c4a972ea0de5ce399",
+      "sizeBytes": 92195
+    },
+    {
+      "path": "dist/selection.d.ts",
+      "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+      "sizeBytes": 3074
+    },
+    {
+      "path": "dist/session.d.ts",
+      "sha256": "bbd37109a5da0ee7618c614bc736c9e47c28a99ff110fd5b7a376f662d92b3c5",
+      "sizeBytes": 4265
+    },
+    {
+      "path": "package.json",
+      "sha256": "fc0b34aafec88d449a01966ef4f138e5a505170e13449231aacfb2bc2f4dca9d",
+      "sizeBytes": 902
+    }
+  ],
+  "consumerInstalls": {
+    "frozen": {
+      "artifactsMatch": true,
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "83d3e2c9ac82de5b0e7cfc7fecdb93aecd5f5c41eed8c1bc9e4da2dd7c29c3db",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "f07b5bd3238c6005b38519005ad7356ce954524ba0de5b556217993219e509ba",
+        "sizeBytes": 411
+      }
+    },
+    "seed": {
+      "artifactsMatch": true,
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "83d3e2c9ac82de5b0e7cfc7fecdb93aecd5f5c41eed8c1bc9e4da2dd7c29c3db",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "f07b5bd3238c6005b38519005ad7356ce954524ba0de5b556217993219e509ba",
+        "sizeBytes": 411
+      }
+    }
+  },
+  "fixtureAdmission": {
+    "files": {
+      "consumer-effects.mjs": {
+        "bytes": 6579,
+        "sha256": "e90dcffea03e4724ddf4739980435ccc8433d202c39e10490d0ec25e1111ca5e"
+      },
+      "expected-observation-v1.json": {
+        "bytes": 1513,
+        "sha256": "5f1cce7555da5c9483d39ac96d30a134be8138659e79d494fcdac83093ffbafe"
+      },
+      "positive.ts": {
+        "bytes": 928,
+        "sha256": "f006c48bcd753a7b0c398ac600c1b0d2cee28daa730856260590bb088e7c2916"
+      },
+      "private-negative.ts": {
+        "bytes": 104,
+        "sha256": "3dae39c867246f0812983315153fa28f94b505bcfb119f93fc13476c128a1c4a"
+      },
+      "recording-effects-v1.json": {
+        "bytes": 1116,
+        "sha256": "80bfe0b19cce53b19f00dc17422e82f0d66b134f2107015cf991393ee4f956c1"
+      },
+      "type-negative.ts": {
+        "bytes": 252,
+        "sha256": "a4be63103f0eadc1d00bb1e2f98026e2d0c11fd51635c9b40747d890628bbf99"
+      }
+    },
+    "review": "New original source and separate installed literal fixtures independently desk-admitted QA before actual joined run.",
+    "sha256": "5d228ee11592cbbfee76cd00f6a67343213a6a664bda959e0f9a31541458fa31"
+  },
+  "issue": 191,
+  "measuredCommitChain": [
+    "cdcd2558d818826542a7d8b6b1a86a42043b076f 7af7fdb87408ff1b845a510c07dc6ce8e2edd32b test(sdk): pin reconstructed host effect recording fixture [SDK-008]",
+    "818b71bc2a5cbcf8e2c07be73e6da427ab184666 169f64b1ecd252bd487c9194f28a3629277e7524 feat(sdk): schedule bounded opt-in host effects [SDK-008]",
+    "a16444b7ea4192de4abe7eff954efa9bec1cb3e6 af2fad0de4d946eaec6ac617b55994310ec294c7 chore(sdk): align host effect comment with headless source fence [SDK-008]",
+    "1764f7aba2c45aad1f37c8f316f3327a8489baaf e14e655431541d75f2b1a84021193becc267f69d feat(sdk): expose opt-in effects at the closed headless entry [SDK-008]",
+    "25223505b5d3776151f43c1bc7cd9e3bbbc9fff1 427a2ab1f8ccb4956ae95d8c5b37f8bb5f1de620 test(sdk): pin independent installed host effects recording [SDK-008]",
+    "974b3a8ea6cbfa510569e0b3adf134515bd9cdcc caf527d0c0c4755bbb1babcaa775e6d55302417e test(sdk): qualify actual frozen host effects consumer [SDK-008]",
+    "66afcae36553c39335a7cbaf501a0851a72131ea 48e7bcb7680baa8156bc6f61838c843a19b5fc90 fix(sdk): match exact admitted effects value in packed root inventory [SDK-008]"
+  ],
+  "measuredPaths": {
+    "packages/sdk/package.json": {
+      "bytes": 902,
+      "sha256": "fc0b34aafec88d449a01966ef4f138e5a505170e13449231aacfb2bc2f4dca9d"
+    },
+    "packages/sdk/scripts/check-headless.ts": {
+      "bytes": 13163,
+      "sha256": "0076da021dabea9ff61b8e82d41a958e3ad35e12e36349f7209eed1e4f085421"
+    },
+    "packages/sdk/src/effects.ts": {
+      "bytes": 8551,
+      "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+    },
+    "packages/sdk/src/index.ts": {
+      "bytes": 2602,
+      "sha256": "c02188dece6bfc86aeb1052e6256e31b7e82a5ad1151ed25e1b94ed96535993f"
+    },
+    "packages/sdk/test/effects.test.ts": {
+      "bytes": 15916,
+      "sha256": "8d205d0e800dbf288bd017b5dd577ce328ffbbfe87b36a199d259f1e6a063946"
+    },
+    "packages/sdk/test/headless.test.ts": {
+      "bytes": 10759,
+      "sha256": "47b034616a0fceb30939a1ccf8fcab94c64684a2ca1eabdc66f0452af3b17389"
+    },
+    "packages/sdk/test/tsconfig.effects-source.json": {
+      "bytes": 72,
+      "sha256": "6b85c51d7af42367f07c733ab6a5cc7fe4e7f4ad8005b241e4beda965d98a104"
+    },
+    "packages/sdk/test/tsconfig.effects.json": {
+      "bytes": 75,
+      "sha256": "7340faf8d5c1d53c28eac3d87761af02a787e432d82f8f4ecde0fdcce8ef0ca6"
+    },
+    "packages/sdk/test/verify-packed.py": {
+      "bytes": 36078,
+      "sha256": "02935665e16f0475fbd030f7d76b7a25efa31385aac16d8024faf7711cb0fd32"
+    },
+    "packages/sdk/tsconfig.json": {
+      "bytes": 405,
+      "sha256": "4b0635ead4274341fc5304a9aaea6daadfba1c717321cd646f66d1f16d2d97d9"
+    },
+    "scripts/check-bun-workspace.ts": {
+      "bytes": 5256,
+      "sha256": "9b974dfc123726c013c850ff72cfe69699a4436266c48e6ad20356e5eea3d812"
+    },
+    "tests/fixtures/sdk/effects-v1/consumer-effects.mjs": {
+      "bytes": 6579,
+      "sha256": "e90dcffea03e4724ddf4739980435ccc8433d202c39e10490d0ec25e1111ca5e"
+    },
+    "tests/fixtures/sdk/effects-v1/expected-observation-v1.json": {
+      "bytes": 1513,
+      "sha256": "5f1cce7555da5c9483d39ac96d30a134be8138659e79d494fcdac83093ffbafe"
+    },
+    "tests/fixtures/sdk/effects-v1/fixture-admission-v1.json": {
+      "bytes": 2160,
+      "sha256": "5d228ee11592cbbfee76cd00f6a67343213a6a664bda959e0f9a31541458fa31"
+    },
+    "tests/fixtures/sdk/effects-v1/positive.ts": {
+      "bytes": 928,
+      "sha256": "f006c48bcd753a7b0c398ac600c1b0d2cee28daa730856260590bb088e7c2916"
+    },
+    "tests/fixtures/sdk/effects-v1/private-negative.ts": {
+      "bytes": 104,
+      "sha256": "3dae39c867246f0812983315153fa28f94b505bcfb119f93fc13476c128a1c4a"
+    },
+    "tests/fixtures/sdk/effects-v1/recording-effects-v1.json": {
+      "bytes": 1116,
+      "sha256": "80bfe0b19cce53b19f00dc17422e82f0d66b134f2107015cf991393ee4f956c1"
+    },
+    "tests/fixtures/sdk/effects-v1/type-negative.ts": {
+      "bytes": 252,
+      "sha256": "a4be63103f0eadc1d00bb1e2f98026e2d0c11fd51635c9b40747d890628bbf99"
+    },
+    "tests/workspace/bun-bootstrap.test.ts": {
+      "bytes": 9561,
+      "sha256": "ce7af7eba4aa5a9533e6805a70751354da513d747d13dbbc10ab6ec550a3a489"
+    }
+  },
+  "measuredSource": {
+    "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "45ff03b0f35136d6d7f7773099f0de171ae12b054f9fab422cd1d3355ec244c9",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "66afcae36553c39335a7cbaf501a0851a72131ea",
+    "sourceTree": "48e7bcb7680baa8156bc6f61838c843a19b5fc90"
+  },
+  "notQualified": [
+    "real Rust authority or browser",
+    "actual host persistence/index/telemetry or durable acknowledgment",
+    "timing/performance",
+    "registry release",
+    "desktop/mobile/physical assistive technology",
+    "arbitrary host/security/network isolation"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 9983,
+      "sha256": "2fbb0effd5134e6121f75025a5fec4b5426996f27071ce2a4eccd8078a977f16"
+    },
+    "bun-effects-observation.json": {
+      "bytes": 1402,
+      "sha256": "435d53f4191a4f9c96e595bf409bec7a835a9099a14f236746358671dd8517db"
+    },
+    "declared-graph.json": {
+      "bytes": 2686,
+      "sha256": "c9de97b9722de06c07047584146798dcbe2bddaf74345c1e99f451c8c918192e"
+    },
+    "headless-entry-receipt.json": {
+      "bytes": 44452,
+      "sha256": "1fcf5c92d80aecf54a9e3ae160aede043cccf03f7fe1daff304b44fac836a117"
+    },
+    "node-effects-observation.json": {
+      "bytes": 1403,
+      "sha256": "716464c5f1e170ad0d67fbba09f8cadde2c4fe13d8a8407356f614f81eae03e7"
+    },
+    "observations-v1.json": {
+      "bytes": 104681,
+      "sha256": "09cc8eb4d89c1141444095f7cfd4609a06851ae781a987fdfc53efa0f3ba9492"
+    },
+    "packed-effects-receipt.json": {
+      "bytes": 29792,
+      "sha256": "43cc8d342c6d061adb55f61d1934ebd1f2c5d6e60e88dbfbb7c778c4e42879b4"
+    }
+  },
+  "priorObservedDistinct": {
+    "correction": "One exact prior test-array literal addition, no effect runtime behavior change.",
+    "isolatedFullRefusal": {
+      "fail": 1,
+      "pass": 99,
+      "reason": "headless:sources; shared unregistered new source held"
+    },
+    "isolatedScope": {
+      "expectations": 736,
+      "fail": 0,
+      "pass": 74,
+      "strictSourceFiles": 98,
+      "strictTestFiles": 259
+    },
+    "joinedRegistrationRed": [
+      "headless:sources",
+      "absent attachHostEffects root value",
+      "exact root checker stdout mismatch"
+    ],
+    "lostHistoricalRaw": "Unavailable after managed reset, no reattribution.",
+    "lostHistoricalRevision": "a65dadbfeabd90cc50f7e494c0b25a22cb9d8463",
+    "partialPackRevision": "974b3a8ea6cbfa510569e0b3adf134515bd9cdcc",
+    "partialPackStatus": "Fail: prior exact general consumer value list omitted sole new public attachHostEffects. No final receipt, raw actual driver/node logs preserved; copied actual installed calibration only.",
+    "partialPackTree": "caf527d0c0c4755bbb1babcaa775e6d55302417e",
+    "reconstructedRevision": "8bdd67cbe6a2c8f8f5f557bf7041c4a78a7b8e1a",
+    "reconstructedTree": "a21f38910011b76aa9263ed1e3db9b37ed9d2ba9"
+  },
+  "schema": "solace.sdk008-host-effects-qualification.v1",
+  "status": "Pass scoped private local recording only",
+  "tools": {
+    "bun": {
+      "revision": "1.5.0+9749a871a",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "node": {
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+      "version": "v24.24.0"
+    }
+  }
+}

@@ -140,7 +140,7 @@ if (rootEntryExists(sdk) || [...visiblePaths].some(path => path.startsWith("pack
       fail(/^headless:[a-z-]+$/.test(reason) ? reason : "SDK headless boundary check failed.");
     }
     const output = new TextDecoder().decode(checked.stdout).trim();
-    if (output !== "SDK headless boundary: private dependency-free entry, lifecycle, commands, change stream, extension and selection modules") {
+    if (output !== "SDK headless boundary: private dependency-free entry, lifecycle, commands, change stream, extension, selection and host effects modules") {
       fail("SDK headless boundary checker result is invalid.");
     }
     console.log(output);

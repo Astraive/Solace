@@ -230,7 +230,7 @@ test("frozen install rejects a new local dependency without altering the origina
 
 test("root check runs the headless SDK boundary for a visible package", () => {
   const f = fixture();
-  for (const name of ["package.json", "tsconfig.json", "src/index.ts", "src/session.ts", "src/commands.ts", "src/changes.ts", "src/extensions.ts", "src/selection.ts", "scripts/check-headless.ts"]) {
+  for (const name of ["package.json", "tsconfig.json", "src/index.ts", "src/session.ts", "src/commands.ts", "src/changes.ts", "src/extensions.ts", "src/selection.ts", "src/effects.ts", "scripts/check-headless.ts"]) {
     f.write(`packages/sdk/${name}`, readFileSync(join(root, "packages/sdk", name), "utf8"));
   }
   const accepted = f.check();
