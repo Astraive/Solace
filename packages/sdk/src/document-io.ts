@@ -198,18 +198,24 @@ function assessment(value: unknown, length: number): PortableAssessment {
     findingCount:integer(r.findingCount,MAX_FINDINGS),diagnostic:r.diagnostic === null ? null : diagnostic(r.diagnostic),
     identity,reportLimit,hostAdmission:one(r.hostAdmission,["known-pending","preservation-required","not-admitted"] as const)});
 }
-function knownEligible(a: PortableAssessment): boolean {
-  const i = a.identity;
-  return a.outcome === "validated-compatible" && a.coverage === "complete" && a.hostAdmission === "known-pending"
-    && a.findingCount === 0 && a.diagnostic === null && a.reportLimit === null && i !== null
-    && i.format === TARGET.format && i.formatVersion === TARGET.formatVersion && i.encoding === TARGET.encoding
+function knownIdentity(i: PortableIdentity | null): i is PortableIdentity {
+  return i !== null && i.format === TARGET.format && i.formatVersion === TARGET.formatVersion && i.encoding === TARGET.encoding
     && i.schemaId === "solace.review-core" && i.schemaVersion === 1 && i.validationProfile === "core-validation-v1"
-    && i.segmentationProfile === "uax29-17.0.0-default-egc" && i.requiredFeatures === 0 && i.optionalFeatures === 0;
+    && i.segmentationProfile === "uax29-17.0.0-default-egc" && i.requiredFeatures === 0;
+}
+function knownEligible(a: PortableAssessment): boolean {
+  return a.outcome === "validated-compatible" && a.coverage === "complete" && a.hostAdmission === "known-pending"
+    && a.findingCount === 0 && a.diagnostic === null && a.reportLimit === null
+    && knownIdentity(a.identity) && a.identity.optionalFeatures === 0;
 }
 function report(a: PortableAssessment): PortableReport {
+  // Preserve the adapter's exact finite assessment, but never turn a
+  // contradictory failure or incomplete identity into affirmative preservation.
+  const opaque = a.outcome === "inspection-only-preserved" && a.coverage === "complete"
+    && a.hostAdmission === "preservation-required" && a.reportLimit === null && a.diagnostic === null
+    && knownIdentity(a.identity) && a.identity.optionalFeatures > 0 && a.findingCount > 0;
   return Object.freeze({assessment:a,lossDisposition:knownEligible(a) ? "none"
-    : a.outcome === "inspection-only-preserved" && a.coverage === "complete"
-      && a.hostAdmission === "preservation-required" && a.reportLimit === null ? "opaque-preserved-inspection-only" : "not-assessed"});
+    : opaque ? "opaque-preserved-inspection-only" : "not-assessed"});
 }
 function checkHeld(stream: ChangeStream, held: BindingContext, capture: boolean): DocumentIOReason | null {
   if (stream.state === "disposed") return "disposed";

@@ -287,3 +287,22 @@ test("accepted ordinary edit during independent recording export fences stale by
   expect(stream.view).toEqual(edited);expect(port.invokes).toBe(1);expect(port.captures).toBe(1);
   await session.dispose();
 });
+test("a contradictory inspection-only envelope cannot certify preserved opaque content",async()=>{
+  const {authority,io,session,stream}=await setup();const old=stream.view;
+  const validOpaque=assessment(opaque.length,{outcome:"inspection-only-preserved",hostAdmission:"preservation-required",
+    findingCount:3,identity:{...identity,optionalFeatures:3}});
+  const inconsistent:PortableAssessment[]=[
+    {...validOpaque,diagnostic:lossDiagnostic},
+    {...validOpaque,identity:null},
+    {...validOpaque,identity:{...identity,optionalFeatures:0}},
+    {...validOpaque,identity:{...identity,optionalFeatures:3,requiredFeatures:1}},
+    {...validOpaque,identity:{...identity,optionalFeatures:3,formatVersion:2}},
+    {...validOpaque,findingCount:0},
+  ];
+  for(const report of inconsistent){
+    authority.previewHook=()=>({kind:"previewed",assessment:report,candidate:null});
+    expect(await io.previewImport(importRequest(opaque))).toEqual({kind:"not-admitted",report:{assessment:report,lossDisposition:"not-assessed"}});
+  }
+  expect(authority.previews).toBe(inconsistent.length);expect(authority.opened).toHaveLength(1);expect(authority.accepts).toBe(0);
+  expect(stream.view).toBe(old);await session.dispose();
+});
