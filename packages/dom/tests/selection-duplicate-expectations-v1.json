@@ -1,0 +1,49 @@
+{
+  "schema": "solace.dom004-independent-duplicate-mapper-control-v1",
+  "issue": 176,
+  "status": "Not run",
+  "scope": "Root specifically approved one separate finite same-attachment duplicate mapper no-call contrast. Does not alter either original primary or pending/forged supplemental bank, no extra capability or authority.",
+  "primary": {
+    "bytes": 42056,
+    "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+  },
+  "supplement": {
+    "bytes": 7297,
+    "sha256": "5d19d6373f1efdb7c5614409e505dd439005d16b37f4ebca8ec54660d1473865"
+  },
+  "control": {
+    "id": "duplicate-current-mapper",
+    "afterSupplementalRow": "genuine-token-still-usable",
+    "beforeSupplementalRow": "cleanup",
+    "action": "While actual original mapper is still attached to its current real ready keyed DOM owner r0 and valid genuine C token, attempt a second mapper for the same exact attachment/owner through actual supported construction route. Expect explicit finite duplicate-owner refusal before adding any observer subscription, invoking reader, capturing, changing native selection or document. Existing mapper remains current and exact genuine token may be restored again without another reader. Record actual finite refusal reason and actual caller-delegated attach/detach ledger, original live mapper chain. No additional real lineage or cloned owner.",
+    "expected": {
+      "readerCount": 2,
+      "authorityInvokes": 0,
+      "captureCount": 1,
+      "existingMapperStillUsable": true,
+      "duplicateCreated": false,
+      "extraSubscriptionDelta": 0,
+      "extraReaderDelta": 0,
+      "extraInvokeDelta": 0,
+      "extraCaptureDelta": 0,
+      "selectionUnchanged": {
+        "anchor": {
+          "id": "C",
+          "utf16Offset": 2
+        },
+        "focus": {
+          "id": "C",
+          "utf16Offset": 2
+        }
+      },
+      "contextUnchanged": {
+        "documentId": "dom-selection-recording",
+        "lineageId": "selection-pending-separate",
+        "revision": "r0"
+      },
+      "callerFinalDetach": 1,
+      "callerFinalRelease": 1
+    },
+    "note": "Duplicate contrast is one additional actual row only when root-authorized implementation supports exact route; do not change 32/17 primary or 7-row supplemental source bytes. Keep independent counters and actual output. No broad concurrent security claim."
+  }
+}

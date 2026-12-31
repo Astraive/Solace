@@ -1,0 +1,208 @@
+{
+  "schema": "solace.dom004-independent-native-pending-token-supplement-v1",
+  "issue": 176,
+  "status": "Not run",
+  "scope": "Root-approved separate finite native pending-selection and forged-token owner control. Original primary 32-row/17-read bank unchanged. A fresh distinct genuine recording owner and one current view; no real ABI5/engine, broad selection feature, generic token API, or extra authority. Actual run only if exact implementation supports these routes after owner TDD.",
+  "primaryBank": {
+    "bytes": 42056,
+    "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+  },
+  "basis": {
+    "revision": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+    "tree": "cd4c7f74d049d009a57522d1cec142502b316d0d",
+    "exactRelevantPrimaryPinsUnchanged": true
+  },
+  "fixture": {
+    "context": {
+      "documentId": "dom-selection-recording",
+      "lineageId": "selection-pending-separate",
+      "revision": "r0"
+    },
+    "rootChildren": [
+      "A",
+      "G"
+    ],
+    "groupChildren": [
+      "Z",
+      "C"
+    ],
+    "leaves": {
+      "A": "plain",
+      "Z": "q👩‍💻w",
+      "C": "éZ"
+    },
+    "exactPrimaryModelIdentityExceptFreshLineage": true,
+    "initialReaderCalls": 0,
+    "initialCommands": 0,
+    "initialExplicitCapture": 1
+  },
+  "trace": [
+    {
+      "id": "native-ready",
+      "status": "Not run",
+      "action": "Fresh real scoped recording owner read-only keyed DOM and actual local native Selection, observed current r0 and actual owned text identities, no commands or implicit reader",
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 0,
+        "invokeCount": 0,
+        "viewUnchanged": true
+      }
+    },
+    {
+      "id": "defer-native-A",
+      "status": "Not run",
+      "action": "Set actual native collapsed A Text UTF16 u3 affinity after and invoke actual native-selection mapper; keep same current r0 view and settle gate pending after reader actually entered once",
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "A",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 3
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 1,
+        "invokeCount": 0,
+        "tokenNotYetReturned": true
+      }
+    },
+    {
+      "id": "native-changed-while-pending",
+      "status": "Not run",
+      "action": "Set actual native Selection on different current owned C Text u2 (same exact r0 context/view/no accepted stream delta, recover or command); observe actual new anchor/focus identity and offset; release pending original reader's valid A answer",
+      "readerSettles": {
+        "kind": "mapped-caret",
+        "endpoint": {
+          "blockId": "A",
+          "utf8Byte": 3,
+          "utf16CodeUnit": 3,
+          "graphemeOrdinal": 3,
+          "affinity": "after",
+          "adjusted": false,
+          "lastMechanicalByte": 3
+        }
+      },
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 1,
+        "invokeCount": 0,
+        "resultClass": "stale-native-position",
+        "noAcceptedToken": true,
+        "actualSelection": {
+          "anchor": {
+            "id": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "id": "C",
+            "utf16Offset": 2
+          }
+        },
+        "viewAndRevisionUnchanged": true,
+        "modelAndTextUnchanged": true
+      }
+    },
+    {
+      "id": "map-current-C",
+      "status": "Not run",
+      "action": "Map newly actual native C same u2 collapsed, affinity before; return and retain genuine fresh token; restore using current owner/no additional reader",
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        }
+      },
+      "readerResult": {
+        "kind": "mapped-caret",
+        "endpoint": {
+          "blockId": "C",
+          "utf8Byte": 3,
+          "utf16CodeUnit": 2,
+          "graphemeOrdinal": 1,
+          "affinity": "before",
+          "adjusted": false,
+          "lastMechanicalByte": 3
+        }
+      },
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 2,
+        "invokeCount": 0,
+        "genuineTokenRestoreAccepted": true,
+        "actualSelection": {
+          "anchor": {
+            "id": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "id": "C",
+            "utf16Offset": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "forged-token-shape",
+      "status": "Not run",
+      "action": "Attempt false plain token object structurally mimicking publicly visible token fields or exact shape without minted identity; do not read underlying private object or invent capabilities. Actual current native selection intentionally remains C u2.",
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 2,
+        "invokeCount": 0,
+        "resultClass": "invalid-token-or-owner",
+        "noAcceptedToken": true,
+        "nativeSelectionUnchanged": true,
+        "viewContextUnchanged": true
+      },
+      "note": "Test only actual supported public token input route. Exact same genuine token stays valid; no arbitrary object getter/engine exploit. If token opaque typed only, explicit disposable unsafe cast of original synthetic object allowed for local negative with truthful source scope."
+    },
+    {
+      "id": "genuine-token-still-usable",
+      "status": "Not run",
+      "action": "Restore genuine locally minted C token again at exact unchanged context/view, with actual same native C u2; prior refused clone must not poison owner",
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 2,
+        "invokeCount": 0,
+        "genuineTokenRestoreAccepted": true,
+        "nativeSelectionUnchanged": true
+      }
+    },
+    {
+      "id": "cleanup",
+      "status": "Not run",
+      "action": "Dispose owner mapper/DOM attachment and explicitly caller-owned observer/session. No retained owned children, no command, no extra reader. Old genuine token on disposed mapper must reject if supported by exact API.",
+      "expected": {
+        "captureCount": 1,
+        "readerCount": 2,
+        "invokeCount": 0,
+        "primaryCallerDetach": 1,
+        "primaryCallerRelease": 1,
+        "ownedChildren": 0,
+        "oldTokenNotRestored": true
+      }
+    }
+  ],
+  "expectedCumulative": {
+    "primaryRowsUnaffected": 32,
+    "primaryReaderCallsUnaffected": 17,
+    "supplementalRows": 7,
+    "supplementalActualReaderCalls": 2,
+    "supplementalActualCommandInvokes": 0,
+    "supplementalExplicitCaptureCalls": 1
+  },
+  "exclusions": [
+    "Root approved pending-native stale and forged token only. No new mapper-duplication API or broadened extra route under this addendum.",
+    "Do not conflate same revision stale native selection with same-opaque revision capture reset primary control.",
+    "No duplicate runtime, generalized real authority, or product performance/security claim. Actual refusal codes are finite owner terminology; preserve exact observed codes and no-call evidence."
+  ]
+}
