@@ -1,0 +1,1485 @@
+{
+  "archive": {
+    "name": "solace-sdk-0.0.0.tgz",
+    "sha256": "7e6f051ed8f6f66447f0f0fd782fe57bb94c0ee8f25f5bebf709cd6a562948d5",
+    "sha512Integrity": "sha512-GCoVmC0I1ZxWv+AUqBQRcfC1gnLvtQLcjm94KwbMNeU/9YoHcjQirDam4fWWETizVlLiOGyKLPmhGFRN3AJESg==",
+    "sizeBytes": 31745
+  },
+  "artifacts": {
+    "dist/changes.d.ts": {
+      "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+      "sizeBytes": 1861
+    },
+    "dist/commands.d.ts": {
+      "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+      "sizeBytes": 8953
+    },
+    "dist/document-io.d.ts": {
+      "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+      "sizeBytes": 6029
+    },
+    "dist/effects.d.ts": {
+      "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+      "sizeBytes": 2457
+    },
+    "dist/extensions.d.ts": {
+      "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+      "sizeBytes": 6973
+    },
+    "dist/index.d.ts": {
+      "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+      "sizeBytes": 3033
+    },
+    "dist/index.js": {
+      "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+      "sizeBytes": 108685
+    },
+    "dist/selection.d.ts": {
+      "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+      "sizeBytes": 3074
+    },
+    "dist/session.d.ts": {
+      "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+      "sizeBytes": 4351
+    },
+    "package.json": {
+      "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+      "sizeBytes": 927
+    }
+  },
+  "browserRuntime": "Not run",
+  "closure": {
+    "declarationEdges": [
+      {
+        "from": "dist/changes.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/changes.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/commands.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/effects.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/effects.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/extensions.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/extensions.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/document-io.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/effects.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/extensions.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/selection.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/session.d.ts"
+      }
+    ],
+    "declarations": [
+      "dist/changes.d.ts",
+      "dist/commands.d.ts",
+      "dist/document-io.d.ts",
+      "dist/effects.d.ts",
+      "dist/extensions.d.ts",
+      "dist/index.d.ts",
+      "dist/selection.d.ts",
+      "dist/session.d.ts"
+    ],
+    "runtimeEntry": "dist/index.js",
+    "typeRoot": "dist/index.d.ts"
+  },
+  "consumerProcedure": {
+    "expected-values.json": {
+      "sha256": "44f4ad788d6fc668b36687b2c24caaceb7d46f532ea8c99876972ca35741a1c5",
+      "sizeBytes": 487
+    },
+    "probe-import.mjs": {
+      "sha256": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56",
+      "sizeBytes": 6438
+    },
+    "public.json": {
+      "sha256": "15ffc411737dcbad8d9d361cdf67102f1baa325a19e03eeee48aa08a8381367c",
+      "sizeBytes": 242
+    },
+    "public.ts": {
+      "sha256": "eb3aad9336b41ee0313cbb6163890f50a3e35001750d7ea0d35f0590b53051f5",
+      "sizeBytes": 2828
+    }
+  },
+  "copiedInstallAfter": {
+    "installerMetadata": {
+      "name": ".bun-tag",
+      "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+      "sizeBytes": 95
+    },
+    "lock": {
+      "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+      "sizeBytes": 411
+    },
+    "manifest": {
+      "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+      "sizeBytes": 160
+    },
+    "roles": {
+      "dist/changes.d.ts": {
+        "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+        "sizeBytes": 1861
+      },
+      "dist/commands.d.ts": {
+        "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+        "sizeBytes": 8953
+      },
+      "dist/document-io.d.ts": {
+        "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+        "sizeBytes": 6029
+      },
+      "dist/effects.d.ts": {
+        "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+        "sizeBytes": 2457
+      },
+      "dist/extensions.d.ts": {
+        "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+        "sizeBytes": 6973
+      },
+      "dist/index.d.ts": {
+        "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+        "sizeBytes": 3033
+      },
+      "dist/index.js": {
+        "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+        "sizeBytes": 108685
+      },
+      "dist/selection.d.ts": {
+        "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+        "sizeBytes": 3074
+      },
+      "dist/session.d.ts": {
+        "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+        "sizeBytes": 4351
+      },
+      "package.json": {
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+        "sizeBytes": 927
+      }
+    }
+  },
+  "copiedInstallBefore": {
+    "installerMetadata": {
+      "name": ".bun-tag",
+      "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+      "sizeBytes": 95
+    },
+    "lock": {
+      "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+      "sizeBytes": 411
+    },
+    "manifest": {
+      "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+      "sizeBytes": 160
+    },
+    "roles": {
+      "dist/changes.d.ts": {
+        "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+        "sizeBytes": 1861
+      },
+      "dist/commands.d.ts": {
+        "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+        "sizeBytes": 8953
+      },
+      "dist/document-io.d.ts": {
+        "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+        "sizeBytes": 6029
+      },
+      "dist/effects.d.ts": {
+        "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+        "sizeBytes": 2457
+      },
+      "dist/extensions.d.ts": {
+        "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+        "sizeBytes": 6973
+      },
+      "dist/index.d.ts": {
+        "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+        "sizeBytes": 3033
+      },
+      "dist/index.js": {
+        "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+        "sizeBytes": 108685
+      },
+      "dist/selection.d.ts": {
+        "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+        "sizeBytes": 3074
+      },
+      "dist/session.d.ts": {
+        "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+        "sizeBytes": 4351
+      },
+      "package.json": {
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+        "sizeBytes": 927
+      }
+    }
+  },
+  "host": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "missingDeclaration": {
+    "checkerDiagnostic": "built-entry:missing-declaration:dist/extensions.d.ts",
+    "checkerExit": 1,
+    "otherRolesUnchanged": true,
+    "rebuildAttempted": false,
+    "removed": "dist/extensions.d.ts",
+    "stillAbsent": true,
+    "strictTypeDiagnostic": "TS2307: ./extensions.js",
+    "strictTypeExit": 1
+  },
+  "observations": {
+    "bun-calibration": {
+      "actualStatus": "Pass",
+      "domFreeBefore": true,
+      "factoryInvocations": 0,
+      "factorySupplied": false,
+      "guardAttempts": 15,
+      "guardIntact": true,
+      "guardRestored": true,
+      "importExecuted": false,
+      "importSucceeded": false,
+      "mode": "calibration",
+      "privateSubpaths": [],
+      "runtime": "bun",
+      "schema": "solace.sdk010-headless-import-observation.v1",
+      "valueExports": [],
+      "watchpoints": [
+        {
+          "attempts": 1,
+          "id": "window",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "document",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "navigator",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "HTMLElement",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "customElements",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "fetch",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "WebSocket",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "XMLHttpRequest",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "EventSource",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "Worker",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "WebAssembly",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "localStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "sessionStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "process.dlopen",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "process.getBuiltinModule",
+          "initialOwnProperty": true
+        }
+      ]
+    },
+    "bun-installed": {
+      "actualStatus": "Pass",
+      "domFreeBefore": true,
+      "factoryInvocations": 0,
+      "factorySupplied": false,
+      "guardAttempts": 0,
+      "guardIntact": true,
+      "guardRestored": true,
+      "importExecuted": true,
+      "importSucceeded": true,
+      "mode": "installed",
+      "privateSubpaths": [
+        {
+          "importCode": "ERR_MODULE_NOT_FOUND",
+          "physicalFilePresent": true,
+          "refused": true,
+          "resolveCode": "ERR_MODULE_NOT_FOUND",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/dist/index.js"
+        },
+        {
+          "importCode": "ERR_MODULE_NOT_FOUND",
+          "physicalFilePresent": true,
+          "refused": true,
+          "resolveCode": "ERR_MODULE_NOT_FOUND",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/dist/index.d.ts"
+        },
+        {
+          "importCode": "ERR_MODULE_NOT_FOUND",
+          "physicalFilePresent": false,
+          "refused": true,
+          "resolveCode": "ERR_MODULE_NOT_FOUND",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/extensions"
+        }
+      ],
+      "resolved": "node_modules/solace-sdk/dist/index.js",
+      "runtime": "bun",
+      "schema": "solace.sdk010-headless-import-observation.v1",
+      "valueExports": [
+        "DocumentIOError",
+        "ExtensionLifecycleError",
+        "PortableImportRefusal",
+        "SDK_COMPACT_DELIVERY_VERSION",
+        "SDK_DOCUMENT_IO_VERSION",
+        "SDK_EXTENSION_CONTRACT",
+        "SDK_SELECTION_READ_VERSION",
+        "SDK_SESSION_CONTRACT",
+        "SelectionStateError",
+        "SessionLifecycleError",
+        "attachChanges",
+        "attachHostEffects",
+        "createDocumentIO",
+        "invokeRegisteredCommand",
+        "observeSelection",
+        "openRegisteredSession",
+        "openSession",
+        "registerExtensions",
+        "resolveRegisteredRenderer",
+        "submitBatch",
+        "submitCommand"
+      ],
+      "watchpoints": [
+        {
+          "attempts": 0,
+          "id": "window",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "document",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "navigator",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "HTMLElement",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "customElements",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "fetch",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "WebSocket",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "XMLHttpRequest",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "EventSource",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "Worker",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "WebAssembly",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "localStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "sessionStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "process.dlopen",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "process.getBuiltinModule",
+          "initialOwnProperty": true
+        }
+      ]
+    },
+    "node-calibration": {
+      "actualStatus": "Pass",
+      "domFreeBefore": true,
+      "factoryInvocations": 0,
+      "factorySupplied": false,
+      "guardAttempts": 15,
+      "guardIntact": true,
+      "guardRestored": true,
+      "importExecuted": false,
+      "importSucceeded": false,
+      "mode": "calibration",
+      "privateSubpaths": [],
+      "runtime": "node",
+      "schema": "solace.sdk010-headless-import-observation.v1",
+      "valueExports": [],
+      "watchpoints": [
+        {
+          "attempts": 1,
+          "id": "window",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "document",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "navigator",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "HTMLElement",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "customElements",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "fetch",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "WebSocket",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "XMLHttpRequest",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "EventSource",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "Worker",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "WebAssembly",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "localStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "sessionStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 1,
+          "id": "process.dlopen",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 1,
+          "id": "process.getBuiltinModule",
+          "initialOwnProperty": true
+        }
+      ]
+    },
+    "node-installed": {
+      "actualStatus": "Pass",
+      "domFreeBefore": true,
+      "factoryInvocations": 0,
+      "factorySupplied": false,
+      "guardAttempts": 0,
+      "guardIntact": true,
+      "guardRestored": true,
+      "importExecuted": true,
+      "importSucceeded": true,
+      "mode": "installed",
+      "privateSubpaths": [
+        {
+          "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "physicalFilePresent": true,
+          "refused": true,
+          "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/dist/index.js"
+        },
+        {
+          "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "physicalFilePresent": true,
+          "refused": true,
+          "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/dist/index.d.ts"
+        },
+        {
+          "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "physicalFilePresent": false,
+          "refused": true,
+          "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+          "resolveRefused": true,
+          "specifier": "solace-sdk/extensions"
+        }
+      ],
+      "resolved": "node_modules/solace-sdk/dist/index.js",
+      "runtime": "node",
+      "schema": "solace.sdk010-headless-import-observation.v1",
+      "valueExports": [
+        "DocumentIOError",
+        "ExtensionLifecycleError",
+        "PortableImportRefusal",
+        "SDK_COMPACT_DELIVERY_VERSION",
+        "SDK_DOCUMENT_IO_VERSION",
+        "SDK_EXTENSION_CONTRACT",
+        "SDK_SELECTION_READ_VERSION",
+        "SDK_SESSION_CONTRACT",
+        "SelectionStateError",
+        "SessionLifecycleError",
+        "attachChanges",
+        "attachHostEffects",
+        "createDocumentIO",
+        "invokeRegisteredCommand",
+        "observeSelection",
+        "openRegisteredSession",
+        "openSession",
+        "registerExtensions",
+        "resolveRegisteredRenderer",
+        "submitBatch",
+        "submitCommand"
+      ],
+      "watchpoints": [
+        {
+          "attempts": 0,
+          "id": "window",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "document",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "navigator",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "HTMLElement",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "customElements",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "fetch",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "WebSocket",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "XMLHttpRequest",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "EventSource",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "Worker",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "WebAssembly",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "localStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "sessionStorage",
+          "initialOwnProperty": false
+        },
+        {
+          "attempts": 0,
+          "id": "process.dlopen",
+          "initialOwnProperty": true
+        },
+        {
+          "attempts": 0,
+          "id": "process.getBuiltinModule",
+          "initialOwnProperty": true
+        }
+      ]
+    }
+  },
+  "originalInstallAfter": {
+    "frozen": {
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+        "sizeBytes": 411
+      },
+      "manifest": {
+        "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+        "sizeBytes": 160
+      },
+      "roles": {
+        "dist/changes.d.ts": {
+          "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+          "sizeBytes": 1861
+        },
+        "dist/commands.d.ts": {
+          "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+          "sizeBytes": 8953
+        },
+        "dist/document-io.d.ts": {
+          "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+          "sizeBytes": 6029
+        },
+        "dist/effects.d.ts": {
+          "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+          "sizeBytes": 2457
+        },
+        "dist/extensions.d.ts": {
+          "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+          "sizeBytes": 6973
+        },
+        "dist/index.d.ts": {
+          "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+          "sizeBytes": 3033
+        },
+        "dist/index.js": {
+          "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+          "sizeBytes": 108685
+        },
+        "dist/selection.d.ts": {
+          "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+          "sizeBytes": 3074
+        },
+        "dist/session.d.ts": {
+          "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+          "sizeBytes": 4351
+        },
+        "package.json": {
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+          "sizeBytes": 927
+        }
+      }
+    },
+    "seed": {
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+        "sizeBytes": 411
+      },
+      "manifest": {
+        "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+        "sizeBytes": 160
+      },
+      "roles": {
+        "dist/changes.d.ts": {
+          "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+          "sizeBytes": 1861
+        },
+        "dist/commands.d.ts": {
+          "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+          "sizeBytes": 8953
+        },
+        "dist/document-io.d.ts": {
+          "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+          "sizeBytes": 6029
+        },
+        "dist/effects.d.ts": {
+          "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+          "sizeBytes": 2457
+        },
+        "dist/extensions.d.ts": {
+          "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+          "sizeBytes": 6973
+        },
+        "dist/index.d.ts": {
+          "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+          "sizeBytes": 3033
+        },
+        "dist/index.js": {
+          "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+          "sizeBytes": 108685
+        },
+        "dist/selection.d.ts": {
+          "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+          "sizeBytes": 3074
+        },
+        "dist/session.d.ts": {
+          "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+          "sizeBytes": 4351
+        },
+        "package.json": {
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+          "sizeBytes": 927
+        }
+      }
+    }
+  },
+  "originalInstallBefore": {
+    "frozen": {
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+        "sizeBytes": 411
+      },
+      "manifest": {
+        "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+        "sizeBytes": 160
+      },
+      "roles": {
+        "dist/changes.d.ts": {
+          "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+          "sizeBytes": 1861
+        },
+        "dist/commands.d.ts": {
+          "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+          "sizeBytes": 8953
+        },
+        "dist/document-io.d.ts": {
+          "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+          "sizeBytes": 6029
+        },
+        "dist/effects.d.ts": {
+          "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+          "sizeBytes": 2457
+        },
+        "dist/extensions.d.ts": {
+          "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+          "sizeBytes": 6973
+        },
+        "dist/index.d.ts": {
+          "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+          "sizeBytes": 3033
+        },
+        "dist/index.js": {
+          "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+          "sizeBytes": 108685
+        },
+        "dist/selection.d.ts": {
+          "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+          "sizeBytes": 3074
+        },
+        "dist/session.d.ts": {
+          "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+          "sizeBytes": 4351
+        },
+        "package.json": {
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+          "sizeBytes": 927
+        }
+      }
+    },
+    "seed": {
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "0b281299cd049880d098afda8be07b9446b46167ba012c8a5478e47442fab07b",
+        "sizeBytes": 411
+      },
+      "manifest": {
+        "sha256": "83c160524b6c13a8e97c9af20b9d32c00331bd6182d98757ff2f2168123863a8",
+        "sizeBytes": 160
+      },
+      "roles": {
+        "dist/changes.d.ts": {
+          "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369",
+          "sizeBytes": 1861
+        },
+        "dist/commands.d.ts": {
+          "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+          "sizeBytes": 8953
+        },
+        "dist/document-io.d.ts": {
+          "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936",
+          "sizeBytes": 6029
+        },
+        "dist/effects.d.ts": {
+          "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b",
+          "sizeBytes": 2457
+        },
+        "dist/extensions.d.ts": {
+          "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+          "sizeBytes": 6973
+        },
+        "dist/index.d.ts": {
+          "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2",
+          "sizeBytes": 3033
+        },
+        "dist/index.js": {
+          "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188",
+          "sizeBytes": 108685
+        },
+        "dist/selection.d.ts": {
+          "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+          "sizeBytes": 3074
+        },
+        "dist/session.d.ts": {
+          "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5",
+          "sizeBytes": 4351
+        },
+        "package.json": {
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+          "sizeBytes": 927
+        }
+      }
+    }
+  },
+  "packBuildClosure": {
+    "buildAuxiliary": "dist/index.aot.ts",
+    "declarationEdges": [
+      {
+        "from": "dist/changes.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/changes.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/commands.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/document-io.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/effects.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/effects.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/extensions.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/extensions.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/document-io.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/effects.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/extensions.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/selection.d.ts"
+      },
+      {
+        "from": "dist/index.d.ts",
+        "to": "dist/session.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/changes.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/commands.d.ts"
+      },
+      {
+        "from": "dist/selection.d.ts",
+        "to": "dist/session.d.ts"
+      }
+    ],
+    "declarations": [
+      "dist/changes.d.ts",
+      "dist/commands.d.ts",
+      "dist/document-io.d.ts",
+      "dist/effects.d.ts",
+      "dist/extensions.d.ts",
+      "dist/index.d.ts",
+      "dist/selection.d.ts",
+      "dist/session.d.ts"
+    ],
+    "runtimeEntry": "dist/index.js",
+    "typeRoot": "dist/index.d.ts"
+  },
+  "packProcedure": {
+    "packages/sdk/scripts/check-built-entry.ts": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e",
+    "packages/sdk/scripts/check-headless.ts": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a",
+    "packages/sdk/src/changes.ts": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f",
+    "packages/sdk/src/commands.ts": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8",
+    "packages/sdk/src/document-io.ts": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc",
+    "packages/sdk/src/effects.ts": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a",
+    "packages/sdk/src/extensions.ts": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188",
+    "packages/sdk/src/index.ts": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee",
+    "packages/sdk/src/selection.ts": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a",
+    "packages/sdk/src/session.ts": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0",
+    "packages/sdk/test/built-entry.test.ts": "47841d58faacd1b8cb14ad23602aa7026110033b44bc2f5291d8846cafb9b752",
+    "packages/sdk/test/changes.test.ts": "6efd0f2be205f7789eaafdc7e6ed3fd4a9a403bb2aed2b38ed4295885c55644b",
+    "packages/sdk/test/commands.test.ts": "85cfa56bb55364b6b6f2e9917c86b57a3c4639962ac1912cf1571112a5cd319d",
+    "packages/sdk/test/document-io-owner.test.ts": "1288a6caa9afe078f15a7a0a21691585af3b52a39575cce05fca72836ea15815",
+    "packages/sdk/test/document-io.test.ts": "9f73a59eda53ce2ab08ca37f4b47f36fc8ea7e9046192f3559c34124b71d0e64",
+    "packages/sdk/test/effects.test.ts": "8d205d0e800dbf288bd017b5dd577ce328ffbbfe87b36a199d259f1e6a063946",
+    "packages/sdk/test/extension-stream.test.ts": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148",
+    "packages/sdk/test/extensions.test.ts": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82",
+    "packages/sdk/test/headless-entry/probe-import.mjs": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56",
+    "packages/sdk/test/headless-entry/run_headless_entry.py": "0d6ba03a764242d0ef5d02971e3152876330f592043f5c5065a4723b38438f71",
+    "packages/sdk/test/headless-entry/test_runner.py": "8867694028aa19e039563bb18b916243c3b6f33b6a0a757a787ade1d739f7a2c",
+    "packages/sdk/test/headless-import-probe.test.ts": "7b3189ed36cdc10002879e998439e2fe7735b7b9c7f88ee8f108e4061286b655",
+    "packages/sdk/test/headless.test.ts": "d2d4e44acb68f7ff27156deaf022726eaf5a02f99130f2b2bc9332cb9a64f85c",
+    "packages/sdk/test/selection.test.ts": "6e8897548c19ac38fb87b602ec06175ab605fb09e0e19514d13bf1ad2009f131",
+    "packages/sdk/test/session.test.ts": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b",
+    "packages/sdk/test/stream-trace.test.ts": "544353601387c84448fe6e46c7699f8ae96409209ced315c3405ce013fb4c27a",
+    "packages/sdk/test/tsconfig.effects-source.json": "6b85c51d7af42367f07c733ab6a5cc7fe4e7f4ad8005b241e4beda965d98a104",
+    "packages/sdk/test/tsconfig.effects.json": "7340faf8d5c1d53c28eac3d87761af02a787e432d82f8f4ecde0fdcce8ef0ca6",
+    "packages/sdk/test/verify-packed.py": "e98ddae240c886b938459fe6587732bacd550b865d64b388ad685a5f2eb81a0b",
+    "scripts/check-bun-workspace.ts": "02140b855b4bde648c16ac3fe421994c02086530ddb0a940d0d802c7fb59d61f",
+    "scripts/run-scoped-preflight.py": "7da0509003d14b86415ce2379298c8ba2b8568f558da36898833968963f5a126",
+    "tests/fixtures/sdk/changes-v1/recording-stream-v1.json": "91d421478b57361cdff57756515dbb815d9fb7b1e268f7246ee47d5c8e6a1183",
+    "tests/fixtures/sdk/document-io-entry-v1/consumer-io.mjs": "166f95ca57f41b13f410a4faa13724b3be4e1b0d5c6da7c8fc9ee804d67f4a8a",
+    "tests/fixtures/sdk/document-io-entry-v1/expected-observation-v1.json": "548ea36a113fb300de5584007e6a226ebd9f98973a8f7b9b9b7097bd2c1a1c26",
+    "tests/fixtures/sdk/document-io-entry-v1/fixture-admission-v1.json": "7b71c72d8b345adee58f87b7787701ae5d9f0b6fe5eab71c1d136b7e42565534",
+    "tests/fixtures/sdk/document-io-entry-v1/positive.ts": "9348cc82f6f3c4f1760bb751efa4604fdd791f7c739979f19535b2bb46a9f589",
+    "tests/fixtures/sdk/document-io-entry-v1/private-negative.ts": "a2c17ac404344019b12667b86ef268dbfe2dc3727f62cecda9c49be0b4d663f7",
+    "tests/fixtures/sdk/document-io-entry-v1/type-negative.ts": "71f2febdce561baa2bb7c79b24790a83e88a4a0db08b3addfb27ebbfda4a675f",
+    "tests/fixtures/sdk/document-io-v1/independent-expectation-v1.json": "33a73c7a61c718563fabd2cc2494deafdff98d884f0dcd2dba0a618789247772",
+    "tests/fixtures/sdk/document-io-v1/nested-after-edit.json": "a18f107e6a4d50bcb0d771823c5a56fb01db6dec4f0784233ad9331e8b69164c",
+    "tests/fixtures/sdk/document-io-v1/owner-scope-expectations-v1.json": "56708ef0551c1e11e8843005b43b0c1e48b6ea9b7d7ae26b8f44e759288a21be",
+    "tests/fixtures/sdk/effects-v1/consumer-effects.mjs": "e90dcffea03e4724ddf4739980435ccc8433d202c39e10490d0ec25e1111ca5e",
+    "tests/fixtures/sdk/effects-v1/expected-observation-v1.json": "5f1cce7555da5c9483d39ac96d30a134be8138659e79d494fcdac83093ffbafe",
+    "tests/fixtures/sdk/effects-v1/fixture-admission-v1.json": "5d228ee11592cbbfee76cd00f6a67343213a6a664bda959e0f9a31541458fa31",
+    "tests/fixtures/sdk/effects-v1/positive.ts": "f006c48bcd753a7b0c398ac600c1b0d2cee28daa730856260590bb088e7c2916",
+    "tests/fixtures/sdk/effects-v1/private-negative.ts": "3dae39c867246f0812983315153fa28f94b505bcfb119f93fc13476c128a1c4a",
+    "tests/fixtures/sdk/effects-v1/recording-effects-v1.json": "80bfe0b19cce53b19f00dc17422e82f0d66b134f2107015cf991393ee4f956c1",
+    "tests/fixtures/sdk/effects-v1/type-negative.ts": "a4be63103f0eadc1d00bb1e2f98026e2d0c11fd51635c9b40747d890628bbf99",
+    "tests/fixtures/sdk/selection-v1/consumer-selection.mjs": "1c9b629d07a0dd37ba76091eb1a314be7ffca072573236db88108ad08170e9fb",
+    "tests/fixtures/sdk/selection-v1/expected-observation-v1.json": "48524050af091c2d409b28ffb2798dc3c09ff49aaf3fcade716202338e449808",
+    "tests/fixtures/sdk/selection-v1/fixture-admission-v1.json": "222b47dc8ee9598fc3006ddfada8c7c51d42923935ab39adbbc5294fe0a20a2f",
+    "tests/fixtures/sdk/selection-v1/positive.ts": "761f1200b4a9c6738d4b015a6687d52e3bc3f033863e296a1d3bef9a0abc60db",
+    "tests/fixtures/sdk/selection-v1/private-negative.ts": "62644b8e294fca14921472b63867f9efe0a2741a0eea18b4281ee26875c4a19a",
+    "tests/fixtures/sdk/selection-v1/type-negative.ts": "cfaa2db893f4b1c42aed1d7404b3ab58e5d8a09d9f3608b284780489f47c14a5",
+    "tests/workspace/bun-bootstrap.test.ts": "2eb8c592a2bf1d2d90eb80b729b4ef14794e4931c50d3c36a61666c2f272873f"
+  },
+  "packReceipt": {
+    "sha256": "be2005303a01307194ff5e4cbcce81741b7bad82756308001fca4e7209c9bfcc",
+    "sizeBytes": 36841
+  },
+  "packSchema": "solace.sdk-document-io-entry-receipt.v1",
+  "packSource": {
+    "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "bef566c5bd9329234d314516dc8b7c3f0eeac34f1d4c7a938487f05102d94bd0",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "40d7138b5e742c50afe7ed3633443334da76cac3",
+    "sourceTree": "b1e36f7ad97b12ecf09ce779af2646e04207d83b"
+  },
+  "procedure": {
+    "packages/sdk/package.json": {
+      "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+      "sizeBytes": 927
+    },
+    "packages/sdk/scripts/check-built-entry.ts": {
+      "sha256": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e",
+      "sizeBytes": 6677
+    },
+    "packages/sdk/src/index.ts": {
+      "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee",
+      "sizeBytes": 3269
+    },
+    "packages/sdk/test/built-entry.test.ts": {
+      "sha256": "47841d58faacd1b8cb14ad23602aa7026110033b44bc2f5291d8846cafb9b752",
+      "sizeBytes": 5022
+    },
+    "packages/sdk/test/headless-entry/probe-import.mjs": {
+      "sha256": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56",
+      "sizeBytes": 6438
+    },
+    "packages/sdk/test/headless-entry/run_headless_entry.py": {
+      "sha256": "0d6ba03a764242d0ef5d02971e3152876330f592043f5c5065a4723b38438f71",
+      "sizeBytes": 22576
+    },
+    "packages/sdk/test/headless-entry/test_runner.py": {
+      "sha256": "8867694028aa19e039563bb18b916243c3b6f33b6a0a757a787ade1d739f7a2c",
+      "sizeBytes": 3988
+    },
+    "packages/sdk/test/headless-import-probe.test.ts": {
+      "sha256": "7b3189ed36cdc10002879e998439e2fe7735b7b9c7f88ee8f108e4061286b655",
+      "sizeBytes": 3429
+    }
+  },
+  "publicEntry": {
+    "types": [
+      "AcceptPortableResult",
+      "BindingCommandReply",
+      "BindingContext",
+      "BindingDelivery",
+      "BindingFactory",
+      "BindingOperation",
+      "BindingSnapshot",
+      "BlockParent",
+      "CancelPortableResult",
+      "CaptureSnapshotResult",
+      "ChangeNotification",
+      "ChangeStream",
+      "CommandAvailability",
+      "CommandBatch",
+      "CommandDiagnostic",
+      "CommandEndpoint",
+      "CommandHistory",
+      "CommandOffset",
+      "CommandOperation",
+      "CommandOptions",
+      "CommandOutcome",
+      "CommandPropertyValue",
+      "CommandSelection",
+      "CompactBlock",
+      "CompactChangeSet",
+      "CompactDeliveryV1",
+      "CompactMarkAdjustment",
+      "CompactRecord",
+      "CompactSelection",
+      "DocumentEffect",
+      "DocumentIO",
+      "DocumentIOAuthority",
+      "DocumentIOReason",
+      "EditingSession",
+      "EffectLane",
+      "EffectSettlement",
+      "EffectToken",
+      "ExportPortableResult",
+      "ExtensionApiRange",
+      "ExtensionBindingCapabilities",
+      "ExtensionBlock",
+      "ExtensionCodec",
+      "ExtensionCommand",
+      "ExtensionCommandOutcome",
+      "ExtensionCompatibility",
+      "ExtensionManifest",
+      "ExtensionOperation",
+      "ExtensionOrigin",
+      "ExtensionProposal",
+      "ExtensionRefusal",
+      "ExtensionRefusalReason",
+      "ExtensionRegistry",
+      "ExtensionRenderer",
+      "HostCommandReason",
+      "HostEffectOptions",
+      "HostEffects",
+      "InsertBlockInput",
+      "LostSelection",
+      "LostSelectionRole",
+      "MappedEndpoint",
+      "MarkRunInput",
+      "PendingPortableImport",
+      "PortableAssessment",
+      "PortableCancelBindingReply",
+      "PortableDiagnostic",
+      "PortableExportBindingReply",
+      "PortableExportRequest",
+      "PortableIdentity",
+      "PortableImportRequest",
+      "PortablePreviewBindingReply",
+      "PortableReport",
+      "PortableTarget",
+      "PreviewPortableResult",
+      "ProjectionBlock",
+      "ProjectionSnapshot",
+      "PropertyEntry",
+      "RegisteredExtension",
+      "RegistrationRefusalReason",
+      "RegistrationResult",
+      "RendererResolution",
+      "ScopedSessionBinding",
+      "SdkSessionContract",
+      "SelectionChannel",
+      "SelectionChannelValues",
+      "SelectionObserver",
+      "SelectionReadDiagnostic",
+      "SelectionReadReason",
+      "SelectionReadResult",
+      "SelectionStateReader",
+      "SelectionStateReply",
+      "SelectionStateRequest",
+      "SelectionUnavailableReason",
+      "SessionLifecycleCode",
+      "SessionLifecycleState",
+      "SessionOpenRequest",
+      "SingleCommand",
+      "TelemetryEffect"
+    ],
+    "values": [
+      "DocumentIOError",
+      "ExtensionLifecycleError",
+      "PortableImportRefusal",
+      "SDK_COMPACT_DELIVERY_VERSION",
+      "SDK_DOCUMENT_IO_VERSION",
+      "SDK_EXTENSION_CONTRACT",
+      "SDK_SELECTION_READ_VERSION",
+      "SDK_SESSION_CONTRACT",
+      "SelectionStateError",
+      "SessionLifecycleError",
+      "attachChanges",
+      "attachHostEffects",
+      "createDocumentIO",
+      "invokeRegisteredCommand",
+      "observeSelection",
+      "openRegisteredSession",
+      "openSession",
+      "registerExtensions",
+      "resolveRegisteredRenderer",
+      "submitBatch",
+      "submitCommand"
+    ]
+  },
+  "realEngineBinding": "Not run",
+  "registryPublication": "Not run",
+  "schema": "solace.sdk010-built-entry-receipt.v1",
+  "scope": "Exact private current-source local frozen package; fresh DOM-free Node/Bun import before factory, all public types and explicit missing declaration refusal. No engine, browser, network sandbox, native loading claim, bundler or registry publication.",
+  "source": {
+    "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "bef566c5bd9329234d314516dc8b7c3f0eeac34f1d4c7a938487f05102d94bd0",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "40d7138b5e742c50afe7ed3633443334da76cac3",
+    "sourceTree": "b1e36f7ad97b12ecf09ce779af2646e04207d83b"
+  },
+  "sourceUnchanged": true,
+  "status": "Pass",
+  "steps": [
+    {
+      "command": [
+        "bun",
+        "--revision"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "bun-revision",
+      "log": "bun-revision.log",
+      "logBytes": 16,
+      "logSha256": "a95f5ea95378df76979a233905caeb524aad902f67bf6dbe504d31ef7b6cdb29"
+    },
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "node-version",
+      "log": "node-version.log",
+      "logBytes": 9,
+      "logSha256": "b97641592daa193e7ff61a44969dabe6aeff702ee4a0e12ca0c53760af079466"
+    },
+    {
+      "command": [
+        "node",
+        "probe-import.mjs",
+        "calibration"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "node-calibration",
+      "log": "node-calibration.log",
+      "logBytes": 1259,
+      "logSha256": "d7e367746bedf2c573ea2751ac5e7561fe3cce8dd2924a20e5a72bed02c56bd6"
+    },
+    {
+      "command": [
+        "node",
+        "probe-import.mjs",
+        "installed"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "node-installed",
+      "log": "node-installed.log",
+      "logBytes": 2356,
+      "logSha256": "c7ba449a0dbbb2065bae7ac708218b6bed04ad1031a90c61895b05f26810e0ef"
+    },
+    {
+      "command": [
+        "bun",
+        "probe-import.mjs",
+        "calibration"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "bun-calibration",
+      "log": "bun-calibration.log",
+      "logBytes": 1257,
+      "logSha256": "d31e35fd4092d4b61d1a0934960b5588feb290b4963fd79746cf3f4dbb8ffb75"
+    },
+    {
+      "command": [
+        "bun",
+        "probe-import.mjs",
+        "installed"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "bun-installed",
+      "log": "bun-installed.log",
+      "logBytes": 2300,
+      "logSha256": "520134863db312aef9fe523e29486fc07d1a02afcee4d121e32517a487a94b1e"
+    },
+    {
+      "command": [
+        "bun",
+        "check",
+        "--no-script",
+        "-p",
+        "public.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "strict-public-types",
+      "log": "strict-public-types.log",
+      "logBytes": 42,
+      "logSha256": "38bc92a06769781fec52e5b5cf332410d06e002395ccf34e96aa70f1a0dcf188"
+    },
+    {
+      "command": [
+        "bun",
+        "<source>/packages/sdk/scripts/check-built-entry.ts",
+        "<receipt-dir>/consumer/node_modules/solace-sdk"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "id": "installed-output-closure",
+      "log": "installed-output-closure.log",
+      "logBytes": 1373,
+      "logSha256": "768fc0dc3bbcfac637b49dae5208c29e1db1becacf32136ebc92c4b95b83f584"
+    },
+    {
+      "command": [
+        "bun",
+        "<source>/packages/sdk/scripts/check-built-entry.ts",
+        "<receipt-dir>/consumer-missing-declaration/node_modules/solace-sdk"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "id": "missing-declaration-check",
+      "log": "missing-declaration-check.log",
+      "logBytes": 53,
+      "logSha256": "8b765b4f286827ddeabb90c98c9259dc36f348e59a0c802aad943b8962f8b8c8"
+    },
+    {
+      "command": [
+        "bun",
+        "check",
+        "--no-script",
+        "-p",
+        "public.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "id": "missing-declaration-types",
+      "log": "missing-declaration-types.log",
+      "logBytes": 192,
+      "logSha256": "5a5319fe480238a48b9dd69b488d48574df8fee65f040c72587b333b4b3a3a4e"
+    }
+  ],
+  "tools": {
+    "bun": {
+      "revision": "1.5.0+9749a871a",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "node": {
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+      "version": "v24.24.0"
+    }
+  },
+  "verifiedPackSteps": 30
+}
