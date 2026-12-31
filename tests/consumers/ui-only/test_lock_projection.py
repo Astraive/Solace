@@ -2,6 +2,9 @@
 import hashlib
 import base64
 import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages/ui/scripts"))
 from package_stage import Refusal, project_external_lock, exact_projected_lock_bytes, PACKAGE, VENDOR, PEER, DEV
 
 NAMES={"@types/react","@types/react-dom","@ui-sdk/core","@ui-sdk/react","csstype","react","react-dom","scheduler"}

@@ -4,6 +4,9 @@ from pathlib import Path
 import tarfile
 import unittest
 import io
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages/ui/scripts"))
 from package_stage import Refusal, expected_installed
 from pack_roles import scan, verify_archive, verify_installed
 

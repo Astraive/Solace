@@ -3,6 +3,9 @@ import copy
 import json
 from pathlib import Path
 import unittest
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages/ui/scripts"))
 from package_stage import (admit_source_manifest, artifact_manifest, audit_producer,
                            audit_consumer, expected_installed, Refusal)
 
@@ -23,7 +26,7 @@ class PolicyTests(unittest.TestCase):
         admitted = admit_source_manifest(SOURCE)
         result = artifact_manifest(admitted)
         self.assertEqual(set(result["exports"]), set(SOURCE["exports"]))
-        self.assertEqual(len(result["exports"]), 9)
+        self.assertEqual(len(result["exports"]), 15)
         self.assertEqual(result["dependencies"], SOURCE["dependencies"])
         self.assertEqual(result["peerDependencies"], SOURCE["peerDependencies"])
         self.assertNotIn("scripts", result)
@@ -34,7 +37,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result["exports"]["./buttons.css"], {
             "types":"./dist/css/buttons.css.d.ts","import":"./dist/css/buttons.css","default":"./dist/css/buttons.css"})
         self.assertIn("dist/css/buttons.css.d.ts",result["files"])
-        self.assertEqual(sum(p.endswith(".css.d.ts") for p in result["files"]),4)
+        self.assertEqual(sum(p.endswith(".css.d.ts") for p in result["files"]),7)
         self.assertTrue(all(path.startswith("dist/") for path in result["files"]))
         self.assertEqual(len(result["files"]), len(set(result["files"])))
 

@@ -1,6 +1,6 @@
 """Finite UI-015 external staged artifact policy.
 
-This version intentionally admits the nine accepted UI subpaths only. Adding
+This version intentionally admits the fifteen current accepted UI subpaths only. Adding
 an accepted component requires a separately reviewed policy update and fresh
 qualification; it never guesses a public entry from a source filename.
 """
@@ -32,8 +32,15 @@ ENTRIES = {
     "status": ("status.tsx", ("status.d.ts", "StatusMessage.d.ts", "NotificationRegion.d.ts", "notification-state.d.ts"),
                ("status.tsx", "StatusMessage.tsx", "NotificationRegion.tsx", "notification-state.ts"),
                ("react", "react/jsx-runtime")),
+    "dialog": ("Dialog.tsx", ("Dialog.d.ts",), ("Dialog.tsx",),
+               ("react", "react/jsx-runtime", "@ui-sdk/react/dialog", "@ui-sdk/react/alert-dialog")),
+    "popover": ("Popover.tsx", ("Popover.d.ts",), ("Popover.tsx",),
+                ("react", "react/jsx-runtime", "@ui-sdk/react/popover")),
+    "toolbar": ("Toolbar.tsx", ("Toolbar.d.ts", "selection-control.d.ts"),
+                ("Toolbar.tsx", "selection-control.tsx"), ("react", "react/jsx-runtime", "@ui-sdk/react/toolbar")),
 }
-CSS = ("theme.css", "buttons.css", "selection-controls.css", "status.css")
+CSS = ("theme.css", "buttons.css", "selection-controls.css", "status.css",
+       "dialog.css", "popover.css", "toolbar.css")
 SOURCE_EXPORTS = {
     "./" + name: "./src/" + row[0] for name, row in ENTRIES.items()
 } | {"./" + name: "./src/" + name for name in CSS}

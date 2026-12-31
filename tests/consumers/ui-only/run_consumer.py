@@ -13,6 +13,9 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "packages/ui/scripts"))
 from package_stage import (ENTRIES,CSS,VENDOR,PEER,DEV,PACKAGE,VERSION,Refusal,require,pin,
                            admit_source_manifest,artifact_manifest,manifest_bytes,audit_producer,audit_consumer,
                            project_external_lock,exact_projected_lock_bytes)
