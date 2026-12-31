@@ -297,7 +297,7 @@ def main():
                        pillowVersion=importlib.metadata.version("Pillow"),canonicalRegistry=admitted_sources(expected,bun))
         bundle_path=out/"svg-instance-fixture.mjs";metafile=out/"metafile.json";buildlog=out/"build.log"
         result=subprocess.run([str(bun),"build","tests/browser/icons/svg-instance-fixture.ts","--target=browser","--format=esm",
-                               "--packages=external","--loader",".svg:text","--outfile",str(bundle_path),"--metafile",str(metafile)],
+                               "--packages=external","--outfile",str(bundle_path),"--metafile="+str(metafile)],
                               cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=90,check=False)
         buildlog.write_bytes(result.stdout)
         receipt.update(buildExit=result.returncode,buildLog=pin(buildlog))
