@@ -1,0 +1,23 @@
+{
+  "name": "solace-react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./dist/ssr-entry.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/ssr-entry.d.ts",
+      "import": "./dist/ssr-entry.js"
+    }
+  },
+  "files": [
+    "dist/ssr-entry.js",
+    "dist/ssr-entry.d.ts",
+    "dist/hydrated-surface.d.ts"
+  ],
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "solace-sdk": "0.0.0"
+  }
+}
