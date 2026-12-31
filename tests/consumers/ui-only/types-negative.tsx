@@ -9,3 +9,8 @@ export const refused = <Button label="Unsafe raw wrapper" onAction={()=>{}} rend
 import * as PrivateToolbar from "solace-ui/dist/toolbar/Toolbar.js";
 import "solace-ui/unknown.css";
 void PrivateToolbar;
+import { Tooltip } from "solace-ui/tooltip";
+import * as PrivateTooltip from "solace-ui/dist/tooltip/Tooltip.js";
+export const invalidTooltipLabel = <Tooltip hint="Only help" onAction={()=>{}}/>;
+export const invalidTooltipController = <Tooltip label="Named" hint="Help" onAction={()=>{}} controller={true}/>;
+void PrivateTooltip;

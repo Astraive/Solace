@@ -1,3 +1,5 @@
+import { Tooltip, type TooltipProps, type TooltipSide } from "solace-ui/tooltip";
+import "solace-ui/tooltip.css";
 import { Dialog, type DialogProps, type DialogRequest } from "solace-ui/dialog";
 import { Popover, type PopoverProps } from "solace-ui/popover";
 import { Toolbar, type ToolbarProps, type ToolbarGroupDescriptor, type ToolbarTool } from "solace-ui/toolbar";
@@ -28,6 +30,8 @@ const popover: PopoverProps = {label:"Open notes",title:"Notes",description:"Syn
 const tool: ToolbarTool = {id:"review",label:"Review",kind:"action",onAction:action};
 const group: ToolbarGroupDescriptor = {id:"tools",label:"Local tools",tools:[tool]};
 const toolbar: ToolbarProps = {label:"Local toolbar",groups:[group]};
+const side:TooltipSide="right";
+const tooltip:TooltipProps={label:"Inspect draft",hint:"Read the local summary",side,onAction:action};
 export const admitted = {valid:validateSemanticTokens(tokens), nodes:
   <ThemeProvider preference={theme}>
     <Button {...buttonProps}/>
@@ -39,5 +43,6 @@ export const admitted = {valid:validateSemanticTokens(tokens), nodes:
     <Dialog {...dialog}/>
     <Popover {...popover}/>
     <Toolbar {...toolbar}/>
+    <Tooltip {...tooltip}/>
   </ThemeProvider>
 };

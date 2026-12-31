@@ -60,7 +60,8 @@ def load_admission():
             and value["revision"] == BASE and value["tree"] == TREE
             and set(value["newSourcePins"])==set(NEW_SOURCE_FILES)
             and set(value["sourceConfigAfter"])==set(CONFIG_APPEND)
-            and set(value["acceptedOwnerPins"])=={"packages/ui/scripts/"+f for f in ACCEPTED_OWNER_FILES},
+            and set(value["acceptedOwnerPins"])=={"packages/ui/scripts/"+f for f in ACCEPTED_OWNER_FILES}
+            and pin(read(OWNER/"scripts/package-admission.json"))==value["historicalOwnerAdmission"],
             "current-admission")
     return value
 
@@ -78,7 +79,7 @@ def source_state(admission):
     for name,wanted in admission["basis"]["sourcePins"].items():
         original=git("show",BASE+":"+name)
         require(pin(original)==wanted,"accepted-source-identity:"+name)
-        current=read(ROOT/name)
+        current=read_manifest(OWNER) if name=="packages/ui/package.json" else read(ROOT/name)
         if name=="packages/ui/package.json":
             verify_tooltip_manifest_extension(original,current)
             require(pin(current)==admission["sourceManifestAfter"],"current-source-manifest")
