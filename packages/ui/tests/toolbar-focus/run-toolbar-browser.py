@@ -10,6 +10,7 @@ HERE=Path(__file__).resolve().parent; UI=HERE.parents[1]; ROOT=HERE.parents[3]
 BUN_SHA="323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
 CHROMIUM_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
 BANK_SHA="ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+JOINED_ADMISSION_PIN={"bytes":5635,"sha256":"b5d0a6269be5f1da754631c6ddf9530ef312b7c5737dad4e6dbde4d6c6d7aa51"}
 
 def require(condition, reason):
     if not condition: raise RuntimeError(reason)
@@ -19,16 +20,82 @@ def pin(path):
 
 def identity(bank):
     def git(*args):return subprocess.check_output(["git",*args],cwd=ROOT,text=True).strip()
+    def source_bytes(revision,name):return subprocess.check_output(["git","show",revision+":"+name],cwd=ROOT)
+    def bytes_pin(data):return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+    def checked_local(name,expected):
+        local=ROOT/name
+        require(local.resolve().is_relative_to(ROOT) and local.is_file() and not local.is_symlink() and pin(local)==expected,"joined-source-pin")
+        return expected
     require(not git("status","--porcelain=v1","--untracked-files=all"),"dirty-source")
-    base=bank["source"];require(git("rev-parse",base["sourceRevision"]+"^{tree}")==base["sourceTree"] and subprocess.run(["git","merge-base","--is-ancestor",base["sourceRevision"],"HEAD"],cwd=ROOT).returncode==0,"accepted-source")
-    for path,expected in base["sourcePins"].items():
-        raw=subprocess.check_output(["git","show",base["sourceRevision"]+":"+path],cwd=ROOT)
-        require({"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==expected==pin(ROOT/path),"accepted-source-pin")
-    provenance=json.loads((HERE/"provenance.json").read_text());pins=provenance["sourcePins"]
-    require(provenance["issue"]==222 and provenance["target"]=="original-local-react-toolbar-browser-v1","provenance-scope")
-    for path,expected in pins.items():
-        local=ROOT/path;require(local.resolve().is_relative_to(ROOT) and not local.is_symlink() and pin(local)==expected,"current-source-pin")
-    return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"rootLock":pin(ROOT/"bun.lock"),"pins":{**pins,str((HERE/"provenance.json").relative_to(ROOT)):pin(HERE/"provenance.json")},"acceptedSource":base["sourceRevision"],"acceptedTree":base["sourceTree"]}
+    historic_path=HERE/"provenance.json";historic=json.loads(historic_path.read_bytes());old=bank["source"]
+    admission_path=HERE/"joined-admission-v1.json";admission_pin=pin(admission_path)
+    require(admission_pin==JOINED_ADMISSION_PIN,"independent-joined-admission")
+    admission=json.loads(admission_path.read_bytes());base=admission["acceptedSource"]
+    require(admission["schema"]=="solace.ui010-joined-admission.v1" and admission["issue"]==222 and admission["status"]=="Not run","joined-admission-scope")
+    require(historic["issue"]==222 and historic["target"]=="original-local-react-toolbar-browser-v1" and
+      pin(historic_path)==admission["historical"]["provenance"],"exact-historical-provenance")
+    # The original desk oracle and isolated receipt identities stay exact,
+    # and only the original *accepted* Git basis is required in public replay.
+    # The private historical topic head is metadata, not a new live claim.
+    require(historic["acceptedSource"]["revision"]==old["sourceRevision"] and historic["acceptedSource"]["tree"]==old["sourceTree"],"original-accepted-basis")
+    for revision,tree in ((old["sourceRevision"],old["sourceTree"]),(base["revision"],base["tree"])):
+        require(git("rev-parse",revision+"^{tree}")==tree and subprocess.run(["git","merge-base","--is-ancestor",revision,"HEAD"],cwd=ROOT).returncode==0,"exact-accepted-tree")
+    prior=old["sourcePins"];current=admission["acceptedSourcePins"]
+    require(set(prior)==set(current)=={"bun.lock","package.json","packages/ui/package.json","packages/ui/src/buttons.tsx","packages/ui/src/selection-controls.tsx","packages/ui/src/theme.css","packages/ui/src/ThemeProvider.tsx","docs/standards/design-system.md","docs/architecture/monorepo-layout.md","packages/ui/src/selection-control.tsx","packages/ui/src/selection-controls.css","packages/ui/src/ToggleButton.tsx","packages/ui/src/Button.tsx","packages/ui/src/buttons.css"},"exact-accepted-inventory")
+    require(prior["bun.lock"]==historic["acceptedSource"]["rootLock"] and current["bun.lock"]["sha256"]==base["bunLockSha256"],"distinct-lock-identities")
+    pins={}
+    for name,expected in prior.items():
+        require(bytes_pin(source_bytes(old["sourceRevision"],name))==expected,"historical-accepted-input")
+        require(bytes_pin(source_bytes(base["revision"],name))==current[name],"joined-accepted-input")
+        if name not in {"bun.lock","packages/ui/package.json"}:require(current[name]==expected,"preserved-historical-input")
+        if name!="packages/ui/package.json":pins[name]=checked_local(name,current[name])
+    # Strictly admit the three independently pinned additive registration
+    # changes; no historical source or current accepted byte pin is ignored.
+    registration=admission["registrationPins"]
+    additions={"packages/ui/tsconfig.web.json":["src/Toolbar.tsx"],"packages/ui/tsconfig.web-test.json":["src/Toolbar.tsx","tests/toolbar-focus.test.tsx","tests/toolbar-focus/fixture.tsx"]}
+    require(set(registration)=={"packages/ui/package.json",*additions},"exact-registration-inventory")
+    for name,item in registration.items():
+        raw=source_bytes(base["revision"],name)
+        require(bytes_pin(raw)==item["before"],"registration-before-pin")
+        if name=="packages/ui/package.json":require(item["before"]==current[name],"package-before-pin")
+        pins[name]=checked_local(name,item["after"]);expected=json.loads(raw)
+        if name=="packages/ui/package.json":
+            require("./toolbar" not in expected["exports"] and "./toolbar.css" not in expected["exports"],"registration-duplicate")
+            expected["exports"].update({"./toolbar":"./src/Toolbar.tsx","./toolbar.css":"./src/toolbar.css"})
+            require("tests/toolbar-focus.test.tsx" not in expected["scripts"]["test"].split(),"registration-test-duplicate")
+            expected["scripts"]["test"]+=" tests/toolbar-focus.test.tsx"
+        else:
+            require(not set(additions[name])&set(expected["include"]),"registration-config-duplicate")
+            expected["include"].extend(additions[name])
+        require(json.loads((ROOT/name).read_bytes())==expected,"exact-additive-registration")
+    immutable=admission["fixturePins"]
+    unchanged={"packages/ui/src/Toolbar.tsx","packages/ui/src/toolbar.css","packages/ui/tests/toolbar-focus/independent-expectation-v1.json","packages/ui/tests/toolbar-focus/fixture.html","packages/ui/tests/toolbar-focus/tsconfig.json"}
+    adapted={"packages/ui/tests/toolbar-focus.test.tsx","packages/ui/tests/toolbar-focus/fixture.tsx"}
+    require(set(immutable)==unchanged|adapted,"exact-current-fixture-inventory")
+    for name,expected in immutable.items():
+        if name in unchanged:require(historic["sourcePins"][name]==expected,"unchanged-original-fixture")
+        pins[name]=checked_local(name,expected)
+    require(pin(HERE/"independent-expectation-v1.json")==admission["historical"]["expectations"],"exact-original-expectations")
+    proc_path=HERE/"joined-procedure-v1.json";procedure=json.loads(proc_path.read_bytes())
+    require(procedure["schema"]=="solace.ui010-joined-procedure.v1" and procedure["issue"]==222 and procedure["admission"]==admission_pin,"joined-procedure-scope")
+    runner_name=str(Path(__file__).resolve().relative_to(ROOT));pins[runner_name]=checked_local(runner_name,procedure["runner"])
+    for path in (historic_path,admission_path,proc_path):pins[str(path.relative_to(ROOT))]=pin(path)
+    return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"rootLock":pins["bun.lock"],"pins":pins,"acceptedSource":base,
+      "historicalSource":admission["historical"],"registrationSource":admission["registrationSource"],"joinedAdmission":admission_pin}
+
+def public_styles(bun,out,pins):
+    # Actual named self-reference resolution inside this exact source
+    # package. Return only relative paths, and serve those verified bytes.
+    script="""import {relative} from 'node:path';const entries=['solace-ui/theme.css','solace-ui/toolbar.css'];console.log(JSON.stringify(Object.fromEntries(entries.map(entry=>[entry,relative(process.cwd(),Bun.resolveSync(entry,process.cwd()))]))));"""
+    p=subprocess.run([str(bun),"--eval",script],cwd=UI,capture_output=True,timeout=30);log=out/"public-style-resolution.log";log.write_bytes(p.stdout+p.stderr)
+    require(p.returncode==0 and not p.stderr,"public-style-resolver")
+    observed=json.loads(p.stdout);expected={"solace-ui/theme.css":"src/theme.css","solace-ui/toolbar.css":"src/toolbar.css"}
+    require(observed==expected,"public-style-role")
+    result={}
+    for entry,relative in observed.items():
+        path=UI/relative;repo_path=str(path.relative_to(ROOT));require(path.is_file() and not path.is_symlink() and pin(path)==pins[repo_path],"public-style-pin")
+        result[entry]={"path":repo_path,"identity":pin(path)}
+    return result,{"id":"public-style-resolution","exitCode":p.returncode,"log":pin(log)}
 
 def dependencies(bank):
     result={}
@@ -125,6 +192,7 @@ def main():
         stage="tool-prerequisite";bun=args.bun_executable.resolve(strict=True);binary=args.browser_executable.resolve(strict=True)
         require(pin(bun)["sha256"]==BUN_SHA and subprocess.check_output([str(bun),"--revision"],text=True).strip()=="1.5.0+9749a871a","bun-identity")
         require(pin(binary)["sha256"]==CHROMIUM_SHA and importlib.metadata.version("playwright")=="1.62.0","browser-identity")
+        require(importlib.metadata.version("pillow")=="13.0.0","raster-reader-identity")
         receipt.update({"bunArtifact":pin(bun),"browserArtifact":pin(binary),"bunRevision":"1.5.0+9749a871a","playwright":"1.62.0"})
         stage="actual-fixture-build";proc=subprocess.run([str(bun),"build",str(HERE/"fixture.tsx"),"--target=browser","--format=esm","--production","--outfile",str(out/"fixture.js"),"--metafile="+str(out/"metafile.json")],cwd=UI,env=dict(os.environ,NODE_ENV="production"),capture_output=True,timeout=60)
         (out/"build.log").write_bytes(proc.stdout+proc.stderr);receipt["steps"].append({"id":stage,"exitCode":proc.returncode,"log":pin(out/"build.log")});require(proc.returncode==0,stage)
@@ -132,7 +200,8 @@ def main():
         require({"tests/toolbar-focus/fixture.tsx","src/Toolbar.tsx","src/ThemeProvider.tsx","src/selection-control.tsx"}<=inputs and any("@ui-sdk/react" in p and "/toolbar.js" in p for p in inputs) and any("@ui-sdk/core" in p and "/toolbar/toolbar.js" in p for p in inputs),"actual-toolbar-bundle")
         require(not any("packages/sdk/" in p or "packages/icons/" in p or "solace-wasm" in p for p in inputs) and len(meta["outputs"])==1 and not next(iter(meta["outputs"].values()))["imports"],"closed-editor-free-bundle")
         receipt["artifact"]={"js":pin(out/"fixture.js"),"metafile":pin(out/"metafile.json"),"inputCount":len(inputs),"outputImports":0,"sdkCoreAndReact":True}
-        served={"/":((HERE/"fixture.html").read_bytes(),"text/html; charset=utf-8"),"/fixture.js":((out/"fixture.js").read_bytes(),"text/javascript; charset=utf-8"),"/theme.css":((UI/"src/theme.css").read_bytes(),"text/css; charset=utf-8"),"/toolbar.css":((UI/"src/toolbar.css").read_bytes(),"text/css; charset=utf-8")};actual_requests=[]
+        stage="public-style-resolution";styles,step=public_styles(bun,out,receipt["source"]["pins"]);receipt["publicStyles"]=styles;receipt["steps"].append(step)
+        served={"/":((HERE/"fixture.html").read_bytes(),"text/html; charset=utf-8"),"/fixture.js":((out/"fixture.js").read_bytes(),"text/javascript; charset=utf-8"),"/theme.css":((ROOT/styles["solace-ui/theme.css"]["path"]).read_bytes(),"text/css; charset=utf-8"),"/toolbar.css":((ROOT/styles["solace-ui/toolbar.css"]["path"]).read_bytes(),"text/css; charset=utf-8")};actual_requests=[]
         receipt["served"]={name:{"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),"mime":mime} for name,(data,mime) in served.items()}
         class Handler(BaseHTTPRequestHandler):
             def log_message(self,*_):pass
