@@ -9,7 +9,7 @@ use solace_core::{
     },
     block_store::Parent,
     change_sets::ChangeSetUnavailable,
-    model::{Block, BlockId, DocumentId},
+    model::{Block, BlockId, BlockType, DocumentId},
     projection_budget::{ProjectedTransactionError, ProjectedTransactionSession, ProjectionBudget},
     rich_text::RichText,
     selection_mapping::{
@@ -297,6 +297,46 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
         [id("P3")]
     );
     assert_eq!(text(&s, "P3"), "solar ink");
+    // Independently defined complete B: original unaffected rows retain
+    // exact properties, children, rich-text and parent, not just redo==B.
+    assert_eq!(b.view().root_child_ids(), [id("G1"), id("G2"), id("H1")]);
+    assert_eq!(
+        b.view()
+            .blocks()
+            .iter()
+            .map(|row| row.id().clone())
+            .collect::<Vec<_>>(),
+        ["G1", "P1", "G3", "P3", "G2", "P2", "H1"].map(id)
+    );
+    for unaffected in ["P1", "G2", "P2", "H1"] {
+        let id = id(unaffected);
+        let old = initial.view().model().lookup(&id).unwrap();
+        let got = b.view().model().lookup(&id).unwrap();
+        assert_eq!(got.block_type(), old.block_type());
+        assert_eq!(got.properties(), old.properties());
+        assert_eq!(got.child_ids(), old.child_ids());
+        assert_eq!(got.rich_text(), old.rich_text());
+        assert_eq!(
+            b.view().model().parent_of(&id).unwrap(),
+            initial.view().model().parent_of(&id).unwrap()
+        );
+    }
+    let g = b.view().model().lookup(&id("G3")).unwrap();
+    let p = b.view().model().lookup(&id("P3")).unwrap();
+    assert_eq!(g.block_type(), BlockType::Group);
+    assert_eq!(p.block_type(), BlockType::Paragraph);
+    assert!(g.rich_text().is_none());
+    assert!(p.rich_text().unwrap().runs().is_empty());
+    assert!(p.child_ids().is_empty());
+    assert_eq!(
+        b.view().model().parent_of(&id("G3")).unwrap(),
+        Parent::Block(id("G1"))
+    );
+    assert_eq!(
+        b.view().model().parent_of(&id("P3")).unwrap(),
+        Parent::Block(id("G3"))
+    );
+
     let mut other = session(301);
     append(&mut other, 5, "?", HistoryIntent::Command);
     let otherctx = other.context();
@@ -467,7 +507,7 @@ fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
         &q,
         s.outbound_handoffs().entries().back().unwrap()
     ));
-    append(&mut s, 7, ".", intent);
+    append(&mut s, 7, "+", intent);
     assert_eq!(s.history_summary().undo_groups, 2);
     let first = restored(s.undo(s.context()).unwrap());
     assert_selection(&s, &first, 7);
@@ -484,12 +524,12 @@ fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
     assert_eq!(s.history_summary().redo_groups, 1);
     let last = restored(s.redo(s.context()).unwrap());
     assert_selection(&s, &last, 8);
-    assert_eq!(text(&s, "P1"), "alpha!?.");
+    assert_eq!(text(&s, "P1"), "alpha!?+");
     let last = restored(s.undo(s.context()).unwrap());
     assert_selection(&s, &last, 7);
     assert_eq!(text(&s, "P1"), "alpha!?");
-    append(&mut s, 7, "+", HistoryIntent::Command);
-    assert_eq!(text(&s, "P1"), "alpha!?+");
+    append(&mut s, 7, ".", HistoryIntent::Command);
+    assert_eq!(text(&s, "P1"), "alpha!?.");
     assert_eq!(s.history_summary().redo_groups, 0);
     assert!(s.redo_top().is_none());
     assert!(matches!(
