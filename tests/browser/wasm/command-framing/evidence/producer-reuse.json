@@ -1,0 +1,130 @@
+{
+  "claim": "Reused immutable earlier actual ordinary artifact read-only; no new build or runtime attribution to current commit.",
+  "currentAcceptedSource": {
+    "exactRelevantInventory": {
+      "Cargo.lock": "100644 blob c9303205c9abb52d5e9584fd48c69079c42ff023",
+      "Cargo.toml": "100644 blob 51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+      "bun.lock": "100644 blob 44d00d151a084304870dade364f445453b567c29",
+      "crates/solace-codec": "040000 tree bc69f6143e08b0278de3f6bece34f01462e28a13",
+      "crates/solace-core": "040000 tree b35d63df04f94b97ce97a96ca41dfb5176981392",
+      "crates/solace-wasm": "040000 tree 6cf41d3b3108969c609ad6f1fea14a95b8e86236",
+      "package.json": "100644 blob 5cf13f11f07dffadc87511cd1775602f10fa9c29",
+      "rust-toolchain.toml": "100644 blob c6abd9d99d350db5547a8b1a88982360904dbe21",
+      "scripts/build-wasm-bootstrap.py": "100644 blob 9a406260c9d7fd52c65cd3e80b47a21e6466498b",
+      "scripts/toolchain-pins-v1.json": "100644 blob b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+      "scripts/verify-wasm-bootstrap-artifacts.py": "100644 blob 21201f9583d511f9ef530b758d5c6efb96be1228"
+    },
+    "relevantSourceDiffEmpty": true,
+    "revision": "dbc37c71cefee81914a833a71863893e2d9a078a",
+    "tree": "567ed48e0439ba750d4d1c98462409afb1d63834"
+  },
+  "sourceBuildEarlierAccepted": {
+    "actualRolePins": [
+      {
+        "kind": "wasm-module",
+        "path": "dist/generated/solace_wasm_bg.wasm",
+        "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b",
+        "sizeBytes": 682792
+      },
+      {
+        "kind": "generated-glue",
+        "path": "dist/generated/solace_wasm.js",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+        "sizeBytes": 42955
+      },
+      {
+        "kind": "generated-js-types",
+        "path": "dist/generated/solace_wasm.d.ts",
+        "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+        "sizeBytes": 12383
+      },
+      {
+        "kind": "generated-wasm-types",
+        "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+        "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+        "sizeBytes": 7316
+      },
+      {
+        "kind": "js-wrapper",
+        "path": "dist/solace-bootstrap.mjs",
+        "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1",
+        "sizeBytes": 75742
+      },
+      {
+        "kind": "js-wrapper-types",
+        "path": "dist/solace-bootstrap.d.mts",
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+        "sizeBytes": 11058
+      },
+      {
+        "kind": "artifact-manifest",
+        "path": "dist/artifact-manifest.json",
+        "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408",
+        "sizeBytes": 5110
+      },
+      {
+        "kind": "raw-rust-wasm",
+        "path": "producer/raw-solace-wasm.wasm",
+        "sha256": "ba7baddeb07a70ea49859adffcaccfc603c8be3cbc4ef4cd9efc1699dd7458d3",
+        "sizeBytes": 734617
+      }
+    ],
+    "approvedRecord": {
+      "bytes": 5282,
+      "sha256": "33cb9a2e00b0bd37b2556498883df3346b62f3816d910dc063054d831052f48e"
+    },
+    "buildPairId": "3458ad4c3dfc39c6a33549c4e02046d3526fb13970abd792225e30a248e1071f",
+    "manifest": {
+      "bytes": 5110,
+      "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+    },
+    "producerReceipt": {
+      "bytes": 8927,
+      "sha256": "73566faa2b3463314ebd69443f2291f159964d63e3730a0d9b339843a2334b8e"
+    },
+    "producerRuntimeStatus": "Not run",
+    "revision": "789dcd055db7268556c0ece4afa24a949567463e",
+    "scope": "actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run",
+    "tree": "fe7eabee89e26cd7a9690119fd8e0a247e002741"
+  },
+  "verifier": {
+    "artifacts": [
+      {
+        "kind": "wasm-module",
+        "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b",
+        "sizeBytes": 682792
+      },
+      {
+        "kind": "generated-glue",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+        "sizeBytes": 42955
+      },
+      {
+        "kind": "generated-js-types",
+        "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+        "sizeBytes": 12383
+      },
+      {
+        "kind": "generated-wasm-types",
+        "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+        "sizeBytes": 7316
+      },
+      {
+        "kind": "js-wrapper",
+        "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1",
+        "sizeBytes": 75742
+      },
+      {
+        "kind": "js-wrapper-types",
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+        "sizeBytes": 11058
+      }
+    ],
+    "browserRuntimeStatus": "Not run",
+    "buildPairId": "3458ad4c3dfc39c6a33549c4e02046d3526fb13970abd792225e30a248e1071f",
+    "manifestSha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408",
+    "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+    "sourceRevision": "789dcd055db7268556c0ece4afa24a949567463e",
+    "status": "Pass"
+  }
+}
