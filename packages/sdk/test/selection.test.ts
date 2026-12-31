@@ -250,3 +250,29 @@ test("an earlier document subscriber cannot observe a stale known selector value
   expect(observer.state("selection")).toEqual({kind:"lost",context:ctx("next"),reason:"block-removed",affected:[{role:"caret",blockId:"P"}]});
   observer.dispose();await session.dispose();
 });
+test("same opaque revision fresh snapshot fences earlier-subscriber reads until that capture is observed",async()=>{
+  const port=new RecordingPort();
+  const factory:BindingFactory<null,CommandBatch,BindingCommandReply,ProjectionSnapshot,CompactDeliveryV1>={
+    contract:SDK_SESSION_CONTRACT,profile:"sdk006-same-revision-recording",open:()=>port};
+  const session=await openSession(factory,{kind:"open",documentId:port.identity.documentId,input:null});
+  const stream=await attachChanges(session);
+  const reader=new Reader();
+  let observer:ReturnType<typeof observeSelection>|undefined;
+  let actual:SelectionChannelValues["selection"]|undefined, pending:ReturnType<ReturnType<typeof observeSelection>["read"]>|undefined;
+  const unsubscribe=stream.subscribe(e=>{if(observer&&e.kind==="snapshot"){
+    actual=observer.state("selection");
+    pending=observer.read(request("initial",selectionCaret));
+  }});
+  observer=observeSelection(stream,reader);
+  await observer.read(request("initial",selectionCaret));
+  const oldView=stream.view;
+  await stream.recover();
+  expect(stream.context).toEqual(ctx("initial"));expect(stream.view).not.toBe(oldView);
+  expect(actual).toEqual({kind:"unavailable",context:ctx("initial"),reason:"initial-read"});
+  expect(await pending).toEqual({kind:"host-refused",reason:"not-ready"});
+  expect(reader.requests).toHaveLength(1);
+  expect(observer.state("selection")).toEqual({kind:"unavailable",context:ctx("initial"),reason:"initial-read"});
+  expect((await observer.read(request("initial",selectionCaret))).kind).toBe("read");
+  expect(reader.requests).toHaveLength(2);expect(port.captures).toBe(2);expect(port.invokes).toBe(0);
+  observer.dispose();unsubscribe();await session.dispose();
+});

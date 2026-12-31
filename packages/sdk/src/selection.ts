@@ -224,6 +224,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
   let closed = false, busy = false, emitting = false, inReaderEntry = false;
   let streamEpoch = 0, publication = 0;
   let observedContext: BindingContext | null = null;
+  let observedView: ProjectionSnapshot | null = null;
   let values: MutableValues = {
     selection: unavailable(null, "initial-read"), marks: unavailable(null, "initial-read"),
     availability: unavailable(null, "initial-read"),
@@ -242,6 +243,9 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
     // before this observer's callback. Never present the old state as ready.
     if (!c || !observedContext || !same(c, observedContext))
       return unavailable(c, "revision-advanced");
+    // A new explicit capture can retain the same opaque revision. Its
+    // admitted immutable view identity still represents a separate reset.
+    if (stream.view !== observedView) return unavailable(c, "initial-read");
     return values[name];
   };
   const channel = (name: unknown): name is SelectionChannel =>
@@ -281,6 +285,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
     if (isClosed()) return;
     streamEpoch++;
     observedContext = event.kind === "resnapshot-required" ? event.heldContext : event.context;
+    observedView = event.kind === "resnapshot-required" ? null : stream.view;
     if (event.kind === "resnapshot-required") {
       const u = unavailable(event.heldContext, "stream-gap");
       publish({ selection: u, marks: u, availability: u });
@@ -329,12 +334,14 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
       try { request = checkedRequest(input); }
       catch { return refusal("invalid-envelope"); }
       const c = stream.context, view = stream.view;
-      if (stream.state !== "ready" || !c || !view || !observedContext || !same(c, observedContext)) return refusal("not-ready");
+      if (stream.state !== "ready" || !c || !view || !observedContext
+          || !same(c, observedContext) || view !== observedView) return refusal("not-ready");
       if (!sameScope(c, request.context)) return refusal("scope-mismatch");
       if (c.revision !== request.context.revision) return refusal("wrong-revision");
       const epoch = streamEpoch;
       const stillCurrent = () => stream.state === "ready" && stream.context !== null
-        && same(stream.context, request.context) && streamEpoch === epoch;
+        && same(stream.context, request.context) && streamEpoch === epoch
+        && stream.view === view && observedView === view;
       busy = true;
       try {
         let pending: SelectionStateReply | Promise<SelectionStateReply>;
@@ -373,6 +380,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
       if (closed) return;
       closed = true;
       observedContext = null;
+      observedView = null;
       subscribers.clear();
       detach();
       const u = unavailable(null, "disposed");
