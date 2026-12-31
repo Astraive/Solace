@@ -92,6 +92,15 @@ type Runtime<Command, Reply, View, Event> = {
 const runtimes = new WeakMap<object, unknown>();
 const claimedPorts = new WeakSet<object>();
 const liveLineages = new WeakMap<object, Set<string>>();
+const factoryOwners = new WeakMap<object, object>();
+const sessionOwners = new WeakMap<object, object>();
+
+// Lexical lineages belong to an exact factory. An internal membership
+// predicate never hands out its opaque owner identity.
+export function sessionHasFactory(session: object, factory: object): boolean {
+  const owner = sessionOwners.get(session);
+  return owner !== undefined && owner === factoryOwners.get(factory);
+}
 // Count bounds for internal recording and opt-in observation delivery.
 // Projected callbacks are synchronous; only the in-flight binding queue
 // retains undelivered values.
@@ -322,6 +331,9 @@ export async function openSession<Input, C, R, V, E>(
     dispose: () => disposeRuntime(runtime),
   });
   runtimes.set(session, runtime);
+  let owner = factoryOwners.get(factory);
+  if (!owner) { owner = Object.freeze({}); factoryOwners.set(factory, owner); }
+  sessionOwners.set(session, owner);
   return session;
 }
 

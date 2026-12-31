@@ -1,6 +1,6 @@
 import { openSession, SDK_SESSION_CONTRACT, SessionLifecycleError,
   type BindingContext, type BindingFactory, type EditingSession } from "./session.js";
-import { type ChangeStream, type CompactDeliveryV1, type ProjectionSnapshot } from "./changes.js";
+import { changeStreamHasFactory, type ChangeStream, type CompactDeliveryV1, type ProjectionSnapshot } from "./changes.js";
 import { type BindingCommandReply, type CommandBatch } from "./commands.js";
 
 export const SDK_DOCUMENT_IO_VERSION = "sdk-document-io-v1" as const;
@@ -217,7 +217,8 @@ function report(a: PortableAssessment): PortableReport {
   return Object.freeze({assessment:a,lossDisposition:knownEligible(a) ? "none"
     : opaque ? "opaque-preserved-inspection-only" : "not-assessed"});
 }
-function checkHeld(stream: ChangeStream, held: BindingContext, capture: boolean): DocumentIOReason | null {
+function checkHeld(stream: ChangeStream, held: BindingContext, capture: boolean, factory: object): DocumentIOReason | null {
+  if (!changeStreamHasFactory(stream, factory)) return "scope-mismatch";
   if (stream.state === "disposed") return "disposed";
   const actual = stream.context;
   if (!actual || (!capture && (stream.state !== "ready" || !stream.view))) return "not-ready";
@@ -265,7 +266,7 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
       if (unavailable) return unavailable;
       let wanted: BindingContext;
       try { wanted = context(held); } catch { return host("invalid-envelope"); }
-      const blocked = checkHeld(stream,wanted,true);
+      const blocked = checkHeld(stream,wanted,true,factory);
       if (blocked) return host(blocked);
       active = true;
       try {
@@ -291,7 +292,7 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
         const r = row(input,["context","target"]);
         request = Object.freeze({context:context(r.context),target:target(r.target)});
       } catch { return host("invalid-envelope"); }
-      const blocked = checkHeld(stream,request.context,false);
+      const blocked = checkHeld(stream,request.context,false,factory);
       if (blocked) return host(blocked);
       const view = stream.view;
       const current = () => stream.state === "ready" && stream.context !== null
