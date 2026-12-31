@@ -54,7 +54,7 @@ async function snapshotExact(b,h,expected,ctx){
  // Capture only; this measurement host does not install a renderer or adopt.
  return {...await pin(raw),chunks:i,context:ctx};
 }
-function closed(b,h){req(b.close(h).kind==="closed","actual-close");req(ok(b.liveDocumentCount(),"live-after-close")===0,"no-live-after-close");req(b.teardown().kind==="closed","actual-teardown");req(ok(b.liveDocumentCount(),"live-after-teardown")===0,"no-live-after-teardown");return {close:"closed",teardown:"closed",liveAfter:0};}
+function closed(b,h){const cleanup=cleanupFailure(b,h);if(cleanup.status!=="Pass"||cleanup.close!=="closed"||cleanup.liveAfterClose!==0){const e=Error("actual-owner-cleanup");e.actualFailureCleanup=cleanup;throw e;}return {close:"closed",teardown:"closed",liveAfter:0};}
 function clock(){const v=performance.now();req(Number.isFinite(v)&&v>=0,"invalid-clock");return v;}
 async function convert(raw,role,arm,expected){
  const begin=clock();let frame;
@@ -91,11 +91,12 @@ window.prepare=async({approved,manifest,inputs})=>{
 };
 function cleanupFailure(b,h){
  if(!b)return {status:"Not run",reason:"no-binding"};
- let close=null,teardown=null,liveAfter=null;
+ let close=null,teardown=null,liveAfterClose=null,liveAfter=null;
  try{if(h)close=b.close(h).kind;}catch{}
+ if(h)try{const x=b.liveDocumentCount();if(x.kind==="ok")liveAfterClose=x.value;}catch{}
  try{teardown=b.teardown().kind;}catch{}
  try{const x=b.liveDocumentCount();if(x.kind==="ok")liveAfter=x.value;}catch{}
- return {status:teardown==="closed"&&liveAfter===0?"Pass":"Inconclusive",close,teardown,liveAfter};
+ return {status:teardown==="closed"&&liveAfter===0&&(!h||(close==="closed"&&liveAfterClose===0))?"Pass":"Inconclusive",close,liveAfterClose,teardown,liveAfter};
 }
 window.attempt=async(caseId,arm)=>{
  const caseRow=env.manifest.cases.find(x=>x.id===caseId);req(caseRow&&["baseline","candidate"].includes(arm),"attempt-identity");
@@ -105,16 +106,16 @@ window.attempt=async(caseId,arm)=>{
 };
 window.negativeControls=async()=>{
  const c=env.manifest.cases.find(x=>x.id==="rich-1k"), raw=env.inputs[c.command.file], original=await pack(raw,1), {b,h,context}=await fresh(c);
- const before=await exportExact(b,h,env.inputs[c.initial.file],contextOnly(context));const rows=[];
+ const before=await exportExact(b,h,env.inputs[c.initial.file],contextOnly(context));const rows=[];let ownerReleased=false;
  function modified(at,value){const bytes=original.slice();bytes[at]=value;return bytes;}
  const changed=raw.slice();req(changed.at(-1)===33,"fixed-inserted-bang");changed[changed.length-1]=63;
  const cases=[['magic',modified(0,0),'frame-magic'],['version',modified(4,2),'unsupported-version'],['role',modified(6,2),'wrong-role'],['reserved',modified(7,1),'frame-reserved'],['truncated',original.slice(0,-1),'frame-extent'],['unpacked-extent',modified(8,raw.length-1),'unpacked-extent'],['altered-valid-typed',await pack(changed,1),'semantic-drift']];
  try{for(const [id,bytes,why] of cases){let reason=null;try{admitExact(await unpack(bytes,1),raw);}catch(e){reason=e.message;}req(reason===why,"typed-candidate-control-"+id);const now=ok(b.readContext(h),"control-context");eq(contextOnly(now),contextOnly(context),"control-unchanged-context");const model=await exportExact(b,h,env.inputs[c.initial.file],contextOnly(now));rows.push({id,reason,frame:{...await pin(bytes),hex:hex(bytes)},actualContext:contextOnly(now),actualModel:model,actualLive:ok(b.liveDocumentCount(),"control-live"),dispatched:false});}
- const survivor=await dispatchActual(b,h,context,raw,c,"baseline",false);const cleanup=closed(b,h);
+ const survivor=await dispatchActual(b,h,context,raw,c,"baseline",false);ownerReleased=true;const cleanup=closed(b,h);
  // Actual ordinary rejection of an admitted original command, after the
  // genuine mixed edit. Both arms see the same typed result and unchanged model.
  const mixed=env.manifest.cases.find(x=>x.id==="mixed"), ordinary=[];
- for(const arm of ["baseline","candidate"]){const other=await fresh(mixed);try{const good=await dispatchActual(other.b,other.h,other.context,env.inputs[mixed.command.file],mixed,"baseline",false);const held=ok(other.b.readContext(other.h),"ordinary-reject-context");const invalid=env.inputs[env.manifest.ordinaryInvalid.file],converted=await convert(invalid,1,arm,invalid);const rejected=other.b.dispatch(other.h,held.lineage,converted.restored);req(rejected.kind==="refused","actual-ordinary-refusal");const want=env.manifest.ordinaryInvalid.expectedDiagnostic;for(const [k,v] of Object.entries(want))eq(rejected.diagnostic[k],v,"actual-ordinary-reason");const now=ok(other.b.readContext(other.h),"ordinary-reject-still-live");eq(contextOnly(now),contextOnly(held),"ordinary-reject-context-unchanged");const model=await exportExact(other.b,other.h,env.inputs[mixed.final.file],contextOnly(now));ordinary.push({arm,initialValid:good.model,diagnostic:rejected.diagnostic,command:converted.evidence,model,cleanup:closed(other.b,other.h)});}catch(e){other.b.teardown();throw e;}}
+ for(const arm of ["baseline","candidate"]){const other=await fresh(mixed);try{const good=await dispatchActual(other.b,other.h,other.context,env.inputs[mixed.command.file],mixed,"baseline",false);const held=ok(other.b.readContext(other.h),"ordinary-reject-context");const invalid=env.inputs[env.manifest.ordinaryInvalid.file],converted=await convert(invalid,1,arm,invalid);const rejected=other.b.dispatch(other.h,held.lineage,converted.restored);req(rejected.kind==="refused","actual-ordinary-refusal");const want=env.manifest.ordinaryInvalid.expectedDiagnostic;for(const [k,v] of Object.entries(want))eq(rejected.diagnostic[k],v,"actual-ordinary-reason");const now=ok(other.b.readContext(other.h),"ordinary-reject-still-live");eq(contextOnly(now),contextOnly(held),"ordinary-reject-context-unchanged");const model=await exportExact(other.b,other.h,env.inputs[mixed.final.file],contextOnly(now));ordinary.push({arm,initialValid:good.model,diagnostic:rejected.diagnostic,command:converted.evidence,model,cleanup:closed(other.b,other.h)});}catch(e){if(!e.actualFailureCleanup)e.actualFailureCleanup=cleanupFailure(other.b,other.h);throw e;}}
  eq(ordinary[0].diagnostic,ordinary[1].diagnostic,"ordinary-rejection-equivalence");return {before,rows,survivor,cleanup,ordinary};
- }catch(e){try{b.teardown();}catch{}throw e;}
+ }catch(e){if(!ownerReleased&&!e.actualFailureCleanup)e.actualFailureCleanup=cleanupFailure(b,h);throw e;}
 };
