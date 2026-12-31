@@ -5,12 +5,12 @@ import { ThemeProvider, type ResolvedTheme } from "../../src/ThemeProvider";
 import { Tooltip, type TooltipSide } from "../../src/Tooltip";
 
 const entries = [
-  ["review","Review draft","Open a local review summary","top"],
-  ["save","Save note","Keep this note in the draft","bottom"],
-  ["top","Top hint","Read the supplemental edge hint","top"],
-  ["right","Right hint","Read the supplemental edge hint","right"],
-  ["bottom","Bottom hint","Read the supplemental edge hint","bottom"],
-  ["left","Left hint","Read the supplemental edge hint","left"],
+  ["review-draft","Review draft","Open a local review summary","top"],
+  ["save-note","Save note","Keep this note in the draft","top"],
+  ["top-hint","Top hint","Read the supplemental edge hint","top"],
+  ["right-hint","Right hint","Read the supplemental edge hint","right"],
+  ["bottom-hint","Bottom hint","Read the supplemental edge hint","bottom"],
+  ["left-hint","Left hint","Read the supplemental edge hint","left"],
 ] as const;
 type Id=typeof entries[number][0];
 const actions:Id[]=[];
@@ -25,11 +25,9 @@ const agent=createAgent({allow(step){
 const mode=new URL(location.href).searchParams.get("mode")==="edges" ? "edges" : "normal";
 function Fixture(){
   const [theme,setTheme]=useState<ResolvedTheme>("light");
-  const [hintChanged,setHintChanged]=useState(false);
   useEffect(()=>{
     window.tooltipFixture={
       setTheme,
-      changeHint:()=>setHintChanged(true),
       ledger:()=>({actions:[...actions],actorEvents:[...actorEvents],decisions:[...decisions]}),
       async agentOpen(){
         const prior=agent.snapshot();
@@ -48,13 +46,13 @@ function Fixture(){
   return <ThemeProvider preference={theme}>
     <main className={"fixture-scope "+mode}>
       <h1>Original tooltip fixture</h1>
-      <button id="before" type="button">Before controls</button>
-      {pick.map(([id,label,hint,side])=><div id={id} className={"fixture-anchor "+(mode==="edges"?id:"row")} key={id}>
-        <Tooltip label={label} hint={hintChanged && id==="review"?"Review the current local summary":hint}
-          side={side satisfies TooltipSide} onAction={()=>actions.push(id)} />
+      <button id="before-hints" type="button">Before hints</button>
+      {pick.map(([id,label,hint,side])=><div id={id} className={"fixture-anchor "+(mode==="edges"?side:"row")} key={id}>
+        <ThemeProvider preference={id==="save-note"?"dark":theme}><Tooltip label={label} hint={hint}
+          side={side satisfies TooltipSide} onAction={()=>actions.push(id)} /></ThemeProvider>
       </div>)}
-      <button id="after" type="button">After controls</button>
-      <p id="authored" style={{color:"#c04521",backgroundColor:"#2546ac"}}>Original authored colors</p>
+      <button id="after-hints" type="button">After hints</button>
+      <p id="authored" style={{color:"#2B6E91"}}>Original sample note</p>
       <span id="system-probe" style={{color:"CanvasText",backgroundColor:"Canvas"}} aria-hidden="true">System probe</span>
     </main>
   </ThemeProvider>;
@@ -76,7 +74,6 @@ declare global {
   interface Window{
     tooltipFixture:{
       setTheme:(v:ResolvedTheme)=>void;
-      changeHint:()=>void;
       ledger:()=>unknown;
       agentOpen:()=>Promise<unknown>;
     };

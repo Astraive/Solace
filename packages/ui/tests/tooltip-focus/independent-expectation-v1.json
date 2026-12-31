@@ -1,0 +1,454 @@
+{
+  "schema": "solace.ui013-independent-tooltip-expectation-v1",
+  "fixtureId": "ui013-original-supplemental-tooltip-local-v1",
+  "issue": 226,
+  "status": "Not run",
+  "scope": "Original finite local synthetic fixture for independently named native anchor and noninteractive supplemental tooltip using approved exact React/UI SDK beta.26. Browser sandbox only; no editor/engine, physical screen-reader speech, actual desktop, global agent, touch command or release claim. Owner-specific exact typed API/runner and actual source/receipt separate.",
+  "source": {
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+    "hardDependencies": [
+      214,
+      219
+    ],
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1590,
+        "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      }
+    },
+    "installedVendor": {
+      "version": "0.1.0-beta.26",
+      "pins": {
+        "react/package.json": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        },
+        "core/package.json": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "react/docs/components/tooltip.md": {
+          "bytes": 37971,
+          "sha256": "0bfb4efeca1fb48f87963531f9c2a101bbdd5926eb0abde483515c0055d47123"
+        },
+        "react/dist/tooltip.d.ts": {
+          "bytes": 2189,
+          "sha256": "25cd4e84aed0b1fb44b96935f0cb6d27837181f30e9de78e108e1adb0fbcb486"
+        },
+        "react/dist/tooltip.js": {
+          "bytes": 2846,
+          "sha256": "7e6003699d5d4ad31a40b9177456a6d9f30fd7c6eddd8f8fbc2c3b465b880007"
+        },
+        "core/dist/components/tooltip/tooltip.d.ts": {
+          "bytes": 30828,
+          "sha256": "876159b3d8e0628c0bc474c99d7951fb9725317359008b08861be306284e600d"
+        },
+        "core/dist/components/tooltip/tooltip.js": {
+          "bytes": 10216,
+          "sha256": "92e343c5dfb1fc7b5c74263ad97b52dad68af5557dfd264b0186903c706ae2e7"
+        }
+      },
+      "deskPolicy": "Actual version-matched tooltip docs: explicit type=description overrides default name guessing; content DOM starts hidden, stable association, keyboard Tab opens and Escape or focus out closes; hover opens without focus move, stays open if moving onto hint, press closes and triggers native action, side flips and shifts. `imperative` reason can be canceled (setOpen actual returned status not assumed). Tooltip content not interactive/focusable. No use of global shortcut registration; no touch-only command requirement."
+    }
+  },
+  "fixture": {
+    "anchors": [
+      {
+        "id": "review-draft",
+        "name": "Review draft",
+        "hint": "Open a local review summary",
+        "theme": "light",
+        "preferredSide": "top"
+      },
+      {
+        "id": "save-note",
+        "name": "Save note",
+        "hint": "Keep this note in the draft",
+        "theme": "dark",
+        "preferredSide": "top"
+      },
+      {
+        "id": "top-hint",
+        "name": "Top hint",
+        "hint": "Read the supplemental edge hint",
+        "preferredSide": "top",
+        "forcedSide": "bottom"
+      },
+      {
+        "id": "right-hint",
+        "name": "Right hint",
+        "hint": "Read the supplemental edge hint",
+        "preferredSide": "right",
+        "forcedSide": "left"
+      },
+      {
+        "id": "bottom-hint",
+        "name": "Bottom hint",
+        "hint": "Read the supplemental edge hint",
+        "preferredSide": "bottom",
+        "forcedSide": "top"
+      },
+      {
+        "id": "left-hint",
+        "name": "Left hint",
+        "hint": "Read the supplemental edge hint",
+        "preferredSide": "left",
+        "forcedSide": "right"
+      }
+    ],
+    "before": {
+      "id": "before-hints",
+      "name": "Before hints"
+    },
+    "after": {
+      "id": "after-hints",
+      "name": "After hints"
+    },
+    "unrelated": {
+      "text": "Original sample note",
+      "authoredColor": "#2B6E91"
+    },
+    "viewport": {
+      "width": 320,
+      "height": 240
+    },
+    "geometryPolicy": "Position fixture anchor sufficiently near each indicated edge and provide adequate opposite clearance for literal text. If actual geometry differs from desk staging, record viewport/rect and side with exact actual check, do not assert an unforced flip. Every shown full hint rect inside actual viewport, own trigger center not covered, pointer hit at center remains anchor, no invisible hit area; if pointer moves onto actual hint it remains visible but not focusable/interactive.",
+    "associationPolicy": "Meaningful independent visible button name exactly literal in closed/open/after. Explicit description mode. aria-describedby exactly stable own resolved hint ID; same hint text accessible description when hidden and open per docs, no aria-labelledby/name substitution, no duplicate IDs or unrelated references. Closed role hidden (not visible/focusable), open actual tooltip role/name/hint text, no focus capture or nested interactive descendants. Actual accessible name/description via browser AX or getByRole and retained evidence; no physical speech.",
+    "declaredPolicy": {
+      "hoverDelayMs": 350,
+      "closeDelayMs": 80,
+      "sideGapCssPx": 8,
+      "collisionPaddingCssPx": 8,
+      "maxInline": "18rem or viewport/available",
+      "noninteractiveHint": true
+    }
+  },
+  "normalColorPolicy": {
+    "minimumReadableContrast": 4.5,
+    "expectedRolePairs": {
+      "content": {
+        "light": {
+          "surface": "#171717",
+          "text": "#ffffff"
+        },
+        "dark": {
+          "surface": "#f5f5f5",
+          "text": "#111111"
+        }
+      },
+      "anchor": {
+        "light": {
+          "surface": "#f5f5f5",
+          "text": "#171717",
+          "focus": "#171717"
+        },
+        "dark": {
+          "surface": "#1d1d1d",
+          "text": "#f5f5f5",
+          "focus": "#f5f5f5"
+        }
+      }
+    },
+    "note": "Exact current reviewed proposed content solid surface/text pair and native anchor surface/text/focus. Recompute actual contrast from computed CSS. Forced Canvas/CanvasText and Highlight focus actual system values, not normal palette under UA forced. Reduced motion observed zero transition/animation in opted-in reduced context. Original chromatic host note unchanged in normal contexts; under forced system computed may change, inline/text unchanged. No broad color/device/physical AT claim."
+  },
+  "trace": [
+    {
+      "id": "initial-closed",
+      "action": "Actual mount and before-hints native focus, both independently named anchors closed",
+      "expected": {
+        "focus": "before-hints",
+        "opened": [],
+        "actions": [],
+        "namesStable": true,
+        "descriptionsStable": true,
+        "hiddenTooltipRole": true
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "pointer-review-reveal",
+      "action": "Trusted pointer rest on Review draft after finite actual chosen hover delay",
+      "expected": {
+        "focus": "before-hints",
+        "opened": [
+          "review-draft"
+        ],
+        "actions": [],
+        "description": "Open a local review summary"
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "pointer-into-tooltip",
+      "action": "Trusted pointer moves onto actual displayed noninteractive review hint (if actual content hover path available)",
+      "expected": {
+        "focus": "before-hints",
+        "opened": [
+          "review-draft"
+        ],
+        "actions": [],
+        "tooltipInteractiveDescendants": 0
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "pointer-away-close",
+      "action": "Trusted pointer leaves both trigger and hint to unrelated background",
+      "expected": {
+        "focus": "before-hints",
+        "opened": [],
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "tab-review-open",
+      "action": "Trusted Tab reaches native Review draft button",
+      "expected": {
+        "focus": "review-draft",
+        "opened": [
+          "review-draft"
+        ],
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "escape-review-dismiss",
+      "action": "Trusted Escape while visible",
+      "expected": {
+        "focus": "review-draft",
+        "opened": [],
+        "actions": [],
+        "namesStable": true,
+        "descriptionsStable": true
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "tab-save-open",
+      "action": "Trusted Tab reaches native Save note button; review remains closed",
+      "expected": {
+        "focus": "save-note",
+        "opened": [
+          "save-note"
+        ],
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "escape-save-dismiss",
+      "action": "Trusted Escape while dark hint visible",
+      "expected": {
+        "focus": "save-note",
+        "opened": [],
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "tab-leave",
+      "action": "Trusted Tab leaves Save note to after-hints",
+      "expected": {
+        "focus": "after-hints",
+        "opened": [],
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "keyboard-enter-action",
+      "action": "Trusted keyboard navigate back to Review draft; actual focus reveals, then Enter",
+      "expected": {
+        "focus": "review-draft",
+        "opened": [],
+        "actions": [
+          "review-draft"
+        ],
+        "onlyOneNewAction": true
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "keyboard-space-action",
+      "action": "Trusted keyboard navigate to Save note; focus reveals, then Space",
+      "expected": {
+        "focus": "save-note",
+        "opened": [],
+        "actions": [
+          "review-draft",
+          "save-note"
+        ],
+        "onlyOneNewAction": true
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "pointer-action",
+      "action": "Trusted native pointer click actual Review draft own anchor center",
+      "expected": {
+        "opened": [],
+        "actions": [
+          "review-draft",
+          "save-note",
+          "review-draft"
+        ],
+        "onlyOneNewAction": true,
+        "anchorCenterHit": "review-draft"
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "script-click-refused",
+      "action": "Specific untrusted scripted click on actual own anchor with browser event trust observed false",
+      "expected": {
+        "opened": [],
+        "actions": [
+          "review-draft",
+          "save-note",
+          "review-draft"
+        ],
+        "noNewAction": true
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "imperative-agent-open-refused",
+      "action": "Local test-only SDK createAgent policy allows exact synthetic tooltip open action, attempt genuine vendor setOpen while wrapper rejects non-user imperative request; no model/network/global authority",
+      "expected": {
+        "opened": [],
+        "actions": [
+          "review-draft",
+          "save-note",
+          "review-draft"
+        ],
+        "noNewAction": true,
+        "focusUnchanged": true,
+        "vendorReturn": "Record actual status separately; do not require or claim it implies visible state."
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "edge-top",
+      "action": "Fresh constrained local viewport near top, requested top and true lack of above clearance; actual trusted hover/focus",
+      "expected": {
+        "side": "bottom",
+        "insideViewport": true,
+        "anchorCenterNotCovered": true,
+        "name": "Top hint",
+        "description": "Read the supplemental edge hint",
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "edge-right",
+      "action": "Fresh constrained local viewport near right, requested right and true lack of right clearance",
+      "expected": {
+        "side": "left",
+        "insideViewport": true,
+        "anchorCenterNotCovered": true,
+        "name": "Right hint",
+        "description": "Read the supplemental edge hint",
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "edge-bottom",
+      "action": "Fresh constrained local viewport near bottom, requested bottom and true lack of below clearance",
+      "expected": {
+        "side": "top",
+        "insideViewport": true,
+        "anchorCenterNotCovered": true,
+        "name": "Bottom hint",
+        "description": "Read the supplemental edge hint",
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "edge-left",
+      "action": "Fresh constrained local viewport near left, requested left and true lack of left clearance",
+      "expected": {
+        "side": "right",
+        "insideViewport": true,
+        "anchorCenterNotCovered": true,
+        "name": "Left hint",
+        "description": "Read the supplemental edge hint",
+        "actions": []
+      },
+      "status": "Not run"
+    },
+    {
+      "id": "forced-reduced",
+      "action": "Actual system forced colors and prefers-reduced-motion in separate fixture; actual trusted focus then Escape",
+      "expected": {
+        "anchorNameStable": true,
+        "descriptionStable": true,
+        "actualSystemTextContrastReadable": true,
+        "focusOutlineVisible": true,
+        "animationDurationZero": true,
+        "transitionDurationZero": true,
+        "dismissNoAction": true
+      },
+      "status": "Not run"
+    }
+  ],
+  "negativeTyped": [
+    "No label-substitution mode prop, arbitrary injected tooltip JSX/interactive content, exposed vendor controller/context/global imperative agent authority, unapproved CSS/portal/shortcut action props. Exact actual typed diagnostics owner fixture only; no fabricated TS error."
+  ],
+  "exclusions": [
+    "Desktop and physical screen-reader speech Not run unless new actual authorized target",
+    "No untrusted scripted action counted as genuine input; device pointer/keyboard event trust recorded",
+    "No generic Vercel UI SDK behavior beyond observed finite wrapper",
+    "No engine, user-facing agent or arbitrary app authority, no remote traffic",
+    "No performance/touch/mobile/UI production design claim"
+  ]
+}
