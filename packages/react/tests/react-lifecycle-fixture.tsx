@@ -1,4 +1,4 @@
-import { StrictMode, useLayoutEffect } from "react";
+import { StrictMode, useLayoutEffect, useRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { SDK_SESSION_CONTRACT, openSession, type BindingContext, type BindingFactory,
@@ -19,10 +19,12 @@ function deferred(){let release!:()=>void;const promise=new Promise<void>(r=>{re
 const nativeTypes=new Set(["beforeinput","input","paste","drop","compositionstart"]);
 type NativeRow={id:number;node:HTMLElement;listeners:Map<string,Set<EventListenerOrEventListenerObject>>;adds:number;removes:number};
 const nativeRows:NativeRow[]=[];
+let peakConnectedNative=0;
 function tracked(target:EventTarget,type:string):NativeRow|undefined {
   if(!(target instanceof HTMLElement)||!target.hasAttribute("data-solace-dom-root")||!nativeTypes.has(type))return;
   let row=nativeRows.find(r=>r.node===target);
   if(!row){row={id:nativeRows.length+1,node:target,listeners:new Map(),adds:0,removes:0};nativeRows.push(row);}
+  peakConnectedNative=Math.max(peakConnectedNative,nativeRows.filter(x=>x.node.isConnected).length);
   return row;
 }
 // Test-only recording wrapper around actual platform event registration. No
@@ -84,6 +86,7 @@ const entries:Partial<Record<Slot,Entry>>={};
 const probe:Array<{slot:Slot;event:"setup"|"cleanup"}>=[];
 const errors:Array<{slot:Slot;code:SurfaceErrorCode}>=[];
 const readiness:Array<{slot:Slot;key:string;label:string}>=[];
+const naiveFailures:string[]=[];
 const events:Array<{slot:Slot;trusted:boolean;data:string|null;inputType:string;prevented:boolean;ranges:number}>=[];
 for(const slot of Object.keys(hosts) as Slot[]){
   hosts[slot].addEventListener("beforeinput",event=>{
@@ -138,7 +141,19 @@ function snapshot(){
   return {bindings,roots,nativeRows:nativeRows.map(r=>({id:r.id,connected:r.node.isConnected,text:r.node.textContent,
     label:r.node.getAttribute("aria-label"),adds:r.adds,removes:r.removes,
     listenerCounts:Object.fromEntries([...nativeTypes].map(t=>[t,r.listeners.get(t)?.size??0]))})),
-    probe:[...probe],errors:[...errors],readiness:[...readiness],events:[...events]};
+    probe:[...probe],errors:[...errors],readiness:[...readiness],events:[...events],peakConnectedNative,naiveFailures:[...naiveFailures]};
+}
+// Separate test-only contrast: deliberately lacks any retired-own pending
+// settlement handoff. The accepted guarded DOM/SDK must refuse the overlap;
+// this component never enters the formal positive path or a production export.
+function NaiveContrast({session}:{session:Session}){
+  const ref=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const attachment=mountDom(ref.current!,session,{editable:true,label:"Naive contrast"});
+    void attachment.ready.catch(error=>{naiveFailures.push((error as {code?:string}).code??"unknown");});
+    return()=>attachment.dispose();
+  },[session]);
+  return <div ref={ref} data-solace-react-surface=""/>;
 }
 const fixtureApi={
   async initialize(bank:Bank){
@@ -153,6 +168,11 @@ const fixtureApi={
     return snapshot();
   },
   mount,change,unmount,snapshot,
+  naiveMount(){
+    const root=createRoot(hosts.main);
+    entries.main={root,key:"A",editable:true,label:"Naive contrast",strict:true};
+    flushSync(()=>root.render(<StrictMode><NaiveContrast session={sessions.A!}/><Probe slot="main"/></StrictMode>));
+  },
   release(key:string){const p=ports[key];if(!p?.gate)throw Error("missing capture release");p.gate.release();p.gate=null;},
   caret(slot:Slot){
     const surface=native(slot),text=surface?.firstChild;
