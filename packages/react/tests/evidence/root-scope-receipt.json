@@ -1,0 +1,57 @@
+{
+  "declaredGraph": {
+    "bytes": 2789,
+    "sha256": "90c71b447b77c57bcdf3b9678319903755429bf50d0464150651dfeff780957a"
+  },
+  "frozenInstallActualExit": 0,
+  "graph": {
+    "edges": 3,
+    "members": 7,
+    "violations": 0
+  },
+  "graphActualExit": 0,
+  "indexWorktreeLocksUnchanged": true,
+  "latestAccepted": "d0a3c04356ad921ff1d2c075727664ebbb3b858e",
+  "logs": {
+    "frozen.log": {
+      "bytes": 84,
+      "sha256": "00702eec8db86510b67566b36043d1de5fe9e63469fdbfdac522a14702d35e95"
+    },
+    "locks-after.log": {
+      "bytes": 231,
+      "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+    },
+    "locks-before.log": {
+      "bytes": 231,
+      "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+    },
+    "projected-paths-after.log": {
+      "bytes": 355,
+      "sha256": "a4502d219b07df7cb5e8a789700aa6048df0dda4ee1c1b6fec1968b1f0cab49b"
+    },
+    "projected-paths-before.log": {
+      "bytes": 355,
+      "sha256": "a4502d219b07df7cb5e8a789700aa6048df0dda4ee1c1b6fec1968b1f0cab49b"
+    },
+    "root-check.log": {
+      "bytes": 293,
+      "sha256": "79b15d1fadb6b334971ed0d274e55d862729d55403195078f65a144b81f7360f"
+    }
+  },
+  "measuredTopic": "489e57b2acf6335e08419c4344d58f2037eb112f",
+  "projectedIndexTree": "ea5dfc26b2ea3994ead38f0439599c1e0e77ea9f",
+  "projectedPaths": [
+    "packages/react/src/editor-surface.tsx",
+    "packages/react/tests/README.md",
+    "packages/react/tests/expectations-v1.json",
+    "packages/react/tests/fixture.html",
+    "packages/react/tests/react-lifecycle-fixture.tsx",
+    "packages/react/tests/run-react-browser.py",
+    "packages/react/tests/tsconfig.json",
+    "packages/react/tests/tsconfig.negative.json",
+    "packages/react/tests/types-negative.tsx"
+  ],
+  "projectionNotCommittedOrHosted": true,
+  "rootCheckActualExit": 0,
+  "scope": "Actual isolated projected root static checks only, not browser or newly measured adapter; exact prior uninstalled root TS2688 was separate Fail."
+}
