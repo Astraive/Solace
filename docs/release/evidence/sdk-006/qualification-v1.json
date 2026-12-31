@@ -1,0 +1,218 @@
+{
+  "acceptedBase": {
+    "issue": 192,
+    "revision": "f2ff753f112baa59d530ccc8a444ddff1b8134e7",
+    "tree": "4e2049459d465363843e286a57be1dfe9625ee1b"
+  },
+  "actualCurrentChecks": {
+    "bootstrapTests": {
+      "expectations": 125,
+      "failed": 0,
+      "passed": 17
+    },
+    "declaredGraph": {
+      "cargo": "1.101.0 (6b5fa4792 2026-12-16)",
+      "edges": 3,
+      "lockedArchivesVerified": 20,
+      "presentMembers": 6,
+      "rustc": "1.101.0 (4fe83d837 2026-12-22)",
+      "violations": 0
+    },
+    "hookTests": {
+      "failed": 0,
+      "passed": 19
+    },
+    "logs": {
+      "joined-declared-graph.json": {
+        "bytes": 2686,
+        "sha256": "1e3d85f484be9b43a927b7dabce830966bcdf160257b1cb663ab72ab652b7bdb"
+      },
+      "joined-hooks.log": {
+        "bytes": 2667,
+        "sha256": "3b3054c2a241ed9591b768e105d524db484a20469d627cfb04d50a00794a8b26"
+      },
+      "joined-repository.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "joined-testkit.log": {
+        "bytes": 43,
+        "sha256": "25f8161121504c4d7aec9108b97f49eb315a42e831fedbe45045a035671c4a81"
+      },
+      "packed-2e9d558.log": {
+        "bytes": 102,
+        "sha256": "a9578ea50f47fb6c733a43205973f6f6e1b6b77fd62de4e19ce7ec02f285568e"
+      }
+    },
+    "packedAll20StepsExpected": true,
+    "repository": "Pass",
+    "sdkTests": {
+      "expectations": 711,
+      "failed": 0,
+      "passed": 108
+    },
+    "selectorPrivateTypeNegative": {
+      "TS2305": [
+        "checkedReply",
+        "checkedRequest",
+        "requestedEndpoint"
+      ],
+      "expectedExit": 1
+    },
+    "selectorTypeNegative": {
+      "TS2322": 2,
+      "TS2345": 1,
+      "expectedExit": 1
+    },
+    "testKitStrictFiles": 265
+  },
+  "archive": {
+    "localFrozenLock": {
+      "sha256": "1e2be837933abcb8d6623fdb369c82471e1675b6db571ff543dd8c21c7718d85",
+      "sizeBytes": 411
+    },
+    "name": "solace-sdk-0.0.0.tgz",
+    "regularRoleCount": 8,
+    "sha256": "5e440472b9a516744d9542f2276818689dd93c304c5c37869de1881654cd8551",
+    "sha512Integrity": "sha512-5wNyUvk9WfBrVxLmyX26e1GoSqnazskHHeXKQL3hOuZg9euwBdGs7A8OOzW3bTXYR34oD4x6F1z4ZPeCaDcYwg==",
+    "sizeBytes": 25140
+  },
+  "concurrentAcceptedMain": {
+    "incomingDisjointPaths": 35,
+    "notMeasuredOnTopic": true,
+    "revision": "1fe41cd29cf4df0dc7e6cada84d3eecb367b865f",
+    "sameLock": true,
+    "tree": "e56ffad967176c9d2eb991c32bdb79a86a4c4069"
+  },
+  "fixture": {
+    "admission": {
+      "bytes": 2466,
+      "path": "tests/fixtures/sdk/selection-v1/fixture-admission-v1.json",
+      "sha256": "222b47dc8ee9598fc3006ddfada8c7c51d42923935ab39adbbc5294fe0a20a2f"
+    },
+    "expected": {
+      "bytes": 1231,
+      "path": "tests/fixtures/sdk/selection-v1/expected-observation-v1.json",
+      "sha256": "48524050af091c2d409b28ffb2798dc3c09ff49aaf3fcade716202338e449808"
+    },
+    "status": "Pass: original synthetic literal recording only; no native authority"
+  },
+  "freshControls": {
+    "joined-inventory-red.log": {
+      "bytes": 17,
+      "sha256": "d15d3b1e12156cd2f8518757b4518375a3a4cee5e57fd06252fcadfb047e046a"
+    },
+    "known-mark-green.log": {
+      "bytes": 1601,
+      "sha256": "87c5748aeaeaaae4f81c4aaffeceaff2eba0c85a5d240f6720f439df3e15c82c"
+    },
+    "same-revision-green.log": {
+      "bytes": 1601,
+      "sha256": "ee28b00b6d9537329a48cf0873f6322abb806e9ef172258bc10173c626f2de84"
+    },
+    "same-revision-red.log": {
+      "bytes": 2706,
+      "sha256": "ca7ff623ce77218945ee6381cf72c5ee9d983ea04e098efb5d3f9feff13a3581"
+    }
+  },
+  "issue": 175,
+  "measuredSource": {
+    "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "45ff03b0f35136d6d7f7773099f0de171ae12b054f9fab422cd1d3355ec244c9",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "2e9d5589b7086bc77340384bf01ca968b62dcdce",
+    "sourceTree": "3237cd8cf246ea488fb66b841a7504cb16354d41"
+  },
+  "metadataOnly": "This later packet does not reattribute prior lost evidence or the fresh measured source and tool/lock inputs.",
+  "notRun": {
+    "browserRuntime": "Not run",
+    "nativeHistory": "Not run",
+    "platformOrProductQualification": "Not run",
+    "realEngineMapping": "Not run",
+    "registryPublication": "Not run"
+  },
+  "packetFiles": {
+    "README.md": {
+      "bytes": 8188,
+      "sha256": "72bd1334489874379b351c0281a11df823b0b99d9943ccdee9d0e08667f801b2"
+    },
+    "bun-selector-observation.json": {
+      "bytes": 911,
+      "sha256": "57cacb1478fb6920dd47a53703b96195e366f97e13e0a70452cf4204297681aa"
+    },
+    "declared-graph.json": {
+      "bytes": 2686,
+      "sha256": "1e3d85f484be9b43a927b7dabce830966bcdf160257b1cb663ab72ab652b7bdb"
+    },
+    "node-selector-observation.json": {
+      "bytes": 912,
+      "sha256": "657cc8b83503f6ca8e8230fc76887857e8cdf4078480cc7acfb3e541d779f2be"
+    },
+    "packed-selection-receipt.json": {
+      "bytes": 20311,
+      "sha256": "7b42c2558a25582eb5cf81d48d772b4ed065f65f60125f7d4ec7b8bb6480d85c"
+    }
+  },
+  "recovery": {
+    "earlierObserverRegressionReauthored": true,
+    "fixtureRecoveredExactPriorPins": true,
+    "freshFocusedGreen": {
+      "expectations": 109,
+      "fail": 0,
+      "pass": 13
+    },
+    "freshFocusedRed": {
+      "fail": 1,
+      "pass": 12
+    },
+    "independentlyFreshArtifactAndTwoObservationSha256MatchPrevious": true,
+    "originalHostedCommits": [
+      {
+        "revision": "2113e1de144a5fa6071a6d0660c76ed3099ffae3",
+        "tree": "ab7b005a54aa447b558f254014936e97736f8b76"
+      },
+      {
+        "revision": "0ccb4a315ac504142030725c8301b6c819714053",
+        "tree": "cb2995f21a1efec697d642c696bed567e93d2b4d"
+      }
+    ],
+    "priorMeasuredFiles": "Lost workspace; historical identity only, not available for direct current readback or reused qualification.",
+    "priorMeasuredRevision": "ceef287902c0416314042c8edc24beed490e99e6",
+    "priorReceiptSha256": "31e76d3ed2a11aa1db8379a28fd6425ade36c311e61182eef5bc9fffe8091ee6",
+    "restoredSelectorBeforeCommentSha256": "009b7f1c591baaa7ed1d597545be8d431ee494ea20351234af399ade18dc23dc"
+  },
+  "schema": "solace.sdk006-selection-qualification.v1",
+  "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension and selection recording only; no engine/browser or renderer execution",
+  "sourceProcedurePins": {
+    "packages/sdk/scripts/check-headless.ts": "590c2bc3a1073a588432cdd658bd4a6304e81f7bd1046f3762bf86a5d0967841",
+    "packages/sdk/src/changes.ts": "3267899a6f556f178673c765d113105c9827d387ccb71e766156e35792f20680",
+    "packages/sdk/src/commands.ts": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8",
+    "packages/sdk/src/extensions.ts": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188",
+    "packages/sdk/src/index.ts": "eae53554da237ebbbfe541a31d00b7698ddbccde3adbafdd8c8da3eda7970e48",
+    "packages/sdk/src/selection.ts": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a",
+    "packages/sdk/src/session.ts": "d572cf98e5be81350427c5b7423bc70e372b80694a1c7899849f496958716c39",
+    "packages/sdk/test/changes.test.ts": "6efd0f2be205f7789eaafdc7e6ed3fd4a9a403bb2aed2b38ed4295885c55644b",
+    "packages/sdk/test/commands.test.ts": "85cfa56bb55364b6b6f2e9917c86b57a3c4639962ac1912cf1571112a5cd319d",
+    "packages/sdk/test/extension-stream.test.ts": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148",
+    "packages/sdk/test/extensions.test.ts": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82",
+    "packages/sdk/test/headless.test.ts": "e6be076911e58b544e9d7907c9ef5bfc084080089306febb861352a487c40836",
+    "packages/sdk/test/selection.test.ts": "6e8897548c19ac38fb87b602ec06175ab605fb09e0e19514d13bf1ad2009f131",
+    "packages/sdk/test/session.test.ts": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b",
+    "packages/sdk/test/stream-trace.test.ts": "544353601387c84448fe6e46c7699f8ae96409209ced315c3405ce013fb4c27a",
+    "packages/sdk/test/verify-packed.py": "cc84f44002de194aee041ba9eadaea8c7bc3d1529f989b0a37df12e6908b80ae",
+    "scripts/check-bun-workspace.ts": "ccb2d4656cefc3c0c1422750a90e770dd251fc6a091e35d485e5fad2965ef831",
+    "scripts/run-scoped-preflight.py": "7da0509003d14b86415ce2379298c8ba2b8568f558da36898833968963f5a126",
+    "tests/fixtures/sdk/changes-v1/recording-stream-v1.json": "91d421478b57361cdff57756515dbb815d9fb7b1e268f7246ee47d5c8e6a1183",
+    "tests/fixtures/sdk/selection-v1/consumer-selection.mjs": "1c9b629d07a0dd37ba76091eb1a314be7ffca072573236db88108ad08170e9fb",
+    "tests/fixtures/sdk/selection-v1/expected-observation-v1.json": "48524050af091c2d409b28ffb2798dc3c09ff49aaf3fcade716202338e449808",
+    "tests/fixtures/sdk/selection-v1/fixture-admission-v1.json": "222b47dc8ee9598fc3006ddfada8c7c51d42923935ab39adbbc5294fe0a20a2f",
+    "tests/fixtures/sdk/selection-v1/positive.ts": "761f1200b4a9c6738d4b015a6687d52e3bc3f033863e296a1d3bef9a0abc60db",
+    "tests/fixtures/sdk/selection-v1/private-negative.ts": "62644b8e294fca14921472b63867f9efe0a2741a0eea18b4281ee26875c4a19a",
+    "tests/fixtures/sdk/selection-v1/type-negative.ts": "cfaa2db893f4b1c42aed1d7404b3ab58e5d8a09d9f3608b284780489f47c14a5",
+    "tests/workspace/bun-bootstrap.test.ts": "8ea232320e1bd379389107b07cea21d5bad062e8dde3d53913d9b2125ece5dc9"
+  }
+}

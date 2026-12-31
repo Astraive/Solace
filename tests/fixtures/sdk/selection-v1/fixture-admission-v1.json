@@ -1,0 +1,64 @@
+{
+  "acceptedSdkBase": {
+    "revision": "90fff0adb5f009001be57eb6a08988ca27a73e1d",
+    "tree": "0ccec638f9fcea1dde622879a97702ca91490f37"
+  },
+  "expectedCompiler": {
+    "invalidSubscriptionChannel": {
+      "expectedCode": "TS2345",
+      "expectedExit": 1,
+      "literal": "history"
+    },
+    "positive": {
+      "expectedExit": 0
+    },
+    "privateImports": {
+      "expectedCodes": {
+        "checkedReply": "TS2305",
+        "checkedRequest": "TS2305",
+        "requestedEndpoint": "TS2305"
+      },
+      "expectedExit": 1,
+      "note": "These are predicted compiler codes; independently read actual pinned compiler diagnostic for each named absent import, record any TS2724 suggestion exactly rather than relabel. No weakening private export fence."
+    },
+    "privateRuntimeSubpath": {
+      "expected": "refused by root-only exports in both installed Node/Bun; actual error code to be observed",
+      "specifier": "solace-sdk/selection"
+    },
+    "wrongSelectionContract": {
+      "expectedCode": "TS2322",
+      "expectedExit": 1,
+      "literal": "sdk-selection-read-v2"
+    }
+  },
+  "files": {
+    "consumer-selection.mjs": {
+      "bytes": 6983,
+      "sha256": "1c9b629d07a0dd37ba76091eb1a314be7ffca072573236db88108ad08170e9fb"
+    },
+    "expected-observation-v1.json": {
+      "bytes": 1231,
+      "sha256": "48524050af091c2d409b28ffb2798dc3c09ff49aaf3fcade716202338e449808"
+    },
+    "positive.ts": {
+      "bytes": 1155,
+      "sha256": "761f1200b4a9c6738d4b015a6687d52e3bc3f033863e296a1d3bef9a0abc60db"
+    },
+    "private-negative.ts": {
+      "bytes": 140,
+      "sha256": "62644b8e294fca14921472b63867f9efe0a2741a0eea18b4281ee26875c4a19a"
+    },
+    "type-negative.ts": {
+      "bytes": 390,
+      "sha256": "cfaa2db893f4b1c42aed1d7404b3ab58e5d8a09d9f3608b284780489f47c14a5"
+    }
+  },
+  "isolatedSelector": {
+    "revision": "e49ba79b0d98f6f64ad56223c5500a8ba9d4993f",
+    "tree": "d592d788fa0157dead9738b9d54611233e54d2f8"
+  },
+  "provenance": "Original synthetic local recording trace authored for SDK-006; independently literal multibyte coordinates, backward across Q then P, no observed engine/native/browser semantics, no user or third-party data.",
+  "schema": "solace.sdk006-private-packed-observation-plan.v1",
+  "status": "Not run; predeclared fixture and expected outcomes only",
+  "target": "Actual separate locally installed tar-only frozen Bun and Node consumers after root shared integration; no registry publish."
+}

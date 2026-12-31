@@ -1,0 +1,65 @@
+{
+  "afterSelectorDispose": "after-selector-dispose",
+  "availabilityKinds": [
+    "unavailable",
+    "known",
+    "unavailable"
+  ],
+  "captures": 1,
+  "contract": "sdk-selection-read-v1",
+  "detaches": 1,
+  "domFree": true,
+  "initialAvailability": {
+    "redo": false,
+    "undo": true
+  },
+  "invokes": 0,
+  "lost": [
+    {
+      "blockId": "P",
+      "role": "anchor"
+    }
+  ],
+  "mapped": {
+    "anchor": {
+      "adjusted": false,
+      "affinity": "before",
+      "blockId": "P",
+      "graphemeOrdinal": 3,
+      "lastMechanicalByte": 7,
+      "utf16CodeUnit": 4,
+      "utf8Byte": 7
+    },
+    "direction": "backward",
+    "focus": {
+      "adjusted": false,
+      "affinity": "after",
+      "blockId": "Q",
+      "graphemeOrdinal": 1,
+      "lastMechanicalByte": 2,
+      "utf16CodeUnit": 1,
+      "utf8Byte": 2
+    }
+  },
+  "markKinds": [
+    "unavailable",
+    "known",
+    "unavailable"
+  ],
+  "opens": 1,
+  "privateSubpathRefused": true,
+  "reads": 1,
+  "releases": 1,
+  "resolved": "node_modules/solace-sdk/dist/index.js",
+  "scope": "installed local recording selector only",
+  "selectionKinds": [
+    "unavailable",
+    "known",
+    "lost"
+  ],
+  "streamEvents": [
+    "snapshot",
+    "delta",
+    "delta"
+  ]
+}
