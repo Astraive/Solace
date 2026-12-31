@@ -1,0 +1,1646 @@
+{
+  "schema": "solace.dom006-independent-beforeinput-expectation.v1",
+  "fixtureId": "dom006-original-checked-beforeinput-local-recording-v1",
+  "issue": 178,
+  "ticket": "DOM-006",
+  "status": "Not run",
+  "source": {
+    "acceptedBase": {
+      "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+      "tree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+      "invariantPins": {
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "Cargo.lock": {
+          "bytes": 4996,
+          "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+        },
+        "docs/architecture/sdk-and-adapters.md": {
+          "bytes": 8867,
+          "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+        },
+        "docs/architecture/document-engine.md": {
+          "bytes": 4386,
+          "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+        },
+        "packages/sdk/src/commands.ts": {
+          "bytes": 29319,
+          "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+        },
+        "packages/sdk/src/session.ts": {
+          "bytes": 23103,
+          "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+        },
+        "packages/sdk/src/changes.ts": {
+          "bytes": 22039,
+          "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+        },
+        "packages/sdk/src/selection.ts": {
+          "bytes": 21413,
+          "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+        },
+        "packages/sdk/src/index.ts": {
+          "bytes": 3269,
+          "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+        }
+      }
+    },
+    "prospectiveDOM004": {
+      "revision": "0e402ed28ddc59568a838a31bc5b0a904cc13df4",
+      "tree": "682ec763f8842096b89df9ca7a96dd4d7511ce81",
+      "pins": {
+        "packages/dom/src/mount.ts": {
+          "bytes": 19978,
+          "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+        },
+        "packages/dom/src/reconcile.ts": {
+          "bytes": 15312,
+          "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+        },
+        "packages/dom/src/selection-map.ts": {
+          "bytes": 17179,
+          "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+        }
+      },
+      "status": "Independently reviewed immutable candidate; not yet claimed accepted main. Confirm actual normal merge tree and these exact source pins before implementation/measurement."
+    },
+    "hardDependencies": [
+      176,
+      170
+    ],
+    "admission": "Independent original synthetic expected-only desk bank root-authorized. DOM004 candidate is conditional until actual closed/completed and accepted tree verified. No source or runtime by author."
+  },
+  "scope": "Finite original actual Chromium trusted non-composition beforeinput route, explicit single editable known unmarked paragraph opt-in and original injected checked SelectionStateReader/SDK command recording. No general DOM projection, UTF-16/grapheme authority replacement, real engine/ABI5, installed package, IME, physical device, performance or AT claim.",
+  "fixture": {
+    "host": "beforeinput-root",
+    "beforeSibling": "Before editor",
+    "afterSibling": "After editor",
+    "context": {
+      "documentId": "dom-beforeinput-recording",
+      "lineageId": "beforeinput-a",
+      "revision": "r0"
+    },
+    "paragraph": "P",
+    "mountProposed": {
+      "editable": true,
+      "input": {
+        "kind": "checked-beforeinput",
+        "reader": "caller-provided exact checked SelectionStateReader"
+      },
+      "projection": "default"
+    },
+    "coordinateTuple": [
+      "utf16CodeUnit",
+      "utf8Byte",
+      "graphemeOrdinal"
+    ],
+    "states": [
+      {
+        "revision": "r0",
+        "text": "A🙂B🙂éZ",
+        "utf16CodeUnits": 9,
+        "utf8Bytes": 14,
+        "graphemeCount": 6,
+        "utf8Hex": "41f09f998242f09f998265cc815a",
+        "graphemeBoundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            5,
+            2
+          ],
+          [
+            4,
+            6,
+            3
+          ],
+          [
+            6,
+            10,
+            4
+          ],
+          [
+            8,
+            13,
+            5
+          ],
+          [
+            9,
+            14,
+            6
+          ]
+        ],
+        "nonGraphemeScalarBoundaries": [
+          [
+            7,
+            11
+          ]
+        ],
+        "midSurrogateUtf16": [
+          2,
+          5
+        ],
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r0"
+        },
+        "projection": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "A🙂B🙂éZ",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        }
+      },
+      {
+        "revision": "r1",
+        "text": "A🙂B🙂éZ!",
+        "utf16CodeUnits": 10,
+        "utf8Bytes": 15,
+        "graphemeCount": 7,
+        "utf8Hex": "41f09f998242f09f998265cc815a21",
+        "graphemeBoundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            5,
+            2
+          ],
+          [
+            4,
+            6,
+            3
+          ],
+          [
+            6,
+            10,
+            4
+          ],
+          [
+            8,
+            13,
+            5
+          ],
+          [
+            9,
+            14,
+            6
+          ],
+          [
+            10,
+            15,
+            7
+          ]
+        ],
+        "nonGraphemeScalarBoundaries": [
+          [
+            7,
+            11
+          ]
+        ],
+        "midSurrogateUtf16": [
+          2,
+          5
+        ],
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r1"
+        },
+        "projection": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "A🙂B🙂éZ!",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        }
+      },
+      {
+        "revision": "r2",
+        "text": "AQB🙂éZ!",
+        "utf16CodeUnits": 9,
+        "utf8Bytes": 12,
+        "graphemeCount": 7,
+        "utf8Hex": "415142f09f998265cc815a21",
+        "graphemeBoundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            5,
+            7,
+            4
+          ],
+          [
+            7,
+            10,
+            5
+          ],
+          [
+            8,
+            11,
+            6
+          ],
+          [
+            9,
+            12,
+            7
+          ]
+        ],
+        "nonGraphemeScalarBoundaries": [
+          [
+            6,
+            8
+          ]
+        ],
+        "midSurrogateUtf16": [
+          4
+        ],
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r2"
+        },
+        "projection": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "AQB🙂éZ!",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        }
+      },
+      {
+        "revision": "r3",
+        "text": "AQBéZ!",
+        "utf16CodeUnits": 7,
+        "utf8Bytes": 8,
+        "graphemeCount": 6,
+        "utf8Hex": "41514265cc815a21",
+        "graphemeBoundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            5,
+            6,
+            4
+          ],
+          [
+            6,
+            7,
+            5
+          ],
+          [
+            7,
+            8,
+            6
+          ]
+        ],
+        "nonGraphemeScalarBoundaries": [
+          [
+            4,
+            4
+          ]
+        ],
+        "midSurrogateUtf16": [],
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r3"
+        },
+        "projection": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "AQBéZ!",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        }
+      },
+      {
+        "revision": "r4",
+        "text": "AQBéZ!?",
+        "utf16CodeUnits": 8,
+        "utf8Bytes": 9,
+        "graphemeCount": 7,
+        "utf8Hex": "41514265cc815a213f",
+        "graphemeBoundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            5,
+            6,
+            4
+          ],
+          [
+            6,
+            7,
+            5
+          ],
+          [
+            7,
+            8,
+            6
+          ],
+          [
+            8,
+            9,
+            7
+          ]
+        ],
+        "nonGraphemeScalarBoundaries": [
+          [
+            4,
+            4
+          ]
+        ],
+        "midSurrogateUtf16": [],
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r4"
+        },
+        "projection": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "AQBéZ!?",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        }
+      }
+    ],
+    "readerPolicy": "Original literal injected read replies for the exact recorded current contexts. Mechanical Unicode scalar boundaries only locally; the checked authority alone admits exact grapheme ordinals/ranges. Browser native source and StaticRange are recorded independently, never infer target from key or grapheme. Reader target request for collapsed Backspace is actual target range; command selection is original live caret. No clamp or generic grapheme algorithm.",
+    "rejectionPolicy": "Non-EGC finite reader refusal; current injected definite command rejection uses invalid-target original fixture diagnostic. An actual authority rejection is not a real Rust or native command policy result. Any unsupported event/no-current-owner route cannot be described as successful native edit; owned default is prevented only for cancelable event."
+  },
+  "trace": [
+    {
+      "id": "ready",
+      "status": "Not run",
+      "action": "Actual initial explicit owner attachment and complete SDK capture. Native owner is editable only for declared opt-in checked-beforeinput route; original Text P and outside siblings retained.",
+      "currentRevision": "r0",
+      "expectedRevision": "r0",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 1
+      },
+      "expectedCumulative": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 1
+      },
+      "expected": {
+        "state": "ready",
+        "text": "A🙂B🙂éZ",
+        "hostMutationCount": 0,
+        "sourceTextToken": "initial-P",
+        "rootChildIds": [
+          "P"
+        ],
+        "ownerCount": 1
+      }
+    },
+    {
+      "id": "trusted-insert",
+      "status": "Not run",
+      "action": "Set actual native collapsed end, then genuine trusted ordinary beforeinput insertText with !. Record actual target and prevent native default; queue checked intent through owner-document task. No second command on input.",
+      "currentRevision": "r0",
+      "expectedRevision": "r1",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 1,
+        "committedCommands": 1,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 1,
+        "invokes": 1,
+        "committedCommands": 1,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "!",
+        "source": {
+          "anchorUtf16": 9,
+          "focusUtf16": 9,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 9,
+            "endUtf16": 9,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r0"
+          },
+          "selection": {
+            "kind": "caret",
+            "endpoint": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 9
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "read",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r0"
+          },
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 14,
+              "utf16CodeUnit": 9,
+              "graphemeOrdinal": 6,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 14
+            }
+          },
+          "activeMarks": [],
+          "availability": {
+            "undo": false,
+            "redo": false
+          }
+        }
+      },
+      "operation": {
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r0"
+        },
+        "operations": [
+          {
+            "kind": "replace-text",
+            "id": "P",
+            "startByte": 14,
+            "endByte": 14,
+            "text": "!"
+          }
+        ],
+        "selection": {
+          "kind": "caret",
+          "endpoint": {
+            "blockId": "P",
+            "offset": {
+              "unit": "utf16-code-unit",
+              "position": 9
+            },
+            "affinity": "after"
+          }
+        },
+        "history": {
+          "kind": "command"
+        }
+      },
+      "authorityReply": {
+        "kind": "changed",
+        "baseRevision": "r0",
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r1"
+        },
+        "changes": {
+          "rootListChanged": false,
+          "affectedIds": [
+            "P"
+          ],
+          "records": [
+            {
+              "kind": "TextSplice",
+              "id": "P",
+              "startByte": 14,
+              "endByte": 14,
+              "insertedText": "!",
+              "markAdjustments": []
+            }
+          ],
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 15,
+              "utf16CodeUnit": 10,
+              "graphemeOrdinal": 7,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 15
+            }
+          }
+        }
+      },
+      "expected": {
+        "text": "A🙂B🙂éZ!",
+        "caret": {
+          "utf16": 10,
+          "utf8": 15,
+          "grapheme": 7,
+          "affinity": "after"
+        },
+        "selectionAppliedOnlyToCurrentOwner": true,
+        "nativeDefaultWrites": 0,
+        "oneAuthoritativeCharacterDataWrite": true,
+        "textIdentity": "initial-P",
+        "state": "ready"
+      }
+    },
+    {
+      "id": "trusted-backward-selection-replacement",
+      "status": "Not run",
+      "action": "Select first emoji backwards using actual native Selection anchor u3 before / focus u1 after. Genuine Q insertion has normalized StaticRange u1..3. One checked directional read and one replace-text command, never split into delete then insert.",
+      "currentRevision": "r1",
+      "expectedRevision": "r2",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 1,
+        "committedCommands": 1,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 2,
+        "invokes": 2,
+        "committedCommands": 2,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "Q",
+        "source": {
+          "anchorUtf16": 3,
+          "focusUtf16": 1,
+          "collapsed": false,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 1,
+            "endUtf16": 3,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r1"
+          },
+          "selection": {
+            "kind": "range",
+            "anchor": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 3
+              },
+              "affinity": "before"
+            },
+            "focus": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 1
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "read",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r1"
+          },
+          "selection": {
+            "kind": "mapped-range",
+            "anchor": {
+              "blockId": "P",
+              "utf8Byte": 5,
+              "utf16CodeUnit": 3,
+              "graphemeOrdinal": 2,
+              "affinity": "before",
+              "adjusted": false,
+              "lastMechanicalByte": 5
+            },
+            "focus": {
+              "blockId": "P",
+              "utf8Byte": 1,
+              "utf16CodeUnit": 1,
+              "graphemeOrdinal": 1,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 1
+            },
+            "direction": "backward"
+          },
+          "activeMarks": [],
+          "availability": {
+            "undo": false,
+            "redo": false
+          }
+        }
+      },
+      "operation": {
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r1"
+        },
+        "operations": [
+          {
+            "kind": "replace-text",
+            "id": "P",
+            "startByte": 1,
+            "endByte": 5,
+            "text": "Q"
+          }
+        ],
+        "selection": {
+          "kind": "range",
+          "anchor": {
+            "blockId": "P",
+            "offset": {
+              "unit": "utf16-code-unit",
+              "position": 3
+            },
+            "affinity": "before"
+          },
+          "focus": {
+            "blockId": "P",
+            "offset": {
+              "unit": "utf16-code-unit",
+              "position": 1
+            },
+            "affinity": "after"
+          }
+        },
+        "history": {
+          "kind": "command"
+        }
+      },
+      "authorityReply": {
+        "kind": "changed",
+        "baseRevision": "r1",
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r2"
+        },
+        "changes": {
+          "rootListChanged": false,
+          "affectedIds": [
+            "P"
+          ],
+          "records": [
+            {
+              "kind": "TextSplice",
+              "id": "P",
+              "startByte": 1,
+              "endByte": 5,
+              "insertedText": "Q",
+              "markAdjustments": []
+            }
+          ],
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 2,
+              "utf16CodeUnit": 2,
+              "graphemeOrdinal": 2,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 2
+            }
+          }
+        }
+      },
+      "expected": {
+        "text": "AQB🙂éZ!",
+        "caret": {
+          "utf16": 2,
+          "utf8": 2,
+          "grapheme": 2,
+          "affinity": "after"
+        },
+        "nativeDefaultWrites": 0,
+        "oneAuthoritativeCharacterDataWrite": true,
+        "textIdentity": "initial-P",
+        "state": "ready"
+      }
+    },
+    {
+      "id": "trusted-backward-grapheme-delete",
+      "status": "Not run",
+      "action": "Set actual collapsed native caret after second emoji at u5/b7/g4. Genuine Backspace deleteContentBackward targets actual normalized u3..5 grapheme. Reader validates target forward range u3 before→u5 after, including source caret exact end. Command uses original live caret and one empty replacement; no independent segmentation or byte guess.",
+      "currentRevision": "r2",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 1,
+        "committedCommands": 1,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 3,
+        "invokes": 3,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "deleteContentBackward",
+        "data": null,
+        "source": {
+          "anchorUtf16": 5,
+          "focusUtf16": 5,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 3,
+            "endUtf16": 5,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r2"
+          },
+          "selection": {
+            "kind": "range",
+            "anchor": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 3
+              },
+              "affinity": "before"
+            },
+            "focus": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 5
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "read",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r2"
+          },
+          "selection": {
+            "kind": "mapped-range",
+            "anchor": {
+              "blockId": "P",
+              "utf8Byte": 3,
+              "utf16CodeUnit": 3,
+              "graphemeOrdinal": 3,
+              "affinity": "before",
+              "adjusted": false,
+              "lastMechanicalByte": 3
+            },
+            "focus": {
+              "blockId": "P",
+              "utf8Byte": 7,
+              "utf16CodeUnit": 5,
+              "graphemeOrdinal": 4,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 7
+            },
+            "direction": "forward"
+          },
+          "activeMarks": [],
+          "availability": {
+            "undo": false,
+            "redo": false
+          }
+        }
+      },
+      "operation": {
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r2"
+        },
+        "operations": [
+          {
+            "kind": "replace-text",
+            "id": "P",
+            "startByte": 3,
+            "endByte": 7,
+            "text": ""
+          }
+        ],
+        "selection": {
+          "kind": "caret",
+          "endpoint": {
+            "blockId": "P",
+            "offset": {
+              "unit": "utf16-code-unit",
+              "position": 5
+            },
+            "affinity": "after"
+          }
+        },
+        "history": {
+          "kind": "command"
+        }
+      },
+      "authorityReply": {
+        "kind": "changed",
+        "baseRevision": "r2",
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r3"
+        },
+        "changes": {
+          "rootListChanged": false,
+          "affectedIds": [
+            "P"
+          ],
+          "records": [
+            {
+              "kind": "TextSplice",
+              "id": "P",
+              "startByte": 3,
+              "endByte": 7,
+              "insertedText": "",
+              "markAdjustments": []
+            }
+          ],
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 3,
+              "utf16CodeUnit": 3,
+              "graphemeOrdinal": 3,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 3
+            }
+          }
+        }
+      },
+      "expected": {
+        "text": "AQBéZ!",
+        "caret": {
+          "utf16": 3,
+          "utf8": 3,
+          "grapheme": 3,
+          "affinity": "after"
+        },
+        "nativeDefaultWrites": 0,
+        "oneAuthoritativeCharacterDataWrite": true,
+        "textIdentity": "initial-P",
+        "state": "ready"
+      }
+    },
+    {
+      "id": "non-egc-refusal",
+      "status": "Not run",
+      "action": "At exact mechanically valid native scalar boundary after e but before the combining acute, genuine ordinary insert. Real checked reader denies the position, no clamping/backtracking, no command entered.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 4,
+        "invokes": 3,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "x",
+        "source": {
+          "anchorUtf16": 4,
+          "focusUtf16": 4,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 4,
+            "endUtf16": 4,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "caret",
+            "endpoint": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 4
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "refused",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "diagnostic": {
+            "code": "invalid-range",
+            "reason": "not-grapheme-boundary"
+          }
+        }
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "sourceNativeCaretUtf16": 4,
+        "mechanicalByte": 4,
+        "authoritativeGraphemeOrdinal": null,
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "noSelectionOverwrite": true,
+        "state": "ready"
+      }
+    },
+    {
+      "id": "definite-current-authority-rejection",
+      "status": "Not run",
+      "action": "At valid end create actual trusted insert x and complete checked reader. Original injected authority deliberately refuses this exact current command; one real checked invoke, zero committed mutations. This is a recording rejection, not Rust observed.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 1,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 5,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "x",
+        "source": {
+          "anchorUtf16": 7,
+          "focusUtf16": 7,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 7,
+            "endUtf16": 7,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "caret",
+            "endpoint": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 7
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "read",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 8,
+              "utf16CodeUnit": 7,
+              "graphemeOrdinal": 6,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 8
+            }
+          },
+          "activeMarks": [],
+          "availability": {
+            "undo": false,
+            "redo": false
+          }
+        }
+      },
+      "operation": {
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r3"
+        },
+        "operations": [
+          {
+            "kind": "replace-text",
+            "id": "P",
+            "startByte": 8,
+            "endByte": 8,
+            "text": "x"
+          }
+        ],
+        "selection": {
+          "kind": "caret",
+          "endpoint": {
+            "blockId": "P",
+            "offset": {
+              "unit": "utf16-code-unit",
+              "position": 7
+            },
+            "affinity": "after"
+          }
+        },
+        "history": {
+          "kind": "command"
+        }
+      },
+      "authorityReply": {
+        "kind": "rejected",
+        "baseRevision": "r3",
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r3"
+        },
+        "diagnostic": {
+          "code": "invalid-target",
+          "phase": "core",
+          "reason": "invalid-target",
+          "operationIndex": 0
+        }
+      },
+      "expected": {
+        "text": "AQBéZ!",
+        "sourceNativeCaretUtf16": 7,
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "state": "ready",
+        "lastOutcome": "rejected"
+      }
+    },
+    {
+      "id": "unhandled-owned-enter",
+      "status": "Not run",
+      "action": "With genuine own end caret, trusted Enter produces unhandled insertParagraph. Prevent the owned native default; not an accepted split/join/paragraph route. No checked reader or invoke.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 5,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertParagraph",
+        "data": null,
+        "source": {
+          "anchorUtf16": 7,
+          "focusUtf16": 7,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": "Record actual finite native target range(s); do not derive admission from them for unhandled route.",
+        "defaultPrevented": true
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "state": "ready"
+      }
+    },
+    {
+      "id": "revoke-reenable-dispatch-task",
+      "status": "Not run",
+      "action": "With actual valid native caret, trusted insert y reaches element. Later same-dispatch caller-root listener synchronously revokes then re-enables; old permission token invalidated before owner task and reader. Wait actual owner task barrier, never merely Promise turns.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 5,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "y",
+        "source": {
+          "anchorUtf16": 7,
+          "focusUtf16": 7,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 7,
+            "endUtf16": 7,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "editableAfter": true,
+        "state": "ready",
+        "noOldReader": true,
+        "noOldInvoke": true
+      }
+    },
+    {
+      "id": "pending-valid-reader",
+      "status": "Not run",
+      "action": "With actual valid endpoint u7/b8/g6, trusted insert z admitted into one held checked reader. Wait actual reader entry; no native default and no command entry yet.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 6,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "z",
+        "source": {
+          "anchorUtf16": 7,
+          "focusUtf16": 7,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 7,
+            "endUtf16": 7,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "caret",
+            "endpoint": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 7
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "pending": true,
+        "predeclaredReply": {
+          "kind": "read",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "mapped-caret",
+            "endpoint": {
+              "blockId": "P",
+              "utf8Byte": 8,
+              "utf16CodeUnit": 7,
+              "graphemeOrdinal": 6,
+              "affinity": "after",
+              "adjusted": false,
+              "lastMechanicalByte": 8
+            }
+          },
+          "activeMarks": [],
+          "availability": {
+            "undo": false,
+            "redo": false
+          }
+        }
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "readerPending": true
+      }
+    },
+    {
+      "id": "external-accepted-delta-during-read",
+      "status": "Not run",
+      "action": "While exact old checked read is unsettled, deliver one separate genuine accepted compact external TextSplice through the recording stream. It is not a DOM command, not a native edit, and not a fake additional invoke.",
+      "currentRevision": "r3",
+      "expectedRevision": "r4",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 6,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "externalDelivery": {
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r4"
+        },
+        "value": {
+          "version": "sdk-compact-v1",
+          "baseRevision": "r3",
+          "changes": {
+            "rootListChanged": false,
+            "affectedIds": [
+              "P"
+            ],
+            "records": [
+              {
+                "kind": "TextSplice",
+                "id": "P",
+                "startByte": 8,
+                "endByte": 8,
+                "insertedText": "?",
+                "markAdjustments": []
+              }
+            ],
+            "selection": {
+              "kind": "unrequested"
+            }
+          }
+        }
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!?",
+        "oneAuthoritativeCharacterDataWrite": true,
+        "textIdentity": "initial-P",
+        "nativeDefaultWrites": 0,
+        "state": "ready",
+        "recordNativeSelectionWithoutInventingBrowserTextDataCaretPolicy": true
+      }
+    },
+    {
+      "id": "settle-stale-checked-reader",
+      "status": "Not run",
+      "action": "Release actual held r3 checked read only after r4 accepted projection visible. Old reader result must not invoke, install text, or restore any prior caret. Record actual unchanged current native selection relative to immediate pre-settlement checkpoint.",
+      "currentRevision": "r4",
+      "expectedRevision": "r4",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 6,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "checkedReaderSettlement": {
+        "kind": "read",
+        "context": {
+          "documentId": "dom-beforeinput-recording",
+          "lineageId": "beforeinput-a",
+          "revision": "r3"
+        },
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "P",
+            "utf8Byte": 8,
+            "utf16CodeUnit": 7,
+            "graphemeOrdinal": 6,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 8
+          }
+        },
+        "activeMarks": [],
+        "availability": {
+          "undo": false,
+          "redo": false
+        }
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!?",
+        "documentTextWrites": 0,
+        "noSelectionOverwrite": true,
+        "staleReadRefused": true,
+        "state": "ready"
+      }
+    },
+    {
+      "id": "dispose",
+      "status": "Not run",
+      "action": "Explicitly dispose attachment, old native input ownership gone and outside siblings unchanged. Session remains caller-owned until one explicit caller disposal. No command/capture during teardown.",
+      "currentRevision": "r4",
+      "expectedRevision": "r4",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 6,
+        "invokes": 4,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "expected": {
+        "ownerCount": 0,
+        "oldDetachedTextUnchanged": true,
+        "callerSessionDisposedSeparately": true,
+        "oneCallerBindingSubscribe": true,
+        "oneCallerBindingDetach": true,
+        "oneCallerRelease": true,
+        "hostSiblingsUnchanged": true
+      }
+    }
+  ],
+  "totals": {
+    "expectedRows": 12,
+    "readerCalls": 6,
+    "checkedAuthorityInvokes": 4,
+    "committedCommands": 3,
+    "definiteRejectedCommands": 1,
+    "explicitInitialCaptures": 1,
+    "externalAcceptedDeltas": 1,
+    "documentRevisions": [
+      "r0",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "expectedOrdinaryAuthoritativeTextWrites": 3,
+    "expectedExternalTextWrites": 1,
+    "hostSiblingsUnchanged": true
+  },
+  "exclusions": [
+    "No IME/composition/paste/drop/rich content/cross-block, forward Delete or selection across leaves qualified.",
+    "No physical speech or timing assertion. The task barrier is actual causal scoping, not a latency promise.",
+    "Do not label a synthetic event trusted or a recorder response genuine Rust/ABI5. Actual observed browser InputEvent properties and native target ranges must be retained separately.",
+    "No current accepted source claim until #176 actual normal merge. Source/procedure pins and actual disposition are separate."
+  ]
+}

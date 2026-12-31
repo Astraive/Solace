@@ -1,0 +1,210 @@
+{
+  "schema": "solace.dom006-independent-native-target-calibration-v1",
+  "issue": 178,
+  "status": "Not run",
+  "scope": "Root-authorized independent supplemental expected-only calibration after actual failed partial first local browser run; no product/guard change. Prior original bank and actual Fail remain immutable. Current fresh 13-row proof required.",
+  "primaryBank": {
+    "bytes": 44446,
+    "sha256": "550ea80e7da208126c70381e13c0ade3b3c6c41b1723372a156ef3c21f69ed91"
+  },
+  "priorActual": {
+    "receipt": {
+      "bytes": 58500,
+      "sha256": "9d7d71e74c1a6419607d6f9b94355b22cf238af556c9561954931ac1be5fb2d4"
+    },
+    "status": "Fail",
+    "failureCode": "actual-counters-non-egc-refusal",
+    "source": {
+      "revision": "93ee660acde3cb7d00871f08e91fee17dd4cd9d8",
+      "tree": "682ec763f8842096b89df9ca7a96dd4d7511ce81",
+      "workingSource": "Actual provisional dirty scoped source; exact raw receipt pins preserved. Not qualified clean source."
+    },
+    "observed": "First ready + three trusted expected commands actually exact; fourth genuine source u4 native anchor/focus, actual trusted cancelable insertText x target u5..5, default prevented, prior3 readers/3 commands/3 commits/1 capture, unchanged r3 text and caret4, zero mutations. Failed original oracle predicted reader path. The actual local refusal is correct and does not establish a native non-EGC authority read."
+  },
+  "primaryReplacement": {
+    "replaceId": "non-egc-refusal",
+    "replacement": {
+      "id": "non-egc-refusal",
+      "status": "Not run",
+      "action": "Actual native Selection is source u4 within e+combining-mark while Chromium normalizes genuine insertText target StaticRange to u5..5. Record both exact observed roles and refuse locally before checked reader or command; no clamp and no normalization of caller selection.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 0,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 3,
+        "invokes": 3,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "x",
+        "source": {
+          "anchorUtf16": 4,
+          "focusUtf16": 4,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 5,
+            "endUtf16": 5,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": null,
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "sourceNativeCaretUtf16": 4,
+        "mechanicalByte": 4,
+        "authoritativeGraphemeOrdinal": null,
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "noSelectionOverwrite": true,
+        "state": "ready",
+        "expectedBrowserTargetMechanicalByte": 6,
+        "localRefusal": "Exact target range and original native source mismatch; not a proof of authority non-EGC rejection. No reader call."
+      }
+    }
+  },
+  "additionalContrast": {
+    "insertAfterId": "non-egc-refusal",
+    "row": {
+      "id": "valid-position-reader-declined",
+      "status": "Not run",
+      "action": "Separate genuine trusted insertText w at independently valid end u7/b8/g6, exact live caret and target u7..7. One actual checked injected reader deliberately declines fixed valid fixture request; no command or document mutation, no native selection overwrite.",
+      "currentRevision": "r3",
+      "expectedRevision": "r3",
+      "expectedDelta": {
+        "reads": 1,
+        "invokes": 0,
+        "committedCommands": 0,
+        "captures": 0
+      },
+      "expectedCumulative": {
+        "reads": 4,
+        "invokes": 3,
+        "committedCommands": 3,
+        "captures": 1
+      },
+      "beforeinput": {
+        "trusted": true,
+        "cancelable": true,
+        "isComposing": false,
+        "inputType": "insertText",
+        "data": "w",
+        "source": {
+          "anchorUtf16": 7,
+          "focusUtf16": 7,
+          "collapsed": true,
+          "ownedText": "P",
+          "activeOwner": true
+        },
+        "targetRanges": [
+          {
+            "startUtf16": 7,
+            "endUtf16": 7,
+            "ownedStartText": "P",
+            "ownedEndText": "P"
+          }
+        ],
+        "defaultPrevented": true
+      },
+      "checkedReader": {
+        "request": {
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "selection": {
+            "kind": "caret",
+            "endpoint": {
+              "blockId": "P",
+              "offset": {
+                "unit": "utf16-code-unit",
+                "position": 7
+              },
+              "affinity": "after"
+            }
+          }
+        },
+        "reply": {
+          "kind": "refused",
+          "context": {
+            "documentId": "dom-beforeinput-recording",
+            "lineageId": "beforeinput-a",
+            "revision": "r3"
+          },
+          "diagnostic": {
+            "code": "invalid-range",
+            "reason": "fixture-reader-declined"
+          }
+        }
+      },
+      "operation": null,
+      "expected": {
+        "text": "AQBéZ!",
+        "sourceNativeCaretUtf16": 7,
+        "mechanicalByte": 8,
+        "graphemeOrdinal": 6,
+        "nativeDefaultWrites": 0,
+        "documentTextWrites": 0,
+        "noSelectionOverwrite": true,
+        "state": "ready",
+        "scope": "Original injected finite refusal at a valid literal endpoint; not a native ABI5 or genuine engine rejection claim."
+      }
+    }
+  },
+  "unchangedRemainingRows": "Reapply exact original primary bank rows without edits. Insert reader decline afterward, restoring original cumulative read numbers for all remaining rows. Original non-EGC reader expectation remains archived as false prospective expectation. No runtime or actual acceptance claim from supplement.",
+  "expectedCombinedOrder": [
+    "ready",
+    "trusted-insert",
+    "trusted-backward-selection-replacement",
+    "trusted-backward-grapheme-delete",
+    "non-egc-refusal",
+    "valid-position-reader-declined",
+    "definite-current-authority-rejection",
+    "unhandled-owned-enter",
+    "revoke-reenable-dispatch-task",
+    "pending-valid-reader",
+    "external-accepted-delta-during-read",
+    "settle-stale-checked-reader",
+    "dispose"
+  ],
+  "combinedExpectedTotals": {
+    "expectedRows": 13,
+    "readerCalls": 6,
+    "checkedAuthorityInvokes": 4,
+    "committedCommands": 3,
+    "definiteRejectedCommands": 1,
+    "explicitInitialCaptures": 1,
+    "externalAcceptedDeltas": 1,
+    "documentRevisions": [
+      "r0",
+      "r1",
+      "r2",
+      "r3",
+      "r4"
+    ],
+    "expectedOrdinaryAuthoritativeTextWrites": 3,
+    "expectedExternalTextWrites": 1,
+    "hostSiblingsUnchanged": true,
+    "localNativeRangeMismatchRefusals": 1,
+    "explicitInjectedReaderDeclines": 1
+  },
+  "strictCaveat": "Do not change capture/admission rules or fabricate an event to force non-EGC reader. Fresh actual trusted browser target may differ; retain actual and Hold if exact calibration cannot reproduce. No real engine/IME/device/AT claim."
+}
