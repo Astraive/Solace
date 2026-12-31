@@ -78,7 +78,7 @@ PROBE="""() => {
    copy.querySelectorAll?.('[aria-hidden=true]').forEach(n=>n.remove());
    return copy.textContent?.trim();
  };
- const rec=e=>({tag:e?.tagName??null,id:e?.id??null,name:name(e)});
+ const rec=e=>({tag:e?.tagName??null,id:e?.id??null,name:name(e),connected:e?.isConnected??false});
  document.addEventListener('focusin',e=>{focusEvents.push({...rec(e.target),trusted:e.isTrusted});},true);
  for(const type of ['pointerdown','pointerup','click','keydown','keyup']){
    document.addEventListener(type,e=>inputs.push({...rec(e.target),type:e.type,trusted:e.isTrusted,key:typeof e.key==='string'?e.key:null}),true);
@@ -198,7 +198,9 @@ def run(args):
                             pointer_targets={"outer-open":"Review local draft","outer-cancel":"Cancel review",
                                 "protected-open":"Discard local draft","protected-cancel":"Keep draft",
                                 "confirm-open":"Discard local draft","explicit-confirm":"Discard draft",
-                                "removed-open":"Discard local draft","fallback-restore":"Keep draft","dark-open":"Review local draft"}
+                                "removed-open":"Discard local draft","fallback-restore":"Keep draft","dark-open":"Review local draft",
+                                "parent-outer-open":"Review local draft","parent-reopen":"Review local draft",
+                                "keyboard-confirm-open":"Discard local draft"}
                             if name=="untrusted-confirm-refused":
                                 require(len(events)==1 and events[0]["type"]=="click"
                                         and events[0]["name"]=="Discard draft" and not events[0]["trusted"],"actual-untrusted-refusal")
@@ -210,13 +212,18 @@ def run(args):
                                 elif name in ("nested-backdrop","protected-backdrop","protected-background"):
                                     require([e["type"] for e in events]==["pointerdown","pointerup"]
                                             and all(not e["name"] for e in events),"actual-backdrop-pointer")
-                                elif name=="nested-open":
+                                elif name in ("nested-open","parent-nested-open"):
                                     require([e["type"] for e in events]==["keydown","click","keyup"]
                                             and events[0]["key"]==events[-1]["key"]=="Enter"
                                             and events[0]["name"]==events[1]["name"]=="Discard nested preview","actual-nested-enter")
+                                elif name in ("keyboard-cancel","keyboard-confirm"):
+                                    target="Cancel review" if name=="keyboard-cancel" else "Discard draft"
+                                    require([e["type"] for e in events]==["keydown","click","keyup"]
+                                            and events[0]["key"]==events[-1]["key"]=="Enter"
+                                            and events[0]["name"]==events[1]["name"]==target,"actual-explicit-enter")
                                 elif "shift-tab" in name:
                                     require([e["key"] for e in events]==["Shift","Tab","Tab","Shift"],"actual-backward-tab")
-                                elif "tab-" in name or name=="dark-keyboard":
+                                elif "tab-" in name or name in ("dark-keyboard","keyboard-confirm-tab"):
                                     require([e["type"] for e in events]==["keydown","keyup"]
                                             and [e["key"] for e in events]==["Tab","Tab"],"actual-tab")
                                 elif name in ("nested-escape","protected-escape","dark-escape"):
@@ -298,6 +305,24 @@ def run(args):
                         require(a["forced"] and a["reduced"] and a["dialogs"][0]["choices"][1]["outline"]=="2px","forced-focus")
                         page.screenshot(path=str(out/"forced.png"))
                         page.keyboard.press("Escape");step("dark-escape",[],"Review local draft",1)
+                        page.emulate_media(forced_colors="none",reduced_motion="no-preference")
+                        click("Review local draft");step("parent-outer-open",["outer"],"Cancel review",1)
+                        # Enter opens the child through the actual SDK trigger, then the
+                        # host closes only the parent controlled prop: the child must
+                        # receive the genuine nested cascade, not a fabricated request.
+                        button("Discard nested preview").focus()
+                        page.keyboard.press("Enter");step("parent-nested-open",["outer","nested"],"Keep preview",1)
+                        page.evaluate("()=>dialogFixture.closeOuterFromHost()")
+                        a=step("parent-host-close",[],"Review local draft",1)
+                        require(sum(f["name"]=="Review local draft" for f in a["focusedIn"])==1
+                                and all(f["connected"] for f in a["focusedIn"]),"parent-restore-live-once")
+                        click("Review local draft");step("parent-reopen",["outer"],"Cancel review",1)
+                        page.keyboard.press("Enter");a=step("keyboard-cancel",[],"Review local draft",1)
+                        require(sum(f["name"]=="Review local draft" for f in a["focusedIn"])==1,"keyboard-cancel-restore")
+                        click("Discard local draft");step("keyboard-confirm-open",["remove"],"Keep draft",1)
+                        tab();step("keyboard-confirm-tab",["remove"],"Discard draft")
+                        page.keyboard.press("Enter");a=step("keyboard-confirm",[],"Discard local draft",1)
+                        require(sum(f["name"]=="Discard local draft" for f in a["focusedIn"])==1,"keyboard-confirm-restore")
                         require(count==len(expected["requests"]),"all-exact-requests")
                         receipt.update({"allRequestsLocal":all(map(local,requests)),
                                         "requestPaths":[v[len(origin):] for v in requests if local(v)],

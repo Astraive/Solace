@@ -29,6 +29,7 @@ function Fixture() {
       setTheme,
       removeInvoker: () => setVisible(false),
       restoreInvoker: () => setVisible(true),
+      closeOuterFromHost: () => setOuter(false),
       ledger: () => ({requests:[...requests],backgroundActivations,denied:[...decisions]}),
       async agentRefusal() {
         const prior=agent.snapshot();
@@ -75,6 +76,7 @@ declare global {
       setTheme: (theme: ResolvedTheme) => void;
       removeInvoker: () => void;
       restoreInvoker: () => void;
+      closeOuterFromHost: () => void;
       ledger: () => {requests: typeof requests; backgroundActivations: number; denied: typeof decisions};
       agentRefusal: () => Promise<unknown>;
     };
