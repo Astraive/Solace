@@ -1,0 +1,80 @@
+bun test v1.5.0 (9749a871a)
+
+packages/icons/tests/glyph-source.test.ts:
+(pass) empty catalog is explicit and original synthetic fixture emits exact deterministic manifest [33.64ms]
+(pass) source map input order does not change canonical output; distinct original rows sort by concept [6.03ms]
+(pass) invalid concept names and variants are glyph-specific [0.54ms]
+(pass) duplicate decoded concept keys and duplicate variant keys cannot disappear in parsing [0.39ms]
+(pass) missing provenance, unresolved source rights and catalog/fixture mismatch refuse [0.48ms]
+(pass) wrong filename, missing file, same-length altered bytes and oversized claim refuse [0.67ms]
+(pass) exact file identity refuses case mismatch and symlink without reading a linked source [0.48ms]
+(pass) refuse non-square even with the input's exact revised digest [2.47ms]
+(pass) refuse noncanonical square even with the input's exact revised digest [0.29ms]
+(pass) refuse nonfinite geometry even with the input's exact revised digest [0.28ms]
+(pass) refuse zero radius even with the input's exact revised digest [0.31ms]
+(pass) refuse incomplete path even with the input's exact revised digest [0.25ms]
+(pass) refuse nonfinite path even with the input's exact revised digest [0.24ms]
+(pass) refuse path starts with drawing even with the input's exact revised digest [0.25ms]
+(pass) refuse path trailing separator even with the input's exact revised digest [1.36ms]
+(pass) refuse hardcoded fill even with the input's exact revised digest [0.33ms]
+(pass) refuse hardcoded stroke even with the input's exact revised digest [0.34ms]
+(pass) refuse unexpected stroke width even with the input's exact revised digest [0.37ms]
+(pass) refuse namespace alias even with the input's exact revised digest [0.26ms]
+(pass) refuse external reference even with the input's exact revised digest [0.25ms]
+(pass) refuse inline style even with the input's exact revised digest [0.37ms]
+(pass) refuse instance ID even with the input's exact revised digest [0.25ms]
+(pass) refuse duplicate XML attribute even with the input's exact revised digest [0.38ms]
+(pass) refuse non-drawable element even with the input's exact revised digest [0.35ms]
+(pass) refuse XML declaration even with the input's exact revised digest [0.27ms]
+(pass) refuse DTD declaration even with the input's exact revised digest [0.30ms]
+(pass) refuse entity in geometry even with the input's exact revised digest [2.31ms]
+(pass) refuse unbalanced markup even with the input's exact revised digest [0.39ms]
+(pass) duplicate source path across concept/variant boundaries refuses [0.62ms]
+(pass) unregistered SVG cannot enter the admitted source directory [0.37ms]
+(pass) source directory link is refused before opening a path inside it [0.43ms]
+(pass) manifest is bounded and duplicate decoded keys nested in provenance refuse [1.53ms]
+(pass) unsupported ordinary element name is glyph-specific, not a JavaScript object property [0.44ms]
+(pass) refuse path arc flag without interpreting linked or drawable content [0.42ms]
+(pass) refuse path arc negative radius without interpreting linked or drawable content [0.37ms]
+(pass) refuse unsupported path command without interpreting linked or drawable content [0.21ms]
+(pass) refuse empty path without interpreting linked or drawable content [0.27ms]
+(pass) refuse incomplete polygon points without interpreting linked or drawable content [0.27ms]
+(pass) refuse negative rectangle width without interpreting linked or drawable content [0.32ms]
+(pass) refuse namespaced resource attribute without interpreting linked or drawable content [0.44ms]
+(pass) refuse unsupported use element without interpreting linked or drawable content [0.37ms]
+(pass) refuse unsupported animation element without interpreting linked or drawable content [0.20ms]
+(pass) refuse unsupported foreign element without interpreting linked or drawable content [0.30ms]
+(pass) refuse shape overrides inherited foreground without interpreting linked or drawable content [0.31ms]
+(pass) whitelisted original finite primitives and path commands validate together [0.49ms]
+
+packages/icons/tests/edit-actions.test.ts:
+(pass) the five initial editing actions have independent registered default sources [9.93ms]
+
+packages/icons/tests/navigation-glyphs.test.ts:
+(pass) navigation originals have exact logical or host-specific direction and separate labels [10.68ms]
+
+packages/icons/tests/block-picker.test.ts:
+(pass) each block picker concept owns a unique default original in the validated catalog [13.52ms]
+
+packages/icons/tests/formatting-glyphs.test.ts:
+(pass) bold has one default original formatting source [18.07ms]
+(pass) italic has one default original formatting source [6.87ms]
+(pass) underline has one default original formatting source [8.82ms]
+(pass) strikethrough has one default original formatting source [6.73ms]
+(pass) inline-code has one default original formatting source [6.57ms]
+(pass) link has one default original formatting source [7.17ms]
+(pass) formatting concepts have distinct exact authored source bytes [6.55ms]
+(pass) inline-code default rejects an independently re-pinned inconsistent weight [7.76ms]
+
+packages/icons/tests/status-glyphs.test.ts:
+(pass) original status concepts are registered default outlines with separate host labels [8.68ms]
+
+packages/icons/tests/svg-accessibility.test.ts:
+(pass) actual admitted catalog source produces separate recording nodes and explicit semantic attributes [9.64ms]
+(pass) runtime rejects absent or blank names, decorative naming, unknown size and attribute injection before creation [6.93ms]
+(pass) raw markup, forged or copied token and invalid grammar are not renderable definitions [7.32ms]
+
+ 60 pass
+ 0 fail
+ 492 expect() calls
+Ran 60 tests across 7 files. [359.00ms]

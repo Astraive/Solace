@@ -1,0 +1,383 @@
+{
+  "acceptedBase": {
+    "registryRecords": 30,
+    "revision": "88775e70f9efc6a81a045e1b359f6d3ad3ed9f8d",
+    "tree": "2f4f33440bfeabbff2c8bdac7346efc90d076076"
+  },
+  "actualBrowser": {
+    "actualExposedAXImagesAfter": 24,
+    "actualExposedAXImagesBefore": 24,
+    "actualKeyboardTab": 40,
+    "actualRuntimeRefusalRows": 56,
+    "actualTrustedLocalHostActions": 24,
+    "afterIsolatedUpdate": 48,
+    "archive": {
+      "compression": "gzip level9 mtime0 lossless; exact new actual raw retained",
+      "packed": {
+        "bytes": 9352,
+        "sha256": "93ea935228818abda9fb3d59f1d693f5201a41e39e6f11eb11f4d1af9bc763fd"
+      },
+      "raw": {
+        "bytes": 224161,
+        "sha256": "a426c086592826f2b85402b209530ef46ce6e947a292750f27a94d2f21d651bf"
+      }
+    },
+    "bundle": {
+      "artifact": {
+        "bytes": 15516,
+        "sha256": "db68c4c11e7ce010dd46b39835ab977dc6837cba9455e03a77b47d6100132a7b"
+      },
+      "buildLog": {
+        "bytes": 79,
+        "sha256": "e7c04c1b3a5282e33bea445b9a5df9c305d547f9aacf4dcc3c3af99e078bf6f0"
+      },
+      "buildLogArchive": {
+        "compression": "gzip level9 mtime0, raw stdout byte-exact",
+        "name": "build.log.gz",
+        "packed": {
+          "bytes": 96,
+          "sha256": "31cb149c07bfc85a86fb6d0f7fa8fefc23e13bc35c54f430a0dc607a2bc4173b"
+        },
+        "raw": {
+          "bytes": 79,
+          "sha256": "e7c04c1b3a5282e33bea445b9a5df9c305d547f9aacf4dcc3c3af99e078bf6f0"
+        }
+      },
+      "graph": {
+        "inputs": [
+          "packages/icons/glyphs/undo.svg",
+          "packages/icons/glyphs/warning.svg",
+          "packages/icons/src/glyph-source.ts",
+          "packages/icons/src/svg-render.ts",
+          "tests/browser/icons/svg-instance-fixture.ts"
+        ],
+        "outputCount": 1,
+        "outputImports": 0
+      },
+      "metafile": {
+        "bytes": 2209,
+        "sha256": "69c603dc5e722f3da29bbcbe3c8fa0fed539f2a2c52976ebe0716a24035111d3"
+      },
+      "notPackaged": "Actual emitted test-only bundle independently rehashed; retained separately from public exact source, receipt and graph."
+    },
+    "contextCount": 8,
+    "exactOriginalPNGCount": 8,
+    "forcedContextCount": 4,
+    "initialInstances": 48,
+    "minInitialShapeContrast": 17.320238625461315,
+    "requestPageConsoleCount": 0,
+    "status": "Pass",
+    "totalRefusalNativeCreations": 0
+  },
+  "actualStatic": {
+    "bootstrap": {
+      "expectCalls": 125,
+      "tests": 17
+    },
+    "canonicalOutput": {
+      "bytes": 49435,
+      "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+    },
+    "icon": {
+      "expectCalls": 492,
+      "tests": 60
+    },
+    "manifestGraph": "Pass pinned local offline",
+    "missingBrowser": {
+      "actualStatus": "Not run",
+      "exitCode": 4
+    },
+    "offlineFrozen": "Pass",
+    "optimizedPython": {
+      "actualStatus": "Not run",
+      "exitCode": 4
+    },
+    "repository": "Pass",
+    "repositoryRawLog": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rootLockHashesBeforeAfter": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57  bun.lock\nc24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6  Cargo.lock\n",
+    "rootWorkspace": "Pass",
+    "strictDOMFixtureFiles": 257,
+    "strictESFiles": 262
+  },
+  "fixtureAdmission": {
+    "author": "NeerajCodz repository contribution; AI-assisted original local host/expectation construction",
+    "exactOriginalInput": {
+      "bytes": 4368,
+      "sha256": "fcf2c0768482afb368f2411bf609fc0914963b669fd1e9f0575108ddd78e6262"
+    },
+    "fixtureId": "icon008-repeat-exact-originals",
+    "fixtureRevision": 1,
+    "independentReview": "QA independently verified exact original fixture, accepted and current registry and two exact original geometry inputs; Integration independently reviewed original parser and actual local scope.",
+    "noExternalOrRealUserData": true,
+    "registry": {
+      "bytes": 49435,
+      "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+    },
+    "selectedSources": {
+      "undo": {
+        "bytes": 272,
+        "direction": "fixed",
+        "path": "packages/icons/glyphs/undo.svg",
+        "revision": 1,
+        "sha256": "861d2ae632af4aa2411fa72ee6c2ffe07784e67f09281c740a2b73bb422419cd"
+      },
+      "warning": {
+        "bytes": 270,
+        "direction": "fixed",
+        "path": "packages/icons/glyphs/warning.svg",
+        "revision": 2,
+        "sha256": "db18f022f3372fa6f41c25e87c7873bc623f2c034086daa5fc0f769992dc21d5"
+      }
+    }
+  },
+  "measuredSource": {
+    "cleanBeforeAfter": true,
+    "pins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "docs/design/icon-grammar.md": {
+        "bytes": 10530,
+        "sha256": "84d86785a318788c6d7b2c08a7ed7f3d6e84517f34fbba41ac2be17ddce86bb2"
+      },
+      "docs/design/icon-provenance.md": {
+        "bytes": 6717,
+        "sha256": "146aab70e2005fef41174f332efbad349f3e5a6b82ea1f5b65d8bad9910abaf6"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/icons/glyphs.json": {
+        "bytes": 49435,
+        "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+      },
+      "packages/icons/glyphs/undo.svg": {
+        "bytes": 272,
+        "sha256": "861d2ae632af4aa2411fa72ee6c2ffe07784e67f09281c740a2b73bb422419cd"
+      },
+      "packages/icons/glyphs/warning.svg": {
+        "bytes": 270,
+        "sha256": "db18f022f3372fa6f41c25e87c7873bc623f2c034086daa5fc0f769992dc21d5"
+      },
+      "packages/icons/scripts/validate-glyphs.ts": {
+        "bytes": 12715,
+        "sha256": "149fe4ac5ec776b9b04f37056bbc40360ebec6b3c2bd6a8665dcafe5d662513b"
+      },
+      "packages/icons/src/glyph-source.ts": {
+        "bytes": 10917,
+        "sha256": "6d6c68910a384b751d86ac9a2984a350b92242202a5e5dec7018741eee888139"
+      },
+      "packages/icons/src/svg-render.ts": {
+        "bytes": 3996,
+        "sha256": "bb5d6a8635252e3a4a937b310c1f5569b90b502f29fd914b59d5b69c02281bfd"
+      },
+      "packages/icons/tests/glyph-source.test.ts": {
+        "bytes": 13327,
+        "sha256": "1dae328221fb4743dc9e0b850e7cd74a606664e5a3bf6d46b87f7ce85711788c"
+      },
+      "packages/icons/tests/render-glyph-board.py": {
+        "bytes": 17992,
+        "sha256": "d43efac878a37a6bc792fe043a54b40b7d275a6cda3360a034bbfb767782cb28"
+      },
+      "packages/icons/tests/svg-accessibility.test.ts": {
+        "bytes": 6473,
+        "sha256": "6d36fbfab55416172540a6f66decc73b4a14151ec94dcdd5df0720a0c3f00bda"
+      },
+      "packages/ui/package.json": {
+        "bytes": 985,
+        "sha256": "1b505a0e9d61da42dfd9f882e423556206f0a17b7d29cfa525d0b353c2630aca"
+      },
+      "tests/browser/icons/run-svg-instance-browser.py": {
+        "bytes": 23216,
+        "sha256": "881dcee23e82f0d350186ab46d26ba1accd2022f0720ff0a36a65f4b9ea601ad"
+      },
+      "tests/browser/icons/svg-instance-fixture.ts": {
+        "bytes": 3899,
+        "sha256": "20718db8564d32b82d64edb5c5b44867af7002f1f8f7b41dd6cceef8cf08c442"
+      },
+      "tests/browser/icons/svg-instance-source.d.ts": {
+        "bytes": 155,
+        "sha256": "418a8bd75d8d873ea15b937014e9ff9d0d7744c1c608e891ce375b8a7421eb87"
+      },
+      "tests/browser/icons/tsconfig.svg-instance.json": {
+        "bytes": 382,
+        "sha256": "48ec2f183e608a8765b36710e5cc2f0bade0bd9d516f7af992d7613618902e88"
+      },
+      "tests/fixtures/icons/svg-instance-v1/expectations-v1.json": {
+        "bytes": 4368,
+        "sha256": "fcf2c0768482afb368f2411bf609fc0914963b669fd1e9f0575108ddd78e6262"
+      }
+    },
+    "revision": "32c236fed556e5014ffbc19c5e876c841b50c809",
+    "tree": "e7b5bcaf6c986496a1810612e547325cf8495c42"
+  },
+  "notQualified": [
+    "Product React/editor integration",
+    "Per-glyph public import/package artifact (#216)",
+    "Browser/OS/device other than declared local Chromium",
+    "Physical assistive-technology speech",
+    "Security sanitizer or arbitrary raw source",
+    "General renderer/product platform qualification"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 8600,
+      "sha256": "8052a5e9743645728d66910706d61975076374b378ac8df77c95ac84611240cb"
+    },
+    "bootstrap.log": {
+      "bytes": 1369,
+      "sha256": "06570a0749386498be812d41ef8d4bc969e48f69831db96524f72d46e7d49d95"
+    },
+    "build.log.gz": {
+      "bytes": 96,
+      "sha256": "31cb149c07bfc85a86fb6d0f7fa8fefc23e13bc35c54f430a0dc607a2bc4173b"
+    },
+    "forced-dark-dpr1.png": {
+      "bytes": 20080,
+      "sha256": "8a7580d747e517864c544fa994c1576d8da26f18051f01afa40cfca74b96840b"
+    },
+    "forced-dark-dpr2.png": {
+      "bytes": 52323,
+      "sha256": "194587324ba626158063f50e25609f37ec5b52c17d89e1126483d5d815dcc4ed"
+    },
+    "forced-light-dpr1.png": {
+      "bytes": 20145,
+      "sha256": "affaecb0970967b54c3afee17c89707d96ad5a5c979084652d9bc26464e15ada"
+    },
+    "forced-light-dpr2.png": {
+      "bytes": 52527,
+      "sha256": "2f0a353bb537406a4227920716968f0a5d438a877f796f9ee6203c3b374cef2c"
+    },
+    "frozen-install.log": {
+      "bytes": 84,
+      "sha256": "9fa5a5b91ecfa5d6d16a2667c0742d7a6e29b8cd41eb944ecab88aab4c28b7b2"
+    },
+    "graph.log": {
+      "bytes": 2686,
+      "sha256": "16aceac6ff036e8d1aa8ee2ff00003a1d747d97299fa9faad295ba262fad22ef"
+    },
+    "historical-observations.json": {
+      "bytes": 4622,
+      "sha256": "e24e5cab781c939bc9987d1b6ff36b39e8c0abf49cf202455b7266483823065d"
+    },
+    "icon-test.log": {
+      "bytes": 5771,
+      "sha256": "39e25b92c37337a064a8196ca6314a906f9aeada9a07ebd127b153fe492c2994"
+    },
+    "metafile.json": {
+      "bytes": 2209,
+      "sha256": "69c603dc5e722f3da29bbcbe3c8fa0fed539f2a2c52976ebe0716a24035111d3"
+    },
+    "missing-not-run.json": {
+      "bytes": 444,
+      "sha256": "c2d04b565f6829bc542cb6d9ea3c6b1df57e091711dd230d3cb88ff2e82b38de"
+    },
+    "normal-dark-dpr1.png": {
+      "bytes": 20007,
+      "sha256": "7c6ecc63706bc5c8c5169460b08b32f8ceaef5d05067f10b657fd99e657b7d95"
+    },
+    "normal-dark-dpr2.png": {
+      "bytes": 52470,
+      "sha256": "6e6c266296bd90c032b285bf7b7c4bed7b3496dbaf6484642fd18741a454a20c"
+    },
+    "normal-light-dpr1.png": {
+      "bytes": 20050,
+      "sha256": "41c80121b189f976ce73b90cdaa61dbf876ca789a83ace7646695348f5fcdcd9"
+    },
+    "normal-light-dpr2.png": {
+      "bytes": 52599,
+      "sha256": "621d93d8b6b192f3d28c6562a12a317842a3490db0071f0269ea047874105c7e"
+    },
+    "optimized-not-run.json": {
+      "bytes": 447,
+      "sha256": "592d01e8b75e23ee30a4b23b45f408bcb39c66e8b5f3e31b7aa546da25bd593d"
+    },
+    "root-check.log": {
+      "bytes": 238,
+      "sha256": "e4f6070c093915001f7e6d5b7085a6a09947d3ede97a34d7b671258e2d928cf2"
+    },
+    "strict-browser.log": {
+      "bytes": 43,
+      "sha256": "fb6c5ab123b17705bbbe20d94ff1f4e948294c8412f57774d65f278f95c4b999"
+    },
+    "strict-icon.log": {
+      "bytes": 43,
+      "sha256": "ce09a6d3250aab6243ca0f384c7de5687b8833b1920ae3ad678371bdb1d2ed46"
+    },
+    "svg-instance-receipt.json.gz": {
+      "bytes": 9352,
+      "sha256": "93ea935228818abda9fb3d59f1d693f5201a41e39e6f11eb11f4d1af9bc763fd"
+    }
+  },
+  "recovery": {
+    "actualNewSourceAndReceipt": "Fresh real execution on recovered identical tree and new source identity; no fabricated, reconstructed or relabeled historical raw.",
+    "historicalBundleAndMetafileHashMatch": true,
+    "historicalNotes": {
+      "bytes": 4622,
+      "sha256": "e24e5cab781c939bc9987d1b6ff36b39e8c0abf49cf202455b7266483823065d"
+    },
+    "priorRawUnavailable": true,
+    "sourceTreeRecovery": [
+      {
+        "historicalRevision": "afce92b1abfc1c8c91ab95cd2f71e0ce3e85733c",
+        "newLocalRevision": "78e7f5732887cdba567e4d0fda7bd423dda485e4",
+        "verifiedSameTree": "4094bf4bc37654430b6cbc56e2389cb0b49532bc"
+      },
+      {
+        "historicalRevision": "258aa7c3a1e722614f79457755cb236c2610cfce",
+        "newLocalRevision": "e20bc7f26f8043baeb361218f575906fae536b64",
+        "verifiedSameTree": "c7fcb5e97c9405d27f36d73a4d94a3853dbd57be"
+      },
+      {
+        "historicalRevision": "3484203e719d42e96bb63f9d5f01ba1218a1ac8e",
+        "newLocalRevision": "156c062645830cc41590b2a27590e7a6b0031925",
+        "verifiedSameTree": "11b2a0a9d45bf3f73d13fe7fe0f3175d66aff5aa"
+      },
+      {
+        "historicalRevision": "f14beb0755b7362cb96dceb7c4c63ac7f199a509",
+        "newLocalRevision": "faf431483d373dc8f5acb5f86a609594f2b0e456",
+        "verifiedSameTree": "9367013f49ebf3dbdf14d12008af4e8615bd3c83"
+      },
+      {
+        "historicalRevision": "b12be717998acd3055ff4d4262c62236b7de423e",
+        "newLocalRevision": "32c236fed556e5014ffbc19c5e876c841b50c809",
+        "verifiedSameTree": "e7b5bcaf6c986496a1810612e547325cf8495c42"
+      }
+    ]
+  },
+  "registry": {
+    "allPriorRecordsAndSVGBytesUnchanged": true,
+    "priorRows": 30,
+    "rootLocksManifestUnchanged": true
+  },
+  "review": {
+    "actual": {
+      "role": "Integration + Foundation",
+      "scope": "Fresh actual independent verification: Integration rehashed 19 exact source pins, actual bundle/metafile/build and all 8 PNGs, independently derived 48 raw crop masks/pixel bounds and all current geometry/AX/name/host-action/focus/refusal/replacement rows; Foundation independently rehashed 19 source pins, all 8 PNGs and current actual role/name/geometry/focus/local clean rows. Integration viewed normal-light and forced-dark boards; Foundation viewed four representative actual native-size normal/forced/light/dark images across both DPR. Historical QA and Integration optical/raster/source reviews are separately recorded; this is fresh verification of the recovered execution only.",
+      "status": "Pass"
+    },
+    "source": {
+      "role": "Integration + QA",
+      "scope": "Original bounded numeric/path/geometry and flat markup grammar preserved, same static registry path/digest/provenance validation, finite genuine opaque token/host options, fresh createElementNS and no arbitrary raw, ID/title or framework.",
+      "status": "Pass previously reviewed exact source tree"
+    }
+  },
+  "schema": "solace.icons.instance-qualification.v1",
+  "scope": "Fresh actual local browser framework-neutral original validated SVG instance wrapper and static type/recording checks. No public package, product renderer, arbitrary raw source, user data, physical AT or other target/device qualification.",
+  "ticket": "ICON-008 #215",
+  "tools": {
+    "browserExecutableSha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+    "browserVersion": "156.0.8078.159",
+    "bunExecutableSha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63",
+    "bunRevision": "1.5.0+9749a871a",
+    "bunVersion": "1.5.0",
+    "pillowVersion": "13.0.0",
+    "playwrightVersion": "1.62.0",
+    "sandboxActualArgsVerified": true
+  }
+}

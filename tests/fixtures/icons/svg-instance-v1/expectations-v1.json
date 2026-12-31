@@ -1,0 +1,168 @@
+{
+  "acceptedSource": {
+    "revision": "88775e70f9efc6a81a045e1b359f6d3ad3ed9f8d",
+    "tree": "2f4f33440bfeabbff2c8bdac7346efc90d076076"
+  },
+  "expectedGeometry": {
+    "undo": [
+      "M 8 6 L 4 10 L 8 14",
+      "M 4 10 H 13 C 17 10 20 12 20 15.5 C 20 18.5 17.5 20 14 20"
+    ],
+    "warning": [
+      "M 11 3 L 13 3 L 20.8 21 H 3.2 Z",
+      "M 12 11 V 13",
+      "M 11.8 17 H 12.2"
+    ]
+  },
+  "expectedHostActions": [
+    {
+      "id": "undo-a",
+      "trusted": true
+    },
+    {
+      "id": "undo-b",
+      "trusted": true
+    },
+    {
+      "id": "warning-button",
+      "trusted": true
+    }
+  ],
+  "expectedRefusals": [
+    {
+      "code": "invalid-options",
+      "created": 0,
+      "id": "missing-meaningful-name",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-options",
+      "created": 0,
+      "id": "blank-meaningful-name",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-options",
+      "created": 0,
+      "id": "decorative-name",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-options",
+      "created": 0,
+      "id": "unknown-size",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-options",
+      "created": 0,
+      "id": "extra-id",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-definition",
+      "created": 0,
+      "id": "copied-token",
+      "status": "Refused"
+    },
+    {
+      "code": "invalid-definition",
+      "created": 0,
+      "id": "raw-markup",
+      "status": "Refused"
+    }
+  ],
+  "expectedTabOrder": [
+    "before",
+    "undo-a",
+    "undo-b",
+    "warning-button",
+    "after"
+  ],
+  "fixtureId": "icon008-repeat-exact-originals",
+  "fixtureRevision": 1,
+  "instances": [
+    {
+      "concept": "undo",
+      "hostLabel": "Undo draft change",
+      "hostRole": "button",
+      "id": "undo-a",
+      "mode": "decorative",
+      "size": 16
+    },
+    {
+      "concept": "undo",
+      "hostLabel": "Undo local preview",
+      "hostRole": "button",
+      "id": "undo-b",
+      "mode": "decorative",
+      "size": 20
+    },
+    {
+      "concept": "warning",
+      "hostLabel": "Review caution",
+      "hostRole": "button",
+      "id": "warning-button",
+      "mode": "decorative",
+      "size": 24
+    },
+    {
+      "concept": "undo",
+      "hostRole": null,
+      "id": "undo-meaningful",
+      "label": "History <before> & draft",
+      "mode": "meaningful",
+      "size": 24
+    },
+    {
+      "concept": "undo",
+      "hostRole": null,
+      "id": "undo-meaningful-b",
+      "label": "Previous action cue",
+      "mode": "meaningful",
+      "size": 16
+    },
+    {
+      "concept": "warning",
+      "hostRole": null,
+      "id": "warning-meaningful",
+      "label": "Warning: Local review",
+      "mode": "meaningful",
+      "size": 20
+    }
+  ],
+  "notQualified": [
+    "Product React/editor integration",
+    "Per-glyph public import/package artifact (#216)",
+    "Browser/OS/device other than declared local Chromium",
+    "Physical assistive-technology speech",
+    "Security sanitizer or arbitrary raw source",
+    "General renderer/product platform qualification"
+  ],
+  "origin": "Independently authored synthetic local host labels and action expectations; exact previously accepted original undo and warning bytes, no new artwork or real editor data.",
+  "permission": "Owner-authorized scoped ICON-008 source, native local browser and static typing/recording checks; no product integration or asset licence decision.",
+  "registry": {
+    "bytes": 49435,
+    "path": "packages/icons/glyphs.json",
+    "records": 30,
+    "sha256": "a1a0875e588d4347f2245aa7022631c9a988d747398df782d28a3f5eb99a6980"
+  },
+  "schema": "solace.icon008-original-instance-host.v1",
+  "sources": {
+    "undo": {
+      "bytes": 272,
+      "direction": "fixed",
+      "path": "packages/icons/glyphs/undo.svg",
+      "revision": 1,
+      "sha256": "861d2ae632af4aa2411fa72ee6c2ffe07784e67f09281c740a2b73bb422419cd"
+    },
+    "warning": {
+      "bytes": 270,
+      "direction": "fixed",
+      "path": "packages/icons/glyphs/warning.svg",
+      "revision": 2,
+      "sha256": "db18f022f3372fa6f41c25e87c7873bc623f2c034086daa5fc0f769992dc21d5"
+    }
+  },
+  "target": "Sandboxed Linux Chromium 156 pinned; both monochrome themes x DPR1/2 x regular/active forced-colors; real native role/name, actual geometry/paint, keyboard focus; static type/readback separate."
+}
