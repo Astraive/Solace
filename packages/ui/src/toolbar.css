@@ -49,7 +49,8 @@
 @media (forced-colors: active) {
   .solace-toolbar, .solace-toolbar-tool { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
   .solace-toolbar-tool:disabled { color: GrayText; border-color: GrayText; }
-  .solace-toolbar-tool:is([aria-pressed="true"],[aria-pressed="mixed"]) { background: Highlight; color: HighlightText; }
+  /* Keep native forced-color text backplates readable; the visible On/Mixed cue carries state, and Highlight is reserved for focus. */
+  .solace-toolbar-tool:not(:disabled):is([aria-pressed="true"],[aria-pressed="mixed"]) { background: ButtonFace; color: ButtonText; }
   .solace-toolbar-tool [data-solace-toolbar-cue] { color: inherit; }
   .solace-toolbar-separator { background: ButtonText; }
   .solace-toolbar-tool:focus-visible { outline-color: Highlight; }
