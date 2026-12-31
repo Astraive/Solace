@@ -1,0 +1,180 @@
+{
+  "inputs": {
+    "consumer-browser.tsx": {
+      "bytes": 14315,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/client.js",
+          "kind": "import-statement",
+          "original": "react-dom/client"
+        },
+        {
+          "path": "node_modules/solace-react/dist/ssr-entry.js",
+          "kind": "import-statement",
+          "original": "solace-react"
+        },
+        {
+          "path": "node_modules/solace-sdk/dist/index.js",
+          "kind": "import-statement",
+          "original": "solace-sdk"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/react/cjs/react.production.js": {
+      "bytes": 18040,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "node_modules/scheduler/cjs/scheduler.production.js": {
+      "bytes": 10181,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "node_modules/react-dom/cjs/react-dom.production.js": {
+      "bytes": 7326,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/react-dom/index.js": {
+      "bytes": 1359,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/react-dom/cjs/react-dom-client.production.js": {
+      "bytes": 625168,
+      "imports": [
+        {
+          "path": "node_modules/scheduler/cjs/scheduler.production.js",
+          "kind": "import-statement",
+          "original": "scheduler"
+        },
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react-dom/index.js",
+          "kind": "import-statement",
+          "original": "react-dom"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/react-dom/client.js": {
+      "bytes": 1373,
+      "imports": [
+        {
+          "path": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "kind": "import-statement",
+          "original": "./cjs/react-dom-client.production.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/solace-sdk/dist/index.js": {
+      "bytes": 108685,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "bytes": 976,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "node_modules/solace-react/dist/ssr-entry.js": {
+      "bytes": 31775,
+      "imports": [
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/react/cjs/react.production.js",
+          "kind": "import-statement",
+          "original": "react"
+        },
+        {
+          "path": "node_modules/solace-sdk/dist/index.js",
+          "kind": "import-statement",
+          "original": "solace-sdk"
+        },
+        {
+          "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        },
+        {
+          "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "kind": "import-statement",
+          "original": "react/jsx-runtime"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./fixture.js": {
+      "bytes": 267708,
+      "inputs": {
+        "node_modules/react/cjs/react.production.js": {
+          "bytesInOutput": 1636
+        },
+        "node_modules/scheduler/cjs/scheduler.production.js": {
+          "bytesInOutput": 4336
+        },
+        "node_modules/react-dom/cjs/react-dom.production.js": {
+          "bytesInOutput": 496
+        },
+        "node_modules/react-dom/index.js": {
+          "bytesInOutput": 207
+        },
+        "node_modules/react-dom/cjs/react-dom-client.production.js": {
+          "bytesInOutput": 205386
+        },
+        "node_modules/react-dom/client.js": {
+          "bytesInOutput": 207
+        },
+        "node_modules/solace-sdk/dist/index.js": {
+          "bytesInOutput": 29185
+        },
+        "node_modules/react/cjs/react-jsx-runtime.production.js": {
+          "bytesInOutput": 276
+        },
+        "node_modules/solace-react/dist/ssr-entry.js": {
+          "bytesInOutput": 16643
+        },
+        "consumer-browser.tsx": {
+          "bytesInOutput": 9215
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "consumer-browser.tsx"
+    }
+  }
+}

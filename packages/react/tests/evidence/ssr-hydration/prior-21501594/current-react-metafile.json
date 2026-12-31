@@ -1,0 +1,107 @@
+{
+  "inputs": {
+    "packages/react/src/ssr-entry.ts": {
+      "bytes": 183,
+      "imports": [
+        {
+          "path": "packages/react/src/hydrated-surface.tsx",
+          "kind": "import-statement",
+          "original": "./hydrated-surface.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/dom/src/reconcile.ts": {
+      "bytes": 14271,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/dom/src/mount.ts": {
+      "bytes": 17767,
+      "imports": [
+        {
+          "path": "solace-sdk",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "packages/dom/src/reconcile.ts",
+          "kind": "import-statement",
+          "original": "./reconcile.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/react/src/editor-surface.tsx": {
+      "bytes": 5138,
+      "imports": [
+        {
+          "path": "react",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "packages/dom/src/mount.ts",
+          "kind": "import-statement",
+          "original": "../../dom/src/mount.js"
+        },
+        {
+          "path": "react/jsx-runtime",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/react/src/hydrated-surface.tsx": {
+      "bytes": 3032,
+      "imports": [
+        {
+          "path": "react",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "packages/react/src/editor-surface.tsx",
+          "kind": "import-statement",
+          "original": "./editor-surface.js"
+        },
+        {
+          "path": "react/jsx-runtime",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./ssr-entry.js": {
+      "bytes": 31821,
+      "inputs": {
+        "packages/dom/src/reconcile.ts": {
+          "bytesInOutput": 11734
+        },
+        "packages/dom/src/mount.ts": {
+          "bytesInOutput": 14741
+        },
+        "packages/react/src/editor-surface.tsx": {
+          "bytesInOutput": 3210
+        },
+        "packages/react/src/hydrated-surface.tsx": {
+          "bytesInOutput": 1789
+        },
+        "packages/react/src/ssr-entry.ts": {
+          "bytesInOutput": 0
+        }
+      },
+      "imports": [
+      ],
+      "exports": [
+        "HydratedEditorSurface"
+      ],
+      "entryPoint": "packages/react/src/ssr-entry.ts"
+    }
+  }
+}

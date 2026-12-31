@@ -1,0 +1,2242 @@
+{
+  "acceptedArtifacts": {
+    "sdk": {
+      "archive": {
+        "bytes": 31745,
+        "sha256": "7e6f051ed8f6f66447f0f0fd782fe57bb94c0ee8f25f5bebf709cd6a562948d5"
+      },
+      "currentBuildNotPerformed": true,
+      "receipt": {
+        "bytes": 36841,
+        "sha256": "be2005303a01307194ff5e4cbcce81741b7bad82756308001fca4e7209c9bfcc"
+      },
+      "roles": {
+        "dist/changes.d.ts": {
+          "bytes": 1861,
+          "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369"
+        },
+        "dist/commands.d.ts": {
+          "bytes": 8953,
+          "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8"
+        },
+        "dist/document-io.d.ts": {
+          "bytes": 6029,
+          "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936"
+        },
+        "dist/effects.d.ts": {
+          "bytes": 2457,
+          "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b"
+        },
+        "dist/extensions.d.ts": {
+          "bytes": 6973,
+          "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc"
+        },
+        "dist/index.d.ts": {
+          "bytes": 3033,
+          "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2"
+        },
+        "dist/index.js": {
+          "bytes": 108685,
+          "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188"
+        },
+        "dist/selection.d.ts": {
+          "bytes": 3074,
+          "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f"
+        },
+        "dist/session.d.ts": {
+          "bytes": 4351,
+          "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5"
+        },
+        "package.json": {
+          "bytes": 927,
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+        }
+      },
+      "sourceRevision": "40d7138b5e742c50afe7ed3633443334da76cac3",
+      "sourceTree": "b1e36f7ad97b12ecf09ce779af2646e04207d83b"
+    },
+    "wasm": {
+      "approvedRecordSha256": "33cb9a2e00b0bd37b2556498883df3346b62f3816d910dc063054d831052f48e",
+      "archiveCount": 20,
+      "buildPairId": "3458ad4c3dfc39c6a33549c4e02046d3526fb13970abd792225e30a248e1071f",
+      "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+      "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+      "currentBuildNotPerformed": true,
+      "historicalBrowserRuntime": "Not run",
+      "manifestSha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408",
+      "producerArtifactRows": [
+        {
+          "kind": "wasm-module",
+          "path": "dist/generated/solace_wasm_bg.wasm",
+          "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b",
+          "sizeBytes": 682792
+        },
+        {
+          "kind": "generated-glue",
+          "path": "dist/generated/solace_wasm.js",
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+          "sizeBytes": 42955
+        },
+        {
+          "kind": "generated-js-types",
+          "path": "dist/generated/solace_wasm.d.ts",
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+          "sizeBytes": 12383
+        },
+        {
+          "kind": "generated-wasm-types",
+          "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+          "sizeBytes": 7316
+        },
+        {
+          "kind": "js-wrapper",
+          "path": "dist/solace-bootstrap.mjs",
+          "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1",
+          "sizeBytes": 75742
+        },
+        {
+          "kind": "js-wrapper-types",
+          "path": "dist/solace-bootstrap.d.mts",
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+          "sizeBytes": 11058
+        },
+        {
+          "kind": "artifact-manifest",
+          "path": "dist/artifact-manifest.json",
+          "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408",
+          "sizeBytes": 5110
+        },
+        {
+          "kind": "raw-rust-wasm",
+          "path": "producer/raw-solace-wasm.wasm",
+          "sha256": "ba7baddeb07a70ea49859adffcaccfc603c8be3cbc4ef4cd9efc1699dd7458d3",
+          "sizeBytes": 734617
+        }
+      ],
+      "producerReceipt": {
+        "bytes": 8927,
+        "sha256": "73566faa2b3463314ebd69443f2291f159964d63e3730a0d9b339843a2334b8e"
+      },
+      "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+      "scope": "wasm007-explicit-exchange-v1",
+      "sourceRevision": "789dcd055db7268556c0ece4afa24a949567463e",
+      "sourceTree": "fe7eabee89e26cd7a9690119fd8e0a247e002741"
+    }
+  },
+  "acceptedBase": {
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772"
+  },
+  "actualBrowser": {
+    "artifact": {
+      "inputs": [
+        "consumer-browser.tsx",
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react-dom/client.js",
+        "node_modules/react-dom/index.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/scheduler/cjs/scheduler.production.js",
+        "node_modules/solace-react/dist/ssr-entry.js",
+        "node_modules/solace-sdk/dist/index.js"
+      ],
+      "js": {
+        "bytes": 267708,
+        "sha256": "87c6162df1c554db73a50a50551b561f2869dbf9fb1a0e2d972c015cb57e2fc3"
+      },
+      "metafile": {
+        "bytes": 4928,
+        "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+      }
+    },
+    "browserVersion": "156.0.8078.159",
+    "mismatchedRole": {
+      "altered": {
+        "bytes": 682792,
+        "sha256": "0dc7a85af0e64a1b45c60bb67dc0ede8168f5cd39bf22de03772cd890b2422bb"
+      },
+      "oneByte": true,
+      "original": {
+        "bytes": 682792,
+        "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b"
+      },
+      "path": "dist/generated/solace_wasm_bg.wasm",
+      "sameExtent": true
+    },
+    "observations": [
+      {
+        "actualReady": {
+          "bindingKind": "ready",
+          "committed": true,
+          "editable": "false",
+          "events": [
+            "client-effect",
+            "host-loader-enter",
+            "native-binding-ready",
+            "native-open",
+            "native-capture-completed",
+            "native-adopt-after-sdk-install",
+            "host-supplies-checked-session",
+            "dom-ready"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": "Actual admitted document",
+          "ledger": {
+            "adopts": 1,
+            "captures": 1,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 1,
+            "invokes": 0,
+            "nativeBindings": 1,
+            "nativeOpens": 1,
+            "ready": 1,
+            "subscriptions": 1,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-surface=\"\"><div data-solace-dom-root=\"\" role=\"textbox\" aria-multiline=\"false\" aria-label=\"Actual admitted document\" contenteditable=\"false\">ink</div></div>",
+          "nativeCount": 1,
+          "nativeLive": 1,
+          "recoverable": [],
+          "role": "textbox",
+          "sessionState": "ready",
+          "sourceWitness": {
+            "actual": {
+              "baseRevision": "0",
+              "documentId": "doc-w",
+              "revision": "0",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "stamp": "1",
+              "validationProfile": "core-validation-v1"
+            },
+            "chunks": 1,
+            "hex": "53505331010000008a00000001000000000000000500646f632d771200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000100000002005031010000000200503101000000000003000000696e6b00000000",
+            "raw": {
+              "bytes": 138,
+              "sha256": "9f1e2677b57d66f71de8eb97cd01cccb93797e2c34d8efdb5e49593cf5b63cb9"
+            },
+            "view": {
+              "blocks": [
+                {
+                  "childIds": [],
+                  "headingLevel": 0,
+                  "id": "P1",
+                  "markRuns": [],
+                  "properties": [],
+                  "text": "ink",
+                  "type": "paragraph"
+                }
+              ],
+              "rootChildIds": [
+                "P1"
+              ]
+            }
+          },
+          "status": null,
+          "streamState": "ready",
+          "text": "ink"
+        },
+        "afterReactUnmount": {
+          "bindingKind": "ready",
+          "committed": false,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "host-loader-enter",
+            "native-binding-ready",
+            "native-open",
+            "native-capture-completed",
+            "native-adopt-after-sdk-install",
+            "host-supplies-checked-session",
+            "dom-ready",
+            "client-cleanup",
+            "react-unmount"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 1,
+            "captures": 1,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 1,
+            "invokes": 0,
+            "nativeBindings": 1,
+            "nativeOpens": 1,
+            "ready": 1,
+            "subscriptions": 1,
+            "teardowns": 0
+          },
+          "markup": "",
+          "nativeCount": 0,
+          "nativeLive": 1,
+          "recoverable": [],
+          "role": null,
+          "sessionState": "ready",
+          "sourceWitness": {
+            "actual": {
+              "baseRevision": "0",
+              "documentId": "doc-w",
+              "revision": "0",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "stamp": "1",
+              "validationProfile": "core-validation-v1"
+            },
+            "chunks": 1,
+            "hex": "53505331010000008a00000001000000000000000500646f632d771200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000100000002005031010000000200503101000000000003000000696e6b00000000",
+            "raw": {
+              "bytes": 138,
+              "sha256": "9f1e2677b57d66f71de8eb97cd01cccb93797e2c34d8efdb5e49593cf5b63cb9"
+            },
+            "view": {
+              "blocks": [
+                {
+                  "childIds": [],
+                  "headingLevel": 0,
+                  "id": "P1",
+                  "markRuns": [],
+                  "properties": [],
+                  "text": "ink",
+                  "type": "paragraph"
+                }
+              ],
+              "rootChildIds": [
+                "P1"
+              ]
+            }
+          },
+          "status": null,
+          "streamState": "ready",
+          "text": null
+        },
+        "console": [],
+        "final": {
+          "bindingKind": "ready",
+          "committed": false,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "host-loader-enter",
+            "native-binding-ready",
+            "native-open",
+            "native-capture-completed",
+            "native-adopt-after-sdk-install",
+            "host-supplies-checked-session",
+            "dom-ready",
+            "client-cleanup",
+            "react-unmount",
+            "host-detach",
+            "native-close-by-host",
+            "native-teardown-by-host"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 1,
+            "captures": 1,
+            "closes": 1,
+            "detaches": 1,
+            "hostLoaderCalls": 1,
+            "invokes": 0,
+            "nativeBindings": 1,
+            "nativeOpens": 1,
+            "ready": 1,
+            "subscriptions": 1,
+            "teardowns": 1
+          },
+          "markup": "",
+          "nativeCount": 0,
+          "nativeLive": 0,
+          "recoverable": [],
+          "role": null,
+          "sessionState": "disposed",
+          "sourceWitness": {
+            "actual": {
+              "baseRevision": "0",
+              "documentId": "doc-w",
+              "revision": "0",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "stamp": "1",
+              "validationProfile": "core-validation-v1"
+            },
+            "chunks": 1,
+            "hex": "53505331010000008a00000001000000000000000500646f632d771200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000100000002005031010000000200503101000000000003000000696e6b00000000",
+            "raw": {
+              "bytes": 138,
+              "sha256": "9f1e2677b57d66f71de8eb97cd01cccb93797e2c34d8efdb5e49593cf5b63cb9"
+            },
+            "view": {
+              "blocks": [
+                {
+                  "childIds": [],
+                  "headingLevel": 0,
+                  "id": "P1",
+                  "markRuns": [],
+                  "properties": [],
+                  "text": "ink",
+                  "type": "paragraph"
+                }
+              ],
+              "rootChildIds": [
+                "P1"
+              ]
+            }
+          },
+          "status": null,
+          "streamState": "disposed",
+          "text": null
+        },
+        "hydratedBeforeHost": {
+          "bindingKind": "pending",
+          "committed": true,
+          "editable": null,
+          "events": [
+            "client-effect"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 0,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": "waiting",
+          "streamState": null,
+          "text": null
+        },
+        "mode": "positive",
+        "pageErrors": [],
+        "requestPaths": [
+          "/",
+          "/fixture.js",
+          "/bank.json",
+          "/approved.json",
+          "/dist/solace-bootstrap.mjs",
+          "/dist/artifact-manifest.json",
+          "/dist/generated/solace_wasm_bg.wasm",
+          "/dist/generated/solace_wasm.js",
+          "/portable.json"
+        ],
+        "servedPaths": [
+          "/",
+          "/fixture.js",
+          "/bank.json",
+          "/approved.json",
+          "/dist/solace-bootstrap.mjs",
+          "/dist/artifact-manifest.json",
+          "/dist/generated/solace_wasm_bg.wasm",
+          "/dist/generated/solace_wasm.js",
+          "/portable.json"
+        ]
+      },
+      {
+        "console": [],
+        "final": {
+          "bindingKind": "missing-binding",
+          "committed": false,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "explicit-missing-binding",
+            "client-cleanup",
+            "react-unmount"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 0,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": null,
+          "streamState": null,
+          "text": null
+        },
+        "hydratedBeforeHost": {
+          "bindingKind": "pending",
+          "committed": true,
+          "editable": null,
+          "events": [
+            "client-effect"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 0,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": "waiting",
+          "streamState": null,
+          "text": null
+        },
+        "mode": "missing",
+        "pageErrors": [],
+        "refused": {
+          "bindingKind": "missing-binding",
+          "committed": true,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "explicit-missing-binding"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 0,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-status=\"missing-binding\" role=\"status\" aria-disabled=\"true\">Editor unavailable: no engine binding.</div>",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": "missing-binding",
+          "streamState": null,
+          "text": null
+        },
+        "requestPaths": [
+          "/",
+          "/fixture.js"
+        ],
+        "servedPaths": [
+          "/",
+          "/fixture.js"
+        ]
+      },
+      {
+        "console": [],
+        "final": {
+          "bindingKind": "incompatible-binding",
+          "committed": false,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "host-loader-enter",
+            "actual-artifact-mismatch-refused",
+            "client-cleanup",
+            "react-unmount"
+          ],
+          "initDiagnostic": "artifact-mismatch",
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 1,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": null,
+          "streamState": null,
+          "text": null
+        },
+        "hydratedBeforeHost": {
+          "bindingKind": "pending",
+          "committed": true,
+          "editable": null,
+          "events": [
+            "client-effect"
+          ],
+          "initDiagnostic": null,
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 0,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": "waiting",
+          "streamState": null,
+          "text": null
+        },
+        "mode": "mismatch",
+        "pageErrors": [],
+        "refused": {
+          "bindingKind": "incompatible-binding",
+          "committed": true,
+          "editable": null,
+          "events": [
+            "client-effect",
+            "host-loader-enter",
+            "actual-artifact-mismatch-refused"
+          ],
+          "initDiagnostic": "artifact-mismatch",
+          "initialMarkup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+          "label": null,
+          "ledger": {
+            "adopts": 0,
+            "captures": 0,
+            "closes": 0,
+            "detaches": 0,
+            "hostLoaderCalls": 1,
+            "invokes": 0,
+            "nativeBindings": 0,
+            "nativeOpens": 0,
+            "ready": 0,
+            "subscriptions": 0,
+            "teardowns": 0
+          },
+          "markup": "<div data-solace-react-status=\"incompatible-binding\" role=\"status\" aria-disabled=\"true\">Editor unavailable: incompatible engine binding.</div>",
+          "nativeCount": 0,
+          "nativeLive": null,
+          "recoverable": [],
+          "role": null,
+          "sessionState": null,
+          "sourceWitness": null,
+          "status": "incompatible-binding",
+          "streamState": null,
+          "text": null
+        },
+        "requestPaths": [
+          "/",
+          "/fixture.js",
+          "/bank.json",
+          "/approved.json",
+          "/mismatch/dist/solace-bootstrap.mjs",
+          "/mismatch/dist/artifact-manifest.json",
+          "/mismatch/dist/generated/solace_wasm_bg.wasm",
+          "/mismatch/dist/generated/solace_wasm.js"
+        ],
+        "servedPaths": [
+          "/",
+          "/fixture.js",
+          "/bank.json",
+          "/approved.json",
+          "/mismatch/dist/solace-bootstrap.mjs",
+          "/mismatch/dist/artifact-manifest.json",
+          "/mismatch/dist/generated/solace_wasm.js",
+          "/mismatch/dist/generated/solace_wasm_bg.wasm"
+        ]
+      }
+    ],
+    "sandboxActualArgsVerified": true,
+    "scope": "Actual local sandbox and narrow read-only real native capture only.",
+    "served": {
+      "/": {
+        "bytes": 296,
+        "mime": "text/html; charset=utf-8",
+        "sha256": "79276028f424d5bbc52ceca6409ae6c3d1276b9775459341dc732286bb477d66"
+      },
+      "/approved.json": {
+        "bytes": 5282,
+        "mime": "application/json",
+        "sha256": "33cb9a2e00b0bd37b2556498883df3346b62f3816d910dc063054d831052f48e"
+      },
+      "/bank.json": {
+        "bytes": 13112,
+        "mime": "application/json",
+        "sha256": "892b41f40e71423a65cc0bc0336f8cc5551b44a28ff453f71dc87d5aeafeb989"
+      },
+      "/dist/artifact-manifest.json": {
+        "bytes": 5110,
+        "mime": "application/json",
+        "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+      },
+      "/dist/generated/solace_wasm.js": {
+        "bytes": 42955,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+      },
+      "/dist/generated/solace_wasm_bg.wasm": {
+        "bytes": 682792,
+        "mime": "application/wasm",
+        "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b"
+      },
+      "/dist/solace-bootstrap.mjs": {
+        "bytes": 75742,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1"
+      },
+      "/fixture.js": {
+        "bytes": 267708,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "87c6162df1c554db73a50a50551b561f2869dbf9fb1a0e2d972c015cb57e2fc3"
+      },
+      "/mismatch/dist/artifact-manifest.json": {
+        "bytes": 5110,
+        "mime": "application/json",
+        "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+      },
+      "/mismatch/dist/generated/solace_wasm.js": {
+        "bytes": 42955,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+      },
+      "/mismatch/dist/generated/solace_wasm_bg.wasm": {
+        "bytes": 682792,
+        "mime": "application/wasm",
+        "sha256": "0dc7a85af0e64a1b45c60bb67dc0ede8168f5cd39bf22de03772cd890b2422bb"
+      },
+      "/mismatch/dist/solace-bootstrap.mjs": {
+        "bytes": 75742,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1"
+      },
+      "/portable.json": {
+        "bytes": 399,
+        "mime": "application/json",
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      }
+    },
+    "serverHtml": {
+      "bytes": 296,
+      "sha256": "79276028f424d5bbc52ceca6409ae6c3d1276b9775459341dc732286bb477d66"
+    },
+    "status": "Pass"
+  },
+  "actualPackageAndConsumer": {
+    "cacheAfter": {
+      "localTarAdditions": 28,
+      "localTarRecords": {
+        "solace-react": {
+          "aliasRelative": "solace-react/@T@sha512-16045f5156c91487fd2bfd6ce2260253@@@1",
+          "containedTarget": "@T@sha512-16045f5156c91487fd2bfd6ce2260253@@@1",
+          "directory": "@T@sha512-16045f5156c91487fd2bfd6ce2260253@@@1",
+          "integrityMetadata": {
+            "bytes": 95,
+            "sha256": "e0cab2e7e4397cebe99b5624f5502b1ec15a7d9cb515e172916c00c036c025a7"
+          },
+          "roleCount": 5,
+          "roleInventory": {
+            "bytes": 647,
+            "sha256": "96b5f68d0f1eedf30f50ab5463e89b08a648d8c1070b66344b5929c2a3afda75"
+          },
+          "tar": {
+            "bytes": 8493,
+            "sha256": "2f8d6f447f6cb625818afc3e5a7e4aadb652fdd4ec4435b0e381c6820040b7a2"
+          }
+        },
+        "solace-sdk": {
+          "aliasRelative": "solace-sdk/@T@sha512-182a15982d08d59c56bfe014a8141171@@@1",
+          "containedTarget": "@T@sha512-182a15982d08d59c56bfe014a8141171@@@1",
+          "directory": "@T@sha512-182a15982d08d59c56bfe014a8141171@@@1",
+          "integrityMetadata": {
+            "bytes": 95,
+            "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be"
+          },
+          "roleCount": 11,
+          "roleInventory": {
+            "bytes": 1422,
+            "sha256": "a40275c6d3ece6e46352f2b008c7eb8a5486163b3bdda48b5fabf0232ba5581b"
+          },
+          "tar": {
+            "bytes": 31745,
+            "sha256": "7e6f051ed8f6f66447f0f0fd782fe57bb94c0ee8f25f5bebf709cd6a562948d5"
+          }
+        },
+        "solace-wasm-local-fixture": {
+          "aliasRelative": "solace-wasm-local-fixture/@T@sha512-cb3cf9ef4bb9a286e0742e688730dd8a@@@1",
+          "containedTarget": "@T@sha512-cb3cf9ef4bb9a286e0742e688730dd8a@@@1",
+          "directory": "@T@sha512-cb3cf9ef4bb9a286e0742e688730dd8a@@@1",
+          "integrityMetadata": {
+            "bytes": 95,
+            "sha256": "63b328f5cc79ac69f5b96f707d1ec1631345a6d063def09a09ef738114b57d89"
+          },
+          "roleCount": 9,
+          "roleInventory": {
+            "bytes": 1255,
+            "sha256": "b9ea9cc5f9d030271ac8137011d004630658ef78a3cc2d21b25ba4db56255433"
+          },
+          "tar": {
+            "bytes": 239582,
+            "sha256": "6ba28a719b319187d1b25d97bde5de11932cf2c87177dcef6128d6d082897722"
+          }
+        }
+      },
+      "originalRegistryIdentity": {
+        "entries": 2822,
+        "sha256": "fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08"
+      },
+      "originalRegistryUnchanged": true,
+      "postEntries": 2850
+    },
+    "compilerRegistry": {
+      "@types/react": {
+        "files": 16,
+        "inventory": {
+          "bytes": 2065,
+          "sha256": "89968e6cb2ccb23c7b9f0035abe4b5de5d50029f5e65fe3c088c8da4fdda727e"
+        }
+      },
+      "@types/react-dom": {
+        "files": 17,
+        "inventory": {
+          "bytes": 2150,
+          "sha256": "589c625317923a499150165c22ae609b454380d8c6fa95291be2a47bc3850743"
+        }
+      },
+      "csstype": {
+        "files": 5,
+        "inventory": {
+          "bytes": 624,
+          "sha256": "9f2151988cf639be19c30fb7737bc200d61943b1d39300bcef86faaa2811db95"
+        }
+      },
+      "react": {
+        "files": 27,
+        "inventory": {
+          "bytes": 3879,
+          "sha256": "9ecd311927702c429bc31110b883da950810d9af4d8ebc6aaaa3266644905079"
+        }
+      },
+      "react-dom": {
+        "files": 43,
+        "inventory": {
+          "bytes": 6054,
+          "sha256": "1b95840f8ce3d16b838173138dff2d19262eeb6380abcb52c4e7e8f6e7b7ee8b"
+        }
+      },
+      "scheduler": {
+        "files": 15,
+        "inventory": {
+          "bytes": 2086,
+          "sha256": "53957923e08da79b003a9f21a4f62434b8b75137dfa7f11605bf0c6d001bbeb5"
+        }
+      }
+    },
+    "consumerInstalls": {
+      "frozen": {
+        "lock": {
+          "bytes": 2696,
+          "sha256": "8aa218288aa12ec2b4de21a683ebe4b69456f32fa932a1aeef47535297d972c5"
+        },
+        "packageManifest": {
+          "bytes": 478,
+          "sha256": "a5c977e7ed76a7ff32af80594c4382a9c77098982b701054fa863ec556b8ca8d"
+        },
+        "packages": {
+          "solace-react": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "e0cab2e7e4397cebe99b5624f5502b1ec15a7d9cb515e172916c00c036c025a7"
+            },
+            "dist/hydrated-surface.d.ts": {
+              "bytes": 1314,
+              "sha256": "c0a645fa60edd6ca0e5f0bbdd7173b992d745a1b790c6e2167fcbbb8fb39a61f"
+            },
+            "dist/ssr-entry.d.ts": {
+              "bytes": 173,
+              "sha256": "0cb716707f048b9826083169c6420cef74653adbb3b48e36dc7f471a84de8d7e"
+            },
+            "dist/ssr-entry.js": {
+              "bytes": 31775,
+              "sha256": "cfa78e093b363fc3d2713281503adb1c696b70aace4bd021786392e2805ad0fe"
+            },
+            "package.json": {
+              "bytes": 449,
+              "sha256": "a95ef51b798d8d1ef7cbd4417aba3e01c3b80b805fd6a376f3aa1f4ced6cdb2e"
+            }
+          },
+          "solace-sdk": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be"
+            },
+            "dist/changes.d.ts": {
+              "bytes": 1861,
+              "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369"
+            },
+            "dist/commands.d.ts": {
+              "bytes": 8953,
+              "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8"
+            },
+            "dist/document-io.d.ts": {
+              "bytes": 6029,
+              "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936"
+            },
+            "dist/effects.d.ts": {
+              "bytes": 2457,
+              "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b"
+            },
+            "dist/extensions.d.ts": {
+              "bytes": 6973,
+              "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc"
+            },
+            "dist/index.d.ts": {
+              "bytes": 3033,
+              "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2"
+            },
+            "dist/index.js": {
+              "bytes": 108685,
+              "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188"
+            },
+            "dist/selection.d.ts": {
+              "bytes": 3074,
+              "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f"
+            },
+            "dist/session.d.ts": {
+              "bytes": 4351,
+              "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5"
+            },
+            "package.json": {
+              "bytes": 927,
+              "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+            }
+          },
+          "solace-wasm-local-fixture": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "63b328f5cc79ac69f5b96f707d1ec1631345a6d063def09a09ef738114b57d89"
+            },
+            "dist/artifact-manifest.json": {
+              "bytes": 5110,
+              "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+            },
+            "dist/generated/solace_wasm.d.ts": {
+              "bytes": 12383,
+              "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+            },
+            "dist/generated/solace_wasm.js": {
+              "bytes": 42955,
+              "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+            },
+            "dist/generated/solace_wasm_bg.wasm": {
+              "bytes": 682792,
+              "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b"
+            },
+            "dist/generated/solace_wasm_bg.wasm.d.ts": {
+              "bytes": 7316,
+              "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+            },
+            "dist/solace-bootstrap.d.mts": {
+              "bytes": 11058,
+              "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+            },
+            "dist/solace-bootstrap.mjs": {
+              "bytes": 75742,
+              "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1"
+            },
+            "package.json": {
+              "bytes": 263,
+              "sha256": "2aa218f13396b4e7c279d23b567f7d311e12a307dc7844596d0adb77615e52e9"
+            }
+          }
+        },
+        "registry": {
+          "@types/react": {
+            "files": 16,
+            "inventory": {
+              "bytes": 2065,
+              "sha256": "89968e6cb2ccb23c7b9f0035abe4b5de5d50029f5e65fe3c088c8da4fdda727e"
+            }
+          },
+          "@types/react-dom": {
+            "files": 17,
+            "inventory": {
+              "bytes": 2150,
+              "sha256": "589c625317923a499150165c22ae609b454380d8c6fa95291be2a47bc3850743"
+            }
+          },
+          "csstype": {
+            "files": 5,
+            "inventory": {
+              "bytes": 624,
+              "sha256": "9f2151988cf639be19c30fb7737bc200d61943b1d39300bcef86faaa2811db95"
+            }
+          },
+          "react": {
+            "files": 27,
+            "inventory": {
+              "bytes": 3879,
+              "sha256": "9ecd311927702c429bc31110b883da950810d9af4d8ebc6aaaa3266644905079"
+            }
+          },
+          "react-dom": {
+            "files": 43,
+            "inventory": {
+              "bytes": 6054,
+              "sha256": "1b95840f8ce3d16b838173138dff2d19262eeb6380abcb52c4e7e8f6e7b7ee8b"
+            }
+          },
+          "scheduler": {
+            "files": 15,
+            "inventory": {
+              "bytes": 2086,
+              "sha256": "53957923e08da79b003a9f21a4f62434b8b75137dfa7f11605bf0c6d001bbeb5"
+            }
+          }
+        }
+      },
+      "seed": {
+        "lock": {
+          "bytes": 2696,
+          "sha256": "8aa218288aa12ec2b4de21a683ebe4b69456f32fa932a1aeef47535297d972c5"
+        },
+        "packageManifest": {
+          "bytes": 478,
+          "sha256": "a5c977e7ed76a7ff32af80594c4382a9c77098982b701054fa863ec556b8ca8d"
+        },
+        "packages": {
+          "solace-react": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "e0cab2e7e4397cebe99b5624f5502b1ec15a7d9cb515e172916c00c036c025a7"
+            },
+            "dist/hydrated-surface.d.ts": {
+              "bytes": 1314,
+              "sha256": "c0a645fa60edd6ca0e5f0bbdd7173b992d745a1b790c6e2167fcbbb8fb39a61f"
+            },
+            "dist/ssr-entry.d.ts": {
+              "bytes": 173,
+              "sha256": "0cb716707f048b9826083169c6420cef74653adbb3b48e36dc7f471a84de8d7e"
+            },
+            "dist/ssr-entry.js": {
+              "bytes": 31775,
+              "sha256": "cfa78e093b363fc3d2713281503adb1c696b70aace4bd021786392e2805ad0fe"
+            },
+            "package.json": {
+              "bytes": 449,
+              "sha256": "a95ef51b798d8d1ef7cbd4417aba3e01c3b80b805fd6a376f3aa1f4ced6cdb2e"
+            }
+          },
+          "solace-sdk": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "572f18ed0954247178ed8e2f52ed92c2c2ab392785de154aca3f63a25d5106be"
+            },
+            "dist/changes.d.ts": {
+              "bytes": 1861,
+              "sha256": "e4b5900d88a179a998f72a38c470ddae7fdf4ac0e2a448040135a1d91b974369"
+            },
+            "dist/commands.d.ts": {
+              "bytes": 8953,
+              "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8"
+            },
+            "dist/document-io.d.ts": {
+              "bytes": 6029,
+              "sha256": "06608d1aec1ffebf7edbdc0e2ae2294e31995b5f7bb9017bd512714a22e68936"
+            },
+            "dist/effects.d.ts": {
+              "bytes": 2457,
+              "sha256": "26e22f5dc28faf2e04d9ebce3f93f42e666b170a0297c847f8042ab9d94d246b"
+            },
+            "dist/extensions.d.ts": {
+              "bytes": 6973,
+              "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc"
+            },
+            "dist/index.d.ts": {
+              "bytes": 3033,
+              "sha256": "c1999eb3ca68a8fafbbbf2b19e398c163897ecc6547e2656c56122f9b8ff98c2"
+            },
+            "dist/index.js": {
+              "bytes": 108685,
+              "sha256": "13e8a0a426b230f0f57e56445f5f0367b384ce4990582883340c39fee26c7188"
+            },
+            "dist/selection.d.ts": {
+              "bytes": 3074,
+              "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f"
+            },
+            "dist/session.d.ts": {
+              "bytes": 4351,
+              "sha256": "5641576f343f8df677c2e6a0971264d141c4b0a6738d8936e653f45a58cab9e5"
+            },
+            "package.json": {
+              "bytes": 927,
+              "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+            }
+          },
+          "solace-wasm-local-fixture": {
+            ".bun-tag": {
+              "bytes": 95,
+              "sha256": "63b328f5cc79ac69f5b96f707d1ec1631345a6d063def09a09ef738114b57d89"
+            },
+            "dist/artifact-manifest.json": {
+              "bytes": 5110,
+              "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+            },
+            "dist/generated/solace_wasm.d.ts": {
+              "bytes": 12383,
+              "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+            },
+            "dist/generated/solace_wasm.js": {
+              "bytes": 42955,
+              "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+            },
+            "dist/generated/solace_wasm_bg.wasm": {
+              "bytes": 682792,
+              "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b"
+            },
+            "dist/generated/solace_wasm_bg.wasm.d.ts": {
+              "bytes": 7316,
+              "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+            },
+            "dist/solace-bootstrap.d.mts": {
+              "bytes": 11058,
+              "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+            },
+            "dist/solace-bootstrap.mjs": {
+              "bytes": 75742,
+              "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1"
+            },
+            "package.json": {
+              "bytes": 263,
+              "sha256": "2aa218f13396b4e7c279d23b567f7d311e12a307dc7844596d0adb77615e52e9"
+            }
+          }
+        },
+        "registry": {
+          "@types/react": {
+            "files": 16,
+            "inventory": {
+              "bytes": 2065,
+              "sha256": "89968e6cb2ccb23c7b9f0035abe4b5de5d50029f5e65fe3c088c8da4fdda727e"
+            }
+          },
+          "@types/react-dom": {
+            "files": 17,
+            "inventory": {
+              "bytes": 2150,
+              "sha256": "589c625317923a499150165c22ae609b454380d8c6fa95291be2a47bc3850743"
+            }
+          },
+          "csstype": {
+            "files": 5,
+            "inventory": {
+              "bytes": 624,
+              "sha256": "9f2151988cf639be19c30fb7737bc200d61943b1d39300bcef86faaa2811db95"
+            }
+          },
+          "react": {
+            "files": 27,
+            "inventory": {
+              "bytes": 3879,
+              "sha256": "9ecd311927702c429bc31110b883da950810d9af4d8ebc6aaaa3266644905079"
+            }
+          },
+          "react-dom": {
+            "files": 43,
+            "inventory": {
+              "bytes": 6054,
+              "sha256": "1b95840f8ce3d16b838173138dff2d19262eeb6380abcb52c4e7e8f6e7b7ee8b"
+            }
+          },
+          "scheduler": {
+            "files": 15,
+            "inventory": {
+              "bytes": 2086,
+              "sha256": "53957923e08da79b003a9f21a4f62434b8b75137dfa7f11605bf0c6d001bbeb5"
+            }
+          }
+        }
+      }
+    },
+    "copiedCache": {
+      "entries": 2822,
+      "sha256": "fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08"
+    },
+    "reactArchive": {
+      "bytes": 8493,
+      "roles": {
+        "dist/hydrated-surface.d.ts": {
+          "bytes": 1314,
+          "sha256": "c0a645fa60edd6ca0e5f0bbdd7173b992d745a1b790c6e2167fcbbb8fb39a61f"
+        },
+        "dist/ssr-entry.d.ts": {
+          "bytes": 173,
+          "sha256": "0cb716707f048b9826083169c6420cef74653adbb3b48e36dc7f471a84de8d7e"
+        },
+        "dist/ssr-entry.js": {
+          "bytes": 31775,
+          "sha256": "cfa78e093b363fc3d2713281503adb1c696b70aace4bd021786392e2805ad0fe"
+        },
+        "package.json": {
+          "bytes": 449,
+          "sha256": "a95ef51b798d8d1ef7cbd4417aba3e01c3b80b805fd6a376f3aa1f4ced6cdb2e"
+        }
+      },
+      "sha256": "2f8d6f447f6cb625818afc3e5a7e4aadb652fdd4ec4435b0e381c6820040b7a2"
+    },
+    "reactBuild": {
+      "compilerOnlyRoles": [
+        "_.._/_.._/dom/src/mount.d.ts",
+        "editor-surface.d.ts"
+      ],
+      "externalImports": [
+        "react",
+        "react/jsx-runtime",
+        "solace-sdk"
+      ],
+      "generatedRoles": {
+        "_.._/_.._/dom/src/mount.d.ts": {
+          "bytes": 2139,
+          "sha256": "c9be7930d62dd03fe437f5b35e5a242a2b1e09b106f95774dd1db03eadf317db"
+        },
+        "editor-surface.d.ts": {
+          "bytes": 1017,
+          "sha256": "3d45da2dd0f9a38b13047427ab0fbbf88332d04fa7758d3e45241827b319202a"
+        },
+        "hydrated-surface.d.ts": {
+          "bytes": 1314,
+          "sha256": "c0a645fa60edd6ca0e5f0bbdd7173b992d745a1b790c6e2167fcbbb8fb39a61f"
+        },
+        "ssr-entry.d.ts": {
+          "bytes": 173,
+          "sha256": "0cb716707f048b9826083169c6420cef74653adbb3b48e36dc7f471a84de8d7e"
+        },
+        "ssr-entry.js": {
+          "bytes": 31775,
+          "sha256": "cfa78e093b363fc3d2713281503adb1c696b70aace4bd021786392e2805ad0fe"
+        }
+      },
+      "inputs": [
+        "packages/dom/src/mount.ts",
+        "packages/dom/src/reconcile.ts",
+        "packages/react/src/editor-surface.tsx",
+        "packages/react/src/hydrated-surface.tsx",
+        "packages/react/src/ssr-entry.ts"
+      ],
+      "metafile": {
+        "bytes": 2528,
+        "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+      }
+    },
+    "resolver": [
+      "solace-react solace-react/dist/ssr-entry.js",
+      "solace-sdk solace-sdk/dist/index.js",
+      "solace-wasm-local-fixture solace-wasm-local-fixture/dist/solace-bootstrap.mjs",
+      "solace-react/dist/ssr-entry.js ERR_PACKAGE_PATH_NOT_EXPORTED",
+      "solace-sdk/dist/index.js ERR_PACKAGE_PATH_NOT_EXPORTED",
+      "solace-wasm-local-fixture/dist/solace-bootstrap.mjs ERR_PACKAGE_PATH_NOT_EXPORTED"
+    ],
+    "tools": {
+      "browser": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "bun": {
+        "bytes": 159201928,
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "node": {
+        "bytes": 129068136,
+        "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+      },
+      "nodeVersion": "v24.24.0",
+      "playwright": "1.62.0"
+    },
+    "typedRefusals": [
+      {
+        "code": "TS2322",
+        "file": "consumer-negative.tsx",
+        "line": 2
+      },
+      {
+        "code": "TS2322",
+        "file": "consumer-negative.tsx",
+        "line": 3
+      },
+      {
+        "code": "TS2322",
+        "file": "consumer-negative.tsx",
+        "line": 4
+      },
+      {
+        "code": "TS2559",
+        "file": "consumer-negative.tsx",
+        "line": 5
+      },
+      {
+        "code": "TS2305",
+        "file": "private-negative.ts",
+        "line": 1
+      },
+      {
+        "code": "TS2305",
+        "file": "private-negative.ts",
+        "line": 2
+      },
+      {
+        "code": "TS2307",
+        "file": "private-negative.ts",
+        "line": 3
+      }
+    ],
+    "wasmArchive": {
+      "bytes": 239582,
+      "roles": {
+        "dist/artifact-manifest.json": {
+          "bytes": 5110,
+          "sha256": "6d64e3e550d8c2ef4f537837e1ab9321b02d030f55a5aa5353cf5f27d4ce5408"
+        },
+        "dist/generated/solace_wasm.d.ts": {
+          "bytes": 12383,
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9"
+        },
+        "dist/generated/solace_wasm.js": {
+          "bytes": 42955,
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84"
+        },
+        "dist/generated/solace_wasm_bg.wasm": {
+          "bytes": 682792,
+          "sha256": "b817f3ed49368956077a75c54a531c7fe4170a4596f207b4c0d78ed1993f960b"
+        },
+        "dist/generated/solace_wasm_bg.wasm.d.ts": {
+          "bytes": 7316,
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6"
+        },
+        "dist/solace-bootstrap.d.mts": {
+          "bytes": 11058,
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+        },
+        "dist/solace-bootstrap.mjs": {
+          "bytes": 75742,
+          "sha256": "d9e16549298895d76615cdc561cdca513d7e404c936724ce06e105a577acb9f1"
+        },
+        "package.json": {
+          "bytes": 263,
+          "sha256": "2aa218f13396b4e7c279d23b567f7d311e12a307dc7844596d0adb77615e52e9"
+        }
+      },
+      "sha256": "6ba28a719b319187d1b25d97bde5de11932cf2c87177dcef6128d6d082897722"
+    }
+  },
+  "actualServer": {
+    "callbacks": 0,
+    "engineSupplied": false,
+    "exactRenderCount": 5,
+    "exports": [
+      "HydratedEditorSurface"
+    ],
+    "hostGlobalsObserved": [],
+    "kind": "actual-installed-server",
+    "markup": "<div data-solace-react-status=\"waiting\" role=\"status\" aria-disabled=\"true\" aria-busy=\"true\">Preparing editor.</div>",
+    "resolvedRole": "node_modules/solace-react/dist/ssr-entry.js",
+    "restored": true,
+    "watchpoints": [
+      "window",
+      "document",
+      "navigator",
+      "localStorage",
+      "sessionStorage",
+      "indexedDB",
+      "fetch",
+      "WebAssembly",
+      "XMLHttpRequest",
+      "WebSocket",
+      "Worker",
+      "SharedWorker"
+    ]
+  },
+  "actualStatic": {
+    "installedStrictFiles": 114,
+    "installedTypedRefusals": 7,
+    "manifestTests": {
+      "pass": 2
+    },
+    "optionalAot": "Actual compiler build exit0; optional generated AOT omitted with retained compiler TS2345 warning. Not a shipped role. Source and installed strict actually passed.",
+    "sourceSSR": {
+      "expects": 22,
+      "fail": 0,
+      "pass": 2
+    },
+    "sourceStrictFiles": 113,
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "source-compiler-install",
+        "log": {
+          "bytes": 188,
+          "sha256": "07a907ee45a5b79406ffaa808a5e718b87dcec92e3bef7fd15d300bfee5107e0"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "source-strict",
+        "log": {
+          "bytes": 43,
+          "sha256": "098913993e4c65c739a8bb778f46927a8b20fc9cc1e4a50659c6b67285b6b9ab"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "react-build",
+        "log": {
+          "bytes": 532,
+          "sha256": "04b090bfdf4eb4bfbcdf9e488296b2a77ec070fd5bd27a18b9d81a42d24389b5"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "react-pack",
+        "log": {
+          "bytes": 421,
+          "sha256": "33a08eb87409f944fa95654014ede9bb6cad98eff02af7901dcd9617991fa825"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "wasm-pack",
+        "log": {
+          "bytes": 649,
+          "sha256": "30354a680cdcf51a00c4216c7ff90f11e5cb9c032373e514ec6b449d60ee091c"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "consumer-seed-install",
+        "log": {
+          "bytes": 306,
+          "sha256": "4fe459d73c6b9c806785820a5984847a64b07e9f323e7fde2552618976979f78"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "consumer-frozen-install",
+        "log": {
+          "bytes": 305,
+          "sha256": "6574df8fd26cfdfaaa4655d16d7901dc35d57806cf9210fde62bc23352c69866"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "installed-strict",
+        "log": {
+          "bytes": 43,
+          "sha256": "0245894e4e200697e40fe8bec54bb27cef54d37f46c88b1453dc944d6d5a31f0"
+        }
+      },
+      {
+        "exitCode": 1,
+        "id": "installed-type-negative",
+        "log": {
+          "bytes": 1720,
+          "sha256": "444326d103bf8ff838c821cb14c00ae55c14815b3318506bd79f9ffae7d7e0aa"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "node-watchpoint-calibration",
+        "log": {
+          "bytes": 398,
+          "sha256": "59310645b48e76017938bc9f54d9e14a3cdc03fdf37e71489c161c0e00ed5b0e"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "node-installed-ssr",
+        "log": {
+          "bytes": 533,
+          "sha256": "4884f51300292ff1fed4185b698133cf527cf684bc2b46157e0a2a81bed90839"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "node-installed-resolver",
+        "log": {
+          "bytes": 356,
+          "sha256": "173b564a0ff782e8e5047478cb686e61e0592fc713ba61fe1d73d0f2b02c1e4d"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "browser-build",
+        "log": {
+          "bytes": 66,
+          "sha256": "48522303a5e14e73dda01cce316382a3ecaf8a3211649fdfa0c5905f425c8b16"
+        }
+      }
+    ]
+  },
+  "canonicalRootWorkspacePackageRegistration": "Not run / outside approved narrow private generated artifact scope; no packages/react/package.json or packages/dom/package.json and root lock untouched.",
+  "currentPacket": {
+    "compiler-lock.txt": {
+      "original": {
+        "bytes": 1968,
+        "sha256": "908ea4550f8ab27d3f4796db7f512d8bb52bcca44a511e7a4f5c25f7c8baa65e"
+      },
+      "retained": "compiler-lock.txt",
+      "stored": {
+        "bytes": 1968,
+        "sha256": "908ea4550f8ab27d3f4796db7f512d8bb52bcca44a511e7a4f5c25f7c8baa65e"
+      }
+    },
+    "compiler-package.json": {
+      "original": {
+        "bytes": 330,
+        "sha256": "055d5e1b0ba23637664445aebe68ce52770f99f4dd3f4be466e1aa6184e9346a"
+      },
+      "retained": "compiler-package.json",
+      "stored": {
+        "bytes": 330,
+        "sha256": "055d5e1b0ba23637664445aebe68ce52770f99f4dd3f4be466e1aa6184e9346a"
+      }
+    },
+    "consumer-lock.txt": {
+      "original": {
+        "bytes": 2696,
+        "sha256": "8aa218288aa12ec2b4de21a683ebe4b69456f32fa932a1aeef47535297d972c5"
+      },
+      "retained": "consumer-lock.txt",
+      "stored": {
+        "bytes": 2696,
+        "sha256": "8aa218288aa12ec2b4de21a683ebe4b69456f32fa932a1aeef47535297d972c5"
+      }
+    },
+    "consumer-package.json": {
+      "original": {
+        "bytes": 478,
+        "sha256": "a5c977e7ed76a7ff32af80594c4382a9c77098982b701054fa863ec556b8ca8d"
+      },
+      "retained": "consumer-package.json",
+      "stored": {
+        "bytes": 478,
+        "sha256": "a5c977e7ed76a7ff32af80594c4382a9c77098982b701054fa863ec556b8ca8d"
+      }
+    },
+    "current-browser-metafile.json": {
+      "original": {
+        "bytes": 4928,
+        "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+      },
+      "retained": "current-browser-metafile.json",
+      "stored": {
+        "bytes": 4928,
+        "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+      }
+    },
+    "current-react-metafile.json": {
+      "original": {
+        "bytes": 2528,
+        "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+      },
+      "retained": "current-react-metafile.json",
+      "stored": {
+        "bytes": 2528,
+        "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+      }
+    },
+    "currentReceipt": {
+      "original": {
+        "bytes": 58465,
+        "sha256": "c280600aa676e75b0f3233ced17a92164026df53ca67a5d485bd8c3fc9507d6d"
+      },
+      "retained": "current-receipt.json.gz",
+      "stored": {
+        "bytes": 10742,
+        "sha256": "d2f0fb48b62156503bbd7f14008e178e6fdc01830485e610e2a1c14b404d3de5"
+      }
+    },
+    "logs": {
+      "original": {
+        "bytes": 33489,
+        "sha256": "3176a02f8829f49ee4fcd8f943d3a994bf06e42b5d8cdb4e0c81a612fdb4ea6c"
+      },
+      "retained": "verification-logs.json.gz",
+      "stored": {
+        "bytes": 5964,
+        "sha256": "9dfdfd1668ede51ffc40ba8f436591a4ef3b26e3978621ca9a11de7ba808ff31"
+      }
+    },
+    "prior-browser-metafile.json": {
+      "original": {
+        "bytes": 4928,
+        "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+      },
+      "retained": "prior-cache-fail-browser-metafile.json",
+      "stored": {
+        "bytes": 4928,
+        "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+      }
+    },
+    "prior-react-metafile.json": {
+      "original": {
+        "bytes": 2528,
+        "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+      },
+      "retained": "prior-cache-fail-react-metafile.json",
+      "stored": {
+        "bytes": 2528,
+        "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+      }
+    },
+    "serverHTML": {
+      "original": {
+        "bytes": 296,
+        "sha256": "79276028f424d5bbc52ceca6409ae6c3d1276b9775459341dc732286bb477d66"
+      },
+      "retained": "server.html",
+      "stored": {
+        "bytes": 296,
+        "sha256": "79276028f424d5bbc52ceca6409ae6c3d1276b9775459341dc732286bb477d66"
+      }
+    }
+  },
+  "distinctHistorical": [
+    {
+      "browserExecuted": false,
+      "failureCode": "react-build-exit",
+      "failureStage": "actual-private-react-build",
+      "id": "initial-build-not-run",
+      "interpretation": "Pinned Bun flag separated filename was interpreted as entry; no browser.",
+      "receipt": {
+        "original": {
+          "bytes": 15343,
+          "sha256": "47a962df3ac03dd66a3b51319c7a0efe0480d4a5d2b776ee2c3f3528b2560509"
+        },
+        "retained": "initial-build-not-run.json.gz",
+        "stored": {
+          "bytes": 5155,
+          "sha256": "c16ba58f648e3d9b51fa4502faa550ed4eb868ee7341ef44f31227e6d2144998"
+        }
+      },
+      "source": {
+        "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+        "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+        "sourceRevision": "e09edcfb034256e73d47195915caece9e93de523",
+        "sourceTree": "d63d5b9baf5162aac21f3e9f0b1d2d6a097729a2"
+      },
+      "status": "Not run"
+    },
+    {
+      "browserExecuted": false,
+      "failureCode": "consumer-seed-install-exit",
+      "failureStage": "fresh-external-frozen-consumer",
+      "id": "incomplete-lock-not-run",
+      "interpretation": "Incomplete local tar rows led exact offline installer to refuse; no registry resolution or browser.",
+      "receipt": {
+        "original": {
+          "bytes": 19426,
+          "sha256": "b4257ba72aabc3b907105c9aeb121c27c797219539b7da90e0568beefc9a3935"
+        },
+        "retained": "incomplete-lock-not-run.json.gz",
+        "stored": {
+          "bytes": 6034,
+          "sha256": "4e8c8230b315855be6f58a22562c7b9010a9e881ad55e4392d418bb61083fbc1"
+        }
+      },
+      "source": {
+        "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+        "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+        "sourceRevision": "914ada6d527911e1bfb49b41706716fd810e81bc",
+        "sourceTree": "d88bf334622eefc081c6e49bfadca6606858d889"
+      },
+      "status": "Not run"
+    },
+    {
+      "browserExecuted": false,
+      "failureCode": "installed-strict-exit",
+      "failureStage": "installed-type-check",
+      "id": "installed-type-not-run",
+      "interpretation": "Both frozen installs passed, installed fixture strict compiler reported two genuine type control-flow errors; no browser.",
+      "receipt": {
+        "original": {
+          "bytes": 31536,
+          "sha256": "229f5feb01a9bd4fac1757194158e862b2847c8eb0d9bef7cd90cb0f7e983f6f"
+        },
+        "retained": "installed-type-not-run.json.gz",
+        "stored": {
+          "bytes": 6904,
+          "sha256": "3e61d494a3e25b02c7d130740071bb2aa29304b7a98466b4afbec9a24a0a2ce9"
+        }
+      },
+      "source": {
+        "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+        "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+        "sourceRevision": "c6115f7e726f105102888bdb0050a24eea48de7a",
+        "sourceTree": "c80a0f8fb0b20560a901e97b6f80fe283ab8f597"
+      },
+      "status": "Not run"
+    },
+    {
+      "browserExecuted": true,
+      "failureCode": "registry-cache-drift",
+      "failureStage": "actual-local-installed-hydration",
+      "id": "prior-cache-fail",
+      "interpretation": "Actual browser semantic positive/missing/mismatch passed; overall qualification failed on blanket copied-cache equality before exact legitimate local additions were distinguished. No retroactive Pass.",
+      "receipt": {
+        "original": {
+          "bytes": 56138,
+          "sha256": "f77dbc54f80c29592a2766daebed262f43c09cef3be9c2d7470cd7dc1ce4d8dd"
+        },
+        "retained": "prior-cache-fail.json.gz",
+        "stored": {
+          "bytes": 10267,
+          "sha256": "c30e7df91811666e53bd681159bc201ab7e8216d06954c03f3b0a1daf117b4c9"
+        }
+      },
+      "source": {
+        "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+        "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+        "sourceRevision": "a375c335ecbc5f02e220eee5a453a71fe5e94089",
+        "sourceTree": "1f6a014484cb0fddd0c2265daaf08c2af5fb7cf1"
+      },
+      "status": "Fail"
+    },
+    {
+      "browserExecuted": false,
+      "failureCode": "optimized-python-refused",
+      "failureStage": "optimized-python-refused",
+      "id": "optimized-not-run",
+      "interpretation": "Optimized Python refused before browser.",
+      "receipt": {
+        "original": {
+          "bytes": 464,
+          "sha256": "f260f748aec82da63faad85b28d6644e3d530a6e2f8239045f440daa9db1eae0"
+        },
+        "retained": "optimized-not-run.json.gz",
+        "stored": {
+          "bytes": 313,
+          "sha256": "313bd64590dd2e1dd853b3a50a2f9bf153f8095333a06cad538686f5a824d08c"
+        }
+      },
+      "source": {},
+      "status": "Not run"
+    },
+    {
+      "browserExecuted": false,
+      "failureCode": "tool-pin",
+      "failureStage": "tool-prerequisite",
+      "id": "mismatched-tool-not-run",
+      "interpretation": "Mismatched browser binary refused before browser.",
+      "receipt": {
+        "original": {
+          "bytes": 6517,
+          "sha256": "2c470b6dde70cffab8de44590a8a78f529ae2a6562822b334b974b23855eb937"
+        },
+        "retained": "mismatched-tool-not-run.json.gz",
+        "stored": {
+          "bytes": 2510,
+          "sha256": "bf67e4c5d9c50e09fa6918c483940a968c2ebd77bc9dd3164baff0c9994e3b5a"
+        }
+      },
+      "source": {
+        "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+        "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+        "sourceRevision": "d6eba6704f540c1b03913ebb0accfecd7acb46f3",
+        "sourceTree": "94717ec95df7a3809c722b64c3bef258b564c08d"
+      },
+      "status": "Not run"
+    }
+  ],
+  "issue": 207,
+  "logCount": {
+    "exactRaw": 64,
+    "omittedMachinePath": 11,
+    "total": 75
+  },
+  "measuredSource": {
+    "actualProofSource": {
+      "acceptedSource": "2150159406081e55b22225ef6a55d4c23892c96c",
+      "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+      "pins": {
+        "Cargo.lock": {
+          "bytes": 4996,
+          "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+        },
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "package.json": {
+          "bytes": 471,
+          "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+        },
+        "packages/dom/src/mount.ts": {
+          "bytes": 17779,
+          "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+        },
+        "packages/dom/src/reconcile.ts": {
+          "bytes": 14283,
+          "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+        },
+        "packages/react/packaging/manifest-v1.json": {
+          "bytes": 449,
+          "sha256": "a95ef51b798d8d1ef7cbd4417aba3e01c3b80b805fd6a376f3aa1f4ced6cdb2e"
+        },
+        "packages/react/src/editor-surface.tsx": {
+          "bytes": 5138,
+          "sha256": "a90e7cb33426c0cd12ffb48da8322d7b3b693553011e48adbd5b602611f99c26"
+        },
+        "packages/react/src/hydrated-surface.tsx": {
+          "bytes": 3032,
+          "sha256": "516e7a3c7ef019bffebf86426ac52695aecafdce8fedf8e8762f43047eb11a12"
+        },
+        "packages/react/src/ssr-entry.ts": {
+          "bytes": 183,
+          "sha256": "d5b0b6c6b0d2b0bb82791ca4dcef0e58db82dd57ab2badc20023607278c7f944"
+        },
+        "packages/react/tests/ssr-hydration/consumer-browser.tsx": {
+          "bytes": 14315,
+          "sha256": "85340b2e99bc227c2526a83defce2a78655cadfab93245766cc03c024d61b2b2"
+        },
+        "packages/react/tests/ssr-hydration/consumer-negative.tsx": {
+          "bytes": 375,
+          "sha256": "bffeba7554cbded16ca50e648468038128209e4e577bfd34ee639ff7974d8f1a"
+        },
+        "packages/react/tests/ssr-hydration/consumer-types.tsx": {
+          "bytes": 817,
+          "sha256": "699fd5b6d0a1d691e45f00708c6f73605eb9f733825045f9cc1d18acf54a59ed"
+        },
+        "packages/react/tests/ssr-hydration/independent-expectation-v1.json": {
+          "bytes": 13112,
+          "sha256": "892b41f40e71423a65cc0bc0336f8cc5551b44a28ff453f71dc87d5aeafeb989"
+        },
+        "packages/react/tests/ssr-hydration/node-ssr.mjs": {
+          "bytes": 3084,
+          "sha256": "607cf58e0302f2778723cac8010fa6d692af0d532d1dcd956d278e00a30c5d70"
+        },
+        "packages/react/tests/ssr-hydration/private-negative.ts": {
+          "bytes": 214,
+          "sha256": "68107137d2f69da567052b0c9b98a115814106b2f0803e96f54d5130e6b7561c"
+        },
+        "packages/react/tests/ssr-hydration/run-qualification.py": {
+          "bytes": 35407,
+          "sha256": "cc1d0b0886dd491f67c5b680889187a7cf18b324588b627fd0a1db5c5ba6d209"
+        },
+        "packages/react/tests/ssr-hydration/ssr.test.tsx": {
+          "bytes": 1482,
+          "sha256": "2209908b308055667c1acf7cbe1cbf6e02f59ecd7f9300ae3f395db3254442e0"
+        },
+        "packages/react/tests/ssr-hydration/test_private_manifest.py": {
+          "bytes": 1038,
+          "sha256": "78a003a8b1abefc0a5c4ccbbde1f25575400d9b1a043d0779ec842f4e4317f8c"
+        },
+        "packages/sdk/package.json": {
+          "bytes": 927,
+          "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+        },
+        "packages/sdk/src/changes.ts": {
+          "bytes": 22039,
+          "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+        },
+        "packages/sdk/src/commands.ts": {
+          "bytes": 29319,
+          "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+        },
+        "packages/sdk/src/document-io.ts": {
+          "bytes": 22594,
+          "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+        },
+        "packages/sdk/src/index.ts": {
+          "bytes": 3269,
+          "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+        },
+        "packages/sdk/src/selection.ts": {
+          "bytes": 21413,
+          "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+        },
+        "packages/sdk/src/session.ts": {
+          "bytes": 23103,
+          "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1590,
+          "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+        },
+        "rust-toolchain.toml": {
+          "bytes": 87,
+          "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+        },
+        "scripts/build-wasm-bootstrap.py": {
+          "bytes": 14293,
+          "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+        },
+        "scripts/toolchain-pins-v1.json": {
+          "bytes": 5002,
+          "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+        },
+        "scripts/verify-wasm-bootstrap-artifacts.py": {
+          "bytes": 11555,
+          "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+        },
+        "tests/fixtures/wasm/handles-v1/A-ink.json": {
+          "bytes": 399,
+          "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+        },
+        "tests/fixtures/wasm/handles-v1/provenance.json": {
+          "bytes": 10610,
+          "sha256": "3a9d0a0c4ccb4ac58d749fe7f07807ce18d0c1880bdf81defaa7469c07f42168"
+        },
+        "tests/fixtures/wasm/initialize-cancel-v1/fixture-v1.json": {
+          "bytes": 9050,
+          "sha256": "cb44a3ea6f6e8cc653bd7abecddbdb0dcd406dc1aa43146e139f82716ab38bd7"
+        },
+        "tests/fixtures/wasm/initialize-cancel-v1/qualification-v1.json": {
+          "bytes": 70775,
+          "sha256": "69556b1a74795da2d5966cca7e2da7cee28a118d06df89c2db8128fce8cdfcc9"
+        }
+      },
+      "sourceRevision": "d6eba6704f540c1b03913ebb0accfecd7acb46f3",
+      "sourceTree": "94717ec95df7a3809c722b64c3bef258b564c08d"
+    },
+    "changedPathPins": {
+      "packages/react/packaging/manifest-v1.json": {
+        "bytes": 449,
+        "sha256": "a95ef51b798d8d1ef7cbd4417aba3e01c3b80b805fd6a376f3aa1f4ced6cdb2e"
+      },
+      "packages/react/src/hydrated-surface.tsx": {
+        "bytes": 3032,
+        "sha256": "516e7a3c7ef019bffebf86426ac52695aecafdce8fedf8e8762f43047eb11a12"
+      },
+      "packages/react/src/ssr-entry.ts": {
+        "bytes": 183,
+        "sha256": "d5b0b6c6b0d2b0bb82791ca4dcef0e58db82dd57ab2badc20023607278c7f944"
+      },
+      "packages/react/tests/ssr-hydration/consumer-browser.tsx": {
+        "bytes": 14315,
+        "sha256": "85340b2e99bc227c2526a83defce2a78655cadfab93245766cc03c024d61b2b2"
+      },
+      "packages/react/tests/ssr-hydration/consumer-negative.tsx": {
+        "bytes": 375,
+        "sha256": "bffeba7554cbded16ca50e648468038128209e4e577bfd34ee639ff7974d8f1a"
+      },
+      "packages/react/tests/ssr-hydration/consumer-types.tsx": {
+        "bytes": 817,
+        "sha256": "699fd5b6d0a1d691e45f00708c6f73605eb9f733825045f9cc1d18acf54a59ed"
+      },
+      "packages/react/tests/ssr-hydration/independent-expectation-v1.json": {
+        "bytes": 13112,
+        "sha256": "892b41f40e71423a65cc0bc0336f8cc5551b44a28ff453f71dc87d5aeafeb989"
+      },
+      "packages/react/tests/ssr-hydration/node-ssr.mjs": {
+        "bytes": 3084,
+        "sha256": "607cf58e0302f2778723cac8010fa6d692af0d532d1dcd956d278e00a30c5d70"
+      },
+      "packages/react/tests/ssr-hydration/private-negative.ts": {
+        "bytes": 214,
+        "sha256": "68107137d2f69da567052b0c9b98a115814106b2f0803e96f54d5130e6b7561c"
+      },
+      "packages/react/tests/ssr-hydration/run-qualification.py": {
+        "bytes": 35407,
+        "sha256": "cc1d0b0886dd491f67c5b680889187a7cf18b324588b627fd0a1db5c5ba6d209"
+      },
+      "packages/react/tests/ssr-hydration/ssr.test.tsx": {
+        "bytes": 1482,
+        "sha256": "2209908b308055667c1acf7cbe1cbf6e02f59ecd7f9300ae3f395db3254442e0"
+      },
+      "packages/react/tests/ssr-hydration/test_private_manifest.py": {
+        "bytes": 1038,
+        "sha256": "78a003a8b1abefc0a5c4ccbbde1f25575400d9b1a043d0779ec842f4e4317f8c"
+      }
+    },
+    "orderedSlices": [
+      {
+        "message": "test(react): require deterministic disabled SSR placeholder [REACT-004]",
+        "revision": "0bde306793d46d5832a25c7087d138805e3be33e",
+        "tree": "728d1d0ad60f4e7dc6195f9fb5036af89db00218"
+      },
+      {
+        "message": "feat(react): expose commit-gated host-owned hydrated surface [REACT-004]",
+        "revision": "f4e7c7c3c6a8a3c509dc9f6a06cdec5e1e906f70",
+        "tree": "df37276618c1264cbd5553433939f08bf17be7a0"
+      },
+      {
+        "message": "test(react): pin private artifact peers and independent hydration fixture [REACT-004]",
+        "revision": "fcc7d5ae3efee9ba701d7b8e7d2ca0da582b55d8",
+        "tree": "6af0cb18e7462eb818235c45dbefd38fa7922ab7"
+      },
+      {
+        "message": "test(react): qualify installed SSR with actual caller-owned browser binding [REACT-004]",
+        "revision": "e09edcfb034256e73d47195915caece9e93de523",
+        "tree": "d63d5b9baf5162aac21f3e9f0b1d2d6a097729a2"
+      },
+      {
+        "message": "test(react): pass pinned compiler output flags unambiguously [REACT-004]",
+        "revision": "914ada6d527911e1bfb49b41706716fd810e81bc",
+        "tree": "d88bf334622eefc081c6e49bfadca6606858d889"
+      },
+      {
+        "message": "test(react): predeclare complete local peer and integrity lock rows [REACT-004]",
+        "revision": "c6115f7e726f105102888bdb0050a24eea48de7a",
+        "tree": "c80a0f8fb0b20560a901e97b6f80fe283ab8f597"
+      },
+      {
+        "message": "test(react): retain checked root and reread close ledger after await [REACT-004]",
+        "revision": "1cb28fd8c0380438810c8aab0901412cf513e307",
+        "tree": "fec1103c83c3d8112646632afc112a4131c4d072"
+      },
+      {
+        "message": "test(react): require precise installed public and private type refusals [REACT-004]",
+        "revision": "a375c335ecbc5f02e220eee5a453a71fe5e94089",
+        "tree": "1f6a014484cb0fddd0c2265daaf08c2af5fb7cf1"
+      },
+      {
+        "message": "test(react): verify exact scoped installer cache additions [REACT-004]",
+        "revision": "d6eba6704f540c1b03913ebb0accfecd7acb46f3",
+        "tree": "94717ec95df7a3809c722b64c3bef258b564c08d"
+      }
+    ],
+    "revision": "d6eba6704f540c1b03913ebb0accfecd7acb46f3",
+    "rootLock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "tree": "94717ec95df7a3809c722b64c3bef258b564c08d"
+  },
+  "metadataOnly": true,
+  "notQualified": [
+    "canonical root React/DOM workspace registration",
+    "public registry/release or broader React compatibility",
+    "actual editor mutations/history/IME/AT/device/performance",
+    "arbitrary engine/host security",
+    "standalone DOM package"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 6186,
+      "sha256": "8a049002f515caea52f3a931b545e34167b9591ae94c89eb2d3997a41c878353"
+    },
+    "compiler-lock.txt": {
+      "bytes": 1968,
+      "sha256": "908ea4550f8ab27d3f4796db7f512d8bb52bcca44a511e7a4f5c25f7c8baa65e"
+    },
+    "compiler-package.json": {
+      "bytes": 330,
+      "sha256": "055d5e1b0ba23637664445aebe68ce52770f99f4dd3f4be466e1aa6184e9346a"
+    },
+    "consumer-lock.txt": {
+      "bytes": 2696,
+      "sha256": "8aa218288aa12ec2b4de21a683ebe4b69456f32fa932a1aeef47535297d972c5"
+    },
+    "consumer-package.json": {
+      "bytes": 478,
+      "sha256": "a5c977e7ed76a7ff32af80594c4382a9c77098982b701054fa863ec556b8ca8d"
+    },
+    "current-browser-metafile.json": {
+      "bytes": 4928,
+      "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+    },
+    "current-react-metafile.json": {
+      "bytes": 2528,
+      "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+    },
+    "current-receipt.json.gz": {
+      "bytes": 10742,
+      "sha256": "d2f0fb48b62156503bbd7f14008e178e6fdc01830485e610e2a1c14b404d3de5"
+    },
+    "incomplete-lock-not-run.json.gz": {
+      "bytes": 6034,
+      "sha256": "4e8c8230b315855be6f58a22562c7b9010a9e881ad55e4392d418bb61083fbc1"
+    },
+    "initial-build-not-run.json.gz": {
+      "bytes": 5155,
+      "sha256": "c16ba58f648e3d9b51fa4502faa550ed4eb868ee7341ef44f31227e6d2144998"
+    },
+    "installed-type-not-run.json.gz": {
+      "bytes": 6904,
+      "sha256": "3e61d494a3e25b02c7d130740071bb2aa29304b7a98466b4afbec9a24a0a2ce9"
+    },
+    "mismatched-tool-not-run.json.gz": {
+      "bytes": 2510,
+      "sha256": "bf67e4c5d9c50e09fa6918c483940a968c2ebd77bc9dd3164baff0c9994e3b5a"
+    },
+    "optimized-not-run.json.gz": {
+      "bytes": 313,
+      "sha256": "313bd64590dd2e1dd853b3a50a2f9bf153f8095333a06cad538686f5a824d08c"
+    },
+    "prior-cache-fail-browser-metafile.json": {
+      "bytes": 4928,
+      "sha256": "b0a872ec0de17ec76890bdd17c5f349b65e63b1fc4e8dc39d2d57cb817bc99f2"
+    },
+    "prior-cache-fail-react-metafile.json": {
+      "bytes": 2528,
+      "sha256": "d719b7f467ba2135ea28bf8a1c99f199130a3c6b862b6f729e3d2c7a995ed2ae"
+    },
+    "prior-cache-fail.json.gz": {
+      "bytes": 10267,
+      "sha256": "c30e7df91811666e53bd681159bc201ab7e8216d06954c03f3b0a1daf117b4c9"
+    },
+    "server.html": {
+      "bytes": 296,
+      "sha256": "79276028f424d5bbc52ceca6409ae6c3d1276b9775459341dc732286bb477d66"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 5964,
+      "sha256": "9dfdfd1668ede51ffc40ba8f436591a4ef3b26e3978621ca9a11de7ba808ff31"
+    }
+  },
+  "schema": "solace.react004-private-ssr-qualification.v1",
+  "scope": "Exact private named local React ESM/type artifact, standalone installed consumer SSR and actual local host-owned ordinary ABI5 read-only hydration. No root workspace registration, public registry package, edit, full adapter or broader claim.",
+  "sourceMirror": {
+    "packages/dom/src/mount.ts": {
+      "original": {
+        "bytes": 17779,
+        "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+      },
+      "sdkSpecifierReplacement": true,
+      "staged": {
+        "bytes": 17767,
+        "sha256": "b86e82f50d72778071e03a2fb6f0bbbc8e1413daaae74a8ea5472f68763eb124"
+      }
+    },
+    "packages/dom/src/reconcile.ts": {
+      "original": {
+        "bytes": 14283,
+        "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+      },
+      "sdkSpecifierReplacement": true,
+      "staged": {
+        "bytes": 14271,
+        "sha256": "cd6207ad692b5e9244815ccae7e133d8d15a03eb6c42f296638580b84ba2106e"
+      }
+    },
+    "packages/react/src/editor-surface.tsx": {
+      "original": {
+        "bytes": 5138,
+        "sha256": "a90e7cb33426c0cd12ffb48da8322d7b3b693553011e48adbd5b602611f99c26"
+      },
+      "sdkSpecifierReplacement": false,
+      "staged": {
+        "bytes": 5138,
+        "sha256": "a90e7cb33426c0cd12ffb48da8322d7b3b693553011e48adbd5b602611f99c26"
+      }
+    },
+    "packages/react/src/hydrated-surface.tsx": {
+      "original": {
+        "bytes": 3032,
+        "sha256": "516e7a3c7ef019bffebf86426ac52695aecafdce8fedf8e8762f43047eb11a12"
+      },
+      "sdkSpecifierReplacement": false,
+      "staged": {
+        "bytes": 3032,
+        "sha256": "516e7a3c7ef019bffebf86426ac52695aecafdce8fedf8e8762f43047eb11a12"
+      }
+    },
+    "packages/react/src/ssr-entry.ts": {
+      "original": {
+        "bytes": 183,
+        "sha256": "d5b0b6c6b0d2b0bb82791ca4dcef0e58db82dd57ab2badc20023607278c7f944"
+      },
+      "sdkSpecifierReplacement": false,
+      "staged": {
+        "bytes": 183,
+        "sha256": "d5b0b6c6b0d2b0bb82791ca4dcef0e58db82dd57ab2badc20023607278c7f944"
+      }
+    }
+  },
+  "status": "Pass",
+  "ticket": "REACT-004",
+  "watchpointCalibration": {
+    "actualAttempts": [
+      "window",
+      "document",
+      "navigator",
+      "localStorage",
+      "sessionStorage",
+      "indexedDB",
+      "fetch",
+      "WebAssembly",
+      "XMLHttpRequest",
+      "WebSocket",
+      "Worker",
+      "SharedWorker"
+    ],
+    "adapterLoaded": false,
+    "kind": "calibration",
+    "restored": true,
+    "watchpoints": [
+      "window",
+      "document",
+      "navigator",
+      "localStorage",
+      "sessionStorage",
+      "indexedDB",
+      "fetch",
+      "WebAssembly",
+      "XMLHttpRequest",
+      "WebSocket",
+      "Worker",
+      "SharedWorker"
+    ]
+  }
+}
