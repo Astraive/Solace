@@ -439,6 +439,9 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     require(helper.clean_state(ROOT, env) == source, "source-or-lock-modified")
     procedure = [str(Path(__file__).relative_to(ROOT)), str(helper_path.relative_to(ROOT)),
                  "packages/sdk/scripts/check-headless.ts", "packages/sdk/test/headless.test.ts",
+                 "packages/sdk/scripts/check-built-entry.ts", "packages/sdk/test/built-entry.test.ts",
+                 "packages/sdk/test/headless-import-probe.test.ts", "packages/sdk/test/headless-entry/probe-import.mjs",
+                 "packages/sdk/test/headless-entry/run_headless_entry.py", "packages/sdk/test/headless-entry/test_runner.py",
                  "packages/sdk/src/index.ts", "packages/sdk/src/session.ts", "packages/sdk/test/session.test.ts",
                  "packages/sdk/src/commands.ts", "packages/sdk/test/commands.test.ts",
                  "packages/sdk/src/changes.ts", "packages/sdk/test/changes.test.ts", "packages/sdk/test/stream-trace.test.ts",
