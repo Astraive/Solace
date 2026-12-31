@@ -194,6 +194,36 @@ def run(args):
                             if initial is None:initial=actual
                             count+=delta
                             require(actual["ledger"]["requests"]==expected["requests"][:count] and actual["ledger"]["backgroundActivations"]==0,"exact-host-ledger")
+                            events=actual["actorInputs"]
+                            pointer_targets={"outer-open":"Review local draft","outer-cancel":"Cancel review",
+                                "protected-open":"Discard local draft","protected-cancel":"Keep draft",
+                                "confirm-open":"Discard local draft","explicit-confirm":"Discard draft",
+                                "removed-open":"Discard local draft","fallback-restore":"Keep draft","dark-open":"Review local draft"}
+                            if name=="untrusted-confirm-refused":
+                                require(len(events)==1 and events[0]["type"]=="click"
+                                        and events[0]["name"]=="Discard draft" and not events[0]["trusted"],"actual-untrusted-refusal")
+                            else:
+                                require(all(e["trusted"] for e in events),"actual-trusted-input")
+                                if name in pointer_targets:
+                                    require([e["type"] for e in events]==["pointerdown","pointerup","click"]
+                                            and all(e["name"]==pointer_targets[name] for e in events),"actual-pointer-target")
+                                elif name in ("nested-backdrop","protected-backdrop","protected-background"):
+                                    require([e["type"] for e in events]==["pointerdown","pointerup"]
+                                            and all(not e["name"] for e in events),"actual-backdrop-pointer")
+                                elif name=="nested-open":
+                                    require([e["type"] for e in events]==["keydown","click","keyup"]
+                                            and events[0]["key"]==events[-1]["key"]=="Enter"
+                                            and events[0]["name"]==events[1]["name"]=="Discard nested preview","actual-nested-enter")
+                                elif "shift-tab" in name:
+                                    require([e["key"] for e in events]==["Shift","Tab","Tab","Shift"],"actual-backward-tab")
+                                elif "tab-" in name or name=="dark-keyboard":
+                                    require([e["type"] for e in events]==["keydown","keyup"]
+                                            and [e["key"] for e in events]==["Tab","Tab"],"actual-tab")
+                                elif name in ("nested-escape","protected-escape","dark-escape"):
+                                    require([e["type"] for e in events]==["keydown","keyup"]
+                                            and [e["key"] for e in events]==["Escape","Escape"],"actual-escape")
+                                else:
+                                    require(not events,"no-implicit-actor-input")
                             require(actual["globalTheme"]==[None,None],"global-theme")
                             require([d["title"] for d in actual["dialogs"]]==[expected["dialogs"][key]["title"] for key in stack],"dialog-stack")
                             for (key,d) in zip(stack,actual["dialogs"],strict=True):
@@ -223,10 +253,12 @@ def run(args):
                         def tab():page.keyboard.press("Tab")
                         step("initial",[],None)
                         click("Review local draft");step("outer-open",["outer"],"Cancel review",1)
+                        page.screenshot(path=str(out/"light.png"))
                         for i,name in enumerate(expected["outerTabCycle"][1:]):
                             tab();step("outer-tab-"+str(i+1),["outer"],name)
                         page.keyboard.press("Shift+Tab");step("outer-shift-tab",["outer"],"Discard nested preview")
                         page.keyboard.press("Enter");step("nested-open",["outer","nested"],"Keep preview",1)
+                        page.screenshot(path=str(out/"nested-light.png"))
                         for i,name in enumerate(expected["nestedTabCycle"][1:]):
                             tab();step("nested-tab-"+str(i+1),["outer","nested"],name)
                         page.keyboard.press("Shift+Tab");step("nested-shift-tab",["outer","nested"],"Discard preview")
@@ -272,7 +304,7 @@ def run(args):
                                         "consoleCount":len(console),"consoleTypes":console,"pageErrorCount":len(errors)})
                         require(receipt["allRequestsLocal"] and set(receipt["requestPaths"])==set(roles) and len(requests)==len(roles)
                                 and not errors and not console,"local-clean")
-                        receipt["screenshots"]={n:pin(out/n) for n in ("dark.png","forced.png")}
+                        receipt["screenshots"]={n:pin(out/n) for n in ("light.png","nested-light.png","dark.png","forced.png")}
                     finally:context.close()
                 finally:browser.close()
         finally:server.shutdown();server.server_close();thread.join(timeout=5)
