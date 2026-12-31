@@ -1,0 +1,7 @@
+import { render } from "solace-icons/undo";
+render(document, { mode: "meaningful", size: 24 });
+render(document, { mode: "decorative", size: 24, label: "No decorative name" });
+render(document, { mode: "decorative", size: 18 });
+import { bindPackedGlyph } from "solace-icons/dist/internal/packed-glyph.js";
+import { render as absent } from "solace-icons/unknown-glyph";
+import { render as root } from "solace-icons";
