@@ -180,7 +180,7 @@ def observe_instances(page, expected, theme, forced, system, *, updated=False):
             svg_img_count=page.get_by_role("img").and_(locator).count()
             snapshot=locator.aria_snapshot()
             BOARD.require(name_count==svg_img_count==1 and actual["hostTag"]=="DIV"
-                          and snapshot.startswith("- img"),"meaningful-accessible-name")
+                          and bool(snapshot.strip()),"meaningful-accessible-name")
         rows.append({"id":id,"concept":wanted["concept"],"mode":wanted["mode"],"nameCount":name_count,
                      "svgImageRoleCount":svg_img_count,"ariaSnapshot":snapshot,
                      "contrastRatio":ratio,**actual})
@@ -190,6 +190,22 @@ def observe_instances(page, expected, theme, forced, system, *, updated=False):
     BOARD.require(len(ids)==len(set(ids)) and page.locator("svg[id],svg [id],svg title").count()==0
                   and page.locator("before").count()==0,"actual-unique-instance-ids-or-label-markup")
     return rows,ids
+
+
+def actual_ax_images(cdp, expected):
+    # Playwright retains its actual YAML snapshot, which may quote a scalar
+    # containing a colon. Inspect the independent actual Chromium AX role and
+    # literal accessible name, never a brittle serialization prefix.
+    tree=cdp.send("Accessibility.getFullAXTree")
+    rows=[{"role":node.get("role",{}).get("value"),"name":node.get("name",{}).get("value"),
+           "ignored":node.get("ignored")} for node in tree["nodes"]
+          if node.get("role",{}).get("value") in ("image","img")]
+    names=sorted(item["label"] for item in expected["instances"] if item["mode"]=="meaningful")
+    exposed=[row for row in rows if row["ignored"] is False]
+    BOARD.require(len(exposed)==len(names) and all(row["role"]=="image" and isinstance(row["name"],str)
+                                                  for row in exposed)
+                  and sorted(row["name"] for row in exposed)==names,"actual-independent-ax-image-inventory")
+    return rows
 
 
 def focus_observation(page,id):
@@ -220,7 +236,9 @@ def context_run(browser, bundle, expected, theme, dpr, forced, out):
                       page.evaluate("matchMedia('(forced-colors: active)').matches") is forced,"actual-browser-environment")
         system=({"button":system_reference(page,"#system-button"),"graphic":system_reference(page,"#system-graphic")}
                 if forced else None)
+        cdp=ctx.new_cdp_session(page)
         rows,ids=observe_instances(page,expected,theme,forced,system)
+        before_ax=actual_ax_images(cdp,expected)
         negatives=page.evaluate("svgInstanceFixture.negatives()")
         BOARD.require(negatives=={"before":6,"after":6,"creationCalls":0,"rows":expected["expectedRefusals"]},
                       "actual-invalid-definition-or-options-refusal")
@@ -251,6 +269,7 @@ def context_run(browser, bundle, expected, theme, dpr, forced, out):
         update=page.evaluate("svgInstanceFixture.isolatedUpdate()")
         BOARD.require(update=={"priorDetached":True,"otherUntouched":True},"fresh-instance-replacement")
         after,after_ids=observe_instances(page,expected,theme,forced,system,updated=True)
+        after_ax=actual_ax_images(cdp,expected)
         BOARD.require(ids==after_ids,"host-identities-unchanged")
         # The screenshot-derived crop and mask are distinct from actual DOM
         # comparison. Remove only those observations before sibling equality.
@@ -260,9 +279,9 @@ def context_run(browser, bundle, expected, theme, dpr, forced, out):
                               "unrelated-instance-changed")
         BOARD.require(not requests and not errors and not console,"unexpected-network-or-browser-error")
         return {"theme":theme,"devicePixelRatio":dpr,"zoom":1,"forcedColorsActive":forced,
-                "systemColors":system,"instances":rows,"actualIds":ids,"negativeControls":negatives,
+                "systemColors":system,"instances":rows,"actualIds":ids,"negativeControls":negatives,"actualAXImages":before_ax,
                 "tabObservations":tab,"actualHostActions":page.evaluate("svgInstanceFixture.readCalls()"),
-                "afterIsolatedUpdate":after,"update":update,"file":stem,"imageSizeDevicePx":list(image.size),**BOARD.pin(png),
+                "afterIsolatedUpdate":after,"afterAXImages":after_ax,"update":update,"file":stem,"imageSizeDevicePx":list(image.size),**BOARD.pin(png),
                 "requestCount":len(requests),"pageErrorCount":len(errors),"consoleCount":len(console)}
     finally:ctx.close()
 
