@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToString } from "react-dom/server";
-import { Toolbar, type ToolbarGroupDescriptor } from "../src/Toolbar.tsx";
+import { fileURLToPath } from "node:url";
+import { Toolbar, type ToolbarGroupDescriptor, type ToolbarProps } from "solace-ui/toolbar";
 
 const groups = [{ id: "inspect", label: "Inspect", tools: [
   { id: "read-note", kind: "action", label: "Read note", onAction: () => {} },
@@ -41,4 +42,17 @@ test("empty or all disabled groups do not manufacture an enabled roving tool", (
   expect(empty).toContain('role="toolbar"'); expect(empty).not.toContain("<button");
   const disabled = renderToString(<Toolbar label="Review tools" groups={[{id:"only",label:"Only tools",tools:[groups[0].tools[1]]}]} />);
   expect(disabled).toContain(' disabled=""'); expect(disabled).not.toContain('tabindex="0"');
+});
+
+test("named private toolbar and opt-in CSS resolve without a raw vendor/controller entry", () => {
+  const props:ToolbarProps={label:"Review tools",groups};
+  expect(props.label).toBe("Review tools");
+  expect(Bun.resolveSync("solace-ui/toolbar",import.meta.dir)).toBe(fileURLToPath(new URL("../src/Toolbar.tsx",import.meta.url)));
+  expect(Bun.resolveSync("solace-ui/toolbar.css",import.meta.dir)).toBe(fileURLToPath(new URL("../src/toolbar.css",import.meta.url)));
+  expect(Bun.resolveSync("solace-ui/theme.css",import.meta.dir)).toBe(fileURLToPath(new URL("../src/theme.css",import.meta.url)));
+  expect(()=>Bun.resolveSync("solace-ui/src/Toolbar.tsx",import.meta.dir)).toThrow();
+  const refused:ToolbarProps={...props,
+    // @ts-expect-error The scoped toolbar has no vendor controller authority.
+    controller:true};
+  expect("controller" in refused).toBe(true); // compile-only negative; never rendered
 });

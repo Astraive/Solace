@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider } from "../../src/ThemeProvider.tsx";
-import { Toolbar, type ToolbarProps, type ToolbarGroupDescriptor } from "../../src/Toolbar.tsx";
-import type { SelectionState } from "../../src/selection-control";
+import { ThemeProvider } from "solace-ui/theme";
+import { Toolbar, type ToolbarProps, type ToolbarGroupDescriptor } from "solace-ui/toolbar";
+import type { SelectionState } from "solace-ui/selection-controls";
 
 // Exact original synthetic QA bank labels/IDs and controlled values. No
 // editor, engine, command routing or document selection authority here.
