@@ -1,0 +1,1162 @@
+{
+  "acceptedBase": {
+    "hardPrerequisites": [
+      {
+        "issue": 173,
+        "normalMerge": "d3617fd61d157afb40d0de4ef114c87bf3c2d18c",
+        "status": "closed/completed"
+      },
+      {
+        "issue": 175,
+        "normalMerge": "44a21e498035b96b3890314065129a6f86e1e985",
+        "status": "closed/completed"
+      }
+    ],
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772"
+  },
+  "actualBrowser": {
+    "currentKeyed": {
+      "archive": "current-keyed-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "e33dec83ffe7116ebbbc4bb90a080c87ee2c1385880175f6c816d3216a56aecf"
+      },
+      "bundle": {
+        "bytes": 88456,
+        "sha256": "589d16b678e3a43d8014897506976a8574f72e14a633e289f1709da1ebaab19f"
+      },
+      "consoleCount": 0,
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/tests/keyed-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5096,
+        "sha256": "250e380f06d7a0590daa0497d10fbf9d77f03255bc1dd92bd8df974dde951fda"
+      },
+      "pageErrorCount": 0,
+      "primaryStageCount": 17,
+      "raw": {
+        "bytes": 5193645,
+        "sha256": "5ca36b24a1ecca4b985a6cb104b956939a540cd31626af5781761954a1befcc0"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 19978,
+            "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/keyed-fixture.ts": {
+            "bytes": 9920,
+            "sha256": "1c98d7d81e567451c6f17c3eb5688aa6688c7178a1baf8b1a2fda2049e97455d"
+          },
+          "packages/dom/tests/run-keyed-browser.py": {
+            "bytes": 15990,
+            "sha256": "08efca3bf4588f78ad15acf0f880014248c223a7d2d8a7852cebfae3d8e48225"
+          },
+          "packages/dom/tests/tsconfig.keyed.json": {
+            "bytes": 310,
+            "sha256": "e6b2284166df096f76817517804762cb8fd47f1aff2150a4ca0e575f2c3cf9a1"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "6b013e30d377841e64edef549a37d36ac668fcd5",
+        "status": "",
+        "tree": "af27a328e64f71ae692280f0145a5baa65708734"
+      },
+      "status": "Pass",
+      "supplementalStageCount": 0
+    },
+    "currentLegacy": {
+      "archive": "current-legacy-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "309ac3987bb5f2407e3b8357692b036322d701a9616ae4b2462d82406eac0718"
+      },
+      "bundle": {
+        "bytes": 88495,
+        "sha256": "b0a4d8a338028ad087e11912effb8142d81d521be54b80c204bd2d11772a63c7"
+      },
+      "consoleCount": 0,
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/tests/mount-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5096,
+        "sha256": "96681ab51f4332f8b03c2177c97661f86a450c08d766c318eb29e9156d460b44"
+      },
+      "pageErrorCount": 0,
+      "primaryStageCount": 16,
+      "raw": {
+        "bytes": 88470,
+        "sha256": "a5d4a7c30d0035f04fd897c5c8ed57ceb82619e4e008a293ece9568d92e45854"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 19978,
+            "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/tests/mount-expectations-v1.json": {
+            "bytes": 1157,
+            "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+          },
+          "packages/dom/tests/mount-fixture.ts": {
+            "bytes": 9709,
+            "sha256": "b34416443161f4ecdd3353bdc5b7c697f23710dedf1079882359f771c181c413"
+          },
+          "packages/dom/tests/run-mount-browser.py": {
+            "bytes": 14768,
+            "sha256": "4425d473e2bf2a880cfb6395a660edb914acae5e1384941c42cbbbf849a0a1c5"
+          },
+          "packages/dom/tests/tsconfig.json": {
+            "bytes": 310,
+            "sha256": "e9b3b8c005f7928bdb7a93ac03f8f80c3b5984e5ad57356fb6d9158d7405aba9"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "6b013e30d377841e64edef549a37d36ac668fcd5",
+        "status": "",
+        "tree": "af27a328e64f71ae692280f0145a5baa65708734"
+      },
+      "status": "Pass",
+      "supplementalStageCount": 0
+    },
+    "currentSelection": {
+      "actualNativeMidSurrogate": {
+        "rawEndpointFallback": false,
+        "status": "Pass"
+      },
+      "archive": "current-selection-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 69,
+        "sha256": "2e91778e8d456496633862932c801c48c7af21c342f99cdbb114bb05bddfc98c"
+      },
+      "bundle": {
+        "bytes": 130519,
+        "sha256": "3797ffa6e64b958165f7f2d04662f48a9224b8758e2cf591c79c81eb9f504853"
+      },
+      "consoleCount": 0,
+      "duplicateObserverScope": "Actual finite duplicate refusal, unchanged caller binding subscription/read/invoke/capture and original token. Claim source checks before observeSelection; no private stream subscriber count introspected.",
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/src/selection-map.ts",
+          "packages/dom/tests/selection-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5783,
+        "sha256": "a4394456777045b122d8255ccb31442fd2d3fcff438b922e503da7797fa34850"
+      },
+      "pageErrorCount": 0,
+      "primaryStageCount": 32,
+      "raw": {
+        "bytes": 595132,
+        "sha256": "3f04cf430dbe9b68db916bf7dc5c706671e61259afc889d60264e466f736eca6"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "docs/architecture/contracts/selection-offsets.md": {
+            "bytes": 13676,
+            "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+          },
+          "docs/architecture/document-engine.md": {
+            "bytes": 4386,
+            "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 19978,
+            "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/src/selection-map.ts": {
+            "bytes": 17179,
+            "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+          },
+          "packages/dom/tests/run-selection-browser.py": {
+            "bytes": 23005,
+            "sha256": "d099ff66a4397d09e4497861ff6df15c921411651ae9de59abbaa88997deaa46"
+          },
+          "packages/dom/tests/selection-duplicate-expectations-v1.json": {
+            "bytes": 2376,
+            "sha256": "f00cf79f27aa27918d9ff887b8d0a6da94a5d58d60a9faf3620ee361c38e7695"
+          },
+          "packages/dom/tests/selection-expectations-v1.json": {
+            "bytes": 42056,
+            "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+          },
+          "packages/dom/tests/selection-fixture.ts": {
+            "bytes": 23035,
+            "sha256": "5a6c82e674885e81686e9b7ff741771ec38d1d999f048a355bcb9e183484a32c"
+          },
+          "packages/dom/tests/selection-pending-expectations-v1.json": {
+            "bytes": 7297,
+            "sha256": "5d19d6373f1efdb7c5614409e505dd439005d16b37f4ebca8ec54660d1473865"
+          },
+          "packages/dom/tests/tsconfig.selection.json": {
+            "bytes": 322,
+            "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "6b013e30d377841e64edef549a37d36ac668fcd5",
+        "status": "",
+        "tree": "af27a328e64f71ae692280f0145a5baa65708734"
+      },
+      "status": "Pass",
+      "supplementalStageCount": 8
+    }
+  },
+  "actualSummary": {
+    "actualNativeMidSurrogate": {
+      "rawEndpointFallback": false,
+      "status": "Pass"
+    },
+    "duplicateObserverScope": "Actual finite duplicate refusal, unchanged caller binding subscription/read/invoke/capture and original token. Claim source checks before observeSelection; no private stream subscriber count introspected.",
+    "foreignAuthorityInvokes": 0,
+    "foreignCaptures": 1,
+    "foreignDetachRelease": [
+      1,
+      1
+    ],
+    "legacyAndKeyedEntireObservedStagesEqualPriorAccepted": true,
+    "primaryAuthorityInvokes": 1,
+    "primaryCaptures": 2,
+    "primaryDetachRelease": [
+      1,
+      1
+    ],
+    "primaryReaderRequests": 17,
+    "primaryStages": 32,
+    "supplementAuthorityInvokes": 0,
+    "supplementCallerSubscriptions": 1,
+    "supplementCaptures": 1,
+    "supplementDetachRelease": [
+      1,
+      1
+    ],
+    "supplementReaderRequests": 2,
+    "supplementalStages": 8
+  },
+  "distinctPriorActual": {
+    "first-combined": {
+      "actualNativeMidSurrogate": {
+        "rawEndpointFallback": false,
+        "status": "Pass"
+      },
+      "archive": "first-combined-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 69,
+        "sha256": "d2f5ff9b439b0b67c3feec759ba90770202a9ca0f3a82c444e7268d790f07b5f"
+      },
+      "bundle": {
+        "bytes": 130519,
+        "sha256": "3797ffa6e64b958165f7f2d04662f48a9224b8758e2cf591c79c81eb9f504853"
+      },
+      "consoleCount": 0,
+      "duplicateObserverScope": "Actual finite duplicate refusal, unchanged caller binding subscription/read/invoke/capture and original token. Claim source checks before observeSelection; no private stream subscriber count introspected.",
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/src/selection-map.ts",
+          "packages/dom/tests/selection-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5783,
+        "sha256": "a4394456777045b122d8255ccb31442fd2d3fcff438b922e503da7797fa34850"
+      },
+      "pageErrorCount": 0,
+      "primaryStageCount": 32,
+      "raw": {
+        "bytes": 595553,
+        "sha256": "dcb648e8caa48d49849b1e886f0ef8b8ba9e880ac6578994747529860eb8b99d"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "docs/architecture/contracts/selection-offsets.md": {
+            "bytes": 13676,
+            "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+          },
+          "docs/architecture/document-engine.md": {
+            "bytes": 4386,
+            "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 19978,
+            "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/src/selection-map.ts": {
+            "bytes": 17179,
+            "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+          },
+          "packages/dom/tests/run-selection-browser.py": {
+            "bytes": 23005,
+            "sha256": "d099ff66a4397d09e4497861ff6df15c921411651ae9de59abbaa88997deaa46"
+          },
+          "packages/dom/tests/selection-duplicate-expectations-v1.json": {
+            "bytes": 2376,
+            "sha256": "f00cf79f27aa27918d9ff887b8d0a6da94a5d58d60a9faf3620ee361c38e7695"
+          },
+          "packages/dom/tests/selection-expectations-v1.json": {
+            "bytes": 42056,
+            "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+          },
+          "packages/dom/tests/selection-fixture.ts": {
+            "bytes": 23035,
+            "sha256": "5a6c82e674885e81686e9b7ff741771ec38d1d999f048a355bcb9e183484a32c"
+          },
+          "packages/dom/tests/selection-pending-expectations-v1.json": {
+            "bytes": 7297,
+            "sha256": "5d19d6373f1efdb7c5614409e505dd439005d16b37f4ebca8ec54660d1473865"
+          },
+          "packages/dom/tests/tsconfig.selection.json": {
+            "bytes": 322,
+            "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+        "status": " M packages/dom/src/mount.ts\n M packages/dom/src/reconcile.ts\n?? packages/dom/src/selection-map.ts\n?? packages/dom/tests/run-selection-browser.py\n?? packages/dom/tests/selection-duplicate-expectations-v1.json\n?? packages/dom/tests/selection-expectations-v1.json\n?? packages/dom/tests/selection-fixture.ts\n?? packages/dom/tests/selection-pending-expectations-v1.json\n?? packages/dom/tests/tsconfig.selection.json\n",
+        "tree": "cd4c7f74d049d009a57522d1cec142502b316d0d"
+      },
+      "status": "Pass",
+      "supplementalStageCount": 8
+    },
+    "first-primary": {
+      "actualNativeMidSurrogate": {
+        "rawEndpointFallback": false,
+        "status": "Pass"
+      },
+      "archive": "first-primary-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "f621bd145532f3573f7ae82957832843be4ea7cf6c3522ccf2f1a8161f721e3d"
+      },
+      "bundle": {
+        "bytes": 124086,
+        "sha256": "e255ff1cfaff6f25f8be799ca39099571badf173722f89094c463ca02b4ed081"
+      },
+      "consoleCount": 0,
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/src/selection-map.ts",
+          "packages/dom/tests/selection-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5783,
+        "sha256": "1f812a55054b265d64173cf5771dd5e2cfb61c8742078be7355a3e40cf30011f"
+      },
+      "pageErrorCount": 0,
+      "primaryStageCount": 32,
+      "raw": {
+        "bytes": 554103,
+        "sha256": "42de187924b9bf737dcc00874bf68b86e104f0429075465a750aeb6b4fff5a98"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "docs/architecture/contracts/selection-offsets.md": {
+            "bytes": 13676,
+            "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+          },
+          "docs/architecture/document-engine.md": {
+            "bytes": 4386,
+            "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 19978,
+            "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/src/selection-map.ts": {
+            "bytes": 17179,
+            "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+          },
+          "packages/dom/tests/run-selection-browser.py": {
+            "bytes": 16353,
+            "sha256": "0744c5c0d1fd7a64450773d4727c2fb313006af17aa4251cfd4a14b8a1eb29dc"
+          },
+          "packages/dom/tests/selection-expectations-v1.json": {
+            "bytes": 42056,
+            "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+          },
+          "packages/dom/tests/selection-fixture.ts": {
+            "bytes": 16649,
+            "sha256": "e6d7423c2fc340e446a9dbca913bff5ea4f6c3ce6b8d430702bd52a368409b7e"
+          },
+          "packages/dom/tests/tsconfig.selection.json": {
+            "bytes": 322,
+            "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+        "status": " M packages/dom/src/mount.ts\n M packages/dom/src/reconcile.ts\n?? packages/dom/src/selection-map.ts\n?? packages/dom/tests/run-selection-browser.py\n?? packages/dom/tests/selection-expectations-v1.json\n?? packages/dom/tests/selection-fixture.ts\n?? packages/dom/tests/tsconfig.selection.json\n",
+        "tree": "cd4c7f74d049d009a57522d1cec142502b316d0d"
+      },
+      "status": "Pass",
+      "supplementalStageCount": 0
+    }
+  },
+  "independentReview": {
+    "QA": "PASS exact clean 6b013e3 actual 40 stages, all 24 source/build/meta/artifact pins and 3 original independent banks. All primary literal model/roles/coordinates/reader requests and actual cumulative counts, real native mid-surrogate refused, finite authority non-grapheme and malformed/stale/owner contrasts; supplemental same-ready r0 native change no token/selection overwrite, genuine C, forged unowned, existing still usable and actual duplicate no caller-binding subscription/read/invoke/capture plus cleanup. Both current legacy/keyed all 16/17 actual stages deep-equal prior accepted; current artifact/source exact. Narrow source read, no duplicate runtime. No unseen post-native-API generic restoration atomicity claim."
+  },
+  "issue": "https://github.com/Astraive/Solace/issues/176",
+  "measuredSource": {
+    "allNineFeatureBytesEqualPreRestack": true,
+    "featurePaths": [
+      "packages/dom/src/mount.ts",
+      "packages/dom/src/reconcile.ts",
+      "packages/dom/src/selection-map.ts",
+      "packages/dom/tests/run-selection-browser.py",
+      "packages/dom/tests/selection-duplicate-expectations-v1.json",
+      "packages/dom/tests/selection-expectations-v1.json",
+      "packages/dom/tests/selection-fixture.ts",
+      "packages/dom/tests/selection-pending-expectations-v1.json",
+      "packages/dom/tests/tsconfig.selection.json"
+    ],
+    "incomingDisjointUIPaths": 41,
+    "preRestackBase": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+    "preRestackLocalCheckpoint": "6557c647c2ea933ea76f0028ec436d1a7ce48e46",
+    "revision": "6b013e30d377841e64edef549a37d36ac668fcd5",
+    "slices": [
+      "c5a62225e12d01d2379dcfc61939a1078bb67884",
+      "6b013e30d377841e64edef549a37d36ac668fcd5"
+    ],
+    "status": "clean before/after exact three browser targets",
+    "tree": "af27a328e64f71ae692280f0145a5baa65708734"
+  },
+  "metadataOnly": "Current source/fixtures/procedures unchanged. Original independent literal banks Not run input; actual clean proof and original distinct dirty attempts / missing build and wrong/optimized Not run receipts retained separately.",
+  "notQualified": [
+    "actual Rust/WASM or ordinary ABI5 selection-reader",
+    "independent Unicode grapheme conformance",
+    "visual RTL/bidi caret layout, arbitrary logical selection or native focus restoration",
+    "marked or inline-run mapping",
+    "editable keyed input, IME, range edits/history",
+    "global listeners, framework/other platform/physical AT",
+    "unobserved transient native Selection change returning same positions, generic native API post-failure rollback",
+    "public installed package or root registration",
+    "performance/latency"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 13820,
+      "sha256": "214c53ea09265d18cd523a89fde285fa41b4543310f49f8ff3cebbc7354ce4c0"
+    },
+    "current-keyed-browser-receipt.json.gz": {
+      "bytes": 270477,
+      "sha256": "f76e9d2c3dfc47b783d5aaeea56920817af84de3af5c4f3a91d05cf6148437bc"
+    },
+    "current-keyed-metafile.json": {
+      "bytes": 5096,
+      "sha256": "250e380f06d7a0590daa0497d10fbf9d77f03255bc1dd92bd8df974dde951fda"
+    },
+    "current-legacy-browser-receipt.json.gz": {
+      "bytes": 3875,
+      "sha256": "b0dcbc71d2b4ffe0e1f6d341d15a84a2c636f8a6e94e5ea050ab9522136186ac"
+    },
+    "current-legacy-metafile.json": {
+      "bytes": 5096,
+      "sha256": "96681ab51f4332f8b03c2177c97661f86a450c08d766c318eb29e9156d460b44"
+    },
+    "current-selection-browser-receipt.json.gz": {
+      "bytes": 12710,
+      "sha256": "5d3a08e6326e27f94a9c1799287c23aa426713e0d00da62d8031f65ea461a3e8"
+    },
+    "current-selection-metafile.json": {
+      "bytes": 5783,
+      "sha256": "a4394456777045b122d8255ccb31442fd2d3fcff438b922e503da7797fa34850"
+    },
+    "first-combined-browser-receipt.json.gz": {
+      "bytes": 12765,
+      "sha256": "43e5db9a1e82247c538181a2ee05d8c6faacb54e32412094a147cc932029b3a6"
+    },
+    "first-combined-metafile.json": {
+      "bytes": 5783,
+      "sha256": "a4394456777045b122d8255ccb31442fd2d3fcff438b922e503da7797fa34850"
+    },
+    "first-primary-browser-receipt.json.gz": {
+      "bytes": 11255,
+      "sha256": "578eca4d012c3a3d9a519aa3ee6e2632ea46a99926945dfc91797c57c0087764"
+    },
+    "first-primary-metafile.json": {
+      "bytes": 5783,
+      "sha256": "1f812a55054b265d64173cf5771dd5e2cfb61c8742078be7355a3e40cf30011f"
+    },
+    "optimized-python-not-run.json": {
+      "bytes": 382,
+      "sha256": "91e7a5c3f9b9a3e2f9b4fde3f89b63890e3ad11cf1494a961761c630b6d637e3"
+    },
+    "tool-and-cache-identity.json": {
+      "bytes": 794,
+      "sha256": "1f28249ca5726d235f625082fef15bb1027bdd1bfb56e818fb7b693659a5b437"
+    },
+    "unimplemented-build-not-run.json": {
+      "bytes": 4392,
+      "sha256": "e68cc0c800eca92348a2585d957b99d9f13788e80dda54c8ae4ecae1d79bfb5a"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 9003,
+      "sha256": "bcbed881a7fb468b0751dbc512949e7faa50df915688cc9b6ec4f745c7f450cb"
+    },
+    "wrong-browser-not-run.json": {
+      "bytes": 4465,
+      "sha256": "20d1de49002652a9dad8920b091354f86198ff608d8395c73747d9e869caedfb"
+    }
+  },
+  "prelaunchControls": {
+    "optimized-python-not-run.json": {
+      "browserExecuted": false,
+      "exit": 4,
+      "failureCode": "optimized-python-refused",
+      "raw": {
+        "bytes": 382,
+        "sha256": "91e7a5c3f9b9a3e2f9b4fde3f89b63890e3ad11cf1494a961761c630b6d637e3"
+      },
+      "status": "Not run"
+    },
+    "unimplemented-build-not-run.json": {
+      "browserExecuted": false,
+      "buildExit": 1,
+      "buildLog": {
+        "bytes": 295,
+        "sha256": "de9ae9bc9a5ee5bb41a73d94b783accb1af3ad062daf432a9e8f58cb431407c9"
+      },
+      "exit": 4,
+      "failureCode": "actual-selection-browser-build",
+      "raw": {
+        "bytes": 4392,
+        "sha256": "e68cc0c800eca92348a2585d957b99d9f13788e80dda54c8ae4ecae1d79bfb5a"
+      },
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "docs/architecture/contracts/selection-offsets.md": {
+            "bytes": 13676,
+            "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+          },
+          "docs/architecture/document-engine.md": {
+            "bytes": 4386,
+            "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 17779,
+            "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 14283,
+            "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+          },
+          "packages/dom/tests/run-selection-browser.py": {
+            "bytes": 16353,
+            "sha256": "0744c5c0d1fd7a64450773d4727c2fb313006af17aa4251cfd4a14b8a1eb29dc"
+          },
+          "packages/dom/tests/selection-expectations-v1.json": {
+            "bytes": 42056,
+            "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+          },
+          "packages/dom/tests/selection-fixture.ts": {
+            "bytes": 16649,
+            "sha256": "e6d7423c2fc340e446a9dbca913bff5ea4f6c3ce6b8d430702bd52a368409b7e"
+          },
+          "packages/dom/tests/tsconfig.selection.json": {
+            "bytes": 322,
+            "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+        "status": "?? packages/dom/tests/run-selection-browser.py\n?? packages/dom/tests/selection-expectations-v1.json\n?? packages/dom/tests/selection-fixture.ts\n?? packages/dom/tests/tsconfig.selection.json\n",
+        "tree": "cd4c7f74d049d009a57522d1cec142502b316d0d"
+      },
+      "status": "Not run"
+    },
+    "wrong-browser-not-run.json": {
+      "browserExecuted": false,
+      "exit": 4,
+      "failureCode": "reviewed-tool-pin",
+      "raw": {
+        "bytes": 4465,
+        "sha256": "20d1de49002652a9dad8920b091354f86198ff608d8395c73747d9e869caedfb"
+      },
+      "status": "Not run"
+    }
+  },
+  "schema": "solace.dom004-scoped-unicode-selection-qualification-v1",
+  "scope": {
+    "authority": "Actual accepted public checked SDK observeSelection with original finite injected SelectionStateReader; authority supplies canonical grapheme admission/ordinals, no local independent replacement",
+    "mapper": "Explicit current registered unmarked keyed leaf, mechanical exact scalar UTF16/UTF8 conversion; current view/generation/roles, genuine token identity and native owner document restoration; no document command or global listener",
+    "primary": "32 observed stages, 17 reader calls, one separately authorized checked Move, two primary captures and one separate foreign-owner capture",
+    "supplement": "Separate fresh page and genuine lineage: original 7 expected rows + one duplicate addendum, 2 actual read calls, 0 document invokes, 1 capture; no private observer subscription introspection"
+  },
+  "sourceAdmission": {
+    "authorReview": "Independent QA authored all three original admitted synthetic expectation banks before qualification; root approved the original primary and exact separate pending/forged and duplicate controls. No license or data expansion.",
+    "bankStatus": "Not run (independent expected-only oracle input, never a reproduced actual result)",
+    "independentExpectedOnlyBanks": {
+      "packages/dom/tests/selection-duplicate-expectations-v1.json": {
+        "bytes": 2376,
+        "sha256": "f00cf79f27aa27918d9ff887b8d0a6da94a5d58d60a9faf3620ee361c38e7695"
+      },
+      "packages/dom/tests/selection-expectations-v1.json": {
+        "bytes": 42056,
+        "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+      },
+      "packages/dom/tests/selection-pending-expectations-v1.json": {
+        "bytes": 7297,
+        "sha256": "5d19d6373f1efdb7c5614409e505dd439005d16b37f4ebca8ec54660d1473865"
+      }
+    },
+    "originalBasis": {
+      "admittedHardDependencies": [
+        173,
+        175
+      ],
+      "revision": "d3617fd61d157afb40d0de4ef114c87bf3c2d18c",
+      "sourcePins": {
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "docs/architecture/document-engine.md": {
+          "bytes": 4386,
+          "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+        },
+        "packages/dom/src/mount.ts": {
+          "bytes": 17779,
+          "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+        },
+        "packages/dom/src/reconcile.ts": {
+          "bytes": 14283,
+          "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+        },
+        "packages/sdk/src/changes.ts": {
+          "bytes": 22039,
+          "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+        },
+        "packages/sdk/src/commands.ts": {
+          "bytes": 29319,
+          "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+        },
+        "packages/sdk/src/index.ts": {
+          "bytes": 3269,
+          "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+        },
+        "packages/sdk/src/selection.ts": {
+          "bytes": 21413,
+          "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+        },
+        "packages/sdk/src/session.ts": {
+          "bytes": 23103,
+          "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+        }
+      },
+      "tree": "2a7b82eaec6e7cb142efaf99a5d1e872742f6421"
+    },
+    "originalBasisNinePinsMatchAcceptedMeasuredBase": true,
+    "procedures": {
+      "packages/dom/tests/run-selection-browser.py": {
+        "bytes": 23005,
+        "sha256": "d099ff66a4397d09e4497861ff6df15c921411651ae9de59abbaa88997deaa46"
+      },
+      "packages/dom/tests/selection-fixture.ts": {
+        "bytes": 23035,
+        "sha256": "5a6c82e674885e81686e9b7ff741771ec38d1d999f048a355bcb9e183484a32c"
+      },
+      "packages/dom/tests/tsconfig.selection.json": {
+        "bytes": 322,
+        "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+      }
+    },
+    "purpose": "Original synthetic local finite deterministic plain Unicode rows, invented document/lineage/block identifiers and expected checked reader responses; no user data or external assets. Owner-approved exact scope, no registry/platform claim."
+  },
+  "status": "Pass only scoped original injected checked selection recording and actual current local browser targets; no real engine or installed package claim",
+  "ticket": "DOM-004",
+  "verification": {
+    "frozen": {
+      "exit": 0,
+      "ignoreScripts": true,
+      "locksAndManifestsUnchanged": true,
+      "offline": true,
+      "packages": 12
+    },
+    "initialStrictNarrowingFailure": {
+      "checkedFiles": 108,
+      "code": "TS2339",
+      "errors": 2,
+      "exit": 1
+    },
+    "lockAndManifestPins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      }
+    },
+    "logs": {
+      "archive": "verification-logs.json.gz",
+      "exactUtf8": 48,
+      "originalPins": 50,
+      "pathBearingOmissions": 2
+    },
+    "repository": {
+      "exit": 0
+    },
+    "rootBootstrap": {
+      "exit": 0,
+      "expectations": 125,
+      "failed": 0,
+      "passed": 17
+    },
+    "rootCheck": {
+      "exit": 0
+    },
+    "sdkCurrent": {
+      "exit": 0,
+      "expectations": 1175,
+      "failed": 0,
+      "passed": 143,
+      "strictSourceFiles": 102,
+      "strictTestFiles": 275
+    },
+    "strictKeyed": {
+      "checkedFiles": 107,
+      "exit": 0
+    },
+    "strictLegacy": {
+      "checkedFiles": 107,
+      "exit": 0
+    },
+    "strictSelection": {
+      "checkedFiles": 108,
+      "exit": 0
+    },
+    "strictUnimplementedRed": {
+      "checkedFiles": 107,
+      "code": "TS2307",
+      "exit": 1
+    },
+    "toolCache": "tool-and-cache-identity.json"
+  }
+}
