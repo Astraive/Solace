@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Popover as VendorPopover, PopoverTrigger as VendorTrigger, PopoverContent as VendorContent, PopoverTitle as VendorTitle, PopoverClose as VendorClose } from "@ui-sdk/react/popover";
-import { ThemeProvider } from "../../src/ThemeProvider.tsx";
-import { Popover } from "../../src/Popover.tsx";
+import { ThemeProvider } from "solace-ui/theme";
+import { Popover } from "solace-ui/popover";
 
 // Original synthetic browser fixture. Test-only controls model host changes
 // without dispatching an editor operation or exposing SDK controller authority.
