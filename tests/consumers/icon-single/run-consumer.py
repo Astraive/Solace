@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import tarfile
 import xml.etree.ElementTree as ET
-from audit_bundle import audit_bundle
+from audit_bundle import audit_bundle, verify_installed_archive
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -224,8 +224,10 @@ def main():
         run([str(bun), "install", "--frozen-lockfile", "--offline", "--ignore-scripts"], clean, env, logs, steps, "fresh-frozen-local-archive-install")
         require(bytes_at(clean/"bun.lock") == lock, "consumer-lock-drift")
         installed = clean/"node_modules/solace-icons"
-        require(installed.resolve().is_relative_to(clean/"node_modules") and artifact_files(installed) == a[1], "installed-archive-member-byte-mismatch")
-        receipt["install"] = {"lock": pin(lock), "frozenUnchanged": True, "installedFiles": {n: pin(v) for n,v in artifact_files(installed).items()}, "sourceFallback": False}
+        require(installed.resolve().is_relative_to(clean/"node_modules"), "installed-archive-path")
+        installed_files = artifact_files(installed)
+        tag = verify_installed_archive(a[1], bytes_at(a[3]), installed_files)
+        receipt["install"] = {"lock": pin(lock), "frozenUnchanged": True, "installedArchiveFiles": {n: pin(installed_files[n]) for n in a[1]}, "installerMetadata": {".bun-tag": pin(tag), "exactTarSha512SRI": tag.decode("ascii")}, "sourceFallback": False}
         run([str(bun), "check", "--no-script", "-p", "tsconfig.json"], clean, env, logs, steps, "typed-single-consumer")
         bad_out,bad_err = run([str(bun), "check", "--no-script", "-p", "tsconfig.negative.json"], clean, env, logs, steps, "typed-refusals", None)
         diagnostics = [int(x) for x in re.findall(rb"negative\.ts\((\d+),\d+\): error TS\d+:", bad_out+bad_err)]
@@ -256,7 +258,7 @@ def main():
             finally:
                 browser.close()
         after, after_sources = source_state(registry)
-        require(after == before and after_sources == originals and bytes_at(clean/"bun.lock") == lock and artifact_files(installed) == a[1], "source-or-artifact-changed")
+        require(after == before and after_sources == originals and bytes_at(clean/"bun.lock") == lock and artifact_files(installed) == installed_files, "source-or-artifact-changed")
         receipt.update(actualStatus="Pass", sourceAndInstalledArtifactUnchanged=True)
         status = 0
     except Exception as error:

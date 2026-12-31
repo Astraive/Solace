@@ -1,6 +1,8 @@
 """Pure procedure calibration, not actual compiler or browser evidence."""
 import unittest
-from audit_bundle import audit_bundle
+from audit_bundle import audit_bundle, verify_installed_archive
+import base64
+import hashlib
 
 RUNTIME = "node_modules/solace-icons/dist/internal/packed-glyph.js"
 UNDO = "node_modules/solace-icons/dist/glyphs/undo/default.js"
@@ -24,6 +26,16 @@ class GraphContract(unittest.TestCase):
         self.assertEqual(report["status"], "Fail")
         self.assertEqual(report["reason"], "extra-glyph-inputs")
         self.assertEqual(report["extraGlyphs"], ["redo"])
+
+    def test_only_exact_installer_tag_added_to_exact_archive(self):
+        archive = {"package.json": b"manifest", "dist/undo.js": b"original"}
+        tar = b"exact-test-tar-bytes"
+        tag = b"sha512-" + base64.b64encode(hashlib.sha512(tar).digest())
+        actual = {**archive, ".bun-tag": tag}
+        self.assertEqual(verify_installed_archive(archive, tar, actual), tag)
+        for changed in (archive, {**actual, ".bun-tag": b"wrong"}, {**actual, "unexpected.js": b"extra"}, {**actual, "dist/undo.js": b"different"}):
+            with self.assertRaisesRegex(ValueError, "installed-archive-member-byte-mismatch"):
+                verify_installed_archive(archive, tar, changed)
 
     def test_external_or_missing_contribution_is_not_accepted(self):
         for graph in (synthetic(["consumer.ts", RUNTIME, UNDO], external=True), synthetic(["consumer.ts", RUNTIME, UNDO], missing_output=UNDO), synthetic(["consumer.ts", RUNTIME, UNDO, "node_modules/react/index.js"])):

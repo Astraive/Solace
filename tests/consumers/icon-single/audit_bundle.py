@@ -1,4 +1,6 @@
 """Exact closed emitted-input graph check; no compiler or runtime simulation."""
+import base64
+import hashlib
 import re
 
 RUNTIME = "node_modules/solace-icons/dist/internal/packed-glyph.js"
@@ -57,3 +59,14 @@ def audit_bundle(meta, emitted_bytes, entry, fixture_inputs, selected, admitted)
         return {**report, "status": "Pass", "reason": None}
     except (KeyError, TypeError, ValueError):
         return fail("malformed-graph")
+
+
+def verify_installed_archive(archive_files, tar_bytes, actual):
+    # Bun 1.5 creates one exact regular installer-only .bun-tag SRI,
+    # not a packed member. No other unrecognized file or drift is admitted.
+    if ".bun-tag" in archive_files or not isinstance(tar_bytes, bytes) or not tar_bytes:
+        raise ValueError("installed-archive-member-byte-mismatch")
+    tag = b"sha512-" + base64.b64encode(hashlib.sha512(tar_bytes).digest())
+    if actual != {**archive_files, ".bun-tag": tag}:
+        raise ValueError("installed-archive-member-byte-mismatch")
+    return tag
