@@ -1,0 +1,71 @@
+{
+  "checkerSha256": "3f40ba4954d73e2cd5fcdcdfff4575f9476f1f940be417ed3aa069139b3b8dc5",
+  "edges": [
+    {
+      "kind": "production",
+      "optional": false,
+      "origin": "Cargo normal dependency solace-core; target=all",
+      "source": "crates/solace-codec",
+      "target": "crates/solace-core"
+    },
+    {
+      "kind": "production",
+      "optional": false,
+      "origin": "Cargo normal dependency solace-codec; target=all",
+      "source": "crates/solace-wasm",
+      "target": "crates/solace-codec"
+    },
+    {
+      "kind": "production",
+      "optional": false,
+      "origin": "Cargo normal dependency solace-core; target=all",
+      "source": "crates/solace-wasm",
+      "target": "crates/solace-core"
+    }
+  ],
+  "inventoryComplete": true,
+  "manifestSha256": {
+    "Cargo.lock": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "Cargo.toml": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "bun.lock": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+    "crates/solace-codec/Cargo.toml": "e81b735239aac3f9646d167dc410d0a118760c9528ba075d8cf4c55d61e91c0c",
+    "crates/solace-core/Cargo.toml": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29",
+    "crates/solace-wasm/Cargo.toml": "4a3a2508008582f0c05cb7cdaf2ed1169d7a2480724312c96bf4c4817d8fa025",
+    "package.json": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "packages/icons/package.json": "85a8136582d41f7d1da4921cb1c4683cdf096f094ee22ad6ea801b395086581d",
+    "packages/sdk/package.json": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+    "packages/test-kit/package.json": "b81a92fc9e8454544e7770e95bb83c2806e18d916b31cc770fa2043d45782812",
+    "packages/ui/package.json": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+  },
+  "mode": "actual declared manifest graph",
+  "plannedOmissions": [
+    "apps/desktop",
+    "apps/mobile",
+    "apps/playground",
+    "apps/web",
+    "crates/solace-native",
+    "crates/solace-server",
+    "crates/solace-storage",
+    "crates/solace-sync",
+    "packages/dom",
+    "packages/editor",
+    "packages/extensions",
+    "packages/mcp",
+    "packages/mobile",
+    "packages/react"
+  ],
+  "policySourceSha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8",
+  "presentMembers": [
+    "crates/solace-codec",
+    "crates/solace-core",
+    "crates/solace-wasm",
+    "packages/icons",
+    "packages/sdk",
+    "packages/test-kit",
+    "packages/ui"
+  ],
+  "scope": "Manifest-declared internal edges only; not source-import, artifact, runtime or support qualification.",
+  "status": "Pass",
+  "violations": []
+}

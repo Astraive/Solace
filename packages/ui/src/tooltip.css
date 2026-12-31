@@ -1,0 +1,46 @@
+/* Opt-in scoped tooltip presentation; no document or global element rules. */
+.solace-tooltip-owner { display: inline-block; vertical-align: middle; }
+.solace-tooltip-local-host { display: contents; }
+.solace-tooltip-trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--solace-border);
+  border-radius: 0.375rem;
+  background: var(--solace-surface);
+  color: var(--solace-text);
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.solace-tooltip-trigger:hover { background: var(--solace-hover); }
+.solace-tooltip-trigger:active { background: var(--solace-pressed); }
+.solace-tooltip-trigger:focus-visible { outline: 2px solid var(--solace-focus); outline-offset: 2px; }
+.solace-tooltip-content {
+  box-sizing: border-box;
+  margin: 0;
+  inline-size: max-content;
+  max-inline-size: min(18rem, calc(100dvw - 16px), var(--available-width, calc(100dvw - 16px)));
+  max-block-size: min(calc(100dvh - 16px), var(--available-height, calc(100dvh - 16px)));
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--solace-solid-text);
+  border-radius: 0.375rem;
+  background: var(--solace-solid-surface);
+  color: var(--solace-solid-text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .solace-tooltip-trigger, .solace-tooltip-content { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .solace-tooltip-trigger { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .solace-tooltip-trigger:focus-visible { outline-color: Highlight; }
+  .solace-tooltip-content { border-color: CanvasText; background: Canvas; color: CanvasText; }
+}

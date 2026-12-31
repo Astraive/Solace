@@ -76,6 +76,37 @@ def verify_manifest_transform(original, current):
         raise Refusal("workspace-manifest-drift") from error
 
 
+def verify_tooltip_manifest_extension(original,current):
+    """Exact already-admitted #229 manifest to current typed Tooltip extension."""
+    try:
+        value=json.loads(original)
+        require(isinstance(value,dict) and isinstance(value.get("scripts"),dict)
+                and value["scripts"].get("build")==BUILD_SCRIPT
+                and isinstance(value.get("exports"),dict)
+                and len(value["exports"])==15 and "./tooltip" not in value["exports"]
+                and "./tooltip.css" not in value["exports"] and manifest_bytes(value)==original,
+                "workspace-manifest-drift")
+        test=value["scripts"].get("test")
+        require(isinstance(test,str) and test.endswith("tests/toolbar-focus.test.tsx"),"workspace-manifest-drift")
+        value["exports"]["./tooltip"]="./src/Tooltip.tsx"
+        value["exports"]["./tooltip.css"]="./src/tooltip.css"
+        value["scripts"]["test"]+=" tests/tooltip.test.tsx"
+        require(manifest_bytes(value)==current,"workspace-manifest-drift")
+    except (ValueError,TypeError) as error:
+        raise Refusal("workspace-manifest-drift") from error
+
+def verify_tooltip_config_extension(original,current,names):
+    try:
+        value=json.loads(original)
+        require(isinstance(value,dict) and isinstance(value.get("include"),list)
+                and all(name not in value["include"] for name in names)
+                and manifest_bytes(value)==original,"workspace-config-drift")
+        value["include"]+=list(names)
+        require(manifest_bytes(value)==current,"workspace-config-drift")
+    except (ValueError,TypeError) as error:
+        raise Refusal("workspace-config-drift") from error
+
+
 def require_ignored_dist(owner):
     root = ordinary_directory(owner)
     def git(*args):

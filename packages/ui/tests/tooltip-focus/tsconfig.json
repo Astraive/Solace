@@ -1,0 +1,5 @@
+{
+  "extends":"../../tsconfig.web-test.json",
+  "compilerOptions":{"types":["bun"],"allowImportingTsExtensions":true},
+  "include":["../../src/Tooltip.tsx","../tooltip.test.tsx","./fixture.tsx"]
+}

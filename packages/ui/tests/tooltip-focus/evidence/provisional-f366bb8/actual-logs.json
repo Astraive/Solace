@@ -1,0 +1,108 @@
+{
+  "browser-f366bb8-driver.log": {
+    "exactUtf8": "Pass actual-source-only-tooltip\n",
+    "original": {
+      "bytes": 32,
+      "sha256": "05cbc4afa4a8acdc7442b5b7e15f12da00e3e55e5e1e846b90d1f82bfabd4c4f"
+    }
+  },
+  "browser-f366bb8.exit": {
+    "exactUtf8": "0\n",
+    "original": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "build.stderr": {
+    "exactUtf8": "",
+    "original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "build.stdout": {
+    "exactUtf8": "Bundled 175 modules in 52ms\n\n  fixture.js  0.99 MB  (entry point)\n\n",
+    "original": {
+      "bytes": 67,
+      "sha256": "65a7261cdc97fad578d31c4874e87be7ad7fba2332b26986f5202518dc66e42c"
+    }
+  },
+  "bun-version.stderr": {
+    "exactUtf8": "",
+    "original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "bun-version.stdout": {
+    "exactUtf8": "1.5.0+9749a871a\n",
+    "original": {
+      "bytes": 16,
+      "sha256": "a95f5ea95378df76979a233905caeb524aad902f67bf6dbe504d31ef7b6cdb29"
+    }
+  },
+  "frozen.log": {
+    "exactUtf8": "bun install v1.5.0 (9749a871a)\n\n+ @types/bun@1.5.0\n\n16 packages installed [31.00ms]\n",
+    "original": {
+      "bytes": 84,
+      "sha256": "430619f0d4187a6bbe563fdd7c95caea132f05486503fa70aace660e1a65a23a"
+    }
+  },
+  "strict.stderr": {
+    "exactUtf8": "\u2713 No type errors in 492 files [1009.54ms]\n",
+    "original": {
+      "bytes": 44,
+      "sha256": "f44fe3d816c8d461f615c8baf7e19b7fe4e2b100473e5926e11a8e47ac00c7b5"
+    }
+  },
+  "strict.stdout": {
+    "exactUtf8": "",
+    "original": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tooltip-green.log": {
+    "exactUtf8": "bun test v1.5.0 (9749a871a)\n\npackages/ui/tests/tooltip.test.tsx:\n(pass) a native button has its own meaningful text, never a tooltip name override [19.88ms]\n(pass) blank names, nonsupplemental or excessive hints and an invalid side are refused [0.64ms]\n(pass) the scoped source has no raw SDK controller or interactive content authority [0.08ms]\n\n 3 pass\n 0 fail\n 12 expect() calls\nRan 3 tests across 1 file. [183.00ms]\n",
+    "original": {
+      "bytes": 420,
+      "sha256": "1727cb87d3057f8b9cd030e506d36025f106236c7ac4a035b474255edaa73e5d"
+    }
+  },
+  "tooltip-red.exit": {
+    "exactUtf8": "1\n",
+    "original": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  },
+  "tooltip-red.log": {
+    "observed": "Actual test-first missing module ../src/Tooltip, 0 pass, 1 fail, 1 error; raw contains local absolute pathname.",
+    "original": {
+      "bytes": 364,
+      "sha256": "dabda5af0ed17548b32aab06a39a476be99625a6c4cc88d859a483f309be459e"
+    },
+    "retention": "digest-only"
+  },
+  "tooltip-strict.log": {
+    "exactUtf8": "\u2713 No type errors in 487 files [495.13ms]\n",
+    "original": {
+      "bytes": 43,
+      "sha256": "78c9f16ecbd005bb65731f795afb1aa55b6727cfe9d2e8aaa670556e77cb6099"
+    }
+  },
+  "unit.stderr": {
+    "exactUtf8": "\npackages/ui/tests/tooltip.test.tsx:\n(pass) a native button has its own meaningful text, never a tooltip name override [22.40ms]\n(pass) blank names, nonsupplemental or excessive hints and an invalid side are refused [1.24ms]\n(pass) the scoped source has no raw SDK controller or interactive content authority [0.07ms]\n\n 3 pass\n 0 fail\n 12 expect() calls\nRan 3 tests across 1 file. [144.00ms]\n",
+    "original": {
+      "bytes": 392,
+      "sha256": "de4a31ac409aa6ced3229b558caed1ab49b5ca98784294650b9343ba666d08a2"
+    }
+  },
+  "unit.stdout": {
+    "exactUtf8": "bun test v1.5.0 (9749a871a)\n",
+    "original": {
+      "bytes": 28,
+      "sha256": "cc348f5fff553d66d4ceafe2d972f58cce24f4897fae237a0dfa53e63400824a"
+    }
+  }
+}

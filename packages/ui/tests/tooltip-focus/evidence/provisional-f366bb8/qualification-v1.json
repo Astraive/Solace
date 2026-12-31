@@ -1,0 +1,441 @@
+{
+  "actualExit": 0,
+  "actualStatus": "Pass source-only provisional",
+  "artifact": {
+    "graph": {
+      "inputCount": 86,
+      "inputs": [
+        "node_modules/@ui-sdk/core/dist/components/tooltip/tooltip.js",
+        "node_modules/@ui-sdk/core/dist/foundation/focus/keep-focus.js",
+        "node_modules/@ui-sdk/core/dist/foundation/focus/tabbable.js",
+        "node_modules/@ui-sdk/core/dist/foundation/forms/field-root.js",
+        "node_modules/@ui-sdk/core/dist/foundation/forms/form.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/action.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/after-bind.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/attrs.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/bound-keys.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/button-keys.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/button-type.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/change.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/controller.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/derive.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/details.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/dev-stub.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/elements.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/events.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/input-source.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/item-key.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/keep.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/modality.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/option-names.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/order.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/part.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/primitive.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/store.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/trusted.js",
+        "node_modules/@ui-sdk/core/dist/foundation/kernel/watchers.js",
+        "node_modules/@ui-sdk/core/dist/foundation/motion/presence.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/anchoring.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/announce.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/button.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/env.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/layers.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/moves.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/platform.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/position.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/scrollbar.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/sides.js",
+        "node_modules/@ui-sdk/core/dist/foundation/platform/style.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/bridge.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/create-popup.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/frame-guards.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/hover.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/modal.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-behavior.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-elements.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-features.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-hover-presets.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-payload.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-slots.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup-steps.js",
+        "node_modules/@ui-sdk/core/dist/foundation/popups/popup.js",
+        "node_modules/@ui-sdk/core/dist/foundation/shortcuts/shortcut-slot.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/accessible-name.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/apart.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/labels.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/locale.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/match.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/name-check-stub.js",
+        "node_modules/@ui-sdk/core/dist/foundation/text/typeahead.js",
+        "node_modules/@ui-sdk/core/dist/page/agent/agent.js",
+        "node_modules/@ui-sdk/core/dist/page/agent/guard.js",
+        "node_modules/@ui-sdk/core/dist/page/observe/marks.js",
+        "node_modules/@ui-sdk/core/dist/page/observe/registry.js",
+        "node_modules/@ui-sdk/core/dist/renderer.js",
+        "node_modules/@ui-sdk/react/dist/agent.js",
+        "node_modules/@ui-sdk/react/dist/controller-target.js",
+        "node_modules/@ui-sdk/react/dist/popup.js",
+        "node_modules/@ui-sdk/react/dist/render-element.js",
+        "node_modules/@ui-sdk/react/dist/tooltip.js",
+        "node_modules/@ui-sdk/react/dist/use-primitive.js",
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react-dom/client.js",
+        "node_modules/react-dom/index.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/react/index.js",
+        "node_modules/react/jsx-runtime.js",
+        "node_modules/scheduler/cjs/scheduler.production.js",
+        "node_modules/scheduler/index.js",
+        "packages/ui/src/ThemeProvider.tsx",
+        "packages/ui/src/Tooltip.tsx",
+        "packages/ui/tests/tooltip-focus/fixture.tsx"
+      ],
+      "outputImports": 0
+    },
+    "js": {
+      "bytes": 986964,
+      "sha256": "a1c27f7414bc80c1ca98825624a8cfe44dd34ea73f79173c9021c4d0983f0dfe"
+    },
+    "metafile": {
+      "bytes": 65876,
+      "sha256": "63293bd5c3b00a0919cb7cbd00c7f0dbca11a4f44df2e4ba691159bd1298737d"
+    }
+  },
+  "bank": {
+    "bytes": 16025,
+    "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+  },
+  "bounds": [
+    {
+      "actualGapCssPx": 7.609375,
+      "actualMinimumViewportPaddingCssPx": 68,
+      "actualSide": "top",
+      "id": "review-draft",
+      "stage": "pointer-review-reveal"
+    },
+    {
+      "actualGapCssPx": 7.609375,
+      "actualMinimumViewportPaddingCssPx": 68,
+      "actualSide": "top",
+      "id": "review-draft",
+      "stage": "pointer-into-tooltip"
+    },
+    {
+      "actualGapCssPx": 7.609375,
+      "actualMinimumViewportPaddingCssPx": 68,
+      "actualSide": "top",
+      "id": "review-draft",
+      "stage": "tab-review-open"
+    },
+    {
+      "actualGapCssPx": 7.609375,
+      "actualMinimumViewportPaddingCssPx": 97.8125,
+      "actualSide": "top",
+      "id": "save-note",
+      "stage": "tab-save-open"
+    },
+    {
+      "actualGapCssPx": 8.25,
+      "actualMinimumViewportPaddingCssPx": 41.53125,
+      "actualSide": "bottom",
+      "id": "top-hint",
+      "stage": "edge-top"
+    },
+    {
+      "actualGapCssPx": 8.0,
+      "actualMinimumViewportPaddingCssPx": 8,
+      "actualSide": "left",
+      "id": "right-hint",
+      "stage": "edge-right"
+    },
+    {
+      "actualGapCssPx": 8.25,
+      "actualMinimumViewportPaddingCssPx": 41.53125,
+      "actualSide": "top",
+      "id": "bottom-hint",
+      "stage": "edge-bottom"
+    },
+    {
+      "actualGapCssPx": 8.375,
+      "actualMinimumViewportPaddingCssPx": 7.625,
+      "actualSide": "right",
+      "id": "left-hint",
+      "stage": "edge-left"
+    },
+    {
+      "actualGapCssPx": 7.609375,
+      "actualMinimumViewportPaddingCssPx": 68,
+      "actualSide": "top",
+      "id": "review-draft",
+      "stage": "forced-reduced"
+    }
+  ],
+  "bundleRetention": "Actual emitted JS identity only; no third-party generated bundle copied.",
+  "dependencies": {
+    "@ui-sdk/core": {
+      "identity": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "@ui-sdk/react": {
+      "identity": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "version": "0.1.0-beta.26"
+    },
+    "core/dist/components/tooltip/tooltip.d.ts": {
+      "bytes": 30828,
+      "sha256": "876159b3d8e0628c0bc474c99d7951fb9725317359008b08861be306284e600d"
+    },
+    "core/dist/components/tooltip/tooltip.js": {
+      "bytes": 10216,
+      "sha256": "92e343c5dfb1fc7b5c74263ad97b52dad68af5557dfd264b0186903c706ae2e7"
+    },
+    "core/package.json": {
+      "bytes": 11641,
+      "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+    },
+    "react": {
+      "identity": {
+        "bytes": 1242,
+        "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+      },
+      "version": "19.3.1"
+    },
+    "react-dom": {
+      "identity": {
+        "bytes": 3054,
+        "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+      },
+      "version": "19.3.1"
+    },
+    "react/dist/tooltip.d.ts": {
+      "bytes": 2189,
+      "sha256": "25cd4e84aed0b1fb44b96935f0cb6d27837181f30e9de78e108e1adb0fbcb486"
+    },
+    "react/dist/tooltip.js": {
+      "bytes": 2846,
+      "sha256": "7e6003699d5d4ad31a40b9177456a6d9f30fd7c6eddd8f8fbc2c3b465b880007"
+    },
+    "react/docs/components/tooltip.md": {
+      "bytes": 37971,
+      "sha256": "0bfb4efeca1fb48f87963531f9c2a101bbdd5926eb0abde483515c0055d47123"
+    },
+    "react/package.json": {
+      "bytes": 8701,
+      "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+    }
+  },
+  "forcedScope": "Actual forced Canvas/CanvasText compared with system probe, actual visible solid 2px outline computed rgba(5, 0, 73, 0.8); CSS explicitly specifies Highlight but this provisional run has no independent Highlight reference probe. Actual reduce animation/transition zero.",
+  "issue": 226,
+  "measuredSource": {
+    "acceptedRevision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "acceptedTree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1590,
+        "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/Tooltip.tsx": {
+        "bytes": 2635,
+        "sha256": "84a5b764317693334989748c14c5f0216bb2f81852ce00ee8abcb07a80b5f721"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tooltip.css": {
+        "bytes": 1817,
+        "sha256": "1e9a82326147e9061bdda43b90c87cb617a0506ed598a4819ecb28c05e6ca25c"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.html": {
+        "bytes": 1359,
+        "sha256": "7698c4cc5ce6c66ed1c3d9d4847d2b7a626b0a919104d206b13a8ebb075311a5"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.tsx": {
+        "bytes": 3936,
+        "sha256": "fa6e9883350a199aaf6ccd4d58affd5f395e25411295598c4e87f17ffa5d9a71"
+      },
+      "packages/ui/tests/tooltip-focus/independent-expectation-v1.json": {
+        "bytes": 16025,
+        "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+      },
+      "packages/ui/tests/tooltip-focus/run-tooltip-browser.py": {
+        "bytes": 21086,
+        "sha256": "5322429e4d96b65515d55395bd47480dca67e4711e6c09edeb2af2e79090dd6d"
+      },
+      "packages/ui/tests/tooltip-focus/tsconfig.json": {
+        "bytes": 197,
+        "sha256": "ef65803565378c14ba908f2c144a42c229f71d1a2b88b87b9ab8231f68902f29"
+      },
+      "packages/ui/tests/tooltip.test.tsx": {
+        "bytes": 1894,
+        "sha256": "700093a21bd1bffa0aa2bf85f6ae3da5096794372d12701cce253d262ea6aadc"
+      }
+    },
+    "revision": "f366bb8f71e9dcb1a1885d07e293dd6565ab5d61",
+    "tree": "90ee7a129c90dbaa661cb9d31dc40becce7db8fc"
+  },
+  "observedNativeActions": [
+    "review-draft",
+    "save-note",
+    "review-draft"
+  ],
+  "occlusionScope": "Actual own anchor center not covered, actual tip fully within viewport and text unclipped. Some extreme-edge fixture tooltips visually overlay unrelated controls, not a generalized assertion of no overlay.",
+  "retained": [
+    {
+      "file": "receipt.json.gz",
+      "original": {
+        "bytes": 334583,
+        "sha256": "b15b5009f95909f60c003a20358da4284a193d7a15d1fc47c0b46b44bc086b39"
+      },
+      "retained": {
+        "bytes": 11293,
+        "sha256": "87457c0ba7f747f8f38f798a98428ed8117510047514967021771b08e00a805c"
+      }
+    },
+    {
+      "file": "metafile.json.gz",
+      "original": {
+        "bytes": 65876,
+        "sha256": "63293bd5c3b00a0919cb7cbd00c7f0dbca11a4f44df2e4ba691159bd1298737d"
+      },
+      "retained": {
+        "bytes": 4023,
+        "sha256": "1e80846171fb505c00383d81cceec360d307785ab17622c576f411b25f22bade"
+      }
+    },
+    {
+      "file": "edge-bottom.png",
+      "original": {
+        "bytes": 13385,
+        "sha256": "e2cfd90c44095f7853916939970e716aef5535d226ffbc3741f86751cc391552"
+      },
+      "retained": {
+        "bytes": 13385,
+        "sha256": "e2cfd90c44095f7853916939970e716aef5535d226ffbc3741f86751cc391552"
+      }
+    },
+    {
+      "file": "edge-left.png",
+      "original": {
+        "bytes": 10486,
+        "sha256": "bff80b5480a5a369b02034fe8c1924de46ec7fb06a1447bd927273deb272f896"
+      },
+      "retained": {
+        "bytes": 10486,
+        "sha256": "bff80b5480a5a369b02034fe8c1924de46ec7fb06a1447bd927273deb272f896"
+      }
+    },
+    {
+      "file": "edge-right.png",
+      "original": {
+        "bytes": 10774,
+        "sha256": "1db975e5fa4750e47043937d2bba6d87a277d6fa5dc53a82a9063fe0d3595ca0"
+      },
+      "retained": {
+        "bytes": 10774,
+        "sha256": "1db975e5fa4750e47043937d2bba6d87a277d6fa5dc53a82a9063fe0d3595ca0"
+      }
+    },
+    {
+      "file": "edge-top.png",
+      "original": {
+        "bytes": 11577,
+        "sha256": "5f1c0a6813abb8f6d8c6f21eec047680ad2dd4535030746b1f330dc70c359c80"
+      },
+      "retained": {
+        "bytes": 11577,
+        "sha256": "5f1c0a6813abb8f6d8c6f21eec047680ad2dd4535030746b1f330dc70c359c80"
+      }
+    },
+    {
+      "file": "forced-reduced.png",
+      "original": {
+        "bytes": 14822,
+        "sha256": "29a571cc1d79cddb7af6bdb89626998d232a14ec62e40edd08322e96d498b39f"
+      },
+      "retained": {
+        "bytes": 14822,
+        "sha256": "29a571cc1d79cddb7af6bdb89626998d232a14ec62e40edd08322e96d498b39f"
+      }
+    },
+    {
+      "file": "pointer-review-reveal.png",
+      "original": {
+        "bytes": 15549,
+        "sha256": "70f0f705029a159337f3b94ce92ebdae8cb1f787cded8057cd1274999a6f5844"
+      },
+      "retained": {
+        "bytes": 15549,
+        "sha256": "70f0f705029a159337f3b94ce92ebdae8cb1f787cded8057cd1274999a6f5844"
+      }
+    },
+    {
+      "file": "tab-save-open.png",
+      "original": {
+        "bytes": 15292,
+        "sha256": "f47a7b527837d2b7de47a78b6f212528048609609da8ec00b268760020a94dda"
+      },
+      "retained": {
+        "bytes": 15292,
+        "sha256": "f47a7b527837d2b7de47a78b6f212528048609609da8ec00b268760020a94dda"
+      }
+    },
+    {
+      "file": "actual-logs.json",
+      "retained": {
+        "bytes": 3946,
+        "sha256": "b4310fa51f3250b44c86e709e8cdc54c909211697926ed71846879856107ca2c"
+      }
+    }
+  ],
+  "schema": "solace.ui013-private-provisional.v1",
+  "scope": "Original local actual sandboxed Chromium native tooltip fixture. Private source-only; public named UI registration and final joined proof still required. No product, native desktop, touch, physical speech or agent permission beyond the local exact synthetic refusal.",
+  "stages": 19
+}

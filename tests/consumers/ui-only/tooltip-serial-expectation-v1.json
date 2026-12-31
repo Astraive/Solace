@@ -1,0 +1,433 @@
+{
+  "schema": "solace.ui013-independent-serial-package-expectation.v1",
+  "issue": 226,
+  "ticket": "UI-013",
+  "status": "Not run",
+  "scope": "Prospective exact finite private UI package extension only after #229 actual normal closure and root serial grant. Independent expected-only desk bank; no package, source, lock, runtime, or publication work by QA. Existing provisional #226 actual proof remains historical and is not reattributed.",
+  "prospectiveOwner": {
+    "revision": "8cb162e98aaf36260689be76707f262d22a542b8",
+    "tree": "e4045997c1cad16dc96442601e051474e1e84854",
+    "pins": {
+      "packages/ui/package.json": {
+        "bytes": 1644,
+        "sha256": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 399,
+        "sha256": "1923fdcc93b6f3306a3e8ec4f4afc22bce5f15bc9bd8f7f079aad7d6a31d3fc7"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 913,
+        "sha256": "dc18dbb2f6244a6e66012ca3b474100edb9e8e896f8e57e09ab0dd2125d14e0d"
+      },
+      "packages/ui/scripts/package_stage.py": {
+        "bytes": 15041,
+        "sha256": "9c2abf56b88e07d73efec44d981ba1843c012d2dbf0b1103a284eed124e3a56a"
+      },
+      "packages/ui/scripts/pack_roles.py": {
+        "bytes": 2877,
+        "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+      },
+      "packages/ui/scripts/workspace_guard.py": {
+        "bytes": 6115,
+        "sha256": "bacd16f387709baa69fbf982381939e343e077f68dec64bdcf0148dd62a1d9e1"
+      },
+      "packages/ui/scripts/package_build.py": {
+        "bytes": 15952,
+        "sha256": "473df0b1edd070f897c3722d58da86e54967d566153a9a3838cba64f0e951db9"
+      },
+      "packages/ui/scripts/build-workspace.py": {
+        "bytes": 3396,
+        "sha256": "ad8d8110ff36b384f9683bb625adb1f8079d901b1d4491bf12c03bc220e1903f"
+      },
+      "packages/ui/scripts/package-admission.json": {
+        "bytes": 10210,
+        "sha256": "e0425248a7f47dc6aae63e8e1e07d562f9311a0dc901e2e039e28d8904bc7231"
+      },
+      "tests/consumers/ui-only/README.md": {
+        "bytes": 14469,
+        "sha256": "b555a98d34d94864e3d075b3218f738d0f1841c38574f6aa0dc590a22c9b6db4"
+      },
+      "tests/consumers/ui-only/run_consumer.py": {
+        "bytes": 16377,
+        "sha256": "2293f3a71f27c4c1e9ef3dcef079f7cd57be4c2ee72c9c7ca77ca67bdbfba82e"
+      },
+      "tests/consumers/ui-only/evidence/current/artifact-manifest.json": {
+        "bytes": 4194,
+        "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      }
+    }
+  },
+  "provisionalTooltip": {
+    "revision": "c307e52f9002d4e5fbd3d6a072d54e120a45e4c0",
+    "tree": "75624d8ee5656f877e0de5a239fcff64be2ed14d",
+    "pins": {
+      "packages/ui/src/Tooltip.tsx": {
+        "bytes": 2635,
+        "sha256": "84a5b764317693334989748c14c5f0216bb2f81852ce00ee8abcb07a80b5f721"
+      },
+      "packages/ui/src/tooltip.css": {
+        "bytes": 1817,
+        "sha256": "1e9a82326147e9061bdda43b90c87cb617a0506ed598a4819ecb28c05e6ca25c"
+      },
+      "packages/ui/tests/tooltip.test.tsx": {
+        "bytes": 1894,
+        "sha256": "700093a21bd1bffa0aa2bf85f6ae3da5096794372d12701cce253d262ea6aadc"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.tsx": {
+        "bytes": 3936,
+        "sha256": "fa6e9883350a199aaf6ccd4d58affd5f395e25411295598c4e87f17ffa5d9a71"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.html": {
+        "bytes": 1359,
+        "sha256": "7698c4cc5ce6c66ed1c3d9d4847d2b7a626b0a919104d206b13a8ebb075311a5"
+      },
+      "packages/ui/tests/tooltip-focus/tsconfig.json": {
+        "bytes": 197,
+        "sha256": "ef65803565378c14ba908f2c144a42c229f71d1a2b88b87b9ab8231f68902f29"
+      },
+      "packages/ui/tests/tooltip-focus/run-tooltip-browser.py": {
+        "bytes": 21086,
+        "sha256": "5322429e4d96b65515d55395bd47480dca67e4711e6c09edeb2af2e79090dd6d"
+      },
+      "packages/ui/tests/tooltip-focus/independent-expectation-v1.json": {
+        "bytes": 16025,
+        "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+      }
+    }
+  },
+  "oldSourceManifest": {
+    "bytes": 1644,
+    "sha256": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64"
+  },
+  "oldGeneratedArtifactManifest": {
+    "bytes": 4194,
+    "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+  },
+  "registrationForecast": {
+    "exactExistingSourceManifestIfAcceptedUnchanged": {
+      "bytes": 1644,
+      "sha256": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64"
+    },
+    "expectedSourceManifest": {
+      "name": "solace-ui",
+      "version": "0.0.0",
+      "private": true,
+      "type": "module",
+      "exports": {
+        "./tokens": "./src/tokens.ts",
+        "./theme.css": "./src/theme.css",
+        "./theme": "./src/ThemeProvider.tsx",
+        "./buttons": "./src/buttons.tsx",
+        "./buttons.css": "./src/buttons.css",
+        "./selection-controls": "./src/selection-controls.tsx",
+        "./selection-controls.css": "./src/selection-controls.css",
+        "./status": "./src/status.tsx",
+        "./status.css": "./src/status.css",
+        "./dialog": "./src/Dialog.tsx",
+        "./dialog.css": "./src/dialog.css",
+        "./popover": "./src/Popover.tsx",
+        "./popover.css": "./src/popover.css",
+        "./toolbar": "./src/Toolbar.tsx",
+        "./toolbar.css": "./src/toolbar.css",
+        "./tooltip": "./src/Tooltip.tsx",
+        "./tooltip.css": "./src/tooltip.css"
+      },
+      "scripts": {
+        "check": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json",
+        "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx tests/dialog-focus.test.tsx tests/popover-focus.test.tsx tests/toolbar-focus.test.tsx tests/tooltip.test.tsx",
+        "build": "python3 -B scripts/build-workspace.py"
+      },
+      "peerDependencies": {
+        "react": "19.3.1"
+      },
+      "devDependencies": {
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    "sourceManifestForecast": {
+      "bytes": 1747,
+      "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+    },
+    "sourceTransform": "Only append ./tooltip -> ./src/Tooltip.tsx and ./tooltip.css -> ./src/tooltip.css to exact existing exports and append literal ` tests/tooltip.test.tsx` to current test command. Existing scripts/build, peer/development/runtime dependency records and root lock exactly unchanged. Add exact Tooltip.tsx to web config and Tooltip.tsx, tooltip.test.tsx, tooltip-focus/fixture.tsx to web-test config in reviewed finite order. No root barrel, wildcard, manifest or user agent dependency expansion. Forecast assumes exact canonical JSON indentation and preserved insertion order; owner separately re-admits actual accepted #229 and current source if base moves.",
+    "newNamedEntries": [
+      "./tooltip",
+      "./tooltip.css"
+    ],
+    "newModule": {
+      "source": "packages/ui/src/Tooltip.tsx",
+      "sourceClosure": [
+        "packages/ui/src/Tooltip.tsx"
+      ],
+      "runtimeExports": [
+        "Tooltip"
+      ],
+      "declarationExports": [
+        "TooltipSide",
+        "TooltipProps",
+        "Tooltip"
+      ],
+      "expectedExternalImports": [
+        "@ui-sdk/react/tooltip",
+        "react",
+        "react/jsx-runtime"
+      ],
+      "expectedArtifactFiles": [
+        "dist/tooltip/Tooltip.js",
+        "dist/tooltip/Tooltip.d.ts"
+      ],
+      "noPrivateDeclarationOrRuntimeLeak": true
+    },
+    "newStyle": {
+      "source": "packages/ui/src/tooltip.css",
+      "runtimeFile": "dist/css/tooltip.css",
+      "typesFile": "dist/css/tooltip.css.d.ts",
+      "typesBytes": "export {};\n",
+      "cssByteIdentityRequired": true,
+      "explicitOptInOnly": true
+    },
+    "expectedManifest": {
+      "name": "solace-ui",
+      "version": "0.0.0",
+      "private": true,
+      "type": "module",
+      "exports": {
+        "./tokens": {
+          "types": "./dist/tokens/tokens.d.ts",
+          "import": "./dist/tokens/tokens.js",
+          "default": "./dist/tokens/tokens.js"
+        },
+        "./theme": {
+          "types": "./dist/theme/ThemeProvider.d.ts",
+          "import": "./dist/theme/ThemeProvider.js",
+          "default": "./dist/theme/ThemeProvider.js"
+        },
+        "./buttons": {
+          "types": "./dist/buttons/buttons.d.ts",
+          "import": "./dist/buttons/buttons.js",
+          "default": "./dist/buttons/buttons.js"
+        },
+        "./selection-controls": {
+          "types": "./dist/selection-controls/selection-controls.d.ts",
+          "import": "./dist/selection-controls/selection-controls.js",
+          "default": "./dist/selection-controls/selection-controls.js"
+        },
+        "./status": {
+          "types": "./dist/status/status.d.ts",
+          "import": "./dist/status/status.js",
+          "default": "./dist/status/status.js"
+        },
+        "./dialog": {
+          "types": "./dist/dialog/Dialog.d.ts",
+          "import": "./dist/dialog/Dialog.js",
+          "default": "./dist/dialog/Dialog.js"
+        },
+        "./popover": {
+          "types": "./dist/popover/Popover.d.ts",
+          "import": "./dist/popover/Popover.js",
+          "default": "./dist/popover/Popover.js"
+        },
+        "./toolbar": {
+          "types": "./dist/toolbar/Toolbar.d.ts",
+          "import": "./dist/toolbar/Toolbar.js",
+          "default": "./dist/toolbar/Toolbar.js"
+        },
+        "./tooltip": {
+          "types": "./dist/tooltip/Tooltip.d.ts",
+          "import": "./dist/tooltip/Tooltip.js",
+          "default": "./dist/tooltip/Tooltip.js"
+        },
+        "./theme.css": {
+          "types": "./dist/css/theme.css.d.ts",
+          "import": "./dist/css/theme.css",
+          "default": "./dist/css/theme.css"
+        },
+        "./buttons.css": {
+          "types": "./dist/css/buttons.css.d.ts",
+          "import": "./dist/css/buttons.css",
+          "default": "./dist/css/buttons.css"
+        },
+        "./selection-controls.css": {
+          "types": "./dist/css/selection-controls.css.d.ts",
+          "import": "./dist/css/selection-controls.css",
+          "default": "./dist/css/selection-controls.css"
+        },
+        "./status.css": {
+          "types": "./dist/css/status.css.d.ts",
+          "import": "./dist/css/status.css",
+          "default": "./dist/css/status.css"
+        },
+        "./dialog.css": {
+          "types": "./dist/css/dialog.css.d.ts",
+          "import": "./dist/css/dialog.css",
+          "default": "./dist/css/dialog.css"
+        },
+        "./popover.css": {
+          "types": "./dist/css/popover.css.d.ts",
+          "import": "./dist/css/popover.css",
+          "default": "./dist/css/popover.css"
+        },
+        "./toolbar.css": {
+          "types": "./dist/css/toolbar.css.d.ts",
+          "import": "./dist/css/toolbar.css",
+          "default": "./dist/css/toolbar.css"
+        },
+        "./tooltip.css": {
+          "types": "./dist/css/tooltip.css.d.ts",
+          "import": "./dist/css/tooltip.css",
+          "default": "./dist/css/tooltip.css"
+        }
+      },
+      "files": [
+        "dist/buttons/Button.d.ts",
+        "dist/buttons/IconButton.d.ts",
+        "dist/buttons/buttons.d.ts",
+        "dist/buttons/buttons.js",
+        "dist/css/buttons.css",
+        "dist/css/buttons.css.d.ts",
+        "dist/css/dialog.css",
+        "dist/css/dialog.css.d.ts",
+        "dist/css/popover.css",
+        "dist/css/popover.css.d.ts",
+        "dist/css/selection-controls.css",
+        "dist/css/selection-controls.css.d.ts",
+        "dist/css/status.css",
+        "dist/css/status.css.d.ts",
+        "dist/css/theme.css",
+        "dist/css/theme.css.d.ts",
+        "dist/css/toolbar.css",
+        "dist/css/toolbar.css.d.ts",
+        "dist/css/tooltip.css",
+        "dist/css/tooltip.css.d.ts",
+        "dist/dialog/Dialog.d.ts",
+        "dist/dialog/Dialog.js",
+        "dist/popover/Popover.d.ts",
+        "dist/popover/Popover.js",
+        "dist/selection-controls/Checkbox.d.ts",
+        "dist/selection-controls/ToggleButton.d.ts",
+        "dist/selection-controls/selection-control.d.ts",
+        "dist/selection-controls/selection-controls.d.ts",
+        "dist/selection-controls/selection-controls.js",
+        "dist/status/NotificationRegion.d.ts",
+        "dist/status/StatusMessage.d.ts",
+        "dist/status/notification-state.d.ts",
+        "dist/status/status.d.ts",
+        "dist/status/status.js",
+        "dist/theme/ThemeProvider.d.ts",
+        "dist/theme/ThemeProvider.js",
+        "dist/tokens/token-data.d.ts",
+        "dist/tokens/tokens.d.ts",
+        "dist/tokens/tokens.js",
+        "dist/toolbar/Toolbar.d.ts",
+        "dist/toolbar/Toolbar.js",
+        "dist/toolbar/selection-control.d.ts",
+        "dist/tooltip/Tooltip.d.ts",
+        "dist/tooltip/Tooltip.js"
+      ],
+      "peerDependencies": {
+        "react": "19.3.1"
+      },
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    "artifactManifestForecast": {
+      "bytes": 4641,
+      "sha256": "2d52338b7621b72db87a4646219ebe61d0591bd1ee60e7d1a93469778e4e6a47"
+    },
+    "expectedArchiveRegularRoles": 45,
+    "expectedInstalledRegularRoles": 46,
+    "expectedDistRoles": 44,
+    "oldArchiveRegularRoles": 41,
+    "oldDistRoles": 40,
+    "oldExportCount": 15,
+    "newExportCount": 17,
+    "existingGeneratedMappingsAndRolesPreserved": true
+  },
+  "ownerAdmissionRules": {
+    "status": "Forecast only. Existing UI015 owner build intentionally pins exact current #229 BASE/TREE, transform and source policy; new entry must be separately reviewed, never disable those checks. Root-controlled sole serial registration needed.",
+    "preserveExistingAdmission": "Retain prior measured #229 manifest/receipt and old original admission. Bind actual accepted #229 normal main+tree separately; exact before/after package manifest and all prior accepted source/procedure/cache pins; plus exact new Tooltip source, CSS, fixture, docs, tests and any current procedure only as explicitly listed. If #229 actual normal source differs, stop/red-admit.",
+    "finiteSourceGuard": "Supersede old source-state base/allowlist and exact manifest transform only with explicitly reviewed current exact branch, changed paths, old immutable pins and new exact pins. New source test/fixture/Python procedure pins distinct, no glob widening, self-pin bypass or accepting arbitrary additions. Preserve clean Git, exact regular-file/link/path/extent, source+cache postflight. Existing build script remains exact. If needed separate old owner admission historical proof and new frozen owner admission; no historical receipt rewrite.",
+    "artifactGuard": "Concrete finite ENTRIES tooltip with one source/one declaration and three exact external import edges; concrete CSS tooltip entry exact bytes and sole side-effect types. Existing eight JS/7 CSS entries, declared types closure, selected package graph and CSS rules preserved. Exact emitted external scan in addition to metadata input, no assumption output imports complete. New actual compiler emitted role set exact; existing producer input graphs/selected host and token graphs retained/validated fresh according to root scope. New unknown/root/private/source/engine/testkit/vendor leakage negative before execution; direct all nine JS named public values and eight exact CSS resolve only. No full 9 component behavior claim.",
+    "workspaceGuard": "Fresh exact fixed owner dist activation only, existing exact no-op, drift/extra/link/empty/tracked/arbitrary owner destination refuse; never delete/replace old dist silently, fresh disposable clean clone. Preserve bounded regular file/open identity and trusted serialized single-writer caveat. Actual root lock and shared cache unchanged; eight existing exact registry records/projected freeze, local actual tar SRI + .bun-tag separate exact. Fresh positive and existing negative controls. Existing #229 projected source mirror and output role constraints unchanged.",
+    "runtimeProof": "Use exact current named `solace-ui/tooltip` and explicit `solace-ui/tooltip.css` plus theme in actual fixture when qualifying public entry. Do not import raw source or eager barrel. If local packaging and mounted browser are separate proofs, state exact targets separately and no installed behavior claim from source browser alone. Old first 19 expected bank fixed; run one actual fresh current proof with approved additional literal observational guards, no duplicate historical proof."
+  },
+  "browserExpectation": {
+    "originalBank": {
+      "bytes": 16025,
+      "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+    },
+    "priorActualReceipt": {
+      "bytes": 334583,
+      "sha256": "b15b5009f95909f60c003a20358da4284a193d7a15d1fc47c0b46b44bc086b39",
+      "actual": "Historical source-only Pass19; no installed/current attribution."
+    },
+    "primaryRows": 19,
+    "expectedNativeActions": [
+      "review-draft",
+      "save-note",
+      "review-draft"
+    ],
+    "expectedAgentVisibleOpen": false,
+    "expectedScriptActions": 0,
+    "edgeExpected": [
+      {
+        "request": "top",
+        "actual": "bottom"
+      },
+      {
+        "request": "right",
+        "actual": "left"
+      },
+      {
+        "request": "bottom",
+        "actual": "top"
+      },
+      {
+        "request": "left",
+        "actual": "right"
+      }
+    ],
+    "actualApprovedStrengthening": [
+      {
+        "id": "system-highlight-reference",
+        "expected": "In separate actual forced+reduced context, independent real rendered system `Highlight` reference computed and compared to actual focused anchor outline, positive 2px solid outline and visible raster. Retain native UA result, do not hardcode RGB."
+      },
+      {
+        "id": "nominal-clearance",
+        "expected": "For every actual visible own tooltip box derive side-specific pixel gap from anchor and tip bounds, and min viewport padding from tip bounds; both >= 7.5 CSS px (nominal8 with half-pixel placement tolerance), actual no own anchor center cover/no text clip. Opposite unrelated controls in constrained edge fixture may overlap; no global occlusion claim."
+      },
+      {
+        "id": "actual-pointer-key-target",
+        "expected": "Record actual trusted actor pointermove/pointerdown/click and keyboard routes at exact owner/native target for hover, move into hint, leave, Tab/Escape and Enter/Space. Actual allowed SDK imperative fixture must remain refused/no open/no action, synthetic click false trusted/no callback. Exact existing 3 host IDs only, no action from passive geometry or Escape. Actual pointer may hit descendants; tie to nearest exact registered owner/target rather than fabricated IDs."
+      }
+    ],
+    "expectedStatus": "Not run. Real current graph/actual named entry scope, no physical speech, desktop/device/touch, product editor or other component behavior."
+  },
+  "exclusions": [
+    "No claim #229 accepted until actual normal closed; candidate forecast hashes not actual generated archive.",
+    "No registry publish, wildcard/source export, lock/dependency updates or shared writes from independent QA.",
+    "No resetting existing fixed dist or relaxing source/provenance gate to make subsequent builds pass.",
+    "No historical actual receipt reattribution."
+  ]
+}

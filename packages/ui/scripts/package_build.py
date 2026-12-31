@@ -13,22 +13,56 @@ from package_stage import (ENTRIES,CSS,VENDOR,PEER,DEV,PACKAGE,VERSION,Refusal,r
                            admit_source_manifest,artifact_manifest,manifest_bytes,audit_producer,
                            project_external_lock,exact_projected_lock_bytes)
 from pack_roles import read,scan,verify_archive
-from workspace_guard import read_manifest, verify_manifest_transform
+from workspace_guard import read_manifest, verify_tooltip_manifest_extension, verify_tooltip_config_extension
 
 ROOT = Path(__file__).resolve().parents[3]
 OWNER = ROOT / "packages/ui"
-BASE = "2150159406081e55b22225ef6a55d4c23892c96c"
-TREE = "3de20dc195796426fdd9b3b5574e253b1598b772"
+BASE = "4ba526ae10de0c7d721f107d9497a32b1c3edc01"
+TREE = "6e908c62c0244a94baab85868b5566016cbbff12"
 BUN_SHA = "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
 REGISTRY = {"@types/react","@types/react-dom","@ui-sdk/core","@ui-sdk/react","csstype","react","react-dom","scheduler"}
 MAX_CACHE_FILE = 16*1024*1024
-OWNER_FILES = ("package_stage.py","pack_roles.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission.json")
+ACCEPTED_OWNER_FILES = ("package_stage.py","pack_roles.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission.json")
+CHANGED_OWNER_FILES = ("package_stage.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission-tooltip-v2.json")
+OWNER_FILES = tuple(dict.fromkeys(ACCEPTED_OWNER_FILES+CHANGED_OWNER_FILES))
+CONFIG_APPEND = {
+    "packages/ui/tsconfig.web.json": ("src/Tooltip.tsx",),
+    "packages/ui/tsconfig.web-test.json": ("src/Tooltip.tsx","tests/tooltip.test.tsx","tests/tooltip-focus/fixture.tsx"),
+}
+NEW_SOURCE_FILES = (
+    'packages/ui/src/Tooltip.tsx',
+    'packages/ui/src/tooltip.css',
+    'packages/ui/tests/tooltip-focus/README.md',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/actual-logs.json',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-bottom.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-left.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-right.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-top.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/forced-reduced.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/metafile.json.gz',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/pointer-review-reveal.png',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/qualification-v1.json',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/receipt.json.gz',
+    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/tab-save-open.png',
+    'packages/ui/tests/tooltip-focus/fixture.html',
+    'packages/ui/tests/tooltip-focus/fixture.tsx',
+    'packages/ui/tests/tooltip-focus/independent-expectation-v1.json',
+    'packages/ui/tests/tooltip-focus/run-tooltip-browser.py',
+    'packages/ui/tests/tooltip-focus/tsconfig.json',
+    'packages/ui/tests/tooltip.test.tsx',
+)
+NEW_COMPILER_FILES = frozenset({"packages/ui/src/Tooltip.tsx","packages/ui/src/tooltip.css"})
 
 
 def load_admission():
-    value = json.loads(read(OWNER/"scripts/package-admission.json"))
-    require(value["schema"] == "solace.ui015.owner-admission.v1"
-            and value["revision"] == BASE and value["tree"] == TREE, "current-admission")
+    value = json.loads(read(OWNER/"scripts/package-admission-tooltip-v2.json"))
+    require(value["schema"] == "solace.ui013.owner-admission.v2"
+            and value["revision"] == BASE and value["tree"] == TREE
+            and set(value["newSourcePins"])==set(NEW_SOURCE_FILES)
+            and set(value["sourceConfigAfter"])==set(CONFIG_APPEND)
+            and set(value["acceptedOwnerPins"])=={"packages/ui/scripts/"+f for f in ACCEPTED_OWNER_FILES}
+            and pin(read(OWNER/"scripts/package-admission.json"))==value["historicalOwnerAdmission"],
+            "current-admission")
     return value
 
 
@@ -37,21 +71,35 @@ def source_state(admission):
     require(git("rev-parse",BASE+"^{tree}").decode().strip()==TREE
             and subprocess.run(["git","merge-base","--is-ancestor",BASE,"HEAD"],cwd=ROOT).returncode==0,
             "accepted-base")
-    allowed={"packages/ui/package.json",*("packages/ui/scripts/"+f for f in OWNER_FILES)}
+    allowed={"packages/ui/package.json",*CONFIG_APPEND,*NEW_SOURCE_FILES,
+             *("packages/ui/scripts/"+f for f in CHANGED_OWNER_FILES)}
     changed=set(git("diff","--name-only",BASE,"HEAD","--","packages/ui","bun.lock","package.json").decode().splitlines())
     require(changed==allowed,"shared-source-manifest-or-lock-change")
     pins={}
     for name,wanted in admission["basis"]["sourcePins"].items():
         original=git("show",BASE+":"+name)
         require(pin(original)==wanted,"accepted-source-identity:"+name)
+        current=read_manifest(OWNER) if name=="packages/ui/package.json" else read(ROOT/name)
         if name=="packages/ui/package.json":
-            current=read_manifest(OWNER)
-            verify_manifest_transform(original,current)
+            verify_tooltip_manifest_extension(original,current)
             require(pin(current)==admission["sourceManifestAfter"],"current-source-manifest")
+        elif name in CONFIG_APPEND:
+            verify_tooltip_config_extension(original,current,CONFIG_APPEND[name])
+            require(pin(current)==admission["sourceConfigAfter"][name],"current-source-config")
         else:
-            current=read(ROOT/name)
             require(current==original,"current-source-identity:"+name)
+        require(git("show","HEAD:"+name)==current,"current-source-git-identity")
         pins[name]=pin(current)
+    for name,wanted in admission["newSourcePins"].items():
+        require(not git("ls-tree",BASE,"--",name),"unexpected-accepted-new-source")
+        raw=read(ROOT/name)
+        require(pin(raw)==wanted and git("show","HEAD:"+name)==raw,"new-source-identity:"+name)
+        pins[name]=wanted
+    for name,wanted in admission["acceptedOwnerPins"].items():
+        original=git("show",BASE+":"+name)
+        require(pin(original)==wanted,"accepted-owner-procedure-identity:"+name)
+        if name.rsplit("/",1)[-1] not in CHANGED_OWNER_FILES:
+            require(read(ROOT/name)==original,"untouched-owner-procedure-identity:"+name)
     for name in OWNER_FILES:
         path=OWNER/"scripts"/name
         raw=read(path)
@@ -60,6 +108,17 @@ def source_state(admission):
         pins[path_name]=pin(raw)
     return {"revision":git("rev-parse","HEAD").decode().strip(),
             "tree":git("rev-parse","HEAD^{tree}").decode().strip(),"pins":pins}
+
+
+def admitted_source_bytes(name,admission):
+    raw=read(ROOT/name)
+    if name in NEW_COMPILER_FILES:
+        require(pin(raw)==admission["newSourcePins"][name] and git("show","HEAD:"+name)==raw,
+                "new-compiler-source-identity:"+name)
+    else:
+        require(raw==git("show",BASE+":"+name) and pin(raw)==admission["basis"]["sourcePins"][name],
+                "compiler-original-identity:"+name)
+    return raw
 
 
 def compiler_environment(bun, cache, out, logs, steps, admission):
@@ -215,8 +274,7 @@ def build_artifact(bun,compiler_roots,out,env,logs,steps,label,expected,manifest
                         "excludedAot":pin(read(work/(stem+".aot.ts")))}
     css=artifact/"dist/css";css.mkdir()
     for name in CSS:
-        raw=read(ROOT/"packages/ui/src"/name)
-        require(pin(raw)==expected["basis"]["sourcePins"]["packages/ui/src/"+name],"css-source-drift")
+        raw=admitted_source_bytes("packages/ui/src/"+name,expected)
         (css/name).write_bytes(raw)
         # Explicit type-only side-effect entry. No ambient CSS wildcard or
         # claimed JS values. Runtime import/default points at exact CSS.
@@ -279,9 +337,7 @@ def prepare_compiler(bun,out,env,logs,steps,expected,accepted):
         files={}
         for name in sorted(names):
             source="packages/ui/src/"+name
-            raw=read(ROOT/source)
-            require(raw==git("show",BASE+":"+source) and
-                    pin(raw)==expected["basis"]["sourcePins"][source],"compiler-original-identity")
+            raw=admitted_source_bytes(source,expected)
             dest=code/name
             dest.write_bytes(raw)
             require(read(dest)==raw,"compiler-mirror-copy")
