@@ -1,0 +1,17 @@
+{
+  "schema": "solace.dom002-original-mount-recording-v1",
+  "origin": "Independently authored local synthetic recording, same lexical document with two separate actual SDK lineages; no user material, engine, renderer or device claim.",
+  "documentId": "dom-mount-recording",
+  "blockId": "P",
+  "a": {
+    "lineage": "mount-a",
+    "states": [{"revision":"a0","text":"Aé"},{"revision":"a1","text":"Aé!"},{"revision":"a2","text":"Aé!+"}],
+    "edits": [{"base":"a0","next":"a1","byte":3,"unit":2,"insert":"!","mappedByte":4,"mappedUnit":3,"mappedGrapheme":3},{"base":"a1","next":"a2","byte":4,"unit":3,"insert":"+","mappedByte":5,"mappedUnit":4,"mappedGrapheme":4}]
+  },
+  "b": {
+    "lineage": "mount-b",
+    "states": [{"revision":"b0","text":"sun"},{"revision":"b1","text":"sun?"},{"revision":"b3","text":"sun?*"}],
+    "edits": [{"base":"b0","next":"b1","byte":3,"unit":3,"insert":"?","mappedByte":4,"mappedUnit":4,"mappedGrapheme":4}]
+  },
+  "notQualified": ["general rendering and marks","range mapping or grapheme semantics","IME/delete/paste/history","actual Rust binding","desktop or physical assistive technology","public installed package"]
+}
