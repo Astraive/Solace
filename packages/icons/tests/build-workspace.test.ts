@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { activateVerifiedDist, requireIgnoredDist, verifyWorkspaceManifest } from "../scripts/build-workspace.ts";
+import { activateVerifiedDist, requireIgnoredDist, verifyWorkspaceManifest, readWorkspaceManifest } from "../scripts/build-workspace.ts";
 
 const temp = () => mkdtempSync(join(realpathSync(tmpdir()), "solace-icon009-workspace-test-"));
 const text = (p: string) => readFileSync(p, "utf8");
@@ -26,6 +26,17 @@ describe("scope-bound workspace dist activation", () => {
       {...external, scripts, files:[external.files[0]]},
       {...external, scripts:{...scripts, prepack:"unknown"}},
     ]) expect(() => verifyWorkspaceManifest(raw(wrong), raw(external))).toThrow("workspace-manifest-drift");
+  });
+  test("source manifest is a bounded regular unlinked owned file", () => {
+    const p=temp();
+    try {
+      const owner=join(p,"owner"), file=join(owner,"package.json"); mkdirSync(owner); writeFileSync(file,raw({...external,scripts}));
+      expect(readWorkspaceManifest(owner).toString("utf8")).toBe(raw({...external,scripts}));
+      rmSync(file); writeFileSync(join(p,"other.json"),"unrelated fixture\n"); symlinkSync(join(p,"other.json"),file);
+      expect(() => readWorkspaceManifest(owner)).toThrow("workspace-source-manifest-refused");
+      expect(text(join(p,"other.json"))).toBe("unrelated fixture\n"); rmSync(file);
+      writeFileSync(file,Buffer.alloc(1_048_577)); expect(() => readWorkspaceManifest(owner)).toThrow("workspace-source-manifest-refused");
+    } finally {rmSync(p,{recursive:true,force:true});}
   });
   test("fresh complete move and exact existing no-op", () => {
     const p=temp();

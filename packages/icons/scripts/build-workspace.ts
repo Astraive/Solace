@@ -3,7 +3,7 @@
  * of an existing dist. This is a trusted serialized build, not a racing
  * filesystem sandbox; noncooperating external writers are outside scope. */
 import { createHash } from "node:crypto";
-import { lstatSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync } from "node:fs";
+import { closeSync, constants, fstatSync, lstatSync, mkdtempSync, openSync, readFileSync, readSync, readdirSync, realpathSync, renameSync, rmSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildGlyphExports } from "./build-exports.ts";
@@ -14,6 +14,27 @@ const scripts = { check: "bun check --no-script -p tsconfig.json", build: "bun s
 const json = (x: unknown) => JSON.stringify(x, null, 2) + "\n";
 const pin = (bytes: Uint8Array) => ({ bytes: bytes.byteLength, sha256: createHash("sha256").update(bytes).digest("hex") });
 const refuse = (code: string): never => { throw new Error(code); };
+
+/** Read only a regular owned manifest, bounded before allocating bytes. The
+ * trusted serialized checkout remains the scope; no broad filesystem claim. */
+export function readWorkspaceManifest(directory: string): Buffer {
+  const root=resolve(directory), path=join(root,"package.json");
+  try {
+    if (realpathSync(root)!==root || !lstatSync(root).isDirectory()) refuse("workspace-source-manifest-refused");
+    const before=lstatSync(path);
+    if (!before.isFile() || before.isSymbolicLink() || realpathSync(path)!==path || before.size<=0 || before.size>1_048_576) refuse("workspace-source-manifest-refused");
+    const fd=openSync(path,constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+    try {
+      const opened=fstatSync(fd);
+      if (!opened.isFile() || opened.dev!==before.dev || opened.ino!==before.ino || opened.size!==before.size) refuse("workspace-source-manifest-refused");
+      const bytes=Buffer.alloc(opened.size); let at=0;
+      while (at<bytes.length) { const n=readSync(fd,bytes,at,bytes.length-at,at); if (!n) refuse("workspace-source-manifest-refused"); at+=n; }
+      const after=fstatSync(fd);
+      if (after.size!==opened.size || after.mtimeMs!==opened.mtimeMs || after.ctimeMs!==opened.ctimeMs) refuse("workspace-source-manifest-refused");
+      return bytes;
+    } finally { closeSync(fd); }
+  } catch { return refuse("workspace-source-manifest-refused"); }
+}
 
 /** The committed private source manifest is the generated exact artifact
  * export/file manifest plus these fixed local scripts, with no other fields. */
@@ -96,12 +117,13 @@ export function activateVerifiedDist(generated: string, destination: string): "a
 function buildWorkspace() {
   if (Bun.argv.slice(2).length) refuse("usage: build-workspace.ts");
   requireIgnoredDist(owner);
+  const source=readWorkspaceManifest(owner);
   const parent=dirname(repo);
   if (realpathSync(repo)!==repo || realpathSync(parent)!==parent || lstatSync(parent).dev!==lstatSync(owner).dev) refuse("workspace-stage-device");
   const stage=mkdtempSync(join(parent,".solace-icon009-workspace-"));
   try {
     const artifact=join(stage,"artifact"), output=buildGlyphExports(owner,artifact), manifest=readFileSync(join(artifact,"package.json"));
-    const source=readFileSync(join(owner,"package.json"));
+    if (!source.equals(readWorkspaceManifest(owner))) refuse("workspace-source-manifest-changed");
     if (json(pin(manifest))!==json(output.pins["package.json"])) refuse("generated-manifest-changed");
     verifyWorkspaceManifest(source.toString("utf8"),manifest.toString("utf8"));
     const generated=join(artifact,"dist"), files=snapshot(generated).files;
