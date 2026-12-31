@@ -1,0 +1,23 @@
+{
+  "fixture": "sdk-008-controlled-recording-reconstructed-v1",
+  "purpose": "Original synthetic local SDK observer ordering and cancellation; no engine, host service or timing claim.",
+  "documentId": "doc-effect-note",
+  "blockId": "P1",
+  "lineages": ["recording-old", "recording-new", "recording-gap", "recording-refused"],
+  "states": [
+    {"revision":"v0","text":"ink"},
+    {"revision":"v1","text":"ink!"},
+    {"revision":"v2","text":"ink!?"},
+    {"revision":"v3","text":"ink!?."},
+    {"revision":"v4","text":"ink!?.+"}
+  ],
+  "edits": [
+    {"base":"v0","next":"v1","startByte":3,"insertedText":"!"},
+    {"base":"v1","next":"v2","startByte":4,"insertedText":"?"},
+    {"base":"v2","next":"v3","startByte":5,"insertedText":"."},
+    {"base":"v3","next":"v4","startByte":6,"insertedText":"+"}
+  ],
+  "expectedVisible": ["snapshot:v0","delta:v1","delta:v2","delta:v3"],
+  "expectedLanes": {"persistence":["v1","v3"],"index":["v1","v3"],"telemetry":["v1","v3"]},
+  "expectedSettled": ["index:v1:fulfilled","telemetry:v1:fulfilled","index:v3:fulfilled","telemetry:v3:fulfilled","persistence:v3:fulfilled"]
+}
