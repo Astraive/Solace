@@ -1,0 +1,166 @@
+{
+  "schema": "solace.dom015-independent-joined-current-basis-v1",
+  "issue": 193,
+  "status": "Not run",
+  "scope": "Current exact accepted post-#178 native DOM basis admission for original16 + separate root-approved two control scenarios only. Source-only new private renderer files; no shared package or existing DOM/SDK source changes, no editor command authority or browser runtime claim. Original bank and supplement remain exact; historical old scope not reattributed.",
+  "acceptedSource": {
+    "revision": "29b4b8ce4d82a7041c3b355ff2af0979b4db1536",
+    "tree": "6bf9841e550cd6983855846e0d274f637848ae63",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 22951,
+        "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 15312,
+        "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+      },
+      "packages/dom/src/selection-map.ts": {
+        "bytes": 17179,
+        "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+      },
+      "packages/dom/tests/keyed-expectations-v1.json": {
+        "bytes": 8536,
+        "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+      },
+      "packages/dom/tests/mount-expectations-v1.json": {
+        "bytes": 1157,
+        "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+      },
+      "packages/dom/src/input/before-input.ts": {
+        "bytes": 5942,
+        "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+      }
+    }
+  },
+  "historicalSource": {
+    "revision": "774167f2aec5e905923dc663bb50ed498f17da01",
+    "tree": "e740807539cea4a5245124bb82dceafa13fbb977",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 19978,
+        "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 15312,
+        "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+      },
+      "packages/dom/src/selection-map.ts": {
+        "bytes": 17179,
+        "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+      },
+      "packages/dom/tests/keyed-expectations-v1.json": {
+        "bytes": 8536,
+        "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+      },
+      "packages/dom/tests/mount-expectations-v1.json": {
+        "bytes": 1157,
+        "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+      }
+    },
+    "unchangedHistoricalCount": 12,
+    "changedHistoricalSources": {
+      "packages/dom/src/mount.ts": {
+        "before": {
+          "bytes": 19978,
+          "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+        },
+        "after": {
+          "bytes": 22951,
+          "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+        }
+      }
+    },
+    "newConsumedSource": {
+      "packages/dom/src/input/before-input.ts": {
+        "bytes": 5942,
+        "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+      }
+    },
+    "previousMeasuredStatus": "No formal browser run of old49c03cf; genuine focused RED controls distinct before correction."
+  },
+  "banks": {
+    "original": {
+      "bytes": 39324,
+      "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+    },
+    "supplement": {
+      "bytes": 23890,
+      "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+    }
+  },
+  "provenance": {
+    "normalAcceptedParents": [
+      "774167f2aec5e905923dc663bb50ed498f17da01",
+      "ee4e1913333e3650b75db2dc4cd1aa4a7f44db55"
+    ],
+    "issue178ClosedCompleted": true,
+    "exactNativeGraphSourceDelta": "Mount now directly imports input/before-input.js and SDK observeSelection due accepted opt-in checked input. Existing keyed read-only fixture remains keyed and never requests this new input policy. New helper may appear in actual build metadata as consumed closure, no actual opt-in beforeinput runtime claim for this renderer fixture. Reconciliation, selection-map, SDK registered renderer, change stream and locks unchanged.",
+    "narrowAllowedChanges": "Owner new renderers.ts + exact owned fixture/runner/tsconfig + original/supplement/admission JSON. No source fallback, no edited prior accepted mount/helper/SDK. Pin actual graph exact measured source, allow actual finite known source closure only."
+  },
+  "expected": "All original and supplemental literal projections, callbacks, physical owned wrapper cleanup and prior held stream exact; actual current full18 only after predeclared source and separate genuine RED corrected GREEN."
+}

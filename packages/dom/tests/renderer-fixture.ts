@@ -99,7 +99,7 @@ async function run(scenario:string,descriptorSourceSha256:string){
       ownChildren:slot.querySelectorAll("[data-solace-dom-decoration]").length,decorationText:own?.textContent??null,
       fallbackRole:own?.querySelector("[role=status]")?.getAttribute("role")??(own?.getAttribute("role")??null),
       ownChildIdentity:own===null?null:own===container,acquiredContainerConnected:container?.isConnected??false,
-      acquiredContainerParentIsSlot:container?.parentNode===slot,slotChildElementCount:slot.childElementCount,slotConnected:slot.isConnected,surfaceConnected:surface.element.isConnected,
+      acquiredContainerParentIsSlot:container?.parentNode===slot,ownedContainerStillInSlot:container?.parentNode===slot,slotChildElementCount:slot.childElementCount,slotConnected:slot.isConnected,surfaceConnected:surface.element.isConnected,
       sentinelSame:slot.querySelector("#slot-sentinel")===sentinel,sentinelText:sentinel.textContent,siblingControlSame:document.querySelector("#control")===control,
       focusedControl:document.activeElement===control,pSame:p.firstChild===pText,qSame:q.firstChild===qText,pText:pText.data,qText:qText.data,
       selection:{anchorQ:sel?.anchorNode===qText,focusQ:sel?.focusNode===qText,anchorOffset:sel?.anchorOffset??null,focusOffset:sel?.focusOffset??null},
