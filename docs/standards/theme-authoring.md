@@ -146,7 +146,7 @@ and actual contrast/non-color/system-setting qualification. Preview
 custom data in the intended scoped host before activation. Never
 use a user document's content colors, workspace object values,
 or an agent's suggestion to decide global chrome by default.
-Keep the accepted first-party default available without new runtime
+Keep the accepted first-party default available without new external runtime
 dependencies, account or service.
 
 ## Review controls for the later implementation
