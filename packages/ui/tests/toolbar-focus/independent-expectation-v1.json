@@ -1,0 +1,846 @@
+{
+  "schema": "solace.ui010-independent-toolbar-expectation.v1",
+  "fixtureId": "ui010-original-direct-navigation-2026-12-31",
+  "ticket": "#222 UI-010",
+  "disposition": "Not run",
+  "authoredBy": "Independent QA",
+  "authority": "Original synthetic fixture plan for root-authorized isolated UI-010 development; no implementation, publishing, new package dependency, editor commands, user document, physical assistive-technology or device claim.",
+  "source": {
+    "sourceRevision": "bea21f5239a28506152764409e10ec9093f5b893",
+    "sourceTree": "418f171eada45b614e86b3b6d68383161e8b6efc",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1268,
+        "sha256": "901af40070bc9670ae5014389a90145282b8c77b799e5181e8e13bdbdea2dbcd"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "packages/ui/src/selection-control.tsx": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/ToggleButton.tsx": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      }
+    },
+    "vendorPins": {
+      "react/package.json": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "react/docs/components/toolbar.md": {
+        "bytes": 25509,
+        "sha256": "a0406079753370ff2ee850a2087df647c7fd932d6ce48dfbfbbd2f0e5afd2292"
+      },
+      "react/dist/toolbar.d.ts": {
+        "bytes": 2248,
+        "sha256": "8467ca4e92fc24c852461a03883972c43489c41cf5ddfaef3aa846ad00fca2c1"
+      },
+      "react/dist/toolbar.js": {
+        "bytes": 1448,
+        "sha256": "a173afd8b62c769342492bbf28954870a7dfa508448deb1ee239361161c5f1c6"
+      },
+      "core/package.json": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "core/dist/components/toolbar/toolbar.d.ts": {
+        "bytes": 15201,
+        "sha256": "b96b10b949de0eade73ee218bcd86d3baffc9d86ddd09679660474b861d8c647"
+      },
+      "core/dist/components/toolbar/toolbar.js": {
+        "bytes": 11948,
+        "sha256": "a39f76e1f57fdf81b405b39aa022dd23164dc9113fe92cc239e68ffd9e0a98f6"
+      },
+      "core/dist/foundation/focus/roving-focus.js": {
+        "bytes": 11882,
+        "sha256": "1c1b7bb4307e4fc8ef0d26a1f99c37729fb401420c699a54222905a11ced736d"
+      },
+      "core/dist/foundation/focus/collection.js": {
+        "bytes": 3036,
+        "sha256": "b1a9411206c1554c8c2f5e545d9d015f62e927a0303a8f36e8aecde38b92255d"
+      }
+    }
+  },
+  "targetPlan": "Pinned exact @ui-sdk/core and @ui-sdk/react 0.1.0-beta.26, React 19.3.1, local sandboxed Chromium; actual final source and tool receipts still required. Browser observations Not run and native desktop Not run.",
+  "policy": {
+    "mode": "roving",
+    "loop": true,
+    "direction": "ltr or rtl explicit",
+    "orientation": "horizontal or vertical explicit",
+    "normalTab": "One tool tab stop, first eligible before any focus and remembered eligible tool afterwards; Tab leaves and Shift+Tab enters from after. Disabled tools native skipped.",
+    "tabMode": "When roving disabled, use labeled ordinary group and native individual tab stops in DOM order; no arrow routing. Skip disabled.",
+    "dynamic": "Stable IDs/keys retain their existing eligible node/focus; when current focused item disappears or becomes disabled, first eligible at its former index or forward, else nearest previous; if no eligible tool, no tool tab stop and only explicitly declared valid connected same-document host fallback. Never move externally settled focus.",
+    "composition": "Root-approved design: scoped capture rejects isComposing or legacy keyCode 229 for arrows/Home/End/Enter/Space. Prevent default only composing native-button activation to avoid click; for navigation, stop propagation to vendor without preventing default. Otherwise defaultPrevented and modified key routes leave host authority intact.",
+    "selection": "Controlled false/true/mixed; local host proposal only. Movement never changes values. Mixed proposes true on deliberate allowed activation; held value remains until host changes. No editor command, selection mutation, or document history.",
+    "agent": "No generic vendor controller or agent bridge in this wrapper. Explicit local fixture action/refusal only if host-admitted scoped mechanism is actually exercised; otherwise record native human-action proof and documented unavailable agent route, not an observed agent action."
+  },
+  "vendorDeskObservation": [
+    "Installed toolbar docs describe native roving with default looping, physical direction handling and Home/End, named groups and one tab stop. The issue requires skipping disabled, unlike vendor default disabled focusability. Use selected ToolbarButton composition with focusableWhenDisabled false, including selection visuals; do not imply default vendor group disabled behavior qualifies.",
+    "Installed core toolbar move delegates to roving focus and does not visibly guard composition. An explicit wrapper guard must be qualified against target; a scripted composing key contrast is not trusted IME proof.",
+    "Installed roving unbind can hold a departed key temporarily, not sufficient evidence of deterministic current-element fallback; observe actual activeElement and tab stop after dynamic change.",
+    "No external design/geometry, docs source used only as version-specific behavior reference. Exact file hashes in source."
+  ],
+  "literalFixture": {
+    "before": {
+      "id": "before-tools",
+      "label": "Before tools",
+      "type": "button"
+    },
+    "toolbar": {
+      "id": "review-tools",
+      "label": "Review tools",
+      "groups": [
+        {
+          "id": "inspect",
+          "label": "Inspect",
+          "toolIds": [
+            "read-note",
+            "pin-note",
+            "show-grid"
+          ]
+        },
+        {
+          "id": "display",
+          "label": "Display",
+          "toolIds": [
+            "open-details",
+            "show-guide"
+          ]
+        }
+      ]
+    },
+    "after": {
+      "id": "after-tools",
+      "label": "After tools",
+      "type": "button"
+    },
+    "fallback": {
+      "id": "return-to-review",
+      "label": "Return to review",
+      "type": "button",
+      "owner": "same document and outside toolbar"
+    },
+    "unrelatedContent": {
+      "text": "Original sample note",
+      "authoredColor": "#2B6E91",
+      "owner": "host sibling",
+      "selectionAuthority": "not exposed to toolbar",
+      "actualBeforeAfterExpected": "unchanged; no document command log"
+    },
+    "tools": [
+      {
+        "id": "read-note",
+        "label": "Read note",
+        "group": "inspect",
+        "kind": "action",
+        "disabled": false
+      },
+      {
+        "id": "pin-note",
+        "label": "Pin note",
+        "group": "inspect",
+        "kind": "action",
+        "disabled": true
+      },
+      {
+        "id": "show-grid",
+        "label": "Show grid",
+        "group": "inspect",
+        "kind": "selection",
+        "controlled": false,
+        "disabled": false
+      },
+      {
+        "id": "open-details",
+        "label": "Open details",
+        "group": "display",
+        "kind": "action",
+        "disabled": false
+      },
+      {
+        "id": "show-guide",
+        "label": "Show guide",
+        "group": "display",
+        "kind": "selection",
+        "controlled": "mixed",
+        "disabled": false
+      }
+    ],
+    "initialEligible": [
+      "read-note",
+      "show-grid",
+      "open-details",
+      "show-guide"
+    ],
+    "initialDisabled": [
+      "pin-note"
+    ],
+    "logicalOrder": [
+      "read-note",
+      "pin-note",
+      "show-grid",
+      "open-details",
+      "show-guide"
+    ],
+    "hostDefault": "Holds proposals unless explicit test step adopts. A proposal is a local test event, never an engine invocation.",
+    "initialLedger": [],
+    "initialEngineCalls": 0
+  },
+  "trace": [
+    {
+      "id": "horizontal-ltr-loop",
+      "status": "Not run",
+      "mode": "roving",
+      "orientation": "horizontal",
+      "direction": "ltr",
+      "loop": true,
+      "reset": true,
+      "expectedRoot": {
+        "role": "toolbar",
+        "name": "Review tools",
+        "ariaOrientation": "horizontal",
+        "groups": [
+          {
+            "role": "group",
+            "name": "Inspect"
+          },
+          {
+            "role": "group",
+            "name": "Display"
+          }
+        ],
+        "separatorOrientation": "vertical"
+      },
+      "rows": [
+        [
+          "Focus outside before",
+          "before-tools",
+          "read-note"
+        ],
+        [
+          "Tab",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowRight",
+          "show-grid",
+          "show-grid"
+        ],
+        [
+          "ArrowRight",
+          "open-details",
+          "open-details"
+        ],
+        [
+          "ArrowRight",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowRight",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowLeft",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Home",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "End",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowDown",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "after-tools",
+          "show-guide"
+        ],
+        [
+          "Shift+Tab",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Shift+Tab",
+          "before-tools",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "after-tools",
+          "show-guide"
+        ]
+      ],
+      "rowShape": [
+        "action",
+        "expectedActiveId",
+        "expectedUniqueToolTabStopId"
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "horizontal-rtl-loop",
+      "status": "Not run",
+      "mode": "roving",
+      "orientation": "horizontal",
+      "direction": "rtl",
+      "loop": true,
+      "reset": true,
+      "rows": [
+        [
+          "Tab from before",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowLeft",
+          "show-grid",
+          "show-grid"
+        ],
+        [
+          "ArrowLeft",
+          "open-details",
+          "open-details"
+        ],
+        [
+          "ArrowLeft",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowLeft",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowRight",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Home",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "End",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowUp",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "after-tools",
+          "show-guide"
+        ],
+        [
+          "Shift+Tab",
+          "show-guide",
+          "show-guide"
+        ]
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "vertical",
+      "status": "Not run",
+      "mode": "roving",
+      "orientation": "vertical",
+      "direction": "rtl",
+      "loop": true,
+      "reset": true,
+      "expectedSeparatorOrientation": "horizontal",
+      "rows": [
+        [
+          "Tab from before",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowRight",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowDown",
+          "show-grid",
+          "show-grid"
+        ],
+        [
+          "ArrowDown",
+          "open-details",
+          "open-details"
+        ],
+        [
+          "ArrowDown",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowDown",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowUp",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowLeft",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Home",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "End",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "after-tools",
+          "show-guide"
+        ],
+        [
+          "Shift+Tab",
+          "show-guide",
+          "show-guide"
+        ]
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "horizontal-no-wrap",
+      "status": "Not run",
+      "mode": "roving",
+      "orientation": "horizontal",
+      "direction": "ltr",
+      "loop": false,
+      "reset": true,
+      "rows": [
+        [
+          "Tab from before",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "ArrowLeft",
+          "read-note",
+          "read-note"
+        ],
+        [
+          "End",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowRight",
+          "show-guide",
+          "show-guide"
+        ],
+        [
+          "ArrowLeft",
+          "open-details",
+          "open-details"
+        ],
+        [
+          "Home",
+          "read-note",
+          "read-note"
+        ]
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "ordinary-native-tab-mode",
+      "status": "Not run",
+      "mode": "tab",
+      "orientation": "horizontal",
+      "direction": "ltr",
+      "reset": true,
+      "expectedRoot": {
+        "role": "group",
+        "name": "Review tools"
+      },
+      "expectedToolTabStops": [
+        "read-note",
+        "show-grid",
+        "open-details",
+        "show-guide"
+      ],
+      "rows": [
+        [
+          "Tab from before",
+          "read-note"
+        ],
+        [
+          "ArrowRight",
+          "read-note"
+        ],
+        [
+          "Tab",
+          "show-grid"
+        ],
+        [
+          "Tab",
+          "open-details"
+        ],
+        [
+          "Tab",
+          "show-guide"
+        ],
+        [
+          "Tab",
+          "after-tools"
+        ],
+        [
+          "Shift+Tab",
+          "show-guide"
+        ],
+        [
+          "Shift+Tab",
+          "open-details"
+        ],
+        [
+          "Shift+Tab",
+          "show-grid"
+        ],
+        [
+          "Shift+Tab",
+          "read-note"
+        ],
+        [
+          "Shift+Tab",
+          "before-tools"
+        ]
+      ],
+      "rowShape": [
+        "action",
+        "expectedActiveId"
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "controlled-proposals",
+      "status": "Not run",
+      "mode": "roving",
+      "reset": true,
+      "rows": [
+        {
+          "step": "Tab then ArrowRight to show-grid",
+          "active": "show-grid",
+          "ledger": [],
+          "grid": false,
+          "guide": "mixed"
+        },
+        {
+          "step": "Trusted Space on show-grid; host holds",
+          "active": "show-grid",
+          "append": {
+            "id": "show-grid",
+            "kind": "selection",
+            "proposed": true
+          },
+          "grid": false,
+          "guide": "mixed"
+        },
+        {
+          "step": "ArrowRight then trusted Enter on open-details",
+          "active": "open-details",
+          "append": {
+            "id": "open-details",
+            "kind": "action"
+          },
+          "grid": false,
+          "guide": "mixed"
+        },
+        {
+          "step": "ArrowRight then trusted Space on show-guide; host holds",
+          "active": "show-guide",
+          "append": {
+            "id": "show-guide",
+            "kind": "selection",
+            "proposed": true
+          },
+          "grid": false,
+          "guide": "mixed"
+        },
+        {
+          "step": "Host adopts show-grid true without moving focus",
+          "active": "show-guide",
+          "grid": true,
+          "guide": "mixed",
+          "append": null
+        },
+        {
+          "step": "Home then ArrowRight then trusted Enter on show-grid; host holds",
+          "active": "show-grid",
+          "append": {
+            "id": "show-grid",
+            "kind": "selection",
+            "proposed": false
+          },
+          "grid": true,
+          "guide": "mixed"
+        },
+        {
+          "step": "Try disabled pin-note native pointer activation (explicit test-only hit)",
+          "activePolicy": "no disabled focus; no proposal",
+          "append": null,
+          "grid": true,
+          "guide": "mixed"
+        }
+      ],
+      "expectedLedger": [
+        {
+          "id": "show-grid",
+          "kind": "selection",
+          "proposed": true
+        },
+        {
+          "id": "open-details",
+          "kind": "action"
+        },
+        {
+          "id": "show-guide",
+          "kind": "selection",
+          "proposed": true
+        },
+        {
+          "id": "show-grid",
+          "kind": "selection",
+          "proposed": false
+        }
+      ],
+      "expectedEngineCalls": 0
+    },
+    {
+      "id": "dynamic-stable-focus",
+      "status": "Not run",
+      "mode": "roving",
+      "reset": true,
+      "rows": [
+        {
+          "step": "Initial Tab then ArrowRight to show-grid",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Host updates controlled show-grid true and retains same stable ID",
+          "active": "show-grid",
+          "tabStop": "show-grid",
+          "sameFocusedNode": true
+        },
+        {
+          "step": "Host removes unrelated disabled pin-note",
+          "active": "show-grid",
+          "tabStop": "show-grid",
+          "sameFocusedNode": true
+        },
+        {
+          "step": "Host reorders show-grid and read-note within same group using stable keys",
+          "active": "show-grid",
+          "tabStop": "show-grid",
+          "sameFocusedNode": true,
+          "logicalOrder": [
+            "show-grid",
+            "read-note",
+            "open-details",
+            "show-guide"
+          ]
+        },
+        {
+          "step": "ArrowRight then ArrowRight moves focus by actual new order",
+          "active": "open-details",
+          "tabStop": "open-details"
+        },
+        {
+          "step": "Host removes focused open-details at former index 2",
+          "active": "show-guide",
+          "tabStop": "show-guide",
+          "logicalOrder": [
+            "show-grid",
+            "read-note",
+            "show-guide"
+          ],
+          "focusRestorationCount": 1
+        },
+        {
+          "step": "Host disables focused show-guide at final index; fallback previous",
+          "active": "read-note",
+          "tabStop": "read-note",
+          "focusRestorationCount": 1
+        },
+        {
+          "step": "Tab leaves to after-tools; host removes read-note while focus remains external",
+          "active": "after-tools",
+          "tabStop": "show-grid",
+          "externalFocusStolen": false
+        },
+        {
+          "step": "Shift+Tab returns to remaining eligible show-grid",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Host disables final eligible show-grid; declared fallback is connected return-to-review",
+          "active": "return-to-review",
+          "tabStop": null,
+          "focusRestorationCount": 1
+        },
+        {
+          "step": "Host later re-enables show-grid while focus stays external",
+          "active": "return-to-review",
+          "tabStop": "show-grid",
+          "externalFocusStolen": false
+        }
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0,
+      "note": "Count explicit fallback focus events, not incidental browser blur/body transition; if wrapper contract uses a different valid fallback policy, negotiate/re-pin this desk bank before actual execution."
+    },
+    {
+      "id": "composition-and-key-ownership",
+      "status": "Not run",
+      "mode": "roving",
+      "reset": true,
+      "setup": {
+        "trustedAction": "Tab then ArrowRight",
+        "active": "show-grid",
+        "tabStop": "show-grid",
+        "grid": false
+      },
+      "rows": [
+        {
+          "step": "Dispatch isolated scripted KeyboardEvent ArrowRight with isComposing true",
+          "trust": "scripted",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Dispatch isolated scripted composing Enter to focused selection",
+          "trust": "scripted",
+          "active": "show-grid",
+          "tabStop": "show-grid",
+          "grid": false
+        },
+        {
+          "step": "Dispatch isolated scripted keyCode 229 ArrowLeft contrast and record actual event fields",
+          "trust": "scripted",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Dispatch already-defaultPrevented navigation event in owning control, if narrow fixture can expose",
+          "trust": "scripted",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Actual trusted Shift+ArrowRight while focused; verify no toolbar navigation/action. Additional alt/ctrl/meta contrasts may be scripted, not OS shortcut claims.",
+          "trust": "trusted; avoid OS shortcut claims",
+          "active": "show-grid",
+          "tabStop": "show-grid"
+        },
+        {
+          "step": "Actual trusted ordinary ArrowRight after guard checks",
+          "trust": "trusted",
+          "active": "open-details",
+          "tabStop": "open-details"
+        }
+      ],
+      "expectedActions": [],
+      "expectedEngineCalls": 0,
+      "negativeQualification": "No real IME, OS/global hotkey or assistive-technology speech claim; distinguish scripted isComposing/legacy 229 and true normal trusted keyboard. Actual composing event fields and no toolbar action required."
+    }
+  ],
+  "observationRequirements": [
+    "Exact current Git source tree and approved lock; installed beta metadata/docs/behavior bytes, exact fixture/procedure hashes, actual sandbox/browser identity and run status, no external requests or errors, preserve genuine RED/Fail/Not run separately.",
+    "For every observed navigation step collect real focus element ID and accessible name, native tag, tabIndex and disabled state of all tools, DOM order, role and aria-orientation, group names, aria-pressed state; no invented index from expected order.",
+    "For every actual actor activation record trusted native key/pointer event, action ID, exactly one local proposal or zero for refused case, actual host ledger and controlled value before/after. Keep scripted unsupported/IME contrast distinct. No editor session/engine invocation or authority.",
+    "Dynamic source exact state update while actually focused; collect retained same DOM node identity, live focus count, actual connected same-document fallback. Do not emulate expected by explicit harness focus after host removal.",
+    "All unavailable/skipped controls native disabled with accessible disabled semantics; do not treat raw vendor default focusable-disabled behavior as satisfying issue. Check one tab stop only per roving group, and no disabled tab stop.",
+    "Actual bounded local accessibility role/name/keyboard focus semantics only, not physical screen-reader speech or desktop/device release. If custom agent behavior unavailable, state documented semantic/native fallback and actual scope separately.",
+    "Actual typography/style/token and focus affordance should not remove authored host colors or alter outside sibling content; verify real computed focus indicator and source unchanged where applicable, no broad theme or author-content qualification.",
+    "Record controlled boolean/mixed state separately from literal DOM aria-pressed strings true/false/mixed and visible cues On/Off/Mixed; same-color contrast cannot substitute cue/semantics."
+  ],
+  "exclusions": [
+    "No proof of complete rich toolbar, selected editor commands, document selection/history, IME, physical screen reader output, native desktop, mobile, generalized raw/UI SDK support, external agent bridge, publish or package distribution.",
+    "No actual output in this desk bank; all rows Not run. Any intended API/policy changed before actual run requires transparent exact revised bank/provenance, never retroactively rewrite observed results."
+  ]
+}
