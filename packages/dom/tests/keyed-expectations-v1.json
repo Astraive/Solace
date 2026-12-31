@@ -1,0 +1,433 @@
+{
+  "schema": "solace.dom003-original-keyed-recording-v1",
+  "scope": "Original locally authored finite synthetic known-row projection and checked recording only. No Rust engine, installed package, selection mapping, native typing or latency claim.",
+  "documentId": "dom-keyed-recording",
+  "lineageId": "keyed-a",
+  "profile": "dom003-original-keyed-recording-v1",
+  "flatCount": 1000,
+  "before": "before",
+  "after": "after",
+  "n0": "nested focus é",
+  "q": "new child",
+  "z": "mixed child",
+  "focus": {
+    "id": "N0",
+    "offset": 2
+  },
+  "states": [
+    {
+      "revision": "r0",
+      "rootIds": [
+        "Before",
+        "G0",
+        "After"
+      ],
+      "p0500": "row 0500 é",
+      "p0501InG0": true,
+      "nestedIds": [
+        "N0",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1006,
+      "textCount": 1004
+    },
+    {
+      "revision": "r1",
+      "rootIds": [
+        "Before",
+        "G0",
+        "After"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": true,
+      "nestedIds": [
+        "N0",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1006,
+      "textCount": 1004
+    },
+    {
+      "revision": "r2",
+      "rootIds": [
+        "Before",
+        "G0",
+        "After"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": true,
+      "nestedIds": [
+        "N0",
+        "Q",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1007,
+      "textCount": 1005
+    },
+    {
+      "revision": "r3",
+      "rootIds": [
+        "Before",
+        "G0",
+        "After"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": false,
+      "nestedIds": [
+        "N0",
+        "Q",
+        "P0501",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1007,
+      "textCount": 1005
+    },
+    {
+      "revision": "r4",
+      "rootIds": [
+        "Before",
+        "G0",
+        "After"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": false,
+      "nestedIds": [
+        "N0",
+        "P0501",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1006,
+      "textCount": 1004
+    },
+    {
+      "revision": "r5",
+      "rootIds": [
+        "After",
+        "Before",
+        "G0"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": false,
+      "nestedIds": [
+        "N0",
+        "P0501",
+        "N1"
+      ],
+      "n1": "nested neighbor",
+      "rowCount": 1006,
+      "textCount": 1004
+    },
+    {
+      "revision": "r7",
+      "rootIds": [
+        "After",
+        "Before",
+        "G0"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": false,
+      "nestedIds": [
+        "N0",
+        "P0501",
+        "N1"
+      ],
+      "n1": "nested neighbor?",
+      "rowCount": 1006,
+      "textCount": 1004
+    },
+    {
+      "revision": "r8",
+      "rootIds": [
+        "After",
+        "Before",
+        "G0"
+      ],
+      "p0500": "row 0500 é!",
+      "p0501InG0": false,
+      "nestedIds": [
+        "N0",
+        "Z",
+        "N1"
+      ],
+      "n1": "nested neighbor?",
+      "rowCount": 1006,
+      "textCount": 1004
+    }
+  ],
+  "actions": [
+    {
+      "base": "r0",
+      "next": "r1",
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P0500",
+          "startByte": 11,
+          "endByte": 11,
+          "text": "!"
+        }
+      ],
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "P0500"
+        ],
+        "records": [
+          {
+            "kind": "TextSplice",
+            "id": "P0500",
+            "startByte": 11,
+            "endByte": 11,
+            "insertedText": "!",
+            "markAdjustments": []
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    {
+      "base": "r1",
+      "next": "r2",
+      "operations": [
+        {
+          "kind": "insert",
+          "parent": {
+            "kind": "block",
+            "id": "G1"
+          },
+          "index": 1,
+          "id": "Q",
+          "block": {
+            "type": "paragraph",
+            "text": "new child",
+            "markRuns": []
+          }
+        }
+      ],
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "Q",
+          "G1"
+        ],
+        "records": [
+          {
+            "kind": "Insert",
+            "id": "Q",
+            "parent": "G1",
+            "index": 1,
+            "block": {
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "new child",
+              "markRuns": []
+            }
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    {
+      "base": "r2",
+      "next": "r3",
+      "operations": [
+        {
+          "kind": "move",
+          "target": {
+            "kind": "block",
+            "id": "P0501"
+          },
+          "parent": {
+            "kind": "block",
+            "id": "G1"
+          },
+          "index": 2
+        }
+      ],
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "P0501",
+          "G0",
+          "G1"
+        ],
+        "records": [
+          {
+            "kind": "Move",
+            "id": "P0501",
+            "oldParent": "G0",
+            "oldIndex": 501,
+            "newParent": "G1",
+            "newIndex": 2
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    {
+      "base": "r3",
+      "next": "r4",
+      "operations": [
+        {
+          "kind": "delete",
+          "target": {
+            "kind": "block",
+            "id": "Q"
+          }
+        }
+      ],
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "Q",
+          "G1"
+        ],
+        "records": [
+          {
+            "kind": "Delete",
+            "rootId": "Q",
+            "parent": "G1",
+            "index": 1,
+            "removedPreorder": [
+              "Q"
+            ]
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    {
+      "base": "r4",
+      "next": "r5",
+      "operations": [
+        {
+          "kind": "move",
+          "target": {
+            "kind": "block",
+            "id": "After"
+          },
+          "parent": {
+            "kind": "root"
+          },
+          "index": 0
+        }
+      ],
+      "changes": {
+        "rootListChanged": true,
+        "affectedIds": [
+          "After"
+        ],
+        "records": [
+          {
+            "kind": "Move",
+            "id": "After",
+            "oldParent": null,
+            "oldIndex": 2,
+            "newParent": null,
+            "newIndex": 0
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    {
+      "base": "r7",
+      "next": "r8",
+      "operations": [
+        {
+          "kind": "insert",
+          "parent": {
+            "kind": "block",
+            "id": "G1"
+          },
+          "index": 1,
+          "id": "Z",
+          "block": {
+            "type": "paragraph",
+            "text": "mixed child",
+            "markRuns": []
+          }
+        },
+        {
+          "kind": "delete",
+          "target": {
+            "kind": "block",
+            "id": "P0501"
+          }
+        }
+      ],
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "Z",
+          "G1",
+          "P0501"
+        ],
+        "records": [
+          {
+            "kind": "Insert",
+            "id": "Z",
+            "parent": "G1",
+            "index": 1,
+            "block": {
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "mixed child",
+              "markRuns": []
+            }
+          },
+          {
+            "kind": "Delete",
+            "rootId": "P0501",
+            "parent": "G1",
+            "index": 2,
+            "removedPreorder": [
+              "P0501"
+            ]
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    }
+  ],
+  "gap": {
+    "baseRevision": "r6",
+    "next": "r7",
+    "changes": {
+      "rootListChanged": false,
+      "affectedIds": [
+        "N1"
+      ],
+      "records": [
+        {
+          "kind": "TextSplice",
+          "id": "N1",
+          "startByte": 15,
+          "endByte": 15,
+          "insertedText": "?",
+          "markAdjustments": []
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      }
+    }
+  }
+}
