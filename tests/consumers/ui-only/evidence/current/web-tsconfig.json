@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [],
+    "strict": true,
+    "noEmit": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": false,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "packages/ui/src/Button.tsx",
+    "packages/ui/src/Checkbox.tsx",
+    "packages/ui/src/Dialog.tsx",
+    "packages/ui/src/IconButton.tsx",
+    "packages/ui/src/NotificationRegion.tsx",
+    "packages/ui/src/Popover.tsx",
+    "packages/ui/src/StatusMessage.tsx",
+    "packages/ui/src/ThemeProvider.tsx",
+    "packages/ui/src/ToggleButton.tsx",
+    "packages/ui/src/Toolbar.tsx",
+    "packages/ui/src/buttons.tsx",
+    "packages/ui/src/notification-state.ts",
+    "packages/ui/src/selection-control.tsx",
+    "packages/ui/src/selection-controls.tsx",
+    "packages/ui/src/status.tsx"
+  ]
+}

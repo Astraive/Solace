@@ -1,0 +1,35 @@
+{
+  "checkerSha256": "3f40ba4954d73e2cd5fcdcdfff4575f9476f1f940be417ed3aa069139b3b8dc5",
+  "edges": [],
+  "inventoryComplete": false,
+  "manifestSha256": {
+    "Cargo.lock": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "Cargo.toml": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "bun.lock": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+    "package.json": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "packages/icons/package.json": "85a8136582d41f7d1da4921cb1c4683cdf096f094ee22ad6ea801b395086581d",
+    "packages/sdk/package.json": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd",
+    "packages/test-kit/package.json": "b81a92fc9e8454544e7770e95bb83c2806e18d916b31cc770fa2043d45782812",
+    "packages/ui/package.json": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64",
+    "rust-toolchain.toml": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+  },
+  "mode": "actual declared manifest graph",
+  "plannedOmissions": [],
+  "policySourceSha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8",
+  "presentMembers": [
+    "packages/icons",
+    "packages/sdk",
+    "packages/test-kit",
+    "packages/ui"
+  ],
+  "scope": "Manifest-declared internal edges only; not source-import, artifact, runtime or support qualification.",
+  "status": "Fail",
+  "violations": [
+    {
+      "code": "cargo-metadata-failed",
+      "detail": "Cargo metadata unavailable, timed out or invalid; no verified graph.",
+      "source": "Cargo.toml",
+      "target": ""
+    }
+  ]
+}
