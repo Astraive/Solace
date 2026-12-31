@@ -1,0 +1,725 @@
+{
+  "acceptedBase": {
+    "hardPrerequisite": {
+      "issue": 172,
+      "normalMerge": "d5bd906431dff8cca21b651e2649ae2dc402939c",
+      "status": "closed/completed"
+    },
+    "revision": "52f0216ccf8c46ad9237d6f0aabe75211a79a619",
+    "tree": "e01869b6e696dbd3450964f7030f5f60b03bf817"
+  },
+  "actualBrowser": {
+    "currentKeyed": {
+      "actualStageCount": 17,
+      "archive": "current-keyed-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "eea897f65e63eba75e63c1ace05eab9f1935bfdaf2ddac22c2068206f48faaca"
+      },
+      "bundle": {
+        "bytes": 86628,
+        "sha256": "6e00ee9420c4c30cef537c035ca189e65594cc8a98e9e5413b6ef8d58171bab2"
+      },
+      "consoleCount": 0,
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/tests/keyed-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5096,
+        "sha256": "eaca7014e96c5b4e33ed95d0a56474c212b4e279cc2a4132f2088bbb8cd849d1"
+      },
+      "pageErrorCount": 0,
+      "raw": {
+        "bytes": 5193645,
+        "sha256": "a8a13dad138350406b2f739f6df1161d2dcf6bef3d83d0b49b83ef2e0b1f6995"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 17779,
+            "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 14283,
+            "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/keyed-fixture.ts": {
+            "bytes": 9920,
+            "sha256": "1c98d7d81e567451c6f17c3eb5688aa6688c7178a1baf8b1a2fda2049e97455d"
+          },
+          "packages/dom/tests/run-keyed-browser.py": {
+            "bytes": 15990,
+            "sha256": "08efca3bf4588f78ad15acf0f880014248c223a7d2d8a7852cebfae3d8e48225"
+          },
+          "packages/dom/tests/tsconfig.keyed.json": {
+            "bytes": 310,
+            "sha256": "e6b2284166df096f76817517804762cb8fd47f1aff2150a4ca0e575f2c3cf9a1"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "aaa09ad639afaa3e9f2debebbf5656a9363f6233",
+        "status": "",
+        "tree": "44691fcfccadf896e49a18ceee02bbcd3b2f5fa4"
+      },
+      "status": "Pass"
+    },
+    "currentLegacy": {
+      "actualStageCount": 16,
+      "archive": "current-legacy-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "26f6f756adad223d856f3fbcd90f5cbccd45c85d54635a2101b8eaa268a2c944"
+      },
+      "bundle": {
+        "bytes": 86667,
+        "sha256": "c32ef0449d549ede2a45630c6026da6904937b6bc85eab0c0e96abb999537c46"
+      },
+      "consoleCount": 0,
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/tests/mount-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5096,
+        "sha256": "670a86378dd63a253543289f7b66dc3ef904e74408ae352bc9bffd44697ec83d"
+      },
+      "pageErrorCount": 0,
+      "raw": {
+        "bytes": 88470,
+        "sha256": "9b0b6f8f5f2f137c716cdcf222b05e5907d3fa7e58a47b49b8b2d7fbe70d5e41"
+      },
+      "requestCount": 0,
+      "sandboxActualArgsVerified": true,
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 17779,
+            "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 14283,
+            "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+          },
+          "packages/dom/tests/mount-expectations-v1.json": {
+            "bytes": 1157,
+            "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+          },
+          "packages/dom/tests/mount-fixture.ts": {
+            "bytes": 9709,
+            "sha256": "b34416443161f4ecdd3353bdc5b7c697f23710dedf1079882359f771c181c413"
+          },
+          "packages/dom/tests/run-mount-browser.py": {
+            "bytes": 14768,
+            "sha256": "4425d473e2bf2a880cfb6395a660edb914acae5e1384941c42cbbbf849a0a1c5"
+          },
+          "packages/dom/tests/tsconfig.json": {
+            "bytes": 310,
+            "sha256": "e9b3b8c005f7928bdb7a93ac03f8f80c3b5984e5ad57356fb6d9158d7405aba9"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "aaa09ad639afaa3e9f2debebbf5656a9363f6233",
+        "status": "",
+        "tree": "44691fcfccadf896e49a18ceee02bbcd3b2f5fa4"
+      },
+      "status": "Pass"
+    }
+  },
+  "distinctPriorActual": {
+    "first-green": {
+      "actualStageCount": 17,
+      "archive": "first-green-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "309caabfbed0e8f70e2a06d058bd4f6e3a636587ba37962e0b954a944aaec54c"
+      },
+      "bundle": {
+        "bytes": 86628,
+        "sha256": "6e00ee9420c4c30cef537c035ca189e65594cc8a98e9e5413b6ef8d58171bab2"
+      },
+      "exit": 0,
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/tests/keyed-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 5096,
+        "sha256": "eaca7014e96c5b4e33ed95d0a56474c212b4e279cc2a4132f2088bbb8cd849d1"
+      },
+      "raw": {
+        "bytes": 5193930,
+        "sha256": "2413af2535e3d28670a7baa73ec7479473cff60afadb1538638033b5c90c9b3c"
+      },
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 17779,
+            "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 14283,
+            "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/keyed-fixture.ts": {
+            "bytes": 9920,
+            "sha256": "1c98d7d81e567451c6f17c3eb5688aa6688c7178a1baf8b1a2fda2049e97455d"
+          },
+          "packages/dom/tests/run-keyed-browser.py": {
+            "bytes": 15990,
+            "sha256": "08efca3bf4588f78ad15acf0f880014248c223a7d2d8a7852cebfae3d8e48225"
+          },
+          "packages/dom/tests/tsconfig.keyed.json": {
+            "bytes": 310,
+            "sha256": "e6b2284166df096f76817517804762cb8fd47f1aff2150a4ca0e575f2c3cf9a1"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "52f0216ccf8c46ad9237d6f0aabe75211a79a619",
+        "status": " M packages/dom/src/mount.ts\n M packages/dom/tests/run-mount-browser.py\n?? packages/dom/src/reconcile.ts\n?? packages/dom/tests/keyed-expectations-v1.json\n?? packages/dom/tests/keyed-fixture.ts\n?? packages/dom/tests/run-keyed-browser.py\n?? packages/dom/tests/tsconfig.keyed.json\n",
+        "tree": "e01869b6e696dbd3450964f7030f5f60b03bf817"
+      },
+      "status": "Pass"
+    },
+    "unimplemented-red": {
+      "actualStageCount": 2,
+      "archive": "unimplemented-red-browser-receipt.json.gz",
+      "browserExecuted": true,
+      "buildLog": {
+        "bytes": 68,
+        "sha256": "67b0c3ed359369a83d2a7544399cf8b4ef6302fd09e887bd904f43bc77b34073"
+      },
+      "bundle": {
+        "bytes": 72646,
+        "sha256": "14cf0cf0a9ab63b00e992e8a7b8e13a5593f659da50ef34540459d5168a7cbea"
+      },
+      "exit": 1,
+      "failureCode": "baseline-keyed-ready",
+      "graph": {
+        "externalImports": 0,
+        "inputs": [
+          "packages/dom/src/mount.ts",
+          "packages/dom/tests/keyed-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "metafile": {
+        "bytes": 4742,
+        "sha256": "1a6813420d213d31f5869f1d5622335b467fa13e6ae2997df4df3ff0e07ba339"
+      },
+      "raw": {
+        "bytes": 6911,
+        "sha256": "cdf9a56028993ced1e912541405d3b08ecc3637cbf2a9b14f5a35eb1fae5e7d2"
+      },
+      "source": {
+        "pins": {
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/adr/dom-input-contract.md": {
+            "bytes": 26617,
+            "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 15163,
+            "sha256": "4ae0e3d064b9a44511cbe355e11d4be46c62f3d562ca18ced1e2d93babd123ff"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/keyed-fixture.ts": {
+            "bytes": 9920,
+            "sha256": "1c98d7d81e567451c6f17c3eb5688aa6688c7178a1baf8b1a2fda2049e97455d"
+          },
+          "packages/dom/tests/run-keyed-browser.py": {
+            "bytes": 15990,
+            "sha256": "08efca3bf4588f78ad15acf0f880014248c223a7d2d8a7852cebfae3d8e48225"
+          },
+          "packages/dom/tests/tsconfig.keyed.json": {
+            "bytes": 310,
+            "sha256": "e6b2284166df096f76817517804762cb8fd47f1aff2150a4ca0e575f2c3cf9a1"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/scripts/check-headless.ts": {
+            "bytes": 15759,
+            "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "52f0216ccf8c46ad9237d6f0aabe75211a79a619",
+        "status": "?? packages/dom/tests/keyed-expectations-v1.json\n?? packages/dom/tests/keyed-fixture.ts\n?? packages/dom/tests/run-keyed-browser.py\n?? packages/dom/tests/tsconfig.keyed.json\n",
+        "tree": "e01869b6e696dbd3450964f7030f5f60b03bf817"
+      },
+      "status": "Fail"
+    }
+  },
+  "independentReview": {
+    "QA": "PASS exact clean aaa09ad: all 19 pins in each receipt, actual emitted graph/bundle/logs and sandbox scope; normalized every observed row and all eight independent desk states, independently derived stable wrapper/Text counts from actual tokens, checked exact native localized mutation and held gap/mixed no-write, six full actual command/results, native unrelated selection, four captures/teardown. All 16 legacy actual stage objects matched previous qualified observations. No duplicate runtime."
+  },
+  "issue": "https://github.com/Astraive/Solace/issues/173",
+  "measuredSource": {
+    "featurePaths": [
+      "packages/dom/src/mount.ts",
+      "packages/dom/src/reconcile.ts",
+      "packages/dom/tests/keyed-expectations-v1.json",
+      "packages/dom/tests/keyed-fixture.ts",
+      "packages/dom/tests/run-keyed-browser.py",
+      "packages/dom/tests/run-mount-browser.py",
+      "packages/dom/tests/tsconfig.keyed.json"
+    ],
+    "revision": "aaa09ad639afaa3e9f2debebbf5656a9363f6233",
+    "slices": [
+      "5da27e05982eb4994e479dfa39d4d8cb62791902",
+      "d811d09eed8267df540c112ed3e473879d65f6a1",
+      "aaa09ad639afaa3e9f2debebbf5656a9363f6233"
+    ],
+    "status": "clean before/after both browser targets",
+    "tree": "44691fcfccadf896e49a18ceee02bbcd3b2f5fa4"
+  },
+  "metadataOnly": "This packet does not change clean measured code, fixture or runner; actual outputs are retained separately from prior dirty/Fail and current Not run controls.",
+  "notQualified": [
+    "editable keyed input",
+    "marked/rich content",
+    "arbitrary mixed structural rendering",
+    "selection mapping/history",
+    "unobserved external writes before observer delivery or next delta drain",
+    "focused/moved/deleted node restoration",
+    "virtualization/latency/throughput",
+    "public installed DOM package or root registration",
+    "actual Rust/WASM engine",
+    "framework/other platform/physical AT"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 9729,
+      "sha256": "b01d3ed3e973afa04fb8cb265950b274c005a5e16fbef1d5bd34111f0ddfdf81"
+    },
+    "current-keyed-browser-receipt.json.gz": {
+      "bytes": 270491,
+      "sha256": "042fc59c76110b6a3cf825e6a0cb7c02ffd7917eb188074bd5dbb78b4b8da1b0"
+    },
+    "current-keyed-metafile.json": {
+      "bytes": 5096,
+      "sha256": "eaca7014e96c5b4e33ed95d0a56474c212b4e279cc2a4132f2088bbb8cd849d1"
+    },
+    "current-legacy-browser-receipt.json.gz": {
+      "bytes": 3872,
+      "sha256": "804097a6fb26d02467ab605af6264ef29e6f23cbc1507c6010e22711c4cc37b7"
+    },
+    "current-legacy-metafile.json": {
+      "bytes": 5096,
+      "sha256": "670a86378dd63a253543289f7b66dc3ef904e74408ae352bc9bffd44697ec83d"
+    },
+    "first-green-browser-receipt.json.gz": {
+      "bytes": 270538,
+      "sha256": "36828c0330e7d3f352848d561de678310dbb9c11150b4e33fcf72a136a8cb35b"
+    },
+    "optimized-python-not-run.json": {
+      "bytes": 464,
+      "sha256": "1918580e33d23d7eb268297c9a47fd97071ccaf53c476ea8dd9623481fb3d280"
+    },
+    "tool-and-cache-identity.json": {
+      "bytes": 796,
+      "sha256": "b8fddcf192fd6b23b107a40ae2a2343a5192947b430063b0510746f48a5ea1ef"
+    },
+    "unimplemented-red-browser-receipt.json.gz": {
+      "bytes": 2244,
+      "sha256": "1314427dc09522e3d33101080161f445e47606bc9a2a2b5bc4d6ef844b3fc936"
+    },
+    "unimplemented-red-metafile.json": {
+      "bytes": 4742,
+      "sha256": "1a6813420d213d31f5869f1d5622335b467fa13e6ae2997df4df3ff0e07ba339"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 8494,
+      "sha256": "8cba284c77e8ede99e8e7f49f8178fc90f0fdb58841c14785626e89528016a9f"
+    },
+    "wrong-browser-not-run.json": {
+      "bytes": 3649,
+      "sha256": "44e267a2d038b62e9e6fdaeec4f7df07bae5707d29aaa125b83ac0f7052bcd28"
+    }
+  },
+  "prelaunchControls": {
+    "optimized-python-not-run.json": {
+      "browserExecuted": false,
+      "exit": 4,
+      "failureCode": "optimized-python-refused",
+      "raw": {
+        "bytes": 464,
+        "sha256": "1918580e33d23d7eb268297c9a47fd97071ccaf53c476ea8dd9623481fb3d280"
+      },
+      "status": "Not run"
+    },
+    "wrong-browser-not-run.json": {
+      "browserExecuted": false,
+      "exit": 4,
+      "failureCode": "reviewed-tool-pin",
+      "raw": {
+        "bytes": 3649,
+        "sha256": "44e267a2d038b62e9e6fdaeec4f7df07bae5707d29aaa125b83ac0f7052bcd28"
+      },
+      "status": "Not run"
+    }
+  },
+  "schema": "solace.dom003-scoped-keyed-projection-qualification-v1",
+  "scope": {
+    "authority": "Injected deterministic original recording through actual accepted public checked SDK source; no engine or network, no separate mutable document authority",
+    "baselineRows": 1006,
+    "baselineTextNodes": 1004,
+    "display": "Opt-in read-only known group and unmarked paragraph display; text-only affected stable index, localized single structural records, explicit complete recovery, finite 10000-row profile",
+    "flatGroupParagraphs": 1000,
+    "observedCaptureCount": 4,
+    "observedCommandCount": 6,
+    "originalBindingProfile": "dom003-original-keyed-recording-v1"
+  },
+  "sourceAdmission": {
+    "independentDeskBank": {
+      "bytes": 20124,
+      "disposition": "Independent QA compared all eight positive known states, six full ordered compact records and missed gap, matched original owner fixture and current observed row/state semantics.",
+      "sha256": "176de9c43c197dd037bce304d4eb7cf4d8277ae1ac503581cc41f0e3463b05a7",
+      "status": "Not run; independently predeclared desk review, not runtime input"
+    },
+    "originalFixtureAndProcedurePins": {
+      "packages/dom/tests/keyed-expectations-v1.json": {
+        "bytes": 8536,
+        "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+      },
+      "packages/dom/tests/keyed-fixture.ts": {
+        "bytes": 9920,
+        "sha256": "1c98d7d81e567451c6f17c3eb5688aa6688c7178a1baf8b1a2fda2049e97455d"
+      },
+      "packages/dom/tests/run-keyed-browser.py": {
+        "bytes": 15990,
+        "sha256": "08efca3bf4588f78ad15acf0f880014248c223a7d2d8a7852cebfae3d8e48225"
+      },
+      "packages/dom/tests/tsconfig.keyed.json": {
+        "bytes": 310,
+        "sha256": "e6b2284166df096f76817517804762cb8fd47f1aff2150a4ca0e575f2c3cf9a1"
+      }
+    },
+    "ownerFixture": {
+      "bytes": 8536,
+      "path": "packages/dom/tests/keyed-expectations-v1.json",
+      "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+    },
+    "permission": "Scoped owner-approved DOM-003 original synthetic local source/test qualification, no external data or platform claim.",
+    "purpose": "Original synthetic local plain Unicode rows, invented IDs/labels, deterministic checked records and fixture/test procedure. No user documents, external assets or additional package/license use."
+  },
+  "status": "Pass, only the scoped local synthetic checked recording and actual current Chromium targets described",
+  "ticket": "DOM-003",
+  "verification": {
+    "frozen": {
+      "exit": 0,
+      "ignoreScripts": true,
+      "lockUnchanged": true,
+      "offline": true,
+      "packages": 12
+    },
+    "lockAndManifestPins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      }
+    },
+    "logArchive": "verification-logs.json.gz",
+    "repository": {
+      "exit": 0
+    },
+    "rootBootstrap": {
+      "exit": 0,
+      "expectations": 125,
+      "failed": 0,
+      "passed": 17
+    },
+    "rootCheck": {
+      "exit": 0
+    },
+    "sdkCurrent": {
+      "exit": 0,
+      "expectations": 1175,
+      "failed": 0,
+      "passed": 143,
+      "strictSourceFiles": 102,
+      "strictTestFiles": 275
+    },
+    "strictKeyed": {
+      "checkedFiles": 107,
+      "exit": 0
+    },
+    "strictLegacy": {
+      "checkedFiles": 107,
+      "exit": 0
+    },
+    "toolCache": "tool-and-cache-identity.json",
+    "unimplementedStrictRed": {
+      "checkedFiles": 106,
+      "code": "TS2353",
+      "exit": 1
+    }
+  }
+}
