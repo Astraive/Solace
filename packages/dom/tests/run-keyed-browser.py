@@ -22,7 +22,7 @@ def source(red):
     paths=["packages/dom/src/mount.ts","packages/dom/tests/keyed-expectations-v1.json","packages/dom/tests/keyed-fixture.ts",
            "packages/dom/tests/run-keyed-browser.py","packages/dom/tests/tsconfig.keyed.json","docs/architecture/adr/dom-input-contract.md",
            *[f"packages/sdk/src/{n}.ts" for n in SDK],"packages/sdk/package.json","packages/sdk/scripts/check-headless.ts","package.json","bun.lock"]
-    if not red:paths.append("packages/dom/src/reconcile.ts")
+    if not red:paths.extend(("packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts"))
     return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"status":subprocess.check_output(["git","status","--porcelain","--untracked-files=all"],cwd=ROOT).decode(),"pins":{n:read(ROOT/n) for n in sorted(paths)}}
 
 def literal_rows(bank,revision,dirty=False):
@@ -66,7 +66,7 @@ def main():
         (out/"build.log").write_bytes(built.stdout+built.stderr);result.update(buildExit=built.returncode,buildLog=read(out/"build.log"));require(built.returncode==0,"actual-keyed-browser-build")
         graph=json.loads(meta.read_bytes());result.update(bundle=read(bundle),metafile=read(meta));
         expected={"packages/dom/tests/keyed-fixture.ts","packages/dom/src/mount.ts",*[f"packages/sdk/src/{n}.ts" for n in SDK]}
-        if not args.unimplemented_red:expected.add("packages/dom/src/reconcile.ts")
+        if not args.unimplemented_red:expected.update(("packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts"))
         require(set(graph["inputs"])==expected and len(graph["outputs"])==1 and not next(iter(graph["outputs"].values()))["imports"],"actual-keyed-graph-scope")
         result["graph"]={"inputs":sorted(graph["inputs"]),"externalImports":0}
         from playwright.sync_api import sync_playwright

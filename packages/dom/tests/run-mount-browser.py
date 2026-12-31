@@ -16,7 +16,7 @@ def require(ok,reason):
     if not ok:raise RuntimeError(reason)
 def read(path):return pin(path.read_bytes())
 def source():
-    paths=["packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/tests/mount-fixture.ts","packages/dom/tests/mount-expectations-v1.json",
+    paths=["packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts","packages/dom/tests/mount-fixture.ts","packages/dom/tests/mount-expectations-v1.json",
            "packages/dom/tests/tsconfig.json","packages/dom/tests/run-mount-browser.py","docs/architecture/adr/dom-input-contract.md",
            "packages/sdk/src/index.ts","packages/sdk/src/session.ts","packages/sdk/src/commands.ts","packages/sdk/src/changes.ts",
            "packages/sdk/src/extensions.ts","packages/sdk/src/selection.ts","packages/sdk/src/effects.ts","packages/sdk/src/document-io.ts",
@@ -46,7 +46,7 @@ def main():
         (out/"build.log").write_bytes(built.stdout+built.stderr);result["buildExit"]=built.returncode
         result["buildLog"]=read(out/"build.log");require(built.returncode==0,"actual-browser-build")
         graph=json.loads(meta.read_bytes());result["bundle"]=read(bundle);result["metafile"]=read(meta)
-        expected_inputs={"packages/dom/tests/mount-fixture.ts","packages/dom/src/mount.ts","packages/dom/src/reconcile.ts",*[f"packages/sdk/src/{name}.ts" for name in ("index","session","commands","changes","extensions","selection","effects","document-io")]}
+        expected_inputs={"packages/dom/tests/mount-fixture.ts","packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts",*[f"packages/sdk/src/{name}.ts" for name in ("index","session","commands","changes","extensions","selection","effects","document-io")]}
         require(set(graph["inputs"])==expected_inputs and len(graph["outputs"])==1 and not next(iter(graph["outputs"].values()))["imports"],"actual-graph-scope")
         result["graph"]={"inputs":sorted(graph["inputs"]),"externalImports":0}
         from playwright.sync_api import sync_playwright

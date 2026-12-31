@@ -22,7 +22,7 @@ def require(ok,reason):
     if not ok:raise RuntimeError(reason)
 def git(*a):return subprocess.check_output(["git",*a],cwd=ROOT).decode().strip()
 def source(red):
-    names=["packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/tests/selection-expectations-v1.json","packages/dom/tests/selection-fixture.ts",
+    names=["packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts","packages/dom/tests/selection-expectations-v1.json","packages/dom/tests/selection-fixture.ts",
            "packages/dom/tests/run-selection-browser.py","packages/dom/tests/tsconfig.selection.json","packages/dom/tests/selection-pending-expectations-v1.json","packages/dom/tests/selection-duplicate-expectations-v1.json","docs/architecture/adr/dom-input-contract.md",
            "docs/architecture/contracts/selection-offsets.md","docs/architecture/document-engine.md",*[f"packages/sdk/src/{n}.ts" for n in SDK],
            "packages/sdk/package.json","packages/sdk/scripts/check-headless.ts","package.json","bun.lock"]
@@ -50,7 +50,7 @@ def main():
         result["supplementFixtures"]={"pending":pin(extra_raw),"duplicate":pin(duplicate_raw)};bundle=out/"fixture.mjs";meta=out/"metafile.json"
         built=subprocess.run([str(bun),"build","packages/dom/tests/selection-fixture.ts","--target=browser","--format=esm","--outfile="+str(bundle),"--metafile="+str(meta)],cwd=ROOT,capture_output=True,timeout=60)
         (out/"build.log").write_bytes(built.stdout+built.stderr);result.update(buildExit=built.returncode,buildLog=read(out/"build.log"));require(built.returncode==0,"actual-selection-browser-build")
-        graph=json.loads(meta.read_bytes());result.update(bundle=read(bundle),metafile=read(meta));expected={"packages/dom/tests/selection-fixture.ts","packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/src/selection-map.ts",*[f"packages/sdk/src/{n}.ts" for n in SDK]}
+        graph=json.loads(meta.read_bytes());result.update(bundle=read(bundle),metafile=read(meta));expected={"packages/dom/tests/selection-fixture.ts","packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/dom/src/input/before-input.ts","packages/dom/src/selection-map.ts",*[f"packages/sdk/src/{n}.ts" for n in SDK]}
         require(set(graph["inputs"])==expected and len(graph["outputs"])==1 and not next(iter(graph["outputs"].values()))["imports"],"actual-selection-graph-scope")
         result["graph"]={"inputs":sorted(graph["inputs"]),"externalImports":0}
         from playwright.sync_api import sync_playwright
