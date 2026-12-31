@@ -1,0 +1,89 @@
+{
+  "name": "solace-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens": {
+      "types": "./dist/tokens/tokens.d.ts",
+      "import": "./dist/tokens/tokens.js",
+      "default": "./dist/tokens/tokens.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/ThemeProvider.d.ts",
+      "import": "./dist/theme/ThemeProvider.js",
+      "default": "./dist/theme/ThemeProvider.js"
+    },
+    "./buttons": {
+      "types": "./dist/buttons/buttons.d.ts",
+      "import": "./dist/buttons/buttons.js",
+      "default": "./dist/buttons/buttons.js"
+    },
+    "./selection-controls": {
+      "types": "./dist/selection-controls/selection-controls.d.ts",
+      "import": "./dist/selection-controls/selection-controls.js",
+      "default": "./dist/selection-controls/selection-controls.js"
+    },
+    "./status": {
+      "types": "./dist/status/status.d.ts",
+      "import": "./dist/status/status.js",
+      "default": "./dist/status/status.js"
+    },
+    "./theme.css": {
+      "types": "./dist/css/theme.css.d.ts",
+      "import": "./dist/css/theme.css",
+      "default": "./dist/css/theme.css"
+    },
+    "./buttons.css": {
+      "types": "./dist/css/buttons.css.d.ts",
+      "import": "./dist/css/buttons.css",
+      "default": "./dist/css/buttons.css"
+    },
+    "./selection-controls.css": {
+      "types": "./dist/css/selection-controls.css.d.ts",
+      "import": "./dist/css/selection-controls.css",
+      "default": "./dist/css/selection-controls.css"
+    },
+    "./status.css": {
+      "types": "./dist/css/status.css.d.ts",
+      "import": "./dist/css/status.css",
+      "default": "./dist/css/status.css"
+    }
+  },
+  "files": [
+    "dist/buttons/Button.d.ts",
+    "dist/buttons/IconButton.d.ts",
+    "dist/buttons/buttons.d.ts",
+    "dist/buttons/buttons.js",
+    "dist/css/buttons.css",
+    "dist/css/buttons.css.d.ts",
+    "dist/css/selection-controls.css",
+    "dist/css/selection-controls.css.d.ts",
+    "dist/css/status.css",
+    "dist/css/status.css.d.ts",
+    "dist/css/theme.css",
+    "dist/css/theme.css.d.ts",
+    "dist/selection-controls/Checkbox.d.ts",
+    "dist/selection-controls/ToggleButton.d.ts",
+    "dist/selection-controls/selection-control.d.ts",
+    "dist/selection-controls/selection-controls.d.ts",
+    "dist/selection-controls/selection-controls.js",
+    "dist/status/NotificationRegion.d.ts",
+    "dist/status/StatusMessage.d.ts",
+    "dist/status/notification-state.d.ts",
+    "dist/status/status.d.ts",
+    "dist/status/status.js",
+    "dist/theme/ThemeProvider.d.ts",
+    "dist/theme/ThemeProvider.js",
+    "dist/tokens/token-data.d.ts",
+    "dist/tokens/tokens.d.ts",
+    "dist/tokens/tokens.js"
+  ],
+  "peerDependencies": {
+    "react": "19.3.1"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26"
+  }
+}

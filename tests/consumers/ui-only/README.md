@@ -44,3 +44,82 @@ The acceptance outcome remains **Not run** until the actual separate
 compile, local archive install, typed/direct graph and genuine browser
 receipts are sealed, and **Hold** for package registration until the final
 accepted source and its independent reviews are available.
+
+## Historical staged actual qualification
+
+The isolated procedure measured commit
+`240a7b77fb404656a7d2891724b385a51f109832`, tree
+`764ba22203a8bd11e7111fbb8b8525458f2e3f04`, with the unchanged accepted
+nine-export source and root lock identified above. The staged artifact
+qualification passed in the actual local fixture. This is **not** qualification
+of a later accepted UI surface or an integrated workspace package; that
+remains on Hold until serial source/export re-admission and a fresh actual
+artifact/consumer run.
+
+The two deterministic local tar archives were each 9,761 bytes, with
+SHA-256 `591ccad7b199e2de326c904250311adbf15559be8b70a53af8bce75cbfe8bb95`
+and 28 exact regular roles. The five JS entries have independently emitted
+type declarations; the four CSS entries explicitly export their own
+side-effect-only `*.css.d.ts` conditions, never a wildcard ambient type.
+Their runtime import/default files are byte-identical to the original CSS.
+The token-only graph contains the two admitted data modules during owner
+build and two actual inputs in its installed consumer bundle. Exact 26 values
+and missing-role refusal passed in native Bun and sandboxed Chromium, with
+no React, UI SDK, CSS or engine runtime input in that token-only graph.
+
+The actual installed named Button/ThemeProvider host compiled 40 contributing
+inputs; the 29 reported relative source edges to 26 absent output inputs
+were independently verified as nonexternal, same-package, real regular
+`@ui-sdk/core/dist/` JS files omitted from the emitted bundle. This is not a
+claim that the vendor dependency is absent. The actual emitted JS import
+scan has no unresolved imports. The three deliberate compile-only graph
+controls refused engine and test-kit external imports and stray CSS; no
+negative authority was executed.
+
+The real browser's four host computed snapshots cover baseline before
+opt-in, opt-in, one-scope theme switch and restore. The six local served
+assets were the exact actual token/host outputs and the two unchanged
+installed CSS bytes. Although the compiler also emitted a stylesheet, that
+extracted output was separately recorded, not served in place of the exact
+opt-in installed styles. All host baseline styles and authored sample values
+remained exact. Native Tab, Enter, Space, Shift+Tab and pointer controls
+observed 11 actions, 27 trusted events and the intended five local action
+records; native disabled neither focused nor activated. Three actual CDP
+accessibility-tree inventories and named button role checks passed; three
+actual PNGs are retained. No physical speech, agent route, device or editor
+behavior is inferred.
+
+Reproduce from the **exact measured source** (or explicitly re-admit changed
+source/exports and measure anew) using the pinned Bun/Chromium, verified
+Playwright interpreter and authorized preserved exact package cache:
+
+```sh
+"$PYTHON_WITH_PLAYWRIGHT" -B tests/consumers/ui-only/run_consumer.py \
+  --bun-executable "$BUN_EXECUTABLE" \
+  --browser-executable "$BROWSER_EXECUTABLE" \
+  --cache-dir "$VERIFIED_BUN_CACHE" \
+  --receipt-dir "$FRESH_EXTERNAL_RECEIPT_DIR"
+```
+
+The original pinned Bun declaration checker selected its nearest physical
+DOM-free config even with a raw web-configuration option. The actual web
+compilation uses exact physical external mirrors of the admitted source
+files and exact inherited token/web options; mirror bytes were reverified,
+and no consumer resolves from the compiler mirror. The package-lock fixtures
+project the **eight full existing accepted registry rows** without changing
+their raw bytes, adding only an external fixture workspace and, for the host,
+the actual local archive record with its exact SRI. They are projected
+fixtures, not a new resolver output. All four actual fresh offline frozen
+installs verified the 1,223 physical external package files per install
+against the preserved approved cache inventories. The real earlier
+unseeded offline resolver refusal, missing CSS type refusal and original
+strict graph audit refusal remain separately recorded as Fail; missing
+browser and optimized checker had actual exit 4, Not run. No later pass
+relabeled those outcomes.
+
+See [exact staged qualification](evidence/staged/qualification-v1.json) and
+the associated compressed raw receipts, actual compiler metafiles, original
+safe logs (incidental absolute-path-bearing originals retain digest/extent
+only), exact projected external locks/configs and actual screenshots. No
+third-party package source, compiled vendor bundle or distributable package
+archive is tracked here.

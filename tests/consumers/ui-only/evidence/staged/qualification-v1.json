@@ -1,0 +1,524 @@
+{
+  "acceptedRevision": "789dcd055db7268556c0ece4afa24a949567463e",
+  "acceptedTree": "fe7eabee89e26cd7a9690119fd8e0a247e002741",
+  "actualArchive": {
+    "bytes": 9761,
+    "sha256": "591ccad7b199e2de326c904250311adbf15559be8b70a53af8bce75cbfe8bb95"
+  },
+  "actualArchiveMemberCount": 28,
+  "actualAttempts": {
+    "formal-240a7b7": {
+      "browserExecuted": true,
+      "failure": null,
+      "receipt": {
+        "bytes": 136465,
+        "sha256": "df56cc3ba04f6a22fda3761bbf25433d97fea6da4e96c001104cba4c0603b3e9"
+      },
+      "status": "Pass"
+    },
+    "formal-b163772": {
+      "browserExecuted": false,
+      "failure": "compiler-seed-install-exit:1",
+      "receipt": {
+        "bytes": 9631,
+        "sha256": "66096e5d8e0c9f7dcbf44d9d40371ee08c62da82b8533cfdf5087ae834f6100f"
+      },
+      "status": "Fail"
+    },
+    "formal-dacee2d": {
+      "browserExecuted": false,
+      "failure": "unexpected-consumer-import",
+      "receipt": {
+        "bytes": 77910,
+        "sha256": "e6731603e60dc791c028ea2668c1ba4505df279909de41ac14d40210a2c7d0a0"
+      },
+      "status": "Fail"
+    },
+    "formal-fbc709a": {
+      "browserExecuted": false,
+      "failure": "typed-public-web-exit:1",
+      "receipt": {
+        "bytes": 58417,
+        "sha256": "fa8b67beab1b62a2e0c297ad9cc2b1765bdd6bb12556ee508bad0db248ae5cf0"
+      },
+      "status": "Fail"
+    }
+  },
+  "actualBrowserSummary": {
+    "accessibilitySnapshots": 3,
+    "nativeActions": 11,
+    "requestPaths": [
+      "/token.html",
+      "/token.js",
+      "/host.html",
+      "/host.js",
+      "/theme.css",
+      "/buttons.css"
+    ],
+    "screenshots": {
+      "keyboard-focus.png": {
+        "bytes": 23948,
+        "sha256": "9478fc7d1a3fa8416c2917c09467fb96173860bdfbfa186e04d6d62fbcf5479a"
+      },
+      "scopes-dark.png": {
+        "bytes": 23353,
+        "sha256": "f5cb172b8994d9c339a78f2961b7bc62561082901b85d091cc9411041d5faea1"
+      },
+      "scopes-restored.png": {
+        "bytes": 23351,
+        "sha256": "98f8035b4aa2635d94c0bda3cbda434fc0a41bda4a9972ba40668faccae720f6"
+      }
+    },
+    "stages": 4,
+    "trustedEvents": 27,
+    "version": "156.0.8078.159"
+  },
+  "actualGraphSummary": {
+    "engine": {
+      "actualGraphAudit": "Fail",
+      "actualRefusal": "forbidden-engine-workspace-testkit-import",
+      "inputCount": 0
+    },
+    "host": {
+      "actualGraphAudit": "Pass",
+      "distinctPrunedTargets": 26,
+      "inputCount": 40,
+      "prunedSourceEdgeCount": 29
+    },
+    "stray-css": {
+      "actualGraphAudit": "Fail",
+      "actualRefusal": "unexpected-token-consumer-input",
+      "inputCount": 0
+    },
+    "test-kit": {
+      "actualGraphAudit": "Fail",
+      "actualRefusal": "forbidden-engine-workspace-testkit-import",
+      "inputCount": 0
+    },
+    "tokens": {
+      "actualGraphAudit": "Pass",
+      "distinctPrunedTargets": 0,
+      "inputCount": 2,
+      "prunedSourceEdgeCount": 0
+    }
+  },
+  "compilerMetaInventory": 15,
+  "currentRootLock": {
+    "bytes": 3477,
+    "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+  },
+  "files": {
+    "artifact-manifest.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 2827,
+        "sha256": "b685d8009638eaee64d36593eb76f8c8342d1e9e3fa81ddcd6fab6f9281a2543"
+      },
+      "stored": {
+        "bytes": 2827,
+        "sha256": "b685d8009638eaee64d36593eb76f8c8342d1e9e3fa81ddcd6fab6f9281a2543"
+      }
+    },
+    "compiler-lock.txt": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 1978,
+        "sha256": "33bdd80567eea0cd1c2b1418e53fce18a7a81c43359f1b909f709e6c800951a4"
+      },
+      "stored": {
+        "bytes": 1978,
+        "sha256": "33bdd80567eea0cd1c2b1418e53fce18a7a81c43359f1b909f709e6c800951a4"
+      }
+    },
+    "compiler-manifest.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 347,
+        "sha256": "3113a129631cf7b66268e77f729b6519be9bb19547ceb575c8d029334308d406"
+      },
+      "stored": {
+        "bytes": 347,
+        "sha256": "3113a129631cf7b66268e77f729b6519be9bb19547ceb575c8d029334308d406"
+      }
+    },
+    "compiler-metafiles.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 57831,
+        "sha256": "4bb4bb7d1af576c07445d7a7958ed25038f675ea8ba932f8ce7979446ec0116a"
+      },
+      "stored": {
+        "bytes": 4026,
+        "sha256": "3a360fcccc8700d9ab9928203cf786e3fc5fdc735de053c14cd7b778556d3814"
+      }
+    },
+    "consumer-lock.txt": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 2243,
+        "sha256": "b3caedc9f578de0a7168c89ca756d11437f556202f38bf9449a5c5da4319aa19"
+      },
+      "stored": {
+        "bytes": 2243,
+        "sha256": "b3caedc9f578de0a7168c89ca756d11437f556202f38bf9449a5c5da4319aa19"
+      }
+    },
+    "consumer-manifest.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 325,
+        "sha256": "ee7731c64f93928f77646a0c8dc2fb5e30a77d6e2839d1ab5175342c6ede0423"
+      },
+      "stored": {
+        "bytes": 325,
+        "sha256": "ee7731c64f93928f77646a0c8dc2fb5e30a77d6e2839d1ab5175342c6ede0423"
+      }
+    },
+    "formal-240a7b7-receipt.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 136465,
+        "sha256": "df56cc3ba04f6a22fda3761bbf25433d97fea6da4e96c001104cba4c0603b3e9"
+      },
+      "stored": {
+        "bytes": 18431,
+        "sha256": "f1322e9a1a9301062aa8b57409c8900d5d9b7f868cf4cf366c2b375974ee5ab1"
+      }
+    },
+    "formal-b163772-receipt.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 9631,
+        "sha256": "66096e5d8e0c9f7dcbf44d9d40371ee08c62da82b8533cfdf5087ae834f6100f"
+      },
+      "stored": {
+        "bytes": 3502,
+        "sha256": "0a919664b94ce98d443126c77b4f250f5df058da0e6979eb1a4edfd44b9f38dd"
+      }
+    },
+    "formal-dacee2d-receipt.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 77910,
+        "sha256": "e6731603e60dc791c028ea2668c1ba4505df279909de41ac14d40210a2c7d0a0"
+      },
+      "stored": {
+        "bytes": 13528,
+        "sha256": "55098a82582f38bca9782c66a003801716694aab2b1954685acd4bee57e1eb4b"
+      }
+    },
+    "formal-fbc709a-receipt.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 58417,
+        "sha256": "fa8b67beab1b62a2e0c297ad9cc2b1765bdd6bb12556ee508bad0db248ae5cf0"
+      },
+      "stored": {
+        "bytes": 10954,
+        "sha256": "49e5115bbd8c21dc22d092bdbe0ffa6b8a2803c18575cfe52466b483b4ab44a5"
+      }
+    },
+    "keyboard-focus.png": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 23948,
+        "sha256": "9478fc7d1a3fa8416c2917c09467fb96173860bdfbfa186e04d6d62fbcf5479a"
+      },
+      "stored": {
+        "bytes": 23948,
+        "sha256": "9478fc7d1a3fa8416c2917c09467fb96173860bdfbfa186e04d6d62fbcf5479a"
+      }
+    },
+    "optimized-240a7b7-receipt.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 410,
+        "sha256": "dae8af470eb32d3d25586a2c27882856e7981d0ac18113fdb6e177844cd06bc5"
+      },
+      "stored": {
+        "bytes": 410,
+        "sha256": "dae8af470eb32d3d25586a2c27882856e7981d0ac18113fdb6e177844cd06bc5"
+      }
+    },
+    "scopes-dark.png": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 23353,
+        "sha256": "f5cb172b8994d9c339a78f2961b7bc62561082901b85d091cc9411041d5faea1"
+      },
+      "stored": {
+        "bytes": 23353,
+        "sha256": "f5cb172b8994d9c339a78f2961b7bc62561082901b85d091cc9411041d5faea1"
+      }
+    },
+    "scopes-restored.png": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 23351,
+        "sha256": "98f8035b4aa2635d94c0bda3cbda434fc0a41bda4a9972ba40668faccae720f6"
+      },
+      "stored": {
+        "bytes": 23351,
+        "sha256": "98f8035b4aa2635d94c0bda3cbda434fc0a41bda4a9972ba40668faccae720f6"
+      }
+    },
+    "token-compiler-config.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 361,
+        "sha256": "43e3a89d756b46c675d1318546be60d7d91df231e22eb9fd8b10a4da93f57eb2"
+      },
+      "stored": {
+        "bytes": 361,
+        "sha256": "43e3a89d756b46c675d1318546be60d7d91df231e22eb9fd8b10a4da93f57eb2"
+      }
+    },
+    "verification-logs.json.gz": {
+      "encoding": "gzip",
+      "raw": {
+        "bytes": 116234,
+        "sha256": "9a80c0219e40ba72799882b3650328696b53b9eda76594463d6e40e7ca9865c4"
+      },
+      "stored": {
+        "bytes": 14905,
+        "sha256": "44e959a63c5df0e0e03dca9598bd721cec0d238f528f4a911efba28fe43df96b"
+      }
+    },
+    "web-compiler-config.json": {
+      "encoding": "identity",
+      "raw": {
+        "bytes": 831,
+        "sha256": "fc370a1a4413da042a8ac7d2f26e034e9a028b3c0afa4ef65f447acffec309a9"
+      },
+      "stored": {
+        "bytes": 831,
+        "sha256": "fc370a1a4413da042a8ac7d2f26e034e9a028b3c0afa4ef65f447acffec309a9"
+      }
+    }
+  },
+  "independentReviews": "Final staged named reviewer dispositions are recorded separately by the parent; no owner approval or final package registration represented here.",
+  "logInventory": {
+    "omittedPathBearing": 19,
+    "retainedExact": 234,
+    "total": 253
+  },
+  "measuredRevision": "240a7b77fb404656a7d2891724b385a51f109832",
+  "measuredSourcePins": {
+    "bun.lock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "docs/architecture/monorepo-layout.md": {
+      "bytes": 5481,
+      "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+    },
+    "docs/design/monochrome-token-contract.md": {
+      "bytes": 7980,
+      "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+    },
+    "docs/standards/design-system.md": {
+      "bytes": 3839,
+      "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+    },
+    "package.json": {
+      "bytes": 471,
+      "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+    },
+    "packages/ui/package.json": {
+      "bytes": 1268,
+      "sha256": "901af40070bc9670ae5014389a90145282b8c77b799e5181e8e13bdbdea2dbcd"
+    },
+    "packages/ui/src/Button.tsx": {
+      "bytes": 3210,
+      "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+    },
+    "packages/ui/src/Checkbox.tsx": {
+      "bytes": 897,
+      "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+    },
+    "packages/ui/src/IconButton.tsx": {
+      "bytes": 390,
+      "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+    },
+    "packages/ui/src/NotificationRegion.tsx": {
+      "bytes": 3016,
+      "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+    },
+    "packages/ui/src/StatusMessage.tsx": {
+      "bytes": 1573,
+      "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+    },
+    "packages/ui/src/ThemeProvider.tsx": {
+      "bytes": 1766,
+      "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+    },
+    "packages/ui/src/ToggleButton.tsx": {
+      "bytes": 833,
+      "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+    },
+    "packages/ui/src/buttons.css": {
+      "bytes": 2955,
+      "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+    },
+    "packages/ui/src/buttons.tsx": {
+      "bytes": 144,
+      "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+    },
+    "packages/ui/src/notification-state.ts": {
+      "bytes": 4574,
+      "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+    },
+    "packages/ui/src/selection-control.tsx": {
+      "bytes": 774,
+      "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+    },
+    "packages/ui/src/selection-controls.css": {
+      "bytes": 1887,
+      "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+    },
+    "packages/ui/src/selection-controls.tsx": {
+      "bytes": 289,
+      "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+    },
+    "packages/ui/src/status.css": {
+      "bytes": 2575,
+      "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+    },
+    "packages/ui/src/status.tsx": {
+      "bytes": 470,
+      "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+    },
+    "packages/ui/src/theme.css": {
+      "bytes": 948,
+      "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+    },
+    "packages/ui/src/token-data.ts": {
+      "bytes": 1783,
+      "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+    },
+    "packages/ui/src/tokens.ts": {
+      "bytes": 2927,
+      "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+    },
+    "packages/ui/tsconfig.json": {
+      "bytes": 292,
+      "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+    },
+    "packages/ui/tsconfig.web.json": {
+      "bytes": 331,
+      "sha256": "4f0374faa7a33e005477b75a2d30f48fdde717147616959c6749b8d040d12dc8"
+    },
+    "tests/consumers/ui-only/README.md": {
+      "bytes": 2963,
+      "sha256": "8aba2b5c044fe2bf59bf88877093b3761c484e2055b20b93f8c002ec96257f3f"
+    },
+    "tests/consumers/ui-only/browser_host.py": {
+      "bytes": 13750,
+      "sha256": "838d6fe16ab78441f0333852babbc10aa47ac76de5403ebf2eddab3f36f33c9c"
+    },
+    "tests/consumers/ui-only/engine-leak.mjs": {
+      "bytes": 158,
+      "sha256": "267d7ab45209d707fa0d00082dcc6b3b594ab911fb919b90cd3015e9766ac77c"
+    },
+    "tests/consumers/ui-only/expectations-v1.json": {
+      "bytes": 25192,
+      "sha256": "bdaecc32910d0bb29b91ada91d3034de7fda1c85172ba6ea0b3982af9046f14a"
+    },
+    "tests/consumers/ui-only/host.html": {
+      "bytes": 758,
+      "sha256": "e62963526fe1cdeb07fd16737377cbbf8309f9f39cbc7c571e0d79803614e2f1"
+    },
+    "tests/consumers/ui-only/host.tsx": {
+      "bytes": 2074,
+      "sha256": "2cac3ab1845a44c79730461cebf5b5f14377e45e2c223f5bd4deab998ddf5aeb"
+    },
+    "tests/consumers/ui-only/pack_roles.py": {
+      "bytes": 2877,
+      "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+    },
+    "tests/consumers/ui-only/package_stage.py": {
+      "bytes": 14480,
+      "sha256": "866e6dab3ca927062ea32e48e86fea9e8a4577de0ed2078d254c87f660dc3253"
+    },
+    "tests/consumers/ui-only/run_consumer.py": {
+      "bytes": 27343,
+      "sha256": "91a5d8a21bb216598ff1ec8bcd33839947654501e2dd038f9c53cfbebc713615"
+    },
+    "tests/consumers/ui-only/runtime-refusals.mjs": {
+      "bytes": 326,
+      "sha256": "8fcd03930d6c5196210ee746f23c86d3c3bcca744449893c9353b8519f1cd16a"
+    },
+    "tests/consumers/ui-only/stray-css.mjs": {
+      "bytes": 112,
+      "sha256": "33e69829cd3a0a3166c1a989bccdae77eb3d830f210e3b47dbd5ed027f0638ff"
+    },
+    "tests/consumers/ui-only/test-kit-leak.mjs": {
+      "bytes": 187,
+      "sha256": "eff4ff1dc6e0139e8347b96c5e7804a3e51702ba71123ae4935f3137aef9f26e"
+    },
+    "tests/consumers/ui-only/test_lock_projection.py": {
+      "bytes": 2878,
+      "sha256": "6558956dbfbb88fe057d1e714de3f9259af17047e274af6cbde5d3a255ecfa4c"
+    },
+    "tests/consumers/ui-only/test_pack_roles.py": {
+      "bytes": 1890,
+      "sha256": "05cf8616c09eb1a8a13246a03c72743472e4f7e4c3b9e06e58a0036751272126"
+    },
+    "tests/consumers/ui-only/test_package_stage.py": {
+      "bytes": 8245,
+      "sha256": "45a5cefbc69d86f439e205bf7c4283c0c211880bab88659468c4ccd8c3b813aa"
+    },
+    "tests/consumers/ui-only/token-types.ts": {
+      "bytes": 355,
+      "sha256": "674a3221badffc69e582002b0f3545dc32d463668ee90dee305912f740bfcbb9"
+    },
+    "tests/consumers/ui-only/tokens.mjs": {
+      "bytes": 660,
+      "sha256": "a2532cac1f48d7c599aab7d10e5031d5c41acd22faafa75d04e7d67153075049"
+    },
+    "tests/consumers/ui-only/types-negative.tsx": {
+      "bytes": 425,
+      "sha256": "1f9f6c9f18cd9e6a59499057d51c300242f28d8cfc97ffbce94d1236b94397ad"
+    },
+    "tests/consumers/ui-only/types-positive.tsx": {
+      "bytes": 1471,
+      "sha256": "1a83f6ee8287a2b9aa3ac234e5b65bf74989866381c1ddec02891b7dc8cc6f37"
+    }
+  },
+  "measuredTree": "764ba22203a8bd11e7111fbb8b8525458f2e3f04",
+  "preflightNotRun": {
+    "missing-240a7b7": {
+      "actualExit": 4,
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "reason": "Missing browser prerequisite (original error contains local path)",
+      "receipt": {
+        "bytes": 523,
+        "sha256": "9a5f919c09acd4cabf983f8b728cd10f5e72258b08e5c8d07b571113dc0efc5f"
+      },
+      "retainedExact": false
+    },
+    "optimized-240a7b7": {
+      "actualExit": 4,
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "reason": "optimized-python-refused",
+      "receipt": {
+        "bytes": 410,
+        "sha256": "dae8af470eb32d3d25586a2c27882856e7981d0ac18113fdb6e177844cd06bc5"
+      },
+      "retainedExact": true
+    }
+  },
+  "qualificationNotes": [
+    "Eight exact accepted registry records projected byte-for-byte into external synthetic compiler/consumer lock; this is not new resolver output. Actual fresh frozen offline installs and complete 1223 external physical file inventory each independently verified; local tar SRI exact.",
+    "Physical external compiler mirrors are exact admitted original source copies under separately resolved accepted token/web configs, NOT runtime source aliases. No source rewriting. Actual emitted JS import scan independently verifies expected producer external imports; Bun metadata output import omissions remain raw.",
+    "Actual host graph reports 29 verified noncontributing source edges to 26 distinct same-core physical JavaScript targets. Narrow host-only policy; they are not runtime inputs. Graph 40 actual inputs. Token-only 2 actual inputs and no runtime external dependencies.",
+    "Four explicit side-effect CSS declarations contain only export {}; (newline); runtime import/default map exact original CSS, no wildcard or implicit global styles. Host browser uses actual compiled JS and explicit installed CSS bytes; compiler extracted stylesheet output separately identified, not actually served.",
+    "Historical genuine Fail control attempts remain Fail; missing/optimized controls actual exit4 Not run. See exact raw receipt pins. Path-bearing logs omitted, not silently edited. No compiled third-party source or local tar distribution in this packet."
+  ],
+  "schema": "solace.ui015.private-staged-qualification.v1",
+  "scope": "Historical isolated staged local private package only. No workspace registration, npm publication, current later accepted package claim, engine, desktop/device or physical AT.",
+  "status": "Pass (staged only); Hold for actual package registration and current later-source qualification",
+  "ticket": "#229 UI-015"
+}
