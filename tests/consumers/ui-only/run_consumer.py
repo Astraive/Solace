@@ -107,6 +107,26 @@ def verify_lock_rows(current,accepted,package_name=None):
     return {name:rows[name][-1] for name in sorted(REGISTRY)}
 
 
+def exact_registry_installs(owners,env):
+    # Inspect physical installed package roles, not just projected lock
+    # records or the presence of manifest/version fields.
+    cache=Path(env["BUN_INSTALL_CACHE_DIR"]).resolve()
+    observed={}
+    for name in sorted(REGISTRY):
+        aliases=[p for p in (cache/name).iterdir() if p.is_symlink()]
+        require(len(aliases)==1,"approved-cache-package-alias:"+name)
+        original=aliases[0].resolve(strict=True)
+        require(original.is_relative_to(cache),"cache-alias-escape")
+        reference=inventory(original)
+        require(reference and all("sha256" in row for row in reference.values()),"nonregular-registry-tree")
+        for owner in owners:
+            physical=(owner/"node_modules"/name).resolve(strict=True)
+            require(physical.is_relative_to(owner.resolve()) and inventory(physical)==reference,
+                    "installed-registry-tree-drift:"+name)
+        observed[name]={"regularFiles":len(reference),"inventory":pin(manifest_bytes(reference))}
+    return observed
+
+
 def vendor_pins(owner,expected):
     rows={}
     for name,wanted in expected["basis"]["vendorPins"].items():
@@ -237,9 +257,10 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
     registry=verify_lock_rows(lock_rows,accepted,PACKAGE)
     tar=read(stage["tar"])
     installed=clean/"node_modules"/PACKAGE
+    registry_trees=exact_registry_installs((seed,clean),env)
     receipt["install"]={"seed":verify_installed(seed/"node_modules"/PACKAGE,stage["files"],tar),
         "frozen":verify_installed(installed,stage["files"],tar),"lock":pin(consumer_lock),
-        "registryIntegrity":registry,"vendor":vendor_pins(clean,expected),"sourceFallback":False,
+        "registryIntegrity":registry,"exactRegistryTrees":registry_trees,"vendor":vendor_pins(clean,expected),"sourceFallback":False,
         "lockOrigin":"Exact accepted registry row projection plus actual local tar SHA512 SRI; both fresh frozen installs actually verified."}
     run([bun,"check","--no-script","-p","tsconfig.json"],clean,env,logs,steps,"typed-public-web")
     run([bun,"check","--no-script","-p","tsconfig.tokens.json"],clean,env,logs,steps,"typed-token-no-dom")
@@ -298,7 +319,8 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
             receipt["actualBrowser"]=run_browser(actual,asset_paths,expected,out)
         finally:actual.close()
     require(read(clean/"bun.lock")==consumer_lock
-            and verify_installed(installed,stage["files"],tar)==receipt["install"]["frozen"],
+            and verify_installed(installed,stage["files"],tar)==receipt["install"]["frozen"]
+            and exact_registry_installs((seed,clean),env)==registry_trees,
             "installed-artifact-or-lock-changed")
 
 
@@ -350,15 +372,18 @@ def prepare_compiler(bun,out,env,logs,steps,expected,accepted):
         result[role]={"sourcePins":files,"physicalConfig":pin(read(mirror/"tsconfig.json")),
                       "resolvedCompilerOptions":opts}
     evidence={"manifest":pin(read(owner/"package.json")),"lock":pin(lock),
-        "registryIntegrity":registry,"vendor":vendor_pins(owner,expected),"mirrors":result,
+        "registryIntegrity":registry,"exactRegistryTrees":exact_registry_installs((seed,owner),env),
+        "vendor":vendor_pins(owner,expected),"mirrors":result,
         "lockOrigin":"Exact eight accepted full raw registry rows + external fixture workspace row; no fresh resolver claim."}
     return compiler_roots,evidence
 
 
-def verify_compiler_after(roots,evidence):
+def verify_compiler_after(roots,evidence,env):
     owner=roots["token"].parent
     require(pin(read(owner/"package.json"))==evidence["manifest"]
-            and pin(read(owner/"bun.lock"))==evidence["lock"],"compiler-manifest-or-lock-changed")
+            and pin(read(owner/"bun.lock"))==evidence["lock"]
+            and exact_registry_installs((owner.parent/"compiler-seed",owner),env)==evidence["exactRegistryTrees"],
+            "compiler-manifest-or-lock-changed")
     for role,root in roots.items():
         mirror=evidence["mirrors"][role]
         require(pin(read(root/"tsconfig.json"))==mirror["physicalConfig"],"compiler-config-changed")
@@ -425,9 +450,9 @@ def main():
         receipt["staged"]={"sourceManifest":pin(read(ROOT/"packages/ui/package.json")),
             "artifactManifest":manifest,"exactFilesRepeat":True,"exactTarRepeat":True,
             "producers":[one["producer"],two["producer"]],"archives":[one["archive"],two["archive"]]}
-        verify_compiler_after(compiler_roots,compiler_evidence)
+        verify_compiler_after(compiler_roots,compiler_evidence,env)
         actual_consumers(bun,browser,"1.62.0",out,env,logs,steps,receipt,one,accepted,expected)
-        verify_compiler_after(compiler_roots,compiler_evidence)
+        verify_compiler_after(compiler_roots,compiler_evidence,env)
         require(source_state(expected)==before and inventory(cache)==initial_cache,
                 "source-or-shared-cache-changed")
         receipt.update(actualStatus="Pass",acceptedSourceAndSharedCacheUnchanged=True)
