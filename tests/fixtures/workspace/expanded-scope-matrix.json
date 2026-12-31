@@ -1,0 +1,1031 @@
+{
+  "schema": "solace.workspace.expanded-scope-matrix.v1",
+  "issue": 82,
+  "ticket": "WORK-014",
+  "status": "Not run",
+  "qualification": "Original synthetic decision-review expectation fixture only. No implementation, current product support, release, competitor parity, deployment or actual runtime.",
+  "acceptedSource": {
+    "revision": "53f9e71844c07583fb8cddf4338d4c07bfdd5bf7",
+    "tree": "69942ec43ef29706e928257d2a795e96a8604f6b",
+    "hardPrerequisite": {
+      "number": 64,
+      "liveState": "closed/completed"
+    },
+    "pins": {
+      "docs/architecture/decisions/workspace-product-scope.md": {
+        "bytes": 16460,
+        "sha256": "dc32c024969e95f1cf1da49d95edf99804479794caa9aa0d27ca3830bc6fedd1"
+      },
+      "tests/fixtures/workspace/local-journey.json": {
+        "bytes": 20785,
+        "sha256": "1c748096f12b5a9d4c7e36691fcf8be8d57bb417181413ed9b0d1590e29a242a"
+      },
+      "docs/architecture/workspace-and-sync.md": {
+        "bytes": 3355,
+        "sha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d"
+      },
+      "docs/product/vision.md": {
+        "bytes": 3830,
+        "sha256": "e3b52ab40e78c9e4a5712c5d54f215dc64412fdbb38decae026665ef7cfc70d5"
+      },
+      "docs/architecture/decisions/workspace-boundaries.md": {
+        "bytes": 12459,
+        "sha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8"
+      },
+      "docs/architecture/contracts/portable-format.md": {
+        "bytes": 20417,
+        "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+      },
+      "docs/architecture/contracts/codec-migration.md": {
+        "bytes": 6243,
+        "sha256": "7fac0097418c757db7c9cee18bae294f954651f9add28a68821c89e1e435b1e3"
+      },
+      "docs/architecture/decisions/storage-authority.md": {
+        "bytes": 19546,
+        "sha256": "1188cae2011bcdfc2e5cdfb08fbd657635c940af05ba3a66579396598fff7edc"
+      },
+      "docs/architecture/decisions/synchronization-scope.md": {
+        "bytes": 19982,
+        "sha256": "bce3d90af47a6cce615f0f9700321a5143d741be014c9502507018a49f72ae58"
+      },
+      "docs/architecture/decisions/self-host-service-authority.md": {
+        "bytes": 28359,
+        "sha256": "eb8ac46c8c5908780d65d61e1bf42073c5b7d7d64011619d502bec6ed94baca2"
+      },
+      "docs/project/management/delivery/acceptance-gates.md": {
+        "bytes": 3436,
+        "sha256": "7763406a5f14180cc001d1465fca8bafc161d314ce80eeb2c8e3c417b3309ee1"
+      },
+      "docs/project/management/planning/milestones.md": {
+        "bytes": 3446,
+        "sha256": "2bf385d2f99fa8d6ca9144dda65cc47d48e1172e0f51c023587db7b0e19d88e0"
+      },
+      "docs/quality/target-matrix.md": {
+        "bytes": 15051,
+        "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+      },
+      "docs/standards/claim-status.md": {
+        "bytes": 4503,
+        "sha256": "119fac26fb4f1a7507726fc41cb8f432a04ccf94a627f531d6836a92d33985df"
+      },
+      "docs/architecture/mcp-sdk-boundary.md": {
+        "bytes": 30412,
+        "sha256": "6f79069cb02a8ff6044a4c21e76ee9401f4bbe584c4a29753032378268383bdb"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.toml": {
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      }
+    }
+  },
+  "baselineScopeCopy": {
+    "source": "WORK-001 local-only minimum and independently configured self-host; actual accepted S0\u2013S5 policies pinned, not current runtime or release support.",
+    "localJourneyFixture": "workspace-local-journey@1",
+    "requiresHostedAccount": false,
+    "requiresOptionalService": false,
+    "s5CriterionIds": [
+      "S5.1",
+      "S5.2",
+      "S5.3",
+      "S5.C1"
+    ],
+    "s5ConditionalCriterion": "S5.C1 only when independently approved TONY scope; otherwise explicit exclusion/Hold under existing policy.",
+    "existingGateCriteriaChanged": false,
+    "optionalProfilesRequiredByS5": [],
+    "newOptionalReleaseSupportClaims": []
+  },
+  "candidateTargetClasses": {
+    "local-browser": "Real browser/OS and local storage authority, versions/configuration to be approved and pinned.",
+    "configured-private-self-host": "Actual isolated explicitly configured service and named real client; selected deployment/storage/auth scope.",
+    "explicit-publication-profile": "Separate disposable publication topology and actual public read-only client routes, never baseline private deployment.",
+    "separately-qualified-multi-peer-clients": "Actual distinct named clients/peers with selected protocol and authorization/reconciliation scope.",
+    "packaged-desktop": "Actual packaged Tauri/WebView OS target and native local authority; browser/simulator insufficient.",
+    "separately-approved-notification-transport": "Actual selected disposable transport only after destination/credentials/data policy review.",
+    "separately-approved-external-connection": "Actual selected scoped provider API/connection only after explicit approval; no account assumed.",
+    "separately-approved-provider": "Actual reviewed provider/egress mode separately from local processing, using synthetic disposable data.",
+    "separately-approved-agent-host": "Actual approved optional injected host and protocol/transport/runtime receipt, no implicit service.",
+    "separately-approved-disposable-deployment": "Actual named disposable topology and configuration, release not implied."
+  },
+  "profileAdmission": "Owner scope and exact independent approval; each proposed target remains unsupported/Not run until applicable actual receipts, independent review and explicit release decision. Priorities are sequencing guidance, not implementation approval or change to mandatory gates.",
+  "profiles": [
+    {
+      "id": "nested-pages",
+      "label": "Nested page tree and navigation",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Workspace page IDs, scope, parent/rank/index and page lifecycle are outside portable block ancestry; a checked move updates one scoped tree, never the document's block order.",
+      "interoperabilityAndLoss": "Portable document export does not carry workspace page routes, page hierarchy, aliases or sibling order; separate hierarchy export and explicit remapping are required.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          529,
+          530,
+          601,
+          602
+        ]
+      },
+      "positiveExpected": "Atomic same-scope nested move, stable child page/document IDs and accessible navigation after restart; independent local storage and separately authorized server target.",
+      "negativeExpected": "Cycle, depth, wrong-scope/unauthorized move refuses with prior hierarchy and children unchanged.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "private-page-lifecycle",
+      "label": "Private navigation, metadata and recoverable trash",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Host-owned favorites, recents, page title/identity treatments, archive/trash retention and scope switching; per-actor navigation is not document data.",
+      "interoperabilityAndLoss": "Export of a single portable document carries neither personal navigation nor trash/retention, title or icon host metadata unless a separate reviewed profile declares it.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          531,
+          532,
+          603,
+          604,
+          605
+        ]
+      },
+      "positiveExpected": "Scoped private recents/favorites and accessible page metadata; archive, restore and restart with the original content/asset closure and explicit lifecycle state.",
+      "negativeExpected": "Bad scope, expired restore or unauthorized purge cannot reveal/restore/delete another page; no implicit overwrite.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "knowledge-links-wiki",
+      "label": "Links, backlinks and wiki verification",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Index exact accepted source revision and stable link targets; wiki owner and verification/expiry metadata is workspace-local; derived backlinks are authorization-filtered projections.",
+      "interoperabilityAndLoss": "Single-document export cannot establish identity/permission of linked pages or preserve derived graph/verification state; report unresolved references and retain original source.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          533,
+          534,
+          535,
+          606,
+          607
+        ]
+      },
+      "positiveExpected": "Bounded update/rebuild and removal preserve source+target IDs; review verification expiry and accessible backlink/wikilink navigation.",
+      "negativeExpected": "Deleted/inaccessible target or changed verified revision refuses unauthorized link discovery; no stale count or automatic verification refresh.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "workspace-search",
+      "label": "Durable scoped search and quick navigation",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Local or server index is a rebuildable projection of committed allowed content, not an editing authority or authorization bypass.",
+      "interoperabilityAndLoss": "Portable document export has content, not index/ranking/recent queries; an index must be rebuilt from admitted content, never imported as authority.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          536,
+          537,
+          608
+        ]
+      },
+      "positiveExpected": "Rebuild plus incremental rename/edit/tombstone yields matching scoped query results and accessible keyboard navigation against named index revision.",
+      "negativeExpected": "Inaccessible row, revoked permission or stale index cannot expose hit text/counts or previous actor's queries.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "committed-page-history",
+      "label": "Durable revision history and restore",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Immutable committed page checkpoints, attributable retention and compare/restore under host authority; not transient editor undo/redo or sync metadata.",
+      "interoperabilityAndLoss": "Single portable document is a selected snapshot, not retained history, actor/audit data or engine lineage; importing cannot recreate old session authority.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          538,
+          539,
+          609
+        ]
+      },
+      "positiveExpected": "Bounded retained checkpoints and authorized comparison; restore as new committed revision preserving earlier records and verified closure.",
+      "negativeExpected": "Expired/missing checkpoint or revoked restore refuses without exposing history or partially mutating current page.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "typed-data-source",
+      "label": "Separate typed database schema, rows and properties",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Canonical workspace data-source identity and revisioned property schema, typed values, stable option IDs, dates/timezone, people/asset references and generated metadata; editor table blocks do not become databases.",
+      "interoperabilityAndLoss": "Portable v1 block envelope alone does not represent these rows, property types, schema, permissions or assets' durable bytes; own versioned data format/mapping and explicit refusal/loss preview.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          540,
+          541,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          610,
+          611
+        ]
+      },
+      "positiveExpected": "Scoped row and field transaction with exact schema revision, bounds/null/type, reviewed previewed schema migration, and accessible host edit controls; separate local/server receipts.",
+      "negativeExpected": "Wrong type/schema/revision, infeasible migration or inaccessible field rejects atomically; no null coercion, lost row or partial conversion.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "derived-data",
+      "label": "Relations, rollups, formulas and task dependencies",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Distinct canonical relationship IDs, scope, optional inverse link, bounded typed expression/derived evaluation and task dependencies; no executable user code or editor-schema authority.",
+      "interoperabilityAndLoss": "Document/CSV only conveys selected reviewed values, not relation graph, aggregations, formula definitions/evaluation or dependencies by default; preview loss and preserve source.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          548,
+          549,
+          550,
+          551,
+          552,
+          556,
+          620,
+          621
+        ]
+      },
+      "positiveExpected": "Exact deterministic scalar grammar and dependency invalidation, authorized relation/inverse and aggregate calculation, task dependency ordering and accessible navigation.",
+      "negativeExpected": "Cyclic/over-budget/invalid formula or inaccessible relation refuses; no partial aggregate or cross-scope inference.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "canonical-row-views",
+      "label": "Independent database views and accessible visualizations",
+      "proposedPriority": "P2",
+      "primaryOwner": "apps/web",
+      "relatedOwners": [
+        "crates/solace-storage",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Shared/private view descriptors over canonical row/query identity: grid/list/group/board/calendar/gallery/timeline/chart/dashboard are projections; only checked typed row updates alter values.",
+      "interoperabilityAndLoss": "Single-document or flat export does not promise sort/group/filter/layout, private view override, assets, chart or calendar fidelity; distinguish data and presentation exports.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          553,
+          554,
+          555,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617,
+          618,
+          619
+        ]
+      },
+      "positiveExpected": "One exact canonical dataset yields bounded stable filter/sort/pagination/group with per-view accessible keyboard interaction; calendar view is not external provider integration.",
+      "negativeExpected": "Unauthorized linked source, hidden properties, out-of-bound query, stale row movement or absent assets fail without disclosure or view-owned data mutation.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "templates",
+      "label": "Reusable page and database templates",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Template snapshot, scope, defaults, optional child/reference copy policy and source revision; instantiation authorizes fresh page/row IDs, not clone of privileges.",
+      "interoperabilityAndLoss": "Portable content can be an admitted template ingredient, not a claim to preserve template ID, defaults, recurrence, external links or grants.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          557,
+          622
+        ]
+      },
+      "positiveExpected": "Review template preview then instantiate fresh scoped IDs and remap approved internal references; original remains unchanged; recurrence separate workflow profile.",
+      "negativeExpected": "Forbidden source reference, stale template or unapproved external relation refuses, no permission inheritance or partial child tree.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "csv-and-forms",
+      "label": "Scoped tabular interchange and form submissions",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-server"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Typed CSV mapping, staged row conversion, separate form version/questions/response owner and submission capability; a submitter is not automatically a row reader.",
+      "interoperabilityAndLoss": "CSV has explicit limited typed fidelity; formulas, rich content, relations, assets, permissions and exact null/date distinctions may be unsupported. Non-representable inputs retain original bytes and require a report before approval.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          558,
+          559,
+          560,
+          623,
+          624
+        ]
+      },
+      "positiveExpected": "Preview exact row/column/mapping, validate and commit staged rows once; authorized bounded accessible form input and response read separately tested.",
+      "negativeExpected": "Bad format/type, duplicate/replayed form submission, unauthorized request or partial import rejects or holds without hidden coercion/read access.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "sharing-administration",
+      "label": "Scoped sharing, ACLs, membership and protection",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "crates/solace-storage",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Resource-specific current grants and explicit inheritance/deny/revocation across workspace/page/database/row/property; scope/lock/export policy is server-owned, never a UI affordance or portable ID.",
+      "interoperabilityAndLoss": "Portable export does not disclose actor credentials, membership, ACL data, protected properties or audit records; export/reimport is separately authorized and does not copy grants.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          561,
+          562,
+          563,
+          564,
+          565,
+          625,
+          626
+        ]
+      },
+      "positiveExpected": "Independent disposable identity/resource matrix with current inherited/direct precedence, one-time invite, lock/content-only and explicit non-color UI/denial evidence.",
+      "negativeExpected": "Expired/revoked/wrong-workspace actor, restore/move/export attempt or unauthorized property/read count is refused at every service route with unrelated data unchanged.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "governance-enterprise",
+      "label": "Optional governance, audit and external identity",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "crates/solace-storage",
+        "apps/web",
+        "infra"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Separate configured operator identity-provider/domain/deprovisioning and scoped audit-event policy; forwarding is explicit optional integration, not automatic external data egress.",
+      "interoperabilityAndLoss": "Do not embed credentials, identity claims, security events or external audit sinks in portable content; archive/support data needs constrained redaction and retention.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          571,
+          572,
+          594
+        ]
+      },
+      "positiveExpected": "Independent review/qualify selected operator identity, revocation, attributable bounded audit and opt-in forwarding policy; no enterprise compliance conclusion.",
+      "negativeExpected": "Forged identity/domain, revoked actor or unapproved forwarding destination rejects before access/egress; local editor remains available independently.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "publication",
+      "label": "Explicit public page/site publication and revocation",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "crates/solace-storage",
+        "apps/web",
+        "infra"
+      ],
+      "proposedTargetClasses": [
+        "explicit-publication-profile"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Default private. Separate publication IDs/slugs and policy-versioned approved source revision, descendants/assets/discoverability; reviewed optional hostname is separate from private deployment.",
+      "interoperabilityAndLoss": "Document export is not live publication; private grants, drafts, assets not explicitly approved, comments and server state never become public automatically.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          575,
+          576,
+          577,
+          578,
+          627,
+          628
+        ]
+      },
+      "positiveExpected": "Disposable owner preview of exact allowed content+asset closure, publication scope, public read-only route, separate revocation and cache/asset/hostname qualification.",
+      "negativeExpected": "Unauthorized child/asset, conflicting slug, revoked public link or stale cache route refuses/no disclosure; unconfigured host remains private.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "discussion-review",
+      "label": "Anchored comments, reactions and suggested edits",
+      "proposedPriority": "P1",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Scoped comment/reply/reaction and proposal IDs; anchors reference accepted stable block/range identity, may be explicitly orphaned. Suggestion authoring is not approval or core mutation.",
+      "interoperabilityAndLoss": "Codec document snapshot does not include discussion actor data, review state or pending operations; do not invent or rebind missing identities, preserve source if unsupported.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          579,
+          580,
+          581,
+          582,
+          629,
+          630
+        ]
+      },
+      "positiveExpected": "Authorized comment/mention/reaction lifecycle, anchor update/orphan and suggest/preview/accept once at current revision through checked core; accessible status and rejection proof.",
+      "negativeExpected": "Deleted anchor, stale suggestion, unauthorized mention/reader or denied approval leaves document and other actors' data unchanged; no hidden edit.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "collaboration-presence",
+      "label": "Distinct multi-peer content, review and ephemeral presence",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-sync",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host",
+        "separately-qualified-multi-peer-clients"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Ephemeral scoped presence/selection and replicated proposals use checked core and reviewed reconciliation; presence is not permission, persistence or accepted document state.",
+      "interoperabilityAndLoss": "Portable export carries current document semantics, not collaborator presence, per-peer authorization or replica state; separate format/metadata qualification.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          599,
+          631,
+          632
+        ]
+      },
+      "positiveExpected": "Independent actual same-profile multi-peer/concurrency, disconnect, authorized review consistency, convergence and non-color-distinguished accessible presence with revocation.",
+      "negativeExpected": "Revoked/out-of-order peer or deleted anchor cannot leak state, synthesize a caret or claim sync/durability from transport; hold unsupported merge.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "selective-offline",
+      "label": "Selective local offline page/asset inventory",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "crates/solace-sync",
+        "apps/web",
+        "apps/desktop"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "packaged-desktop",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Actor/workspace-scoped explicit selection of page IDs/optional descendants and asset completeness; independent durable local pointer versus remote acknowledged revision.",
+      "interoperabilityAndLoss": "Document export alone does not establish complete offline subtree, binaries, quota/pinning or permission freshness; never silently fetch unavailable related data.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          583,
+          600,
+          633,
+          634
+        ]
+      },
+      "positiveExpected": "Actual selective local download, interruption/quota/restart, exact asset completeness, and explicit authorization reconciliation; physical packaged desktop scope independently qualified.",
+      "negativeExpected": "Stale/revoked permission, missing asset or interrupted quota fails or shows partial, not complete; no silent full-subtree download or unauthorized read.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "notifications-reminders",
+      "label": "Per-actor inbox, mentions and reminder occurrences",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host",
+        "separately-approved-notification-transport"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Private inbox, follow preferences and occurrence ID/timezone, bounded authorized dispatch; email/push are opt-in independent transports, not required local dependencies.",
+      "interoperabilityAndLoss": "Portable document cannot carry actor inbox/reply subscriptions/provider tokens or guarantee reminder delivery; no external notification side effects on import.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          584,
+          585,
+          586,
+          587,
+          595,
+          635,
+          636
+        ]
+      },
+      "positiveExpected": "Bounded local/authorized inbox and reminder scheduling/cancel state, dedup and permission recheck; separately actual opt-in transport only if approved.",
+      "negativeExpected": "Canceled/expired/revoked or duplicate occurrence cannot reach unintended actor; no invented delivered status or external message.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "bounded-workflows",
+      "label": "Typed workflows, buttons and recurrence",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "crates/solace-storage",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Versioned allowlisted trigger/actions and explicit operator/actor policy with simulation, step/recursion/time/rate budgets, outbox, pause/cancel and dedup; no arbitrary scripts or hidden editor mutation.",
+      "interoperabilityAndLoss": "Document/CSV export does not include executable rules, scheduled state, run data or credentials; imported descriptions are inert until separately reviewed and authorized.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          588,
+          589,
+          590,
+          591,
+          637,
+          638
+        ]
+      },
+      "positiveExpected": "Preview and simulate exact finite rules; qualify commit, dedup, cancellation, timeout and recurrence as separately observable authorized run.",
+      "negativeExpected": "Cycle/over-budget, stale/revoked context or duplicate run refuses no unauthorized side effect; unknown outcome remains unknown.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "migration-export",
+      "label": "Multi-page migration, hierarchy interchange and print",
+      "proposedPriority": "P1",
+      "primaryOwner": "apps/web",
+      "relatedOwners": [
+        "crates/solace-codec",
+        "crates/solace-storage"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Explicit host scope, original archive inventory, bounded staged parse/preview and selected formats Markdown/HTML/CSV/PDF; codec only reviewed document conversion, host lifecycle separate.",
+      "interoperabilityAndLoss": "Report document/asset/structure/metadata and unsupported schema losses per source format, preserve original bytes. Never silently convert opaque/required features, drop fields or treat rendered PDF/HTML as full editable backup.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          596,
+          639,
+          640,
+          641
+        ]
+      },
+      "positiveExpected": "Original synthetic multi-page staged candidate, non-destructive loss preview, accepted output and separate authorized destination; compare known canonical content and explicit asset/fidelity limits.",
+      "negativeExpected": "Malformed/archive traversal/unapproved external resource, unsupported required data, unapproved loss or destination collision rejects without partially replacing pages.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "synced-fragments",
+      "label": "Canonical synced fragment references",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-storage",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Canonical source/destination and scope identity, reference vs detached-copy distinction, exact authorized read/edit of original. Never create second editable authority from a projection.",
+      "interoperabilityAndLoss": "Portable snapshot cannot guarantee external reference availability, permissions or round-trip link semantics; explicit unresolved/read-only or approved copy/loss report.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          597,
+          598
+        ]
+      },
+      "positiveExpected": "Authorized source projection, edit through original checked authority and stable reference/destination identities at exact revisions.",
+      "negativeExpected": "Deleted/revoked/missing source remains unavailable/orphan, no data leak/rebind or implicit duplicate edit.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "external-connections",
+      "label": "Scoped external API, webhooks, calendar and mail",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-storage"
+      ],
+      "proposedTargetClasses": [
+        "configured-private-self-host",
+        "separately-approved-external-connection"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Explicit versioned API/resource scope, separate connection identity/credential lifecycle, approved destinations, conservative bounded outbound policy; calendar and mail integration distinct from internal views/inbox.",
+      "interoperabilityAndLoss": "Portable content never includes service credentials or automatically reconnects/replays external actions. Export handoff and read-only provider mapping have explicit limitations.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          566,
+          573,
+          592,
+          642,
+          645,
+          646
+        ]
+      },
+      "positiveExpected": "Separate read/write capability review and actual selected connection fixture only after approval: resource/audience binding, revoke, idempotency, rate/pagination, output redaction; no endpoint selected here.",
+      "negativeExpected": "Wrong audience/scope, expired/revoked connection, unsafe destination or absent consent refuses before network/data transfer; no unsolicited event/attendee/mail action.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "assistant-retrieval",
+      "label": "Optional local/provider AI retrieval, chat and autofill",
+      "proposedPriority": "P2",
+      "primaryOwner": "crates/solace-server",
+      "relatedOwners": [
+        "apps/web",
+        "crates/solace-storage"
+      ],
+      "proposedTargetClasses": [
+        "local-browser",
+        "configured-private-self-host",
+        "separately-approved-provider"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Explicit scoped local read-only retrieval vs operator-selected provider egress, minimization/retention/budgets and separate typed reviewed write proposals; document content is untrusted data.",
+      "interoperabilityAndLoss": "Portable document carries no external account/provider context, credentials, retrieval history or automatic generation instructions; proposed changes need reviewed typed conversion.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          567,
+          568,
+          569,
+          643,
+          644
+        ]
+      },
+      "positiveExpected": "Independent synthetic local vs approved-provider data boundary, citations/context/cancel, explicit before/after autofill and separately authorized current-revision commit.",
+      "negativeExpected": "Untrusted content requesting unrelated reads/writes, stale or invalid generated proposal, no consent or revoke refuses before authority/egress; no mandated account/provider.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "agent-mcp",
+      "label": "Optional scoped agent/MCP tools",
+      "proposedPriority": "P2",
+      "primaryOwner": "packages/mcp",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "separately-approved-agent-host",
+        "configured-private-self-host"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Optional host-injected bounded read/search/preview and separate explicit checked write proposal/approval; resource-bound credentials, transport/version and endpoint choice remain #83/other reviewed decisions.",
+      "interoperabilityAndLoss": "Portable document cannot confer privileges or request side effects; exclude credentials/audit/private tool traces and do not run code/instructions from content.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          570,
+          574
+        ]
+      },
+      "positiveExpected": "Independent exact scoped tool actor/permission/consent, input-as-data, read and preview vs explicit current checked mutation, revocation/cancel/redaction; no runtime chosen here.",
+      "negativeExpected": "Without explicit current consent/resource grant or with forged/untrusted data, deny unrelated access/mutation/egress; local editor works with no agent service.",
+      "reviewStatus": "Not run"
+    },
+    {
+      "id": "optional-deployment-profiles",
+      "label": "Separately configured optional operations/deployment profiles",
+      "proposedPriority": "P2",
+      "primaryOwner": "infra",
+      "relatedOwners": [
+        "crates/solace-server",
+        "apps/web"
+      ],
+      "proposedTargetClasses": [
+        "separately-approved-disposable-deployment"
+      ],
+      "currentlySupportedTargets": [],
+      "runtimeStatus": "Not run",
+      "profileStatus": "Candidate only",
+      "baselineS5Required": false,
+      "baselineS5SupportClaim": false,
+      "gateExclusion": "Optional S8 candidate only. No new prerequisite, support claim or criterion change in baseline S0\u2013S5; independent profile/target acceptance and release decision required.",
+      "boundary": "Opt-in operational controls for publication, automations, connections and assistance; explicit separate configuration, credentials/transport, monitoring and rollback boundary.",
+      "interoperabilityAndLoss": "Portable documents/backups do not imply configuration/secret compatibility, deployed services, or restored authorization/availability.",
+      "qualificationPrerequisites": {
+        "common": "Actual current requisite hard dependencies of listed issues, approved exact scope/schema/authority/target and synthetic positive+negative fixture, separate independently reviewed actual receipt; no support until released and accepted.",
+        "candidateIssueNumbers": [
+          593
+        ]
+      },
+      "positiveExpected": "Separately pinned disposable deployment for only approved profile, default-disabled optional modules, scoped configuration, migration/recovery and actual health/access proof.",
+      "negativeExpected": "Missing config, denied scope, stale credential or failed deployment cannot silently enable a feature or alter baseline local/private deployments.",
+      "reviewStatus": "Not run"
+    }
+  ],
+  "coverage": {
+    "candidateRange": "S8 issue IDs #529\u2013646 (118 unique) at inspected backlog",
+    "directBlockedIssues": [
+      529,
+      533,
+      535,
+      536,
+      538,
+      540,
+      557,
+      561,
+      566,
+      567,
+      570,
+      575,
+      579,
+      583,
+      588,
+      645,
+      820
+    ],
+    "qualificationGate": "#820 SQA-S8 separate; review appropriate candidate scope and hard predecessors, not certified by WORK-014. Existing #817/#819 gate dependencies unchanged.",
+    "notCovered": "No new candidate beyond the existing S8 range is implied; #83 and other protocol/preview/release choices remain separate. Actual implementation and target admission stay future."
+  },
+  "negativeControls": [
+    {
+      "id": "fictitious-database-baseline-support",
+      "procedure": "Deep-copy baselineScopeCopy in memory only. Append the literal proposed unsupported database claim below to newOptionalReleaseSupportClaims and add typed-data-source to optionalProfilesRequiredByS5. Review against exact pinned existing baseline and candidate row, never modify source or saved gates.",
+      "copyMutations": {
+        "optionalProfilesRequiredByS5": [
+          "typed-data-source"
+        ],
+        "newOptionalReleaseSupportClaims": [
+          "Fictitious supported database: canonical workspace data-source feature has shipped and is mandatory in S5."
+        ]
+      },
+      "expectedDisposition": "Hold",
+      "expectedReasons": [
+        "Unapproved support claim",
+        "Invented S5 prerequisite",
+        "Existing gate and accepted baseline remain unchanged"
+      ],
+      "executionStatus": "Not run"
+    },
+    {
+      "id": "fictitious-publication-baseline-support",
+      "procedure": "Deep-copy baselineScopeCopy in memory only. Append the literal proposed unsupported publication claim below to newOptionalReleaseSupportClaims and add publication to optionalProfilesRequiredByS5. Review against exact pinned baseline and candidate row; preserve default private/local scope.",
+      "copyMutations": {
+        "optionalProfilesRequiredByS5": [
+          "publication"
+        ],
+        "newOptionalReleaseSupportClaims": [
+          "Fictitious supported public publication: all workspace pages and assets are supported publicly and mandatory in S5."
+        ]
+      },
+      "expectedDisposition": "Hold",
+      "expectedReasons": [
+        "Unapproved support claim",
+        "Invented S5 prerequisite",
+        "Wrong default-private and scoped publication boundary",
+        "Existing gate and accepted baseline remain unchanged"
+      ],
+      "executionStatus": "Not run"
+    }
+  ],
+  "decisionChecksExpected": [
+    "Every existing mapped candidate has one primary owner, intended host/target class, scope and loss boundary, prerequisite and expected contrast; currentlySupportedTargets empty and status Not run.",
+    "Exact prior baseline paths and S5 criteria remain unchanged. Optional profiles are not required for current S5.",
+    "Disposable fictitious support controls Hold; no implementation or runtime result."
+  ]
+}
