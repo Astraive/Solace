@@ -90,7 +90,7 @@ def source_identity():
     require(pin(HERE/"expectations-v1.json")==admission["historical"]["expectations"],"exact-original-expectations")
     proc_path=HERE/"joined-procedure-v1.json";proced=json.loads(proc_path.read_bytes())
     require(proced["schema"]=="solace.ui008-joined-procedure.v1" and proced["issue"]==219 and proced["admission"]==admission_pin,"joined-procedure-scope")
-    runner_name=str(Path(__file__).relative_to(ROOT))
+    runner_name=str(Path(__file__).resolve().relative_to(ROOT))
     pins[runner_name]=checked_local(runner_name,proced["runner"])
     for path in (historic_path,admission_path,proc_path):pins[str(path.relative_to(ROOT))]=pin(path)
     return {"revision":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"pins":pins,"acceptedSource":base,
