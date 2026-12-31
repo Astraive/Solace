@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "issue": 218,
+  "scope": "original-synthetic-ui007-v1",
+  "base": {
+    "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+    "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+  },
+  "origin": "New original synthetic labels/states/actions for issue UI-007 under Solace owner authorization; no copied artwork, document, identities or private data. Retain scoped test evidence, re-review if fixture or target changes.",
+  "inputs": [
+    {
+      "path": "bun.lock",
+      "identity": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      }
+    },
+    {
+      "path": "docs/design/monochrome-token-contract.md",
+      "identity": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      }
+    },
+    {
+      "path": "packages/ui/package.json",
+      "identity": {
+        "bytes": 1268,
+        "sha256": "901af40070bc9670ae5014389a90145282b8c77b799e5181e8e13bdbdea2dbcd"
+      }
+    },
+    {
+      "path": "packages/ui/src/ThemeProvider.tsx",
+      "identity": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      }
+    },
+    {
+      "path": "packages/ui/src/theme.css",
+      "identity": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      }
+    },
+    {
+      "path": "packages/ui/src/tokens.ts",
+      "identity": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      }
+    },
+    {
+      "path": "packages/ui/src/token-data.ts",
+      "identity": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      }
+    },
+    {
+      "path": "packages/ui/src/selection-control.tsx",
+      "identity": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      }
+    },
+    {
+      "path": "packages/ui/src/ToggleButton.tsx",
+      "identity": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      }
+    },
+    {
+      "path": "packages/ui/src/Checkbox.tsx",
+      "identity": {
+        "bytes": 897,
+        "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+      }
+    },
+    {
+      "path": "packages/ui/src/selection-controls.css",
+      "identity": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      }
+    },
+    {
+      "path": "packages/ui/tests/toggle-state.test.tsx",
+      "identity": {
+        "bytes": 3232,
+        "sha256": "635e3e9f5c4baee1f39925fa9df289aee505c4a4aedc2209408da24762e54614"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/fixture.tsx",
+      "identity": {
+        "bytes": 5142,
+        "sha256": "d5732260cccd708ff6962145fb65a7aae557b925e57fbe5576f7c99ebf7c38a8"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/fixture.html",
+      "identity": {
+        "bytes": 827,
+        "sha256": "f6a9d054bbd9ce98a712d4e937aa0670af7836e53d0d02c6ccedfa33fbf25be0"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/expected-v1.json",
+      "identity": {
+        "bytes": 2936,
+        "sha256": "9816a734d7c97c132ab51f5d3d3dce150be56616308f9e423155d8b5b8511077"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/tsconfig.json",
+      "identity": {
+        "bytes": 221,
+        "sha256": "fe17b370fb2a2e8d357b5d678e3a25bba1cede7a717b9b54ad6fe57eeb706abe"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/run-selection-browser.py",
+      "identity": {
+        "bytes": 23008,
+        "sha256": "ce567f7b609646ac66a24518d26ae4932fc54f128b98b01a1057dac7acd03edb"
+      }
+    },
+    {
+      "path": "packages/ui/src/selection-controls.tsx",
+      "identity": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      }
+    },
+    {
+      "path": "packages/ui/tsconfig.web.json",
+      "identity": {
+        "bytes": 331,
+        "sha256": "4f0374faa7a33e005477b75a2d30f48fdde717147616959c6749b8d040d12dc8"
+      }
+    },
+    {
+      "path": "packages/ui/tsconfig.web-test.json",
+      "identity": {
+        "bytes": 628,
+        "sha256": "1b1a9f1d88f5119f10d429186ed2a824ef029ef96da20a26a30678dc2d6cc7a5"
+      }
+    },
+    {
+      "path": "packages/ui/tests/selection-controls/README.md",
+      "identity": {
+        "bytes": 3607,
+        "sha256": "601a99e2987a6ae63ad34055c10d2c766b405ca3a4033223872f725f30b4f05b"
+      }
+    }
+  ]
+}

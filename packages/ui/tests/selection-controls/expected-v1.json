@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original synthetic standalone selection controls; no editor or device",
+  "controls": [
+    {"id":"t0","kind":"toggle","label":"Bold","initial":"false","disabled":false},
+    {"id":"t1","kind":"toggle","label":"Italic","initial":"true","disabled":false},
+    {"id":"tm","kind":"toggle","label":"Underline","initial":"mixed","disabled":false},
+    {"id":"td","kind":"toggle","label":"Unavailable format","initial":"true","disabled":true},
+    {"id":"th","kind":"toggle","label":"Locked style","initial":"false","disabled":false},
+    {"id":"c0","kind":"checkbox","label":"Show notes","initial":"false","disabled":false},
+    {"id":"c1","kind":"checkbox","label":"Show hints","initial":"true","disabled":false},
+    {"id":"cm","kind":"checkbox","label":"Select group","initial":"mixed","disabled":false},
+    {"id":"cd","kind":"checkbox","label":"Archived option","initial":"mixed","disabled":true},
+    {"id":"ch","kind":"checkbox","label":"Locked preview","initial":"false","disabled":false}
+  ],
+  "cue": {"false":"Off","true":"On","mixed":"Mixed"},
+  "tabOrder": ["before","t0","t1","tm","th","c0","c1","cm","ch","after"],
+  "actions": [
+    {"id":"toggle-pointer","control":"t0","action":"click","proposal":true,"adopted":true,"state":"true"},
+    {"id":"toggle-space","control":"t0","action":"Space","proposal":false,"adopted":true,"state":"false"},
+    {"id":"toggle-enter","control":"t0","action":"Enter","proposal":true,"adopted":true,"state":"true"},
+    {"id":"toggle-mixed","control":"tm","action":"Space","proposal":true,"adopted":true,"state":"true"},
+    {"id":"toggle-held-pointer","control":"th","action":"click","proposal":true,"adopted":false,"state":"false"},
+    {"id":"toggle-held-key","control":"th","action":"Enter","proposal":true,"adopted":false,"state":"false"},
+    {"id":"checkbox-pointer","control":"c0","action":"click","proposal":true,"adopted":true,"state":"true"},
+    {"id":"checkbox-space","control":"c0","action":"Space","proposal":false,"adopted":true,"state":"false"},
+    {"id":"checkbox-enter","control":"c0","action":"Enter","proposal":null,"state":"false"},
+    {"id":"checkbox-mixed","control":"cm","action":"Space","proposal":true,"adopted":true,"state":"true"},
+    {"id":"checkbox-held-pointer","control":"ch","action":"click","proposal":true,"adopted":false,"state":"false"},
+    {"id":"checkbox-held-key","control":"ch","action":"Space","proposal":true,"adopted":false,"state":"false"},
+    {"id":"toggle-disabled-pointer","control":"td","action":"disabled-click","proposal":null,"state":"true"},
+    {"id":"checkbox-disabled-pointer","control":"cd","action":"disabled-click","proposal":null,"state":"mixed"}
+  ],
+  "agentCases": [
+    {"id":"disabled","proposal":null},
+    {"id":"held","proposal":null},
+    {"id":"wrong","proposal":null},
+    {"id":"toggle","control":"t0","proposal":true},
+    {"id":"checkbox","control":"c0","proposal":true}
+  ]
+}

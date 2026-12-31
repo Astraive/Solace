@@ -1,0 +1,557 @@
+{
+  "acceptedBase": {
+    "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+    "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+    "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+  },
+  "actualControls": {
+    "missing-browser": {
+      "actualStatus": "Not run",
+      "exitCode": 4,
+      "failureCheck": "browser-identity",
+      "receipt": {
+        "bytes": 4206,
+        "sha256": "f4fdc3cb239a28cbea3ef3c89133fcc6828d22cbff47c0c0238aa0260c46da70"
+      }
+    },
+    "optimized-python": {
+      "actualStatus": "Not run",
+      "exitCode": 4,
+      "failureCheck": "optimized-python-refused",
+      "receipt": {
+        "bytes": 423,
+        "sha256": "078fb5e3f007c98ba40538e48043a95091fa533554ad91e74119ed8fb4e0db46"
+      }
+    }
+  },
+  "actualCurrent": {
+    "acceptedLocalAgentProposals": 2,
+    "actualActorActions": 14,
+    "actualLocalRequests": [
+      "/",
+      "/theme.css",
+      "/selection-controls.css",
+      "/fixture.js"
+    ],
+    "actualStages": 25,
+    "actualTrustedActorEvents": 39,
+    "artifact": {
+      "bytes": 347562,
+      "sha256": "7524264be220556a8d0440f29ae2826d185517786c22955f072be7637d7cde6f"
+    },
+    "browserArtifact": {
+      "bytes": 229550936,
+      "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+    },
+    "browserVersion": "156.0.8078.159",
+    "bunArtifact": {
+      "bytes": 159201928,
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "compilerMetafile": {
+      "archive": "compiler-metafile.json.gz",
+      "compression": "gzip level9, exact raw UTF-8 bytes, mtime0, lossless",
+      "packed": {
+        "bytes": 3532,
+        "sha256": "6f4184b61c3346d1e397c29086b4f786b48ec4c1cd1293999ef6356e8e09bc9d"
+      },
+      "raw": {
+        "bytes": 67655,
+        "sha256": "295860537751d5d2a2d84d1e24b28a79943864006a7aafa15ec42fc86721003f"
+      }
+    },
+    "consoleCount": 0,
+    "heldProposals": 4,
+    "hostProposals": 11,
+    "pageErrorCount": 0,
+    "playwright": "1.62.0",
+    "rawBrowser": {
+      "archive": "browser-receipt.json.gz",
+      "compression": "gzip level9, exact raw UTF-8 bytes, mtime0, lossless",
+      "packed": {
+        "bytes": 8921,
+        "sha256": "7e2497df9721f0474665b3b3681db1b306af9f69a140383c63591fa7ed048e5f"
+      },
+      "raw": {
+        "bytes": 351369,
+        "sha256": "b66121c2089836c9ca8fbe3176accc030a3fa3eedb3d826184f0219d4b3d77a6"
+      }
+    },
+    "refusedLocalAgentRequests": 3,
+    "sandboxActualArgsVerified": true,
+    "screenshots": {
+      "dark.png": {
+        "bytes": 36263,
+        "sha256": "fc933b0c5b4bfbc896ccc92afbfde4087c568ded2df3cd563162f81a66ba369f"
+      },
+      "forced.png": {
+        "bytes": 34249,
+        "sha256": "846fbfa207d17b4199c180023ebda51a52f78b1a213b9c1b1c3ac821a86ff57f"
+      },
+      "light.png": {
+        "bytes": 35998,
+        "sha256": "022503ac6897ad47b975b2bf2666c2719f1b0e3e29ad2ddf270f5d8280431247"
+      },
+      "neutral.png": {
+        "bytes": 32682,
+        "sha256": "c11501acdd67cdfa297f2939e11f9726d0a9c68a8881beb97d2e96376ebd83f0"
+      }
+    },
+    "sourceUnchanged": true
+  },
+  "actualStatic": {
+    "declaredGraph": "Pass zero violations",
+    "frozenOffline": "Pass unchanged lock",
+    "hooks": {
+      "tests": 19
+    },
+    "logs": {
+      "archive": "verification-logs.json.gz",
+      "compression": "gzip level9, exact raw UTF-8 bytes, mtime0, lossless",
+      "memberPins": {
+        "current/build.log": {
+          "bytes": 67,
+          "sha256": "04884d4904b1e8f47346860ae256cd349b5ca90293bec7c595b92baa92562ef8"
+        },
+        "current/cache-inventory.json": {
+          "bytes": 215,
+          "sha256": "388628ef7da5c510f0b77424e48423847a58aef01b41c69e28da207ce8587902"
+        },
+        "current/frozen.log": {
+          "bytes": 84,
+          "sha256": "9a4968174202be804961dca3f92fd6686210b2d27e8243bb320c1513ef8590ff"
+        },
+        "current/graph-cargo-archives.json": {
+          "bytes": 3329,
+          "sha256": "c3e69bd83f5a1179a09ff5e265a580c2fbb43e7b85d7188f83eed0096bb8651b"
+        },
+        "current/hooks.log": {
+          "bytes": 2667,
+          "sha256": "3ea8d3aa7cdaa4110392f6b9d422a94244a878ca43b7cb5965cdb0251b54451c"
+        },
+        "current/public-green.log": {
+          "bytes": 980,
+          "sha256": "8208fb08b241dd6829e103935ee5747ca04bdb315e8834c66768aab256d5365f"
+        },
+        "current/repository.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/root-bootstrap.log": {
+          "bytes": 1442,
+          "sha256": "f4cc5b86e0e92df1419dce25857b055bfcfd648245ef16bd09745b16b2943a7d"
+        },
+        "current/root-check.log": {
+          "bytes": 305,
+          "sha256": "762c53512537e870224b3a70f2d761e01d8070c473a1be73b61cde2d77c8f807"
+        },
+        "current/ui-full.log": {
+          "bytes": 4928,
+          "sha256": "f80517a07c0b61eb157d059dbd4b37d9114cb753a358de3375930fb3880e790d"
+        },
+        "provisional/build.log": {
+          "bytes": 67,
+          "sha256": "92697aa66b87e13add0be62563aa86fa3b11e3644e7f862b96d7a904179a777d"
+        },
+        "provisional/cache-inventory.json": {
+          "bytes": 215,
+          "sha256": "388628ef7da5c510f0b77424e48423847a58aef01b41c69e28da207ce8587902"
+        },
+        "provisional/fixture-strict.log": {
+          "bytes": 44,
+          "sha256": "d9e29ce664cf29ee9a3a0cd63532ff5e2c1c254e633bfb89387f7531eebcd6a8"
+        },
+        "provisional/frozen.log": {
+          "bytes": 84,
+          "sha256": "7b42057b38cd75ed3d4c92af06b715f35db348878926a3448587450a4bb4cd5a"
+        },
+        "provisional/toggle-green.log": {
+          "bytes": 902,
+          "sha256": "0f62495308c5a132830bc15b61ed85a5e97a264ef907e9c6ecf02ab07332559a"
+        },
+        "provisional/ui-baseline.log": {
+          "bytes": 4025,
+          "sha256": "ebb17d9b2210d23e410854bb61c386e44b6cb4186e4b84bb9aa9b601f88f6c69"
+        }
+      },
+      "packed": {
+        "bytes": 5287,
+        "sha256": "da13136feb946bacaedd688052d44ce622b2f3693f69adf35be281fbd60a1221"
+      },
+      "raw": {
+        "bytes": 20596,
+        "sha256": "ff9ef27245b586aebd38fb4b76e0b3f801b4b8fb2c2d010805c295f8f7e04477"
+      }
+    },
+    "publicEntryTests": {
+      "assertions": 64,
+      "tests": 10
+    },
+    "redControls": {
+      "currentMissingPublicExport": {
+        "actualFailure": "Cannot find module solace-ui/selection-controls",
+        "rawOriginalPin": {
+          "bytes": 374,
+          "sha256": "b94df6f80157d115875cee9824886e70897723aef6174f61207ca401a1f97dc2"
+        },
+        "retention": "Original private raw includes absolute local path; not published."
+      },
+      "provisionalMissingComponent": {
+        "actualFailure": "Cannot find module ../src/ToggleButton",
+        "rawOriginalPin": {
+          "bytes": 367,
+          "sha256": "7ea054efa7ec785578fe2b799d76adf32255efef719d07f3fb965d51120ee6db"
+        },
+        "retention": "Original private raw includes absolute local path; not published."
+      }
+    },
+    "repository": "Pass",
+    "rootBootstrap": {
+      "assertions": 125,
+      "tests": 17
+    },
+    "strictAndRoot": "Pass",
+    "ui": {
+      "assertions": 363,
+      "tests": 41
+    }
+  },
+  "fixtureAdmission": {
+    "expected": {
+      "bytes": 2936,
+      "sha256": "9816a734d7c97c132ab51f5d3d3dce150be56616308f9e423155d8b5b8511077"
+    },
+    "installed": {
+      "packages": {
+        "@ui-sdk/core": {
+          "manifest": {
+            "bytes": 11641,
+            "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "@ui-sdk/react": {
+          "manifest": {
+            "bytes": 8701,
+            "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "react": {
+          "manifest": {
+            "bytes": 1242,
+            "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+          },
+          "version": "19.3.1"
+        },
+        "react-dom": {
+          "manifest": {
+            "bytes": 3054,
+            "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+          },
+          "version": "19.3.1"
+        }
+      },
+      "reviewed": {
+        "dist/checkbox.d.ts": {
+          "bytes": 1887,
+          "sha256": "0569becc009236b80333d8ed248081f4badd39a895c2452f1e40e0f570d69119"
+        },
+        "dist/toggle.d.ts": {
+          "bytes": 1803,
+          "sha256": "4bb89901b8061b8d099299c65363017f4b091071fb83bf461e8480e4d17eed3c"
+        },
+        "docs/components/checkbox.md": {
+          "bytes": 36121,
+          "sha256": "057c90f6516b2ca90811e9954c3546b9deed2714ddf840b926b81de3e7f71b85"
+        },
+        "docs/components/toggle.md": {
+          "bytes": 21177,
+          "sha256": "6b2164b0463399e329c2204db339e128fd25fad216498d74657437c0209a4f35"
+        }
+      }
+    },
+    "origin": "Original synthetic UI-007 roles, labels, states and actions under Solace owner scope; no external art, private data or document content. Re-review target or fixture changes.",
+    "provenance": {
+      "bytes": 4735,
+      "sha256": "0c83e59d1236eeb421e5330aba6b5fc92792fe3eee13c3d618cbf08489e3ba85"
+    }
+  },
+  "historicalProvisional": {
+    "actualStages": 25,
+    "artifact": {
+      "bytes": 347562,
+      "sha256": "badf55f248b1322fb24fe34f2b956c681509e77c447c0f5258764e26de1a4a3a"
+    },
+    "compilerMetafile": {
+      "archive": "provisional-compiler-metafile.json.gz",
+      "compression": "gzip level9, exact raw UTF-8 bytes, mtime0, lossless",
+      "packed": {
+        "bytes": 3504,
+        "sha256": "b15234eeb0f7a0c60c9b9c11f564984ef258b45a11a080c8e9a5451b0da06a24"
+      },
+      "raw": {
+        "bytes": 67327,
+        "sha256": "f6a01510bbc30e886f40865907b34d9979de9a6544eae0d17bbe74a3afe437a3"
+      }
+    },
+    "priorTestOnlyTip": {
+      "revision": "7264751e9c6ee328ba1f0d5876ca8a29dffed463",
+      "tree": "60ba00cdfcbaf5328dc8364838582137aff1d0f1"
+    },
+    "rawBrowser": {
+      "archive": "provisional-browser-receipt.json.gz",
+      "compression": "gzip level9, exact raw UTF-8 bytes, mtime0, lossless",
+      "packed": {
+        "bytes": 8284,
+        "sha256": "ea807237ab89009f51c16ab38bd86f96a046e5c56da6003d4bc848871aab5cc3"
+      },
+      "raw": {
+        "bytes": 342377,
+        "sha256": "72d3a3229880789655a6d3c952f321e3a76f4f0560e0020aeb96908bd8b625e7"
+      }
+    },
+    "scope": "Separate actual earlier isolated source-relative proof, before public entry and stronger trusted input/AX guards; not current final proof",
+    "screenshotsByteIdenticalToCurrent": true,
+    "source": {
+      "pins": {
+        "bun.lock": {
+          "bytes": 3326,
+          "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+        },
+        "docs/design/monochrome-token-contract.md": {
+          "bytes": 7980,
+          "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1116,
+          "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+        },
+        "packages/ui/src/Checkbox.tsx": {
+          "bytes": 897,
+          "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+        },
+        "packages/ui/src/ThemeProvider.tsx": {
+          "bytes": 1766,
+          "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+        },
+        "packages/ui/src/ToggleButton.tsx": {
+          "bytes": 833,
+          "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+        },
+        "packages/ui/src/selection-control.tsx": {
+          "bytes": 774,
+          "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+        },
+        "packages/ui/src/selection-controls.css": {
+          "bytes": 1887,
+          "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+        },
+        "packages/ui/src/theme.css": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "packages/ui/src/token-data.ts": {
+          "bytes": 1783,
+          "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+        },
+        "packages/ui/src/tokens.ts": {
+          "bytes": 2927,
+          "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+        },
+        "packages/ui/tests/selection-controls/expected-v1.json": {
+          "bytes": 2936,
+          "sha256": "9816a734d7c97c132ab51f5d3d3dce150be56616308f9e423155d8b5b8511077"
+        },
+        "packages/ui/tests/selection-controls/fixture.html": {
+          "bytes": 827,
+          "sha256": "f6a9d054bbd9ce98a712d4e937aa0670af7836e53d0d02c6ccedfa33fbf25be0"
+        },
+        "packages/ui/tests/selection-controls/fixture.tsx": {
+          "bytes": 5227,
+          "sha256": "4336a5c08d364cf349f6a5ef7678af41b707ea5d2c905e3cf0c15b444b6d3d61"
+        },
+        "packages/ui/tests/selection-controls/provenance.json": {
+          "bytes": 3923,
+          "sha256": "1257486bc42b4c7ea0f2834b0d5b63c02e2b50596a61f2686f880b947690d62b"
+        },
+        "packages/ui/tests/selection-controls/run-selection-browser.py": {
+          "bytes": 20650,
+          "sha256": "d02a051b7024dd09b2233f2022dc1a595731986ab570e722eb4ecd86bf39721a"
+        },
+        "packages/ui/tests/selection-controls/tsconfig.json": {
+          "bytes": 221,
+          "sha256": "fe17b370fb2a2e8d357b5d678e3a25bba1cede7a717b9b54ad6fe57eeb706abe"
+        },
+        "packages/ui/tests/toggle-state.test.tsx": {
+          "bytes": 3077,
+          "sha256": "b549b000fadbee784a75d63e7a9410187098570611c0b3b74dbad1a970e6d012"
+        }
+      },
+      "revision": "bf4f58a7959b3a71cd370d7f5d4497a4dc3b6580",
+      "tree": "38d488519005e18562dc15a1a44e772fd2de8e1b"
+    }
+  },
+  "issue": 218,
+  "measuredSource": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1268,
+        "sha256": "901af40070bc9670ae5014389a90145282b8c77b799e5181e8e13bdbdea2dbcd"
+      },
+      "packages/ui/src/Checkbox.tsx": {
+        "bytes": 897,
+        "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/ToggleButton.tsx": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      },
+      "packages/ui/src/selection-control.tsx": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/selection-controls/README.md": {
+        "bytes": 3607,
+        "sha256": "601a99e2987a6ae63ad34055c10d2c766b405ca3a4033223872f725f30b4f05b"
+      },
+      "packages/ui/tests/selection-controls/expected-v1.json": {
+        "bytes": 2936,
+        "sha256": "9816a734d7c97c132ab51f5d3d3dce150be56616308f9e423155d8b5b8511077"
+      },
+      "packages/ui/tests/selection-controls/fixture.html": {
+        "bytes": 827,
+        "sha256": "f6a9d054bbd9ce98a712d4e937aa0670af7836e53d0d02c6ccedfa33fbf25be0"
+      },
+      "packages/ui/tests/selection-controls/fixture.tsx": {
+        "bytes": 5142,
+        "sha256": "d5732260cccd708ff6962145fb65a7aae557b925e57fbe5576f7c99ebf7c38a8"
+      },
+      "packages/ui/tests/selection-controls/provenance.json": {
+        "bytes": 4735,
+        "sha256": "0c83e59d1236eeb421e5330aba6b5fc92792fe3eee13c3d618cbf08489e3ba85"
+      },
+      "packages/ui/tests/selection-controls/run-selection-browser.py": {
+        "bytes": 23008,
+        "sha256": "ce567f7b609646ac66a24518d26ae4932fc54f128b98b01a1057dac7acd03edb"
+      },
+      "packages/ui/tests/selection-controls/tsconfig.json": {
+        "bytes": 221,
+        "sha256": "fe17b370fb2a2e8d357b5d678e3a25bba1cede7a717b9b54ad6fe57eeb706abe"
+      },
+      "packages/ui/tests/toggle-state.test.tsx": {
+        "bytes": 3232,
+        "sha256": "635e3e9f5c4baee1f39925fa9df289aee505c4a4aedc2209408da24762e54614"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 628,
+        "sha256": "1b1a9f1d88f5119f10d429186ed2a824ef029ef96da20a26a30678dc2d6cc7a5"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 331,
+        "sha256": "4f0374faa7a33e005477b75a2d30f48fdde717147616959c6749b8d040d12dc8"
+      }
+    },
+    "revision": "20ac4902685a042e49ac4cef11342eebc1a0e261",
+    "tree": "e1d85222322a2efdf03028d6e67d55465b4c777d"
+  },
+  "metadataOnly": "This later exact packet retains measured and original provisional identities separately; no new runtime or reattribution.",
+  "notQualified": [
+    "Physical screen-reader speech",
+    "Desktop WebView or native device",
+    "Editor/document actions, selection authority or toolbar",
+    "External agent integration",
+    "Package/registry distribution",
+    "General accessibility conformance"
+  ],
+  "retainedFiles": {
+    "README.md": {
+      "bytes": 1888,
+      "sha256": "3d83e3d1cc933a83f7e6349cc8203a7d4e0d6c03f1fb1fb71c019e89b9eed66d"
+    },
+    "browser-receipt.json.gz": {
+      "bytes": 8921,
+      "sha256": "7e2497df9721f0474665b3b3681db1b306af9f69a140383c63591fa7ed048e5f"
+    },
+    "compiler-metafile.json.gz": {
+      "bytes": 3532,
+      "sha256": "6f4184b61c3346d1e397c29086b4f786b48ec4c1cd1293999ef6356e8e09bc9d"
+    },
+    "dark.png": {
+      "bytes": 36263,
+      "sha256": "fc933b0c5b4bfbc896ccc92afbfde4087c568ded2df3cd563162f81a66ba369f"
+    },
+    "declared-graph.json": {
+      "bytes": 2686,
+      "sha256": "a551bca1b595b4559eeae6b34b91c852e24deb3b642dee6ee6be87118099f61a"
+    },
+    "forced.png": {
+      "bytes": 34249,
+      "sha256": "846fbfa207d17b4199c180023ebda51a52f78b1a213b9c1b1c3ac821a86ff57f"
+    },
+    "light.png": {
+      "bytes": 35998,
+      "sha256": "022503ac6897ad47b975b2bf2666c2719f1b0e3e29ad2ddf270f5d8280431247"
+    },
+    "missing-browser-receipt.json": {
+      "bytes": 4206,
+      "sha256": "f4fdc3cb239a28cbea3ef3c89133fcc6828d22cbff47c0c0238aa0260c46da70"
+    },
+    "neutral.png": {
+      "bytes": 32682,
+      "sha256": "c11501acdd67cdfa297f2939e11f9726d0a9c68a8881beb97d2e96376ebd83f0"
+    },
+    "optimized-python-receipt.json": {
+      "bytes": 423,
+      "sha256": "078fb5e3f007c98ba40538e48043a95091fa533554ad91e74119ed8fb4e0db46"
+    },
+    "provisional-browser-receipt.json.gz": {
+      "bytes": 8284,
+      "sha256": "ea807237ab89009f51c16ab38bd86f96a046e5c56da6003d4bc848871aab5cc3"
+    },
+    "provisional-compiler-metafile.json.gz": {
+      "bytes": 3504,
+      "sha256": "b15234eeb0f7a0c60c9b9c11f564984ef258b45a11a080c8e9a5451b0da06a24"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 5287,
+      "sha256": "da13136feb946bacaedd688052d44ce622b2f3693f69adf35be281fbd60a1221"
+    }
+  },
+  "schema": "solace.ui007-selection-controls-qualification.v1",
+  "scope": "Private scoped web source entry, actual local synthetic sandbox browser only, no product renderer/document/engine, external agent or package distribution",
+  "status": "Pass",
+  "ticket": "UI-007"
+}
