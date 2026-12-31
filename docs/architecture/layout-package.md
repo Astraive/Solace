@@ -82,7 +82,7 @@ review and actual target qualification.
 | `packages/test-kit` | Synthetic fixtures and harnesses | None internally; production must not import it. |
 | `packages/ui` | Accessible interactions, semantic state/chrome and scoped styles | Existing no internal direct edge; proposed pure themes consumption per THEMES-001 only after extraction review. No layout authority. |
 | `packages/icons` | Original SVG glyphs and fixed geometry | None internally. Icons are presentation inputs, not layout regions or document content. |
-| `packages/themes` (planned) | Canonical independent role data, preset registry, validator and resolver | None internally; reviewed THEME-001 direction, not a current workspace member. |
+| `packages/themes` (planned) | Canonical independent role data, preset registry, validator and resolver | None internally; reviewed THEMES-001 direction, not a current workspace member. |
 | `packages/layout` (proposed) | Pure presentation tree, constraints, checked region/preset candidate operations and adapter data contract | Proposed neutral `themes` data dependency only. Never imports UI, DOM, React, SDK, editor, renderer, app, storage or server. |
 
 The additive `packages/mcp` boundary remains the separately chosen
@@ -173,9 +173,11 @@ Two distinct illustrative operations:
   qualified host policy; no guessed document anchor is emitted.
 - **Move an actual document block.** The host/adapter submits a
   legal checked document operation at the exact document context
-  through the existing SDK/core authority. Only the engine
-  validates block IDs, parent/index, permissions at the proper
-  boundaries, canonical state, revision, selection and history.
+  through the existing SDK/core authority. The host owns access
+  decisions and SDK checks the supplied host authority at dequeue;
+  the core validates canonical block IDs, parent/index and document
+  context and determines the actual accepted state, revision,
+  selection and history.
   The layout profile does not mutate its region tree to simulate a
   document edit. A later presentation operation, if separately
   requested and accepted, remains a distinct layout transition.

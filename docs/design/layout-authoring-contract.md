@@ -189,8 +189,13 @@ layout undo/history, renderer restoration or device support.
 
 Consider a host that owns accepted layout revision L7 around
 document revision D12. It has a stable presentation region
-named navigation and another named document-view. Each ID is
-a conceptual layout identifier, not a canonical block ID.
+named navigation and another named document-view. The conceptual
+document-view region ID `region-primary` references canonical
+document `doc-original-layout` and a current anchor `P1`. The
+canonical paragraph contains the synthetic text `original ink`;
+that text is read from the admitted document projection, never
+serialized as layout-owned state. Each layout ID is a conceptual
+layout identifier, not a canonical block ID.
 
 | Proposed intent | Expected owner and consequence |
 | --- | --- |
