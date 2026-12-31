@@ -11,6 +11,7 @@ const temporary: string[] = [];
 const exactSource = readFileSync(join(sdkRoot, "src/index.ts"), "utf8");
 const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8");
 const exactChangesSource = readFileSync(join(sdkRoot, "src/changes.ts"), "utf8");
+const exactSelectionSource = readFileSync(join(sdkRoot, "src/selection.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
@@ -26,6 +27,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/commands.ts"), exactCommandsSource);
   writeFileSync(join(root, "src/changes.ts"), exactChangesSource);
   writeFileSync(join(root, "src/extensions.ts"), exactExtensionSource);
+  writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
   return root;
 }
 
@@ -149,5 +151,20 @@ test("extension module admits only its exact local imports and one portable code
   writeFileSync(path, exactExtensionSource.replace("./commands.js", "../editor/index.js"));
   expect(() => verifyHeadless(root)).toThrow("headless:source-import");
   writeFileSync(path, exactExtensionSource.replace('"solace.document"', '"wrong.format"'));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+});
+
+test("selection module admits only its explicit erased local type imports", () => {
+  const root = fixture(), path = join(root, "src/selection.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for (const [extra, diagnostic] of [
+    ['import type { ReactNode } from "react";', "headless:source-shape"],
+    ['void import("react");', "headless:source-import"],
+    ['const bad = globalThis.document;', "headless:source-shape"],
+  ]) {
+    writeFileSync(path, exactSelectionSource + "\n" + extra);
+    expect(() => verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  writeFileSync(path, exactSelectionSource.replace("./commands.js", "../editor/index.js"));
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
 });

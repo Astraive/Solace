@@ -77,3 +77,21 @@ export {
   type ExtensionCommandOutcome,
   type RendererResolution,
 } from "./extensions.js";
+export {
+  SDK_SELECTION_READ_VERSION,
+  SelectionStateError,
+  observeSelection,
+  type SelectionStateReader,
+  type SelectionStateRequest,
+  type SelectionStateReply,
+  type SelectionReadDiagnostic,
+  type CommandAvailability,
+  type SelectionReadReason,
+  type SelectionReadResult,
+  type SelectionUnavailableReason,
+  type LostSelectionRole,
+  type LostSelection,
+  type SelectionChannelValues,
+  type SelectionChannel,
+  type SelectionObserver,
+} from "./selection.js";

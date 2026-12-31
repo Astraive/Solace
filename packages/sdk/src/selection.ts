@@ -239,7 +239,7 @@ export function observeSelection(stream: ChangeStream, reader: SelectionStateRea
       return prior.kind === "unavailable" && prior.reason === "stream-gap"
         ? prior : unavailable(observedContext, "stream-gap");
     }
-    // A prior document subscriber can run after atomic view publication but
+    // A prior stream subscriber can run after atomic view publication but
     // before this observer's callback. Never present the old state as ready.
     if (!c || !observedContext || !same(c, observedContext))
       return unavailable(c, "revision-advanced");
