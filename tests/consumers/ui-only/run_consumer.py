@@ -14,7 +14,8 @@ import re
 import shutil
 import subprocess
 from package_stage import (ENTRIES,CSS,VENDOR,PEER,DEV,PACKAGE,VERSION,Refusal,require,pin,
-                           admit_source_manifest,artifact_manifest,manifest_bytes,audit_producer,audit_consumer)
+                           admit_source_manifest,artifact_manifest,manifest_bytes,audit_producer,audit_consumer,
+                           project_external_lock,exact_projected_lock_bytes)
 from pack_roles import read,scan,verify_archive,verify_installed
 from browser_host import token_check,run_browser
 
@@ -208,9 +209,11 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
     seed=out/"seed-consumer";clean=out/"clean-consumer"
     for target in (seed,clean):prepare_consumer(target,stage["tar"])
     install=[bun,"install","--offline","--ignore-scripts","--linker=hoisted"]
-    run(install,seed,env,logs,steps,"seed-consumer-install")
-    consumer_lock=read(seed/"bun.lock")
-    (clean/"bun.lock").write_bytes(consumer_lock)
+    projected=project_external_lock(accepted,json.loads(read(seed/"package.json")),read(stage["tar"]))
+    consumer_lock=exact_projected_lock_bytes(projected,read(ROOT/"bun.lock"))
+    for directory in (seed,clean):(directory/"bun.lock").write_bytes(consumer_lock)
+    run([*install,"--frozen-lockfile"],seed,env,logs,steps,"seed-projected-frozen-consumer-install")
+    require(read(seed/"bun.lock")==consumer_lock,"consumer-seed-lock-drift")
     run([*install,"--frozen-lockfile"],clean,env,logs,steps,"clean-frozen-consumer-install")
     require(read(clean/"bun.lock")==consumer_lock,"consumer-lock-drift")
     lock_rows=data_lock(bun,clean,env,logs,steps,"consumer-lock-readback")
@@ -219,7 +222,8 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
     installed=clean/"node_modules"/PACKAGE
     receipt["install"]={"seed":verify_installed(seed/"node_modules"/PACKAGE,stage["files"],tar),
         "frozen":verify_installed(installed,stage["files"],tar),"lock":pin(consumer_lock),
-        "registryIntegrity":registry,"vendor":vendor_pins(clean,expected),"sourceFallback":False}
+        "registryIntegrity":registry,"vendor":vendor_pins(clean,expected),"sourceFallback":False,
+        "lockOrigin":"Exact accepted registry row projection plus actual local tar SHA512 SRI; both fresh frozen installs actually verified."}
     run([bun,"check","--no-script","-p","tsconfig.json"],clean,env,logs,steps,"typed-public-web")
     run([bun,"check","--no-script","-p","tsconfig.tokens.json"],clean,env,logs,steps,"typed-token-no-dom")
     refused_stdout,refused_stderr=run([bun,"check","--no-script","-p","tsconfig.negative.json"],
@@ -286,8 +290,11 @@ def prepare_compiler(bun,out,env,logs,steps,expected,accepted):
     seed=out/"compiler-seed";owner=out/"compiler";seed.mkdir();owner.mkdir()
     for directory in (seed,owner):write(directory/"package.json",compiler_meta)
     install=[bun,"install","--offline","--ignore-scripts","--linker=hoisted"]
-    run(install,seed,env,logs,steps,"compiler-seed-install")
-    lock=read(seed/"bun.lock");(owner/"bun.lock").write_bytes(lock)
+    projected=project_external_lock(accepted,compiler_meta)
+    lock=exact_projected_lock_bytes(projected,read(ROOT/"bun.lock"))
+    for directory in (seed,owner):(directory/"bun.lock").write_bytes(lock)
+    run([*install,"--frozen-lockfile"],seed,env,logs,steps,"compiler-seed-projected-frozen-install")
+    require(read(seed/"bun.lock")==lock,"compiler-seed-lock-drift")
     run([*install,"--frozen-lockfile"],owner,env,logs,steps,"compiler-clean-frozen-install")
     require(read(owner/"bun.lock")==lock,"compiler-lock-drift")
     registry=verify_lock_rows(data_lock(bun,owner,env,logs,steps,"compiler-lock-readback"),accepted)
@@ -320,7 +327,8 @@ def prepare_compiler(bun,out,env,logs,steps,expected,accepted):
         result[role]={"sourcePins":files,"physicalConfig":pin(read(mirror/"tsconfig.json")),
                       "resolvedCompilerOptions":opts}
     evidence={"manifest":pin(read(owner/"package.json")),"lock":pin(lock),
-        "registryIntegrity":registry,"vendor":vendor_pins(owner,expected),"mirrors":result}
+        "registryIntegrity":registry,"vendor":vendor_pins(owner,expected),"mirrors":result,
+        "lockOrigin":"Exact eight accepted full raw registry rows + external fixture workspace row; no fresh resolver claim."}
     return compiler_roots,evidence
 
 

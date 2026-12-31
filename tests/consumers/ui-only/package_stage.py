@@ -178,3 +178,52 @@ def audit_consumer(meta, role):
 
 def manifest_bytes(manifest):
     return (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+
+
+REGISTRY = frozenset({"@types/react","@types/react-dom","@ui-sdk/core","@ui-sdk/react",
+                      "csstype","react","react-dom","scheduler"})
+
+
+def project_external_lock(accepted, manifest, tar=None):
+    """Project already accepted rows; this is not a resolver observation."""
+    require(accepted.get("lockfileVersion")==2 and accepted.get("configVersion")==1
+            and REGISTRY <= set(accepted.get("packages",{})), "accepted-lock-records")
+    deps=VENDOR|{"react":DEV["react"],"react-dom":DEV["react-dom"]}
+    if tar is not None:
+        require(isinstance(tar,bytes) and tar,"actual-local-tar-required")
+        deps={PACKAGE:"file:../pack-one/solace-ui-0.0.0.tgz","react":DEV["react"],"react-dom":DEV["react-dom"]}
+    require(isinstance(manifest,dict) and isinstance(manifest.get("name"),str)
+            and manifest.get("dependencies")==deps
+            and manifest.get("devDependencies")=={"@types/react":DEV["@types/react"],
+                                                  "@types/react-dom":DEV["@types/react-dom"]},
+            "unreviewed-external-compiler-or-host-dependencies")
+    rows={name:accepted["packages"][name] for name in sorted(REGISTRY)}
+    require(all(isinstance(row,list) and len(row)==4 and isinstance(row[-1],str)
+                and row[-1].startswith("sha512-") for row in rows.values()),"accepted-registry-integrity")
+    if tar is not None:
+        rows[PACKAGE]=[PACKAGE+"@../pack-one/solace-ui-0.0.0.tgz",
+                       {"dependencies":dict(VENDOR),"peerDependencies":dict(PEER)},
+                       "sha512-"+base64.b64encode(hashlib.sha512(tar).digest()).decode("ascii")]
+    return {"lockfileVersion":2,"configVersion":1,
+            "workspaces":{"":{k:manifest[k] for k in ("name","dependencies","devDependencies")}},
+            "packages":rows}
+
+
+def exact_projected_lock_bytes(projection, accepted_raw):
+    """Preserve all eight accepted full raw registry rows, not just SRI."""
+    text=accepted_raw.decode("utf-8",errors="strict")
+    header=json.dumps({k:v for k,v in projection.items() if k!="packages"},indent=2)
+    require(header.endswith("\n}"),"projection-header")
+    lines=[header[:-2]+",", '  "packages": {']
+    for name,row in sorted(projection["packages"].items()):
+        prefix="    "+json.dumps(name)+": "
+        if name in REGISTRY:
+            candidates=[line for line in text.splitlines() if line.startswith(prefix)]
+            require(len(candidates)==1 and candidates[0].endswith(",")
+                    and json.loads(candidates[0][len(prefix):-1])==row,"exact-accepted-lock-row:"+name)
+            lines.append(candidates[0])
+        else:
+            require(name==PACKAGE,"unreviewed-local-lock-row")
+            lines.append(prefix+json.dumps(row,ensure_ascii=True)+",")
+    lines.extend(["  }","}"])
+    return ("\n".join(lines)+"\n").encode("utf-8")
