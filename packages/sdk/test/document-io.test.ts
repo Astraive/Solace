@@ -236,3 +236,54 @@ test("staged preview uses owned caller bytes before await and a refused cleanup 
   expect(await io.cancelImport(preview.pending)).toEqual({kind:"host-refused",reason:"binding-outcome-uncertain"});
   expect(authority.cancels).toBe(1);expect(stream.view).toBe(old);await session.dispose();
 });
+test("malformed typed-array shadow and wrong transfer target refuse before authority",async()=>{
+  const {authority,io,session,stream,port}=await setup();
+  const shadow=initial.slice();Object.defineProperty(shadow,"byteLength",{value:1});
+  expect(await io.previewImport(importRequest(shadow))).toEqual({kind:"host-refused",reason:"invalid-envelope"});
+  expect(await io.previewImport({...importRequest(initial),target:{...target,formatVersion:2} as unknown as typeof target})).toEqual({kind:"host-refused",reason:"invalid-envelope"});
+  expect(await io.exportPortable(stream,{context:port.context,target:{...target,formatVersion:2} as unknown as typeof target})).toEqual({kind:"host-refused",reason:"invalid-envelope"});
+  expect(authority.previews).toBe(0);expect(authority.exports).toBe(0);await session.dispose();
+});
+test("changed adapter identity during preview fences returned token instead of publishing or guessing cancellation",async()=>{
+  const {authority,io,session,stream}=await setup();const old=stream.view;
+  let resolve!:(value:PortablePreviewBindingReply)=>void;
+  authority.previewHook=()=>new Promise(r=>{resolve=r;});
+  const pending=io.previewImport(importRequest(initial));
+  Object.defineProperty(authority,"exportPortable",{value:()=>{throw Error("replacement must not run");}});
+  resolve({kind:"previewed",assessment:assessment(initial.length),candidate:Object.freeze({})});
+  expect(await pending).toEqual({kind:"host-refused",reason:"binding-outcome-uncertain"});
+  expect(await io.previewImport(importRequest(initial))).toEqual({kind:"host-refused",reason:"binding-outcome-uncertain"});
+  expect(authority.previews).toBe(1);expect(authority.cancels).toBe(0);expect(authority.opened).toHaveLength(1);expect(stream.view).toBe(old);
+  await session.dispose();
+});
+test("adapter drift during actual admitted open closes only the new precise session, never its existing live peer",async()=>{
+  const authority=new Recording(),originalOpen=authority.factory.open;
+  let finish!:(value:Port)=>void;let create! : ()=>Port;
+  Object.defineProperty(authority.factory,"open",{value:(request:Parameters<typeof originalOpen>[0])=>{
+    if(request.input===authority.seed)return originalOpen(request);
+    create=()=>originalOpen(request) as Port;
+    return new Promise<Port>(r=>{finish=r;});
+  }});
+  const io=createDocumentIO(authority);
+  const session=await openSession(authority.factory,{kind:"open",documentId,input:authority.seed});
+  const stream=await attachChanges(session);const old=stream.view;
+  const staged=await io.previewImport(importRequest(initial));if(staged.kind!=="pending")throw Error("pending");
+  const opening=io.acceptImport(staged.pending);
+  Object.defineProperty(authority,"exportPortable",{value:()=>{throw Error("replacement must not run");}});
+  finish(create());
+  expect(await opening).toEqual({kind:"host-refused",reason:"binding-outcome-uncertain"});
+  expect(authority.opened).toHaveLength(2);expect(authority.opened[1]!.releases).toBe(1);expect(authority.opened[1]!.detaches).toBe(1);
+  expect(authority.opened[0]!.releases).toBe(0);expect(authority.opened[0]!.detaches).toBe(0);
+  expect(stream.view).toBe(old);expect(session.state).toBe("ready");await session.dispose();
+});
+test("accepted ordinary edit during independent recording export fences stale bytes without any full capture",async()=>{
+  const {authority,io,session,stream,port}=await setup();
+  let resolve!:(x:PortableExportBindingReply)=>void;
+  authority.exportHook=()=>new Promise(r=>{resolve=r;});const original=port.context;
+  const pending=io.exportPortable(stream,{context:original,target});
+  expect((await submitBatch(session,port.command())).kind).toBe("changed");expect(port.captures).toBe(1);
+  resolve({kind:"exported",context:original,target,bytes:initial});
+  expect(await pending).toEqual({kind:"host-refused",reason:"stale-result"});
+  expect(stream.view).toEqual(edited);expect(port.invokes).toBe(1);expect(port.captures).toBe(1);
+  await session.dispose();
+});

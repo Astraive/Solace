@@ -149,6 +149,7 @@ function target(value: unknown): PortableTarget {
 }
 function ordinaryBytes(value: unknown): Uint8Array {
   if (!(value instanceof Uint8Array) || Object.getPrototypeOf(value) !== Uint8Array.prototype
+      || ["buffer","byteLength","byteOffset","length","constructor"].some(key => Object.hasOwn(value,key))
       || !(value.buffer instanceof ArrayBuffer) || value.byteLength === 0) return invalid();
   return value;
 }
@@ -235,14 +236,20 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
   const {factory,exportPortable,previewImport,cancelImport} = authority;
   const profile = factory.profile, open = factory.open;
   let active = false, fenced = false, staged: Staged | null = null;
-  const uncertain = (): HostRefused => { fenced = true; return host("binding-outcome-uncertain"); };
+  const uncertain = (): HostRefused => { fenced = true; staged = null; return host("binding-outcome-uncertain"); };
+  function ownerCurrent(): boolean {
+    try {
+      return !fenced && authority.version === SDK_DOCUMENT_IO_VERSION && authority.factory === factory
+        && factory.contract === SDK_SESSION_CONTRACT && factory.profile === profile && factory.open === open
+        && authority.exportPortable === exportPortable && authority.previewImport === previewImport
+        && authority.cancelImport === cancelImport;
+    } catch { return false; }
+  }
   function available(needsPending = false): HostRefused | null {
     if (fenced) return host("binding-outcome-uncertain");
-    if (authority.version !== SDK_DOCUMENT_IO_VERSION || authority.factory !== factory ||
-        factory.contract !== SDK_SESSION_CONTRACT || factory.profile !== profile || factory.open !== open ||
-        authority.exportPortable !== exportPortable || authority.previewImport !== previewImport ||
-        authority.cancelImport !== cancelImport) return uncertain();
-    if (active || (!needsPending && staged)) return host("busy");
+    if (active) return host("busy");
+    if (!ownerCurrent()) return uncertain();
+    if (!needsPending && staged) return host("busy");
     return null;
   }
   const io: DocumentIO = Object.freeze({
@@ -259,6 +266,7 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
         // The existing session capture gate admits one authoritative full
         // baseline. A caller explicitly requested this reset, even at the same revision.
         await stream.recover();
+        if (!ownerCurrent()) return uncertain();
         const c = stream.context, view = stream.view;
         if (stream.state === "disposed") return host("disposed");
         if (stream.state !== "ready" || !c || !view) return host("capture-failed");
@@ -285,12 +293,14 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
       active = true;
       try {
         const raw = await exportPortable.call(authority,request);
+        if (!ownerCurrent()) return uncertain();
         if (tag(raw) === "refused") return refusal(raw);
         const r = row(raw,["kind","context","target","bytes"]);
         if (r.kind !== "exported") return uncertain();
         const actual = context(r.context);
         if (!same(actual,request.context)) return uncertain();
         const exactTarget = target(r.target), bytes = ownBytes(r.bytes);
+        if (!ownerCurrent()) return uncertain();
         if (!current()) return host("stale-result");
         return Object.freeze({kind:"exported",context:actual,target:exactTarget,bytes});
       } catch { return uncertain(); } finally { active = false; }
@@ -309,10 +319,12 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
       active = true;
       try {
         const raw = await previewImport.call(authority,request);
+        if (!ownerCurrent()) return uncertain();
         if (tag(raw) === "refused") return refusal(raw);
         const r = row(raw,["kind","assessment","candidate"]);
         if (r.kind !== "previewed") return uncertain();
         const a = assessment(r.assessment,length), reviewed = report(a);
+        if (!ownerCurrent()) return uncertain();
         const eligible = knownEligible(a);
         if (eligible) {
           if (!r.candidate || typeof r.candidate !== "object" || Array.isArray(r.candidate)) return uncertain();
@@ -334,11 +346,17 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
       staged = null; active = true;
       try {
         const session = await openSession(factory,{kind:"open",documentId:candidate.documentId,input:candidate.candidate});
+        if (!ownerCurrent()) {
+          // A genuine newly admitted independent facade has precise cleanup
+          // ownership. Never publish it after adapter drift, or close a peer.
+          await session.dispose();
+          return uncertain();
+        }
         return Object.freeze({kind:"opened",session,report:candidate.report});
       } catch (error) {
         // A definite adapter refusal owns its pre-port cleanup. Other
         // failures leave this transfer owner uncertain; never retry or close a guessed handle.
-        if (error instanceof PortableImportRefusal) {
+        if (ownerCurrent() && error instanceof PortableImportRefusal) {
           try { return Object.freeze({kind:"refused",diagnostic:diagnostic(error.diagnostic)}); }
           catch { return uncertain(); }
         }
@@ -353,6 +371,7 @@ export function createDocumentIO(authority: DocumentIOAuthority): DocumentIO {
       staged = null; active = true;
       try {
         const raw = await cancelImport.call(authority,candidate.candidate);
+        if (!ownerCurrent()) return uncertain();
         if (tag(raw) === "refused") {
           const declined = refusal(raw);
           fenced = true; return declined;
