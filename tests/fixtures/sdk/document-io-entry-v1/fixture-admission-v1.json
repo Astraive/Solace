@@ -8,7 +8,7 @@
   "expectedDiagnosticClasses": [
     "TS2322 exact authority version and portable target version",
     "TS2345 opaque pending token required",
-    "unexported private Row, Staged and Refused type names, actual finite diagnostic classes to be checked on serial integration"
+    "unexported private Row, Staged, Refused and both exact private membership helper type names, actual finite diagnostic classes to be checked on serial integration"
   ],
   "files": {
     "consumer-io.mjs": {
@@ -24,12 +24,13 @@
       "sha256": "9348cc82f6f3c4f1760bb751efa4604fdd791f7c739979f19535b2bb46a9f589"
     },
     "private-negative.ts": {
-      "bytes": 56,
-      "sha256": "fafd47e0a074fd250df5249ba0fb34982d53c2eb207f85e16c7278d922d5b701"
+      "bytes": 99,
+      "sha256": "a2c17ac404344019b12667b86ef268dbfe2dc3727f62cecda9c49be0b4d663f7"
     },
     "type-negative.ts": {
       "bytes": 367,
       "sha256": "71f2febdce561baa2bb7c79b24790a83e88a4a0db08b3addfb27ebbfda4a675f"
     }
-  }
+  },
+  "membershipScopeAmendment": "Private helper names added after actual owner-scope TDD; original recording scenario and expected observations unchanged."
 }

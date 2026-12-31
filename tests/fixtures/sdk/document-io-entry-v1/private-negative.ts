@@ -1,1 +1,1 @@
-import type { Row, Staged, Refused } from "solace-sdk";
+import type { Row, Staged, Refused, sessionHasFactory, changeStreamHasFactory } from "solace-sdk";

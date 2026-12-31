@@ -31,6 +31,7 @@ EXPECTED_ENTRIES = {
     "package/dist/extensions.d.ts": "dist/extensions.d.ts",
     "package/dist/selection.d.ts": "dist/selection.d.ts",
     "package/dist/effects.d.ts": "dist/effects.d.ts",
+    "package/dist/document-io.d.ts": "dist/document-io.d.ts",
 }
 
 
@@ -168,7 +169,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -467,6 +468,57 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     require(sum("error TS" in line for line in effects_private) == 3,
             "effects-private-negative-count")
 
+    # Original finite document exchange recording: the actual local tar
+    # consumer proves the public boundary, not a real codec or browser binding.
+    io_fixture = ROOT / "tests/fixtures/sdk/document-io-entry-v1"
+    io_admission = json.loads((io_fixture / "fixture-admission-v1.json").read_bytes())
+    io_files = {
+        "consumer-io.mjs": "consumer-io.mjs",
+        "expected-observation-v1.json": "io-expected.json",
+        "positive.ts": "io-positive.ts",
+        "type-negative.ts": "io-negative.ts",
+        "private-negative.ts": "io-private-negative.ts",
+    }
+    require(set(io_admission["files"]) == set(io_files)
+            and io_admission["schema"] == "solace.sdk007-private-packed-observation-plan.v1"
+            and {file.name for file in io_fixture.iterdir()} == set(io_files) | {"fixture-admission-v1.json"},
+            "io-fixture-inventory")
+    for name, dest in io_files.items():
+        file = io_fixture / name
+        require(file.is_file() and not file.is_symlink(), "io-fixture-regular")
+        content = file.read_bytes()
+        require(io_admission["files"][name] == {"bytes": len(content), "sha256": helper.hbytes(content)},
+                "io-fixture-identity")
+        (consumer / dest).write_bytes(content)
+    expected_io = json.loads((consumer / "io-expected.json").read_bytes())
+    io_observed = {}
+    for name, executable in [("node", node), ("bun", bun)]:
+        body = json.loads(run(f"{name}-io-consumer", executable,
+                              ["consumer-io.mjs"], consumer, child_env=consumer_env))
+        require(body == {**expected_io, "runtime": name}, "io-consumer-observation")
+        io_observed[name] = body
+    for case in ("io-positive", "io-negative", "io-private-negative"):
+        helper.write(consumer / f"{case}.json", {"compilerOptions": strict, "include": [f"{case}.ts"]})
+    run("io-type-positive", bun, ["check", "--no-script", "-p", "io-positive.json"],
+        consumer, child_env=consumer_env)
+    io_negative = run("io-type-negative", bun,
+        ["check", "--no-script", "-p", "io-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    for code, term in (("TS2322", "sdk-document-io-v2"), ("TS2322", "Type '2'"), ("TS2345", "PendingPortableImport")):
+        require(sum(f"error {code}:" in line and term in line for line in io_negative) == 1,
+                "io-type-negative-diagnostic")
+    require(sum("error TS" in line for line in io_negative) == 3, "io-type-negative-count")
+    io_private = run("io-private-type-negative", bun,
+        ["check", "--no-script", "-p", "io-private-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    io_private_codes = {}
+    for name in ("Row", "Staged", "Refused", "sessionHasFactory", "changeStreamHasFactory"):
+        matches = [code for code in ("TS2305", "TS2724") for line in io_private
+                   if f"error {code}:" in line and f"'{name}'" in line]
+        require(len(matches) == 1, "io-private-negative-diagnostic")
+        io_private_codes[name] = matches[0]
+    require(sum("error TS" in line for line in io_private) == 5, "io-private-negative-count")
+
     # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
     # emitting JS, declaration or tarball.
@@ -506,9 +558,16 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
                  "packages/sdk/src/effects.ts", "packages/sdk/test/effects.test.ts",
                  "packages/sdk/test/tsconfig.effects-source.json", "packages/sdk/test/tsconfig.effects.json",
                  *[str((effects_fixture / name).relative_to(ROOT))
-                   for name in sorted(effects_originals | {"fixture-admission-v1.json"})]]
+                   for name in sorted(effects_originals | {"fixture-admission-v1.json"})],
+                 "packages/sdk/src/document-io.ts", "packages/sdk/test/document-io.test.ts",
+                 "packages/sdk/test/document-io-owner.test.ts",
+                 "tests/fixtures/sdk/document-io-v1/independent-expectation-v1.json",
+                 "tests/fixtures/sdk/document-io-v1/nested-after-edit.json",
+                 "tests/fixtures/sdk/document-io-v1/owner-scope-expectations-v1.json",
+                 *[str((io_fixture / name).relative_to(ROOT))
+                   for name in sorted(set(io_files) | {"fixture-admission-v1.json"})]]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-effects-entry-receipt.v1",
+        "schema": "solace.sdk-document-io-entry-receipt.v1",
         "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection and effects recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
@@ -523,6 +582,11 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "selectorTypeNegative": "two TS2322 wrong selector contract and one TS2345 invalid history channel",
         "selectorPrivateTypeNegative": "TS2305 checkedReply, checkedRequest, requestedEndpoint",
         "effectsConsumers": effects_observed,
+        "ioConsumers": io_observed,
+        "ioFixtureAdmissionSha256": helper.hfile(io_fixture / "fixture-admission-v1.json"),
+        "ioTypeNegative": "TS2322 wrong authority and target version, TS2345 opaque pending token",
+        "ioPrivateTypeNegative": io_private_codes,
+        "documentIO": "Pass: explicit scoped recording capture/portable exchange only; real codec/browser proof separate",
         "effectsFixtureAdmissionSha256": helper.hfile(effects_fixture / "fixture-admission-v1.json"),
         "effectsTypeNegative": "TS2339 no telemetry projection, TS2540 readonly cancellation, TS2322 finite lane",
         "effectsPrivateTypeNegative": "TS2305 Lane, Notice, Offer",
@@ -538,7 +602,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "extension": "Pass: installed public extension registration and checked recording command only; real ordinary browser proof separate",
         "selection": "Pass: installed read-only injected recording authority, backward multibyte range, anchor deletion and explicit observer disposal only",
     })
-    print("SDK packed public lifecycle, recording change stream, extensions, selectors, effects and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream, extensions, selectors, effects, portable exchange and boundary checks: Pass")
 
 
 if __name__ == "__main__":
