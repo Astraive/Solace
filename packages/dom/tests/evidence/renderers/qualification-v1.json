@@ -1,0 +1,1381 @@
+{
+  "acceptedBasis": {
+    "author": "Neeraj Sathish Kumar",
+    "message": "Merge pull request #956 from Astraive/feat/dom-006-checked-beforeinput\n\nfeat(dom): translate checked native beforeinput transactions [DOM-006]",
+    "parents": [
+      "774167f2aec5e905923dc663bb50ed498f17da01",
+      "ee4e1913333e3650b75db2dc4cd1aa4a7f44db55"
+    ],
+    "revision": "29b4b8ce4d82a7041c3b355ff2af0979b4db1536",
+    "tree": "6bf9841e550cd6983855846e0d274f637848ae63"
+  },
+  "actual": {
+    "focused-red": {
+      "actualHostLedger": {
+        "captures": 2,
+        "detaches": 2,
+        "invokes": 0,
+        "opens": 2,
+        "ownedDecoration": 0,
+        "releases": 2,
+        "subscribes": 2
+      },
+      "actualScenarios": 2,
+      "actualStages": 7,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 69,
+        "sha256": "fe07969346597512a43bc602bae4154347de9003c3f64436e990d8ebc460c94c"
+      },
+      "bundle": {
+        "bytes": 140257,
+        "sha256": "1426176c329c269ab5104d939c63829879ebc7e6b55d16880ab69bbed9d42d3b"
+      },
+      "expectedGuardFailures": [
+        {
+          "mismatch": "dirty-native-text.stages.2.state-literal",
+          "scenario": "dirty-native-text"
+        },
+        {
+          "mismatch": "container-mutated.stages.1.state-literal",
+          "scenario": "container-mutated"
+        }
+      ],
+      "fixture": {
+        "bytes": 39324,
+        "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+      },
+      "graph": {
+        "externalImports": 0,
+        "html": {
+          "bytes": 254,
+          "sha256": "29f3df34a80a141f4db4b801169d9b721ff24ef4fa259ded879bc546fa394d8f"
+        },
+        "inputs": [
+          "packages/dom/src/input/before-input.ts",
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/src/renderers.ts",
+          "packages/dom/tests/renderer-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "guardRedCalibrated": true,
+      "joinedAdmission": {
+        "bytes": 7252,
+        "sha256": "f81cb89daa2f14b126475477c3af288855fe7916167b15d814aad55578d66d56"
+      },
+      "metafile": {
+        "bytes": 6013,
+        "sha256": "6261a541cf780982f5582d126b5ec234c84e7048ccbe7e4da006e3895c769b32"
+      },
+      "mode": "focused-guard-red",
+      "rawReceipt": {
+        "bytes": 39009,
+        "sha256": "a329c46a4bc2a7cd3709e0992f35ba10649c940eb3777b5180055e0ec22567ef"
+      },
+      "retainedReceipt": "focused-red-browser-receipt.json.gz",
+      "sandboxActualArgsVerified": true,
+      "scenarioSummary": [
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "dirty-native-text",
+          "stages": 4
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "container-mutated",
+          "stages": 3
+        }
+      ],
+      "source": {
+        "accepted": {
+          "revision": "29b4b8ce4d82a7041c3b355ff2af0979b4db1536",
+          "tree": "6bf9841e550cd6983855846e0d274f637848ae63"
+        },
+        "pins": {
+          "Cargo.lock": {
+            "bytes": 4996,
+            "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+          },
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/monorepo-layout.md": {
+            "bytes": 5481,
+            "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+          },
+          "docs/architecture/sdk-and-adapters.md": {
+            "bytes": 8867,
+            "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/input/before-input.ts": {
+            "bytes": 5942,
+            "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 22951,
+            "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/src/renderers.ts": {
+            "bytes": 13653,
+            "sha256": "1933e6108edaa5c034732a5b91976d094ebb28e012b295e2d536c91162fad146"
+          },
+          "packages/dom/src/selection-map.ts": {
+            "bytes": 17179,
+            "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/mount-expectations-v1.json": {
+            "bytes": 1157,
+            "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+          },
+          "packages/dom/tests/renderer-expectations-v1.json": {
+            "bytes": 39324,
+            "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+          },
+          "packages/dom/tests/renderer-fixture.ts": {
+            "bytes": 12950,
+            "sha256": "86cbc6119c6059bdd8b07c8930894d518be4f3ff81b0a581d89a9fca8a4baaec"
+          },
+          "packages/dom/tests/renderer-joined-admission-v1.json": {
+            "bytes": 7252,
+            "sha256": "f81cb89daa2f14b126475477c3af288855fe7916167b15d814aad55578d66d56"
+          },
+          "packages/dom/tests/renderer-stale-container-expectations-v1.json": {
+            "bytes": 23890,
+            "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+          },
+          "packages/dom/tests/run-renderers-browser.py": {
+            "bytes": 15346,
+            "sha256": "74088fa984e6fb4e85e76744d6394aa3b142f055d28b12a7d8e20137abd50901"
+          },
+          "packages/dom/tests/tsconfig.renderers.json": {
+            "bytes": 317,
+            "sha256": "380559d1d42a909067574615713ce4dbd31e31365e682584c63300de01327b26"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "8fabb0b2005047cca474d1e631a25ea8255649ba",
+        "tree": "1001c9c618337e2fde5361825a84034abcc0cc66"
+      },
+      "status": "Fail",
+      "supplement": {
+        "bytes": 23890,
+        "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+      },
+      "tools": {
+        "bun": {
+          "bytes": 159201928,
+          "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+        },
+        "chromium": {
+          "bytes": 229550936,
+          "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+        },
+        "playwright": "1.62.0"
+      }
+    },
+    "formal": {
+      "actualHostLedger": {
+        "captures": 18,
+        "detaches": 18,
+        "invokes": 3,
+        "opens": 18,
+        "ownedDecoration": 0,
+        "releases": 18,
+        "subscribes": 18
+      },
+      "actualScenarios": 18,
+      "actualStages": 62,
+      "browserVersion": "156.0.8078.159",
+      "buildLog": {
+        "bytes": 69,
+        "sha256": "43f44d1ad08983259adcdb6d2c30e2c051237589cba329377603000661cd61cb"
+      },
+      "bundle": {
+        "bytes": 140693,
+        "sha256": "1fc04252b41a08a130a0e338f156479f46c8760ccc832c852e3aaec4b47058fb"
+      },
+      "fixture": {
+        "bytes": 39324,
+        "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+      },
+      "graph": {
+        "externalImports": 0,
+        "html": {
+          "bytes": 254,
+          "sha256": "29f3df34a80a141f4db4b801169d9b721ff24ef4fa259ded879bc546fa394d8f"
+        },
+        "inputs": [
+          "packages/dom/src/input/before-input.ts",
+          "packages/dom/src/mount.ts",
+          "packages/dom/src/reconcile.ts",
+          "packages/dom/src/renderers.ts",
+          "packages/dom/tests/renderer-fixture.ts",
+          "packages/sdk/src/changes.ts",
+          "packages/sdk/src/commands.ts",
+          "packages/sdk/src/document-io.ts",
+          "packages/sdk/src/effects.ts",
+          "packages/sdk/src/extensions.ts",
+          "packages/sdk/src/index.ts",
+          "packages/sdk/src/selection.ts",
+          "packages/sdk/src/session.ts"
+        ]
+      },
+      "joinedAdmission": {
+        "bytes": 7252,
+        "sha256": "f81cb89daa2f14b126475477c3af288855fe7916167b15d814aad55578d66d56"
+      },
+      "metafile": {
+        "bytes": 6013,
+        "sha256": "059e744d55ebb2ae5ab82be16ba590d2284b97c9ee2bd42505786282920ade05"
+      },
+      "mode": "formal",
+      "rawReceipt": {
+        "bytes": 266819,
+        "sha256": "d7e8890ceb813795f3a2af4dad362a530e71f390bde8340cad646628476424eb"
+      },
+      "retainedReceipt": "formal-browser-receipt.json.gz",
+      "sandboxActualArgsVerified": true,
+      "scenarioSummary": [
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 1,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r1",
+            "callbacks": [
+              "present",
+              "mount",
+              "update",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "success",
+          "stages": 5
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "deferred-valid",
+          "stages": 4
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "detached-scope",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "deferred-root-removed",
+          "stages": 5
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "detached-scope",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "deferred-slot-removed",
+          "stages": 5
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 1,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r1",
+            "callbacks": [
+              "present",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "projection-stale",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "deferred-stale",
+          "stages": 5
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "present-failed",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "present-throw",
+          "stages": 3
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "invalid-controller",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "invalid-controller",
+          "stages": 3
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "mount-failed",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "mount-throw",
+          "stages": 3
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 1,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r1",
+            "callbacks": [
+              "present",
+              "mount",
+              "update",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "update-failed",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "update-throw",
+          "stages": 4
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": true,
+            "diagnostic": "dispose-failed",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "dispose-throw",
+          "stages": 3
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [],
+            "cleanupFailed": false,
+            "diagnostic": "unsupported-block",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "missing-block",
+          "stages": 3
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": "presentation-owner-mismatch",
+            "secondRefusal": null,
+            "state": null
+          },
+          "scenario": "foreign-owner",
+          "stages": 2
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": "unknown-renderer",
+            "secondRefusal": null,
+            "state": null
+          },
+          "scenario": "unknown-renderer",
+          "stages": 2
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": "unsupported-renderer",
+            "secondRefusal": null,
+            "state": null
+          },
+          "scenario": "wrong-descriptor",
+          "stages": 2
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": "invalid-slot",
+            "secondRefusal": null,
+            "state": null
+          },
+          "scenario": "inside-surface",
+          "stages": 2
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": null,
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": "slot-in-use",
+            "state": "disposed"
+          },
+          "scenario": "duplicate-slot",
+          "stages": 4
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "projection-stale",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "dirty-native-text",
+          "stages": 4
+        },
+        {
+          "browser": {
+            "consoleTypes": [],
+            "pageErrors": [],
+            "requestCount": 0
+          },
+          "closed": {
+            "captures": 1,
+            "detaches": 1,
+            "invokes": 0,
+            "opens": 1,
+            "ownedDecoration": 0,
+            "releases": 1,
+            "sessionState": "disposed",
+            "subscribes": 1
+          },
+          "final": {
+            "authorityRevision": "r0",
+            "callbacks": [
+              "present",
+              "mount",
+              "dispose"
+            ],
+            "cleanupFailed": false,
+            "diagnostic": "detached-scope",
+            "ownChildren": 0,
+            "refusal": null,
+            "secondRefusal": null,
+            "state": "disposed"
+          },
+          "scenario": "container-mutated",
+          "stages": 3
+        }
+      ],
+      "source": {
+        "accepted": {
+          "revision": "29b4b8ce4d82a7041c3b355ff2af0979b4db1536",
+          "tree": "6bf9841e550cd6983855846e0d274f637848ae63"
+        },
+        "pins": {
+          "Cargo.lock": {
+            "bytes": 4996,
+            "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+          },
+          "bun.lock": {
+            "bytes": 3477,
+            "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+          },
+          "docs/architecture/monorepo-layout.md": {
+            "bytes": 5481,
+            "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+          },
+          "docs/architecture/sdk-and-adapters.md": {
+            "bytes": 8867,
+            "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+          },
+          "package.json": {
+            "bytes": 471,
+            "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+          },
+          "packages/dom/src/input/before-input.ts": {
+            "bytes": 5942,
+            "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+          },
+          "packages/dom/src/mount.ts": {
+            "bytes": 22951,
+            "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+          },
+          "packages/dom/src/reconcile.ts": {
+            "bytes": 15312,
+            "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+          },
+          "packages/dom/src/renderers.ts": {
+            "bytes": 14501,
+            "sha256": "be241672f16f848012a4d64ed82690c41087cd42fb96d4a3ff4bfe2cf0a9b37b"
+          },
+          "packages/dom/src/selection-map.ts": {
+            "bytes": 17179,
+            "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+          },
+          "packages/dom/tests/keyed-expectations-v1.json": {
+            "bytes": 8536,
+            "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+          },
+          "packages/dom/tests/mount-expectations-v1.json": {
+            "bytes": 1157,
+            "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+          },
+          "packages/dom/tests/renderer-expectations-v1.json": {
+            "bytes": 39324,
+            "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+          },
+          "packages/dom/tests/renderer-fixture.ts": {
+            "bytes": 12950,
+            "sha256": "86cbc6119c6059bdd8b07c8930894d518be4f3ff81b0a581d89a9fca8a4baaec"
+          },
+          "packages/dom/tests/renderer-joined-admission-v1.json": {
+            "bytes": 7252,
+            "sha256": "f81cb89daa2f14b126475477c3af288855fe7916167b15d814aad55578d66d56"
+          },
+          "packages/dom/tests/renderer-stale-container-expectations-v1.json": {
+            "bytes": 23890,
+            "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+          },
+          "packages/dom/tests/run-renderers-browser.py": {
+            "bytes": 15346,
+            "sha256": "74088fa984e6fb4e85e76744d6394aa3b142f055d28b12a7d8e20137abd50901"
+          },
+          "packages/dom/tests/tsconfig.renderers.json": {
+            "bytes": 317,
+            "sha256": "380559d1d42a909067574615713ce4dbd31e31365e682584c63300de01327b26"
+          },
+          "packages/sdk/package.json": {
+            "bytes": 927,
+            "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+          },
+          "packages/sdk/src/changes.ts": {
+            "bytes": 22039,
+            "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+          },
+          "packages/sdk/src/commands.ts": {
+            "bytes": 29319,
+            "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+          },
+          "packages/sdk/src/document-io.ts": {
+            "bytes": 22594,
+            "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+          },
+          "packages/sdk/src/effects.ts": {
+            "bytes": 8551,
+            "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+          },
+          "packages/sdk/src/extensions.ts": {
+            "bytes": 27779,
+            "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+          },
+          "packages/sdk/src/index.ts": {
+            "bytes": 3269,
+            "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+          },
+          "packages/sdk/src/selection.ts": {
+            "bytes": 21413,
+            "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+          },
+          "packages/sdk/src/session.ts": {
+            "bytes": 23103,
+            "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+          }
+        },
+        "revision": "76ed056ff8f7440ffd478745f0e5429bc0a6d954",
+        "tree": "8d85c0a0822936d33de4647fb6eaa8c6b2e18cc8"
+      },
+      "status": "Pass",
+      "supplement": {
+        "bytes": 23890,
+        "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+      },
+      "tools": {
+        "bun": {
+          "bytes": 159201928,
+          "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+        },
+        "chromium": {
+          "bytes": 229550936,
+          "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+        },
+        "playwright": "1.62.0"
+      }
+    }
+  },
+  "criteria": {
+    "registeredBlockScopedMountUpdateDispose": "Pass in actual success, duplicate, deferred and detach scenarios; same original native text/control/selection identities and exact visible owned child, no added presentation commands.",
+    "safeThrowOrUnsupportedFallback": "Pass in actual throwing, invalid-controller, missing-row and corrected stale/ownership cases; bounded visible role=status when safe, finite preflight refusal or retirement when no valid owner, no document-authority mutation by presentation."
+  },
+  "currentSlices": [
+    {
+      "author": "NeerajCodz",
+      "message": "test(dom): specify isolated registered decoration lifecycle [DOM-015]",
+      "parents": [
+        "29b4b8ce4d82a7041c3b355ff2af0979b4db1536"
+      ],
+      "revision": "d96f83aa84bd8d161e6ef253a0fa247e6f73caad",
+      "tree": "0b668275215eb50d92f1fa660fcbec11c0955afd"
+    },
+    {
+      "author": "NeerajCodz",
+      "message": "feat(dom): isolate registered paragraph decorations [DOM-015]",
+      "parents": [
+        "d96f83aa84bd8d161e6ef253a0fa247e6f73caad"
+      ],
+      "revision": "13ecd61e73dbdd402dfd6931fec4f4cc4e0edfef",
+      "tree": "f5cac631f481b982a3ef952776da9d600add39b7"
+    },
+    {
+      "author": "NeerajCodz",
+      "message": "test(dom): specify explicit stale and owned wrapper guards [DOM-015]",
+      "parents": [
+        "13ecd61e73dbdd402dfd6931fec4f4cc4e0edfef"
+      ],
+      "revision": "def3437e6727cca78bc32f2911b1e6cd05da489d",
+      "tree": "5a2504dcd86266cc3b89abd08ce1c9fde9c8edb5"
+    },
+    {
+      "author": "NeerajCodz",
+      "message": "test(dom): admit exact current decoration guards [DOM-015]",
+      "parents": [
+        "def3437e6727cca78bc32f2911b1e6cd05da489d"
+      ],
+      "revision": "8fabb0b2005047cca474d1e631a25ea8255649ba",
+      "tree": "1001c9c618337e2fde5361825a84034abcc0cc66"
+    },
+    {
+      "author": "NeerajCodz",
+      "message": "fix(dom): recheck decoration projection and wrapper ownership [DOM-015]",
+      "parents": [
+        "8fabb0b2005047cca474d1e631a25ea8255649ba"
+      ],
+      "revision": "76ed056ff8f7440ffd478745f0e5429bc0a6d954",
+      "tree": "8d85c0a0822936d33de4647fb6eaa8c6b2e18cc8"
+    }
+  ],
+  "historicalTestFirst": {
+    "actualBuildExit": 1,
+    "firstStrictGreenLog": {
+      "bytes": 44,
+      "exactUtf8": "✓ No type errors in 108 files [1038.85ms]\n",
+      "sha256": "9686cf9c541418b0c289943cbeb89b3e23214873433c4a3ec74a96926553ee8b"
+    },
+    "firstStrictGreenSource": {
+      "author": "NeerajCodz",
+      "message": "feat(dom): isolate registered paragraph decorations [DOM-015]",
+      "parents": [
+        "8536e949007c7a1b0d0999bde19c1eb7dda722c8"
+      ],
+      "revision": "49c03cfa5af1995340a65040dfc354903832d28d",
+      "tree": "0f8f350a9f50cd08167330b1e66d40c34bd01e48"
+    },
+    "initialStrictCompilerSource": "initial isolated source before compiler narrowing correction; no browser runtime",
+    "initialStrictLog": {
+      "bytes": 614,
+      "exactUtf8": "packages/dom/src/renderers.ts(197,46): error TS2339: Property 'present' does not exist on type 'RendererResolution'.\n  Property 'present' does not exist on type 'Readonly<{ kind: \"extension-refused\"; reason: ExtensionRefusalReason; }>'.\npackages/dom/src/renderers.ts(218,10): error TS2367: This comparison appears to be unintentional because the types '\"pending\"' and '\"disposed\"' have no overlap.\npackages/dom/src/renderers.ts(218,30): error TS2367: This comparison appears to be unintentional because the types '\"pending\"' and '\"unavailable\"' have no overlap.\nFound 3 errors in 1 file, checked 108 files [1.69s]\n",
+      "sha256": "11e82c04994dc1d9f4df1733d55ab0364d86ebc517b0d5eb3903ec7e74c03f1f"
+    },
+    "log": {
+      "bytes": 418,
+      "exactUtf8Omitted": "Original absolute machine path omitted; exact original byte count and SHA retained. Actual missing source: Could not resolve: ../src/renderers.js",
+      "sha256": "8b7079ed51d0edcbf75aca95f68f62144e7ff00f84e04c7e5f556cc8924233fa"
+    },
+    "notRunBrowser": true,
+    "observedMissingModule": "../src/renderers.js",
+    "source": {
+      "author": "NeerajCodz",
+      "message": "test(dom): specify isolated registered decoration lifecycle [DOM-015]",
+      "parents": [
+        "774167f2aec5e905923dc663bb50ed498f17da01"
+      ],
+      "revision": "8536e949007c7a1b0d0999bde19c1eb7dda722c8",
+      "tree": "50fae7718f882514310983a35000f56364e027fe"
+    },
+    "supplementStrictLog": {
+      "bytes": 40,
+      "exactUtf8": "✓ No type errors in 108 files [2.22s]\n",
+      "sha256": "e453746591847081c1baef459452600f63dfdfbe419c3f5cef0533e7e8fac128"
+    },
+    "supplementTestSource": {
+      "author": "NeerajCodz",
+      "message": "test(dom): specify explicit stale and owned wrapper guards [DOM-015]",
+      "parents": [
+        "49c03cfa5af1995340a65040dfc354903832d28d"
+      ],
+      "revision": "753b4d3d02c4bcb74338a1b392f91904a26c2713",
+      "tree": "1180582e23b025479d95812de5b5ae06b38a1ac5"
+    }
+  },
+  "issue": 193,
+  "limits": "Exact historical preimplementation failure and actual current focused RED are distinct from current formal PASS; no formal earlier original whole-bank claim; metadata commit after measured source never reattributed.",
+  "measured": {
+    "author": "NeerajCodz",
+    "message": "fix(dom): recheck decoration projection and wrapper ownership [DOM-015]",
+    "parents": [
+      "8fabb0b2005047cca474d1e631a25ea8255649ba"
+    ],
+    "revision": "76ed056ff8f7440ffd478745f0e5429bc0a6d954",
+    "tree": "8d85c0a0822936d33de4647fb6eaa8c6b2e18cc8"
+  },
+  "measuredSourcePins": {
+    "Cargo.lock": {
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "bun.lock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "docs/architecture/monorepo-layout.md": {
+      "bytes": 5481,
+      "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+    },
+    "docs/architecture/sdk-and-adapters.md": {
+      "bytes": 8867,
+      "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+    },
+    "package.json": {
+      "bytes": 471,
+      "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+    },
+    "packages/dom/src/input/before-input.ts": {
+      "bytes": 5942,
+      "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+    },
+    "packages/dom/src/mount.ts": {
+      "bytes": 22951,
+      "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+    },
+    "packages/dom/src/reconcile.ts": {
+      "bytes": 15312,
+      "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+    },
+    "packages/dom/src/renderers.ts": {
+      "bytes": 14501,
+      "sha256": "be241672f16f848012a4d64ed82690c41087cd42fb96d4a3ff4bfe2cf0a9b37b"
+    },
+    "packages/dom/src/selection-map.ts": {
+      "bytes": 17179,
+      "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+    },
+    "packages/dom/tests/keyed-expectations-v1.json": {
+      "bytes": 8536,
+      "sha256": "96e4c1ff7d60b90e9756b09fa6e47762c9ff8438458179b8a42c3f6ccec82de2"
+    },
+    "packages/dom/tests/mount-expectations-v1.json": {
+      "bytes": 1157,
+      "sha256": "1c51d2a36a8cf2646751c9a0a1b14260be9eb08379be0da57f2306caaa0e5a8f"
+    },
+    "packages/dom/tests/renderer-expectations-v1.json": {
+      "bytes": 39324,
+      "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+    },
+    "packages/dom/tests/renderer-fixture.ts": {
+      "bytes": 12950,
+      "sha256": "86cbc6119c6059bdd8b07c8930894d518be4f3ff81b0a581d89a9fca8a4baaec"
+    },
+    "packages/dom/tests/renderer-joined-admission-v1.json": {
+      "bytes": 7252,
+      "sha256": "f81cb89daa2f14b126475477c3af288855fe7916167b15d814aad55578d66d56"
+    },
+    "packages/dom/tests/renderer-stale-container-expectations-v1.json": {
+      "bytes": 23890,
+      "sha256": "5d32fdd595267dcfd744ec48a6734699ce63f1d06bd0c9be5594f2b0bdb60b44"
+    },
+    "packages/dom/tests/run-renderers-browser.py": {
+      "bytes": 15346,
+      "sha256": "74088fa984e6fb4e85e76744d6394aa3b142f055d28b12a7d8e20137abd50901"
+    },
+    "packages/dom/tests/tsconfig.renderers.json": {
+      "bytes": 317,
+      "sha256": "380559d1d42a909067574615713ce4dbd31e31365e682584c63300de01327b26"
+    },
+    "packages/sdk/package.json": {
+      "bytes": 927,
+      "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+    },
+    "packages/sdk/src/changes.ts": {
+      "bytes": 22039,
+      "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+    },
+    "packages/sdk/src/commands.ts": {
+      "bytes": 29319,
+      "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+    },
+    "packages/sdk/src/document-io.ts": {
+      "bytes": 22594,
+      "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+    },
+    "packages/sdk/src/effects.ts": {
+      "bytes": 8551,
+      "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+    },
+    "packages/sdk/src/extensions.ts": {
+      "bytes": 27779,
+      "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+    },
+    "packages/sdk/src/index.ts": {
+      "bytes": 3269,
+      "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+    },
+    "packages/sdk/src/selection.ts": {
+      "bytes": 21413,
+      "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+    },
+    "packages/sdk/src/session.ts": {
+      "bytes": 23103,
+      "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+    }
+  },
+  "packetPins": {
+    "README.md": {
+      "bytes": 8443,
+      "sha256": "1f538931e4c67a8e3b5720ea2a028d3889cdde142c914a932c9f126621446054"
+    },
+    "focused-red-browser-receipt.json.gz": {
+      "bytes": 4624,
+      "sha256": "49a76150f057f03883c48f7d9e32dc4be1df6d6423ef5edd0df999e0d498368c"
+    },
+    "focused-red-metafile.json": {
+      "bytes": 6013,
+      "sha256": "6261a541cf780982f5582d126b5ec234c84e7048ccbe7e4da006e3895c769b32"
+    },
+    "formal-browser-receipt.json.gz": {
+      "bytes": 9016,
+      "sha256": "26cebfd033fd812060b623be23e3bc00c656ec97dda4147efecbcfa0db9b7d59"
+    },
+    "formal-metafile.json": {
+      "bytes": 6013,
+      "sha256": "059e744d55ebb2ae5ab82be16ba590d2284b97c9ee2bd42505786282920ade05"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 4213,
+      "sha256": "9fbc9cd2a2e6db8c852fca01c31c184d876a19512947e772d8a8540876af3c97"
+    }
+  },
+  "schema": "solace.dom015-renderer-decoration-qualification-v1",
+  "scope": "Known unmarked paragraph, explicit trusted host registered external decoration source-only; actual sandboxed browser checked injected recording SDK; no Rust/WASM/native authority, security sandbox, installed/public package, custom block, marked/property row or edit permission claim.",
+  "verificationLogPins": {
+    "adjacent-baseline.log": {
+      "bytes": 4117,
+      "sha256": "29c0ea92b6b5c6c69982419edb543b72cb6e1caf88639bef0b21410c457c642e"
+    },
+    "current-adjacent-sdk.log": {
+      "bytes": 5772,
+      "sha256": "eae0b482d06ba7553ee7c69d16cdf71d420929bc5bc8f07ea8079e1294a69e05"
+    },
+    "current-corrected-strict.log": {
+      "bytes": 43,
+      "sha256": "c550f1e4b625a0cee7a8f32db8fe47ea9105edd84fcf1e33947b3f0847a83e86"
+    },
+    "focused-red-8fabb0b-driver.log": {
+      "bytes": 102,
+      "sha256": "4868ebe9a0cc7294913b00264179ced38fb4abde9d8601d6cfb023a0a93d675e"
+    },
+    "focused-red-8fabb0b.exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "focused-red-8fabb0b/build.log": {
+      "bytes": 69,
+      "sha256": "fe07969346597512a43bc602bae4154347de9003c3f64436e990d8ebc460c94c"
+    },
+    "formal-76ed056-driver.log": {
+      "bytes": 104,
+      "sha256": "75315c249535278948f67e83a02bf47a5226b0329bd745a4497c47a20f98e1ff"
+    },
+    "formal-76ed056.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "formal-76ed056/build.log": {
+      "bytes": 69,
+      "sha256": "43f44d1ad08983259adcdb6d2c30e2c051237589cba329377603000661cd61cb"
+    },
+    "joined-red-admitted-strict.log": {
+      "bytes": 44,
+      "sha256": "96ae7deac8b3312bef65e338070d500a4799e536b54f5da5085bed0c5b9144c3"
+    },
+    "joined-red-strict.log": {
+      "bytes": 43,
+      "sha256": "25170e52b2cce6769be758d4a82d36e427fbe8e3bec00b775a1c4acd8c93b2ab"
+    },
+    "strict-first.log": {
+      "bytes": 614,
+      "sha256": "11e82c04994dc1d9f4df1733d55ab0364d86ebc517b0d5eb3903ec7e74c03f1f"
+    },
+    "strict-green.log": {
+      "bytes": 44,
+      "sha256": "9686cf9c541418b0c289943cbeb89b3e23214873433c4a3ec74a96926553ee8b"
+    },
+    "supplement-strict.log": {
+      "bytes": 40,
+      "sha256": "e453746591847081c1baef459452600f63dfdfbe419c3f5cef0533e7e8fac128"
+    },
+    "unimplemented-red.exit": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "unimplemented-red.log": {
+      "bytes": 418,
+      "sha256": "8b7079ed51d0edcbf75aca95f68f62144e7ff00f84e04c7e5f556cc8924233fa"
+    }
+  },
+  "verificationLogRetention": {
+    "exactUtf8": 15,
+    "omittedPathBearing": 1
+  }
+}

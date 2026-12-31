@@ -1,0 +1,788 @@
+{
+  "schema": "solace.dom015-independent-stale-and-container-supplement-v1",
+  "issue": 193,
+  "status": "Not run",
+  "scope": "Separate root-approved two synthetic scenarios before actual new product correction. Original sixteen runner bank remains byte-identical and Not run; this supplement does not reclassify the core expectation or defer actual proof. Explicit observation after genuine DOM adapter's MutationObserver delivery; no promise of immediate unobserved dirty detection, broad subtree observer or arbitrary plugin sandbox. Actual caller-selected local callback; no session, authority or document update permitted.",
+  "originalBank": {
+    "bytes": 39324,
+    "sha256": "a47a420aefda95786e9e4bfc3cf994d9a4ecc1ccd9645151afa21c968b9b3930"
+  },
+  "originalProspectiveSource": {
+    "revision": "49c03cfa5af1995340a65040dfc354903832d28d",
+    "tree": "0f8f350a9f50cd08167330b1e66d40c34bd01e48"
+  },
+  "fixture": {
+    "context": {
+      "documentId": "doc-renderer",
+      "lineageId": "lineage-renderer",
+      "revision": "r0"
+    },
+    "streamView": {
+      "rootChildIds": [
+        "P",
+        "Q"
+      ],
+      "blocks": [
+        {
+          "id": "P",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "ink",
+          "markRuns": [],
+          "properties": [],
+          "childIds": []
+        },
+        {
+          "id": "Q",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "sky",
+          "markRuns": [],
+          "properties": [],
+          "childIds": []
+        }
+      ]
+    },
+    "onceProjection": {
+      "context": {
+        "documentId": "doc-renderer",
+        "lineageId": "lineage-renderer",
+        "revision": "r0"
+      },
+      "block": {
+        "id": "P",
+        "type": "paragraph",
+        "headingLevel": 0,
+        "text": "ink",
+        "markRuns": [],
+        "properties": [],
+        "childIds": []
+      }
+    },
+    "dirtyHostAction": {
+      "target": "actual existing P Text",
+      "before": "ink",
+      "after": "foreign ink",
+      "actor": "host deliberate external DOM-only mutation; no SDK command, no document state commit"
+    },
+    "invalidOwnedWrapperAction": {
+      "actor": "trusted controlled fixture mount callback",
+      "mutation": "sets wrapper.contentEditable = 'true' and removes data-solace-dom-decoration marker before returning",
+      "expectedRetirement": "Exact captured wrapper itself removed from original slot; not merely absent marker query. Sentinel stays and caller editor unchanged."
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "dirty-native-text",
+      "stages": [
+        {
+          "id": "before",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "ready",
+          "surfaceContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": null,
+          "diagnostic": null,
+          "cleanupFailed": false,
+          "refusal": null,
+          "secondRefusal": null,
+          "callbacks": [],
+          "projections": [],
+          "ownChildren": 0,
+          "decorationText": null,
+          "fallbackRole": null,
+          "ownChildIdentity": null,
+          "acquiredContainerConnected": false,
+          "acquiredContainerParentIsSlot": false,
+          "ownedContainerStillInSlot": false,
+          "slotChildElementCount": 1
+        },
+        {
+          "id": "settled",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "ready",
+          "surfaceContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": "ready",
+          "diagnostic": null,
+          "cleanupFailed": false,
+          "refusal": null,
+          "callbacks": [
+            "present",
+            "mount"
+          ],
+          "projections": [
+            {
+              "context": {
+                "documentId": "doc-renderer",
+                "lineageId": "lineage-renderer",
+                "revision": "r0"
+              },
+              "block": {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            }
+          ],
+          "ownChildren": 1,
+          "decorationText": "Note: ink",
+          "fallbackRole": null,
+          "ownChildIdentity": true,
+          "acquiredContainerConnected": true,
+          "acquiredContainerParentIsSlot": true,
+          "ownedContainerStillInSlot": true,
+          "slotChildElementCount": 2
+        },
+        {
+          "id": "dirty-state-check",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "foreign ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "needs-snapshot",
+          "surfaceContext": null,
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": "unavailable",
+          "diagnostic": "projection-stale",
+          "cleanupFailed": false,
+          "refusal": null,
+          "callbacks": [
+            "present",
+            "mount",
+            "dispose"
+          ],
+          "projections": [
+            {
+              "context": {
+                "documentId": "doc-renderer",
+                "lineageId": "lineage-renderer",
+                "revision": "r0"
+              },
+              "block": {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            }
+          ],
+          "ownChildren": 1,
+          "decorationText": "Renderer unavailable",
+          "fallbackRole": "status",
+          "acquiredContainerConnected": true,
+          "acquiredContainerParentIsSlot": true,
+          "ownedContainerStillInSlot": true,
+          "slotChildElementCount": 2
+        },
+        {
+          "id": "disposed",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "foreign ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "needs-snapshot",
+          "surfaceContext": null,
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": "disposed",
+          "diagnostic": "projection-stale",
+          "cleanupFailed": false,
+          "refusal": null,
+          "callbacks": [
+            "present",
+            "mount",
+            "dispose"
+          ],
+          "projections": [
+            {
+              "context": {
+                "documentId": "doc-renderer",
+                "lineageId": "lineage-renderer",
+                "revision": "r0"
+              },
+              "block": {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            }
+          ],
+          "ownChildren": 0,
+          "decorationText": null,
+          "fallbackRole": null,
+          "ownChildIdentity": null,
+          "acquiredContainerConnected": false,
+          "acquiredContainerParentIsSlot": false,
+          "ownedContainerStillInSlot": false,
+          "slotChildElementCount": 1
+        }
+      ],
+      "closed": {
+        "opens": 1,
+        "subscribes": 1,
+        "captures": 1,
+        "invokes": 0,
+        "detaches": 1,
+        "releases": 1,
+        "sessionState": "disposed",
+        "ownedDecoration": 0
+      },
+      "mandatoryExtra": "At final explicit dirty snapshot actual P Text foreign ink remains original object; stream view P ink r0 and original Q sky unchanged, no new capture, adopt, command or callback retry. Decoration fallback is own current child, not editor. Actual MutationObserver delivery plus explicit state read is the claimed observation boundary."
+    },
+    {
+      "scenario": "container-mutated",
+      "stages": [
+        {
+          "id": "before",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "ready",
+          "surfaceContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": null,
+          "diagnostic": null,
+          "cleanupFailed": false,
+          "refusal": null,
+          "secondRefusal": null,
+          "callbacks": [],
+          "projections": [],
+          "ownChildren": 0,
+          "decorationText": null,
+          "fallbackRole": null,
+          "ownChildIdentity": null,
+          "acquiredContainerConnected": false,
+          "acquiredContainerParentIsSlot": false,
+          "ownedContainerStillInSlot": false,
+          "slotChildElementCount": 1
+        },
+        {
+          "id": "settled",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "ready",
+          "surfaceContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": "disposed",
+          "diagnostic": "detached-scope",
+          "cleanupFailed": false,
+          "refusal": null,
+          "callbacks": [
+            "present",
+            "mount",
+            "dispose"
+          ],
+          "projections": [
+            {
+              "context": {
+                "documentId": "doc-renderer",
+                "lineageId": "lineage-renderer",
+                "revision": "r0"
+              },
+              "block": {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            }
+          ],
+          "ownChildren": 0,
+          "decorationText": null,
+          "fallbackRole": null,
+          "ownChildIdentity": null,
+          "acquiredContainerConnected": false,
+          "acquiredContainerParentIsSlot": false,
+          "ownedContainerStillInSlot": false,
+          "slotChildElementCount": 1
+        },
+        {
+          "id": "disposed",
+          "slotConnected": true,
+          "surfaceConnected": true,
+          "sentinelSame": true,
+          "sentinelText": "Host note",
+          "siblingControlSame": true,
+          "focusedControl": true,
+          "pSame": true,
+          "qSame": true,
+          "pText": "ink",
+          "qText": "sky",
+          "selection": {
+            "anchorQ": true,
+            "focusQ": true,
+            "anchorOffset": 2,
+            "focusOffset": 1
+          },
+          "surfaceState": "ready",
+          "surfaceContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "surfaceEditable": false,
+          "actualContentEditable": false,
+          "streamState": "ready",
+          "streamContext": {
+            "documentId": "doc-renderer",
+            "lineageId": "lineage-renderer",
+            "revision": "r0"
+          },
+          "streamView": {
+            "rootChildIds": [
+              "P",
+              "Q"
+            ],
+            "blocks": [
+              {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              },
+              {
+                "id": "Q",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "sky",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            ]
+          },
+          "authorityRevision": "r0",
+          "opens": 1,
+          "captures": 1,
+          "subscribes": 1,
+          "invokes": [],
+          "detaches": 0,
+          "releases": 0,
+          "projectionFrozen": true,
+          "copied": true,
+          "containerIdentity": true,
+          "state": "disposed",
+          "diagnostic": "detached-scope",
+          "cleanupFailed": false,
+          "refusal": null,
+          "callbacks": [
+            "present",
+            "mount",
+            "dispose"
+          ],
+          "projections": [
+            {
+              "context": {
+                "documentId": "doc-renderer",
+                "lineageId": "lineage-renderer",
+                "revision": "r0"
+              },
+              "block": {
+                "id": "P",
+                "type": "paragraph",
+                "headingLevel": 0,
+                "text": "ink",
+                "markRuns": [],
+                "properties": [],
+                "childIds": []
+              }
+            }
+          ],
+          "ownChildren": 0,
+          "decorationText": null,
+          "fallbackRole": null,
+          "ownChildIdentity": null,
+          "acquiredContainerConnected": false,
+          "acquiredContainerParentIsSlot": false,
+          "ownedContainerStillInSlot": false,
+          "slotChildElementCount": 1
+        }
+      ],
+      "closed": {
+        "opens": 1,
+        "subscribes": 1,
+        "captures": 1,
+        "invokes": 0,
+        "detaches": 1,
+        "releases": 1,
+        "sessionState": "disposed",
+        "ownedDecoration": 0
+      },
+      "mandatoryExtra": "Actual original captured wrapper connection false and parent !== slot after settled/disposed; original slot.childElementCount equals 1 (sentinel only) before and after retirement. Assert actual wrapper marker removed and attempted contentEditable true by fixture before returning; do not mistake query absence for physical cleanup."
+    }
+  ],
+  "noRuntimeByOracle": true,
+  "admission": "New joined current accepted base after #178 may change consumed mount source. Pin actual accepted Git before owner execution and record exact narrow source-only correction/true old candidate RED and current clean actual GREEN separately; no historical source reattribution."
+}
