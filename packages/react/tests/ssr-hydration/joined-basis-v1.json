@@ -1,0 +1,247 @@
+{
+  "schema": "solace.react004-joined-basis.v1",
+  "issue": 207,
+  "status": "Not run",
+  "acceptedSource": {
+    "revision": "93ee660acde3cb7d00871f08e91fee17dd4cd9d8",
+    "tree": "682ec763f8842096b89df9ca7a96dd4d7511ce81",
+    "pins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 19978,
+        "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 15312,
+        "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+      },
+      "packages/react/src/editor-surface.tsx": {
+        "bytes": 5138,
+        "sha256": "a90e7cb33426c0cd12ffb48da8322d7b3b693553011e48adbd5b602611f99c26"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/document-io.ts": {
+        "bytes": 22594,
+        "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/selection.ts": {
+        "bytes": 21413,
+        "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1590,
+        "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "scripts/build-wasm-bootstrap.py": {
+        "bytes": 14293,
+        "sha256": "3eec4843d86c7ed2f2ac3c98a11b7b6dd53025b5d86eb0fe0c9d51081e06b677"
+      },
+      "scripts/toolchain-pins-v1.json": {
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      "scripts/verify-wasm-bootstrap-artifacts.py": {
+        "bytes": 11555,
+        "sha256": "863c2992ce302773908276372083ea1e3d0f22e57edaddd57b240bbf9b4b4505"
+      },
+      "tests/fixtures/wasm/handles-v1/A-ink.json": {
+        "bytes": 399,
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      },
+      "tests/fixtures/wasm/handles-v1/provenance.json": {
+        "bytes": 10610,
+        "sha256": "3a9d0a0c4ccb4ac58d749fe7f07807ce18d0c1880bdf81defaa7469c07f42168"
+      },
+      "tests/fixtures/wasm/initialize-cancel-v1/fixture-v1.json": {
+        "bytes": 9050,
+        "sha256": "cb44a3ea6f6e8cc653bd7abecddbdb0dcd406dc1aa43146e139f82716ab38bd7"
+      },
+      "tests/fixtures/wasm/initialize-cancel-v1/qualification-v1.json": {
+        "bytes": 70775,
+        "sha256": "69556b1a74795da2d5966cca7e2da7cee28a118d06df89c2db8128fce8cdfcc9"
+      }
+    }
+  },
+  "historicalSource": {
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+    "bank": {
+      "bytes": 13112,
+      "sha256": "892b41f40e71423a65cc0bc0336f8cc5551b44a28ff453f71dc87d5aeafeb989"
+    },
+    "originalSemanticExpectationUnchanged": true
+  },
+  "changedHistoricalSources": {
+    "packages/dom/src/mount.ts": {
+      "before": {
+        "bytes": 17779,
+        "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+      },
+      "after": {
+        "bytes": 19978,
+        "sha256": "ac9550fe5e679ec94d618da0eef35d8bc2f5b4b118c637fe082b1e074363d87a"
+      }
+    },
+    "packages/dom/src/reconcile.ts": {
+      "before": {
+        "bytes": 14283,
+        "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+      },
+      "after": {
+        "bytes": 15312,
+        "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+      }
+    }
+  },
+  "unconsumedSelectionMap": {
+    "path": "packages/dom/src/selection-map.ts",
+    "pin": {
+      "bytes": 17179,
+      "sha256": "4cff40894e2a717d638829a5ecbdb673a03e09f13580a7b9ba02324b1f71c7ef"
+    },
+    "scope": "Added by actual accepted DOM004 normal merge. Not imported from the current narrow default mount/reconcile or accepted React editor surface; no claim of installed mapping behavior. Current mirror should remain finite and record actual compile graph."
+  },
+  "producerScope": {
+    "historicalWasmSource": "789dcd055db7268556c0ece4afa24a949567463e",
+    "exactPair": "3458ad4c3dfc39c6a33549c4e02046d3526fb13970abd792225e30a248e1071f",
+    "historicalSourceReuse": "Root-approved artifact reuse remains exact, separately attributed. Actual accepted #176 normal merge changes only 26 DOM paths; no producer/SDK/crates/scripts/locks or React source change. No new historical build claim.",
+    "currentRequalification": "Fresh exact current joined source guard, mirror and package artifact/consumer SSR+three browser target proof required. Verify original bank against original actual accepted Git historical revision and these current exact pins; no skip/weakening or reattribution."
+  },
+  "currentExpected": {
+    "sourceFixture": {
+      "originalProvenance": "tests/fixtures/wasm/handles-v1/provenance.json",
+      "path": "tests/fixtures/wasm/handles-v1/A-ink.json",
+      "permission": "Original independently authored synthetic handles fixture, new exact target purpose #207 accepted only under root scope; no external user content or artifact reconstruction.",
+      "sourcePin": {
+        "bytes": 399,
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      }
+    },
+    "model": {
+      "blocks": [
+        {
+          "childIds": [],
+          "headingLevel": 0,
+          "id": "P1",
+          "markRuns": [],
+          "properties": [],
+          "text": "ink",
+          "type": "paragraph"
+        }
+      ],
+      "completeSPS1": {
+        "bytes": 138,
+        "hex": "53505331010000008a00000001000000000000000500646f632d771200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000100000002005031010000000200503101000000000003000000696e6b00000000",
+        "sha256": "9f1e2677b57d66f71de8eb97cd01cccb93797e2c34d8efdb5e49593cf5b63cb9"
+      },
+      "context": {
+        "baseRevision": "0",
+        "documentId": "doc-w",
+        "revision": "0",
+        "schemaId": "solace.review-core",
+        "schemaVersion": 1,
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "stamp": "1",
+        "validationProfile": "core-validation-v1"
+      },
+      "freshLineage": "Opaque new genuine authority lineage; stamp1 in freshly initialized binding, do not derive fake SDK lineage text or share between contexts.",
+      "lexicalDocId": "doc-w",
+      "notes": "Independent known literal wire fields and exact SHA, no new observed capture. Explicit portable export optional separate read-only if owner procedure actually invokes; otherwise Not run, do not inflate counts.",
+      "portableCanonical": {
+        "bytes": 399,
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      },
+      "rootChildIds": [
+        "P1"
+      ]
+    },
+    "targets": [
+      {
+        "expectedActual": "Pass only if actual server SSR disabled-placeholder without WASM initialization, same deterministic first client hydration DOM (no recoverable errors or mismatch), real ordinary ABI5 exact approved artifact before owner binding, fresh native opened handle and explicit complete actual SPS1 138B exact, exact host read-only checked stream adopted current, real React→DOM single owned native P1 display ink; no edit invocation. Unmount cleans only own DOM then explicit host session close and binding teardown, zero live native handles. At most1 tracked connected attachment; no stale callback/extra binding/hidden retry.",
+        "id": "verified-artifact-ssr-hydration",
+        "status": "Not run"
+      },
+      {
+        "expectedActual": "Explicit unavailable/disabled placeholder, no opened authority or native handle, no fabricated empty document/capture/view, no hidden retry or binding fallback, no attached DOM, exact clean same deterministic hydration state. Distinguish genuine absent supplied binding from a WASM loader call; no load claimed if not entered.",
+        "id": "missing-binding",
+        "status": "Not run"
+      },
+      {
+        "expectedActual": "One real approved-loader contrast on disposable altered same-extent artifact or independently rooted mismatched approved record; exact finite artifact-mismatch/expected-record-shape diagnostic according to actual contrast. Browser/SSR can run, but no native binding/open/handle or DOM attachment. No remote/retry/fallback. Verify wrong artifact actual manifest/receipt and known bytes; no fake product error.",
+        "id": "mismatched-artifact",
+        "status": "Not run"
+      }
+    ],
+    "expectedLedger": {
+      "mismatch": {
+        "captures": 0,
+        "invokes": 0,
+        "nativeBindings": 0,
+        "nativeOpens": 0,
+        "ownedDomChildren": 0
+      },
+      "missing": {
+        "captures": 0,
+        "invokes": 0,
+        "nativeBindings": 0,
+        "nativeOpens": 0,
+        "ownedDomChildren": 0
+      },
+      "positive": {
+        "endLiveHandles": 0,
+        "endOwnedDomChildren": 0,
+        "exactActualDisplayText": "ink",
+        "explicitCompleteCaptures": 1,
+        "nativeCloseByHost": 1,
+        "nativeCloseByReactUnmount": 0,
+        "nativeInvokes": 0,
+        "nativeOpens": 1,
+        "nativeTeardownByHost": 1,
+        "preHydrationBindings": 0,
+        "serverNativeInstances": 0,
+        "verifiedActualBindings": 1
+      }
+    }
+  },
+  "exclusions": [
+    "No previous receipt relabeled as fresh target runtime",
+    "No public npm publish or broad package installation claim unless emitted installed roles actually observed",
+    "No actual edit/history/selection/encoded export unless independently executed",
+    "No claim hydration prevents visible OS/theme flash or all SSR/browser support",
+    "No real user data, remote services, credentials, replace of unrelated root content"
+  ]
+}

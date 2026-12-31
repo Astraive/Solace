@@ -8,7 +8,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parents[3]
-BASE="2150159406081e55b22225ef6a55d4c23892c96c"; TREE="3de20dc195796426fdd9b3b5574e253b1598b772"
+BASE="93ee660acde3cb7d00871f08e91fee17dd4cd9d8"; TREE="682ec763f8842096b89df9ca7a96dd4d7511ce81"
+HISTORICAL_BASE="2150159406081e55b22225ef6a55d4c23892c96c"; HISTORICAL_TREE="3de20dc195796426fdd9b3b5574e253b1598b772"
+JOINED_SHA="4371e978c5f522f8a9f8ab723e59addd2804bd66bc4aaee1a6fd6c56cfda4e84"
 BANK_SHA="892b41f40e71423a65cc0bc0336f8cc5551b44a28ff453f71dc87d5aeafeb989"
 BUN_SHA="323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"; CHROMIUM_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
 SDK_PACK={"bytes":31745,"sha256":"7e6f051ed8f6f66447f0f0fd782fe57bb94c0ee8f25f5bebf709cd6a562948d5"}
@@ -16,10 +18,10 @@ SDK_RECEIPT={"bytes":36841,"sha256":"be2005303a01307194ff5e4cbcce81741b7bad82756
 SDK_MEASURED="40d7138b5e742c50afe7ed3633443334da76cac3"; SDK_TREE="b1e36f7ad97b12ecf09ce779af2646e04207d83b"
 NAMES={"@types/react","@types/react-dom","csstype","react","react-dom","scheduler"}
 SOURCE_FILES=("packages/dom/src/mount.ts","packages/dom/src/reconcile.ts","packages/react/src/editor-surface.tsx","packages/react/src/hydrated-surface.tsx","packages/react/src/ssr-entry.ts")
-PROCEDURES=("independent-expectation-v1.json","ssr.test.tsx","test_private_manifest.py","node-ssr.mjs","consumer-browser.tsx","consumer-types.tsx","consumer-negative.tsx","private-negative.ts","run-qualification.py")
+PROCEDURES=("independent-expectation-v1.json","joined-basis-v1.json","ssr.test.tsx","test_private_manifest.py","node-ssr.mjs","consumer-browser.tsx","consumer-types.tsx","consumer-negative.tsx","private-negative.ts","run-qualification.py")
 MIRROR=SOURCE_FILES[:2]; OLD=b'from "../../sdk/src/index.js"'; NEW=b'from "solace-sdk"'
 PUBLIC_ROLES=("dist/ssr-entry.js","dist/ssr-entry.d.ts","dist/hydrated-surface.d.ts")
-PRIVATE_DECLS={"editor-surface.d.ts","_.._/_.._/dom/src/mount.d.ts"}  # compiler output only
+PRIVATE_DECLS={"editor-surface.d.ts","_.._/_.._/dom/src/mount.d.ts","_.._/_.._/dom/src/reconcile.d.ts"}  # compiler output only
 MAX=16*1024*1024
 def require(value,code):
     if not value:raise ValueError(code)
@@ -41,18 +43,31 @@ def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 P=module("wasm_package_support",ROOT/"tests/browser/wasm/packaged-consumer-support.py")
 R=module("accepted_react_source_support",ROOT/"packages/react/tests/run-react-browser.py")
-def source_state(bank):
+def source_state(bank,joined):
     require(__debug__,"optimized-python-refused")
     require(not git(ROOT,"status","--porcelain=v1","--untracked-files=all"),"source-dirty")
     require(gstr(ROOT,"rev-parse",BASE+"^{tree}")==TREE and subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",BASE,"HEAD"],check=False).returncode==0,"source-base")
     expected={*SOURCE_FILES[3:],"packages/react/packaging/manifest-v1.json",*(str(HERE.relative_to(ROOT)/n) for n in PROCEDURES)}
     require(set(gstr(ROOT,"diff","--name-only",BASE,"HEAD").splitlines())==expected,"isolated-source-inventory")
+    require(joined["schema"]=="solace.react004-joined-basis.v1" and joined["issue"]==207 and joined["status"]=="Not run","joined-admission-scope")
+    historical=joined["historicalSource"];accepted=joined["acceptedSource"]
+    require(historical["revision"]==HISTORICAL_BASE and historical["tree"]==HISTORICAL_TREE and historical["bank"]==pin(read(HERE/"independent-expectation-v1.json")) and
+            gstr(ROOT,"rev-parse",HISTORICAL_BASE+"^{tree}")==HISTORICAL_TREE and accepted["revision"]==BASE and accepted["tree"]==TREE,"joined-basis")
+    require(joined["currentExpected"]=={"sourceFixture":bank["originalFixture"],"model":bank["model"],"targets":bank["targets"],"expectedLedger":bank["lifecycleLedgerExpected"]},"independent-expectations-unchanged")
+    oldpins=bank["acceptedSource"]["pins"];newpins=accepted["pins"];require(set(oldpins)==set(newpins) and len(oldpins)==22,"joined-exact-source-inventory")
+    changes={p:{"before":oldpins[p],"after":newpins[p]} for p in oldpins if oldpins[p]!=newpins[p]}
+    require(changes==joined["changedHistoricalSources"] and set(changes)==set(MIRROR),"exact-two-consumed-dom-deltas")
     pins={}
-    for path,want in bank["acceptedSource"]["pins"].items():
-        b=read(ROOT/path);require(pin(b)==want and git(ROOT,"show",BASE+":"+path)==b,"accepted-source-pin");pins[path]=want
+    for path,want in oldpins.items():
+        require(pin(git(ROOT,"show",HISTORICAL_BASE+":"+path))==want,"historical-original-pin")
+        b=read(ROOT/path);require(pin(b)==newpins[path] and git(ROOT,"show",BASE+":"+path)==b,"joined-current-source-pin");pins[path]=newpins[path]
+    unconsumed=joined["unconsumedSelectionMap"];p=unconsumed["path"];b=read(ROOT/p)
+    require(p=="packages/dom/src/selection-map.ts" and pin(b)==unconsumed["pin"] and git(ROOT,"show",BASE+":"+p)==b and
+            all(b"selection-map" not in read(ROOT/n) for n in SOURCE_FILES),"unconsumed-current-selection-map")
+    pins[p]=pin(b)
     for path in expected:
         b=read(ROOT/path);require(git(ROOT,"show","HEAD:"+path)==b,"current-source-pin");pins[path]=pin(b)
-    return {"sourceRevision":gstr(ROOT,"rev-parse","HEAD"),"sourceTree":gstr(ROOT,"rev-parse","HEAD^{tree}"),"acceptedSource":BASE,"acceptedTree":TREE,"pins":pins}
+    return {"sourceRevision":gstr(ROOT,"rev-parse","HEAD"),"sourceTree":gstr(ROOT,"rev-parse","HEAD^{tree}"),"acceptedSource":BASE,"acceptedTree":TREE,"historicalSource":HISTORICAL_BASE,"historicalTree":HISTORICAL_TREE,"joinedAdmission":pin(read(HERE/"joined-basis-v1.json")),"consumedDomChanges":changes,"unconsumedSelectionMap":unconsumed,"pins":pins}
 def copied_cache(source,target):
     original=cache_inventory(source);expected=cache_identity(original)
     require(expected=={"entries":2822,"sha256":"fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08"},"cache-provenance")
@@ -217,7 +232,8 @@ def main():
     try:
         require(__debug__,stage);stage="source-admission"
         bankraw=read(HERE/"independent-expectation-v1.json");require(pin(bankraw)["sha256"]==BANK_SHA,"exact-qa-bank");bank=json.loads(bankraw);receipt["admission"]=pin(bankraw)
-        receipt["source"]=source_state(bank);stage="tool-prerequisite"
+        joinedraw=read(HERE/"joined-basis-v1.json");require(pin(joinedraw)["sha256"]==JOINED_SHA,"exact-current-joined-admission");joined=json.loads(joinedraw);receipt["joinedAdmission"]=pin(joinedraw)
+        receipt["source"]=source_state(bank,joined);stage="tool-prerequisite"
         bun=a.bun_executable.resolve(strict=True);node=a.node_executable.resolve(strict=True);browser=a.browser_executable.resolve(strict=True);cache=a.cache_dir.resolve(strict=True)
         require(hfile(bun)["sha256"]==BUN_SHA and hfile(browser)["sha256"]==CHROMIUM_SHA and importlib.metadata.version("playwright")=="1.62.0","tool-pin")
         require(subprocess.check_output([bun,"--revision"]).decode().strip()=="1.5.0+9749a871a" and subprocess.check_output([node,"--version"]).decode().strip()=="v24.24.0","tool-version")
@@ -340,7 +356,7 @@ def main():
         for name,tar in tars.items():require(P.verify_tree(consumer/"node_modules"/name,P.expected_installed(files[name],read(tar)))==installs["frozen"]["packages"][name],"installed-consumer-after-drift")
         require(read(consumer/"bun.lock")==initial_lock and R.registry_tree(consumer,out/"cache")==installs["frozen"]["registry"],"installed-after-lock")
         receipt["cacheAfter"]=post_cache(tars,files);require(receipt["cacheAfter"]["originalRegistryIdentity"]==cache_record,"registry-cache-drift")
-        require(source_state(bank)==receipt["source"],"source-after-drift");receipt["sourceUnchanged"]=True;receipt["actualStatus"]="Pass"
+        require(source_state(bank,joined)==receipt["source"],"source-after-drift");receipt["sourceUnchanged"]=True;receipt["actualStatus"]="Pass"
     except Exception as e:
         receipt.update({"failureStage":stage,"failureCode":str(e) if isinstance(e,ValueError) and len(str(e))<100 and "\n" not in str(e) else type(e).__name__})
         print(f"{stage}: {e}")
