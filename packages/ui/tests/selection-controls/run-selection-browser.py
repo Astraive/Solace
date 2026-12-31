@@ -137,6 +137,14 @@ def observe(page, expected, states, name, receipt, original=None, neutral=False)
         require(loc.count()==1,"stable-accessible-name-"+id)
         ax=loc.aria_snapshot()
         require(row["label"] in ax and 'text: '+control["cue"] not in ax, "cue-not-separately-named-"+id)
+        ax_state = "pressed" if role == "button" else "checked"
+        if state == "true":
+            require("["+ax_state+"]" in ax, "actual-ax-true-"+id)
+        elif state == "mixed":
+            require("["+ax_state+"=mixed]" in ax, "actual-ax-mixed-"+id)
+        else:
+            require("["+ax_state not in ax, "actual-ax-false-"+id)
+        require(("[disabled]" in ax) == row["disabled"], "actual-ax-disabled-"+id)
         control["ax"]=ax
         require(control["forcedAdjust"]=="auto" and control["animation"]=="none" and control["transition"]=="0s",
                 "preferences-"+id)
@@ -217,6 +225,19 @@ def run(args):
                         page.goto(origin,wait_until="networkidle")
                         page.wait_for_function("()=>!!window.selectionFixture")
                         states={row["id"]:row["initial"] for row in expected["controls"]}
+                        page.evaluate("""() => {
+                          const events=[];
+                          for(const type of ['pointerdown','pointerup','click','keydown','keyup']){
+                            document.addEventListener(type,e=>{
+                              const control=e.target.closest?.('.solace-selection-control');
+                              if(control) events.push({type:e.type,id:control.parentElement.id,
+                                trusted:e.isTrusted,key:typeof e.key==='string'?e.key:null,
+                                detail:typeof e.detail==='number'?e.detail:null});
+                            },true);
+                          }
+                          window.takeSelectionInput=()=>events.splice(0);
+                        }""")
+                        receipt["actorInputs"]=[]
                         stage="initial"
                         original=observe(page,expected,states,stage,receipt)
                         stage="tab-order"
@@ -230,6 +251,7 @@ def run(args):
                         for row in expected["actions"]:
                             stage=row["id"]; cid=row["control"]; control=page.locator("#"+cid+" .solace-selection-control")
                             before=page.evaluate("()=>selectionFixture.ledger().proposals")
+                            page.evaluate("()=>takeSelectionInput()")
                             if row["action"]=="disabled-click":
                                 control.scroll_into_view_if_needed()
                                 box=control.bounding_box(); require(box is not None,"disabled-visible")
@@ -241,7 +263,19 @@ def run(args):
                             settle(page)
                             after=page.evaluate("()=>selectionFixture.ledger().proposals")
                             delta=[] if row["proposal"] is None else [{"id":cid,"next":row["proposal"],"adopted":row["adopted"]}]
-                            receipt["lastAction"]={"id":stage,"proposals":after[len(before):]}
+                            events=page.evaluate("()=>takeSelectionInput()")
+                            receipt["actorInputs"].append({"id":stage,"action":row["action"],"actual":events,
+                                                          "proposals":after[len(before):]})
+                            require(all(e["trusted"] and e["id"]==cid for e in events),"trusted-input")
+                            if row["action"] in ("click","disabled-click"):
+                                require(sum(e["type"]=="pointerdown" for e in events)==1
+                                        and sum(e["type"]=="pointerup" for e in events)==1,"pointer-input")
+                                if row["action"]=="click":
+                                    require(sum(e["type"]=="click" for e in events)==1,"single-pointer-click")
+                            else:
+                                key=" " if row["action"]=="Space" else row["action"]
+                                require([e["key"] for e in events if e["type"] in ("keydown","keyup")]==[key,key],
+                                        "keyboard-input")
                             require(after==before+delta,"single-proposal")
                             states[cid]=row["state"]
                             observe(page,expected,states,stage,receipt,original)
