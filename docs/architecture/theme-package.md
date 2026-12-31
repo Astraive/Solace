@@ -51,7 +51,7 @@ MCP boundary), and four apps. This decision adds one **planned** package,
 for eleven TypeScript boundaries here; it does not create a workspace
 member or alter the historical plan's count/directory diagram. The
 separate [LAYOUT-001](https://github.com/Astraive/Solace/issues/78)
-decision may later add `packages/layouts` as a twelfth boundary after
+decision proposes `packages/layout` as a possible twelfth boundary after
 its own ownership and edge review. Do not treat it as already admitted
 by this document. No placeholder directory, manifest, registry name,
 or new dependency row is implied.
