@@ -1,0 +1,386 @@
+{
+  "backward-nochange": {
+    "baseline": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 151,
+        "min": 151,
+        "p50": 151,
+        "p95": 151
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 1.1699999999254942,
+        "min": 0.03500000014901161,
+        "p50": 0.0849999999627471,
+        "p95": 0.5499999998137355
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 2,
+        "max": 0.1299999998882413,
+        "min": 0,
+        "p50": 0.005000000819563866,
+        "p95": 0.12000000011175871
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 183,
+        "min": 183,
+        "p50": 183,
+        "p95": 183
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 1,
+        "max": 0.19499999936670065,
+        "min": 0,
+        "p50": 0.014999999664723873,
+        "p95": 0.08999999985098839
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 8,
+        "max": 0.044999999925494194,
+        "min": 0,
+        "p50": 0.004999999888241291,
+        "p95": 0.024999999441206455
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 1.190000000409782,
+        "min": 0.05000000074505806,
+        "p50": 0.11500000022351742,
+        "p95": 0.5899999998509884
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 334,
+        "min": 334,
+        "p50": 334,
+        "p95": 334
+      }
+    },
+    "candidate": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 137,
+        "min": 137,
+        "p50": 137,
+        "p95": 137
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 31.87999999988824,
+        "min": 1.6549999993294477,
+        "p50": 3.065000000409782,
+        "p95": 10.910000000149012
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 12.0550000006333,
+        "min": 1.184999999590218,
+        "p50": 2.165000000037253,
+        "p95": 6.78000000026077
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 144,
+        "min": 144,
+        "p50": 144,
+        "p95": 144
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 37.80499999970198,
+        "min": 1.1399999996647239,
+        "p50": 1.9649999998509884,
+        "p95": 10.919999999925494
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 9.884999999776483,
+        "min": 0.9199999999254942,
+        "p50": 1.7050000000745058,
+        "p95": 9.080000000074506
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 44.205000000074506,
+        "min": 6.079999999143183,
+        "p50": 9.820000001229346,
+        "p95": 36.90500000026077
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 281,
+        "min": 281,
+        "p50": 281,
+        "p95": 281
+      }
+    }
+  },
+  "mixed": {
+    "baseline": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 324,
+        "min": 324,
+        "p50": 324,
+        "p95": 324
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 0.4050000002607703,
+        "min": 0.03499999921768904,
+        "p50": 0.07000000029802322,
+        "p95": 0.22500000055879354
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 3,
+        "max": 0.05500000063329935,
+        "min": 0,
+        "p50": 0.009999999776482582,
+        "p95": 0.015000000596046448
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 447,
+        "min": 447,
+        "p50": 447,
+        "p95": 447
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 0.18499999959021807,
+        "min": 0.004999999888241291,
+        "p50": 0.015000000596046448,
+        "p95": 0.05999999959021807
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 1,
+        "max": 0.05000000074505806,
+        "min": 0,
+        "p50": 0.009999999776482582,
+        "p95": 0.024999999441206455
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 0.6150000002235174,
+        "min": 0.05999999959021807,
+        "p50": 0.11000000033527613,
+        "p95": 0.25500000081956387
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 771,
+        "min": 771,
+        "p50": 771,
+        "p95": 771
+      }
+    },
+    "candidate": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 210,
+        "min": 210,
+        "p50": 210,
+        "p95": 210
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 11.885000000707805,
+        "min": 1.4449999993667006,
+        "p50": 3.3700000001117587,
+        "p95": 8.96999999973923
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 7.464999999850988,
+        "min": 0.9249999998137355,
+        "p50": 2.1600000001490116,
+        "p95": 5.46999999973923
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 259,
+        "min": 259,
+        "p50": 259,
+        "p95": 259
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 11.65500000026077,
+        "min": 0.8250000001862645,
+        "p50": 1.8250000001862645,
+        "p95": 4.910000000149012
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 7.25,
+        "min": 0.8549999995157123,
+        "p50": 1.474999999627471,
+        "p95": 6.419999999925494
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 30.265000000596046,
+        "min": 4.604999999515712,
+        "p50": 9.400000000372529,
+        "p95": 26.690000000409782
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 469,
+        "min": 469,
+        "p50": 469,
+        "p95": 469
+      }
+    }
+  },
+  "rich-1k": {
+    "baseline": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 177,
+        "min": 177,
+        "p50": 177,
+        "p95": 177
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 2.7850000001490116,
+        "min": 0.06500000040978193,
+        "p50": 0.10499999951571226,
+        "p95": 0.5199999995529652
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 2,
+        "max": 0.1600000001490116,
+        "min": 0,
+        "p50": 0.009999999776482582,
+        "p95": 0.09499999973922968
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 205,
+        "min": 205,
+        "p50": 205,
+        "p95": 205
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 0.044999999925494194,
+        "min": 0.009999999776482582,
+        "p50": 0.015000000596046448,
+        "p95": 0.0400000000372529
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 7,
+        "max": 0.06999999936670065,
+        "min": 0,
+        "p50": 0.004999999888241291,
+        "p95": 0.015000000596046448
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 2.909999999217689,
+        "min": 0.0849999999627471,
+        "p50": 0.14499999955296516,
+        "p95": 0.5649999994784594
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 382,
+        "min": 382,
+        "p50": 382,
+        "p95": 382
+      }
+    },
+    "candidate": {
+      "command-frame-bytes": {
+        "count": 30,
+        "max": 146,
+        "min": 146,
+        "p50": 146,
+        "p95": 146
+      },
+      "command-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 9,
+        "min": 2,
+        "p50": 4.165000000037253,
+        "p95": 8.540000000037253
+      },
+      "command-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 8.785000000149012,
+        "min": 0.9899999992921948,
+        "p50": 2.110000000335276,
+        "p95": 7.089999999850988
+      },
+      "delta-frame-bytes": {
+        "count": 30,
+        "max": 157,
+        "min": 157,
+        "p50": 157,
+        "p95": 157
+      },
+      "delta-pack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 5.449999999254942,
+        "min": 1.1950000002980232,
+        "p50": 2.0750000001862645,
+        "p95": 5.184999999590218
+      },
+      "delta-unpack-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 8.350000000558794,
+        "min": 0.9649999998509884,
+        "p50": 1.8300000000745058,
+        "p95": 6.865000000223517
+      },
+      "total-conversion-ms": {
+        "count": 30,
+        "equalClockIntervals": 0,
+        "max": 25.81000000052154,
+        "min": 5.580000000074506,
+        "p50": 10.84499999973923,
+        "p95": 21.220000000670552
+      },
+      "total-frame-bytes": {
+        "count": 30,
+        "max": 303,
+        "min": 303,
+        "p50": 303,
+        "p95": 303
+      }
+    }
+  }
+}

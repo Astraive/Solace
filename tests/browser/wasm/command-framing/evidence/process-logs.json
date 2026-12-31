@@ -1,0 +1,107 @@
+{
+  "calibration-59c74da-driver.log": {
+    "original": {
+      "bytes": 58,
+      "sha256": "aa6b197ba99a0fbefef29357e94fdcd6663d4cbb679d7ef5a7fa4d8bf61082c6"
+    },
+    "retention": "exact-utf8",
+    "utf8": "Not run 0 0 source-and-artifact earlier-producer-identity\n"
+  },
+  "calibration-59c74da.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+    },
+    "retention": "exact-utf8",
+    "utf8": "4\n"
+  },
+  "calibration-9415b89-driver.log": {
+    "original": {
+      "bytes": 11,
+      "sha256": "586189a05cfedc74f7b7ea18aec94aad76de6e23114da2d86ecb8328760cd148"
+    },
+    "retention": "exact-utf8",
+    "utf8": "Pass 3 6  \n"
+  },
+  "calibration-9415b89.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "retention": "exact-utf8",
+    "utf8": "0\n"
+  },
+  "calibration-protocol2-d3efe8b-driver.log": {
+    "original": {
+      "bytes": 11,
+      "sha256": "586189a05cfedc74f7b7ea18aec94aad76de6e23114da2d86ecb8328760cd148"
+    },
+    "retention": "exact-utf8",
+    "utf8": "Pass 3 6  \n"
+  },
+  "calibration-protocol2-d3efe8b.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "retention": "exact-utf8",
+    "utf8": "0\n"
+  },
+  "formal-9415b89-driver.log": {
+    "original": {
+      "bytes": 264,
+      "sha256": "32c672f6ccf365325dbcaa14b663fbd707e4f7a2b3696a8038ecc3e81fc4d329"
+    },
+    "retention": "exact-utf8",
+    "utf8": "actual admitted pairs 10 of 90\nactual admitted pairs 20 of 90\nactual admitted pairs 30 of 90\nactual admitted pairs 40 of 90\nactual admitted pairs 50 of 90\nactual admitted pairs 60 of 90\nInconclusive 62 125 attempt-backward-nochange-04-baseline ordinary-initialize\n"
+  },
+  "formal-9415b89.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "retention": "exact-utf8",
+    "utf8": "1\n"
+  },
+  "formal-protocol2-d3efe8b-driver.log": {
+    "original": {
+      "bytes": 293,
+      "sha256": "00d9894b109a6171fc256186d4d476cbe2d5c121533c433eff947dc44387630e"
+    },
+    "retention": "exact-utf8",
+    "utf8": "actual admitted pairs 10 of 90\nactual admitted pairs 20 of 90\nactual admitted pairs 30 of 90\nactual admitted pairs 40 of 90\nactual admitted pairs 50 of 90\nactual admitted pairs 60 of 90\nactual admitted pairs 70 of 90\nactual admitted pairs 80 of 90\nactual admitted pairs 90 of 90\nPass 90 180  \n"
+  },
+  "formal-protocol2-d3efe8b.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "retention": "exact-utf8",
+    "utf8": "0\n"
+  },
+  "initial-red.exit": {
+    "original": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "retention": "exact-utf8",
+    "utf8": "1\n"
+  },
+  "initial-red.log": {
+    "actualObserved": "0 pass, 1 fail, 1 error: Cannot find module ./scf1.mjs",
+    "original": {
+      "bytes": 410,
+      "sha256": "59627a08e9b096883ab0475f63bec78c3b3bea59652b5f18bb0ceb8a341bd465"
+    },
+    "reason": "Actual test-first missing-module log has a local absolute path. Its proof is distinct from the later pure passing test.",
+    "retention": "digest-only"
+  },
+  "scf1-green.log": {
+    "original": {
+      "bytes": 314,
+      "sha256": "01ae658eff65f575bfda836c142ab59948ab152c92987520e8553444125c46bd"
+    },
+    "retention": "exact-utf8",
+    "utf8": "bun test v1.5.0 (9749a871a)\n\ntests/browser/wasm/command-framing/command-framing.test.ts:\n(pass) owned typed raw copies and fixed role round trips [15.12ms]\n(pass) finite wrong version, role, extent and exact semantic drift refusals [1.59ms]\n\n 2 pass\n 0 fail\n 16 expect() calls\nRan 2 tests across 1 file. [33.00ms]\n"
+  }
+}

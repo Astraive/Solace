@@ -1,0 +1,1465 @@
+{
+  "acceptedSourceRevision": "dbc37c71cefee81914a833a71863893e2d9a078a",
+  "candidate": {
+    "codec": "deflate-raw",
+    "compressedMaxBytes": 8192,
+    "headerBytes": 16,
+    "rawMaxBytes": 4096,
+    "schema": "SCF1",
+    "version": 1
+  },
+  "cases": [
+    {
+      "baseRevision": "0",
+      "command": {
+        "bytes": 324,
+        "file": "mixed-command",
+        "sha256": "b7aabfa15dd4ed75dd736acc294b1b351fb07ae37c4989e182b139761841de5a"
+      },
+      "delta": {
+        "bytes": 447,
+        "file": "mixed-delta",
+        "sha256": "5ca6b849c237941c0dd8bc907695d7d6c5a84736b64e7792b15569a97498666a"
+      },
+      "documentId": "qa-wasm-dispatch-v1",
+      "expectedKind": "changed",
+      "final": {
+        "bytes": 785,
+        "file": "mixed-final",
+        "sha256": "49e8e24368abb885c004c58410385b2769a65e18163d4ce7e0e4b746b1646ab4"
+      },
+      "finalRevision": "1",
+      "finalSnapshot": {
+        "bytes": 252,
+        "file": "mixed-finalSnapshot",
+        "sha256": "eab850eac52ab6cc3d730c9129d56633dd10100a0d4502a8b96e92fc46e258a0"
+      },
+      "id": "mixed",
+      "initial": {
+        "bytes": 785,
+        "file": "mixed-initial",
+        "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb"
+      },
+      "initialSnapshot": {
+        "bytes": 252,
+        "file": "mixed-initialSnapshot",
+        "sha256": "f3ffc8dec1d8f1cd01ddeafd649c2ac3e1b309c25b3073c883911f6992509fd0"
+      },
+      "stamp": "1"
+    },
+    {
+      "baseRevision": "0",
+      "command": {
+        "bytes": 151,
+        "file": "backward-nochange-command",
+        "sha256": "ffd46de43ca5560a32468de174e2a302a72464bbcc75e27db38c823a2fccce79"
+      },
+      "delta": {
+        "bytes": 183,
+        "file": "backward-nochange-delta",
+        "sha256": "98a104ab83d3d7ceb9660a252cc0af1a3dfeff35a5cff80d010debe33f9f37ee"
+      },
+      "documentId": "qa-wasm-dispatch-v1",
+      "expectedKind": "no-change",
+      "final": {
+        "bytes": 785,
+        "file": "backward-nochange-final",
+        "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb"
+      },
+      "finalRevision": "0",
+      "finalSnapshot": {
+        "bytes": 252,
+        "file": "backward-nochange-finalSnapshot",
+        "sha256": "f3ffc8dec1d8f1cd01ddeafd649c2ac3e1b309c25b3073c883911f6992509fd0"
+      },
+      "id": "backward-nochange",
+      "initial": {
+        "bytes": 785,
+        "file": "backward-nochange-initial",
+        "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb"
+      },
+      "initialSnapshot": {
+        "bytes": 252,
+        "file": "backward-nochange-initialSnapshot",
+        "sha256": "f3ffc8dec1d8f1cd01ddeafd649c2ac3e1b309c25b3073c883911f6992509fd0"
+      },
+      "stamp": "1"
+    },
+    {
+      "baseRevision": "0",
+      "command": {
+        "bytes": 177,
+        "file": "rich-1k-command",
+        "sha256": "c1f9fdae298ca48bf2475ac5af14ab6273537578afdd15d8e9c47376e9c558d6"
+      },
+      "delta": {
+        "bytes": 205,
+        "file": "rich-1k-delta",
+        "sha256": "404f861f2268c159c522e5b3f298ac74befe4d4d3c011caef14daf749d5a9618"
+      },
+      "documentId": "doc-bench-rich-1000",
+      "expectedKind": "changed",
+      "final": {
+        "bytes": 207299,
+        "file": "rich-1k-final",
+        "sha256": "01c1e10ad6a18df4afdfd8f62f234c62e8f3615a5b1df3d00f7285c9f71629ec"
+      },
+      "finalRevision": "1",
+      "finalSnapshot": {
+        "bytes": 124146,
+        "file": "rich-1k-finalSnapshot",
+        "sha256": "2b8047ea448ebee699355ef9056220966cbbf04bff2e93129656214547c1fa4c"
+      },
+      "id": "rich-1k",
+      "initial": {
+        "bytes": 207298,
+        "file": "rich-1k-initial",
+        "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373"
+      },
+      "initialSnapshot": {
+        "bytes": 124145,
+        "file": "rich-1k-initialSnapshot",
+        "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928"
+      },
+      "stamp": "1"
+    }
+  ],
+  "ordinaryInvalid": {
+    "bytes": 183,
+    "expectedDiagnostic": {
+      "class": "invalid-range",
+      "code": "dispatch-rejected",
+      "operationIndex": 1,
+      "phase": "core",
+      "reason": "not-scalar-boundary"
+    },
+    "file": "ordinary-invalid-command",
+    "sha256": "20c6621830be4a21a8dd939efa69162b8f43d9beffaf916b3ee9588332799cba"
+  },
+  "schedule": {
+    "pairs": [
+      {
+        "attemptIds": [
+          "backward-nochange-07-candidate",
+          "backward-nochange-07-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-07",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 7,
+        "sequence": 1
+      },
+      {
+        "attemptIds": [
+          "mixed-21-baseline",
+          "mixed-21-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-21",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 21,
+        "sequence": 2
+      },
+      {
+        "attemptIds": [
+          "rich-1k-05-candidate",
+          "rich-1k-05-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-05",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 5,
+        "sequence": 3
+      },
+      {
+        "attemptIds": [
+          "mixed-09-candidate",
+          "mixed-09-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-09",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 9,
+        "sequence": 4
+      },
+      {
+        "attemptIds": [
+          "mixed-12-candidate",
+          "mixed-12-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-12",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 12,
+        "sequence": 5
+      },
+      {
+        "attemptIds": [
+          "rich-1k-27-candidate",
+          "rich-1k-27-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-27",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 27,
+        "sequence": 6
+      },
+      {
+        "attemptIds": [
+          "rich-1k-12-candidate",
+          "rich-1k-12-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-12",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 12,
+        "sequence": 7
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-22-candidate",
+          "backward-nochange-22-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-22",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 22,
+        "sequence": 8
+      },
+      {
+        "attemptIds": [
+          "rich-1k-26-candidate",
+          "rich-1k-26-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-26",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 26,
+        "sequence": 9
+      },
+      {
+        "attemptIds": [
+          "rich-1k-16-baseline",
+          "rich-1k-16-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-16",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 16,
+        "sequence": 10
+      },
+      {
+        "attemptIds": [
+          "rich-1k-18-baseline",
+          "rich-1k-18-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-18",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 18,
+        "sequence": 11
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-21-candidate",
+          "backward-nochange-21-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-21",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 21,
+        "sequence": 12
+      },
+      {
+        "attemptIds": [
+          "rich-1k-01-baseline",
+          "rich-1k-01-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-01",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 1,
+        "sequence": 13
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-06-baseline",
+          "backward-nochange-06-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-06",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 6,
+        "sequence": 14
+      },
+      {
+        "attemptIds": [
+          "mixed-23-baseline",
+          "mixed-23-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-23",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 23,
+        "sequence": 15
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-16-baseline",
+          "backward-nochange-16-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-16",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 16,
+        "sequence": 16
+      },
+      {
+        "attemptIds": [
+          "mixed-01-candidate",
+          "mixed-01-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-01",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 1,
+        "sequence": 17
+      },
+      {
+        "attemptIds": [
+          "mixed-06-baseline",
+          "mixed-06-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-06",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 6,
+        "sequence": 18
+      },
+      {
+        "attemptIds": [
+          "rich-1k-07-candidate",
+          "rich-1k-07-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-07",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 7,
+        "sequence": 19
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-29-baseline",
+          "backward-nochange-29-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-29",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 29,
+        "sequence": 20
+      },
+      {
+        "attemptIds": [
+          "mixed-24-baseline",
+          "mixed-24-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-24",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 24,
+        "sequence": 21
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-30-candidate",
+          "backward-nochange-30-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-30",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 30,
+        "sequence": 22
+      },
+      {
+        "attemptIds": [
+          "mixed-15-baseline",
+          "mixed-15-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-15",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 15,
+        "sequence": 23
+      },
+      {
+        "attemptIds": [
+          "rich-1k-24-baseline",
+          "rich-1k-24-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-24",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 24,
+        "sequence": 24
+      },
+      {
+        "attemptIds": [
+          "mixed-28-baseline",
+          "mixed-28-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-28",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 28,
+        "sequence": 25
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-25-baseline",
+          "backward-nochange-25-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-25",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 25,
+        "sequence": 26
+      },
+      {
+        "attemptIds": [
+          "rich-1k-09-baseline",
+          "rich-1k-09-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-09",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 9,
+        "sequence": 27
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-24-baseline",
+          "backward-nochange-24-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-24",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 24,
+        "sequence": 28
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-14-baseline",
+          "backward-nochange-14-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-14",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 14,
+        "sequence": 29
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-01-baseline",
+          "backward-nochange-01-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-01",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 1,
+        "sequence": 30
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-03-baseline",
+          "backward-nochange-03-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-03",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 3,
+        "sequence": 31
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-08-candidate",
+          "backward-nochange-08-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-08",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 8,
+        "sequence": 32
+      },
+      {
+        "attemptIds": [
+          "mixed-25-candidate",
+          "mixed-25-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-25",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 25,
+        "sequence": 33
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-10-candidate",
+          "backward-nochange-10-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-10",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 10,
+        "sequence": 34
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-26-baseline",
+          "backward-nochange-26-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-26",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 26,
+        "sequence": 35
+      },
+      {
+        "attemptIds": [
+          "mixed-07-baseline",
+          "mixed-07-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-07",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 7,
+        "sequence": 36
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-19-candidate",
+          "backward-nochange-19-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-19",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 19,
+        "sequence": 37
+      },
+      {
+        "attemptIds": [
+          "mixed-17-candidate",
+          "mixed-17-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-17",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 17,
+        "sequence": 38
+      },
+      {
+        "attemptIds": [
+          "mixed-13-candidate",
+          "mixed-13-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-13",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 13,
+        "sequence": 39
+      },
+      {
+        "attemptIds": [
+          "rich-1k-28-candidate",
+          "rich-1k-28-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-28",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 28,
+        "sequence": 40
+      },
+      {
+        "attemptIds": [
+          "rich-1k-15-candidate",
+          "rich-1k-15-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-15",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 15,
+        "sequence": 41
+      },
+      {
+        "attemptIds": [
+          "rich-1k-17-baseline",
+          "rich-1k-17-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-17",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 17,
+        "sequence": 42
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-20-baseline",
+          "backward-nochange-20-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-20",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 20,
+        "sequence": 43
+      },
+      {
+        "attemptIds": [
+          "mixed-04-baseline",
+          "mixed-04-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-04",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 4,
+        "sequence": 44
+      },
+      {
+        "attemptIds": [
+          "mixed-29-baseline",
+          "mixed-29-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-29",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 29,
+        "sequence": 45
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-05-candidate",
+          "backward-nochange-05-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-05",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 5,
+        "sequence": 46
+      },
+      {
+        "attemptIds": [
+          "mixed-03-candidate",
+          "mixed-03-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-03",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 3,
+        "sequence": 47
+      },
+      {
+        "attemptIds": [
+          "rich-1k-11-baseline",
+          "rich-1k-11-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-11",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 11,
+        "sequence": 48
+      },
+      {
+        "attemptIds": [
+          "rich-1k-23-candidate",
+          "rich-1k-23-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-23",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 23,
+        "sequence": 49
+      },
+      {
+        "attemptIds": [
+          "rich-1k-19-baseline",
+          "rich-1k-19-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-19",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 19,
+        "sequence": 50
+      },
+      {
+        "attemptIds": [
+          "mixed-02-baseline",
+          "mixed-02-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-02",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 2,
+        "sequence": 51
+      },
+      {
+        "attemptIds": [
+          "rich-1k-08-candidate",
+          "rich-1k-08-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-08",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 8,
+        "sequence": 52
+      },
+      {
+        "attemptIds": [
+          "rich-1k-22-baseline",
+          "rich-1k-22-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-22",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 22,
+        "sequence": 53
+      },
+      {
+        "attemptIds": [
+          "mixed-14-candidate",
+          "mixed-14-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-14",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 14,
+        "sequence": 54
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-15-candidate",
+          "backward-nochange-15-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-15",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 15,
+        "sequence": 55
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-17-candidate",
+          "backward-nochange-17-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-17",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 17,
+        "sequence": 56
+      },
+      {
+        "attemptIds": [
+          "rich-1k-25-candidate",
+          "rich-1k-25-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-25",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 25,
+        "sequence": 57
+      },
+      {
+        "attemptIds": [
+          "rich-1k-03-candidate",
+          "rich-1k-03-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-03",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 3,
+        "sequence": 58
+      },
+      {
+        "attemptIds": [
+          "mixed-20-baseline",
+          "mixed-20-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-20",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 20,
+        "sequence": 59
+      },
+      {
+        "attemptIds": [
+          "mixed-30-candidate",
+          "mixed-30-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-30",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 30,
+        "sequence": 60
+      },
+      {
+        "attemptIds": [
+          "rich-1k-02-baseline",
+          "rich-1k-02-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-02",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 2,
+        "sequence": 61
+      },
+      {
+        "attemptIds": [
+          "rich-1k-21-baseline",
+          "rich-1k-21-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-21",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 21,
+        "sequence": 62
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-04-baseline",
+          "backward-nochange-04-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-04",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 4,
+        "sequence": 63
+      },
+      {
+        "attemptIds": [
+          "mixed-19-baseline",
+          "mixed-19-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-19",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 19,
+        "sequence": 64
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-02-candidate",
+          "backward-nochange-02-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-02",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 2,
+        "sequence": 65
+      },
+      {
+        "attemptIds": [
+          "rich-1k-29-candidate",
+          "rich-1k-29-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-29",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 29,
+        "sequence": 66
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-13-candidate",
+          "backward-nochange-13-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-13",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 13,
+        "sequence": 67
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-12-candidate",
+          "backward-nochange-12-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-12",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 12,
+        "sequence": 68
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-11-baseline",
+          "backward-nochange-11-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-11",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 11,
+        "sequence": 69
+      },
+      {
+        "attemptIds": [
+          "rich-1k-30-baseline",
+          "rich-1k-30-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-30",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 30,
+        "sequence": 70
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-27-candidate",
+          "backward-nochange-27-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-27",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 27,
+        "sequence": 71
+      },
+      {
+        "attemptIds": [
+          "mixed-27-candidate",
+          "mixed-27-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-27",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 27,
+        "sequence": 72
+      },
+      {
+        "attemptIds": [
+          "mixed-26-baseline",
+          "mixed-26-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-26",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 26,
+        "sequence": 73
+      },
+      {
+        "attemptIds": [
+          "mixed-18-baseline",
+          "mixed-18-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-18",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 18,
+        "sequence": 74
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-09-candidate",
+          "backward-nochange-09-baseline"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-09",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 9,
+        "sequence": 75
+      },
+      {
+        "attemptIds": [
+          "mixed-08-candidate",
+          "mixed-08-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-08",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 8,
+        "sequence": 76
+      },
+      {
+        "attemptIds": [
+          "mixed-05-candidate",
+          "mixed-05-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-05",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 5,
+        "sequence": 77
+      },
+      {
+        "attemptIds": [
+          "rich-1k-04-baseline",
+          "rich-1k-04-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-04",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 4,
+        "sequence": 78
+      },
+      {
+        "attemptIds": [
+          "rich-1k-06-candidate",
+          "rich-1k-06-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-06",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 6,
+        "sequence": 79
+      },
+      {
+        "attemptIds": [
+          "mixed-10-candidate",
+          "mixed-10-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-10",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 10,
+        "sequence": 80
+      },
+      {
+        "attemptIds": [
+          "rich-1k-10-candidate",
+          "rich-1k-10-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-10",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 10,
+        "sequence": 81
+      },
+      {
+        "attemptIds": [
+          "rich-1k-14-baseline",
+          "rich-1k-14-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-14",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 14,
+        "sequence": 82
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-18-baseline",
+          "backward-nochange-18-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-18",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 18,
+        "sequence": 83
+      },
+      {
+        "attemptIds": [
+          "rich-1k-13-candidate",
+          "rich-1k-13-baseline"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-13",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 13,
+        "sequence": 84
+      },
+      {
+        "attemptIds": [
+          "rich-1k-20-baseline",
+          "rich-1k-20-candidate"
+        ],
+        "case": "rich-1k",
+        "id": "rich-1k-20",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 20,
+        "sequence": 85
+      },
+      {
+        "attemptIds": [
+          "mixed-22-candidate",
+          "mixed-22-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-22",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 22,
+        "sequence": 86
+      },
+      {
+        "attemptIds": [
+          "mixed-11-baseline",
+          "mixed-11-candidate"
+        ],
+        "case": "mixed",
+        "id": "mixed-11",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 11,
+        "sequence": 87
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-28-baseline",
+          "backward-nochange-28-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-28",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 28,
+        "sequence": 88
+      },
+      {
+        "attemptIds": [
+          "backward-nochange-23-baseline",
+          "backward-nochange-23-candidate"
+        ],
+        "case": "backward-nochange",
+        "id": "backward-nochange-23",
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "pairIndex": 23,
+        "sequence": 89
+      },
+      {
+        "attemptIds": [
+          "mixed-16-candidate",
+          "mixed-16-baseline"
+        ],
+        "case": "mixed",
+        "id": "mixed-16",
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "pairIndex": 16,
+        "sequence": 90
+      }
+    ],
+    "pairsPerCase": 30,
+    "seed": 20261231
+  },
+  "schemaVersion": 1,
+  "scope": "Accepted original synthetic fixture reuse, predeclared expected-only, never runtime or measurement",
+  "sourcePins": {
+    "benchmarks/codec/fixture-pins-v1.json": {
+      "bytes": 4656,
+      "sha256": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337"
+    },
+    "benchmarks/fixtures/s0-workload-reference-v1.json": {
+      "bytes": 3303,
+      "sha256": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408"
+    },
+    "benchmarks/fixtures/workload-seeds.json": {
+      "bytes": 36380,
+      "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+    },
+    "benchmarks/wasm/fixture-pins-v1.json": {
+      "bytes": 17629,
+      "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+    },
+    "benchmarks/wasm/reference-fixtures.py": {
+      "bytes": 11604,
+      "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+    },
+    "crates/solace-wasm/tests/independent_selection_fixtures/expected-scp1/nochange-backward.scp1": {
+      "bytes": 183,
+      "sha256": "98a104ab83d3d7ceb9660a252cc0af1a3dfeff35a5cff80d010debe33f9f37ee"
+    },
+    "crates/solace-wasm/tests/independent_selection_fixtures/nochange-backward.bin": {
+      "bytes": 151,
+      "sha256": "ffd46de43ca5560a32468de174e2a302a72464bbcc75e27db38c823a2fccce79"
+    },
+    "scripts/generate-s0-benchmark-inputs.py": {
+      "bytes": 6112,
+      "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+    },
+    "tests/fixtures/wasm/compact-v1/provenance.json": {
+      "bytes": 18118,
+      "sha256": "0598c9d409438c7450e24f3ecb616b9f8db8b5515677b67604689e710e88052f"
+    },
+    "tests/fixtures/wasm/dispatch-v1/a.json": {
+      "bytes": 785,
+      "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb"
+    },
+    "tests/fixtures/wasm/dispatch-v1/after.json": {
+      "bytes": 785,
+      "sha256": "49e8e24368abb885c004c58410385b2769a65e18163d4ce7e0e4b746b1646ab4"
+    },
+    "tests/fixtures/wasm/dispatch-v1/late-invalid-command.bin": {
+      "bytes": 183,
+      "sha256": "20c6621830be4a21a8dd939efa69162b8f43d9beffaf916b3ee9588332799cba"
+    },
+    "tests/fixtures/wasm/dispatch-v1/mixed-command.bin": {
+      "bytes": 324,
+      "sha256": "b7aabfa15dd4ed75dd736acc294b1b351fb07ae37c4989e182b139761841de5a"
+    },
+    "tests/fixtures/wasm/dispatch-v1/provenance.json": {
+      "bytes": 8058,
+      "sha256": "2fd0c7fde1af5832b94d5415bf2d8c3d132efd5ac35fd8507c6a2d10fa648514"
+    }
+  }
+}
