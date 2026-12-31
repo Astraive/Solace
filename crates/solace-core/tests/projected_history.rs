@@ -1,0 +1,440 @@
+//! Original known synthetic projected authority history prototype. Default
+//! production core API, not the off-default sealed verification route.
+use solace_core::{
+    Revision,
+    block_schema::{
+        CORE_VALIDATION_PROFILE, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot,
+        SchemaDefinition, SchemaRegistry,
+    },
+    block_store::Parent,
+    change_sets::ChangeSetUnavailable,
+    model::{Block, BlockId, DocumentId},
+    projection_budget::{ProjectedTransactionError, ProjectedTransactionSession, ProjectionBudget},
+    rich_text::RichText,
+    selection_mapping::{
+        AnchorRequest, SelectionMapping, SelectionRequest, SelectionTransactionOutcome,
+    },
+    text_offsets::{Affinity, OffsetUnit, TextOffset},
+    transactions::{
+        Operation, TransactionBatch, TransactionContext, TransactionError, TransactionOutcome,
+    },
+    undo::{HistoryBarrierReason, HistoryDirection, HistoryIntent, UndoOutcome},
+};
+use std::sync::Arc;
+
+fn id(s: &str) -> BlockId {
+    BlockId::new(s).unwrap()
+}
+fn rev(n: u64) -> Revision {
+    Revision::from_bridge_v1_bytes(n.to_le_bytes())
+}
+fn plain(s: &str) -> RichText {
+    RichText::try_new(s.into(), vec![]).unwrap()
+}
+fn group(s: &str, children: &[&str]) -> SchemaBlockInput {
+    SchemaBlockInput {
+        id: id(s),
+        block_type: "group".into(),
+        properties: vec![],
+        child_ids: children.iter().map(|x| id(x)).collect(),
+        text: None,
+    }
+}
+fn leaf(
+    s: &str,
+    kind: &str,
+    text: &str,
+    properties: Vec<(String, PropertyValue)>,
+) -> SchemaBlockInput {
+    SchemaBlockInput {
+        id: id(s),
+        block_type: kind.into(),
+        properties,
+        child_ids: vec![],
+        text: Some(plain(text)),
+    }
+}
+fn a() -> Arc<SchemaBoundSnapshot> {
+    let definition = SchemaDefinition::review_core();
+    let identity = definition.identity.clone();
+    SchemaRegistry::new(vec![definition])
+        .unwrap()
+        .bind(&identity, CORE_VALIDATION_PROFILE)
+        .unwrap()
+        .admit_document(
+            DocumentId::new("doc-native-mixed").unwrap(),
+            Revision::initial(),
+            vec![id("G1"), id("G2"), id("H1")],
+            vec![
+                group("G1", &["P1"]),
+                leaf("P1", "paragraph", "alpha", vec![]),
+                group("G2", &["P2"]),
+                leaf("P2", "paragraph", "keep", vec![]),
+                leaf(
+                    "H1",
+                    "heading",
+                    "Notes",
+                    vec![("level".into(), PropertyValue::Integer(2))],
+                ),
+            ],
+        )
+        .unwrap()
+        .snapshot()
+}
+fn session(maximum: u64) -> ProjectedTransactionSession {
+    // Finite trusted native test accounting, not the actual SPS1 extent.
+    ProjectedTransactionSession::new(a(), ProjectionBudget::new(maximum, 127, 18, 2, 1, 9)).unwrap()
+}
+fn caret(s: &ProjectedTransactionSession, byte: i64) -> SelectionRequest {
+    SelectionRequest::Caret(AnchorRequest::new(
+        s.context(),
+        id("P1"),
+        TextOffset::new(OffsetUnit::Utf8Byte, byte),
+        Affinity::After,
+    ))
+}
+fn apply(
+    s: &mut ProjectedTransactionSession,
+    ops: Vec<Operation>,
+    at: i64,
+    intent: HistoryIntent,
+) -> SelectionTransactionOutcome {
+    let context = s.context();
+    let selection = caret(s, at);
+    s.apply_with_history(
+        TransactionBatch {
+            context,
+            operations: ops,
+        },
+        selection,
+        intent,
+    )
+    .unwrap()
+}
+fn append(
+    s: &mut ProjectedTransactionSession,
+    at: i64,
+    text: &str,
+    intent: HistoryIntent,
+) -> SelectionTransactionOutcome {
+    apply(
+        s,
+        vec![Operation::ReplaceText {
+            target: id("P1"),
+            start_byte: at,
+            end_byte: at,
+            text: text.into(),
+        }],
+        at,
+        intent,
+    )
+}
+fn text(s: &ProjectedTransactionSession, p: &str) -> String {
+    s.revisioned_snapshot()
+        .view()
+        .model()
+        .lookup(&id(p))
+        .unwrap()
+        .text()
+        .unwrap()
+        .into()
+}
+fn same_model(a: &SchemaBoundSnapshot, b: &SchemaBoundSnapshot) {
+    assert_eq!(a.root_child_ids(), b.root_child_ids());
+    assert_eq!(a.blocks().len(), b.blocks().len());
+    for (x, y) in a.blocks().iter().zip(b.blocks()) {
+        assert_eq!(x.id(), y.id());
+        assert_eq!(x.block_type(), y.block_type());
+        assert_eq!(x.properties(), y.properties());
+        assert_eq!(x.child_ids(), y.child_ids());
+        assert_eq!(x.rich_text(), y.rich_text());
+        assert_eq!(
+            a.model().parent_of(x.id()).unwrap(),
+            b.model().parent_of(y.id()).unwrap()
+        );
+    }
+}
+fn restored(o: UndoOutcome) -> SelectionTransactionOutcome {
+    let UndoOutcome::Restored(v) = o else {
+        panic!("actual native replay")
+    };
+    v
+}
+fn assert_selection(
+    s: &ProjectedTransactionSession,
+    result: &SelectionTransactionOutcome,
+    byte: u32,
+) {
+    let selection = result.selection();
+    assert_eq!(selection.context().base_revision, s.context().base_revision);
+    assert!(selection.context().same_lineage(&s.context()));
+    let SelectionMapping::MappedCaret(c) = selection.mapping() else {
+        panic!("actual native caret")
+    };
+    assert_eq!(c.block_id(), &id("P1"));
+    assert_eq!(c.byte_offset(), byte);
+    assert_eq!(c.boundary().utf16_code_unit(), byte);
+    assert_eq!(c.boundary().grapheme_ordinal(), byte);
+    assert_eq!(c.affinity(), Affinity::After);
+    assert!(!c.adjusted());
+    assert_eq!(c.last_mechanical_byte(), byte);
+}
+fn assert_replay(
+    s: &ProjectedTransactionSession,
+    result: &SelectionTransactionOutcome,
+    direction: HistoryDirection,
+    base: u64,
+    next: u64,
+) {
+    let TransactionOutcome::Changed(t) = result.transaction() else {
+        panic!("native committed replay")
+    };
+    assert_eq!(t.base_revision(), rev(base));
+    assert_eq!(t.revision(), rev(next));
+    assert!(t.effects().is_empty());
+    assert!(matches!(
+        t.change_set(),
+        Err(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    ));
+    let meta = t.history_replay().unwrap();
+    assert_eq!(meta.direction(), direction);
+    assert!(Arc::ptr_eq(
+        t,
+        s.history_handoffs().entries().back().unwrap()
+    ));
+    assert!(Arc::ptr_eq(
+        t,
+        s.outbound_handoffs().entries().back().unwrap()
+    ));
+}
+fn reject(result: Result<UndoOutcome, ProjectedTransactionError>, class: &str, reason: &str) {
+    let Err(ProjectedTransactionError::Core(TransactionError::Rejected(d))) = result else {
+        panic!("definite actual native refusal")
+    };
+    assert_eq!(d.class(), class);
+    assert_eq!(d.reason(), reason);
+    assert_eq!(d.operation_index(), None);
+}
+fn assert_same_context(a: &TransactionContext, b: &TransactionContext) {
+    assert!(a.same_lineage(b));
+    assert_eq!(a.document_id, b.document_id);
+    assert_eq!(a.base_revision, b.base_revision);
+    assert_eq!(a.schema_identity, b.schema_identity);
+    assert_eq!(a.validation_profile, b.validation_profile);
+}
+#[test]
+fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot() {
+    // A: 5 rows IDs10 text14 => 127+90+20+14=251.
+    // B: 7 rows IDs14 text23 => 127+126+28+23=304.
+    let mut s = session(304);
+    assert_eq!(s.projection_bytes(), 251);
+    assert!(s.undo_top().is_none() && s.redo_top().is_none());
+    let initial = s.revisioned_snapshot();
+    let initial_context = s.context();
+    let empty_summary = s.history_summary();
+    let UndoOutcome::EmptyHistory { context, barrier } = s.undo(initial_context.clone()).unwrap()
+    else {
+        panic!("initial empty")
+    };
+    assert_same_context(&context, &initial_context);
+    assert_eq!(barrier, None);
+    assert!(Arc::ptr_eq(initial.view(), s.revisioned_snapshot().view()));
+    assert_eq!(s.history_summary(), empty_summary);
+    assert!(
+        s.history_handoffs().entries().is_empty() && s.outbound_handoffs().entries().is_empty()
+    );
+    let edited = apply(
+        &mut s,
+        vec![
+            Operation::Insert {
+                parent: Parent::Block(id("G1")),
+                index: 1,
+                block: Block::group(id("G3"), vec![]),
+            },
+            Operation::Insert {
+                parent: Parent::Block(id("G3")),
+                index: 0,
+                block: Block::paragraph(id("P3"), "solar ink".into()),
+            },
+        ],
+        5,
+        HistoryIntent::Command,
+    );
+    assert_selection(&s, &edited, 5);
+    assert_eq!(s.context().base_revision, rev(1));
+    assert_eq!(s.projection_bytes(), 304);
+    let b = s.revisioned_snapshot();
+    let bctx = s.context();
+    let group = s.undo_top().unwrap();
+    let charge = s.history_summary().logical_bytes;
+    assert_eq!(
+        (
+            group.first_revision,
+            group.last_revision,
+            group.transactions
+        ),
+        (rev(1), rev(1), 1)
+    );
+    assert_eq!(group.logical_bytes, charge);
+    assert!(s.redo_top().is_none());
+    assert_eq!(
+        b.view().model().lookup(&id("G1")).unwrap().child_ids(),
+        [id("P1"), id("G3")]
+    );
+    assert_eq!(
+        b.view().model().lookup(&id("G3")).unwrap().child_ids(),
+        [id("P3")]
+    );
+    assert_eq!(text(&s, "P3"), "solar ink");
+    let other = session(304);
+    let otherctx = other.context();
+    let saved = s.history_summary();
+    let h = s.history_handoffs().entries().back().unwrap().clone();
+    let q = s.outbound_handoffs().entries().back().unwrap().clone();
+    let hc = s.history_handoffs().byte_charge();
+    let qc = s.outbound_handoffs().byte_charge();
+    reject(
+        s.undo(initial_context),
+        "stale-revision",
+        "base-revision-mismatch",
+    );
+    reject(s.undo(otherctx), "invalid-target", "wrong-document");
+    assert_same_context(&s.context(), &bctx);
+    assert!(Arc::ptr_eq(b.view(), s.revisioned_snapshot().view()));
+    assert_eq!(s.history_summary(), saved);
+    assert_eq!(s.undo_top(), Some(group));
+    assert_eq!(s.redo_top(), None);
+    assert_eq!(s.history_handoffs().byte_charge(), hc);
+    assert_eq!(s.outbound_handoffs().byte_charge(), qc);
+    assert!(Arc::ptr_eq(
+        &h,
+        s.history_handoffs().entries().back().unwrap()
+    ));
+    assert!(Arc::ptr_eq(
+        &q,
+        s.outbound_handoffs().entries().back().unwrap()
+    ));
+    let u = restored(s.undo(s.context()).unwrap());
+    assert_replay(&s, &u, HistoryDirection::Undo, 1, 2);
+    assert_selection(&s, &u, 5);
+    assert_eq!(s.projection_bytes(), 251);
+    same_model(initial.view(), s.revisioned_snapshot().view());
+    assert!(s.is_retired_id(&id("G3")) && s.is_retired_id(&id("P3")));
+    assert_eq!(
+        (
+            s.history_summary().undo_groups,
+            s.history_summary().redo_groups,
+            s.history_summary().logical_bytes
+        ),
+        (0, 1, charge)
+    );
+    assert_eq!(s.undo_top(), None);
+    assert_eq!(s.redo_top(), Some(group));
+    let ah = s.revisioned_snapshot();
+    let ac = s.context();
+    let hs = s.history_summary();
+    let UndoOutcome::EmptyHistory { context, barrier } = s.undo(ac.clone()).unwrap() else {
+        panic!("empty undo with redo")
+    };
+    assert_same_context(&ac, &context);
+    assert_eq!(barrier, None);
+    assert_eq!(s.history_summary(), hs);
+    assert!(Arc::ptr_eq(ah.view(), s.revisioned_snapshot().view()));
+    let redo = restored(s.redo(s.context()).unwrap());
+    assert_replay(&s, &redo, HistoryDirection::Redo, 2, 3);
+    assert_selection(&s, &redo, 5);
+    same_model(b.view(), s.revisioned_snapshot().view());
+    assert_eq!(s.projection_bytes(), 304);
+    assert!(!s.is_retired_id(&id("G3")) && !s.is_retired_id(&id("P3")));
+    assert_eq!(
+        (
+            s.history_summary().undo_groups,
+            s.history_summary().redo_groups,
+            s.history_summary().logical_bytes
+        ),
+        (1, 0, charge)
+    );
+    assert_eq!(s.undo_top(), Some(group));
+    assert_eq!(s.redo_top(), None);
+    let c = s.context();
+    let h = s.history_handoffs().entries().len();
+    assert!(matches!(
+        s.redo(c).unwrap(),
+        UndoOutcome::EmptyHistory { barrier: None, .. }
+    ));
+    assert_eq!(s.context().base_revision, rev(3));
+    assert_eq!(s.history_handoffs().entries().len(), h);
+    same_model(b.view(), s.revisioned_snapshot().view());
+}
+#[test]
+fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
+    let mut s = session(400);
+    let initial = s.context();
+    let intent = HistoryIntent::Typing { run: 89 };
+    append(&mut s, 5, "!", intent);
+    append(&mut s, 6, "?", intent);
+    let group = s.undo_top().unwrap();
+    assert_eq!(
+        (
+            group.first_revision,
+            group.last_revision,
+            group.transactions
+        ),
+        (rev(1), rev(2), 2)
+    );
+    assert!(s.history_summary().typing_active);
+    assert_eq!(s.history_summary().undo_groups, 1);
+    let held = s.revisioned_snapshot();
+    let h = s.history_handoffs().entries().back().unwrap().clone();
+    let q = s.outbound_handoffs().entries().back().unwrap().clone();
+    let summary = s.history_summary();
+    assert!(s.end_typing_run(initial).is_err());
+    assert_eq!(s.history_summary(), summary);
+    s.end_typing_run(s.context()).unwrap();
+    assert!(!s.history_summary().typing_active);
+    assert_eq!(s.history_summary().undo_groups, 1);
+    assert_eq!(s.undo_top(), Some(group));
+    assert_eq!(s.history_summary().logical_bytes, summary.logical_bytes);
+    assert_eq!(s.context().base_revision, rev(2));
+    assert!(Arc::ptr_eq(held.view(), s.revisioned_snapshot().view()));
+    assert!(Arc::ptr_eq(
+        &h,
+        s.history_handoffs().entries().back().unwrap()
+    ));
+    assert!(Arc::ptr_eq(
+        &q,
+        s.outbound_handoffs().entries().back().unwrap()
+    ));
+    append(&mut s, 7, ".", intent);
+    assert_eq!(s.history_summary().undo_groups, 2);
+    let first = restored(s.undo(s.context()).unwrap());
+    assert_selection(&s, &first, 7);
+    assert_eq!(text(&s, "P1"), "alpha!?");
+    assert_eq!(s.history_summary().redo_groups, 1);
+    let second = restored(s.undo(s.context()).unwrap());
+    assert_selection(&s, &second, 5);
+    assert_eq!(text(&s, "P1"), "alpha");
+    assert_eq!(s.history_summary().redo_groups, 2);
+    assert_eq!(s.redo_top(), Some(group));
+    let r = restored(s.redo(s.context()).unwrap());
+    assert_selection(&s, &r, 7);
+    assert_eq!(text(&s, "P1"), "alpha!?");
+    assert_eq!(s.history_summary().redo_groups, 1);
+    append(&mut s, 7, "+", HistoryIntent::Command);
+    assert_eq!(text(&s, "P1"), "alpha!?+");
+    assert_eq!(s.history_summary().redo_groups, 0);
+    assert!(s.redo_top().is_none());
+    assert!(matches!(
+        s.redo(s.context()).unwrap(),
+        UndoOutcome::EmptyHistory { barrier: None, .. }
+    ));
+    // External changed intent creates a real barrier, not an inferred UI state.
+    append(&mut s, 8, "e", HistoryIntent::External);
+    let barrier = s.history_summary().barrier.unwrap();
+    assert_eq!(barrier.reason, HistoryBarrierReason::ExternalChange);
+    assert_eq!(barrier.revision, s.context().base_revision);
+    assert_eq!(s.history_summary().undo_groups, 0);
+    assert!(
+        matches!(s.undo(s.context()).unwrap(),UndoOutcome::EmptyHistory{barrier:Some(x),..} if x==barrier)
+    );
+}
