@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.web-test.json",
+  "include": [
+    "../../src/selection-control.tsx",
+    "../../src/ToggleButton.tsx",
+    "../../src/Checkbox.tsx",
+    "../toggle-state.test.tsx",
+    "fixture.tsx"
+  ]
+}
