@@ -1,6 +1,7 @@
 """Actual ordinary ABI5 local framing research. Never builds or modifies the product."""
 import argparse, base64, collections, datetime, hashlib, importlib.metadata, json, math, os, platform, re, runpy, subprocess, threading, time
 from pathlib import Path
+from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE=Path(__file__).resolve().parent; ROOT=HERE.parents[3]
@@ -82,15 +83,15 @@ def finite_error(e):
     m=re.search(r"Error: ([a-z][a-z0-9-]{0,100})(?:\n|$)",str(e));return m.group(1) if m else type(e).__name__
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--mode",choices=("calibration","formal"),required=True);ap.add_argument("--artifact-root",type=Path,required=True);ap.add_argument("--approved-record",type=Path,required=True);ap.add_argument("--producer-receipt",type=Path,required=True);ap.add_argument("--browser-executable",type=Path,required=True);ap.add_argument("--receipt-dir",type=Path,required=True);ap.add_argument("--calibration-receipt",type=Path);a=ap.parse_args();out=a.receipt_dir.resolve();need(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-output");out.mkdir();receipt={"schema":"solace.wasm014-framing-research.v1","mode":a.mode,"actualStatus":"Not run","browserExecuted":False,"attempts":0,"admittedPairs":0};rows=[];server=None;stage="optimized-python";schedule=[];cases=[];begin=time.monotonic();rawfile=out/"attempts.jsonl";rawfile.touch()
+    ap=argparse.ArgumentParser();ap.add_argument("--mode",choices=("calibration","formal"),required=True);ap.add_argument("--artifact-root",type=Path,required=True);ap.add_argument("--approved-record",type=Path,required=True);ap.add_argument("--producer-receipt",type=Path,required=True);ap.add_argument("--browser-executable",type=Path,required=True);ap.add_argument("--receipt-dir",type=Path,required=True);ap.add_argument("--calibration-receipt",type=Path);a=ap.parse_args();out=a.receipt_dir.resolve();need(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-output");out.mkdir();receipt={"schema":"solace.wasm014-framing-research.v2","protocolRevision":2,"mode":a.mode,"actualStatus":"Not run","browserExecuted":False,"attempts":0,"admittedPairs":0};rows=[];server=None;stage="optimized-python";schedule=[];cases=[];src=art=root=None;origin=None;traffic=[];errors=[];console=[];requests=collections.Counter();begin=time.monotonic();rawfile=out/"attempts.jsonl";rawfile.touch()
     def record(r):
         rows.append(r)
         with rawfile.open("a",encoding="utf8") as f:f.write(json.dumps(r,separators=(",",":"),sort_keys=True)+"\n");f.flush()
     try:
         need(__debug__,"optimized-python-refused");stage="source-and-artifact"; src=source(); root=a.artifact_root.resolve(); approved,art=artifacts(root,a.approved_record.resolve(),a.producer_receipt.resolve()); browser=a.browser_executable.resolve();need(browser.is_file() and pin(read(browser))["sha256"]==BROWSER_SHA,"browser-identity");need(importlib.metadata.version("playwright")=="1.62.0","playwright-version")
-        fn=runpy.run_path(str(HERE/"reference.py"));m,inputs=fn["generate"]();need(m==json.loads(read(HERE/"manifest-v1.json")),"frozen-fixture-oracle");cases=m["cases"];case_map={x["id"]:x for x in cases}; h=host();identity={"source":src,"artifact":art,"fixtureManifest":pin(read(HERE/"manifest-v1.json")),"browser":pin(read(browser)),"browserVersion":"156.0.8078.159","playwright":"1.62.0","host":h};receipt["identity"]=identity
+        fn=runpy.run_path(str(HERE/"reference.py"));m,inputs=fn["generate"]();need(m==json.loads(read(HERE/"manifest-v1.json")),"frozen-fixture-oracle");cases=m["cases"];case_map={x["id"]:x for x in cases}; h=host();identity={"source":src,"artifact":art,"fixtureManifest":pin(read(HERE/"manifest-v1.json")),"browser":pin(read(browser)),"browserVersion":"156.0.8078.159","playwright":"1.62.0","host":h};identity["protocolRevision"]=2;identity["pageLifetime"]="one-fresh-sandboxed-context-and-page-per-matched-pair; controls separate";receipt["identity"]=identity
         if a.mode=="formal":
-            need(a.calibration_receipt is not None,"missing-calibration");cal=json.loads(read(a.calibration_receipt));need(cal["mode"]=="calibration" and cal["actualStatus"]=="Pass" and cal["browserExecuted"] and cal["identity"]==identity and cal["admittedPairs"]==3 and cal["attempts"]==6 and len(cal["negativeControls"]["rows"])==7 and len(cal["negativeControls"]["ordinary"])==2,"calibration-mismatch");need(cal["attemptsFile"]==pin(read(a.calibration_receipt.parent/"attempts.jsonl")),"calibration-raw-pin");cal_rows=[json.loads(x) for x in read(a.calibration_receipt.parent/"attempts.jsonl").splitlines()];need(len(cal_rows)==6 and len({r["attemptId"] for r in cal_rows})==6 and not cal["unattempted"],"calibration-completeness")
+            need(a.calibration_receipt is not None,"missing-calibration");cal=json.loads(read(a.calibration_receipt));need(cal.get("protocolRevision")==2 and cal.get("sourceArtifactUnchanged") is True and cal.get("browserClosed") is True and len(cal.get("clockPreparations",[]))==4 and all(x["status"]=="closed" for x in cal.get("contextLifetimes",[])) and cal["mode"]=="calibration" and cal["actualStatus"]=="Pass" and cal["browserExecuted"] and cal["identity"]==identity and cal["admittedPairs"]==3 and cal["attempts"]==6 and len(cal["negativeControls"]["rows"])==7 and len(cal["negativeControls"]["ordinary"])==2,"calibration-mismatch");need(cal["attemptsFile"]==pin(read(a.calibration_receipt.parent/"attempts.jsonl")),"calibration-raw-pin");cal_rows=[json.loads(x) for x in read(a.calibration_receipt.parent/"attempts.jsonl").splitlines()];need(len(cal_rows)==6 and len({r["attemptId"] for r in cal_rows})==6 and not cal["unattempted"],"calibration-completeness")
             for case in cases:
                 selected=[r for r in cal_rows if r["case"]==case["id"]];need(len(selected)==2 and {r["arm"] for r in selected}=={"baseline","candidate"},"calibration-case-coverage")
                 equivalent(*(verify_attempt(r["actual"],case,r["arm"]) for r in selected))
@@ -104,45 +105,65 @@ def main():
         served={"/":(b'<!doctype html><meta charset="utf-8"><script type="module" src="/browser-fixture.mjs"></script>',"text/html"),"/browser-fixture.mjs":(read(HERE/"browser-fixture.mjs"),"text/javascript"),"/scf1.mjs":(read(HERE/"scf1.mjs"),"text/javascript"),"/dist/artifact-manifest.json":(read(root/"artifact-manifest.json"),"application/json")}
         for role in approved["manifest"]["artifacts"]:
             p=root/role["path"];served["/dist/"+role["path"]]=(read(p),"application/wasm" if p.suffix==".wasm" else "text/javascript" if p.suffix in (".js",".mjs") else "text/plain")
-        requests=collections.Counter()
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 if self.path not in served:self.send_error(404);return
                 requests[self.path]+=1;data,mime=served[self.path];self.send_response(200);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("Cross-Origin-Opener-Policy","same-origin");self.send_header("Cross-Origin-Embedder-Policy","require-corp");self.send_header("Cross-Origin-Resource-Policy","same-origin");self.end_headers();self.wfile.write(data)
             def log_message(self,*_):pass
         server=ThreadingHTTPServer(("127.0.0.1",0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();origin=f"http://127.0.0.1:{server.server_port}";from playwright.sync_api import sync_playwright
-        stage="browser-launch";traffic=[];errors=[];console=[]
+        stage="browser-launch";receipt["clockPreparations"]=[];receipt["contextLifetimes"]=[];receipt["browserLaunched"]=False;receipt["browserClosed"]=False
         with sync_playwright() as pw:
             br=pw.chromium.launch(executable_path=str(browser),headless=True,chromium_sandbox=True,args=["--enable-automation"],timeout=60000)
+            receipt["browserLaunched"]=True
             try:
                 cmd=br.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"];need(br.version=="156.0.8078.159" and not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in cmd),"sandbox-verification");receipt.update(browserExecuted=True,sandboxActualArgsVerified=True,actualStatus="Inconclusive")
-                ctx=br.new_context(viewport={"width":900,"height":650},device_scale_factor=1)
-                try:
-                    local=lambda url:url==origin or url.startswith(origin+"/");ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="networkidle");page.wait_for_function("()=>typeof window.prepare==='function'");stage="clock-and-runtime-prepare";receipt["clock"]=bounded_call(page,"prepare",[{"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}]);need(receipt["clock"]["deflateSupported"] and receipt["clock"]["crossOriginIsolated"] and receipt["clock"]["nondecreasing"] and receipt["clock"]["minimumPositiveStepMs"] is not None and len(receipt["clock"]["samples"])==513,"native-compression-or-clock-unsupported")
-                    if a.mode=="calibration":stage="candidate-negative-controls";receipt["negativeControls"]=bounded_call(page,"negativeControls",[])
-                    for pair in schedule:
-                        actual=[]
+                local=lambda url:url==origin or url.startswith(origin+"/")
+                fixture_input={"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}
+                @contextmanager
+                def pair_session(label):
+                    ctx=None;life={"id":label,"status":"Not run"};receipt["contextLifetimes"].append(life)
+                    try:
+                        ctx=br.new_context(viewport={"width":900,"height":650},device_scale_factor=1);life["status"]="open"
+                        ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="load");page.wait_for_function("()=>typeof window.prepare==='function'")
+                        clk=bounded_call(page,"prepare",[fixture_input]);receipt["clockPreparations"].append({"id":label,**clk});need(clk["deflateSupported"] and clk["crossOriginIsolated"] and clk["nondecreasing"] and clk["minimumPositiveStepMs"] is not None and len(clk["samples"])==513,"native-compression-or-clock-unsupported")
+                        yield page,clk
+                    finally:
+                        if ctx is not None:
+                            try:ctx.close();life["status"]="closed"
+                            except Exception:life["status"]="Inconclusive"
+                if a.mode=="calibration":
+                    stage="candidate-negative-controls"
+                    with pair_session("negative-controls") as (page,clk):receipt["negativeControls"]=bounded_call(page,"negativeControls",[])
+                for pair in schedule:
+                    stage="prepare-pair-"+pair["id"];need(time.monotonic()-begin<1800,"whole-run-watchdog");actual=[]
+                    with pair_session(pair["id"]) as (page,clk):
                         for arm,attempt_id in zip(pair["order"],pair["attemptIds"],strict=True):
                             need(time.monotonic()-begin<1800,"whole-run-watchdog");stage="attempt-"+attempt_id;start=utc();wall=time.monotonic_ns();row={"sequence":pair["sequence"],"pairId":pair["id"],"attemptId":attempt_id,"case":pair["case"],"arm":arm,"order":pair["order"],"startUTC":start}
                             try:
                                 observed=bounded_call(page,"attempt",[pair["case"],arm]);row["actual"]=observed
-                                value=verify_attempt(observed,case_map[pair["case"]],arm)
-                                elapsed_wall=time.monotonic_ns()-wall;need(sum(value[k][st]["elapsedMs"] for k in ("command","delta") for st in ("pack","unpack"))<=elapsed_wall/1e6+4*receipt["clock"]["minimumPositiveStepMs"],"conversion-outside-wall")
+                                need(observed.get("status")=="Pass",observed.get("failure","attempt-failed"));value=verify_attempt(observed,case_map[pair["case"]],arm)
+                                elapsed_wall=time.monotonic_ns()-wall;need(sum(value[k][st]["elapsedMs"] for k in ("command","delta") for st in ("pack","unpack"))<=elapsed_wall/1e6+4*clk["minimumPositiveStepMs"],"conversion-outside-wall")
                                 row.update(status="Pass");actual.append(value)
                             except Exception as error:
                                 row.update(status="Fail",failure=finite_error(error));record({**row,"finishUTC":utc(),"wallNs":time.monotonic_ns()-wall});raise Stop(row["failure"])
                             record({**row,"finishUTC":utc(),"wallNs":elapsed_wall})
                         try:equivalent(*actual)
                         except Stop:receipt["failedPair"]=pair["id"];raise
-                        receipt["admittedPairs"]+=1
-                        if receipt["admittedPairs"]%10==0:print("actual admitted pairs",receipt["admittedPairs"],"of",len(schedule),flush=True)
-                    receipt.update(allRequestsLocal=all(map(local,traffic)),requestCounts=dict(requests),consoleCount=len(console),pageErrorCount=len(errors));need(receipt["allRequestsLocal"] and not console and not errors,"local-browser-clean")
-                finally:ctx.close()
-            finally:br.close()
-        need(source()==src and artifacts(root,a.approved_record.resolve(),a.producer_receipt.resolve())[1]==art,"source-or-artifact-drift");need(receipt["admittedPairs"]==len(schedule) and len(rows)==len(schedule)*2,"incomplete-pairs");receipt.update(actualStatus="Pass",sourceArtifactUnchanged=True)
+                    need(receipt["contextLifetimes"][-1]["status"]=="closed","pair-context-cleanup");receipt["admittedPairs"]+=1
+                    if receipt["admittedPairs"]%10==0:print("actual admitted pairs",receipt["admittedPairs"],"of",len(schedule),flush=True)
+            finally:
+                try:br.close();receipt["browserClosed"]=True
+                except Exception:receipt["browserClosed"]=False
+        need(receipt["admittedPairs"]==len(schedule) and len(rows)==len(schedule)*2,"incomplete-pairs");receipt["actualStatus"]="Pass"
     except Exception as error:receipt.update(failureStage=stage,failure=finite_error(error),actualStatus="Inconclusive" if receipt["browserExecuted"] else "Not run")
     finally:
         if server is not None:server.shutdown();server.server_close();thread.join(timeout=5)
+        if origin is not None:
+            receipt.update(allRequestsLocal=all(url==origin or url.startswith(origin+"/") for url in traffic),requestCounts=dict(requests),consoleCount=len(console),pageErrorCount=len(errors));receipt["trafficPostflightStatus"]="Pass" if receipt["allRequestsLocal"] and not console and not errors and receipt.get("browserClosed") and all(x["status"]=="closed" for x in receipt.get("contextLifetimes",[])) else "Inconclusive"
+        if src is not None and art is not None:
+            try:receipt["sourceArtifactUnchanged"]=source()==src and artifacts(root,a.approved_record.resolve(),a.producer_receipt.resolve())[1]==art
+            except Exception:receipt["sourceArtifactUnchanged"]=False
+        if receipt["actualStatus"]=="Pass" and (receipt.get("trafficPostflightStatus")!="Pass" or receipt.get("sourceArtifactUnchanged") is not True):receipt.update(actualStatus="Inconclusive",failureStage="terminal-postflight",failure="terminal-postflight")
     seen={r["attemptId"] for r in rows};receipt["unattempted"]=[{"sequence":p["sequence"],"pairId":p["id"],"attemptId":i,"case":p["case"],"arm":arm,"status":"Not run"} for p in schedule for i,arm in zip(p["attemptIds"],p["order"]) if i not in seen];receipt["attempts"]=len(rows);receipt["attemptsFile"]=pin(read(rawfile));receipt["summary"]=summary(rows,cases) if receipt["actualStatus"]=="Pass" and a.mode=="formal" else None;dump(out/"receipt.json",receipt);print(receipt["actualStatus"],receipt["admittedPairs"],receipt["attempts"],receipt.get("failureStage",""),receipt.get("failure",""),flush=True);return 0 if receipt["actualStatus"]=="Pass" else 4 if not receipt["browserExecuted"] else 1
 
 if __name__=="__main__":raise SystemExit(main())
