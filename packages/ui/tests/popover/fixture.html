@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Original Solace popover fixture</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/popover.css">
+<style>
+body { margin:0;font:14px system-ui,sans-serif; }
+.fixture-clip { position:fixed;inset:0;overflow:hidden;background:var(--solace-canvas);color:var(--solace-text); }
+.fixture-headline { position:absolute;left:50%;top:45px;transform:translateX(-50%);font-size:15px;white-space:nowrap; }
+.fixture-edges { position:absolute;inset:0;pointer-events:none; }
+.edge { position:absolute;pointer-events:auto; }
+.north-west { top:3px;left:3px; }.north-east { top:3px;right:3px; }
+.south-west { bottom:3px;left:3px; }.south-east { bottom:3px;right:3px; }
+.fixture-center { position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(330px,80vw);display:flex;flex-wrap:wrap;gap:8px;align-items:center; }
+.fixture-tall { min-block-size:450px;border:1px dashed currentColor; }
+.fixture-outside { position:fixed;left:50%;bottom:46px;transform:translateX(-50%);z-index:1;background:white;display:flex;gap:4px;align-items:center; }
+.fixture-vendor-panel { padding:10px;margin:0;background:var(--solace-surface);color:var(--solace-text);border:1px solid var(--solace-border); }
+#nested-dark-owner { background:var(--solace-canvas);padding:5px; }
+</style></head><body><div id="app"></div><script type="module" src="/fixture.js"></script></body></html>

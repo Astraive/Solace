@@ -1,0 +1,127 @@
+{
+  "acceptedSource": {
+    "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+    "revision": "dbc37c71cefee81914a833a71863893e2d9a078a",
+    "tree": "567ed48e0439ba750d4d1c98462409afb1d63834"
+  },
+  "acceptedSourcePins": {
+    "bun.lock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "docs/design/interaction-state-matrix.md": {
+      "bytes": 13621,
+      "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+    },
+    "docs/design/monochrome-token-contract.md": {
+      "bytes": 7980,
+      "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+    },
+    "docs/standards/design-system.md": {
+      "bytes": 3839,
+      "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+    },
+    "packages/ui/package.json": {
+      "bytes": 1372,
+      "sha256": "ebbecd1e62d601cb1978d01e5d45bc11dfe1ee069dc9b46cf64b025432ab4148"
+    },
+    "packages/ui/src/ThemeProvider.tsx": {
+      "bytes": 1766,
+      "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+    },
+    "packages/ui/src/theme.css": {
+      "bytes": 948,
+      "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+    },
+    "packages/ui/src/token-data.ts": {
+      "bytes": 1783,
+      "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+    },
+    "packages/ui/src/tokens.ts": {
+      "bytes": 2927,
+      "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+    }
+  },
+  "fixturePins": {
+    "packages/ui/src/Popover.tsx": {
+      "bytes": 9090,
+      "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+    },
+    "packages/ui/src/popover.css": {
+      "bytes": 2501,
+      "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+    },
+    "packages/ui/tests/popover-focus.test.tsx": {
+      "bytes": 2945,
+      "sha256": "8a826ffc7a37c71330f54817694faddfd22655b63058e2e93300caea8159fe73"
+    },
+    "packages/ui/tests/popover/expectations-v1.json": {
+      "bytes": 1409,
+      "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+    },
+    "packages/ui/tests/popover/fixture.html": {
+      "bytes": 1515,
+      "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+    },
+    "packages/ui/tests/popover/fixture.tsx": {
+      "bytes": 6551,
+      "sha256": "d6fc83c46210b951963e256e18414c43f45d60d8be0124d276c8bf0f921f8d81"
+    },
+    "packages/ui/tests/popover/tsconfig.json": {
+      "bytes": 213,
+      "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+    }
+  },
+  "historical": {
+    "expectations": {
+      "bytes": 1409,
+      "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+    },
+    "provenance": {
+      "bytes": 4892,
+      "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+    },
+    "revision": "c2f6b32fab42ddee389075f8469f0bcea2b07ba5",
+    "tree": "a557839f806cd067fdef52db32d01d724300be7a"
+  },
+  "issue": 219,
+  "registrationPins": {
+    "packages/ui/package.json": {
+      "after": {
+        "bytes": 1481,
+        "sha256": "ced3c321332ab583e961dbaa1cddde2e5b690b0ffcb13226a746fcc429331912"
+      },
+      "before": {
+        "bytes": 1372,
+        "sha256": "ebbecd1e62d601cb1978d01e5d45bc11dfe1ee069dc9b46cf64b025432ab4148"
+      }
+    },
+    "packages/ui/tsconfig.web-test.json": {
+      "after": {
+        "bytes": 815,
+        "sha256": "6e21c266c13f2b040f164f1d80a961e22d5ede3f828f47b6e36ac651a3af350d"
+      },
+      "before": {
+        "bytes": 723,
+        "sha256": "fbaeb8a894e6e52815eb057a5715ec4028d893a71ca27ddfabd8eb9c091c8e6b"
+      }
+    },
+    "packages/ui/tsconfig.web.json": {
+      "after": {
+        "bytes": 376,
+        "sha256": "d331c15f1f65de8692847c075b9ac035b0f7b9a45abee9c99d418bb78ebb013c"
+      },
+      "before": {
+        "bytes": 353,
+        "sha256": "620b3a64c63334c587ff468b2061d2d8653104e91f228487fd98a173a11b0732"
+      }
+    }
+  },
+  "registrationSource": {
+    "revision": "eda4ef08c4a792a08bc4d81cb2c6f3cc02b18aca",
+    "tree": "11c06cf1800b5f6381f54dff022bbc4f2689996e"
+  },
+  "schema": "solace.ui008-joined-admission.v1",
+  "scope": "Independent original synthetic fixture source admission only. Joined private local sandboxed Chromium UI-008 target, no external data, product editor, agent action, physical assistive technology, device or performance claim. Fresh actual runtime must bind clean measured source, installed beta.26 docs and exact tools; old receipts remain separate.",
+  "status": "Not run"
+}
