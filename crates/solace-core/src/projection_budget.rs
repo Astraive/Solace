@@ -12,7 +12,7 @@ use crate::{
         DriverError, HistoryTransitionIntake, PendingOutboundTransitions, TransactionBatch,
         TransactionContext, TransactionError, TransactionOutcome, TransactionSession,
     },
-    undo::{HistoryIntent, HistorySummary},
+    undo::{HistoryDirection, HistoryGroupInfo, HistoryIntent, HistorySummary, UndoOutcome},
 };
 use std::sync::Arc;
 
@@ -238,6 +238,53 @@ impl ProjectedTransactionSession {
     pub fn history_summary(&self) -> HistorySummary {
         self.session.history_summary()
     }
+    /// Immutable metadata from the actual retained top group. No replay
+    /// rows or mutable inner authority cross this owner boundary.
+    pub fn undo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.undo_top()
+    }
+    pub fn redo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.redo_top()
+    }
+    /// Explicit grouping boundary in the exact current native context. No
+    /// document, revision, cache, stack or handoff is committed.
+    pub fn end_typing_run(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<(), ProjectedTransactionError> {
+        self.session
+            .end_typing_run(context)
+            .map_err(ProjectedTransactionError::Core)
+    }
+    /// Replay the newest retained local undo group through the owned
+    /// projection admission gate. A restored result requires a complete
+    /// snapshot; it is never an empty ordinary compact change.
+    pub fn undo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.replay_projected(context, HistoryDirection::Undo)
+    }
+    /// Replay the newest retained local redo group through the same gate.
+    pub fn redo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.replay_projected(context, HistoryDirection::Redo)
+    }
+
+    fn replay_projected(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.session
+            .replay_checked(context, direction, None, Some(&mut self.projection))
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
+                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+            })
+    }
     pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
         self.session.history_handoffs()
     }
@@ -259,12 +306,7 @@ impl ProjectedTransactionSession {
         context: TransactionContext,
         direction: crate::undo::HistoryDirection,
     ) -> Result<crate::undo::UndoOutcome, ProjectedTransactionError> {
-        self.session
-            .replay_checked(context, direction, None, Some(&mut self.projection))
-            .map_err(|error| match error {
-                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
-                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
-            })
+        self.replay_projected(context, direction)
     }
     pub fn is_retired_id(&self, id: &BlockId) -> bool {
         self.session.is_retired_id(id)
