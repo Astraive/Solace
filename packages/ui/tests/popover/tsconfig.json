@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.web-test.json",
+  "compilerOptions": { "types": ["bun"], "allowImportingTsExtensions": true },
+  "include": ["../../src/Popover.tsx", "../popover-focus.test.tsx", "./fixture.tsx"]
+}
