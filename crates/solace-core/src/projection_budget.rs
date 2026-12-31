@@ -12,7 +12,7 @@ use crate::{
         DriverError, HistoryTransitionIntake, PendingOutboundTransitions, TransactionBatch,
         TransactionContext, TransactionError, TransactionOutcome, TransactionSession,
     },
-    undo::{HistoryIntent, HistorySummary},
+    undo::{HistoryDirection, HistoryGroupInfo, HistoryIntent, HistorySummary, UndoOutcome},
 };
 use std::sync::Arc;
 
@@ -238,6 +238,53 @@ impl ProjectedTransactionSession {
     pub fn history_summary(&self) -> HistorySummary {
         self.session.history_summary()
     }
+    /// Immutable metadata from the actual retained top group. No replay
+    /// rows or mutable inner authority cross this owner boundary.
+    pub fn undo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.undo_top()
+    }
+    pub fn redo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.redo_top()
+    }
+    /// Explicit grouping boundary in the exact current native context. No
+    /// document, revision, cache, stack or handoff is committed.
+    pub fn end_typing_run(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<(), ProjectedTransactionError> {
+        self.session
+            .end_typing_run(context)
+            .map_err(ProjectedTransactionError::Core)
+    }
+    /// Replay the newest retained local undo group through the owned
+    /// projection admission gate. A restored result requires a complete
+    /// snapshot; it is never an empty ordinary compact change.
+    pub fn undo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.replay_projected(context, HistoryDirection::Undo)
+    }
+    /// Replay the newest retained local redo group through the same gate.
+    pub fn redo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.replay_projected(context, HistoryDirection::Redo)
+    }
+
+    fn replay_projected(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+    ) -> Result<UndoOutcome, ProjectedTransactionError> {
+        self.session
+            .replay_checked(context, direction, None, Some(&mut self.projection))
+            .map_err(|error| match error {
+                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
+                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+            })
+    }
     pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
         self.session.history_handoffs()
     }
@@ -259,12 +306,7 @@ impl ProjectedTransactionSession {
         context: TransactionContext,
         direction: crate::undo::HistoryDirection,
     ) -> Result<crate::undo::UndoOutcome, ProjectedTransactionError> {
-        self.session
-            .replay_checked(context, direction, None, Some(&mut self.projection))
-            .map_err(|error| match error {
-                DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
-                DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
-            })
+        self.replay_projected(context, direction)
     }
     pub fn is_retired_id(&self, id: &BlockId) -> bool {
         self.session.is_retired_id(id)
@@ -383,5 +425,125 @@ mod verification_refusal {
         assert_eq!(session.history_handoffs().byte_charge(), history_charge);
         assert_eq!(session.outbound_handoffs().byte_charge(), outbound_charge);
         assert_eq!(session.outbound_handoffs().gap(), None);
+    }
+}
+
+// Test-private artificial lower-budget calibration of the actual new
+// production wrapper. A reachable fixed-budget projected owner does not
+// expose this constructor or replace its trusted budget between revisions.
+// This deliberately starts with an earlier unprojected history and tests
+// the replay admission guard itself, not a claimed ordinary user route.
+#[cfg(test)]
+mod ordinary_history_replay_calibration {
+    use super::*;
+    use crate::{
+        Revision,
+        block_deletion::DeletionTarget,
+        block_schema::{SchemaBlockInput, SchemaDefinition, SchemaRegistry},
+        model::DocumentId,
+        rich_text::RichText,
+        transactions::Operation,
+    };
+
+    #[test]
+    fn projected_undo_wrapper_artificial_lower_budget_preserves_all_owned_state() {
+        let definition = SchemaDefinition::review_core();
+        let identity = definition.identity.clone();
+        let schema = SchemaRegistry::new(vec![definition])
+            .unwrap()
+            .bind(&identity, CORE_VALIDATION_PROFILE)
+            .unwrap();
+        let id = BlockId::new("P1").unwrap();
+        let initial = schema
+            .admit_document(
+                DocumentId::new("qa-projected-history-lower-budget").unwrap(),
+                Revision::initial(),
+                vec![id.clone()],
+                vec![SchemaBlockInput {
+                    id: id.clone(),
+                    block_type: "paragraph".into(),
+                    properties: vec![],
+                    child_ids: vec![],
+                    text: Some(RichText::try_new("ink".into(), vec![]).unwrap()),
+                }],
+            )
+            .unwrap()
+            .snapshot();
+        let mut session = TransactionSession::new(initial);
+        let context = session.context();
+        assert!(matches!(
+            session
+                .apply(TransactionBatch {
+                    context,
+                    operations: vec![Operation::Delete {
+                        target: DeletionTarget::Block(id.clone())
+                    }]
+                })
+                .unwrap(),
+            TransactionOutcome::Changed(_)
+        ));
+        // Actual old semantic state and previously accepted real history,
+        // with a deliberately lower *test-only* trusted projection.
+        let old = session.revisioned_snapshot();
+        let projection =
+            ProjectionState::new(old.view(), ProjectionBudget::new(0, 0, 18, 2, 1, 9)).unwrap();
+        let mut projected = ProjectedTransactionSession {
+            session,
+            projection,
+        };
+        let context = projected.context();
+        let summary = projected.history_summary();
+        let undo = projected.undo_top();
+        let redo = projected.redo_top();
+        let history = projected
+            .history_handoffs()
+            .entries()
+            .back()
+            .unwrap()
+            .clone();
+        let outbound = projected
+            .outbound_handoffs()
+            .entries()
+            .back()
+            .unwrap()
+            .clone();
+        let history_charge = projected.history_handoffs().byte_charge();
+        let outbound_charge = projected.outbound_handoffs().byte_charge();
+        let gap = projected.outbound_handoffs().gap();
+        assert!(projected.is_retired_id(&id));
+        assert_eq!(projected.projection_bytes(), 0);
+        assert!(undo.is_some() && redo.is_none());
+        // If the wrapper bypassed projected admission, this would restore
+        // a 25-unit row and consume the original group.
+        assert!(matches!(
+            projected.undo(context.clone()),
+            Err(ProjectedTransactionError::Projection(
+                ProjectionAdmissionError::LimitExceeded { maximum: 0 }
+            ))
+        ));
+        assert!(projected.context().same_lineage(&context));
+        assert_eq!(projected.context().base_revision, context.base_revision);
+        assert!(Arc::ptr_eq(
+            projected.revisioned_snapshot().view(),
+            old.view()
+        ));
+        assert_eq!(projected.projection_bytes(), 0);
+        assert!(projected.is_retired_id(&id));
+        assert_eq!(projected.history_summary(), summary);
+        assert_eq!(projected.undo_top(), undo);
+        assert_eq!(projected.redo_top(), redo);
+        assert_eq!(projected.history_handoffs().entries().len(), 1);
+        assert_eq!(projected.outbound_handoffs().entries().len(), 1);
+        assert!(Arc::ptr_eq(
+            projected.history_handoffs().entries().back().unwrap(),
+            &history
+        ));
+        assert!(Arc::ptr_eq(
+            projected.outbound_handoffs().entries().back().unwrap(),
+            &outbound
+        ));
+        assert_eq!(projected.history_handoffs().byte_charge(), history_charge);
+        assert_eq!(projected.outbound_handoffs().byte_charge(), outbound_charge);
+        assert_eq!(projected.outbound_handoffs().gap(), gap);
     }
 }
