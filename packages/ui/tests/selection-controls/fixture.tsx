@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createAgent, type AgentAction } from "@ui-sdk/react/agent";
-import { ThemeProvider, type ResolvedTheme } from "../../src/ThemeProvider";
-import { ToggleButton } from "../../src/ToggleButton";
-import { Checkbox } from "../../src/Checkbox";
-import type { SelectionState } from "../../src/selection-control";
+import { ThemeProvider, type ResolvedTheme } from "solace-ui/theme";
+import { ToggleButton, Checkbox, type SelectionState } from "solace-ui/selection-controls";
 
 const entries = [
   ["t0", "toggle", "Bold", false, false, true],

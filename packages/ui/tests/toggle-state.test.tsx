@@ -1,8 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToString } from "react-dom/server";
-import { ToggleButton } from "../src/ToggleButton";
-import { Checkbox } from "../src/Checkbox";
-import type { SelectionState } from "../src/selection-control";
+import { ToggleButton, Checkbox, type SelectionState } from "solace-ui/selection-controls";
+import * as publicEntry from "solace-ui/selection-controls";
 
 const states: readonly [SelectionState, string, string][] = [
   [false, "false", "Off"],
@@ -63,4 +62,8 @@ test("rendering is passive and never asks the host to transition", () => {
     }
   }
   expect(proposed).toEqual([]);
+});
+
+test("public entry exposes only the two Solace selection wrappers", () => {
+  expect(Object.keys(publicEntry).sort()).toEqual(["Checkbox", "ToggleButton"]);
 });
