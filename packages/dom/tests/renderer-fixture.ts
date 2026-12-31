@@ -14,18 +14,18 @@ const base: BindingContext = { documentId:"doc-renderer", lineageId:"lineage-ren
 const next: BindingContext = {...base,revision:"r1"};
 const batch: CommandBatch = {context:base,operations:[{kind:"replace-text",id:"P",startByte:3,endByte:3,text:"!"}],
   selection:{kind:"unrequested"},history:{kind:"command"}};
-const changed: Extract<BindingCommandReply,{kind:"changed"}> = {kind:"changed",baseRevision:"r0",context:next,changes:{
+const changed: BindingCommandReply & {kind:"changed"} = {kind:"changed",baseRevision:"r0",context:next,changes:{
   rootListChanged:false,affectedIds:["P"],records:[{kind:"TextSplice",id:"P",startByte:3,endByte:3,insertedText:"!",markAdjustments:[]}],
   selection:{kind:"unrequested"}}};
 const paragraph = (id:string,text:string):ProjectionBlock => ({id,type:"paragraph",headingLevel:0,text,markRuns:[],properties:[],childIds:[]});
 class Recording implements ScopedSessionBinding<CommandBatch,BindingCommandReply,ProjectionSnapshot,CompactDeliveryV1> {
-  readonly identity=base; revision="r0"; captures=0; calls:BindingOperation<CommandBatch>[]=[]; releases=0; detaches=0;
+  readonly identity=base; revision="r0"; captures=0; calls:BindingOperation<CommandBatch>[]=[]; releases=0; detaches=0; subscribes=0;
   listener?: (event:BindingDelivery<CompactDeliveryV1>)=>void;
   capture(){ this.captures++; return {context:{...base,revision:this.revision},value:{rootChildIds:["P","Q"],
     blocks:[paragraph("P",this.revision==="r0"?"ink":"ink!"),paragraph("Q","sky")]}}; }
   invoke(request:BindingOperation<CommandBatch>){ same(this.revision,"r0");same(request,{context:base,command:batch});
     this.calls.push(request);this.revision="r1";return changed; }
-  subscribe(listener:(event:BindingDelivery<CompactDeliveryV1>)=>void){this.listener=listener;
+  subscribe(listener:(event:BindingDelivery<CompactDeliveryV1>)=>void){this.subscribes++;this.listener=listener;
     return ()=>{this.detaches++;this.listener=undefined;};}
   duplicate(){same(this.revision,"r1");required(this.listener)({context:next,value:{version:"sdk-compact-v1",baseRevision:"r0",changes:changed.changes}});}
   release(){this.releases++;}
@@ -83,7 +83,7 @@ async function run(scenario:string,descriptorSourceSha256:string){
   const q=required(surface.element.querySelector<HTMLElement>('[data-solace-block-id="Q"]'));
   const pText=required(p.firstChild) as Text,qText=required(q.firstChild) as Text;
   control.focus();const selection=required(document.getSelection());selection.setBaseAndExtent(qText,2,qText,1);
-  let attached:DecorationAttachment|null=null;let refusal:string|null=null;let secondRefusal:string|null=null;let result:unknown=null;
+  let preflightInspects=0;let attached:DecorationAttachment|null=null;let refusal:string|null=null;let secondRefusal:string|null=null;let result:unknown=null;
   const stages:unknown[]=[];
   function observe(id:string){
     const own=slot.querySelector("[data-solace-dom-decoration]");
@@ -96,15 +96,19 @@ async function run(scenario:string,descriptorSourceSha256:string){
       sentinelSame:slot.querySelector("#slot-sentinel")===sentinel,sentinelText:sentinel.textContent,siblingControlSame:document.querySelector("#control")===control,
       focusedControl:document.activeElement===control,pSame:p.firstChild===pText,qSame:q.firstChild===qText,pText:pText.data,qText:qText.data,
       selection:{anchorQ:sel?.anchorNode===qText,focusQ:sel?.focusNode===qText,anchorOffset:sel?.anchorOffset??null,focusOffset:sel?.focusOffset??null},
-      surfaceState:surface.state,surfaceContext:surface.context,streamState:stream.state,streamContext:stream.context,
-      authorityRevision:port.revision,opens,captures:port.captures,invokes:structuredClone(port.calls),detaches:port.detaches,releases:port.releases,
+      surfaceState:surface.state,surfaceContext:surface.context,surfaceEditable:surface.editable,actualContentEditable:surface.element.isContentEditable,streamState:stream.state,streamContext:stream.context,streamView:structuredClone(stream.view),
+      authorityRevision:port.revision,opens,captures:port.captures,subscribes:port.subscribes,preflightInspects,invokes:structuredClone(port.calls),detaches:port.detaches,releases:port.releases,
       commandResult:result});
   }
   observe("before");
+  // A wrong owner or descriptor must refuse before inspecting even a
+  // caller-supplied surface getter. Genuine surface observations stay separate.
+  const candidateSurface=["foreign-owner","unknown-renderer","wrong-descriptor"].includes(scenario)
+    ?new Proxy(surface,{get(){preflightInspects++;throw Error("unauthorized surface inspection");}}):surface;
   const disposition=attachRegisteredParagraphDecoration(scenario==="inside-surface"?p:slot,registered.registry,
     scenario==="foreign-owner"?otherOwner:owner,
     scenario==="unknown-renderer"?"example.annotation.unknown":scenario==="wrong-descriptor"?"example.annotation.heading":"example.annotation.note",
-    session,surface,scenario==="missing-block"?"missing":"P");
+    session,candidateSurface,scenario==="missing-block"?"missing":"P");
   if(disposition.kind==="refused"){refusal=disposition.reason;observe("refused");}
   else {
     attached=disposition.attachment;
@@ -130,7 +134,7 @@ async function run(scenario:string,descriptorSourceSha256:string){
     attached.dispose();attached.dispose();await turn();observe("disposed");
   }
   surface.dispose();await session.dispose();
-  return {scenario,stages,closed:{opens,captures:port.captures,invokes:port.calls.length,detaches:port.detaches,releases:port.releases,
+  return {scenario,registry:{contract:registered.registry.contract,compatibility:registered.registry.compatibility,extensions:registered.registry.extensions},stages,closed:{opens,subscribes:port.subscribes,captures:port.captures,invokes:port.calls.length,detaches:port.detaches,releases:port.releases,
     sessionState:session.state,ownedDecoration:slot.querySelectorAll("[data-solace-dom-decoration]").length}};
 }
 declare global { interface Window { rendererFixture:{run:typeof run} } }
