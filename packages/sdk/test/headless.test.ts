@@ -14,6 +14,7 @@ const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8")
 const exactChangesSource = readFileSync(join(sdkRoot, "src/changes.ts"), "utf8");
 const exactSelectionSource = readFileSync(join(sdkRoot, "src/selection.ts"), "utf8");
 const exactEffectsSource = readFileSync(join(sdkRoot, "src/effects.ts"), "utf8");
+const exactDocumentIOSource = readFileSync(join(sdkRoot, "src/document-io.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
@@ -31,6 +32,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/extensions.ts"), exactExtensionSource);
   writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
   writeFileSync(join(root, "src/effects.ts"), exactEffectsSource);
+  writeFileSync(join(root, "src/document-io.ts"), exactDocumentIOSource);
   return root;
 }
 
@@ -198,4 +200,34 @@ test("host effects admits only its exact type-only local imports and public fact
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
   writeFileSync(effectPath, exactEffectsSource + '\nexport const internal = true;');
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+});
+
+
+test("public admits only named portable exchange values and no factory membership predicate", () => {
+  for (const key of ["SDK_DOCUMENT_IO_VERSION", "PortableImportRefusal", "DocumentIOError", "createDocumentIO"])
+    expect(Object.keys(publicIdentity)).toContain(key);
+  expect(Object.keys(publicIdentity)).not.toContain("sessionHasFactory");
+  expect(Object.keys(publicIdentity)).not.toContain("changeStreamHasFactory");
+});
+
+test("portable exchange admits exact local edges and two known identity clauses only", () => {
+  const root = fixture(), path = join(root, "src/document-io.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for (const [extra, diagnostic] of [
+    ['import type { ReactNode } from "react";', "headless:source-shape"],
+    ['void import("react");', "headless:source-import"],
+    ['const raw = globalThis.document;', "headless:source-shape"],
+    ['const duplicate = "sdk-document-io-v1";', "headless:source-shape"],
+    ['const duplicate = "solace.document";', "headless:source-shape"],
+    ['export const internal = true;', "headless:source-shape"],
+  ]) {
+    writeFileSync(path, exactDocumentIOSource + "\n" + extra);
+    expect(() => verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  writeFileSync(path, exactDocumentIOSource.replace('"sdk-document-io-v1"', '"sdk-document-io-v2"'));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(path, exactDocumentIOSource.replace('"solace.document"', '"wrong.format"'));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(path, exactDocumentIOSource.replace("./changes.js", "../editor/index.js"));
+  expect(() => verifyHeadless(root)).toThrow("headless:source-import");
 });
