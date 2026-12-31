@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { createAgent, type AgentAction } from "@ui-sdk/react/agent";
 import { ThemeProvider, type ResolvedTheme } from "../../src/ThemeProvider";
-import { Dialog, type DialogRequest } from "../../src/Dialog";
+import { Dialog, type DialogRequest } from "solace-ui/dialog";
 
 type Key = "outer" | "nested" | "remove";
 const requests: { id: Key; request: DialogRequest }[] = [];

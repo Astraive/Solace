@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToString } from "react-dom/server";
-import { Dialog, type DialogProps, type DialogRequest } from "../src/Dialog";
+import { Dialog, type DialogProps, type DialogRequest } from "solace-ui/dialog";
 
 const base: DialogProps = {
   open: false, intent: "neutral", triggerLabel: "Review draft",
