@@ -1,9 +1,10 @@
 // First explicitly narrow standalone DOM attachment. The caller supplies the
 // session; the SDK owns accepted state, dispatch and stream continuity.
-import { attachChanges, submitBatch, type BindingContext, type BindingCommandReply,
+import { attachChanges, submitBatch, observeSelection, SDK_SELECTION_READ_VERSION, type SelectionStateReader, type SelectionObserver, type BindingContext, type BindingCommandReply,
   type CommandBatch, type CommandOutcome, type CompactDeliveryV1, type EditingSession,
   type ChangeStream, type ChangeNotification, type ProjectionSnapshot } from "../../sdk/src/index.js";
 import { createKeyedReconciler, matchesKeyedMutationRecords, type KeyedSelectionLeaf } from "./reconcile.js";
+import { captureBeforeInput, admitsBeforeInput, sameNativeInput } from "./input/before-input.js";
 
 type Session = EditingSession<CommandBatch, BindingCommandReply, ProjectionSnapshot, CompactDeliveryV1>;
 export type DomMountState = "mounting" | "ready" | "needs-snapshot" | "unsupported" | "detached" | "disposed";
@@ -29,6 +30,8 @@ export type DomMountOptions = Readonly<{
   editable?: boolean; label?: string;
   /** Explicit read-only stable projection; does not qualify multi-block input. */
   projection?: "keyed-unmarked";
+  /** Opt in to a checked authority read before one admitted native replacement. */
+  input?: Readonly<{ kind: "checked-beforeinput"; reader: SelectionStateReader }>;
 }>;
 type Held = Readonly<{ context: BindingContext; view: ProjectionSnapshot; blockId: string; text: Text; value: string }>;
 const roots = new WeakMap<HTMLElement, object>(), sessions = new WeakMap<Session, object>();
@@ -74,6 +77,9 @@ function plain(view: ProjectionSnapshot) {
  * checkpoint retires input ownership. No global parent observer is installed.
  * The optional keyed-unmarked mode renders admitted group/paragraph structure
  * read-only, with the same root/session ownership and no native input mapping.
+ * Explicit checked-beforeinput additionally admits a native selected replacement
+ * and a collapsed backward delete with an actual exact target range; the caller
+ * supplies the canonical reader. It does not infer graphemes or IME intent.
  */
 export function mountDom(root: HTMLElement, session: Session, options: DomMountOptions = {}): DomAttachment {
   const doc = root.ownerDocument, win = doc.defaultView;
@@ -88,7 +94,10 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   }
   if (root.querySelector("[" + marker + "]")) throw new DomMountError("root-in-use");
   const keyed = options.projection === "keyed-unmarked";
-  if ((options.projection !== undefined && !keyed) || (keyed && options.editable === true)
+  const checked = options.input;
+  if ((checked !== undefined && (keyed || !checked || checked.kind !== "checked-beforeinput"
+      || !checked.reader || checked.reader.version !== SDK_SELECTION_READ_VERSION || typeof checked.reader.read !== "function"))
+      || (options.projection !== undefined && !keyed) || (keyed && options.editable === true)
       || (options.editable !== undefined && typeof options.editable !== "boolean")
       || (options.label !== undefined && (typeof options.label !== "string" || !options.label.trim())))
     throw new DomMountError("invalid-root");
@@ -107,6 +116,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   let held: Held | null = null, work: object | null = null, last: CommandOutcome | null = null;
   let queuedTimer: number | null = null, permission = Object.freeze({});
   let observer: MutationObserver | null = null;
+  let inputObserver: SelectionObserver | null = null;
   let selectionOwner: { readonly token: object; readonly retire: () => void } | null = null;
 
   const terminal = () => state === "disposed" || state === "detached";
@@ -120,6 +130,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     cancelUnstarted(); state = next; work = null; held = null; renderer?.retire();
     const selection = selectionOwner; selectionOwner = null;
     try { selection?.retire(); } catch { /* Retirement cannot prevent owned DOM cleanup. */ }
+    inputObserver?.dispose(); inputObserver = null;
     element.removeEventListener("beforeinput", beforeInput);
     element.removeEventListener("input", input);
     element.removeEventListener("paste", unsupported);
@@ -177,8 +188,9 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     const c = current();
     if (c && !cleanDom(c)) { hold("needs-snapshot"); return false; }
     if (!c) { paintEditable(false); return false; }
-    paintEditable(allowed);
-    return allowed;
+    const enabled = allowed && (!checked || inputObserver !== null);
+    paintEditable(enabled);
+    return enabled;
   }
 
   function accept(snapshot: boolean): void {
@@ -200,7 +212,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     if (text.data !== row.text) text.data = row.text;
     held = Object.freeze({ context, view, blockId: row.id, text, value: row.text });
     observer?.takeRecords();
-    state = "ready"; paintEditable(allowed);
+    state = "ready"; paintEditable(allowed && (!checked || inputObserver !== null));
   }
   function acceptKeyed(event: Exclude<ChangeNotification, { kind: "resnapshot-required" }>): void {
     if (!connected() || !renderer || !stream || stream.state !== "ready" || session.state !== "ready" || !stream.view || !stream.context
@@ -236,6 +248,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
       const detach = stream.subscribe(receive);
       if (terminal()) { detach(); throw new DomMountError("detached"); }
       unsubscribe = detach;
+      if (checked) { inputObserver = observeSelection(stream, checked.reader); editableNow(); }
     } catch (error) {
       if (!terminal()) hold("needs-snapshot");
       if (error instanceof DomMountError) throw error;
@@ -258,6 +271,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     if (!event.cancelable) { hold("needs-snapshot"); return; }
     event.preventDefault();
     const e = event as InputEvent;
+    if (checked) { checkedInput(e); return; }
     if (!e.isTrusted || e.isComposing || e.inputType !== "insertText" || work || !editableNow()) return;
     const data = e.data;
     if (typeof data !== "string" || !data.length || data.length > 1024 || !scalars(data)
@@ -301,6 +315,41 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
             last = result;
             if (result.kind === "snapshot-required" || result.kind === "outcome-uncertain") hold("needs-snapshot");
             else restoreCaret(result);
+          } catch { if (connected()) hold("needs-snapshot"); }
+          finally { if (work === token) work = null; }
+        })();
+      }, 0);
+    } catch { if (work === token) work = null; hold("needs-snapshot"); }
+  }
+  function checkedInput(event: InputEvent): void {
+    if (work || !editableNow() || !inputObserver) return;
+    const c = current();
+    if (!c) return;
+    const intent = captureBeforeInput(event, element, c, byteOffset);
+    if (!intent) return;
+    const reader = inputObserver, token = Object.freeze({}), capturedPermission = permission; work = token;
+    const cancelled = () => !connected() || work !== token;
+    const authorize = () => {
+      drain();
+      return !cancelled() && allowed && permission === capturedPermission && inputObserver === reader
+        && current() === c && cleanDom(c) && sameNativeInput(element, c, intent);
+    };
+    // As with the default input route, offer only after the native dispatch
+    // task; a later owner listener may retire/revoke this exact proposal.
+    try {
+      queuedTimer = ownerWindow.setTimeout(() => {
+        if (work !== token) return;
+        queuedTimer = null;
+        void (async () => {
+          try {
+            if (!authorize()) return;
+            const result = await reader.read(intent.request);
+            if (!authorize() || !admitsBeforeInput(result, c, intent, byteOffset)) return;
+            const outcome = await submitBatch(session, intent.batch, { cancelled, authorize });
+            if (cancelled()) return;
+            last = outcome;
+            if (outcome.kind === "snapshot-required" || outcome.kind === "outcome-uncertain") hold("needs-snapshot");
+            else if (allowed && permission === capturedPermission) restoreCaret(outcome);
           } catch { if (connected()) hold("needs-snapshot"); }
           finally { if (work === token) work = null; }
         })();
