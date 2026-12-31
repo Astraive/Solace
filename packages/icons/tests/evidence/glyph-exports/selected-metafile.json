@@ -1,0 +1,52 @@
+{
+  "inputs": {
+    "consumer.ts": {
+      "bytes": 612,
+      "imports": [
+        {
+          "path": "node_modules/solace-icons/dist/glyphs/undo/default.js",
+          "kind": "import-statement",
+          "original": "solace-icons/undo"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/solace-icons/dist/internal/packed-glyph.js": {
+      "bytes": 11925,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "node_modules/solace-icons/dist/glyphs/undo/default.js": {
+      "bytes": 430,
+      "imports": [
+        {
+          "path": "node_modules/solace-icons/dist/internal/packed-glyph.js",
+          "kind": "import-statement",
+          "original": "../../internal/packed-glyph.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./fixture.js": {
+      "bytes": 7519,
+      "inputs": {
+        "node_modules/solace-icons/dist/internal/packed-glyph.js": {
+          "bytesInOutput": 6843
+        },
+        "node_modules/solace-icons/dist/glyphs/undo/default.js": {
+          "bytesInOutput": 309
+        },
+        "consumer.ts": {
+          "bytesInOutput": 366
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "consumer.ts"
+    }
+  }
+}
