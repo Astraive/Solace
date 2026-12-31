@@ -37,9 +37,9 @@ def host():
     mem=next((int(l.split()[1]) for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemTotal:")),0)
     return {"architecture":platform.machine(),"kernel":platform.release(),"logicalCpuCount":os.cpu_count(),"cpuModel":cpu,"memoryKiB":mem,"scope":"shared host, not isolated benchmark hardware, no cold/download or product speed claim"}
 def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
-def rank(values):
+def rank(values, clock=True):
     need(values and all(type(x) in (int,float) and math.isfinite(x) and x>=0 for x in values),"metric-numeric")
-    s=sorted(values);return {"count":len(s),"min":s[0],"p50":s[math.ceil(len(s)*.5)-1],"p95":s[math.ceil(len(s)*.95)-1],"max":s[-1],"equalClockIntervals":sum(x==0 for x in s)}
+    s=sorted(values);return {"count":len(s),"min":s[0],"p50":s[math.ceil(len(s)*.5)-1],"p95":s[math.ceil(len(s)*.95)-1],"max":s[-1],**({"equalClockIntervals":sum(x==0 for x in s)} if clock else {})}
 def verify_attempt(row,case,arm):
     need(row["status"]=="Pass" and row["caseId"]==case["id"] and row["arm"]==arm,"attempt-id")
     for k,expected in (("initial","initial"),("initialSnapshot","initialSnapshot"),("model","final"),("snapshot","finalSnapshot")):
@@ -71,8 +71,8 @@ def summary(rows,cases):
             metrics={}
             for role in ("command","delta"):
                 for stage in ("pack","unpack"):metrics[role+"-"+stage+"-ms"]=rank([a[role][stage]["elapsedMs"] for a in chosen])
-                metrics[role+"-frame-bytes"]=rank([a[role]["frame"]["bytes"] for a in chosen])
-            metrics["total-conversion-ms"]=rank([sum(a[k][s]["elapsedMs"] for k in ("command","delta") for s in ("pack","unpack")) for a in chosen]);metrics["total-frame-bytes"]=rank([sum(a[k]["frame"]["bytes"] for k in ("command","delta")) for a in chosen]);result[case["id"]][arm]=metrics
+                metrics[role+"-frame-bytes"]=rank([a[role]["frame"]["bytes"] for a in chosen],clock=False)
+            metrics["total-conversion-ms"]=rank([sum(a[k][s]["elapsedMs"] for k in ("command","delta") for s in ("pack","unpack")) for a in chosen]);metrics["total-frame-bytes"]=rank([sum(a[k]["frame"]["bytes"] for k in ("command","delta")) for a in chosen],clock=False);result[case["id"]][arm]=metrics
     return result
 
 def bounded_call(page,method,args):
@@ -90,7 +90,11 @@ def main():
         need(__debug__,"optimized-python-refused");stage="source-and-artifact"; src=source(); root=a.artifact_root.resolve(); approved,art=artifacts(root,a.approved_record.resolve(),a.producer_receipt.resolve()); browser=a.browser_executable.resolve();need(browser.is_file() and pin(read(browser))["sha256"]==BROWSER_SHA,"browser-identity");need(importlib.metadata.version("playwright")=="1.62.0","playwright-version")
         fn=runpy.run_path(str(HERE/"reference.py"));m,inputs=fn["generate"]();need(m==json.loads(read(HERE/"manifest-v1.json")),"frozen-fixture-oracle");cases=m["cases"];case_map={x["id"]:x for x in cases}; h=host();identity={"source":src,"artifact":art,"fixtureManifest":pin(read(HERE/"manifest-v1.json")),"browser":pin(read(browser)),"browserVersion":"156.0.8078.159","playwright":"1.62.0","host":h};receipt["identity"]=identity
         if a.mode=="formal":
-            need(a.calibration_receipt is not None,"missing-calibration");cal=json.loads(read(a.calibration_receipt));need(cal["mode"]=="calibration" and cal["actualStatus"]=="Pass" and cal["browserExecuted"] and cal["identity"]==identity and cal["admittedPairs"]==3 and cal["attempts"]==6 and len(cal["negativeControls"]["rows"])==7 and len(cal["negativeControls"]["ordinary"])==2,"calibration-mismatch");need(cal["attemptsFile"]==pin(read(a.calibration_receipt.parent/"attempts.jsonl")),"calibration-raw-pin");receipt["calibrationReceipt"]=pin(read(a.calibration_receipt));schedule=m["schedule"]["pairs"]
+            need(a.calibration_receipt is not None,"missing-calibration");cal=json.loads(read(a.calibration_receipt));need(cal["mode"]=="calibration" and cal["actualStatus"]=="Pass" and cal["browserExecuted"] and cal["identity"]==identity and cal["admittedPairs"]==3 and cal["attempts"]==6 and len(cal["negativeControls"]["rows"])==7 and len(cal["negativeControls"]["ordinary"])==2,"calibration-mismatch");need(cal["attemptsFile"]==pin(read(a.calibration_receipt.parent/"attempts.jsonl")),"calibration-raw-pin");cal_rows=[json.loads(x) for x in read(a.calibration_receipt.parent/"attempts.jsonl").splitlines()];need(len(cal_rows)==6 and len({r["attemptId"] for r in cal_rows})==6 and not cal["unattempted"],"calibration-completeness")
+            for case in cases:
+                selected=[r for r in cal_rows if r["case"]==case["id"]];need(len(selected)==2 and {r["arm"] for r in selected}=={"baseline","candidate"},"calibration-case-coverage")
+                equivalent(*(verify_attempt(r["actual"],case,r["arm"]) for r in selected))
+            need([r["reason"] for r in cal["negativeControls"]["rows"]]==["frame-magic","unsupported-version","wrong-role","frame-reserved","frame-extent","unpacked-extent","semantic-drift"],"calibration-refusal-controls");receipt["calibrationReceipt"]=pin(read(a.calibration_receipt));schedule=m["schedule"]["pairs"]
         else:
             seen=set()
             for p in m["schedule"]["pairs"]:
@@ -104,7 +108,7 @@ def main():
         class Handler(BaseHTTPRequestHandler):
             def do_GET(self):
                 if self.path not in served:self.send_error(404);return
-                requests[self.path]+=1;data,mime=served[self.path];self.send_response(200);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(data)
+                requests[self.path]+=1;data,mime=served[self.path];self.send_response(200);self.send_header("Content-Type",mime);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.send_header("Cross-Origin-Opener-Policy","same-origin");self.send_header("Cross-Origin-Embedder-Policy","require-corp");self.send_header("Cross-Origin-Resource-Policy","same-origin");self.end_headers();self.wfile.write(data)
             def log_message(self,*_):pass
         server=ThreadingHTTPServer(("127.0.0.1",0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start();origin=f"http://127.0.0.1:{server.server_port}";from playwright.sync_api import sync_playwright
         stage="browser-launch";traffic=[];errors=[];console=[]
@@ -114,7 +118,7 @@ def main():
                 cmd=br.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"];need(br.version=="156.0.8078.159" and not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in cmd),"sandbox-verification");receipt.update(browserExecuted=True,sandboxActualArgsVerified=True,actualStatus="Inconclusive")
                 ctx=br.new_context(viewport={"width":900,"height":650},device_scale_factor=1)
                 try:
-                    local=lambda url:url==origin or url.startswith(origin+"/");ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="networkidle");page.wait_for_function("()=>typeof window.prepare==='function'");stage="clock-and-runtime-prepare";receipt["clock"]=bounded_call(page,"prepare",[{"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}]);need(receipt["clock"]["deflateSupported"] and len(receipt["clock"]["samples"])==513,"native-compression-unsupported")
+                    local=lambda url:url==origin or url.startswith(origin+"/");ctx.route("**/*",lambda route:route.continue_() if local(route.request.url) else route.abort());page=ctx.new_page();page.on("request",lambda r:traffic.append(r.url));page.on("console",lambda m:console.append(m.type) if m.type in ("error","warning") else None);page.on("pageerror",lambda _:errors.append("pageerror"));page.goto(origin,wait_until="networkidle");page.wait_for_function("()=>typeof window.prepare==='function'");stage="clock-and-runtime-prepare";receipt["clock"]=bounded_call(page,"prepare",[{"approved":approved,"manifest":m,"inputs":{k:base64.b64encode(v).decode() for k,v in inputs.items()}}]);need(receipt["clock"]["deflateSupported"] and receipt["clock"]["crossOriginIsolated"] and len(receipt["clock"]["samples"])==513,"native-compression-or-clock-unsupported")
                     if a.mode=="calibration":stage="candidate-negative-controls";receipt["negativeControls"]=bounded_call(page,"negativeControls",[])
                     for pair in schedule:
                         actual=[]
@@ -124,7 +128,8 @@ def main():
                                 value=verify_attempt(bounded_call(page,"attempt",[pair["case"],arm]),case_map[pair["case"]],arm);row.update(status="Pass",actual=value);actual.append(value)
                             except Exception as error:
                                 row.update(status="Fail",failure=finite_error(error));record({**row,"finishUTC":utc(),"wallNs":time.monotonic_ns()-wall});raise Stop(row["failure"])
-                            record({**row,"finishUTC":utc(),"wallNs":time.monotonic_ns()-wall})
+                            elapsed_wall=time.monotonic_ns()-wall; need(sum(row["actual"][k][st]["elapsedMs"] for k in ("command","delta") for st in ("pack","unpack"))<=elapsed_wall/1e6+4*receipt["clock"]["minimumPositiveStepMs"],"conversion-outside-wall")
+                            record({**row,"finishUTC":utc(),"wallNs":elapsed_wall})
                         equivalent(*actual);receipt["admittedPairs"]+=1
                         if receipt["admittedPairs"]%10==0:print("actual admitted pairs",receipt["admittedPairs"],"of",len(schedule),flush=True)
                     receipt.update(allRequestsLocal=all(map(local,traffic)),requestCounts=dict(requests),consoleCount=len(console),pageErrorCount=len(errors));need(receipt["allRequestsLocal"] and not console and not errors,"local-browser-clean")
