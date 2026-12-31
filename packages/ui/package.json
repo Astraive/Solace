@@ -22,7 +22,8 @@
   },
   "scripts": {
     "check": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json",
-    "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx tests/dialog-focus.test.tsx tests/popover-focus.test.tsx tests/toolbar-focus.test.tsx"
+    "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx tests/dialog-focus.test.tsx tests/popover-focus.test.tsx tests/toolbar-focus.test.tsx",
+    "build": "python3 -B scripts/build-workspace.py"
   },
   "peerDependencies": {
     "react": "19.3.1"
