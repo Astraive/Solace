@@ -82,7 +82,8 @@ def html(theme):
     # compared to the authored expectation. No production component coupling.
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8"><style>'
-        f'body{{margin:0;padding:18px;background:{p["canvas"]};color:{p["text"]};font:14px sans-serif}}'
+        f'body{{margin:0;padding:18px;background:{p["canvas"]};color:{p["text"]};font:14px/20px sans-serif}}'
+        'h2{font-size:20px;line-height:24px;margin:0 0 8px}'
         '.row{display:flex;gap:10px;align-items:center;margin:6px 0;height:48px}'
         '.key{width:215px;flex-shrink:0}'
         f'button,.sample{{appearance:none;display:grid;place-items:center;width:76px;height:40px;'
