@@ -43,7 +43,7 @@ function decodeSnapshot(raw:Uint8Array<ArrayBuffer>,actual:DispatchContext):Proj
   const n=u32();check(n>0&&n<=64,"fixture-text-bound");const text=str(n);check(u32()===0&&at===raw.length,"fixture-unmarked-complete");
   return {rootChildIds,blocks:[{id:blockId,type:"paragraph",headingLevel,text,markRuns:[],properties:[],childIds:[]}]};
 }
-const target=document.getElementById("root");check(target,"server-root");
+const rootCandidate=document.getElementById("root");check(rootCandidate,"server-root");const target:HTMLElement=rootCandidate;
 const initialMarkup=target.innerHTML;
 const events:string[]=[];
 const recoverable:string[]=[];
@@ -134,6 +134,6 @@ async function initialize(mode:"positive"|"mismatch"){
 }
 function missing(){check(ledger.hostLoaderCalls===0&&native().length===0,"missing-no-authority");supply({kind:"missing-binding"});events.push("explicit-missing-binding");}
 function unmount(){root.unmount();events.push("react-unmount");check(native().length===0,"react-only-owned-dom-cleanup");if(binding)check(ok(binding.liveDocumentCount(),"after-react-unmount")===1&&ledger.closes===0,"caller-retains-native-owner");}
-async function closeHost(){check(binding&&session&&native().length===0&&ledger.closes===0,"explicit-host-close-only");await session.dispose();check(ledger.detaches===1&&ledger.closes===1&&ok(binding.liveDocumentCount(),"native-after-caller-close")===0,"actual-native-zero-before-teardown");
+async function closeHost(){check(binding&&session&&native().length===0&&ledger.closes===0,"explicit-host-close-only");await session.dispose();check(ledger.detaches===1&&Number(ledger.closes)===1&&ok(binding.liveDocumentCount(),"native-after-caller-close")===0,"actual-native-zero-before-teardown");
   check(binding.teardown().kind==="closed","native-teardown");ledger.teardowns++;events.push("native-teardown-by-host");check(ok(binding.liveDocumentCount(),"after-teardown")===0,"closed-facade-zero");}
 Object.assign(window,{react004:{observation,initialize,missing,unmount,closeHost}});
