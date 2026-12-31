@@ -25,21 +25,67 @@ from package_build import (BASE,TREE,BUN_SHA,load_admission,source_state,git,wri
                            build_artifact,file_digest,prepare_compiler,verify_compiler_after,
                            compiler_environment,admitted_artifact_manifest)
 from browser_host import token_check,run_browser
+from tooltip_browser import run_tooltip_browser
 
 BROWSER_SHA="fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
 BROWSER_VERSION="156.0.8078.159"
 CONSUMER_FILES=("host.tsx","host.html","tokens.mjs","types-positive.tsx","types-negative.tsx",
                 "token-types.ts","runtime-refusals.mjs","engine-leak.mjs","test-kit-leak.mjs","stray-css.mjs",
-                "runtime-public.mjs")
+                "runtime-public.mjs","tooltip-host.tsx","tooltip-host.html")
+
+CONSUMER_PROCEDURES = (
+    'README.md',
+    'browser_host.py',
+    'engine-leak.mjs',
+    'expectations-v1.json',
+    'host.html',
+    'host.tsx',
+    'joined-expectation-v2.json',
+    'run_consumer.py',
+    'runtime-public.mjs',
+    'runtime-refusals.mjs',
+    'stray-css.mjs',
+    'test-kit-leak.mjs',
+    'test_joined_package.py',
+    'test_lock_projection.py',
+    'test_pack_roles.py',
+    'test_package_stage.py',
+    'test_tooltip_policy.py',
+    'test_workspace_guard.py',
+    'token-types.ts',
+    'tokens.mjs',
+    'tooltip-host.html',
+    'tooltip-host.tsx',
+    'tooltip-serial-expectation-v1.json',
+    'tooltip_browser.py',
+    'types-negative.tsx',
+    'types-positive.tsx',
+)
+CONSUMER_CHANGED = (
+    'tests/consumers/ui-only/run_consumer.py',
+    'tests/consumers/ui-only/runtime-public.mjs',
+    'tests/consumers/ui-only/runtime-refusals.mjs',
+    'tests/consumers/ui-only/test_joined_package.py',
+    'tests/consumers/ui-only/test_package_stage.py',
+    'tests/consumers/ui-only/test_tooltip_policy.py',
+    'tests/consumers/ui-only/tooltip-host.html',
+    'tests/consumers/ui-only/tooltip-host.tsx',
+    'tests/consumers/ui-only/tooltip-serial-expectation-v1.json',
+    'tests/consumers/ui-only/tooltip_browser.py',
+    'tests/consumers/ui-only/types-negative.tsx',
+    'tests/consumers/ui-only/types-positive.tsx',
+)
 
 def joined_source_state(admission):
     result=source_state(admission)
-    for f in sorted(HERE.glob("*")):
-        if f.is_file():
-            name=f.relative_to(ROOT).as_posix()
-            raw=read(f)
-            require(git("show","HEAD:"+name)==raw,"consumer-procedure-source")
-            result["pins"][name]=pin(raw)
+    require({p.name for p in HERE.iterdir() if p.is_file()}==set(CONSUMER_PROCEDURES),"consumer-procedure-inventory")
+    names=["tests/consumers/ui-only/"+n for n in CONSUMER_PROCEDURES]
+    require(tuple(sorted(git("diff","--name-only",BASE,"HEAD","--",*names).decode().splitlines()))==CONSUMER_CHANGED,
+            "current-consumer-procedure-scope")
+    for name in names:
+        raw=read(ROOT/name)
+        require(git("show","HEAD:"+name)==raw,"consumer-procedure-source")
+        result["pins"][name]=pin(raw)
     return result
 
 def prepare_consumer(directory,tarball):
@@ -53,7 +99,7 @@ def prepare_consumer(directory,tarball):
             "lib":["ESNext"],"types":[],"strict":True,"noEmit":True,
             "noUncheckedIndexedAccess":True,"skipLibCheck":False}
     web=common|{"lib":["ESNext","DOM","DOM.Iterable"],"jsx":"react-jsx"}
-    write(directory/"tsconfig.json",{"compilerOptions":web,"files":["host.tsx","types-positive.tsx"]})
+    write(directory/"tsconfig.json",{"compilerOptions":web,"files":["host.tsx","types-positive.tsx","tooltip-host.tsx"]})
     write(directory/"tsconfig.tokens.json",{"compilerOptions":common,"files":["token-types.ts"]})
     write(directory/"tsconfig.negative.json",{"compilerOptions":web,"files":["types-negative.tsx"]})
 
@@ -82,7 +128,7 @@ def graph_refusal(meta,role):
     raise Refusal("leakage-negative-unexpected-pass")
 
 
-def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,accepted,expected,admission):
+def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,accepted,expected,tooltip_expected,admission):
     seed=out/"seed-consumer";clean=out/"clean-consumer"
     for target in (seed,clean):prepare_consumer(target,stage["tar"])
     install=[bun,"install","--offline","--ignore-scripts","--linker=hoisted"]
@@ -108,10 +154,10 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
         clean,env,logs,steps,"typed-private-raw-refusals",None)
     diagnostic=re.findall(rb"types-negative\.tsx\((\d+),\d+\): error TS(\d+):",refused_stdout+refused_stderr)
     lines={int(n) for n,_ in diagnostic}
-    require({1,2,3,4,6,8,9,10}<=lines,"typed-negative-coverage")
+    require({1,2,3,4,6,8,9,10,13,14,15}<=lines,"typed-negative-coverage")
     receipts_raw,_=run([bun,"runtime-refusals.mjs"],clean,env,logs,steps,"actual-runtime-private-refusals")
     runtime_refusals=json.loads(receipts_raw)
-    require(len(runtime_refusals)==6 and all(x["refused"] is True for x in runtime_refusals)
+    require(len(runtime_refusals)==8 and all(x["refused"] is True for x in runtime_refusals)
             and (installed/"dist/buttons/buttons.js").is_file(),"runtime-export-refusals")
     # All paths below are from the clean installed package, not checkout aliases.
     observed,_=run([bun,"tokens.mjs"],clean,env,logs,steps,"actual-native-token-import")
@@ -123,7 +169,7 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
         "theme":["ThemeProvider"],"buttons":["Button","IconButton"],
         "selection-controls":["Checkbox","ToggleButton"],
         "status":["NotificationRegion","StatusMessage","createNotificationQueue","dismissNotification","upsertNotification"],
-        "dialog":["Dialog"],"popover":["Popover"],"toolbar":["Toolbar"],
+        "dialog":["Dialog"],"popover":["Popover"],"toolbar":["Toolbar"],"tooltip":["Tooltip"],
     }
     artifact_manifest=json.loads(stage["files"]["package.json"])
     require(set(public)=={"js","css"} and set(public["js"])==set(want_exports)
@@ -146,9 +192,9 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
     # justify a noncontributing same-package source edge.
     verified_core={"node_modules/@ui-sdk/core/"+name for name in
                    inventory((clean/"node_modules/@ui-sdk/core").resolve())}
-    for role,entry in (("tokens","tokens.mjs"),("host","host.tsx")):
+    for role,entry in (("tokens","tokens.mjs"),("host","host.tsx"),("tooltip-host","tooltip-host.tsx")):
         meta,files,info=build_consumer(bun,clean,out,env,logs,steps,role,entry)
-        info["audit"]=audit_consumer(meta,role,verified_core if role=="host" else ())
+        info["audit"]=audit_consumer(meta,role,verified_core if role in {"host","tooltip-host"} else ())
         require(not info["actualEmittedImports"],"unresolved-positive-consumer-import")
         graphs[role]=info;bundles[role]=files
     for control,entry,external,role in (("engine","engine-leak.mjs",True,"host"),
@@ -183,6 +229,15 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
             }
             receipt["actualAssets"]={p:pin(raw) for p,(raw,_) in asset_paths.items()}
             receipt["actualBrowser"]=run_browser(actual,asset_paths,expected,out)
+            tooltip_assets={
+                "/fixture.html":(read(clean/"tooltip-host.html"),"text/html"),
+                "/tooltip-host.js":(next(v for p,v in bundles["tooltip-host"].items() if p.endswith(".js")),"text/javascript"),
+                "/theme.css":(read(installed/"dist/css/theme.css"),"text/css"),
+                "/tooltip.css":(read(installed/"dist/css/tooltip.css"),"text/css"),
+            }
+            receipt["tooltipActualAssets"]={name:pin(raw) for name,(raw,_) in tooltip_assets.items()}
+            receipt["tooltipActualBrowser"]={"scope":"Actual installed named Tooltip and ThemeProvider, exact opt-in local CSS roles only"}
+            run_tooltip_browser(actual,tooltip_assets,tooltip_expected,out/"tooltip-browser",receipt["tooltipActualBrowser"])
         finally:actual.close()
     require(read(clean/"bun.lock")==consumer_lock
             and verify_installed(installed,stage["files"],tar)==receipt["install"]["frozen"]
@@ -200,8 +255,8 @@ def main():
     out=args.receipt_dir.resolve()
     require(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-receipt-directory")
     out.mkdir();logs=out/"logs";logs.mkdir()
-    receipt={"schema":"solace.ui015.joined-consumer-qualification.v2","actualStatus":"Not run",
-        "scope":"Private exact fifteen-subpath local packed artifact, selected actual installed Button/theme host only. No public registry, product/editor, device or physical AT claim.",
+    receipt={"schema":"solace.ui013.joined-consumer-qualification.v3","actualStatus":"Not run",
+        "scope":"Private exact seventeen-subpath local packed artifact, selected actual installed Button/theme and Tooltip/theme hosts, data-only token consumer. No public registry, product/editor, device or physical AT claim.",
         "browserExecuted":False,"steps":[]}
     status=4
     try:
@@ -214,24 +269,30 @@ def main():
         admission=load_admission()
         original_bank=read(HERE/"expectations-v1.json")
         joined_bank=read(HERE/"joined-expectation-v2.json")
-        require(pin(original_bank)==admission["historicalBank"] and pin(joined_bank)==admission["joinedBank"],
+        serial_bank=read(HERE/"tooltip-serial-expectation-v1.json")
+        tooltip_bank=read(ROOT/"packages/ui/tests/tooltip-focus/independent-expectation-v1.json")
+        require(pin(original_bank)==admission["historicalBank"] and pin(joined_bank)==admission["joinedBank"]
+                and pin(serial_bank)==admission["tooltipSerialBank"] and pin(tooltip_bank)==admission["tooltipBrowserBank"],
                 "independent-bank-identity")
         expected=json.loads(original_bank)
-        joined=json.loads(joined_bank)
+        joined=json.loads(joined_bank);serial=json.loads(serial_bank);tooltip_expected=json.loads(tooltip_bank)
         before=joined_source_state(admission)
         steps=receipt["steps"]
         env,initial_cache=compiler_environment(bun,cache,out,logs,steps,admission)
         receipt.update(source=before,acceptedSource={"revision":BASE,"tree":TREE},
-            independentBanks={"original":pin(original_bank),"joined":pin(joined_bank)},
+            independentBanks={"original":pin(original_bank),"historicalJoined":pin(joined_bank),"tooltipSerial":pin(serial_bank),"tooltipBrowser":pin(tooltip_bank)},
             bunVersion="1.5.0",bunRevision="1.5.0+9749a871a",
             bunExecutableSha256=BUN_SHA,browserExecutableSha256=BROWSER_SHA,playwrightVersion="1.62.0",
             cache={"inputEntries":len(initial_cache),"inputInventory":pin(manifest_bytes(initial_cache))})
         accepted=data_lock(bun,ROOT,env,logs,steps,"root-lock-readback")
         status=1
         manifest=admitted_artifact_manifest(admission)
-        wanted=joined["expectedArtifact"]
-        require(all(manifest[k]==wanted[k] for k in manifest)
-                and len(manifest["files"])+1==wanted["forecastRegularMemberCount"],
+        wanted=serial["registrationForecast"]["expectedManifest"]
+        historical=joined["expectedArtifact"]
+        require(manifest==wanted and len(manifest["files"])+1==45
+                and {k:manifest["exports"][k] for k in historical["exports"]}==historical["exports"]
+                and set(manifest["files"])-set(historical["files"])=={
+                    "dist/tooltip/Tooltip.js","dist/tooltip/Tooltip.d.ts","dist/css/tooltip.css","dist/css/tooltip.css.d.ts"},
                 "independent-current-artifact")
         compiler_roots,compiler_evidence=prepare_compiler(bun,out,env,logs,steps,admission,accepted)
         receipt["compiler"]=compiler_evidence
@@ -243,7 +304,7 @@ def main():
             "artifactManifest":manifest,"exactFilesRepeat":True,"exactTarRepeat":True,
             "producers":[one["producer"],two["producer"]],"archives":[one["archive"],two["archive"]]}
         verify_compiler_after(compiler_roots,compiler_evidence,env)
-        actual_consumers(bun,browser,"1.62.0",out,env,logs,steps,receipt,one,accepted,expected,admission)
+        actual_consumers(bun,browser,"1.62.0",out,env,logs,steps,receipt,one,accepted,expected,tooltip_expected,admission)
         verify_compiler_after(compiler_roots,compiler_evidence,env)
         require(joined_source_state(admission)==before and inventory(cache)==initial_cache,
                 "source-or-shared-cache-changed")
@@ -253,7 +314,7 @@ def main():
         receipt.update(actualStatus="Not run" if status==4 else "Fail",
                        failureType=type(e).__name__,failure=str(e)[:300])
     write(out/"consumer-receipt.json",receipt)
-    print(receipt["actualStatus"],receipt.get("failure","actual-staged-ui-only-consumer"))
+    print(receipt["actualStatus"],receipt.get("failure","actual-staged-tooltip-ui-only-consumer"))
     return status
 
 if __name__=="__main__":
