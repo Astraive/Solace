@@ -260,17 +260,22 @@ def main():
         for mode in ("seed","frozen"):
             consumer=out/("consumer-"+mode);consumer.mkdir();write(consumer/"package.json",consumer_meta)
             if initial_lock is None:
-                # A seed install uses only approved six registry records and the exact local tarballs.
-                seed_projection={"lockfileVersion":2,"configVersion":1,"workspaces":{"":{k:consumer_meta[k] for k in ("name","dependencies","devDependencies")}},"packages":registry}
-                write(consumer/"bun.lock",seed_projection)
-            else:(consumer/"bun.lock").write_bytes(initial_lock)
-            args=[bun,"install","--offline","--ignore-scripts","--linker=hoisted","--save-text-lockfile"]
-            if mode=="frozen":args.append("--frozen-lockfile")
+                # The six approved registry rows and three exact local tar rows
+                # are complete before any installer entry. No registry resolution.
+                local_rows={}
+                for name,tar in tars.items():
+                    peers=json.loads(files[name]["package.json"]).get("peerDependencies")
+                    metadata={"peerDependencies":peers} if peers else {}
+                    integrity="sha512-"+base64.b64encode(hashlib.sha512(read(tar)).digest()).decode()
+                    local_rows[name]=[name+"@../pack/"+tar.name,metadata,integrity]
+                seed_projection={"lockfileVersion":2,"configVersion":1,"workspaces":{"":{k:consumer_meta[k] for k in ("name","dependencies","devDependencies")}},"packages":{**registry,**local_rows}}
+                initial_lock=encoded(seed_projection)
+            (consumer/"bun.lock").write_bytes(initial_lock)
+            args=[bun,"install","--offline","--frozen-lockfile","--ignore-scripts","--linker=hoisted"]
             run("consumer-"+mode+"-install",args,consumer)
             lockraw=read(consumer/"bun.lock");actual=parse_lock(consumer/"bun.lock")
             require(set(actual["packages"])==NAMES|set(tars) and all(actual["packages"][n]==registry[n] for n in NAMES),"exact-consumer-registry-rows")
-            if initial_lock is None:initial_lock=lockraw
-            else:require(lockraw==initial_lock,"frozen-lock-drift")
+            require(lockraw==initial_lock and actual["packages"]==seed_projection["packages"],"frozen-lock-drift")
             require(json.loads(read(consumer/"package.json"))==consumer_meta and b"workspace:" not in lockraw,"consumer-local-lock")
             local={}
             for name,tar in tars.items():
