@@ -51,9 +51,12 @@ function validate(props: DialogProps): void {
 }
 
 function available(element: HTMLElement | null): element is HTMLElement {
-  return !!element && element.isConnected
-    && !element.matches(":disabled,[aria-disabled='true'],[hidden]")
-    && element.getClientRects().length > 0;
+  if (!element || !element.isConnected
+      || element.matches(":disabled,[aria-disabled='true']")
+      || element.closest("[hidden]") || element.getClientRects().length === 0) return false;
+  // A rendered rectangle is not proof that a host focus target is visible.
+  // Do not reject SDK-owned temporary modal inert during its close sequence.
+  return element.ownerDocument.defaultView?.getComputedStyle(element).visibility === "visible";
 }
 
 function fromButton(event: Event | undefined, button: HTMLButtonElement | null): boolean {
