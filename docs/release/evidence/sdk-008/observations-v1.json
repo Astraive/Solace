@@ -428,7 +428,7 @@
     }
   },
   "schema": "solace.sdk008-observed-log-retention.v1",
-  "scope": "Current exact raw logs with only incidental private filesystem paths redacted from displayed text; exact original bytes/hash retained. Distinct earlier isolated/partial contexts not current final pass. Raw originals retained in approved private evidence checkpoint.",
+  "scope": "Current exact raw logs with only incidental private filesystem paths redacted from displayed text; exact original bytes/hash retained. Distinct earlier isolated/partial contexts not current final pass. Unredacted originals with incidental private filesystem paths remain in their actual local run directories; the private recovery checkpoint retains the path-redacted display and exact original size/digest instead.",
   "sourceRevision": "66afcae36553c39335a7cbaf501a0851a72131ea",
   "sourceTree": "48e7bcb7680baa8156bc6f61838c843a19b5fc90"
 }
