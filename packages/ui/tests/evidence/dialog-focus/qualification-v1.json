@@ -1,0 +1,1066 @@
+{
+  "acceptedBase": {
+    "revision": "789dcd055db7268556c0ece4afa24a949567463e",
+    "tree": "fe7eabee89e26cd7a9690119fd8e0a247e002741"
+  },
+  "actualBrowser": {
+    "actorEvents": 91,
+    "actualInputs": 113,
+    "agentRefusal": {
+      "actualPriorEqualsAfter": true,
+      "resultRefused": true
+    },
+    "allRequestsLocal": true,
+    "artifact": {
+      "bytes": 441209,
+      "sha256": "9ffdccb6c3cd923662f1a9e172579847aec5353bcdc10452134bf97616fd749f"
+    },
+    "backgroundActivations": 0,
+    "buildLog": {
+      "bytes": 67,
+      "sha256": "5cca72a3f95b9857696addfbcc4c5736094e74031386edafe392df7807863738"
+    },
+    "compilerMetafile": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "current-metafile.json.gz",
+      "packed": {
+        "bytes": 5749,
+        "sha256": "ebb49745a58fa4ce7141d1d11a7a8ff05b33a3ea7a97195883768806a6746ef0"
+      },
+      "raw": {
+        "bytes": 122026,
+        "sha256": "3345550a5bb747a349fab48542ccb34120d258bc1de250acab79faae1ab59a06"
+      }
+    },
+    "consoleCount": 0,
+    "exactHostRequests": 21,
+    "exactLedger": [
+      {
+        "id": "outer",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "nested",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "nested",
+        "request": {
+          "kind": "cancel",
+          "via": "escape"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "cancel",
+          "via": "explicit"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "cancel",
+          "via": "explicit"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "confirm"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "cancel",
+          "via": "explicit"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "cancel",
+          "via": "escape"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "nested",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "nested",
+        "request": {
+          "kind": "dismiss",
+          "via": "parent-close"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "outer",
+        "request": {
+          "kind": "cancel",
+          "via": "explicit"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "confirm"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "open"
+        }
+      },
+      {
+        "id": "remove",
+        "request": {
+          "kind": "cancel",
+          "via": "explicit"
+        }
+      }
+    ],
+    "exitCode": 0,
+    "fallback": "Actual removed invoker and connected CSS-hidden invoker each restore the valid explicit host fallback once; no missing-both claim.",
+    "hiddenInvoker": {
+      "connected": true,
+      "rects": 1,
+      "visibility": "hidden"
+    },
+    "observations": 41,
+    "outputImports": 0,
+    "outputModules": 1,
+    "pageErrorCount": 0,
+    "parentClose": "Actual scoped parent host closes both; one child dismiss parent-close only, no confirmation; original live outer invoker once.",
+    "rawReceipt": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "current-browser-receipt.json.gz",
+      "packed": {
+        "bytes": 7577,
+        "sha256": "83d4a27aa6b961e6d2e82ffc28e80e1408fce5540a43463018924be9f08a9fca"
+      },
+      "raw": {
+        "bytes": 203839,
+        "sha256": "9142f676cda5fcab0879f95bb59a0740c5e1d93f6c1d5c91fff895546ef2a57a"
+      }
+    },
+    "requestKinds": {
+      "cancel": 7,
+      "confirm": 2,
+      "dismiss": 1,
+      "open": 11
+    },
+    "requestPaths": [
+      "/",
+      "/theme.css",
+      "/dialog.css",
+      "/fixture.js"
+    ],
+    "sandboxActualArgsVerified": true,
+    "screenshots": {
+      "dark.png": {
+        "bytes": 33455,
+        "file": "dark.png",
+        "sha256": "4d73de8673e98180670f5f82f198651bdd5d2b7c0cece7a0d7c9f24b814e1923"
+      },
+      "forced.png": {
+        "bytes": 33006,
+        "file": "forced.png",
+        "sha256": "98529d773e359e5875536f0ef159a01104f079fa82fd43da9d6a36b703d886f6"
+      },
+      "light.png": {
+        "bytes": 32455,
+        "file": "light.png",
+        "sha256": "8731d0bc8e3fa168f931b326f2894ce3c75ce159cc2eed6d88a59d7fe7fe3998"
+      },
+      "nested-light.png": {
+        "bytes": 32133,
+        "file": "nested-light.png",
+        "sha256": "e73dd381e70fb971995f2ad92612e532ab69e8f97be5a8604b0ef91b04cfb8fc"
+      }
+    },
+    "status": "Pass",
+    "tools": {
+      "browser": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "browserVersion": "156.0.8078.159",
+      "bun": {
+        "bytes": 159201928,
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "installed": {
+        "packages": {
+          "@ui-sdk/core": {
+            "manifest": {
+              "bytes": 11641,
+              "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+            },
+            "version": "0.1.0-beta.26"
+          },
+          "@ui-sdk/react": {
+            "manifest": {
+              "bytes": 8701,
+              "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+            },
+            "version": "0.1.0-beta.26"
+          },
+          "react": {
+            "manifest": {
+              "bytes": 1242,
+              "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+            },
+            "version": "19.3.1"
+          },
+          "react-dom": {
+            "manifest": {
+              "bytes": 3054,
+              "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+            },
+            "version": "19.3.1"
+          }
+        },
+        "reviewed": {
+          "dist/alert-dialog.d.ts": {
+            "bytes": 3153,
+            "sha256": "8bfd6c3c6dbf1ea7fd844fa147b84fa3642ba9bda030e2e4935c5700bf72b7d4"
+          },
+          "dist/dialog.d.ts": {
+            "bytes": 4051,
+            "sha256": "295136010a3c59bc864057dd72066e6533fa47015186d1de12b997104c8e3af7"
+          },
+          "docs/components/alert-dialog.md": {
+            "bytes": 34889,
+            "sha256": "db60214cfab1ab3d9f039073eb44ca7ab24a2a1bf24e9f3aa50f00b07e43b9f0"
+          },
+          "docs/components/dialog.md": {
+            "bytes": 63688,
+            "sha256": "250216158735e163779cb78bef4eaa538519372046514e162e0916254c466a74"
+          },
+          "docs/popups.md": {
+            "bytes": 9070,
+            "sha256": "1bc4bfae7e1e1373dfdcd041bf317f975c375ba95b9a387ab5754cf81d2ded94"
+          }
+        }
+      },
+      "playwrightVersion": "1.62.0"
+    },
+    "trustedEvents": 90,
+    "untrustedRefusedClick": 1,
+    "visualReview": "All four actual PNGs personally reviewed for legible text, visible nested warning/cancel focus, dark/forced keyboard focus; scoped top AX only, no physical speech/global accessibility claim."
+  },
+  "actualStatic": {
+    "cache": {
+      "entries": 2822,
+      "observedInputTreeSha256": "fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08",
+      "scope": "exact copied local cache identity; not independent registry-package qualification"
+    },
+    "frozenOfflineIgnoreScripts": "Pass",
+    "fullUI": {
+      "expectCalls": 386,
+      "files": 9,
+      "status": "Pass",
+      "tests": 46
+    },
+    "graph": {
+      "actualCargoArchives": [
+        {
+          "name": "block-buffer",
+          "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+          "sizeBytes": 16321,
+          "version": "0.12.3"
+        },
+        {
+          "name": "bumpalo",
+          "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+          "sizeBytes": 99233,
+          "version": "3.20.4"
+        },
+        {
+          "name": "cfg-if",
+          "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "sizeBytes": 9578,
+          "version": "1.0.5"
+        },
+        {
+          "name": "cpufeatures",
+          "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+          "sizeBytes": 26299,
+          "version": "0.3.2"
+        },
+        {
+          "name": "crypto-common",
+          "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+          "sizeBytes": 15449,
+          "version": "0.2.2"
+        },
+        {
+          "name": "digest",
+          "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+          "sizeBytes": 28955,
+          "version": "0.11.3"
+        },
+        {
+          "name": "hybrid-array",
+          "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+          "sizeBytes": 37092,
+          "version": "0.4.16"
+        },
+        {
+          "name": "libc",
+          "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+          "sizeBytes": 866801,
+          "version": "0.2.192"
+        },
+        {
+          "name": "proc-macro2",
+          "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+          "sizeBytes": 60603,
+          "version": "1.0.113"
+        },
+        {
+          "name": "quote",
+          "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+          "sizeBytes": 31622,
+          "version": "1.0.47"
+        },
+        {
+          "name": "rustversion",
+          "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+          "sizeBytes": 21013,
+          "version": "1.0.23"
+        },
+        {
+          "name": "sha2",
+          "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+          "sizeBytes": 33999,
+          "version": "0.11.3"
+        },
+        {
+          "name": "syn",
+          "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+          "sizeBytes": 314569,
+          "version": "3.0.12"
+        },
+        {
+          "name": "typenum",
+          "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "sizeBytes": 105479,
+          "version": "1.20.1"
+        },
+        {
+          "name": "unicode-ident",
+          "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+          "sizeBytes": 48807,
+          "version": "1.0.27"
+        },
+        {
+          "name": "unicode-segmentation",
+          "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+          "sizeBytes": 112325,
+          "version": "1.13.3"
+        },
+        {
+          "name": "wasm-bindgen",
+          "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+          "sizeBytes": 85905,
+          "version": "0.2.131"
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+          "sizeBytes": 9627,
+          "version": "0.2.131"
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+          "sizeBytes": 130896,
+          "version": "0.2.131"
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+          "sizeBytes": 13715,
+          "version": "0.2.131"
+        }
+      ],
+      "edges": 3,
+      "members": 7,
+      "receipt": {
+        "bytes": 2789,
+        "file": "declared-graph.json",
+        "sha256": "c43f72097cfff31bb3b4e3ef97a13e9dcccdedd3539e367abb9710b1b76a2c11"
+      },
+      "violations": 0
+    },
+    "hooks": {
+      "status": "Pass",
+      "tests": 19
+    },
+    "logs": {
+      "compression": "gzip level9 mtime0 exact safe raw UTF-8 member strings; omitted originals separately pinned",
+      "file": "verification-logs.json.gz",
+      "memberCount": 34,
+      "memberPins": {
+        "current/browser-44cd54b-driver.log": {
+          "bytes": 9,
+          "retainedRawUtf8": true,
+          "sha256": "2113bcf709decccd9c520ba4344f1af35c40fde88e5f78bbc445a1a1eec3e88e"
+        },
+        "current/browser-44cd54b.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "current/browser-build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "5cca72a3f95b9857696addfbcc4c5736094e74031386edafe392df7807863738"
+        },
+        "current/cache-inventory.json": {
+          "bytes": 215,
+          "retainedRawUtf8": true,
+          "sha256": "223d57484506aa4b35f470ee72934888643092ebd4bbed0161574d910c85df0a"
+        },
+        "current/frozen.log": {
+          "bytes": 84,
+          "retainedRawUtf8": true,
+          "sha256": "5edc6f3b7cbb0fe0c2abaef5f3037ce9bb8dcf695b9a9ce8be7eac5678219f9a"
+        },
+        "current/graph-cargo-archives.json": {
+          "bytes": 3329,
+          "retainedRawUtf8": true,
+          "sha256": "c3e69bd83f5a1179a09ff5e265a580c2fbb43e7b85d7188f83eed0096bb8651b"
+        },
+        "current/graph.json": {
+          "bytes": 2789,
+          "retainedRawUtf8": true,
+          "sha256": "c43f72097cfff31bb3b4e3ef97a13e9dcccdedd3539e367abb9710b1b76a2c11"
+        },
+        "current/graph.stderr": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/hooks.log": {
+          "bytes": 2667,
+          "retainedRawUtf8": true,
+          "sha256": "01db113d67dbdc93acc5f046e17e36ea007ddb3b72c0a43a57eb882c5a35917c"
+        },
+        "current/locks-after.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "current/locks-before.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "current/missing-browser.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+        },
+        "current/missing-browser.log": {
+          "bytes": 16,
+          "retainedRawUtf8": true,
+          "sha256": "c925c2be7247c23bf8ba7f0515115fafef4561d431251f86f66d59217d7e9ebd"
+        },
+        "current/optimized-python.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d"
+        },
+        "current/optimized-python.log": {
+          "bytes": 27,
+          "retainedRawUtf8": true,
+          "sha256": "5c9b6229f240886440a707b7b824b0eab2e603f4ecc981fcfb4b84315c15652d"
+        },
+        "current/public-green.log": {
+          "bytes": 612,
+          "retainedRawUtf8": true,
+          "sha256": "fa4e8d0ec615302ce010661a61a028365d5b0a44d2663d47928a7c5b1484a12d"
+        },
+        "current/public-red.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/public-red.log": {
+          "bytes": 1005,
+          "retainedRawUtf8": true,
+          "sha256": "b720b7157be5ac87e717b9c2ce3d72d2cd9e17fa0eec683bc0d55701e7b0ab1a"
+        },
+        "current/public-strict-green.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "43edd9c04928a6882e69221c53bf65ba6f8f0a1c1efcd33ed418f29efd933ae8"
+        },
+        "current/repository.log": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/root-bootstrap.log": {
+          "bytes": 1442,
+          "retainedRawUtf8": true,
+          "sha256": "41cb925d766dbd2ea624ecc205e451a2526ccf3c7472855c05af6b36b42aa7d6"
+        },
+        "current/root-check.log": {
+          "bytes": 319,
+          "retainedRawUtf8": true,
+          "sha256": "f16e469ac20cfdc98792f0964c25a4b24cbaec671d752ad57f47aaf10230bd14"
+        },
+        "current/source-after.txt": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "ac6f7c641cc55acaaea1f0d188e5265a44d491a2958ca3feb8fd339ebcbdbf0b"
+        },
+        "current/source-before.txt": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "ac6f7c641cc55acaaea1f0d188e5265a44d491a2958ca3feb8fd339ebcbdbf0b"
+        },
+        "current/ui-full.log": {
+          "bytes": 5465,
+          "retainedRawUtf8": true,
+          "sha256": "ae0d0594bc4c49d52d2971bb307b7e31ced6448bb31460fb359793835ecbe2f2"
+        },
+        "historical/browser-build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "07a176a95069a127680e1eede46c2c2f8c8f208c382ebe68a4df96d0f18bf109"
+        },
+        "historical/dialog-green.log": {
+          "bytes": 612,
+          "retainedRawUtf8": true,
+          "sha256": "9faf3d5f63d946d801fa8af4a22e806616f3bc473cdf56dc20ccf2fe21a1ff8c"
+        },
+        "historical/dialog-hidden-static.log": {
+          "bytes": 612,
+          "retainedRawUtf8": true,
+          "sha256": "52f02df83dd5fce1cb4cece752266707ac119b08e4032dfbd39a847253f16d1d"
+        },
+        "historical/dialog-red.log": {
+          "bytes": 361,
+          "omission": "Incidental executor-local absolute path; original bytes/SHA retained, raw not published.",
+          "retainedRawUtf8": false,
+          "sha256": "bee44160e533f81da80ad68eb83eb450563083cca7d7695bd551f927d08802a8"
+        },
+        "historical/dialog-strict.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "8c1b8b49eb451ff7aa64e08a41344d92231f225d31f8a9709f74520e329558e9"
+        },
+        "historical/fixture-hidden-strict.log": {
+          "bytes": 44,
+          "retainedRawUtf8": true,
+          "sha256": "456d9f22784d081971f17207f6d88212de9cfd25fab85a78e3bee348feb84286"
+        },
+        "historical/fixture-parent-close-strict.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "2342249aa6a794630dc396d2b771ce111674a6fe737798cc9886efd37378e443"
+        },
+        "historical/fixture-strict.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "1f0ed68786babff192f9e81d5550a4dbb9f8efb5e8ed3a3ccea637763d24d5eb"
+        },
+        "historical/frozen.log": {
+          "bytes": 84,
+          "retainedRawUtf8": true,
+          "sha256": "30c535af9a4cbe845fb05aebc71f8cce73b90e037094ea4fad52f0c4c9155749"
+        },
+        "historical/ui-baseline.log": {
+          "bytes": 4025,
+          "retainedRawUtf8": true,
+          "sha256": "25806970b0cdd43f00bd7d00eb315a115b039fdde48ecd455ec3df099414109d"
+        }
+      },
+      "omittedRawCount": 1,
+      "packed": {
+        "bytes": 7040,
+        "sha256": "59a023afb3873f8090ef534f99a8a10fd6e086b25291afea06386ae05bad2e03"
+      },
+      "raw": {
+        "bytes": 26509,
+        "sha256": "78625dab9e521a2951003c938686d0a82084f3e3f2e5973bdcb98208b43c430d"
+      }
+    },
+    "publicEntryRed": {
+      "diagnostic": "TS2307 missing solace-ui/dialog in focused test and fixture prior to export; secondary inference errors retained",
+      "exitCode": 1,
+      "status": "Fail as expected"
+    },
+    "publicGreen": {
+      "expectCalls": 23,
+      "status": "Pass",
+      "strictFiles": 497,
+      "tests": 5
+    },
+    "repository": "Pass",
+    "rootBootstrap": {
+      "expectCalls": 125,
+      "status": "Pass",
+      "tests": 17
+    },
+    "rootCheck": "Pass"
+  },
+  "independentReview": "Independent QA and Integration current actual reviews passed all19 source pins, exact original 41 focus/stack/21 host request and 91 actor events, parent-close/explicit choices/connected fallback and actual visual evidence; no duplicate runtime. QA reviewed all4 pinned installed manifests and 5 exact docs/declarations. Further metadata review before publication.",
+  "issue": 224,
+  "measuredSource": {
+    "actualBrowserSourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1372,
+        "sha256": "ebbecd1e62d601cb1978d01e5d45bc11dfe1ee069dc9b46cf64b025432ab4148"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 7139,
+        "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/dialog-focus.test.tsx": {
+        "bytes": 3074,
+        "sha256": "460400d061e2cd5f3b2a9d0192ab2208da8da4c4818646522eb7cb7face0a206"
+      },
+      "packages/ui/tests/dialog-focus/README.md": {
+        "bytes": 4576,
+        "sha256": "bad179122eb5ef00447e00df13cad2d6bade07f5ebffc0f5f167fa51dfcb418a"
+      },
+      "packages/ui/tests/dialog-focus/expected-v1.json": {
+        "bytes": 3200,
+        "sha256": "bd8f1ecaf195297361a97d55e2a596f548c839b806b8a4c1b4d9ace39ec58c70"
+      },
+      "packages/ui/tests/dialog-focus/fixture.html": {
+        "bytes": 724,
+        "sha256": "1d4bde7a0d009dd763f77453036366b11b13f7181028801220d9dc93d009b1e4"
+      },
+      "packages/ui/tests/dialog-focus/fixture.tsx": {
+        "bytes": 4442,
+        "sha256": "5d5ef4131072fd1b833bacd1bafcce640bd1e1c59098ba1d7562ba55c4ffbfa2"
+      },
+      "packages/ui/tests/dialog-focus/provenance.json": {
+        "bytes": 4123,
+        "sha256": "8a54fe8a365b20e72bddf54ce9542e787620ca1e8f5f14ac3b8dde7af6e3931e"
+      },
+      "packages/ui/tests/dialog-focus/run-dialog-browser.py": {
+        "bytes": 27523,
+        "sha256": "2f45b102e4a57311eaa60d9fb9d6dd3e6f3c45c35c651d471ef39059d31c5f78"
+      },
+      "packages/ui/tests/dialog-focus/tsconfig.json": {
+        "bytes": 130,
+        "sha256": "591f005f8dd0d4750666f14b457b554b98f98b8765474b28fbba1c2d27b87998"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 723,
+        "sha256": "fbaeb8a894e6e52815eb057a5715ec4028d893a71ca27ddfabd8eb9c091c8e6b"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 353,
+        "sha256": "620b3a64c63334c587ff468b2061d2d8653104e91f228487fd98a173a11b0732"
+      }
+    },
+    "cleanBeforeAfter": true,
+    "commits": [
+      {
+        "message": "feat(ui): own controlled modal confirmation requests [UI-011]",
+        "revision": "284bcc38b861be5d19f3fe7464db3c47d29e02ce",
+        "tree": "b914b5605b31d3ba06a1e27c4c12b3699a170476"
+      },
+      {
+        "message": "test(ui): predeclare modal focus and confirmation witness [UI-011]",
+        "revision": "9a2195fa67c7507320897f5fe69e993bd8e282b5",
+        "tree": "96bb9ede3fb978f7c8b21bb1214b9e98b732ccff"
+      },
+      {
+        "message": "test(ui): require actual modal actor events and nested images [UI-011]",
+        "revision": "b5fb493d36c9288ef8194e96764b0519f492acaa",
+        "tree": "eb195169f2fba01c5b345c284d8f7a18355b6448"
+      },
+      {
+        "message": "test(ui): predeclare parent-close and keyboard choices [UI-011]",
+        "revision": "e3e7d4bee58a3b6f6647ec49f668bdca921ae10d",
+        "tree": "08cedc760ba33742ab6a4e24ee33d2361a1d953c"
+      },
+      {
+        "message": "test(ui): predeclare connected hidden invoker fallback [UI-011]",
+        "revision": "7a478bf6cefb306aed43691e5144b7bb8ca7e924",
+        "tree": "75a0a5b61d7eed1b02f900dd711f68a3fd6c7ca8"
+      },
+      {
+        "message": "fix(ui): decline hidden dialog restoration targets [UI-011]",
+        "revision": "934bcd1b472c60f0dab0d07d4c357daff5682cf6",
+        "tree": "280c349fb1335b34d7381465236e8a7c918cc74f"
+      },
+      {
+        "message": "test(ui): require the public dialog entrypoint [UI-011]",
+        "revision": "82ac42554a5641d7b2983168edfc361258e8d3e3",
+        "tree": "84607e01be75fb8cb49f458315c33dcfd7614acb"
+      },
+      {
+        "message": "feat(ui): register private dialog and opt-in styles [UI-011]",
+        "revision": "a18bcbdc1fe1e50d778f4a9111eb86e8d9c74011",
+        "tree": "f30977d059884eb959c2e0676f5a1eeba699e821"
+      },
+      {
+        "message": "docs(ui): pin accepted dialog host scope and procedure [UI-011]",
+        "revision": "44cd54bf82bfeec594015434e78a6fdb31fb3f93",
+        "tree": "d77554121d13bf7a37ed7c815ceb2c8cf9210e2d"
+      }
+    ],
+    "exactChangedPaths": {
+      "packages/ui/package.json": {
+        "bytes": 1372,
+        "sha256": "ebbecd1e62d601cb1978d01e5d45bc11dfe1ee069dc9b46cf64b025432ab4148"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 7139,
+        "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/tests/dialog-focus.test.tsx": {
+        "bytes": 3074,
+        "sha256": "460400d061e2cd5f3b2a9d0192ab2208da8da4c4818646522eb7cb7face0a206"
+      },
+      "packages/ui/tests/dialog-focus/README.md": {
+        "bytes": 4576,
+        "sha256": "bad179122eb5ef00447e00df13cad2d6bade07f5ebffc0f5f167fa51dfcb418a"
+      },
+      "packages/ui/tests/dialog-focus/expected-v1.json": {
+        "bytes": 3200,
+        "sha256": "bd8f1ecaf195297361a97d55e2a596f548c839b806b8a4c1b4d9ace39ec58c70"
+      },
+      "packages/ui/tests/dialog-focus/fixture.html": {
+        "bytes": 724,
+        "sha256": "1d4bde7a0d009dd763f77453036366b11b13f7181028801220d9dc93d009b1e4"
+      },
+      "packages/ui/tests/dialog-focus/fixture.tsx": {
+        "bytes": 4442,
+        "sha256": "5d5ef4131072fd1b833bacd1bafcce640bd1e1c59098ba1d7562ba55c4ffbfa2"
+      },
+      "packages/ui/tests/dialog-focus/provenance.json": {
+        "bytes": 4123,
+        "sha256": "8a54fe8a365b20e72bddf54ce9542e787620ca1e8f5f14ac3b8dde7af6e3931e"
+      },
+      "packages/ui/tests/dialog-focus/run-dialog-browser.py": {
+        "bytes": 27523,
+        "sha256": "2f45b102e4a57311eaa60d9fb9d6dd3e6f3c45c35c651d471ef39059d31c5f78"
+      },
+      "packages/ui/tests/dialog-focus/tsconfig.json": {
+        "bytes": 130,
+        "sha256": "591f005f8dd0d4750666f14b457b554b98f98b8765474b28fbba1c2d27b87998"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 723,
+        "sha256": "fbaeb8a894e6e52815eb057a5715ec4028d893a71ca27ddfabd8eb9c091c8e6b"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 353,
+        "sha256": "620b3a64c63334c587ff468b2061d2d8653104e91f228487fd98a173a11b0732"
+      }
+    },
+    "revision": "44cd54bf82bfeec594015434e78a6fdb31fb3f93",
+    "rootLock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "rootLockUnchanged": true,
+    "tree": "d77554121d13bf7a37ed7c815ceb2c8cf9210e2d"
+  },
+  "metadataOnly": "Later packet commit preserves actual measured source and all historical scope; no new browser execution.",
+  "notQualified": [
+    "workspace/account/editor action",
+    "general accessibility/physical screen-reader speech",
+    "desktop/native/mobile target",
+    "browser/editor performance or package publication",
+    "hostile JS authorization boundary or missing-both focus restoration"
+  ],
+  "packetFiles": {
+    "current-browser-receipt.json.gz": {
+      "bytes": 7577,
+      "sha256": "83d4a27aa6b961e6d2e82ffc28e80e1408fce5540a43463018924be9f08a9fca"
+    },
+    "current-metafile.json.gz": {
+      "bytes": 5749,
+      "sha256": "ebb49745a58fa4ce7141d1d11a7a8ff05b33a3ea7a97195883768806a6746ef0"
+    },
+    "dark.png": {
+      "bytes": 33455,
+      "sha256": "4d73de8673e98180670f5f82f198651bdd5d2b7c0cece7a0d7c9f24b814e1923"
+    },
+    "declared-graph.json": {
+      "bytes": 2789,
+      "sha256": "c43f72097cfff31bb3b4e3ef97a13e9dcccdedd3539e367abb9710b1b76a2c11"
+    },
+    "forced.png": {
+      "bytes": 33006,
+      "sha256": "98529d773e359e5875536f0ef159a01104f079fa82fd43da9d6a36b703d886f6"
+    },
+    "light.png": {
+      "bytes": 32455,
+      "sha256": "8731d0bc8e3fa168f931b326f2894ce3c75ce159cc2eed6d88a59d7fe7fe3998"
+    },
+    "missing-browser-not-run.json": {
+      "bytes": 3628,
+      "sha256": "b87e165636fac1697c49b9bd175fa31e8540b202db14755c1b9a9af9ec06587e"
+    },
+    "nested-light.png": {
+      "bytes": 32133,
+      "sha256": "e73dd381e70fb971995f2ad92612e532ab69e8f97be5a8604b0ef91b04cfb8fc"
+    },
+    "optimized-python-not-run.json": {
+      "bytes": 394,
+      "sha256": "efa370a06f6d37f5a490ef89b9b807cb52b584e4069e36aa657bdf830726121e"
+    },
+    "prior-browser-receipt.json.gz": {
+      "bytes": 6086,
+      "sha256": "f12244ef9f153f7d0e310a4b369707d167fba8a37b703c4dded7f0fe46ceb0cd"
+    },
+    "prior-metafile.json.gz": {
+      "bytes": 5741,
+      "sha256": "acffa1e6cb6fe0294cc55c0d81b3686ff5965bef8eb6fb7de664617f3371b80a"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 7040,
+      "sha256": "59a023afb3873f8090ef534f99a8a10fd6e086b25291afea06386ae05bad2e03"
+    }
+  },
+  "prelaunchControls": {
+    "missing-browser": {
+      "exitCode": 4,
+      "failureCheck": "browser-identity",
+      "receipt": {
+        "bytes": 3628,
+        "file": "missing-browser-not-run.json",
+        "sha256": "b87e165636fac1697c49b9bd175fa31e8540b202db14755c1b9a9af9ec06587e"
+      },
+      "status": "Not run"
+    },
+    "optimized-python": {
+      "exitCode": 4,
+      "failureCheck": "optimized-python-refused",
+      "receipt": {
+        "bytes": 394,
+        "file": "optimized-python-not-run.json",
+        "sha256": "efa370a06f6d37f5a490ef89b9b807cb52b584e4069e36aa657bdf830726121e"
+      },
+      "status": "Not run"
+    }
+  },
+  "priorIsolatedActual": {
+    "artifact": {
+      "bytes": 441080,
+      "sha256": "4954c7ed5fef9cc6a7f7675f5681719c45fd374f1369342ed046f4b8ec043c95"
+    },
+    "attribution": "Distinct older private isolated source proof; later actor, parent-close, keyboard and CSS-hidden tests were not executed then. No current source or export attribution.",
+    "buildLog": {
+      "bytes": 67,
+      "sha256": "07a176a95069a127680e1eede46c2c2f8c8f208c382ebe68a4df96d0f18bf109"
+    },
+    "compilerMetafile": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "prior-metafile.json.gz",
+      "packed": {
+        "bytes": 5741,
+        "sha256": "acffa1e6cb6fe0294cc55c0d81b3686ff5965bef8eb6fb7de664617f3371b80a"
+      },
+      "raw": {
+        "bytes": 122026,
+        "sha256": "c5f257d48d92f76d1c80c169a524d379625641b6033268d8b692aa668cf81acf"
+      }
+    },
+    "exactPriorSourcePins": {
+      "bun.lock": {
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1116,
+        "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 6851,
+        "sha256": "3fc16f7c769730d4012cadfe876a73a2314e38f240a2d80189c42d47e73c42de"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/dialog-focus.test.tsx": {
+        "bytes": 3071,
+        "sha256": "04521713f428f137ae29cb8a3eb7e59192a3f4ebd8e345138d4ad2b2b9b87dbf"
+      },
+      "packages/ui/tests/dialog-focus/expected-v1.json": {
+        "bytes": 1629,
+        "sha256": "52e5202e5a3c6b40162f084a3bbd0b78d6250757590ddadcb8c15bdbb2e8b9e4"
+      },
+      "packages/ui/tests/dialog-focus/fixture.html": {
+        "bytes": 724,
+        "sha256": "1d4bde7a0d009dd763f77453036366b11b13f7181028801220d9dc93d009b1e4"
+      },
+      "packages/ui/tests/dialog-focus/fixture.tsx": {
+        "bytes": 4355,
+        "sha256": "438dc26fbec6b734dec15ed9e9b9c4f6e500dcbb1c335dffbf34b24b48176f2c"
+      },
+      "packages/ui/tests/dialog-focus/provenance.json": {
+        "bytes": 3521,
+        "sha256": "c932dece1aafbb6e7ebb17d4017776c60ef99a9b3a727623c065143b210711a6"
+      },
+      "packages/ui/tests/dialog-focus/run-dialog-browser.py": {
+        "bytes": 20816,
+        "sha256": "48db84674a58dfcb486875849eeb0d6a1793c36e99a1bd3060282d3685537985"
+      },
+      "packages/ui/tests/dialog-focus/tsconfig.json": {
+        "bytes": 130,
+        "sha256": "591f005f8dd0d4750666f14b457b554b98f98b8765474b28fbba1c2d27b87998"
+      }
+    },
+    "observations": 30,
+    "rawReceipt": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "prior-browser-receipt.json.gz",
+      "packed": {
+        "bytes": 6086,
+        "sha256": "f12244ef9f153f7d0e310a4b369707d167fba8a37b703c4dded7f0fe46ceb0cd"
+      },
+      "raw": {
+        "bytes": 133378,
+        "sha256": "7727bee8bb05c19b6a43c50235c7e7517e541a6fec3b8d75af26bd4b54bcaf38"
+      }
+    },
+    "revision": "73bf3a2e91a4726f311c257e6d8462ff51eaede3",
+    "sameDarkAndForcedScreenshotBytesInCurrent": true,
+    "screenshots": {
+      "dark.png": {
+        "bytes": 33455,
+        "sha256": "4d73de8673e98180670f5f82f198651bdd5d2b7c0cece7a0d7c9f24b814e1923"
+      },
+      "forced.png": {
+        "bytes": 33006,
+        "sha256": "98529d773e359e5875536f0ef159a01104f079fa82fd43da9d6a36b703d886f6"
+      }
+    },
+    "status": "Pass",
+    "tree": "d126f3dcef486d4ad2c7d04f474377252ea28fe8"
+  },
+  "schema": "solace.ui011-dialog-qualification.v1",
+  "scope": "Private Solace named controlled dialog/opt-in CSS and original local Chromium fixture. Host controls adoption; no workspace/account/editor action or physical assistive speech; no desktop/device/product qualification.",
+  "sourceAdmission": {
+    "admittedFixtureScope": "Exact version-matched original local sandbox Chromium, source/fixture pins, no qualification outside fixture.",
+    "creatorScope": "Original new synthetic UI-011 dialog labels, actions, theme and local host scenario under owner authorization; no copied artwork, production document, identity or private user state. Re-review if fixture/target changes.",
+    "expected": {
+      "bytes": 3200,
+      "sha256": "bd8f1ecaf195297361a97d55e2a596f548c839b806b8a4c1b4d9ace39ec58c70"
+    },
+    "provenance": {
+      "bytes": 4123,
+      "sha256": "8a54fe8a365b20e72bddf54ce9542e787620ca1e8f5f14ac3b8dde7af6e3931e"
+    }
+  },
+  "status": "Pass",
+  "ticket": "UI-011"
+}

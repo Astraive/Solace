@@ -12,11 +12,13 @@
     "./selection-controls": "./src/selection-controls.tsx",
     "./selection-controls.css": "./src/selection-controls.css",
     "./status": "./src/status.tsx",
-    "./status.css": "./src/status.css"
+    "./status.css": "./src/status.css",
+    "./dialog": "./src/Dialog.tsx",
+    "./dialog.css": "./src/dialog.css"
   },
   "scripts": {
     "check": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json",
-    "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx"
+    "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx tests/dialog-focus.test.tsx"
   },
   "peerDependencies": {
     "react": "19.3.1"

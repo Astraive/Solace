@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original independent synthetic confirmation dialogs; test-local actions only",
+  "dialogs": {
+    "outer": {
+      "role": "dialog",
+      "title": "Review this draft?",
+      "description": "Review the local synthetic draft before accepting.",
+      "cancel": "Cancel review",
+      "confirm": "Accept review",
+      "trigger": "Review local draft"
+    },
+    "nested": {
+      "role": "alertdialog",
+      "title": "Discard this preview?",
+      "description": "Only the synthetic nested preview is affected.",
+      "cancel": "Keep preview",
+      "confirm": "Discard preview",
+      "trigger": "Discard nested preview"
+    },
+    "remove": {
+      "role": "alertdialog",
+      "title": "Discard this local draft?",
+      "description": "Only the synthetic draft is affected.",
+      "cancel": "Keep draft",
+      "confirm": "Discard draft",
+      "trigger": "Discard local draft"
+    }
+  },
+  "outerTabCycle": [
+    "Cancel review",
+    "Accept review",
+    "Return to review",
+    "Discard nested preview",
+    "Cancel review"
+  ],
+  "nestedTabCycle": [
+    "Keep preview",
+    "Discard preview",
+    "Keep preview"
+  ],
+  "requests": [
+    {
+      "id": "outer",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "nested",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "nested",
+      "request": {
+        "kind": "cancel",
+        "via": "escape"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "confirm"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "cancel",
+        "via": "escape"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "nested",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "nested",
+      "request": {
+        "kind": "dismiss",
+        "via": "parent-close"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "outer",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "confirm"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "open"
+      }
+    },
+    {
+      "id": "remove",
+      "request": {
+        "kind": "cancel",
+        "via": "explicit"
+      }
+    }
+  ]
+}
