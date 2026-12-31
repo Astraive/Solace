@@ -193,7 +193,7 @@ def browser_run(browser,artifact,html,bank,out,receipt):
         # timer substitutes for readiness or a performance measurement.
         page.evaluate("new Promise(r=>setTimeout(r,0))")
     def ready(page,slot,key,text):
-        page.wait_for_function("arg=>{const s=window.reactFixture.snapshot(); const n=s.roots[arg[0]].surface;return !!n && n.text===arg[2] && s.bindings[arg[1]].sessionState==='ready' && s.readiness.some(x=>x.slot===arg[0] && x.key===arg[1]);}",[slot,key,text])
+        page.wait_for_function("arg=>{const s=window.reactFixture.snapshot(); const n=s.roots[arg[0]].surface;return !!n && n.text===arg[2] && s.bindings[arg[1]].sessionState==='ready' && s.readiness.some(x=>x.slot===arg[0] && x.key===arg[1]);}",arg=[slot,key,text])
         settle(page)
     contexts=[]
     try:
