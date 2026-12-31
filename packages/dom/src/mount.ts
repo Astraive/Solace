@@ -2,7 +2,8 @@
 // session; the SDK owns accepted state, dispatch and stream continuity.
 import { attachChanges, submitBatch, type BindingContext, type BindingCommandReply,
   type CommandBatch, type CommandOutcome, type CompactDeliveryV1, type EditingSession,
-  type ChangeStream, type ProjectionSnapshot } from "../../sdk/src/index.js";
+  type ChangeStream, type ChangeNotification, type ProjectionSnapshot } from "../../sdk/src/index.js";
+import { createKeyedReconciler, matchesKeyedMutationRecords } from "./reconcile.js";
 
 type Session = EditingSession<CommandBatch, BindingCommandReply, ProjectionSnapshot, CompactDeliveryV1>;
 export type DomMountState = "mounting" | "ready" | "needs-snapshot" | "unsupported" | "detached" | "disposed";
@@ -24,7 +25,11 @@ export interface DomAttachment {
   /** Retires only this attachment; the caller owns the injected session. */
   dispose(): void;
 }
-export type DomMountOptions = Readonly<{ editable?: boolean; label?: string }>;
+export type DomMountOptions = Readonly<{
+  editable?: boolean; label?: string;
+  /** Explicit read-only stable projection; does not qualify multi-block input. */
+  projection?: "keyed-unmarked";
+}>;
 type Held = Readonly<{ context: BindingContext; view: ProjectionSnapshot; blockId: string; text: Text; value: string }>;
 const roots = new WeakMap<HTMLElement, object>(), sessions = new WeakMap<Session, object>();
 const marker = "data-solace-dom-root";
@@ -55,6 +60,8 @@ function plain(view: ProjectionSnapshot) {
  * Unsupported/dirty routes never become document operations. Explicit
  * disposal is required before host removal/remount; every observed disconnected
  * checkpoint retires input ownership. No global parent observer is installed.
+ * The optional keyed-unmarked mode renders admitted group/paragraph structure
+ * read-only, with the same root/session ownership and no native input mapping.
  */
 export function mountDom(root: HTMLElement, session: Session, options: DomMountOptions = {}): DomAttachment {
   const doc = root.ownerDocument, win = doc.defaultView;
@@ -68,7 +75,9 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     if (roots.has(p)) throw new DomMountError("root-in-use");
   }
   if (root.querySelector("[" + marker + "]")) throw new DomMountError("root-in-use");
-  if ((options.editable !== undefined && typeof options.editable !== "boolean")
+  const keyed = options.projection === "keyed-unmarked";
+  if ((options.projection !== undefined && !keyed) || (keyed && options.editable === true)
+      || (options.editable !== undefined && typeof options.editable !== "boolean")
       || (options.label !== undefined && (typeof options.label !== "string" || !options.label.trim())))
     throw new DomMountError("invalid-root");
 
@@ -76,10 +85,11 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   roots.set(root, owner); sessions.set(session, owner);
   const element = doc.createElement("div");
   element.setAttribute(marker, "");
-  element.setAttribute("role", "textbox");
-  element.setAttribute("aria-multiline", "false");
-  element.setAttribute("aria-label", options.label ?? "Document editing surface");
+  element.setAttribute("role", keyed ? "region" : "textbox");
+  if (!keyed) element.setAttribute("aria-multiline", "false");
+  element.setAttribute("aria-label", options.label ?? (keyed ? "Document projection" : "Document editing surface"));
   element.contentEditable = "false";
+  const renderer = keyed ? createKeyedReconciler(element) : null;
   let state: DomMountState = "mounting", allowed = options.editable === true;
   let stream: ChangeStream | null = null, unsubscribe: (() => void) | null = null;
   let held: Held | null = null, work: object | null = null, last: CommandOutcome | null = null;
@@ -94,7 +104,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   }
   function retire(next: "detached" | "disposed"): void {
     if (state === "disposed" || (state === "detached" && next === "detached")) return;
-    cancelUnstarted(); state = next; work = null; held = null;
+    cancelUnstarted(); state = next; work = null; held = null; renderer?.retire();
     element.removeEventListener("beforeinput", beforeInput);
     element.removeEventListener("input", input);
     element.removeEventListener("paste", unsupported);
@@ -123,6 +133,11 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
         || !held || !stream.context || !same(stream.context, held.context) || stream.view !== held.view) return null;
     return held;
   }
+  function currentKeyed(): BindingContext | null {
+    if (!renderer || !connected() || state !== "ready" || session.state !== "ready" || stream?.state !== "ready"
+        || !renderer.context || !stream.context || !same(renderer.context, stream.context) || renderer.view !== stream.view) return null;
+    return renderer.context;
+  }
   function paintEditable(value: boolean): void {
     if (!connected()) return;
     const next = value ? "true" : "false";
@@ -143,6 +158,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   function drain(): void { if (observer) detect(observer.takeRecords()); }
   function editableNow(): boolean {
     drain();
+    if (renderer) { paintEditable(false); return false; }
     const c = current();
     if (c && !cleanDom(c)) { hold("needs-snapshot"); return false; }
     if (!c) { paintEditable(false); return false; }
@@ -171,11 +187,31 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     observer?.takeRecords();
     state = "ready"; paintEditable(allowed);
   }
-  function receive(event: Parameters<Parameters<ChangeStream["subscribe"]>[0]>[0]): void {
+  function acceptKeyed(event: Exclude<ChangeNotification, { kind: "resnapshot-required" }>): void {
+    if (!connected() || !renderer || !stream || stream.state !== "ready" || session.state !== "ready" || !stream.view || !stream.context
+        || !same(event.context, stream.context)) { hold("needs-snapshot"); return; }
+    if (event.kind === "delta") {
+      drain();
+      if (state !== "ready") return;
+    } else {
+      // Only an actual admitted complete recovery may replace a dirty display.
+      if (event.view !== stream.view) { hold("needs-snapshot"); return; }
+      observer?.takeRecords();
+    }
+    try {
+      const result = event.kind === "snapshot" ? renderer.snapshot(event.context, event.view) : renderer.delta(event, stream.view);
+      if (result.kind !== "applied") {
+        hold(event.kind === "snapshot" && result.kind === "unsupported" ? "unsupported" : "needs-snapshot"); return;
+      }
+      if (!matchesKeyedMutationRecords(observer?.takeRecords() ?? [], result.mutations)) { hold("needs-snapshot"); return; }
+      state = "ready"; paintEditable(false);
+    } catch { hold("needs-snapshot"); }
+  }
+  function receive(event: ChangeNotification): void {
     if (!connected()) return;
     if (event.kind === "resnapshot-required") { hold("needs-snapshot"); return; }
     if (!stream || !stream.context || !same(event.context, stream.context)) { hold("needs-snapshot"); return; }
-    accept(event.kind === "snapshot");
+    if (renderer) acceptKeyed(event); else accept(event.kind === "snapshot");
   }
   async function connect(): Promise<void> {
     try {
@@ -266,21 +302,27 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   root.appendChild(element);
   observer = new win.MutationObserver(detect);
   observer.observe(root, { childList: true });
-  observer.observe(element, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["contenteditable"] });
-  element.addEventListener("beforeinput", beforeInput);
-  element.addEventListener("input", input);
-  element.addEventListener("paste", unsupported);
-  element.addEventListener("drop", unsupported);
-  element.addEventListener("compositionstart", composing);
+  if (renderer) {
+    observer.observe(element, { childList: true, characterData: true, characterDataOldValue: true, subtree: true,
+      attributes: true, attributeFilter: ["contenteditable", "data-solace-block-id", "data-solace-block-type", "tabindex"] });
+  } else {
+    observer.observe(element, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["contenteditable"] });
+    element.addEventListener("beforeinput", beforeInput);
+    element.addEventListener("input", input);
+    element.addEventListener("paste", unsupported);
+    element.addEventListener("drop", unsupported);
+    element.addEventListener("compositionstart", composing);
+  }
   const ready = connect();
   return Object.freeze({
     element, ready,
     get state() { connected(); return state; },
-    get context() { return current()?.context ?? null; },
+    get context() { return renderer ? currentKeyed() : current()?.context ?? null; },
     get editable() { return editableNow(); },
     get lastOutcome() { return last; },
     setEditable(value: boolean) {
       if (!connected()) return;
+      if (renderer) { editableNow(); return; } // keyed projection remains read-only
       allowed = value === true;
       if (!allowed) { permission = Object.freeze({}); cancelUnstarted(); }
       editableNow();
