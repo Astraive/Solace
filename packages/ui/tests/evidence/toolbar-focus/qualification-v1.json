@@ -1,0 +1,2502 @@
+{
+  "acceptedBase": {
+    "revision": "d0a3c04356ad921ff1d2c075727664ebbb3b858e",
+    "tree": "1b92add2014ae306b13e56faa22923d922f7feaf"
+  },
+  "actualBrowser": {
+    "actualStatus": "Pass",
+    "allRequestsLocal": true,
+    "artifact": {
+      "inputCount": 45,
+      "js": {
+        "bytes": 273884,
+        "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+      },
+      "metafile": {
+        "bytes": 44563,
+        "sha256": "6217fe3a210c82993635cead3e37deadf9df8ed8d413ba20f79693b5101e88e4"
+      },
+      "outputImports": 0,
+      "sdkCoreAndReact": true
+    },
+    "browserArtifact": {
+      "bytes": 229550936,
+      "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+    },
+    "browserExecuted": true,
+    "browserVersion": "156.0.8078.159",
+    "bunArtifact": {
+      "bytes": 159201928,
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "bunRevision": "1.5.0+9749a871a",
+    "console": [],
+    "dependencies": {
+      "@ui-sdk/core": {
+        "manifest": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "version": "0.1.0-beta.26"
+      },
+      "@ui-sdk/react": {
+        "manifest": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        },
+        "version": "0.1.0-beta.26"
+      },
+      "core/dist/components/toolbar/toolbar.d.ts": {
+        "bytes": 15201,
+        "sha256": "b96b10b949de0eade73ee218bcd86d3baffc9d86ddd09679660474b861d8c647"
+      },
+      "core/dist/components/toolbar/toolbar.js": {
+        "bytes": 11948,
+        "sha256": "a39f76e1f57fdf81b405b39aa022dd23164dc9113fe92cc239e68ffd9e0a98f6"
+      },
+      "core/dist/foundation/focus/collection.js": {
+        "bytes": 3036,
+        "sha256": "b1a9411206c1554c8c2f5e545d9d015f62e927a0303a8f36e8aecde38b92255d"
+      },
+      "core/dist/foundation/focus/roving-focus.js": {
+        "bytes": 11882,
+        "sha256": "1c1b7bb4307e4fc8ef0d26a1f99c37729fb401420c699a54222905a11ced736d"
+      },
+      "core/package.json": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "react": {
+        "manifest": {
+          "bytes": 1242,
+          "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+        },
+        "version": "19.3.1"
+      },
+      "react-dom": {
+        "manifest": {
+          "bytes": 3054,
+          "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+        },
+        "version": "19.3.1"
+      },
+      "react/dist/toolbar.d.ts": {
+        "bytes": 2248,
+        "sha256": "8467ca4e92fc24c852461a03883972c43489c41cf5ddfaef3aa846ad00fca2c1"
+      },
+      "react/dist/toolbar.js": {
+        "bytes": 1448,
+        "sha256": "a173afd8b62c769342492bbf28954870a7dfa508448deb1ee239361161c5f1c6"
+      },
+      "react/docs/components/toolbar.md": {
+        "bytes": 25509,
+        "sha256": "a0406079753370ff2ee850a2087df647c7fd932d6ce48dfbfbbd2f0e5afd2292"
+      },
+      "react/package.json": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      }
+    },
+    "engineSupplied": false,
+    "forcedReadability": {
+      "offMixed": {
+        "ledger": [],
+        "pixelReader": {
+          "name": "Pillow",
+          "version": "13.0.0"
+        },
+        "readable": true,
+        "reference": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "rows": [
+          {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "id": "show-grid",
+            "pressed": "false",
+            "spans": [
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    327,
+                    77,
+                    346,
+                    93
+                  ],
+                  "systemFace": 171,
+                  "systemTextInk": 36,
+                  "total": 304
+                },
+                "rect": {
+                  "bottom": 92.875,
+                  "left": 327.03125,
+                  "right": 345.875,
+                  "top": 77.875
+                },
+                "text": "Off"
+              },
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    351,
+                    76,
+                    423,
+                    95
+                  ],
+                  "systemFace": 984,
+                  "systemTextInk": 25,
+                  "total": 1368
+                },
+                "rect": {
+                  "bottom": 94.75,
+                  "left": 351.875,
+                  "right": 422.375,
+                  "top": 76
+                },
+                "text": "Show grid"
+              }
+            ]
+          },
+          {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "id": "show-guide",
+            "pressed": "mixed",
+            "spans": [
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    574,
+                    77,
+                    611,
+                    93
+                  ],
+                  "systemFace": 355,
+                  "systemTextInk": 52,
+                  "total": 592
+                },
+                "rect": {
+                  "bottom": 92.875,
+                  "left": 574.390625,
+                  "right": 610.765625,
+                  "top": 77.875
+                },
+                "text": "Mixed"
+              },
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    616,
+                    76,
+                    699,
+                    95
+                  ],
+                  "systemFace": 1145,
+                  "systemTextInk": 37,
+                  "total": 1577
+                },
+                "rect": {
+                  "bottom": 94.75,
+                  "left": 616.765625,
+                  "right": 698.796875,
+                  "top": 76
+                },
+                "text": "Show guide"
+              }
+            ]
+          }
+        ],
+        "screenshot": {
+          "bytes": 18139,
+          "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+        }
+      },
+      "onMixed": {
+        "ledger": [],
+        "pixelReader": {
+          "name": "Pillow",
+          "version": "13.0.0"
+        },
+        "readable": true,
+        "reference": {
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "rows": [
+          {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "id": "show-grid",
+            "pressed": "true",
+            "spans": [
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    327,
+                    77,
+                    345,
+                    93
+                  ],
+                  "systemFace": 184,
+                  "systemTextInk": 26,
+                  "total": 288
+                },
+                "rect": {
+                  "bottom": 92.875,
+                  "left": 327.03125,
+                  "right": 344.46875,
+                  "top": 77.875
+                },
+                "text": "On"
+              },
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    350,
+                    76,
+                    421,
+                    95
+                  ],
+                  "systemFace": 974,
+                  "systemTextInk": 16,
+                  "total": 1349
+                },
+                "rect": {
+                  "bottom": 94.75,
+                  "left": 350.46875,
+                  "right": 420.96875,
+                  "top": 76
+                },
+                "text": "Show grid"
+              }
+            ]
+          },
+          {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)",
+            "id": "show-guide",
+            "pressed": "mixed",
+            "spans": [
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    572,
+                    77,
+                    610,
+                    93
+                  ],
+                  "systemFace": 374,
+                  "systemTextInk": 55,
+                  "total": 608
+                },
+                "rect": {
+                  "bottom": 92.875,
+                  "left": 572.984375,
+                  "right": 609.359375,
+                  "top": 77.875
+                },
+                "text": "Mixed"
+              },
+              {
+                "color": "rgb(0, 0, 0)",
+                "cropPixels": {
+                  "bounds": [
+                    615,
+                    76,
+                    698,
+                    95
+                  ],
+                  "systemFace": 1128,
+                  "systemTextInk": 47,
+                  "total": 1577
+                },
+                "rect": {
+                  "bottom": 94.75,
+                  "left": 615.359375,
+                  "right": 697.390625,
+                  "top": 76
+                },
+                "text": "Show guide"
+              }
+            ]
+          }
+        ],
+        "screenshot": {
+          "bytes": 18320,
+          "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+        }
+      }
+    },
+    "forcedReduced": {
+      "active": "show-guide",
+      "animation": "0s",
+      "color": "rgba(5, 0, 73, 0.8)",
+      "cue": "Mixed",
+      "forced": true,
+      "outline": "solid",
+      "pressed": "mixed",
+      "reduced": true,
+      "screenshot": {
+        "bytes": 18139,
+        "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+      },
+      "transition": "0s",
+      "width": "2px"
+    },
+    "independentBank": {
+      "bytes": 26464,
+      "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+    },
+    "interpretation": "current joined full79 + readable forced raster",
+    "metafile": {
+      "original": {
+        "bytes": 44563,
+        "sha256": "6217fe3a210c82993635cead3e37deadf9df8ed8d413ba20f79693b5101e88e4"
+      },
+      "retained": "current-metafile.json.gz",
+      "stored": {
+        "bytes": 2487,
+        "sha256": "fc03cbf711f98921749e82ae917a0e0e97ce3bbad3c7dc3bfb9b7a44f453ebff"
+      }
+    },
+    "observedRows": [
+      {
+        "id": "horizontal-ltr-loop",
+        "rows": 15
+      },
+      {
+        "id": "horizontal-rtl-loop",
+        "rows": 11
+      },
+      {
+        "id": "vertical",
+        "rows": 12
+      },
+      {
+        "id": "horizontal-no-wrap",
+        "rows": 6
+      },
+      {
+        "id": "ordinary-native-tab-mode",
+        "rows": 11
+      },
+      {
+        "id": "controlled-proposals",
+        "rows": 7
+      },
+      {
+        "id": "dynamic-stable-focus",
+        "rows": 11
+      },
+      {
+        "id": "composition-and-key-ownership",
+        "rows": 6
+      }
+    ],
+    "pageErrors": [],
+    "playwright": "1.62.0",
+    "publicStyles": {
+      "solace-ui/theme.css": {
+        "identity": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "path": "packages/ui/src/theme.css"
+      },
+      "solace-ui/toolbar.css": {
+        "identity": {
+          "bytes": 2742,
+          "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+        },
+        "path": "packages/ui/src/toolbar.css"
+      }
+    },
+    "receipt": {
+      "original": {
+        "bytes": 297249,
+        "sha256": "565c8e1883c223db2269fd60d93fd551b9ef397925bf56cb4a0014e30aa1e6f6"
+      },
+      "retained": "current-browser-receipt.json.gz",
+      "stored": {
+        "bytes": 11630,
+        "sha256": "9518eb472b44eff3807a49bc53b143ea7ec19b2fdc558b4e7bdeb893bfde7ce6"
+      }
+    },
+    "requestPaths": [
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js"
+    ],
+    "runSelection": "whole-bank",
+    "sandboxActualArgsVerified": true,
+    "schema": "solace.ui010-toolbar-browser.v1",
+    "scope": "Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.",
+    "screenshots": [
+      {
+        "original": {
+          "bytes": 18290,
+          "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+        },
+        "retained": "current-controlled.png",
+        "stored": {
+          "bytes": 18290,
+          "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+        }
+      },
+      {
+        "original": {
+          "bytes": 18320,
+          "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+        },
+        "retained": "current-forced-on.png",
+        "stored": {
+          "bytes": 18320,
+          "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+        }
+      },
+      {
+        "original": {
+          "bytes": 18139,
+          "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+        },
+        "retained": "current-forced.png",
+        "stored": {
+          "bytes": 18139,
+          "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+        }
+      }
+    ],
+    "served": {
+      "/": {
+        "bytes": 707,
+        "mime": "text/html; charset=utf-8",
+        "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+      },
+      "/fixture.js": {
+        "bytes": 273884,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+      },
+      "/theme.css": {
+        "bytes": 948,
+        "mime": "text/css; charset=utf-8",
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "/toolbar.css": {
+        "bytes": 2742,
+        "mime": "text/css; charset=utf-8",
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      }
+    },
+    "servedPaths": [
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/theme.css",
+      "/toolbar.css",
+      "/fixture.js",
+      "/",
+      "/toolbar.css",
+      "/theme.css",
+      "/fixture.js"
+    ],
+    "source": {
+      "acceptedSource": {
+        "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+        "revision": "d0a3c04356ad921ff1d2c075727664ebbb3b858e",
+        "tree": "1b92add2014ae306b13e56faa22923d922f7feaf"
+      },
+      "historicalSource": {
+        "expectations": {
+          "bytes": 26464,
+          "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+        },
+        "provenance": {
+          "bytes": 2081,
+          "sha256": "1fec18e3d01c25acffedcd5455a5b32c1748d66b3cd98aac26fd2c19da882952"
+        },
+        "revision": "a5690df1b640053ac842184cc9faa429b2183be6",
+        "tree": "c077725528347c857f948bcea8a460955acd1478"
+      },
+      "joinedAdmission": {
+        "bytes": 5635,
+        "sha256": "b5d0a6269be5f1da754631c6ddf9530ef312b7c5737dad4e6dbde4d6c6d7aa51"
+      },
+      "pins": {
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "docs/architecture/monorepo-layout.md": {
+          "bytes": 5481,
+          "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+        },
+        "docs/standards/design-system.md": {
+          "bytes": 3839,
+          "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+        },
+        "package.json": {
+          "bytes": 471,
+          "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1590,
+          "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+        },
+        "packages/ui/src/Button.tsx": {
+          "bytes": 3210,
+          "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+        },
+        "packages/ui/src/ThemeProvider.tsx": {
+          "bytes": 1766,
+          "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+        },
+        "packages/ui/src/ToggleButton.tsx": {
+          "bytes": 833,
+          "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+        },
+        "packages/ui/src/Toolbar.tsx": {
+          "bytes": 11200,
+          "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+        },
+        "packages/ui/src/buttons.css": {
+          "bytes": 2955,
+          "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+        },
+        "packages/ui/src/buttons.tsx": {
+          "bytes": 144,
+          "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+        },
+        "packages/ui/src/selection-control.tsx": {
+          "bytes": 774,
+          "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+        },
+        "packages/ui/src/selection-controls.css": {
+          "bytes": 1887,
+          "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+        },
+        "packages/ui/src/selection-controls.tsx": {
+          "bytes": 289,
+          "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+        },
+        "packages/ui/src/theme.css": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "packages/ui/src/toolbar.css": {
+          "bytes": 2742,
+          "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+        },
+        "packages/ui/tests/toolbar-focus.test.tsx": {
+          "bytes": 4102,
+          "sha256": "6456ae6d9dd19e4eccfe41ad279f3037b9e9ab0612553e785e3e719aec0830eb"
+        },
+        "packages/ui/tests/toolbar-focus/fixture.html": {
+          "bytes": 707,
+          "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+        },
+        "packages/ui/tests/toolbar-focus/fixture.tsx": {
+          "bytes": 5376,
+          "sha256": "7c467cd6949dc8e1bf70c0446f2a30803ce11616415c96e2de340cf748bf31f2"
+        },
+        "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+          "bytes": 26464,
+          "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+        },
+        "packages/ui/tests/toolbar-focus/joined-admission-v1.json": {
+          "bytes": 5635,
+          "sha256": "b5d0a6269be5f1da754631c6ddf9530ef312b7c5737dad4e6dbde4d6c6d7aa51"
+        },
+        "packages/ui/tests/toolbar-focus/joined-procedure-v1.json": {
+          "bytes": 533,
+          "sha256": "578ad72d71b6b179e0e4a3ab9f8505fa23060373112b6859570ff8a9201af0e4"
+        },
+        "packages/ui/tests/toolbar-focus/provenance.json": {
+          "bytes": 2081,
+          "sha256": "1fec18e3d01c25acffedcd5455a5b32c1748d66b3cd98aac26fd2c19da882952"
+        },
+        "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+          "bytes": 33415,
+          "sha256": "d73574df70d431b908f5e930886af6bd1d47c2f0288bdb0646605688c2da1ce7"
+        },
+        "packages/ui/tests/toolbar-focus/tsconfig.json": {
+          "bytes": 213,
+          "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+        },
+        "packages/ui/tsconfig.web-test.json": {
+          "bytes": 913,
+          "sha256": "dc18dbb2f6244a6e66012ca3b474100edb9e8e896f8e57e09ab0dd2125d14e0d"
+        },
+        "packages/ui/tsconfig.web.json": {
+          "bytes": 399,
+          "sha256": "1923fdcc93b6f3306a3e8ec4f4afc22bce5f15bc9bd8f7f079aad7d6a31d3fc7"
+        }
+      },
+      "registrationSource": {
+        "revision": "4894c6ee8e303906f75c93575358f4184f606c14",
+        "tree": "44a18c058380253d4135ec846cc0b5c087160681"
+      },
+      "revision": "ec68dea870dcfc03bb407687fd0112902335fd71",
+      "rootLock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "tree": "2d7e7fdce5a869f2ff48d90c7b4759466591726e"
+    },
+    "sourceUnchanged": true,
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "actual-fixture-build",
+        "log": {
+          "bytes": 67,
+          "sha256": "499fbf561bbae30994a1037df78fc9c935a72036bc211554b8b78b73c13d9294"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "public-style-resolution",
+        "log": {
+          "bytes": 82,
+          "sha256": "3342d4c812e514fe721e9fd3d4c88188ebc18b03b36c84cf95c33397f96d58b0"
+        }
+      }
+    ],
+    "totalObservedRows": 79,
+    "viewport": {
+      "height": 650,
+      "width": 900
+    }
+  },
+  "distinctHistoricalActual": {
+    "prior-forced-green": {
+      "actualStatus": "Pass",
+      "allRequestsLocal": true,
+      "artifact": {
+        "inputCount": 45,
+        "js": {
+          "bytes": 273884,
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "metafile": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserArtifact": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "bunArtifact": {
+        "bytes": 159201928,
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "bunRevision": "1.5.0+9749a871a",
+      "console": [],
+      "dependencies": {
+        "@ui-sdk/core": {
+          "manifest": {
+            "bytes": 11641,
+            "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "@ui-sdk/react": {
+          "manifest": {
+            "bytes": 8701,
+            "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "core/dist/components/toolbar/toolbar.d.ts": {
+          "bytes": 15201,
+          "sha256": "b96b10b949de0eade73ee218bcd86d3baffc9d86ddd09679660474b861d8c647"
+        },
+        "core/dist/components/toolbar/toolbar.js": {
+          "bytes": 11948,
+          "sha256": "a39f76e1f57fdf81b405b39aa022dd23164dc9113fe92cc239e68ffd9e0a98f6"
+        },
+        "core/dist/foundation/focus/collection.js": {
+          "bytes": 3036,
+          "sha256": "b1a9411206c1554c8c2f5e545d9d015f62e927a0303a8f36e8aecde38b92255d"
+        },
+        "core/dist/foundation/focus/roving-focus.js": {
+          "bytes": 11882,
+          "sha256": "1c1b7bb4307e4fc8ef0d26a1f99c37729fb401420c699a54222905a11ced736d"
+        },
+        "core/package.json": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "react": {
+          "manifest": {
+            "bytes": 1242,
+            "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+          },
+          "version": "19.3.1"
+        },
+        "react-dom": {
+          "manifest": {
+            "bytes": 3054,
+            "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+          },
+          "version": "19.3.1"
+        },
+        "react/dist/toolbar.d.ts": {
+          "bytes": 2248,
+          "sha256": "8467ca4e92fc24c852461a03883972c43489c41cf5ddfaef3aa846ad00fca2c1"
+        },
+        "react/dist/toolbar.js": {
+          "bytes": 1448,
+          "sha256": "a173afd8b62c769342492bbf28954870a7dfa508448deb1ee239361161c5f1c6"
+        },
+        "react/docs/components/toolbar.md": {
+          "bytes": 25509,
+          "sha256": "a0406079753370ff2ee850a2087df647c7fd932d6ce48dfbfbbd2f0e5afd2292"
+        },
+        "react/package.json": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        }
+      },
+      "engineSupplied": false,
+      "forcedReadability": {
+        "offMixed": {
+          "ledger": [],
+          "pixelReader": {
+            "name": "Pillow",
+            "version": "13.0.0"
+          },
+          "readable": true,
+          "reference": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "rows": [
+            {
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "id": "show-grid",
+              "pressed": "false",
+              "spans": [
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      327,
+                      77,
+                      346,
+                      93
+                    ],
+                    "systemFace": 171,
+                    "systemTextInk": 36,
+                    "total": 304
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 327.03125,
+                    "right": 345.875,
+                    "top": 77.875
+                  },
+                  "text": "Off"
+                },
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      351,
+                      76,
+                      423,
+                      95
+                    ],
+                    "systemFace": 984,
+                    "systemTextInk": 25,
+                    "total": 1368
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 351.875,
+                    "right": 422.375,
+                    "top": 76
+                  },
+                  "text": "Show grid"
+                }
+              ]
+            },
+            {
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "id": "show-guide",
+              "pressed": "mixed",
+              "spans": [
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      574,
+                      77,
+                      611,
+                      93
+                    ],
+                    "systemFace": 355,
+                    "systemTextInk": 52,
+                    "total": 592
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 574.390625,
+                    "right": 610.765625,
+                    "top": 77.875
+                  },
+                  "text": "Mixed"
+                },
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      616,
+                      76,
+                      699,
+                      95
+                    ],
+                    "systemFace": 1145,
+                    "systemTextInk": 37,
+                    "total": 1577
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 616.765625,
+                    "right": 698.796875,
+                    "top": 76
+                  },
+                  "text": "Show guide"
+                }
+              ]
+            }
+          ],
+          "screenshot": {
+            "bytes": 18139,
+            "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+          }
+        },
+        "onMixed": {
+          "ledger": [],
+          "pixelReader": {
+            "name": "Pillow",
+            "version": "13.0.0"
+          },
+          "readable": true,
+          "reference": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "rows": [
+            {
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "id": "show-grid",
+              "pressed": "true",
+              "spans": [
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      327,
+                      77,
+                      345,
+                      93
+                    ],
+                    "systemFace": 184,
+                    "systemTextInk": 26,
+                    "total": 288
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 327.03125,
+                    "right": 344.46875,
+                    "top": 77.875
+                  },
+                  "text": "On"
+                },
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      350,
+                      76,
+                      421,
+                      95
+                    ],
+                    "systemFace": 974,
+                    "systemTextInk": 16,
+                    "total": 1349
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 350.46875,
+                    "right": 420.96875,
+                    "top": 76
+                  },
+                  "text": "Show grid"
+                }
+              ]
+            },
+            {
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "id": "show-guide",
+              "pressed": "mixed",
+              "spans": [
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      572,
+                      77,
+                      610,
+                      93
+                    ],
+                    "systemFace": 374,
+                    "systemTextInk": 55,
+                    "total": 608
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 572.984375,
+                    "right": 609.359375,
+                    "top": 77.875
+                  },
+                  "text": "Mixed"
+                },
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      615,
+                      76,
+                      698,
+                      95
+                    ],
+                    "systemFace": 1128,
+                    "systemTextInk": 47,
+                    "total": 1577
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 615.359375,
+                    "right": 697.390625,
+                    "top": 76
+                  },
+                  "text": "Show guide"
+                }
+              ]
+            }
+          ],
+          "screenshot": {
+            "bytes": 18320,
+            "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+          }
+        }
+      },
+      "forcedReduced": {
+        "active": "show-guide",
+        "animation": "0s",
+        "color": "rgba(5, 0, 73, 0.8)",
+        "cue": "Mixed",
+        "forced": true,
+        "outline": "solid",
+        "pressed": "mixed",
+        "reduced": true,
+        "screenshot": {
+          "bytes": 18139,
+          "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+        },
+        "transition": "0s",
+        "width": "2px"
+      },
+      "independentBank": {
+        "bytes": 26464,
+        "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+      },
+      "interpretation": "historical focused raster correction only",
+      "metafile": {
+        "original": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "retained": "prior-forced-green-metafile.json.gz",
+        "stored": {
+          "bytes": 2480,
+          "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+        }
+      },
+      "observedRows": [],
+      "pageErrors": [],
+      "playwright": "1.62.0",
+      "receipt": {
+        "original": {
+          "bytes": 13217,
+          "sha256": "eec8159aab892194329d857af67b2f6177845af30951b7e5023125fcfcfd62d2"
+        },
+        "retained": "prior-forced-green-browser-receipt.json.gz",
+        "stored": {
+          "bytes": 3322,
+          "sha256": "a8179d086164bae7b2d69ab38875c669ade374b785651eee7c1662dbca26736f"
+        }
+      },
+      "requestPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "runSelection": "forced-only",
+      "sandboxActualArgsVerified": true,
+      "schema": "solace.ui010-toolbar-browser.v1",
+      "scope": "Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.",
+      "screenshots": [
+        {
+          "original": {
+            "bytes": 18320,
+            "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+          },
+          "retained": "prior-forced-green-forced-on.png",
+          "stored": {
+            "bytes": 18320,
+            "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+          }
+        },
+        {
+          "original": {
+            "bytes": 18139,
+            "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+          },
+          "retained": "prior-forced-green-forced.png",
+          "stored": {
+            "bytes": 18139,
+            "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+          }
+        }
+      ],
+      "served": {
+        "/": {
+          "bytes": 707,
+          "mime": "text/html; charset=utf-8",
+          "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+        },
+        "/fixture.js": {
+          "bytes": 273884,
+          "mime": "text/javascript; charset=utf-8",
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "/theme.css": {
+          "bytes": 948,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "/toolbar.css": {
+          "bytes": 2742,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+        }
+      },
+      "servedPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "source": {
+        "acceptedSource": "bea21f5239a28506152764409e10ec9093f5b893",
+        "acceptedTree": "418f171eada45b614e86b3b6d68383161e8b6efc",
+        "pins": {
+          "packages/ui/src/Toolbar.tsx": {
+            "bytes": 11200,
+            "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+          },
+          "packages/ui/src/toolbar.css": {
+            "bytes": 2742,
+            "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+          },
+          "packages/ui/tests/toolbar-focus.test.tsx": {
+            "bytes": 3125,
+            "sha256": "70ed6871320903db3856d783b05b1a19d8c1b4190ec785fe98f43a938e916094"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.html": {
+            "bytes": 707,
+            "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.tsx": {
+            "bytes": 5391,
+            "sha256": "93851545367571833914e5746fbb223cc74053f94f648014da381311c3ced62f"
+          },
+          "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+            "bytes": 26464,
+            "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+          },
+          "packages/ui/tests/toolbar-focus/provenance.json": {
+            "bytes": 2081,
+            "sha256": "1fec18e3d01c25acffedcd5455a5b32c1748d66b3cd98aac26fd2c19da882952"
+          },
+          "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+            "bytes": 26813,
+            "sha256": "3de4f1ce0dbf34668a4deb11c935f71f807799fc8bd75a7714cf7b776da7793c"
+          },
+          "packages/ui/tests/toolbar-focus/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+          }
+        },
+        "revision": "a5690df1b640053ac842184cc9faa429b2183be6",
+        "rootLock": {
+          "bytes": 3326,
+          "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+        },
+        "tree": "c077725528347c857f948bcea8a460955acd1478"
+      },
+      "sourceUnchanged": true,
+      "steps": [
+        {
+          "exitCode": 0,
+          "id": "actual-fixture-build",
+          "log": {
+            "bytes": 67,
+            "sha256": "fa15a99127ec5e9cbec483d7c92b55ba8b09cc494d0636a3d31a5706d5469972"
+          }
+        }
+      ],
+      "totalObservedRows": 0,
+      "viewport": {
+        "height": 650,
+        "width": 900
+      }
+    },
+    "prior-forced-red": {
+      "actualStatus": "Fail",
+      "artifact": {
+        "inputCount": 45,
+        "js": {
+          "bytes": 273884,
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "metafile": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserArtifact": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "bunArtifact": {
+        "bytes": 159201928,
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "bunRevision": "1.5.0+9749a871a",
+      "console": [],
+      "dependencies": {
+        "@ui-sdk/core": {
+          "manifest": {
+            "bytes": 11641,
+            "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "@ui-sdk/react": {
+          "manifest": {
+            "bytes": 8701,
+            "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "core/dist/components/toolbar/toolbar.d.ts": {
+          "bytes": 15201,
+          "sha256": "b96b10b949de0eade73ee218bcd86d3baffc9d86ddd09679660474b861d8c647"
+        },
+        "core/dist/components/toolbar/toolbar.js": {
+          "bytes": 11948,
+          "sha256": "a39f76e1f57fdf81b405b39aa022dd23164dc9113fe92cc239e68ffd9e0a98f6"
+        },
+        "core/dist/foundation/focus/collection.js": {
+          "bytes": 3036,
+          "sha256": "b1a9411206c1554c8c2f5e545d9d015f62e927a0303a8f36e8aecde38b92255d"
+        },
+        "core/dist/foundation/focus/roving-focus.js": {
+          "bytes": 11882,
+          "sha256": "1c1b7bb4307e4fc8ef0d26a1f99c37729fb401420c699a54222905a11ced736d"
+        },
+        "core/package.json": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "react": {
+          "manifest": {
+            "bytes": 1242,
+            "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+          },
+          "version": "19.3.1"
+        },
+        "react-dom": {
+          "manifest": {
+            "bytes": 3054,
+            "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+          },
+          "version": "19.3.1"
+        },
+        "react/dist/toolbar.d.ts": {
+          "bytes": 2248,
+          "sha256": "8467ca4e92fc24c852461a03883972c43489c41cf5ddfaef3aa846ad00fca2c1"
+        },
+        "react/dist/toolbar.js": {
+          "bytes": 1448,
+          "sha256": "a173afd8b62c769342492bbf28954870a7dfa508448deb1ee239361161c5f1c6"
+        },
+        "react/docs/components/toolbar.md": {
+          "bytes": 25509,
+          "sha256": "a0406079753370ff2ee850a2087df647c7fd932d6ce48dfbfbbd2f0e5afd2292"
+        },
+        "react/package.json": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        }
+      },
+      "engineSupplied": false,
+      "failureCode": "forced-text-raster-ink",
+      "failureScreenshot": {
+        "bytes": 16802,
+        "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+      },
+      "failureStage": "forced-readable-labels",
+      "forcedReadability": {
+        "offMixed": {
+          "ledger": [],
+          "pixelReader": {
+            "name": "Pillow",
+            "version": "13.0.0"
+          },
+          "readable": false,
+          "reference": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "rows": [
+            {
+              "background": "rgb(255, 255, 255)",
+              "color": "rgb(0, 0, 0)",
+              "id": "show-grid",
+              "pressed": "false",
+              "spans": [
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      327,
+                      77,
+                      346,
+                      93
+                    ],
+                    "systemFace": 171,
+                    "systemTextInk": 36,
+                    "total": 304
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 327.03125,
+                    "right": 345.875,
+                    "top": 77.875
+                  },
+                  "text": "Off"
+                },
+                {
+                  "color": "rgb(0, 0, 0)",
+                  "cropPixels": {
+                    "bounds": [
+                      351,
+                      76,
+                      423,
+                      95
+                    ],
+                    "systemFace": 984,
+                    "systemTextInk": 25,
+                    "total": 1368
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 351.875,
+                    "right": 422.375,
+                    "top": 76
+                  },
+                  "text": "Show grid"
+                }
+              ]
+            },
+            {
+              "background": "rgba(5, 0, 73, 0.8)",
+              "color": "rgb(255, 255, 255)",
+              "id": "show-guide",
+              "pressed": "mixed",
+              "spans": [
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      574,
+                      77,
+                      611,
+                      93
+                    ],
+                    "systemFace": 560,
+                    "systemTextInk": 0,
+                    "total": 592
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 574.390625,
+                    "right": 610.765625,
+                    "top": 77.875
+                  },
+                  "text": "Mixed"
+                },
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      616,
+                      76,
+                      699,
+                      95
+                    ],
+                    "systemFace": 1539,
+                    "systemTextInk": 0,
+                    "total": 1577
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 616.765625,
+                    "right": 698.796875,
+                    "top": 76
+                  },
+                  "text": "Show guide"
+                }
+              ]
+            }
+          ],
+          "screenshot": {
+            "bytes": 17507,
+            "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+          }
+        },
+        "onMixed": {
+          "ledger": [],
+          "pixelReader": {
+            "name": "Pillow",
+            "version": "13.0.0"
+          },
+          "readable": false,
+          "reference": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "rows": [
+            {
+              "background": "rgba(5, 0, 73, 0.8)",
+              "color": "rgb(255, 255, 255)",
+              "id": "show-grid",
+              "pressed": "true",
+              "spans": [
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      327,
+                      77,
+                      345,
+                      93
+                    ],
+                    "systemFace": 256,
+                    "systemTextInk": 0,
+                    "total": 288
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 327.03125,
+                    "right": 344.46875,
+                    "top": 77.875
+                  },
+                  "text": "On"
+                },
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      350,
+                      76,
+                      421,
+                      95
+                    ],
+                    "systemFace": 1311,
+                    "systemTextInk": 0,
+                    "total": 1349
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 350.46875,
+                    "right": 420.96875,
+                    "top": 76
+                  },
+                  "text": "Show grid"
+                }
+              ]
+            },
+            {
+              "background": "rgba(5, 0, 73, 0.8)",
+              "color": "rgb(255, 255, 255)",
+              "id": "show-guide",
+              "pressed": "mixed",
+              "spans": [
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      572,
+                      77,
+                      610,
+                      93
+                    ],
+                    "systemFace": 576,
+                    "systemTextInk": 0,
+                    "total": 608
+                  },
+                  "rect": {
+                    "bottom": 92.875,
+                    "left": 572.984375,
+                    "right": 609.359375,
+                    "top": 77.875
+                  },
+                  "text": "Mixed"
+                },
+                {
+                  "color": "rgb(255, 255, 255)",
+                  "cropPixels": {
+                    "bounds": [
+                      615,
+                      76,
+                      698,
+                      95
+                    ],
+                    "systemFace": 1539,
+                    "systemTextInk": 0,
+                    "total": 1577
+                  },
+                  "rect": {
+                    "bottom": 94.75,
+                    "left": 615.359375,
+                    "right": 697.390625,
+                    "top": 76
+                  },
+                  "text": "Show guide"
+                }
+              ]
+            }
+          ],
+          "screenshot": {
+            "bytes": 16802,
+            "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+          }
+        }
+      },
+      "forcedReduced": {
+        "active": "show-guide",
+        "animation": "0s",
+        "color": "rgba(5, 0, 73, 0.8)",
+        "cue": "Mixed",
+        "forced": true,
+        "outline": "solid",
+        "pressed": "mixed",
+        "reduced": true,
+        "screenshot": {
+          "bytes": 17507,
+          "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+        },
+        "transition": "0s",
+        "width": "2px"
+      },
+      "independentBank": {
+        "bytes": 26464,
+        "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+      },
+      "interpretation": "historical focused genuine forced-text-raster-ink failure",
+      "metafile": {
+        "original": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "retained": "prior-forced-red-metafile.json.gz",
+        "stored": {
+          "bytes": 2480,
+          "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+        }
+      },
+      "observedRows": [],
+      "pageErrors": [],
+      "playwright": "1.62.0",
+      "receipt": {
+        "original": {
+          "bytes": 15257,
+          "sha256": "59058ab385f13cd590325c02b779a5b5fc171f01776df69090d964e0aa420830"
+        },
+        "retained": "prior-forced-red-browser-receipt.json.gz",
+        "stored": {
+          "bytes": 3707,
+          "sha256": "6530035b1a91c4b8cafc4344fc7c1d23069dfb059626773370555ce28ca8c05a"
+        }
+      },
+      "requestPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "runSelection": "forced-only",
+      "sandboxActualArgsVerified": true,
+      "schema": "solace.ui010-toolbar-browser.v1",
+      "scope": "Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.",
+      "screenshots": [
+        {
+          "original": {
+            "bytes": 16802,
+            "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+          },
+          "retained": "prior-forced-red-failure.png",
+          "stored": {
+            "bytes": 16802,
+            "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+          }
+        },
+        {
+          "original": {
+            "bytes": 16802,
+            "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+          },
+          "retained": "prior-forced-red-forced-on.png",
+          "stored": {
+            "bytes": 16802,
+            "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+          }
+        },
+        {
+          "original": {
+            "bytes": 17507,
+            "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+          },
+          "retained": "prior-forced-red-forced.png",
+          "stored": {
+            "bytes": 17507,
+            "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+          }
+        }
+      ],
+      "served": {
+        "/": {
+          "bytes": 707,
+          "mime": "text/html; charset=utf-8",
+          "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+        },
+        "/fixture.js": {
+          "bytes": 273884,
+          "mime": "text/javascript; charset=utf-8",
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "/theme.css": {
+          "bytes": 948,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "/toolbar.css": {
+          "bytes": 2593,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "1b973c99ab86c650509321cf1586f90ff3270e7e4e4ca271ee47286a238a7d7c"
+        }
+      },
+      "servedPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "source": {
+        "acceptedSource": "bea21f5239a28506152764409e10ec9093f5b893",
+        "acceptedTree": "418f171eada45b614e86b3b6d68383161e8b6efc",
+        "pins": {
+          "packages/ui/src/Toolbar.tsx": {
+            "bytes": 11200,
+            "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+          },
+          "packages/ui/src/toolbar.css": {
+            "bytes": 2593,
+            "sha256": "1b973c99ab86c650509321cf1586f90ff3270e7e4e4ca271ee47286a238a7d7c"
+          },
+          "packages/ui/tests/toolbar-focus.test.tsx": {
+            "bytes": 3125,
+            "sha256": "70ed6871320903db3856d783b05b1a19d8c1b4190ec785fe98f43a938e916094"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.html": {
+            "bytes": 707,
+            "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.tsx": {
+            "bytes": 5391,
+            "sha256": "93851545367571833914e5746fbb223cc74053f94f648014da381311c3ced62f"
+          },
+          "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+            "bytes": 26464,
+            "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+          },
+          "packages/ui/tests/toolbar-focus/provenance.json": {
+            "bytes": 2081,
+            "sha256": "617ac65bfda9d62e24d1594072e849052833d2a103a5aabb483d4979cfe965c4"
+          },
+          "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+            "bytes": 26813,
+            "sha256": "3de4f1ce0dbf34668a4deb11c935f71f807799fc8bd75a7714cf7b776da7793c"
+          },
+          "packages/ui/tests/toolbar-focus/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+          }
+        },
+        "revision": "7d8732ea37ab9e58ff040b4a6bad03c6c3cec0f7",
+        "rootLock": {
+          "bytes": 3326,
+          "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+        },
+        "tree": "ac8b68a222c96bf465d9f3a95af5a190be3b3d1e"
+      },
+      "steps": [
+        {
+          "exitCode": 0,
+          "id": "actual-fixture-build",
+          "log": {
+            "bytes": 68,
+            "sha256": "a2f959a898270c7a381d76a4154421fd353e53f22dca873d37d2750fb62deb54"
+          }
+        }
+      ],
+      "totalObservedRows": 0,
+      "viewport": {
+        "height": 650,
+        "width": 900
+      }
+    },
+    "prior-semantic79": {
+      "actualStatus": "Pass",
+      "allRequestsLocal": true,
+      "artifact": {
+        "inputCount": 45,
+        "js": {
+          "bytes": 273884,
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "metafile": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserArtifact": {
+        "bytes": 229550936,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+      },
+      "browserExecuted": true,
+      "browserVersion": "156.0.8078.159",
+      "bunArtifact": {
+        "bytes": 159201928,
+        "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+      },
+      "bunRevision": "1.5.0+9749a871a",
+      "console": [],
+      "dependencies": {
+        "@ui-sdk/core": {
+          "manifest": {
+            "bytes": 11641,
+            "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "@ui-sdk/react": {
+          "manifest": {
+            "bytes": 8701,
+            "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "core/dist/components/toolbar/toolbar.d.ts": {
+          "bytes": 15201,
+          "sha256": "b96b10b949de0eade73ee218bcd86d3baffc9d86ddd09679660474b861d8c647"
+        },
+        "core/dist/components/toolbar/toolbar.js": {
+          "bytes": 11948,
+          "sha256": "a39f76e1f57fdf81b405b39aa022dd23164dc9113fe92cc239e68ffd9e0a98f6"
+        },
+        "core/dist/foundation/focus/collection.js": {
+          "bytes": 3036,
+          "sha256": "b1a9411206c1554c8c2f5e545d9d015f62e927a0303a8f36e8aecde38b92255d"
+        },
+        "core/dist/foundation/focus/roving-focus.js": {
+          "bytes": 11882,
+          "sha256": "1c1b7bb4307e4fc8ef0d26a1f99c37729fb401420c699a54222905a11ced736d"
+        },
+        "core/package.json": {
+          "bytes": 11641,
+          "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+        },
+        "react": {
+          "manifest": {
+            "bytes": 1242,
+            "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+          },
+          "version": "19.3.1"
+        },
+        "react-dom": {
+          "manifest": {
+            "bytes": 3054,
+            "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+          },
+          "version": "19.3.1"
+        },
+        "react/dist/toolbar.d.ts": {
+          "bytes": 2248,
+          "sha256": "8467ca4e92fc24c852461a03883972c43489c41cf5ddfaef3aa846ad00fca2c1"
+        },
+        "react/dist/toolbar.js": {
+          "bytes": 1448,
+          "sha256": "a173afd8b62c769342492bbf28954870a7dfa508448deb1ee239361161c5f1c6"
+        },
+        "react/docs/components/toolbar.md": {
+          "bytes": 25509,
+          "sha256": "a0406079753370ff2ee850a2087df647c7fd932d6ce48dfbfbbd2f0e5afd2292"
+        },
+        "react/package.json": {
+          "bytes": 8701,
+          "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+        }
+      },
+      "engineSupplied": false,
+      "forcedReduced": {
+        "active": "show-guide",
+        "animation": "0s",
+        "color": "rgba(5, 0, 73, 0.8)",
+        "cue": "Mixed",
+        "forced": true,
+        "outline": "solid",
+        "pressed": "mixed",
+        "reduced": true,
+        "screenshot": {
+          "bytes": 17507,
+          "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+        },
+        "transition": "0s",
+        "width": "2px"
+      },
+      "independentBank": {
+        "bytes": 26464,
+        "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+      },
+      "interpretation": "historical functional 79 Pass; visual qualification HOLD, selected captions absent in actual forced-color image",
+      "metafile": {
+        "original": {
+          "bytes": 44579,
+          "sha256": "c6e33710a0bca59d5976b28bbabc7b6b0913ecb1326712beca0aa2bf49c7b488"
+        },
+        "retained": "prior-semantic79-metafile.json.gz",
+        "stored": {
+          "bytes": 2480,
+          "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+        }
+      },
+      "observedRows": [
+        {
+          "id": "horizontal-ltr-loop",
+          "rows": 15
+        },
+        {
+          "id": "horizontal-rtl-loop",
+          "rows": 11
+        },
+        {
+          "id": "vertical",
+          "rows": 12
+        },
+        {
+          "id": "horizontal-no-wrap",
+          "rows": 6
+        },
+        {
+          "id": "ordinary-native-tab-mode",
+          "rows": 11
+        },
+        {
+          "id": "controlled-proposals",
+          "rows": 7
+        },
+        {
+          "id": "dynamic-stable-focus",
+          "rows": 11
+        },
+        {
+          "id": "composition-and-key-ownership",
+          "rows": 6
+        }
+      ],
+      "pageErrors": [],
+      "playwright": "1.62.0",
+      "receipt": {
+        "original": {
+          "bytes": 286728,
+          "sha256": "66f475ad21907a9135da366e7c5fcf09bde42ee6c31ce86ba05f2e745a2bff22"
+        },
+        "retained": "prior-semantic79-browser-receipt.json.gz",
+        "stored": {
+          "bytes": 9684,
+          "sha256": "0824bf64e15b0b6ba51ddb642f208f4f7439924222ccabe754844ea1a4a6289b"
+        }
+      },
+      "requestPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "sandboxActualArgsVerified": true,
+      "schema": "solace.ui010-toolbar-browser.v1",
+      "scope": "Original local pinned React/Chromium toolbar focus/native trusted keyboard and controlled proposals, scripted composition contrasts (not real IME), no engine supplied, no physical screen-reader speech, agent, desktop or performance qualification.",
+      "screenshots": [
+        {
+          "original": {
+            "bytes": 18290,
+            "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+          },
+          "retained": "prior-semantic79-controlled.png",
+          "stored": {
+            "bytes": 18290,
+            "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+          }
+        },
+        {
+          "original": {
+            "bytes": 17507,
+            "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+          },
+          "retained": "prior-semantic79-forced.png",
+          "stored": {
+            "bytes": 17507,
+            "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+          }
+        }
+      ],
+      "served": {
+        "/": {
+          "bytes": 707,
+          "mime": "text/html; charset=utf-8",
+          "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+        },
+        "/fixture.js": {
+          "bytes": 273884,
+          "mime": "text/javascript; charset=utf-8",
+          "sha256": "1e0026a37a5129b7bd91ccdc3b862bfc9d681c81224b36772edd38c42b8cba6e"
+        },
+        "/theme.css": {
+          "bytes": 948,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "/toolbar.css": {
+          "bytes": 2593,
+          "mime": "text/css; charset=utf-8",
+          "sha256": "1b973c99ab86c650509321cf1586f90ff3270e7e4e4ca271ee47286a238a7d7c"
+        }
+      },
+      "servedPaths": [
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js",
+        "/",
+        "/theme.css",
+        "/toolbar.css",
+        "/fixture.js"
+      ],
+      "source": {
+        "acceptedSource": "bea21f5239a28506152764409e10ec9093f5b893",
+        "acceptedTree": "418f171eada45b614e86b3b6d68383161e8b6efc",
+        "pins": {
+          "packages/ui/src/Toolbar.tsx": {
+            "bytes": 11200,
+            "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+          },
+          "packages/ui/src/toolbar.css": {
+            "bytes": 2593,
+            "sha256": "1b973c99ab86c650509321cf1586f90ff3270e7e4e4ca271ee47286a238a7d7c"
+          },
+          "packages/ui/tests/toolbar-focus.test.tsx": {
+            "bytes": 3125,
+            "sha256": "70ed6871320903db3856d783b05b1a19d8c1b4190ec785fe98f43a938e916094"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.html": {
+            "bytes": 707,
+            "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+          },
+          "packages/ui/tests/toolbar-focus/fixture.tsx": {
+            "bytes": 5391,
+            "sha256": "93851545367571833914e5746fbb223cc74053f94f648014da381311c3ced62f"
+          },
+          "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+            "bytes": 26464,
+            "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+          },
+          "packages/ui/tests/toolbar-focus/provenance.json": {
+            "bytes": 2081,
+            "sha256": "572ec39b81441ea18b7cef76d98d114086bfa07e66b46545fbf7d4c39b7efbca"
+          },
+          "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+            "bytes": 22942,
+            "sha256": "81050cbbb35cd8c1d36c2d810bafeca15a2fd0d70a066adc2b4f7e520616748d"
+          },
+          "packages/ui/tests/toolbar-focus/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+          }
+        },
+        "revision": "f41b06c1c98fa88c5d6bc5c9ad794a4f134cf64e",
+        "rootLock": {
+          "bytes": 3326,
+          "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+        },
+        "tree": "6bc905715a35eb5d27b70c8c93035730cc768df9"
+      },
+      "sourceUnchanged": true,
+      "steps": [
+        {
+          "exitCode": 0,
+          "id": "actual-fixture-build",
+          "log": {
+            "bytes": 67,
+            "sha256": "221b0d66e68420eaaab400327be5fcc26844968bf8e83c5fed387d532920ff39"
+          }
+        }
+      ],
+      "totalObservedRows": 79,
+      "viewport": {
+        "height": 650,
+        "width": 900
+      }
+    }
+  },
+  "issue": 222,
+  "measuredSource": {
+    "changedPathPins": {
+      "packages/ui/package.json": {
+        "bytes": 1590,
+        "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+      },
+      "packages/ui/src/Toolbar.tsx": {
+        "bytes": 11200,
+        "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+      },
+      "packages/ui/src/toolbar.css": {
+        "bytes": 2742,
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      },
+      "packages/ui/tests/toolbar-focus.test.tsx": {
+        "bytes": 4102,
+        "sha256": "6456ae6d9dd19e4eccfe41ad279f3037b9e9ab0612553e785e3e719aec0830eb"
+      },
+      "packages/ui/tests/toolbar-focus/fixture.html": {
+        "bytes": 707,
+        "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+      },
+      "packages/ui/tests/toolbar-focus/fixture.tsx": {
+        "bytes": 5376,
+        "sha256": "7c467cd6949dc8e1bf70c0446f2a30803ce11616415c96e2de340cf748bf31f2"
+      },
+      "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+        "bytes": 26464,
+        "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+      },
+      "packages/ui/tests/toolbar-focus/joined-admission-v1.json": {
+        "bytes": 5635,
+        "sha256": "b5d0a6269be5f1da754631c6ddf9530ef312b7c5737dad4e6dbde4d6c6d7aa51"
+      },
+      "packages/ui/tests/toolbar-focus/joined-procedure-v1.json": {
+        "bytes": 533,
+        "sha256": "578ad72d71b6b179e0e4a3ab9f8505fa23060373112b6859570ff8a9201af0e4"
+      },
+      "packages/ui/tests/toolbar-focus/provenance.json": {
+        "bytes": 2081,
+        "sha256": "1fec18e3d01c25acffedcd5455a5b32c1748d66b3cd98aac26fd2c19da882952"
+      },
+      "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+        "bytes": 33415,
+        "sha256": "d73574df70d431b908f5e930886af6bd1d47c2f0288bdb0646605688c2da1ce7"
+      },
+      "packages/ui/tests/toolbar-focus/tsconfig.json": {
+        "bytes": 213,
+        "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 913,
+        "sha256": "dc18dbb2f6244a6e66012ca3b474100edb9e8e896f8e57e09ab0dd2125d14e0d"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 399,
+        "sha256": "1923fdcc93b6f3306a3e8ec4f4afc22bce5f15bc9bd8f7f079aad7d6a31d3fc7"
+      }
+    },
+    "currentPublicMainAtSeal": "d0a3c04356ad921ff1d2c075727664ebbb3b858e",
+    "orderedSlices": [
+      {
+        "message": "test(ui): pin original toolbar focus and traversal fixtures [UI-010]",
+        "revision": "3147218d5ca91cfcf0e099564f970d046ac1bc11",
+        "tree": "7f2b61218f5f5943c107e69acf7dd3c3f3a20366"
+      },
+      {
+        "message": "feat(ui): expose bounded named toolbar roving and tab navigation [UI-010]",
+        "revision": "a516a62a8ae47a4820cd81857aa2a23253640aa2",
+        "tree": "7f3e3244fe97dac7bb1a568a01658389d5d6a0b4"
+      },
+      {
+        "message": "test(ui): qualify original toolbar controls with real browser [UI-010]",
+        "revision": "c23e2c2d4ff99ca11078587d94b95e6d7faf65b5",
+        "tree": "66b8d1bcf4d403e52f8cc70c0427e1316b36ea40"
+      },
+      {
+        "message": "test(ui): require visible forced-color toolbar selection cues [UI-010]",
+        "revision": "aec98db819334ebeeb013325ed4fd5d6f9c4f611",
+        "tree": "b828068012b07fb154c25ad189905ecf5af3631b"
+      },
+      {
+        "message": "fix(ui): preserve readable forced-color toolbar state labels [UI-010]",
+        "revision": "1ba2e965c7c2c60cfa763cd5e039eda2bf6576b9",
+        "tree": "97d183cbe06991326047c72ab7a5b19ed6522340"
+      },
+      {
+        "message": "test(ui): require named toolbar entry and opt-in stylesheet [UI-010]",
+        "revision": "a55befe16455785cf42da7c37a24d1a200aabb75",
+        "tree": "42899a45e9e906ddf75e99609ec38e3a28025d56"
+      },
+      {
+        "message": "feat(ui): register scoped toolbar and private styles [UI-010]",
+        "revision": "4894c6ee8e303906f75c93575358f4184f606c14",
+        "tree": "44a18c058380253d4135ec846cc0b5c087160681"
+      },
+      {
+        "message": "test(ui): bind toolbar joined admission and resolved styles [UI-010]",
+        "revision": "ec68dea870dcfc03bb407687fd0112902335fd71",
+        "tree": "2d7e7fdce5a869f2ff48d90c7b4759466591726e"
+      }
+    ],
+    "revision": "ec68dea870dcfc03bb407687fd0112902335fd71",
+    "rootLock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "tree": "2d7e7fdce5a869f2ff48d90c7b4759466591726e"
+  },
+  "metadataOnly": true,
+  "notQualified": [
+    "physical screen-reader speech or broad AT",
+    "real IME/platform composition",
+    "editor or engine mutations/agent control",
+    "desktop or mobile targets",
+    "performance",
+    "published or external packed package/registry",
+    "general security or arbitrary host controls"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 3520,
+      "sha256": "48db698912708025dbe364509f4404fda12e5ae2988ba1b8603f56098f71fd35"
+    },
+    "cache-and-graph-identity.json": {
+      "bytes": 4097,
+      "sha256": "2ffd858ea9cad385defb65fe1b0099b3b20ba79d08b1d6175fd6be9e863dd7ca"
+    },
+    "current-browser-receipt.json.gz": {
+      "bytes": 11630,
+      "sha256": "9518eb472b44eff3807a49bc53b143ea7ec19b2fdc558b4e7bdeb893bfde7ce6"
+    },
+    "current-controlled.png": {
+      "bytes": 18290,
+      "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+    },
+    "current-forced-on.png": {
+      "bytes": 18320,
+      "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+    },
+    "current-forced.png": {
+      "bytes": 18139,
+      "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+    },
+    "current-metafile.json.gz": {
+      "bytes": 2487,
+      "sha256": "fc03cbf711f98921749e82ae917a0e0e97ce3bbad3c7dc3bfb9b7a44f453ebff"
+    },
+    "declared-graph.json": {
+      "bytes": 2789,
+      "sha256": "d05599fddf4e3ad71daf8624c6b7b42922d02e0b9ebaada580dbf9e87fb59800"
+    },
+    "mismatched-browser-not-run.json": {
+      "bytes": 8488,
+      "sha256": "dcac53df4bc4ffeb54e726f374b54f992ee764a95359dbfbe238069108b21919"
+    },
+    "missing-browser-not-run.json": {
+      "bytes": 8489,
+      "sha256": "789370422ad250996e19c7f68d259053951386ac6d277a2db93f54633cc9224b"
+    },
+    "optimized-not-run.json": {
+      "bytes": 528,
+      "sha256": "f6e4957066ade6ea75d42a35f47ef20009a5dc2da979c00c8fa24183222c81ee"
+    },
+    "prior-forced-green-browser-receipt.json.gz": {
+      "bytes": 3322,
+      "sha256": "a8179d086164bae7b2d69ab38875c669ade374b785651eee7c1662dbca26736f"
+    },
+    "prior-forced-green-forced-on.png": {
+      "bytes": 18320,
+      "sha256": "d09e6d14f28d85189fc114279d9b416c5fcf8e54c00bc732f7bd42660b287492"
+    },
+    "prior-forced-green-forced.png": {
+      "bytes": 18139,
+      "sha256": "6db1fa2a65af39b4090ad4cb5b1cc029c4d12770fa40c9a8cb2d59283652a0a2"
+    },
+    "prior-forced-green-metafile.json.gz": {
+      "bytes": 2480,
+      "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+    },
+    "prior-forced-red-browser-receipt.json.gz": {
+      "bytes": 3707,
+      "sha256": "6530035b1a91c4b8cafc4344fc7c1d23069dfb059626773370555ce28ca8c05a"
+    },
+    "prior-forced-red-failure.png": {
+      "bytes": 16802,
+      "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+    },
+    "prior-forced-red-forced-on.png": {
+      "bytes": 16802,
+      "sha256": "2f9031c75b7aecfa43798c5e506bd88e62932e75a7c73af27f7a108aacbeba5c"
+    },
+    "prior-forced-red-forced.png": {
+      "bytes": 17507,
+      "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+    },
+    "prior-forced-red-metafile.json.gz": {
+      "bytes": 2480,
+      "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+    },
+    "prior-semantic79-browser-receipt.json.gz": {
+      "bytes": 9684,
+      "sha256": "0824bf64e15b0b6ba51ddb642f208f4f7439924222ccabe754844ea1a4a6289b"
+    },
+    "prior-semantic79-controlled.png": {
+      "bytes": 18290,
+      "sha256": "1ac494edb160c1725882a818bff548dd0c150f3818fb15f533e70ef77f7d0240"
+    },
+    "prior-semantic79-forced.png": {
+      "bytes": 17507,
+      "sha256": "fd47f7ade5f68198a3532b60d6c78d37f6f7d2de2f4e2763a40c9c2f5270cf45"
+    },
+    "prior-semantic79-metafile.json.gz": {
+      "bytes": 2480,
+      "sha256": "232544ffca6f8efeddb667b03fb94d74a44a8d5bf6991f1a353932c1a0f0c350"
+    },
+    "stale-historical-admission-not-run.json": {
+      "bytes": 643,
+      "sha256": "b327a61b7356d790da5aedb331ef56a243db607287ec5b2e818b2a392a47d1fe"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 8790,
+      "sha256": "2449400be79d9cc7b349f7c3d055826a7085b6add839bd7a30ce9a1d1b03def0"
+    }
+  },
+  "prelaunchControls": [
+    {
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "control": "stale-historical-admission",
+      "exitCode": 1,
+      "failureCode": "accepted-source-pin",
+      "failureStage": "source-identity",
+      "receipt": {
+        "original": {
+          "bytes": 643,
+          "sha256": "b327a61b7356d790da5aedb331ef56a243db607287ec5b2e818b2a392a47d1fe"
+        },
+        "retained": "stale-historical-admission-not-run.json",
+        "stored": {
+          "bytes": 643,
+          "sha256": "b327a61b7356d790da5aedb331ef56a243db607287ec5b2e818b2a392a47d1fe"
+        }
+      }
+    },
+    {
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "control": "optimized",
+      "exitCode": 1,
+      "failureCode": "optimized-python-refused",
+      "failureStage": "optimized-python-refused",
+      "receipt": {
+        "original": {
+          "bytes": 528,
+          "sha256": "f6e4957066ade6ea75d42a35f47ef20009a5dc2da979c00c8fa24183222c81ee"
+        },
+        "retained": "optimized-not-run.json",
+        "stored": {
+          "bytes": 528,
+          "sha256": "f6e4957066ade6ea75d42a35f47ef20009a5dc2da979c00c8fa24183222c81ee"
+        }
+      }
+    },
+    {
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "control": "missing-browser",
+      "exitCode": 1,
+      "failureCode": "FileNotFoundError",
+      "failureStage": "tool-prerequisite",
+      "receipt": {
+        "original": {
+          "bytes": 8489,
+          "sha256": "789370422ad250996e19c7f68d259053951386ac6d277a2db93f54633cc9224b"
+        },
+        "retained": "missing-browser-not-run.json",
+        "stored": {
+          "bytes": 8489,
+          "sha256": "789370422ad250996e19c7f68d259053951386ac6d277a2db93f54633cc9224b"
+        }
+      }
+    },
+    {
+      "actualStatus": "Not run",
+      "browserExecuted": false,
+      "control": "mismatched-browser",
+      "exitCode": 1,
+      "failureCode": "browser-identity",
+      "failureStage": "tool-prerequisite",
+      "receipt": {
+        "original": {
+          "bytes": 8488,
+          "sha256": "dcac53df4bc4ffeb54e726f374b54f992ee764a95359dbfbe238069108b21919"
+        },
+        "retained": "mismatched-browser-not-run.json",
+        "stored": {
+          "bytes": 8488,
+          "sha256": "dcac53df4bc4ffeb54e726f374b54f992ee764a95359dbfbe238069108b21919"
+        }
+      }
+    }
+  ],
+  "schema": "solace.ui010-qualification.v1",
+  "scope": "Private named local UI source entry. Real local browser toolbar navigation and controlled presentation proposals; separate original visual failure and focused correction; not a whole platform or editing-engine claim.",
+  "sourceAdmission": {
+    "independent-expectation-v1.json": {
+      "bytes": 26464,
+      "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+    },
+    "joined-admission-v1.json": {
+      "bytes": 5635,
+      "sha256": "b5d0a6269be5f1da754631c6ddf9530ef312b7c5737dad4e6dbde4d6c6d7aa51"
+    },
+    "joined-procedure-v1.json": {
+      "bytes": 533,
+      "sha256": "578ad72d71b6b179e0e4a3ab9f8505fa23060373112b6859570ff8a9201af0e4"
+    },
+    "provenance.json": {
+      "bytes": 2081,
+      "sha256": "1fec18e3d01c25acffedcd5455a5b32c1748d66b3cd98aac26fd2c19da882952"
+    }
+  },
+  "static": {
+    "currentSourceUnchanged": true,
+    "declaredGraph": {
+      "edges": 3,
+      "presentMembers": 7,
+      "status": "Pass",
+      "violations": 0
+    },
+    "frozenOfflineInstall": {
+      "packages": 12,
+      "rootLockUnchanged": true
+    },
+    "hookSuite": {
+      "pass": 19
+    },
+    "lockAndSourceBeforeAfterExact": true,
+    "publicRegistration": {
+      "expects": 34,
+      "greenPass": 5,
+      "priorActualMissingEntryFailure": true,
+      "strictFiles": 500
+    },
+    "rootBootstrap": {
+      "expects": 125,
+      "fail": 0,
+      "pass": 17
+    },
+    "rootChecker": "Pass",
+    "uiSuite": {
+      "expects": 442,
+      "fail": 0,
+      "files": 11,
+      "pass": 56
+    },
+    "verificationLogs": {
+      "exactRawRetained": 41,
+      "rawPathOmissions": 3,
+      "total": 44,
+      "uncompressed": {
+        "bytes": 33421,
+        "sha256": "b155984aba3c590f01f6a841064cf8131e79e5853b5ce0515ef223687cf934d5"
+      }
+    }
+  },
+  "status": "Pass",
+  "ticket": "UI-010"
+}
