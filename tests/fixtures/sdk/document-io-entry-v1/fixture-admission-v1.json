@@ -1,0 +1,36 @@
+{
+  "schema": "solace.sdk007-private-packed-observation-plan.v1",
+  "fixtureId": "sdk007-packed-recording-v1",
+  "creator": "Original Solace SDK-007 test-only recording fixture",
+  "basisSourceRevision": "220f11e97033fe14840f910ab9f274f31f11414a",
+  "basisSourceTree": "38bacfe4e94d1b5a8db1db9cc4abce4062c1ab15",
+  "scope": "Prepared only; local private packed installed Node/Bun recording, no actual codec, native, browser, registry or user data. Actual runner not yet eligible. No production schema or authority inferred.",
+  "expectedDiagnosticClasses": [
+    "TS2322 exact authority version and portable target version",
+    "TS2741 missing opaque [pendingBrand] token (actual first installed checker diagnostic)",
+    "TS2305 exact unexported private Row, Staged, Refused, sessionHasFactory and changeStreamHasFactory (actual first installed checker diagnostic)"
+  ],
+  "files": {
+    "consumer-io.mjs": {
+      "bytes": 8153,
+      "sha256": "166f95ca57f41b13f410a4faa13724b3be4e1b0d5c6da7c8fc9ee804d67f4a8a"
+    },
+    "expected-observation-v1.json": {
+      "bytes": 1091,
+      "sha256": "548ea36a113fb300de5584007e6a226ebd9f98973a8f7b9b9b7097bd2c1a1c26"
+    },
+    "positive.ts": {
+      "bytes": 1617,
+      "sha256": "9348cc82f6f3c4f1760bb751efa4604fdd791f7c739979f19535b2bb46a9f589"
+    },
+    "private-negative.ts": {
+      "bytes": 99,
+      "sha256": "a2c17ac404344019b12667b86ef268dbfe2dc3727f62cecda9c49be0b4d663f7"
+    },
+    "type-negative.ts": {
+      "bytes": 367,
+      "sha256": "71f2febdce561baa2bb7c79b24790a83e88a4a0db08b3addfb27ebbfda4a675f"
+    }
+  },
+  "membershipScopeAmendment": "Private helper names added after actual owner-scope TDD; original recording scenario and expected observations unchanged."
+}

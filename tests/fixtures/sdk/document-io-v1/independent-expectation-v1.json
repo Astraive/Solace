@@ -1,0 +1,488 @@
+{
+  "schema": "solace.qa.sdk007-portable-document-io-independent-v1",
+  "fixtureId": "sdk007-nested-unicode-one-keystroke@1",
+  "issue": 187,
+  "status": "Not run — independent original desk expectation and rechecked historical accepted literals, not actual current SDK, engine, WASM browser or Node qualification.",
+  "scope": "Original synthetic known-only portable codec and explicit complete projection; one ordinary checked text append; separately explicit export/staged preview/accept/fresh reopen. Real browser ABI5 target only after exact integration admission; headless recording and package boundary evidence separate; Node can be scoped to actual headless installed recording unless real engine product target is independently measured.",
+  "liveIssue": {
+    "state": "open",
+    "url": "https://github.com/Astraive/Solace/issues/187",
+    "dependencies": [
+      171,
+      41
+    ],
+    "requirements": [
+      "Explicit versioned portable import/export and separate full snapshot API; structured incompatibility/loss without silent omission; unsuccessful import cannot replace or edit active session.",
+      "Export→close→open reproduces representative nested Unicode, IDs, marks.",
+      "Unsupported version rejected atomically; no full snapshot on ordinary keystroke path."
+    ]
+  },
+  "reviewSource": {
+    "revision": "1fe41cd29cf4df0dc7e6cada84d3eecb367b865f",
+    "tree": "e56ffad967176c9d2eb991c32bdb79a86a4c4069",
+    "sourcePins": [
+      {
+        "path": "tests/fixtures/codec/round-trip-v1/known/nested-canonical.json",
+        "bytes": 1189,
+        "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7"
+      },
+      {
+        "path": "tests/fixtures/codec/round-trip-v1/known/nested-input.json",
+        "bytes": 1305,
+        "sha256": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef"
+      },
+      {
+        "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+        "bytes": 426,
+        "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+      },
+      {
+        "path": "tests/fixtures/codec/import-preview-v1/qa-independent/opaque-nested-noncanonical-input.json",
+        "bytes": 3165,
+        "sha256": "b1abae13297bd6aac3c695b419e28ffd1159ed7cb038cdcb9d55fa366ab260b5"
+      },
+      {
+        "path": "tests/fixtures/codec/round-trip-v1/semantic-reference-v1.json",
+        "bytes": 13551,
+        "sha256": "80d7964a04c18aabfadbab9173a637fb548d971a049ec8331e27a8391360f720"
+      },
+      {
+        "path": "tests/fixtures/codec/round-trip-v1/provenance.json",
+        "bytes": 23979,
+        "sha256": "21040eab1e4867ac44cf67d7992fa04b1ddec8a805b1516662e56d720682645f"
+      },
+      {
+        "path": "tests/fixtures/wasm/exchange-v1/provenance.json",
+        "bytes": 7695,
+        "sha256": "accb6913679baa370715b0fb14c5aab081aff3816f19f4d3656350de7db527f7"
+      },
+      {
+        "path": "tests/fixtures/wasm/exchange-v1/qualification-v1.json",
+        "bytes": 39194,
+        "sha256": "378f08e063d55257f1db65fa586e2359e068a572b218604c53a6b9482a417a95"
+      },
+      {
+        "path": "docs/architecture/contracts/wasm-exchange.md",
+        "bytes": 7521,
+        "sha256": "839be5225d205903cd1e1d79673ee7c9faede818f847fc872d8da818432e3b88"
+      },
+      {
+        "path": "docs/architecture/contracts/wasm-dispatch.md",
+        "bytes": 9847,
+        "sha256": "c8637a74acf0192e66f66393764fbbf9cc95cb0afc69e09272317a914852f3b2"
+      },
+      {
+        "path": "docs/architecture/contracts/wasm-patches.md",
+        "bytes": 10211,
+        "sha256": "c99b642c895a822f12273d46dca45e54ce7ed467e41a1d75411a28d4fa6f846e"
+      },
+      {
+        "path": "docs/architecture/contracts/codec-import-preview.md",
+        "bytes": 7180,
+        "sha256": "a2c88aeab211bf48270def98add421deaf5ff56a863c34494c9d1bd6a4965ea8"
+      },
+      {
+        "path": "docs/architecture/contracts/codec-compatibility.md",
+        "bytes": 24589,
+        "sha256": "a88235534398a59ac795d3f8e9fff94fce3d85184a4ed843b19fa49ee95c01a1"
+      },
+      {
+        "path": "docs/architecture/sdk-and-adapters.md",
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      },
+      {
+        "path": "bun.lock",
+        "bytes": 3326,
+        "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+      },
+      {
+        "path": "Cargo.lock",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      }
+    ]
+  },
+  "origin": "Original synthetic N0 from independently authored accepted CODEC-009 (#117) known-only bank and WASM-007 (#133) actual scoped known exchange; unchanged exact original N0 and version2 and opaque source pins. New Nplus independently derived by exactly one ASCII literal insertion into the previously canonical N0 byte sequence and separately checked semantic rows, not native/product encoder output. The new target and exact final procedure must be admitted separately. No real/user document, external content, private data or current runtime output in expected files.",
+  "permission": "Root assignment private narrow test-design review only. Proposed source for owner-authorized scoped SDK-007 test fixture. No public publication, workspace mutation, network/file import, actual runtime, loss/migration claim or global license grant. Re-review new source, fixture/procedure, artifact and target before test or publication.",
+  "target": {
+    "format": "solace.document",
+    "formatVersion": 1,
+    "encoding": "utf8-json"
+  },
+  "identity": {
+    "documentId": "qa-codec-roundtrip-nested",
+    "schema": {
+      "id": "solace.review-core",
+      "version": 1
+    },
+    "validationProfile": "core-validation-v1",
+    "segmentationProfile": "uax29-17.0.0-default-egc",
+    "requiredFeatures": [],
+    "optionalFeatures": []
+  },
+  "N0": {
+    "path": "tests/fixtures/codec/round-trip-v1/known/nested-canonical.json",
+    "bytes": 1189,
+    "sha256": "bf8d724a09515237e2d87ad18aee693f583cc64e4b4147a17ed12ab9a23270d7",
+    "noncanonicalContrast": {
+      "path": "tests/fixtures/codec/round-trip-v1/known/nested-input.json",
+      "bytes": 1305,
+      "sha256": "2555c4f8d53cf6b103b501e494f254ee2c88ea37228269fbcd762818e07515ef"
+    }
+  },
+  "Nplus": {
+    "canonicalUtf8Exact": "{\"blocks\":[{\"blockId\":\"G2\",\"childIds\":[\"P3\",\"G3\"],\"properties\":{},\"type\":\"group\"},{\"blockId\":\"P3\",\"childIds\":[],\"markRuns\":[{\"endByte\":1,\"marks\":[\"bold\"],\"startByte\":0},{\"endByte\":5,\"marks\":[\"emphasis\"],\"startByte\":4}],\"properties\":{},\"text\":\"A​B\",\"type\":\"paragraph\"},{\"blockId\":\"G3\",\"childIds\":[\"P2\"],\"properties\":{},\"type\":\"group\"},{\"blockId\":\"P2\",\"childIds\":[],\"markRuns\":[{\"endByte\":3,\"marks\":[\"emphasis\"],\"startByte\":0},{\"endByte\":15,\"marks\":[\"bold\",\"emphasis\"],\"startByte\":4}],\"properties\":{},\"text\":\"é 👩‍💻\",\"type\":\"paragraph\"},{\"blockId\":\"H1\",\"childIds\":[],\"markRuns\":[{\"endByte\":3,\"marks\":[\"bold\"],\"startByte\":0}],\"properties\":{\"level\":2},\"text\":\"Résumé\",\"type\":\"heading\"},{\"blockId\":\"G1\",\"childIds\":[\"P1\"],\"properties\":{},\"type\":\"group\"},{\"blockId\":\"P1\",\"childIds\":[],\"markRuns\":[],\"properties\":{},\"text\":\"line\\n\\\"\\\\end!\",\"type\":\"paragraph\"}],\"documentId\":\"qa-codec-roundtrip-nested\",\"encoding\":\"utf8-json\",\"format\":\"solace.document\",\"formatVersion\":1,\"optionalFeatures\":[],\"requiredFeatures\":[],\"rootChildIds\":[\"G2\",\"H1\",\"G1\"],\"schema\":{\"id\":\"solace.review-core\",\"version\":1},\"segmentationProfile\":\"uax29-17.0.0-default-egc\",\"validationProfile\":\"core-validation-v1\"}",
+    "bytes": 1190,
+    "sha256": "a18f107e6a4d50bcb0d771823c5a56fb01db6dec4f0784233ad9331e8b69164c",
+    "bytePolicy": "UTF8 exact canonical JSON, no BOM/newline or whitespace added. To materialize use canonicalUtf8Exact literal encoded as UTF-8 once, verify extent and digest. Only original P1 text field appends literal ! immediately before closing JSON quote; no other bytes or semantic fields change.",
+    "typedCommand": {
+      "history": {
+        "kind": "command"
+      },
+      "selection": {
+        "kind": "unrequested"
+      },
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P1",
+          "startByte": 10,
+          "endByte": 10,
+          "text": "!"
+        }
+      ],
+      "context": "actual lineage/document/revision supplied by actual current binding, not guessed host arithmetic"
+    },
+    "typedExpectedCompact": {
+      "rootListChanged": false,
+      "affectedIds": [
+        "P1"
+      ],
+      "records": [
+        {
+          "kind": "TextSplice",
+          "id": "P1",
+          "startByte": 10,
+          "endByte": 10,
+          "insertedText": "!",
+          "markAdjustments": []
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      }
+    },
+    "oldText": "line\n\"\\end",
+    "newText": "line\n\"\\end!",
+    "oldTextHex": "6c696e650a225c656e64",
+    "newTextHex": "6c696e650a225c656e6421",
+    "projection": {
+      "rootChildIds": [
+        "G2",
+        "H1",
+        "G1"
+      ],
+      "blocks": [
+        {
+          "id": "G2",
+          "type": "group",
+          "headingLevel": 0,
+          "text": "",
+          "markRuns": [],
+          "properties": [],
+          "childIds": [
+            "P3",
+            "G3"
+          ]
+        },
+        {
+          "id": "P3",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "A​B",
+          "markRuns": [
+            {
+              "endByte": 1,
+              "marks": [
+                "bold"
+              ],
+              "startByte": 0
+            },
+            {
+              "endByte": 5,
+              "marks": [
+                "emphasis"
+              ],
+              "startByte": 4
+            }
+          ],
+          "properties": [],
+          "childIds": []
+        },
+        {
+          "id": "G3",
+          "type": "group",
+          "headingLevel": 0,
+          "text": "",
+          "markRuns": [],
+          "properties": [],
+          "childIds": [
+            "P2"
+          ]
+        },
+        {
+          "id": "P2",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "é 👩‍💻",
+          "markRuns": [
+            {
+              "endByte": 3,
+              "marks": [
+                "emphasis"
+              ],
+              "startByte": 0
+            },
+            {
+              "endByte": 15,
+              "marks": [
+                "bold",
+                "emphasis"
+              ],
+              "startByte": 4
+            }
+          ],
+          "properties": [],
+          "childIds": []
+        },
+        {
+          "id": "H1",
+          "type": "heading",
+          "headingLevel": 2,
+          "text": "Résumé",
+          "markRuns": [
+            {
+              "endByte": 3,
+              "marks": [
+                "bold"
+              ],
+              "startByte": 0
+            }
+          ],
+          "properties": [
+            [
+              "level",
+              2
+            ]
+          ],
+          "childIds": []
+        },
+        {
+          "id": "G1",
+          "type": "group",
+          "headingLevel": 0,
+          "text": "",
+          "markRuns": [],
+          "properties": [],
+          "childIds": [
+            "P1"
+          ]
+        },
+        {
+          "id": "P1",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "line\n\"\\end!",
+          "markRuns": [],
+          "properties": [],
+          "childIds": []
+        }
+      ]
+    },
+    "initialProjectionDerivation": "Exact same Nplus rows/order and child/property/mark fields, except P1 text is oldText. Parent roots G2/H1/G1 canonical preorder G2,P3,G3,P2,H1,G1,P1. Group empty text/no marks. Source text includes zero-width space in P3, explicit decomposed combining acute and woman-technologist ZWJ sequence in P2. Preserve Unicode exactly, not visually equivalent NFC normalization."
+  },
+  "wireExpectations": {
+    "note": "Independently handwritten little-endian field packing from accepted wire grammar, N0 stamp1/r0 and N0 stamp2/r0 separately verified byte-extent/hash against previously accepted independent #133 oracle. Nplus and one append command/response are new desk predictions, not product output. SCP1 empty unmarked append mark adjustments supported by accepted third append witness, actual current runner must prove it. Actual stamp/revision only if fresh isolated one-instance order exactly first open stamp1/r0, edited stamp1/r1, next accepted open stamp2/r0; if different actual stamp, do not pretend equal or revise after the fact — predeclare correct frame identity or compare exact actual context then explicitly independent rebind.",
+    "frames": {
+      "N0_stamp1_r0": {
+        "hex": "5350533101000000720100000100000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000a0000006c696e650a225c656e6400000000",
+        "bytes": 370,
+        "sha256": "099ab3276571b4ae3a48ddd17e9180273c37a116c1526d9d718fc0ef9bc7c646"
+      },
+      "N0_stamp2_r0": {
+        "hex": "5350533101000000720100000200000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000a0000006c696e650a225c656e6400000000",
+        "bytes": 370,
+        "sha256": "d5c53ec911bf837fb9f848ad25a8aa1509ebeedf68b62ca30cf157e375645990"
+      },
+      "Nplus_stamp1_r1": {
+        "hex": "5350533101000000730100000100000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000b0000006c696e650a225c656e642100000000",
+        "bytes": 371,
+        "sha256": "ce4b89449532f6389cc1e7ec5a0de549c2a9a297d9e8ee067b2f12ec3b186a13"
+      },
+      "Nplus_stamp2_r0": {
+        "hex": "5350533101000000730100000200000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763000000000000000003000000020047320200483102004731070000000200473200000200000002005033020047330000000000000000020050330100000000000500000041e2808b420200000000000000010000000104000000050000000202004733000001000000020050320000000000000000020050320100000000000f00000065cc8120f09f91a9e2808df09f92bb02000000000000000300000002040000000f00000003020048310202000000000800000052c3a973756dc3a90100000000000000030000000102004731000001000000020050310000000000000000020050310100000000000b0000006c696e650a225c656e642100000000",
+        "bytes": 371,
+        "sha256": "92ba432807e59b188c3a5ca199f502c4f1d70de5b479a9dac2ba09877f25c36a"
+      },
+      "append_P1_stamp1_base0_SDP1": {
+        "hex": "53445031010000009f0000000100000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d6567630000000000000000000001000419000000020050310a000000000000000a000000000000000100000021",
+        "bytes": 159,
+        "sha256": "0532715b8888cc0304d5375e8073beb2f2f93ae709931a40e41c0475c55085d6"
+      },
+      "append_P1_stamp1_base0_r1_SCP1_predicted": {
+        "hex": "5343503101000000ae000000010100000000000000190071612d636f6465632d726f756e64747269702d6e65737465641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d6567630000000000000000010000000000000000010000000200503100010000000415000000020050310a0000000a000000010000002100000000",
+        "bytes": 174,
+        "sha256": "8740dd963babf646263aeaaa31d46508b44547f77a4fbc65d21d669e18fb78d8"
+      }
+    }
+  },
+  "previousActualContrastExpectations": {
+    "badVersion": {
+      "input": {
+        "path": "tests/fixtures/codec/round-trip-v1/known/unsupported-version-input.json",
+        "bytes": 426,
+        "sha256": "953f59c57909bd75c2818d046892b29436dea6df2f77174ef2ea8e02ded35e21"
+      },
+      "expectedOriginalAbi5Summary": {
+        "coverage": "partial",
+        "diagnostic": {
+          "class": "schema-mismatch",
+          "code": "portable-rejected",
+          "profile": "portable-format-v1",
+          "reason": "unsupported-format-version"
+        },
+        "digestStatus": "not-computed",
+        "findingCount": 1,
+        "hostAdmission": "not-admitted",
+        "identity": null,
+        "outcome": "rejected-unsupported",
+        "reportLimit": null,
+        "sourceByteLength": 426
+      },
+      "pending": null,
+      "acceptRefusal": "invalid-transfer",
+      "hostLossDisposition": "Unavailable/no approved transform; no invented complete report or input mutation."
+    },
+    "opaque": {
+      "input": {
+        "path": "tests/fixtures/codec/import-preview-v1/qa-independent/opaque-nested-noncanonical-input.json",
+        "bytes": 3165,
+        "sha256": "b1abae13297bd6aac3c695b419e28ffd1159ed7cb038cdcb9d55fa366ab260b5"
+      },
+      "expectedOriginalAbi5Summary": {
+        "coverage": "complete",
+        "diagnostic": null,
+        "digestStatus": "not-computed",
+        "findingCount": 3,
+        "hostAdmission": "preservation-required",
+        "identity": {
+          "encoding": "utf8-json",
+          "format": "solace.document",
+          "formatVersion": 1,
+          "optionalFeatures": 3,
+          "requiredFeatures": 0,
+          "schemaId": "solace.review-core",
+          "schemaVersion": 1,
+          "segmentationProfile": "uax29-17.0.0-default-egc",
+          "validationProfile": "core-validation-v1"
+        },
+        "outcome": "inspection-only-preserved",
+        "reportLimit": null,
+        "sourceByteLength": 3165
+      },
+      "pending": null,
+      "acceptRefusal": "invalid-transfer",
+      "hostLossDisposition": "Explicit preservation required; no stripping, no fake lossless success, no approved loss or migration route available in ABI5."
+    },
+    "knownPreview": {
+      "outcome": "validated-compatible",
+      "coverage": "complete",
+      "hostAdmission": "known-pending",
+      "digestStatus": "not-computed",
+      "findingCount": 0,
+      "diagnostic": null,
+      "reportLimit": null,
+      "identityFeatureCounts": {
+        "requiredFeatures": 0,
+        "optionalFeatures": 0
+      },
+      "sourceByteLength": 1190,
+      "pending": "actual opaque token not fabricated on caller side"
+    }
+  },
+  "trace": [
+    {
+      "step": "T0",
+      "procedure": "Open actual N0 through accepted known input or approved recording open, attach ChangeStream once and separately request initial snapshot if chosen before normal edit.",
+      "expected": "Same actual doc, fresh lineage r0 (stamp1 if precise isolated ABI5 order), exact N0 projection and canonical byte equality; baseline capture count explicitly observed, no portable bytes mixed into projection.",
+      "captureDelta": "Record true baseline and any explicit call; keep this as before-counters."
+    },
+    {
+      "step": "T1",
+      "procedure": "Submit exactly one checked replace-text append at P1 byte10 under current context.",
+      "expected": "One checked authority invocation, Changed compact actual exact base0→1 in same lineage; root order, all IDs, seven rows, and five untouched mark runs identical except unmarked P1 text. No full snapshot/capture or beginSnapshot or export or preview on ordinary path; no hidden full encoding, stream applies compact once. After state equals Nplus. Compare full capture/transfer call ledger before/after this exact step rather than only inspecting mock source.",
+      "captureDelta": 0,
+      "exportDelta": 0,
+      "importDelta": 0,
+      "actualOrdinaryInvocations": 1
+    },
+    {
+      "step": "T2",
+      "procedure": "Explicit snapshot requested after T1 under actual held context.",
+      "expected": "Complete model/ordered canonical projection all Nplus seven rows, roots/marks/properties/text; SPS1 371B at stamp1 r1 predicted; separate API result from portable versioned export, snapshot does not serialize history/selection/runtime fields to portable and is not portable input. No revision advance, no authority mutation.",
+      "captureDelta": 1
+    },
+    {
+      "step": "T3",
+      "procedure": "Explicit export current target at actual r1.",
+      "expected": "Canonical Nplus1190B exact independent SHA; emitted successful explicit export has no SPS1 adoption token. Full export invokes codec explicitly only, not on edit, no revision advance; returned owned exact bytes retained after close.",
+      "exportDelta": 1
+    },
+    {
+      "step": "T4",
+      "procedure": "Before closing working session, stage exact known exported Nplus candidate and preview. Verify actual source ownership; if testing cancel, cancel this staged candidate without acceptance, assert no new live handle or mutation; may restart later.",
+      "expected": "Actual complete known-compatible preview with pending separate, no candidate takeover or session replacement and no change active r1; cancel releases candidate; retained source immutable, same current stream pointer/context and export if explicitly rechecked, distinct raw owner counters. No capture absent explicit verification."
+    },
+    {
+      "step": "T5",
+      "procedure": "While original r1 active, stage exact original unsupported v2 input, preview, attempt accept only if deliberate negative API permits actual no-token refusal; repeat opaque source (inspection-only) and validate failure reports.",
+      "expected": "Exact bad version/opaque summaries above, no pending/live candidate; original actual full prior context/revision/lineage, current stream identity/model, prior retained output and explicit fresh export Nplus byte equality; no partial edits, no fallback/drop sidecars and no inferred actual persisted recovery. Stable error reason actual unsupported-format-version and explicit preservation policy. Opaque original exact bytes retained by caller, no product mutation.",
+      "ordinaryInvocations": 0
+    },
+    {
+      "step": "T6",
+      "procedure": "Close prior session after explicit export; verify actual old handle/facade cannot reopen/mutate via retained reference, old owned portable bytes remain exact.",
+      "expected": "One release/close only, prior live count0 before later open if isolated, no silent retry, old lineage invalid. Store original exact exported bytes before close, do not regenerate expected from reopen."
+    },
+    {
+      "step": "T7",
+      "procedure": "Explicit staged import of exact retained Nplus, complete preview, separate accept produces fresh lineage/session; get fresh snapshot and explicit canonical export.",
+      "expected": "Same lexical doc and exact Nplus root/row order IDs Unicode/marks/properties; fresh engine rev0 and distinct lineage/opaque handle (stamp2 if no other open), SPS1 371B expected new stamp/rev differs while portable1190B identical. No historical revision imported, no transient runtime fields/historical history claim. No replacement of any other session, one live fresh, close/teardown zero."
+    },
+    {
+      "step": "T8",
+      "procedure": "Separate refusal probes as actual owner scope permits: missing/unsupported target, unfinished/canceled transfer, wrong pending owner, stale receipt, malformed source. No alternate scope fallback.",
+      "expected": "Finite typed no-new-admission; previous active session/other handle unchanged. For complete but opaque source explicit preservation-only; binding/module authority live context must be real. Do not claim a migration/lossy consent route or hidden data recovery."
+    }
+  ],
+  "evidencePlan": {
+    "record": [
+      "Actual source/tree and tested runner procedure pins, fresh approved emitted ABI5 pair and producer/manifest/approval/lock/source identity, artifact exact raw witness and scoped browser target.",
+      "Exact typed checked operation and actual compact response, baseline/normal step counters and actual stream delta; no full snapshot during T1.",
+      "Explicit capture and portable export owned bytes exact; exact independently predeclared SPS1/portable digests tied actual contexts, complete row and mark comparisons, fresh distinct receipt.",
+      "Actual bad-version and opaque previews, count coverage/reason/admission/digest status, candidate token absence/cancel and no changed working state, actual callback/capture/transfer/live count ledger.",
+      "Private prospective literal bytes/expected semantic rows remain independent from actual outputs. Historical #117/#133 upstream proof distinct from current new SDK scope."
+    ],
+    "excluded": [
+      "Remote URLs",
+      "Host file access",
+      "Workspace persistence",
+      "Native/mobile devices and desktop",
+      "General Rust/JS/browser performance",
+      "Portable opaque editable carrier in current known-only ABI5",
+      "Real v0 migration or lossy consent",
+      "Product AT/renderer/history parity"
+    ]
+  }
+}

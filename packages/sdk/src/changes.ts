@@ -1,4 +1,4 @@
-import { SessionLifecycleError, captureProjectedBaseline, deliverProjectionNotice, registerSessionProjection,
+import { SessionLifecycleError, captureProjectedBaseline, deliverProjectionNotice, registerSessionProjection, sessionHasFactory,
   type BindingContext, type EditingSession } from "./session.js";
 import { readCompactDelivery, readProjectionSnapshot,
   type BindingCommandReply, type CommandBatch, type CommandPropertyValue, type CompactBlock, type CompactChangeSet,
@@ -40,6 +40,14 @@ export interface ChangeStream {
 type ProjectedSession = EditingSession<CommandBatch, BindingCommandReply, ProjectionSnapshot, CompactDeliveryV1>;
 type Prepared = Readonly<{ context: BindingContext; publish: () => void }>;
 const streams = new WeakMap<ProjectedSession, ChangeStream>();
+const streamSessions = new WeakMap<object, ProjectedSession>();
+
+// Only an issued facade is a member; no structural stream getter or
+// caller-supplied identity participates in this internal ownership check.
+export function changeStreamHasFactory(stream: object, factory: object): boolean {
+  const session = streamSessions.get(stream);
+  return session !== undefined && sessionHasFactory(session, factory);
+}
 const refuse = (): never => { throw new SessionLifecycleError("baseline-refused"); };
 const frozen = <T>(items: T[]): readonly T[] => Object.freeze(items);
 const same = (a: BindingContext, b: BindingContext): boolean =>
@@ -448,6 +456,7 @@ export async function attachChanges(session: ProjectedSession): Promise<ChangeSt
     stop() { state = "disposed"; held = null; view = null; last = null; listeners.clear(); },
   });
   streams.set(session, stream);
+  streamSessions.set(stream, session);
   await stream.recover();
   return stream;
 }
