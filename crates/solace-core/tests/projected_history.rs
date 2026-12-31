@@ -330,11 +330,11 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
     assert!(p.child_ids().is_empty());
     assert_eq!(
         b.view().model().parent_of(&id("G3")).unwrap(),
-        Parent::Block(id("G1"))
+        &Parent::Block(id("G1"))
     );
     assert_eq!(
         b.view().model().parent_of(&id("P3")).unwrap(),
-        Parent::Block(id("G3"))
+        &Parent::Block(id("G3"))
     );
 
     let mut other = session(301);
