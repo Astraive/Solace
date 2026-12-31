@@ -154,7 +154,7 @@ export function attachHostEffects(stream: ChangeStream, options: HostEffectOptio
         if (lane.offered !== slot || slot.invoked) return;
         slot.invoked = true;
         if (!slot.returned) { slot.inline = true; return; }
-        // A host may deliver an offered callback from another synchronous
+        // A host may deliver an offered callback during another synchronous
         // observer. Defer actual invocation again and recheck the real view.
         void Promise.resolve().then(() => start(lane, slot));
       };
