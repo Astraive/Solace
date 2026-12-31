@@ -3,7 +3,7 @@
 import { attachChanges, submitBatch, type BindingContext, type BindingCommandReply,
   type CommandBatch, type CommandOutcome, type CompactDeliveryV1, type EditingSession,
   type ChangeStream, type ChangeNotification, type ProjectionSnapshot } from "../../sdk/src/index.js";
-import { createKeyedReconciler, matchesKeyedMutationRecords } from "./reconcile.js";
+import { createKeyedReconciler, matchesKeyedMutationRecords, type KeyedSelectionLeaf } from "./reconcile.js";
 
 type Session = EditingSession<CommandBatch, BindingCommandReply, ProjectionSnapshot, CompactDeliveryV1>;
 export type DomMountState = "mounting" | "ready" | "needs-snapshot" | "unsupported" | "detached" | "disposed";
@@ -33,6 +33,18 @@ export type DomMountOptions = Readonly<{
 type Held = Readonly<{ context: BindingContext; view: ProjectionSnapshot; blockId: string; text: Text; value: string }>;
 const roots = new WeakMap<HTMLElement, object>(), sessions = new WeakMap<Session, object>();
 const marker = "data-solace-dom-root";
+/** @internal Scoped selection-map registration only; no new document owner. */
+export type KeyedSelectionAccess = Readonly<{
+  stream: ChangeStream; context: BindingContext; view: ProjectionSnapshot; element: HTMLElement;
+  leafById(id: string): KeyedSelectionLeaf | null; leafByNode(node: Node): KeyedSelectionLeaf | null;
+}>;
+type SelectionClaim = Readonly<{kind: "claimed"; current(): KeyedSelectionAccess | null; release(): void}>
+  | Readonly<{kind: "refused"; reason: "unsupported-mount" | "not-ready" | "already-attached"}>;
+const selectionOwners = new WeakMap<DomAttachment, (retire: () => void) => SelectionClaim>();
+/** @internal The explicit selection mapper may claim only a genuine keyed mount. */
+export function claimKeyedSelectionOwner(attachment: DomAttachment, retire: () => void): SelectionClaim {
+  return selectionOwners.get(attachment)?.(retire) ?? {kind: "refused", reason: "unsupported-mount"};
+}
 const same = (a: BindingContext, b: BindingContext) =>
   a.documentId === b.documentId && a.lineageId === b.lineageId && a.revision === b.revision;
 
@@ -95,6 +107,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   let held: Held | null = null, work: object | null = null, last: CommandOutcome | null = null;
   let queuedTimer: number | null = null, permission = Object.freeze({});
   let observer: MutationObserver | null = null;
+  let selectionOwner: { readonly token: object; readonly retire: () => void } | null = null;
 
   const terminal = () => state === "disposed" || state === "detached";
   function cancelUnstarted(): void {
@@ -105,6 +118,8 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
   function retire(next: "detached" | "disposed"): void {
     if (state === "disposed" || (state === "detached" && next === "detached")) return;
     cancelUnstarted(); state = next; work = null; held = null; renderer?.retire();
+    const selection = selectionOwner; selectionOwner = null;
+    try { selection?.retire(); } catch { /* Retirement cannot prevent owned DOM cleanup. */ }
     element.removeEventListener("beforeinput", beforeInput);
     element.removeEventListener("input", input);
     element.removeEventListener("paste", unsupported);
@@ -314,7 +329,7 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     element.addEventListener("compositionstart", composing);
   }
   const ready = connect();
-  return Object.freeze({
+  const attachment: DomAttachment = Object.freeze({
     element, ready,
     get state() { connected(); return state; },
     get context() { return renderer ? currentKeyed() : current()?.context ?? null; },
@@ -335,4 +350,20 @@ export function mountDom(root: HTMLElement, session: Session, options: DomMountO
     },
     dispose() { retire("disposed"); },
   });
+  if (renderer) {
+    const currentSelectionAccess = (): KeyedSelectionAccess | null => {
+      drain(); // observed external changes must fence explicit mapping too
+      const context = currentKeyed(), view = renderer.view;
+      if (!context || !view || !stream) return null;
+      return Object.freeze({ stream, context, view, element, leafById: renderer.selectionLeaf, leafByNode: renderer.selectionNode });
+    };
+    selectionOwners.set(attachment, retireMapper => {
+      if (!currentSelectionAccess()) return {kind: "refused", reason: "not-ready"};
+      if (selectionOwner) return {kind: "refused", reason: "already-attached"};
+      const token = Object.freeze({}); selectionOwner = { token, retire: retireMapper };
+      return Object.freeze({kind: "claimed", current: () => selectionOwner?.token === token ? currentSelectionAccess() : null,
+        release: () => { if (selectionOwner?.token === token) selectionOwner = null; }});
+    });
+  }
+  return attachment;
 }

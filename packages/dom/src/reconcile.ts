@@ -5,6 +5,8 @@ import type { BindingContext, ChangeNotification, ProjectionBlock, ProjectionSna
 type Delta = Extract<ChangeNotification, { kind: "delta" }>;
 type Indexed = { readonly row: ProjectionBlock; readonly index: number; parent: string | null };
 type Entry = { readonly wrapper: HTMLDivElement; readonly text: Text | null; row: ProjectionBlock; index: number; parent: string | null };
+/** @internal A currently owned exact known leaf, not a selection authority. */
+export type KeyedSelectionLeaf = Readonly<{ blockId: string; node: Text; text: string; index: number }>;
 type Expected =
   | Readonly<{ type: "characterData"; target: Text; oldValue: string }>
   | Readonly<{ type: "childList"; target: Node; added: readonly Node[]; removed: readonly Node[] }>;
@@ -221,9 +223,22 @@ export function createKeyedReconciler(root: HTMLElement) {
     if (event.records.length && event.records.every(r => r.kind === "TextSplice")) return textDelta(event, view);
     return structuralDelta(event, view);
   }
+  function selectionLeaf(id: string): KeyedSelectionLeaf | null {
+    const entry = entries.get(id);
+    if (!entry || !heldView || heldView.blocks[entry.index] !== entry.row || !cleanLeaf(entry)) return null;
+    return Object.freeze({ blockId: id, node: entry.text, text: entry.row.text, index: entry.index });
+  }
+  function selectionNode(node: Node): KeyedSelectionLeaf | null {
+    // An attribute is only a stable-index locator: actual current owned Text
+    // identity and exact accepted leaf are still required.
+    if (node.nodeType !== 3 || node.ownerDocument !== doc || !node.isConnected) return null;
+    const id = node.parentElement?.getAttribute("data-solace-block-id");
+    const leaf = id === undefined || id === null ? null : selectionLeaf(id);
+    return leaf?.node === node ? leaf : null;
+  }
   return {
     get context() { return held; }, get view() { return heldView; },
-    snapshot, delta,
+    snapshot, delta, selectionLeaf, selectionNode,
     retire() { held = null; heldView = null; entries.clear(); },
   };
 }
