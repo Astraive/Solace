@@ -1,0 +1,2072 @@
+{
+  "acceptedBase": {
+    "revision": "dbc37c71cefee81914a833a71863893e2d9a078a",
+    "tree": "567ed48e0439ba750d4d1c98462409afb1d63834"
+  },
+  "actualBrowser": {
+    "allRequestsLocal": true,
+    "artifact": {
+      "inputCount": 99,
+      "js": {
+        "bytes": 388285,
+        "sha256": "dfd7b6b2e6daca1bcec985a1394aa3f136d73dcde6244bb824928a60c6a07e75"
+      },
+      "metafile": {
+        "bytes": 102689,
+        "sha256": "d561a52dc2d10dd2148aadf8dc4ed5f19b1ed9179dfcacadea7e4e846ff8b4af"
+      },
+      "outputImports": 0,
+      "sdkCoreAndReact": true
+    },
+    "browserArtifact": {
+      "bytes": 229550936,
+      "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11"
+    },
+    "browserExecuted": true,
+    "browserVersion": "156.0.8078.159",
+    "bunArtifact": {
+      "bytes": 159201928,
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "caseSet": "all",
+    "console": [],
+    "dependencies": {
+      "decision": "actual named SDK popover composition, Solace concrete scoped host and finalFocus none; no agent bridge",
+      "packages": {
+        "@ui-sdk/core": {
+          "manifest": {
+            "bytes": 11641,
+            "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "@ui-sdk/react": {
+          "manifest": {
+            "bytes": 8701,
+            "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+          },
+          "version": "0.1.0-beta.26"
+        },
+        "react": {
+          "manifest": {
+            "bytes": 1242,
+            "sha256": "9cc9c3de5441a2eea7f41f52f3f2a15a4fc51f90c0b72741f0d7638643a85e67"
+          },
+          "version": "19.3.1"
+        },
+        "react-dom": {
+          "manifest": {
+            "bytes": 3054,
+            "sha256": "89d54f11575c9b0f7819962d9d72a31970dfb4d103f07e8b1d1b37e6d1fc3258"
+          },
+          "version": "19.3.1"
+        }
+      },
+      "reviewedDocs": {
+        "@ui-sdk/core/dist/components/popover/popover.d.ts": {
+          "bytes": 35411,
+          "sha256": "9691b68e8ae2ff14cc0a84f72720d0d54aa78ed2ef1b78a5703a68928c3f1b47"
+        },
+        "@ui-sdk/react/dist/popover.d.ts": {
+          "bytes": 3147,
+          "sha256": "3a750e7624b507c85289d72e754f0c92bab077d360067012fec58ea19505e7b4"
+        },
+        "@ui-sdk/react/docs/agents.md": {
+          "bytes": 115489,
+          "sha256": "db81f6251105d139c36339afe9c0d51c42b241715492a4b470b91114060bd76a"
+        },
+        "@ui-sdk/react/docs/components/popover.md": {
+          "bytes": 60714,
+          "sha256": "79e42220d79301271072e6b4d52dd9f707e3bd53be0c9c21e6c982aa4e2fe5f9"
+        },
+        "@ui-sdk/react/docs/popups.md": {
+          "bytes": 9070,
+          "sha256": "1bc4bfae7e1e1373dfdcd041bf317f975c375ba95b9a387ab5754cf81d2ded94"
+        },
+        "@ui-sdk/react/docs/styling-and-animation.md": {
+          "bytes": 6589,
+          "sha256": "00e9dcdb986241077f1432aef9fc104c78b0f899e806bc5aa41e867f72dd7cda"
+        }
+      }
+    },
+    "edgeWitnesses": [
+      {
+        "close": {
+          "active": "ui-sdk-_r_0_-trigger",
+          "events": [
+            "ui-sdk-_r_0_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-360-north-west",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 355,
+            "left": 21,
+            "right": 128.140625,
+            "top": 334
+          },
+          "scroll": 250,
+          "within": true
+        },
+        "rect": {
+          "bottom": 412,
+          "height": 369,
+          "left": 8,
+          "right": 328,
+          "top": 43,
+          "width": 320
+        },
+        "scroll": {
+          "client": 367,
+          "height": 617,
+          "top": 0
+        },
+        "side": "bottom",
+        "viewport": {
+          "height": 420,
+          "width": 360
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_2_-trigger",
+          "events": [
+            "ui-sdk-_r_2_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-360-north-east",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 355,
+            "left": 45,
+            "right": 149.921875,
+            "top": 334
+          },
+          "scroll": 250,
+          "within": true
+        },
+        "rect": {
+          "bottom": 412,
+          "height": 369,
+          "left": 32,
+          "right": 352,
+          "top": 43,
+          "width": 320
+        },
+        "scroll": {
+          "client": 367,
+          "height": 617,
+          "top": 0
+        },
+        "side": "bottom",
+        "viewport": {
+          "height": 420,
+          "width": 360
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_4_-trigger",
+          "events": [
+            "ui-sdk-_r_4_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-360-south-west",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 320,
+            "left": 21,
+            "right": 130.359375,
+            "top": 299
+          },
+          "scroll": 250,
+          "within": true
+        },
+        "rect": {
+          "bottom": 377,
+          "height": 369,
+          "left": 8,
+          "right": 328,
+          "top": 8,
+          "width": 320
+        },
+        "scroll": {
+          "client": 367,
+          "height": 617,
+          "top": 0
+        },
+        "side": "top",
+        "viewport": {
+          "height": 420,
+          "width": 360
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_6_-trigger",
+          "events": [
+            "ui-sdk-_r_6_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-360-south-east",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 320,
+            "left": 45,
+            "right": 152.15625,
+            "top": 299
+          },
+          "scroll": 250,
+          "within": true
+        },
+        "rect": {
+          "bottom": 377,
+          "height": 369,
+          "left": 32,
+          "right": 352,
+          "top": 8,
+          "width": 320
+        },
+        "scroll": {
+          "client": 367,
+          "height": 617,
+          "top": 0
+        },
+        "side": "top",
+        "viewport": {
+          "height": 420,
+          "width": 360
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_0_-trigger",
+          "events": [
+            "ui-sdk-_r_0_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-900-north-west",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 370,
+            "left": 21,
+            "right": 128.140625,
+            "top": 349
+          },
+          "scroll": 235,
+          "within": true
+        },
+        "rect": {
+          "bottom": 427,
+          "height": 384,
+          "left": 8,
+          "right": 328,
+          "top": 43,
+          "width": 320
+        },
+        "scroll": {
+          "client": 382,
+          "height": 617,
+          "top": 0
+        },
+        "side": "bottom",
+        "viewport": {
+          "height": 650,
+          "width": 900
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_2_-trigger",
+          "events": [
+            "ui-sdk-_r_2_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-900-north-east",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 370,
+            "left": 585,
+            "right": 689.921875,
+            "top": 349
+          },
+          "scroll": 235,
+          "within": true
+        },
+        "rect": {
+          "bottom": 427,
+          "height": 384,
+          "left": 572,
+          "right": 892,
+          "top": 43,
+          "width": 320
+        },
+        "scroll": {
+          "client": 382,
+          "height": 617,
+          "top": 0
+        },
+        "side": "bottom",
+        "viewport": {
+          "height": 650,
+          "width": 900
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_4_-trigger",
+          "events": [
+            "ui-sdk-_r_4_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-900-south-west",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 550,
+            "left": 21,
+            "right": 130.359375,
+            "top": 529
+          },
+          "scroll": 235,
+          "within": true
+        },
+        "rect": {
+          "bottom": 607,
+          "height": 384,
+          "left": 8,
+          "right": 328,
+          "top": 223,
+          "width": 320
+        },
+        "scroll": {
+          "client": 382,
+          "height": 617,
+          "top": 0
+        },
+        "side": "top",
+        "viewport": {
+          "height": 650,
+          "width": 900
+        }
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_6_-trigger",
+          "events": [
+            "ui-sdk-_r_6_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "edge-900-south-east",
+        "lastControl": {
+          "active": true,
+          "hit": true,
+          "rect": {
+            "bottom": 550,
+            "left": 585,
+            "right": 692.15625,
+            "top": 529
+          },
+          "scroll": 235,
+          "within": true
+        },
+        "rect": {
+          "bottom": 607,
+          "height": 384,
+          "left": 572,
+          "right": 892,
+          "top": 223,
+          "width": 320
+        },
+        "scroll": {
+          "client": 382,
+          "height": 617,
+          "top": 0
+        },
+        "side": "top",
+        "viewport": {
+          "height": 650,
+          "width": 900
+        }
+      }
+    ],
+    "failureCode": null,
+    "failureStage": null,
+    "fixture": {
+      "bytes": 1409,
+      "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+    },
+    "metafile": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "current-metafile.json.gz",
+      "packed": {
+        "bytes": 4950,
+        "sha256": "3f485cf063020f64b3396b3f3ca8bb5954931bec4165eac184411e38e1c684a8"
+      },
+      "raw": {
+        "bytes": 102689,
+        "sha256": "d561a52dc2d10dd2148aadf8dc4ed5f19b1ed9179dfcacadea7e4e846ff8b4af"
+      }
+    },
+    "observations": 22,
+    "pageErrors": [],
+    "playwright": "1.62.0",
+    "publicStyles": {
+      "solace-ui/popover.css": {
+        "identity": {
+          "bytes": 2501,
+          "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+        },
+        "path": "packages/ui/src/popover.css"
+      },
+      "solace-ui/theme.css": {
+        "identity": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "path": "packages/ui/src/theme.css"
+      }
+    },
+    "rawReceipt": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "current-browser-receipt.json.gz",
+      "packed": {
+        "bytes": 5236,
+        "sha256": "4f452e5e476a4d9150cc1877172bf3eb6d6af4dd4ef851dff4428610d75e282b"
+      },
+      "raw": {
+        "bytes": 34982,
+        "sha256": "c47728d4075b0635830b5c5235260f75cea51ed1b24fedc764eefc6954692dec"
+      }
+    },
+    "requestCount": 16,
+    "requestKinds": [
+      "/",
+      "/fixture.js",
+      "/popover.css",
+      "/theme.css"
+    ],
+    "sandboxActualArgsVerified": true,
+    "scopeWitnesses": [
+      {
+        "active": "outside",
+        "events": [
+          "outside"
+        ],
+        "id": "outside-focusable",
+        "outsideClicks": 1,
+        "panels": 0
+      },
+      {
+        "active": "editor-neighbor",
+        "id": "tab-leaves-nonmodal",
+        "panels": 0
+      },
+      {
+        "active": null,
+        "after": {
+          "connected": false,
+          "currentSame": false
+        },
+        "before": {
+          "connected": false,
+          "currentSame": false
+        },
+        "events": [],
+        "id": "anchor-removal",
+        "panels": 0
+      },
+      {
+        "active": null,
+        "after": {
+          "connected": false,
+          "currentSame": false
+        },
+        "before": {
+          "connected": false,
+          "currentSame": false
+        },
+        "events": [],
+        "id": "owner-removal",
+        "panels": 0
+      },
+      {
+        "active": null,
+        "after": {
+          "connected": true,
+          "currentSame": true
+        },
+        "before": {
+          "connected": true,
+          "currentSame": true
+        },
+        "events": [],
+        "id": "disabled-anchor",
+        "panels": 0
+      },
+      {
+        "active": null,
+        "events": [],
+        "id": "portal-host-removal",
+        "panels": 0
+      },
+      {
+        "active": "ui-sdk-_r_e_-trigger",
+        "id": "foreign-scope-refused",
+        "panels": 0
+      },
+      {
+        "active": "ui-sdk-_r_i_-trigger",
+        "id": "malformed-host-scope-refused",
+        "malformedHostNearest": "unsupported",
+        "panels": 0,
+        "triggerExpanded": "false",
+        "triggerId": "ui-sdk-_r_i_-trigger",
+        "triggerNearest": "light"
+      },
+      {
+        "active": "ui-sdk-_r_g_-trigger",
+        "id": "malformed-anchor-scope-refused",
+        "malformedHostNearest": "unsupported",
+        "panels": 0,
+        "triggerExpanded": "false",
+        "triggerId": "ui-sdk-_r_g_-trigger",
+        "triggerNearest": "unsupported"
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_r_-trigger",
+          "events": [
+            "ui-sdk-_r_r_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "nested-opposite-theme",
+        "open": {
+          "activeId": "nested-first",
+          "activeInside": true,
+          "align": "start",
+          "animation": "0s",
+          "available": {
+            "height": "158.15625px",
+            "width": "884px"
+          },
+          "background": "rgb(29, 29, 29)",
+          "bodyOverflow": "visible",
+          "color": "rgb(245, 245, 245)",
+          "describedBy": null,
+          "documentTheme": [
+            null,
+            null
+          ],
+          "forced": false,
+          "labelledBy": "ui-sdk-_r_r_-title",
+          "localHost": true,
+          "modal": null,
+          "nativeTopLayer": true,
+          "outsideBackground": "rgb(42, 183, 93)",
+          "outsideColor": "rgb(168, 37, 143)",
+          "parent": null,
+          "rect": {
+            "bottom": 603,
+            "height": 119,
+            "left": 439,
+            "right": 759,
+            "top": 484,
+            "width": 320
+          },
+          "reduced": false,
+          "role": "dialog",
+          "scroll": {
+            "client": 117,
+            "height": 117,
+            "top": 0
+          },
+          "side": "bottom",
+          "theme": "dark",
+          "transition": "0s",
+          "viewport": {
+            "height": 650,
+            "width": 900
+          }
+        },
+        "outerStillOpen": true
+      },
+      {
+        "close": {
+          "active": "ui-sdk-_r_0_-trigger",
+          "events": [
+            "ui-sdk-_r_0_-trigger"
+          ],
+          "remainingPanels": 0,
+          "restoreCount": 1
+        },
+        "id": "reduced-forced",
+        "open": {
+          "activeId": "north-west-first",
+          "activeInside": true,
+          "align": "start",
+          "animation": "0s",
+          "available": {
+            "height": "369px",
+            "width": "344px"
+          },
+          "background": "rgb(255, 255, 255)",
+          "bodyOverflow": "visible",
+          "color": "rgb(0, 0, 0)",
+          "describedBy": "ui-sdk-_r_0_-description",
+          "documentTheme": [
+            null,
+            null
+          ],
+          "forced": true,
+          "labelledBy": "ui-sdk-_r_0_-title",
+          "localHost": true,
+          "modal": null,
+          "nativeTopLayer": true,
+          "outsideBackground": "rgb(255, 255, 255)",
+          "outsideColor": "rgb(0, 0, 0)",
+          "parent": null,
+          "rect": {
+            "bottom": 412,
+            "height": 369,
+            "left": 8,
+            "right": 328,
+            "top": 43,
+            "width": 320
+          },
+          "reduced": true,
+          "role": "dialog",
+          "scroll": {
+            "client": 367,
+            "height": 617,
+            "top": 0
+          },
+          "side": "bottom",
+          "theme": "light",
+          "transition": "0s",
+          "viewport": {
+            "height": 420,
+            "width": 360
+          }
+        },
+        "screenshot": {
+          "bytes": 14112,
+          "sha256": "517398725308c50222e08529891c266b76d5726938f271674af6e5366ba5a84b"
+        }
+      }
+    ],
+    "screenshots": {
+      "edge-small.png": {
+        "bytes": 10094,
+        "file": "edge-small.png",
+        "sha256": "837d3130538ecddb78b7e0ec9a46fd6f6185a72f62905798180cfec06161baeb"
+      },
+      "forced-reduced.png": {
+        "bytes": 14112,
+        "file": "forced-reduced.png",
+        "sha256": "517398725308c50222e08529891c266b76d5726938f271674af6e5366ba5a84b"
+      }
+    },
+    "served": {
+      "/": {
+        "bytes": 1515,
+        "mime": "text/html; charset=utf-8",
+        "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+      },
+      "/fixture.js": {
+        "bytes": 388285,
+        "mime": "text/javascript; charset=utf-8",
+        "sha256": "dfd7b6b2e6daca1bcec985a1394aa3f136d73dcde6244bb824928a60c6a07e75"
+      },
+      "/popover.css": {
+        "bytes": 2501,
+        "mime": "text/css; charset=utf-8",
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "/theme.css": {
+        "bytes": 948,
+        "mime": "text/css; charset=utf-8",
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      }
+    },
+    "source": {
+      "acceptedSource": {
+        "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+        "revision": "dbc37c71cefee81914a833a71863893e2d9a078a",
+        "tree": "567ed48e0439ba750d4d1c98462409afb1d63834"
+      },
+      "historicalSource": {
+        "expectations": {
+          "bytes": 1409,
+          "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+        },
+        "provenance": {
+          "bytes": 4892,
+          "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+        },
+        "revision": "c2f6b32fab42ddee389075f8469f0bcea2b07ba5",
+        "tree": "a557839f806cd067fdef52db32d01d724300be7a"
+      },
+      "joinedAdmission": {
+        "bytes": 4694,
+        "sha256": "0c069bacfbe08a7622d895c57abeb598366c5aae2fa0cc4fa357b416ca6e317a"
+      },
+      "pins": {
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "docs/design/interaction-state-matrix.md": {
+          "bytes": 13621,
+          "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+        },
+        "docs/design/monochrome-token-contract.md": {
+          "bytes": 7980,
+          "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+        },
+        "docs/standards/design-system.md": {
+          "bytes": 3839,
+          "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1481,
+          "sha256": "ced3c321332ab583e961dbaa1cddde2e5b690b0ffcb13226a746fcc429331912"
+        },
+        "packages/ui/src/Popover.tsx": {
+          "bytes": 9090,
+          "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+        },
+        "packages/ui/src/ThemeProvider.tsx": {
+          "bytes": 1766,
+          "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+        },
+        "packages/ui/src/popover.css": {
+          "bytes": 2501,
+          "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+        },
+        "packages/ui/src/theme.css": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "packages/ui/src/token-data.ts": {
+          "bytes": 1783,
+          "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+        },
+        "packages/ui/src/tokens.ts": {
+          "bytes": 2927,
+          "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+        },
+        "packages/ui/tests/popover-focus.test.tsx": {
+          "bytes": 2945,
+          "sha256": "8a826ffc7a37c71330f54817694faddfd22655b63058e2e93300caea8159fe73"
+        },
+        "packages/ui/tests/popover/expectations-v1.json": {
+          "bytes": 1409,
+          "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+        },
+        "packages/ui/tests/popover/fixture.html": {
+          "bytes": 1515,
+          "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+        },
+        "packages/ui/tests/popover/fixture.tsx": {
+          "bytes": 6551,
+          "sha256": "d6fc83c46210b951963e256e18414c43f45d60d8be0124d276c8bf0f921f8d81"
+        },
+        "packages/ui/tests/popover/joined-admission-v1.json": {
+          "bytes": 4694,
+          "sha256": "0c069bacfbe08a7622d895c57abeb598366c5aae2fa0cc4fa357b416ca6e317a"
+        },
+        "packages/ui/tests/popover/joined-procedure-v1.json": {
+          "bytes": 521,
+          "sha256": "8af9ebb36f4d0158d950a23fb2b8266b4190dd2347884657d008bfd6227bf144"
+        },
+        "packages/ui/tests/popover/provenance.json": {
+          "bytes": 4892,
+          "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+        },
+        "packages/ui/tests/popover/run-popover-browser.py": {
+          "bytes": 31256,
+          "sha256": "b903cfb2098626e9185fbcdbdd28d0974e7b335f33e3fff2db980cf7c5a7fba1"
+        },
+        "packages/ui/tests/popover/tsconfig.json": {
+          "bytes": 213,
+          "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+        },
+        "packages/ui/tsconfig.web-test.json": {
+          "bytes": 815,
+          "sha256": "6e21c266c13f2b040f164f1d80a961e22d5ede3f828f47b6e36ac651a3af350d"
+        },
+        "packages/ui/tsconfig.web.json": {
+          "bytes": 376,
+          "sha256": "d331c15f1f65de8692847c075b9ac035b0f7b9a45abee9c99d418bb78ebb013c"
+        }
+      },
+      "registrationSource": {
+        "revision": "eda4ef08c4a792a08bc4d81cb2c6f3cc02b18aca",
+        "tree": "11c06cf1800b5f6381f54dff022bbc4f2689996e"
+      },
+      "revision": "ef23e2d4a94bd6f9ed37fc3c6a0afde09165e6ae",
+      "tree": "04bd0a1d6489521a77066463ac2ea601d8aa6a63"
+    },
+    "sourceUnchanged": true,
+    "stageIds": [
+      "edge-360-north-west",
+      "edge-360-north-east",
+      "edge-360-south-west",
+      "edge-360-south-east",
+      "edge-900-north-west",
+      "edge-900-north-east",
+      "edge-900-south-west",
+      "edge-900-south-east",
+      "explicit-close",
+      "outside-focusable",
+      "tab-leaves-nonmodal",
+      "anchor-removal",
+      "owner-removal",
+      "disabled-anchor",
+      "same-scope-portal",
+      "portal-host-removal",
+      "foreign-scope-refused",
+      "malformed-host-scope-refused",
+      "malformed-anchor-scope-refused",
+      "dark-local",
+      "nested-opposite-theme",
+      "reduced-forced"
+    ],
+    "status": "Pass",
+    "steps": [
+      {
+        "exitCode": 0,
+        "id": "actual-fixture-build",
+        "log": {
+          "bytes": 67,
+          "sha256": "8b402f0d0769a23fd6968f4f6b1169156588f942530818f1e830cfca1fa71517"
+        }
+      },
+      {
+        "exitCode": 0,
+        "id": "public-style-resolution",
+        "log": {
+          "bytes": 82,
+          "sha256": "003557a4227d571e382e16d4f7e4759b2d8b12d16f3db165139dd4ae72a79500"
+        }
+      }
+    ]
+  },
+  "currentRootProjection": {
+    "actualLatestBase": "52f0216ccf8c46ad9237d6f0aabe75211a79a619",
+    "actualLatestTree": "e01869b6e696dbd3450964f7030f5f60b03bf817",
+    "bootstrap": {
+      "expects": 125,
+      "tests": 17
+    },
+    "checkedPins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 15759,
+        "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+      },
+      "scripts/check-bun-workspace.ts": {
+        "bytes": 5275,
+        "sha256": "02140b855b4bde648c16ac3fe421994c02086530ddb0a940d0d802c7fb59d61f"
+      },
+      "tests/workspace/bun-bootstrap.test.ts": {
+        "bytes": 9583,
+        "sha256": "2eb8c592a2bf1d2d90eb80b729b4ef14794e4931c50d3c36a61666c2f272873f"
+      }
+    },
+    "disjoint": true,
+    "frozenInstalled": 12,
+    "incomingPaths": 42,
+    "indexAndWorkingTreeMatchedBeforeAfter": true,
+    "locksUnchanged": true,
+    "measuredTopicPaths": 14,
+    "projectedIndexTree": "f415c28583eebf4b63f0e5499e0e2ad5e52cda96",
+    "projectionNotCommittedOrHosted": true,
+    "relevantAcceptedInputFilesUnchanged": 11,
+    "rootCheck": "Pass including SDK document exchange module",
+    "scope": "Actual current #187 root controls only on exact isolated projected index; not a browser rerun, not final hosted metadata or newer main qualification.",
+    "uiMeasuredTopic": "ef23e2d4a94bd6f9ed37fc3c6a0afde09165e6ae"
+  },
+  "distinctHistoricalActual": {
+    "attribution": "Separate isolated actual sources: original whole20 Pass before malformed contrast, genuine malformed RED one observed failure, corrected focused2 GREEN only. No public source or current joined scope reattribution.",
+    "firstWhole20": {
+      "artifact": {
+        "inputCount": 99,
+        "js": {
+          "bytes": 387884,
+          "sha256": "ecf784bcaf472fb07266c435ce18fca5ebbd5d4c0f45ec694588d7ef98afe307"
+        },
+        "metafile": {
+          "bytes": 102705,
+          "sha256": "771aacba6ca0b522446d89054956333fce6b7dfb8e4b5ae3cde4c5f618a68fc9"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserExecuted": true,
+      "caseSet": null,
+      "failureCode": null,
+      "failureStage": null,
+      "fixture": {
+        "bytes": 1118,
+        "sha256": "8ca87ae9fda9e59345000ed93d289db3463171e82f6183351901a1a13e6536e4"
+      },
+      "metafile": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-full20-metafile.json.gz",
+        "packed": {
+          "bytes": 4947,
+          "sha256": "db43b2038f3cb1908058a710fb382a7687f812e33b34d02c0abc0dbab0904154"
+        },
+        "raw": {
+          "bytes": 102705,
+          "sha256": "771aacba6ca0b522446d89054956333fce6b7dfb8e4b5ae3cde4c5f618a68fc9"
+        }
+      },
+      "observations": 20,
+      "rawReceipt": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-full20-browser-receipt.json.gz",
+        "packed": {
+          "bytes": 4612,
+          "sha256": "67cc1b3a6809cb038e0ee87543d8b8b8ff3c169e4e35d5dde0a7fe585deb0ed1"
+        },
+        "raw": {
+          "bytes": 32357,
+          "sha256": "87a14c35e634c277b008df238cd4b9fe69884cbb33dafa20c41c321958c2c2dd"
+        }
+      },
+      "screenshots": {
+        "edge-small.png": {
+          "bytes": 10094,
+          "file": "prior-full20-edge-small.png",
+          "sha256": "837d3130538ecddb78b7e0ec9a46fd6f6185a72f62905798180cfec06161baeb"
+        },
+        "forced-reduced.png": {
+          "bytes": 14112,
+          "file": "prior-full20-forced-reduced.png",
+          "sha256": "517398725308c50222e08529891c266b76d5726938f271674af6e5366ba5a84b"
+        }
+      },
+      "source": {
+        "acceptedSource": {
+          "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+          "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+          "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+        },
+        "pins": {
+          "bun.lock": {
+            "bytes": 3326,
+            "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+          },
+          "docs/design/interaction-state-matrix.md": {
+            "bytes": 13621,
+            "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+          },
+          "docs/design/monochrome-token-contract.md": {
+            "bytes": 7980,
+            "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+          },
+          "docs/standards/design-system.md": {
+            "bytes": 3839,
+            "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+          },
+          "packages/ui/package.json": {
+            "bytes": 1116,
+            "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+          },
+          "packages/ui/src/Popover.tsx": {
+            "bytes": 8813,
+            "sha256": "4d288944822fa08f85f0da331618298342119189b96d30c31c71694799a92552"
+          },
+          "packages/ui/src/ThemeProvider.tsx": {
+            "bytes": 1766,
+            "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+          },
+          "packages/ui/src/popover.css": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          },
+          "packages/ui/src/theme.css": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          },
+          "packages/ui/src/token-data.ts": {
+            "bytes": 1783,
+            "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+          },
+          "packages/ui/src/tokens.ts": {
+            "bytes": 2927,
+            "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+          },
+          "packages/ui/tests/popover-focus.test.tsx": {
+            "bytes": 1954,
+            "sha256": "a8427af72c5eb87cbcaa134229a880f9fe1f422bd70a019a1592cec0c81d6ccc"
+          },
+          "packages/ui/tests/popover/expectations-v1.json": {
+            "bytes": 1118,
+            "sha256": "8ca87ae9fda9e59345000ed93d289db3463171e82f6183351901a1a13e6536e4"
+          },
+          "packages/ui/tests/popover/fixture.html": {
+            "bytes": 1515,
+            "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+          },
+          "packages/ui/tests/popover/fixture.tsx": {
+            "bytes": 6092,
+            "sha256": "d3adf4b72c51b32896e79c79bade0938c7b4bc50f70ce5008a21262a45b4e62d"
+          },
+          "packages/ui/tests/popover/provenance.json": {
+            "bytes": 4779,
+            "sha256": "76ccbb31e56c5d212fc1fab8ddf7e58c88468d3b281922507f0c2a713704d7bc"
+          },
+          "packages/ui/tests/popover/run-popover-browser.py": {
+            "bytes": 23293,
+            "sha256": "02fa6b70a5febed33f284b15d3488a001bd49c7bae4144474a64e81db988f2f8"
+          },
+          "packages/ui/tests/popover/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+          }
+        },
+        "revision": "e9fffee577b6b7a5247725ffea1e6b7780c89236",
+        "tree": "535a7470fa0bd7464ebd4873bd02bf2f4a165158"
+      },
+      "status": "Pass"
+    },
+    "malformedFocusedGreen": {
+      "artifact": {
+        "inputCount": 99,
+        "js": {
+          "bytes": 388285,
+          "sha256": "dfd7b6b2e6daca1bcec985a1394aa3f136d73dcde6244bb824928a60c6a07e75"
+        },
+        "metafile": {
+          "bytes": 102705,
+          "sha256": "ff5e02abdb0adaefee8599b3a75adf1f0de83510acaf0f5c1eb128500002bd86"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserExecuted": true,
+      "caseSet": "malformed-scope",
+      "failureCode": null,
+      "failureStage": null,
+      "fixture": {
+        "bytes": 1409,
+        "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+      },
+      "metafile": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-malformed-green-metafile.json.gz",
+        "packed": {
+          "bytes": 4944,
+          "sha256": "a69abb8191b939b331da643bd0ab3b4383add427f7962de5ef67b2ea12975a94"
+        },
+        "raw": {
+          "bytes": 102705,
+          "sha256": "ff5e02abdb0adaefee8599b3a75adf1f0de83510acaf0f5c1eb128500002bd86"
+        }
+      },
+      "observations": 2,
+      "rawReceipt": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-malformed-green-browser-receipt.json.gz",
+        "packed": {
+          "bytes": 3002,
+          "sha256": "822f58fc0d40ae640ff45cb346e515047e18a872d6c040ce4f3c72b5ff524a8a"
+        },
+        "raw": {
+          "bytes": 8322,
+          "sha256": "275916202f72f137d3207f6f0aa2aa2cd680a199bb822adb58934b6898049b7c"
+        }
+      },
+      "screenshots": {},
+      "source": {
+        "acceptedSource": {
+          "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+          "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+          "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+        },
+        "pins": {
+          "bun.lock": {
+            "bytes": 3326,
+            "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+          },
+          "docs/design/interaction-state-matrix.md": {
+            "bytes": 13621,
+            "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+          },
+          "docs/design/monochrome-token-contract.md": {
+            "bytes": 7980,
+            "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+          },
+          "docs/standards/design-system.md": {
+            "bytes": 3839,
+            "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+          },
+          "packages/ui/package.json": {
+            "bytes": 1116,
+            "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+          },
+          "packages/ui/src/Popover.tsx": {
+            "bytes": 9090,
+            "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+          },
+          "packages/ui/src/ThemeProvider.tsx": {
+            "bytes": 1766,
+            "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+          },
+          "packages/ui/src/popover.css": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          },
+          "packages/ui/src/theme.css": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          },
+          "packages/ui/src/token-data.ts": {
+            "bytes": 1783,
+            "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+          },
+          "packages/ui/src/tokens.ts": {
+            "bytes": 2927,
+            "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+          },
+          "packages/ui/tests/popover-focus.test.tsx": {
+            "bytes": 1954,
+            "sha256": "a8427af72c5eb87cbcaa134229a880f9fe1f422bd70a019a1592cec0c81d6ccc"
+          },
+          "packages/ui/tests/popover/expectations-v1.json": {
+            "bytes": 1409,
+            "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+          },
+          "packages/ui/tests/popover/fixture.html": {
+            "bytes": 1515,
+            "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+          },
+          "packages/ui/tests/popover/fixture.tsx": {
+            "bytes": 6567,
+            "sha256": "c2621d0caa55772d69188a9e201b5fabb63284d4050c4e81621eff426bc24277"
+          },
+          "packages/ui/tests/popover/provenance.json": {
+            "bytes": 4892,
+            "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+          },
+          "packages/ui/tests/popover/run-popover-browser.py": {
+            "bytes": 25133,
+            "sha256": "5a6997b89d635d794c412bfe2c5b821e53b622478cb70ad1ad7b79322a228935"
+          },
+          "packages/ui/tests/popover/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+          }
+        },
+        "revision": "c2f6b32fab42ddee389075f8469f0bcea2b07ba5",
+        "tree": "a557839f806cd067fdef52db32d01d724300be7a"
+      },
+      "status": "Pass"
+    },
+    "malformedRed": {
+      "artifact": {
+        "inputCount": 99,
+        "js": {
+          "bytes": 388222,
+          "sha256": "66811852120dc0be9aae63c6a2fca571265eb33e23d38af91d7212636dd85087"
+        },
+        "metafile": {
+          "bytes": 102705,
+          "sha256": "50e36fae8993d1bce093084565318573a2322ced6821c654bccd8aecb83a6a72"
+        },
+        "outputImports": 0,
+        "sdkCoreAndReact": true
+      },
+      "browserExecuted": true,
+      "caseSet": "malformed-scope",
+      "failureCode": "malformed-nearest-scope-refused",
+      "failureStage": "malformed-host-scope-refused",
+      "fixture": {
+        "bytes": 1409,
+        "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+      },
+      "metafile": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-malformed-red-metafile.json.gz",
+        "packed": {
+          "bytes": 4945,
+          "sha256": "7a43ad81ca280af9917085b9f6adb0944922608f522553dfd2f00427b59f6e4c"
+        },
+        "raw": {
+          "bytes": 102705,
+          "sha256": "50e36fae8993d1bce093084565318573a2322ced6821c654bccd8aecb83a6a72"
+        }
+      },
+      "observations": 1,
+      "rawReceipt": {
+        "compression": "gzip level9 mtime0 lossless",
+        "file": "prior-malformed-red-browser-receipt.json.gz",
+        "packed": {
+          "bytes": 3561,
+          "sha256": "68228742b9a1f5010ad822b1ed54bc82ef9e184cba787dcfce0a7c5d75f01dc3"
+        },
+        "raw": {
+          "bytes": 9425,
+          "sha256": "55c7ab7ba4f535466748832a6815ae49ac1c254d6cd41f2a1a2d2e0f4f514805"
+        }
+      },
+      "screenshots": {
+        "failure.png": {
+          "bytes": 36260,
+          "file": "prior-malformed-red-failure.png",
+          "sha256": "a26e07f810a5e36d27645cdd79dc5e23a63edc5fe9fff459c73d742e8ff64d84"
+        }
+      },
+      "source": {
+        "acceptedSource": {
+          "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+          "revision": "34994f84ecc9ce8d0c19f75d1805c8c26bd52343",
+          "tree": "5267f822350431f608c5da5984ce726eb75800f1"
+        },
+        "pins": {
+          "bun.lock": {
+            "bytes": 3326,
+            "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+          },
+          "docs/design/interaction-state-matrix.md": {
+            "bytes": 13621,
+            "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+          },
+          "docs/design/monochrome-token-contract.md": {
+            "bytes": 7980,
+            "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+          },
+          "docs/standards/design-system.md": {
+            "bytes": 3839,
+            "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+          },
+          "packages/ui/package.json": {
+            "bytes": 1116,
+            "sha256": "6492626595f3c3900af54fc9dd2fccb6d6a440ad63c696587870d444b74781df"
+          },
+          "packages/ui/src/Popover.tsx": {
+            "bytes": 8813,
+            "sha256": "4d288944822fa08f85f0da331618298342119189b96d30c31c71694799a92552"
+          },
+          "packages/ui/src/ThemeProvider.tsx": {
+            "bytes": 1766,
+            "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+          },
+          "packages/ui/src/popover.css": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          },
+          "packages/ui/src/theme.css": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          },
+          "packages/ui/src/token-data.ts": {
+            "bytes": 1783,
+            "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+          },
+          "packages/ui/src/tokens.ts": {
+            "bytes": 2927,
+            "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+          },
+          "packages/ui/tests/popover-focus.test.tsx": {
+            "bytes": 1954,
+            "sha256": "a8427af72c5eb87cbcaa134229a880f9fe1f422bd70a019a1592cec0c81d6ccc"
+          },
+          "packages/ui/tests/popover/expectations-v1.json": {
+            "bytes": 1409,
+            "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+          },
+          "packages/ui/tests/popover/fixture.html": {
+            "bytes": 1515,
+            "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+          },
+          "packages/ui/tests/popover/fixture.tsx": {
+            "bytes": 6567,
+            "sha256": "c2621d0caa55772d69188a9e201b5fabb63284d4050c4e81621eff426bc24277"
+          },
+          "packages/ui/tests/popover/provenance.json": {
+            "bytes": 4892,
+            "sha256": "3281a1f8c76c6e511b21e66121556c8cd37d8d5eba706cc32ceef4a66771a688"
+          },
+          "packages/ui/tests/popover/run-popover-browser.py": {
+            "bytes": 25133,
+            "sha256": "5a6997b89d635d794c412bfe2c5b821e53b622478cb70ad1ad7b79322a228935"
+          },
+          "packages/ui/tests/popover/tsconfig.json": {
+            "bytes": 213,
+            "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+          }
+        },
+        "revision": "c3d1db72a7ffe3aa9fde40c6ce1bcbf335bf16f1",
+        "tree": "089a432589bd62baba0d4989fc37b0859d4081ec"
+      },
+      "status": "Fail"
+    }
+  },
+  "independentReview": "QA and DOC independently reviewed exact current actual source/artifact/22 browser observations, historical controls and visual screenshots. Final immutable packet and current projection review required before publication.",
+  "issue": 219,
+  "measuredSource": {
+    "actualBrowserSourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/design/interaction-state-matrix.md": {
+        "bytes": 13621,
+        "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1481,
+        "sha256": "ced3c321332ab583e961dbaa1cddde2e5b690b0ffcb13226a746fcc429331912"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/tests/popover-focus.test.tsx": {
+        "bytes": 2945,
+        "sha256": "8a826ffc7a37c71330f54817694faddfd22655b63058e2e93300caea8159fe73"
+      },
+      "packages/ui/tests/popover/expectations-v1.json": {
+        "bytes": 1409,
+        "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+      },
+      "packages/ui/tests/popover/fixture.html": {
+        "bytes": 1515,
+        "sha256": "86dc40268b07163ef141bed52a3209e77eb259eac7915f24a7b559c516d633b7"
+      },
+      "packages/ui/tests/popover/fixture.tsx": {
+        "bytes": 6551,
+        "sha256": "d6fc83c46210b951963e256e18414c43f45d60d8be0124d276c8bf0f921f8d81"
+      },
+      "packages/ui/tests/popover/joined-admission-v1.json": {
+        "bytes": 4694,
+        "sha256": "0c069bacfbe08a7622d895c57abeb598366c5aae2fa0cc4fa357b416ca6e317a"
+      },
+      "packages/ui/tests/popover/joined-procedure-v1.json": {
+        "bytes": 521,
+        "sha256": "8af9ebb36f4d0158d950a23fb2b8266b4190dd2347884657d008bfd6227bf144"
+      },
+      "packages/ui/tests/popover/provenance.json": {
+        "bytes": 4892,
+        "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+      },
+      "packages/ui/tests/popover/run-popover-browser.py": {
+        "bytes": 31256,
+        "sha256": "b903cfb2098626e9185fbcdbdd28d0974e7b335f33e3fff2db980cf7c5a7fba1"
+      },
+      "packages/ui/tests/popover/tsconfig.json": {
+        "bytes": 213,
+        "sha256": "583350e1b559c7a949e324f9cdbff0af0d8fb4e8836eac1755cf611f371787a2"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 815,
+        "sha256": "6e21c266c13f2b040f164f1d80a961e22d5ede3f828f47b6e36ac651a3af350d"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 376,
+        "sha256": "d331c15f1f65de8692847c075b9ac035b0f7b9a45abee9c99d418bb78ebb013c"
+      }
+    },
+    "cleanBeforeAfter": true,
+    "commits": [
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "test(ui): define anchored popover focus and scope fixture [UI-008]",
+        "parents": [
+          "dbc37c71cefee81914a833a71863893e2d9a078a"
+        ],
+        "revision": "776fd0a591dc968f1e6ca9ba85f773cd25774628",
+        "tree": "7cbdff54572adeb3f80ecd3a0ae74cefb05be0a7"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "feat(ui): wrap nonmodal anchored popovers with scoped focus ownership [UI-008]",
+        "parents": [
+          "776fd0a591dc968f1e6ca9ba85f773cd25774628"
+        ],
+        "revision": "f7f105d234ec06de01bd36aff49a84ac0810e5ca",
+        "tree": "930d511b8a73c0ecd85723ebdf009c0064e7bec0"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "test(ui): qualify anchored popover fixture in real Chromium [UI-008]",
+        "parents": [
+          "f7f105d234ec06de01bd36aff49a84ac0810e5ca"
+        ],
+        "revision": "261f3525694b46db92e26b62c5bb8a23d7743a7c",
+        "tree": "5b748d620f5dbe793936ef28e25bc3b363b5b7ec"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "test(ui): refuse malformed intermediate popover theme owners [UI-008]",
+        "parents": [
+          "261f3525694b46db92e26b62c5bb8a23d7743a7c"
+        ],
+        "revision": "c2e2d668a4edad2af73c4e9aad65c0629b1649cf",
+        "tree": "5072cc4f40a34a659dfac0c54db47f81341eef0e"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "fix(ui): fence invalid nearest popover theme owner [UI-008]",
+        "parents": [
+          "c2e2d668a4edad2af73c4e9aad65c0629b1649cf"
+        ],
+        "revision": "8b25608e7e282792db95eac818f52364c7de3019",
+        "tree": "8f5ff8aa64280c48c03868b8d10d20a3091af5f2"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "test(ui): require named popover entry and opt-in stylesheet [UI-008]",
+        "parents": [
+          "8b25608e7e282792db95eac818f52364c7de3019"
+        ],
+        "revision": "1928c74dac315f517bec61cdf7c0c9aebd9871c5",
+        "tree": "5410b7edf698b460907adffc65e4167da98cfceb"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "feat(ui): register scoped popover and private styles [UI-008]",
+        "parents": [
+          "1928c74dac315f517bec61cdf7c0c9aebd9871c5"
+        ],
+        "revision": "eda4ef08c4a792a08bc4d81cb2c6f3cc02b18aca",
+        "tree": "11c06cf1800b5f6381f54dff022bbc4f2689996e"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "test(ui): bind popover joined admission and resolved styles [UI-008]",
+        "parents": [
+          "eda4ef08c4a792a08bc4d81cb2c6f3cc02b18aca"
+        ],
+        "revision": "afa2a403a06b8b558c1a7e999d80cab42ff00abf",
+        "tree": "bc7cb70b3b672728d514bcb37c7b4e9e4de1a88b"
+      },
+      {
+        "author": "NeerajCodz",
+        "committer": "NeerajCodz",
+        "message": "fix(test): bind canonical popover runner path before admission [UI-008]",
+        "parents": [
+          "afa2a403a06b8b558c1a7e999d80cab42ff00abf"
+        ],
+        "revision": "ef23e2d4a94bd6f9ed37fc3c6a0afde09165e6ae",
+        "tree": "04bd0a1d6489521a77066463ac2ea601d8aa6a63"
+      }
+    ],
+    "exactChangedPaths": [
+      "packages/ui/package.json",
+      "packages/ui/src/Popover.tsx",
+      "packages/ui/src/popover.css",
+      "packages/ui/tests/popover-focus.test.tsx",
+      "packages/ui/tests/popover/expectations-v1.json",
+      "packages/ui/tests/popover/fixture.html",
+      "packages/ui/tests/popover/fixture.tsx",
+      "packages/ui/tests/popover/joined-admission-v1.json",
+      "packages/ui/tests/popover/joined-procedure-v1.json",
+      "packages/ui/tests/popover/provenance.json",
+      "packages/ui/tests/popover/run-popover-browser.py",
+      "packages/ui/tests/popover/tsconfig.json",
+      "packages/ui/tsconfig.web-test.json",
+      "packages/ui/tsconfig.web.json"
+    ],
+    "locksUnchanged": true,
+    "revision": "ef23e2d4a94bd6f9ed37fc3c6a0afde09165e6ae",
+    "rootLock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "tree": "04bd0a1d6489521a77066463ac2ea601d8aa6a63"
+  },
+  "metadataOnly": "Evidence/documentation only. No measured source, fixture, executable, registration, dependency or lock changes.",
+  "notQualified": [
+    "editor, engine or agent operation",
+    "physical assistive technology/device/browser general support",
+    "latency/performance or cross-platform qualification",
+    "packed/registry distribution or arbitrary host integration",
+    "general modal/selection/fallback authority"
+  ],
+  "packetFiles": {
+    "README.md": {
+      "bytes": 3089,
+      "sha256": "435e03bd6abb9fb13c50b420cf1672706f85987ea9d47cd49f354b9f89cd6eda"
+    },
+    "cache-and-graph-identity.json": {
+      "bytes": 4268,
+      "sha256": "c5876f9423ed71e454a430cd83fe1c1eab4765b4f8ff998ae6fb942a65aeb186"
+    },
+    "current-browser-receipt.json.gz": {
+      "bytes": 5236,
+      "sha256": "4f452e5e476a4d9150cc1877172bf3eb6d6af4dd4ef851dff4428610d75e282b"
+    },
+    "current-metafile.json.gz": {
+      "bytes": 4950,
+      "sha256": "3f485cf063020f64b3396b3f3ca8bb5954931bec4165eac184411e38e1c684a8"
+    },
+    "declared-graph.json": {
+      "bytes": 2789,
+      "sha256": "c1f0d90896db7ff87cf0d08a75e0b96c886bcf666de73aae755ab7d3175f5ffa"
+    },
+    "edge-small.png": {
+      "bytes": 10094,
+      "sha256": "837d3130538ecddb78b7e0ec9a46fd6f6185a72f62905798180cfec06161baeb"
+    },
+    "forced-reduced.png": {
+      "bytes": 14112,
+      "sha256": "517398725308c50222e08529891c266b76d5726938f271674af6e5366ba5a84b"
+    },
+    "mismatched-browser-not-run.json": {
+      "bytes": 5289,
+      "sha256": "bc38ee7da2faa9892e8e7de20df2d083524b8aa338a39d8d11fb713028e2ea05"
+    },
+    "missing-browser-not-run.json": {
+      "bytes": 5290,
+      "sha256": "c1f78e6936d1927037c937caa48f09b3e681f3e7f2cb0eb74b6423e5bf41759f"
+    },
+    "optimized-not-run.json": {
+      "bytes": 472,
+      "sha256": "c8e0c1c742a32eb30b9f1a4cdb24567d32c680f28d8c41b5d1fed4a72af6f2cf"
+    },
+    "prior-full20-browser-receipt.json.gz": {
+      "bytes": 4612,
+      "sha256": "67cc1b3a6809cb038e0ee87543d8b8b8ff3c169e4e35d5dde0a7fe585deb0ed1"
+    },
+    "prior-full20-edge-small.png": {
+      "bytes": 10094,
+      "sha256": "837d3130538ecddb78b7e0ec9a46fd6f6185a72f62905798180cfec06161baeb"
+    },
+    "prior-full20-forced-reduced.png": {
+      "bytes": 14112,
+      "sha256": "517398725308c50222e08529891c266b76d5726938f271674af6e5366ba5a84b"
+    },
+    "prior-full20-metafile.json.gz": {
+      "bytes": 4947,
+      "sha256": "db43b2038f3cb1908058a710fb382a7687f812e33b34d02c0abc0dbab0904154"
+    },
+    "prior-malformed-green-browser-receipt.json.gz": {
+      "bytes": 3002,
+      "sha256": "822f58fc0d40ae640ff45cb346e515047e18a872d6c040ce4f3c72b5ff524a8a"
+    },
+    "prior-malformed-green-metafile.json.gz": {
+      "bytes": 4944,
+      "sha256": "a69abb8191b939b331da643bd0ab3b4383add427f7962de5ef67b2ea12975a94"
+    },
+    "prior-malformed-red-browser-receipt.json.gz": {
+      "bytes": 3561,
+      "sha256": "68228742b9a1f5010ad822b1ed54bc82ef9e184cba787dcfce0a7c5d75f01dc3"
+    },
+    "prior-malformed-red-failure.png": {
+      "bytes": 36260,
+      "sha256": "a26e07f810a5e36d27645cdd79dc5e23a63edc5fe9fff459c73d742e8ff64d84"
+    },
+    "prior-malformed-red-metafile.json.gz": {
+      "bytes": 4945,
+      "sha256": "7a43ad81ca280af9917085b9f6adb0944922608f522553dfd2f00427b59f6e4c"
+    },
+    "stale-historical-admission-not-run.json": {
+      "bytes": 449,
+      "sha256": "14c80521f9e874f9d42b39e23fb6a30d4c538e85a18af17014d0ac39bb084cdf"
+    },
+    "verification-logs.json.gz": {
+      "bytes": 6486,
+      "sha256": "0f55926267199dcf84810da2b1e693dc963b9808cb38b45fde88807407318bfa"
+    }
+  },
+  "prelaunchControls": {
+    "mismatched-browser": {
+      "actualExit": 1,
+      "browserExecuted": false,
+      "failureCode": "browser-identity",
+      "failureStage": "tool-prerequisite",
+      "receipt": {
+        "bytes": 5289,
+        "file": "mismatched-browser-not-run.json",
+        "sha256": "bc38ee7da2faa9892e8e7de20df2d083524b8aa338a39d8d11fb713028e2ea05"
+      },
+      "status": "Not run"
+    },
+    "missing-browser": {
+      "actualExit": 1,
+      "browserExecuted": false,
+      "failureCode": "FileNotFoundError",
+      "failureStage": "tool-prerequisite",
+      "receipt": {
+        "bytes": 5290,
+        "file": "missing-browser-not-run.json",
+        "sha256": "c1f78e6936d1927037c937caa48f09b3e681f3e7f2cb0eb74b6423e5bf41759f"
+      },
+      "status": "Not run"
+    },
+    "optimized": {
+      "actualExit": 1,
+      "browserExecuted": false,
+      "failureCode": "optimized-python-refused",
+      "failureStage": "optimized-python-refused",
+      "receipt": {
+        "bytes": 472,
+        "file": "optimized-not-run.json",
+        "sha256": "c8e0c1c742a32eb30b9f1a4cdb24567d32c680f28d8c41b5d1fed4a72af6f2cf"
+      },
+      "status": "Not run"
+    },
+    "stale-historical-admission": {
+      "actualExit": 1,
+      "browserExecuted": false,
+      "failureCode": "source-pin",
+      "failureStage": "source-identity",
+      "receipt": {
+        "bytes": 449,
+        "file": "stale-historical-admission-not-run.json",
+        "sha256": "14c80521f9e874f9d42b39e23fb6a30d4c538e85a18af17014d0ac39bb084cdf"
+      },
+      "status": "Not run"
+    }
+  },
+  "schema": "solace.ui008-popover-qualification.v1",
+  "scope": "Original local synthetic React/Chromium anchored nonmodal popover fixture; no editor/agent action, physical AT, device, performance, packed/registry publication or broad host claim.",
+  "sourceAdmission": {
+    "currentIndependent": {
+      "bytes": 4694,
+      "sha256": "0c069bacfbe08a7622d895c57abeb598366c5aae2fa0cc4fa357b416ca6e317a"
+    },
+    "expected": {
+      "bytes": 1409,
+      "sha256": "0009f85d1892a1da6f07253ab4fe6fd93cc78073b15d2f704e43ce1e763b8fc0"
+    },
+    "historicalOriginal": {
+      "bytes": 4892,
+      "sha256": "d0f0a30fefb6f42dc15c28b5ecd50959690f1dd1c205f63147852c390ae59660"
+    },
+    "origin": "Original independently admitted synthetic fixtures; exact current joined registration and separate historical source/fixture identities. Re-review changed target; no external artwork, private data or engine.",
+    "procedure": {
+      "bytes": 521,
+      "sha256": "8af9ebb36f4d0158d950a23fb2b8266b4190dd2347884657d008bfd6227bf144"
+    }
+  },
+  "static": {
+    "bootstrap": {
+      "expects": 125,
+      "tests": 17
+    },
+    "cacheAndGraphIdentity": {
+      "bytes": 4268,
+      "file": "cache-and-graph-identity.json",
+      "sha256": "c5876f9423ed71e454a430cd83fe1c1eab4765b4f8ff998ae6fb942a65aeb186"
+    },
+    "fullUI": {
+      "expects": 408,
+      "files": 10,
+      "strictCheckedFileCounts": [
+        96,
+        352,
+        261,
+        533
+      ],
+      "tests": 51
+    },
+    "graph": {
+      "bytes": 2789,
+      "edges": 3,
+      "file": "declared-graph.json",
+      "members": 7,
+      "scope": "declared manifest graph only",
+      "sha256": "c1f0d90896db7ff87cf0d08a75e0b96c886bcf666de73aae755ab7d3175f5ffa",
+      "status": "Pass",
+      "violations": 0
+    },
+    "historicalInitialSsrFail": "Actual prior test expected rejection of quoted JSX backslash-n literal, not actual whitespace; corrected fixture newline expression. Original exact log pin retained; no inferred product/runtime failure. Historical missing implementation red separate.",
+    "hooks": {
+      "status": "Pass",
+      "tests": 19
+    },
+    "joinedCalibration": "Initial relative __file__ runpy admission ValueError before browser; exact canonical runner path fix and corrected identity. Initial stderr tool observation not retained as raw file; actual empty stdout only, no invented raw.",
+    "logs": {
+      "compression": "gzip level9 mtime0 lossless",
+      "file": "verification-logs.json.gz",
+      "memberCount": 54,
+      "memberPins": {
+        "current/browser-ef23e2d-driver.log": {
+          "bytes": 28,
+          "retainedRawUtf8": true,
+          "sha256": "dc2e8dac11e6b3f17958cb3e1170b517b3eb0ac810748ad60f64801ae6806a95"
+        },
+        "current/browser-ef23e2d.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "current/browser/build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "8b402f0d0769a23fd6968f4f6b1169156588f942530818f1e830cfca1fa71517"
+        },
+        "current/browser/public-style-resolution.log": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "003557a4227d571e382e16d4f7e4759b2d8b12d16f3db165139dd4ae72a79500"
+        },
+        "current/frozen-install.log": {
+          "bytes": 84,
+          "retainedRawUtf8": true,
+          "sha256": "2a21c3bd6f16b027025f6c5f330854e4075124721ba4cb6e5e91e209b219a5df"
+        },
+        "current/hooks.log": {
+          "bytes": 2667,
+          "retainedRawUtf8": true,
+          "sha256": "586b2c54d9586a2374cd75a5035c9d9be46586520045244293b68a53e280f016"
+        },
+        "current/joined-identity-relative-path-red-stdout.log": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/joined-identity.log": {
+          "bytes": 3717,
+          "retainedRawUtf8": true,
+          "sha256": "b825ba04afb7080c43845de2e3daed253aa4337b945703950f9a69507aebddde"
+        },
+        "current/locks-after.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "current/locks-before.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "current/mismatched-browser-driver.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "4c122ef96c1125a0da32e5518710702125708cace59a7fae66975813d11a3c58"
+        },
+        "current/mismatched-browser.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/missing-browser-driver.log": {
+          "bytes": 169,
+          "omission": "Incidental executor-local absolute path; original exact extent/hash retained, raw not distributed.",
+          "retainedRawUtf8": false,
+          "sha256": "274c5fba1b2984f4812e68848a966b8e1b3c0c6d22af19b771678596a7320e7d"
+        },
+        "current/missing-browser.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/optimized-driver.log": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "088069b37023717d710e6bd06dcc2a3d35a05365ee5e2aa29705f27e75d4a17a"
+        },
+        "current/optimized.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/public-entry-green.log": {
+          "bytes": 590,
+          "retainedRawUtf8": true,
+          "sha256": "06d1965e41af474f4dd4d545b108ea74c71ad3f8478bb75597210688451a3955"
+        },
+        "current/public-entry-red.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/public-entry-red.log": {
+          "bytes": 364,
+          "omission": "Incidental executor-local absolute path; original exact extent/hash retained, raw not distributed.",
+          "retainedRawUtf8": false,
+          "sha256": "62c112c180a33a8e9aed15cbb8f8b872c7d8edc8a19b79c77c37bdb06b6b7e53"
+        },
+        "current/public-strict-green.log": {
+          "bytes": 44,
+          "retainedRawUtf8": true,
+          "sha256": "c485bc0517e0719604bb7f41b56a92927c6b450c3a7b0c500dd5103dd4b0a6ef"
+        },
+        "current/repository.log": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/root-bootstrap.log": {
+          "bytes": 1443,
+          "retainedRawUtf8": true,
+          "sha256": "bae057a7d07c6f9db68b4500bf09807a015b6ba5013c0818ccb8d3a6b142d7ea"
+        },
+        "current/root-check.log": {
+          "bytes": 319,
+          "retainedRawUtf8": true,
+          "sha256": "f16e469ac20cfdc98792f0964c25a4b24cbaec671d752ad57f47aaf10230bd14"
+        },
+        "current/source-after.txt": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "04a7a9aaa1192bca6002ffe36c7adc56936337941eb218a677a29f6288953854"
+        },
+        "current/source-before.txt": {
+          "bytes": 82,
+          "retainedRawUtf8": true,
+          "sha256": "04a7a9aaa1192bca6002ffe36c7adc56936337941eb218a677a29f6288953854"
+        },
+        "current/stale-historical-admission-driver.log": {
+          "bytes": 59,
+          "retainedRawUtf8": true,
+          "sha256": "cfa17a590f1912d34864052c509028218f6c292fb823a1f8baa13d81b00cc934"
+        },
+        "current/stale-historical-admission.exit": {
+          "bytes": 2,
+          "retainedRawUtf8": true,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "current/status-after.txt": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/status-before.txt": {
+          "bytes": 0,
+          "retainedRawUtf8": true,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "current/ui-full.log": {
+          "bytes": 5982,
+          "retainedRawUtf8": true,
+          "sha256": "9bb13c58ec7924597080e6fd2dec89b0f39b269969ed14b358fdb4336a739f00"
+        },
+        "historical/browser-e9fffee-driver.log": {
+          "bytes": 28,
+          "retainedRawUtf8": true,
+          "sha256": "dc2e8dac11e6b3f17958cb3e1170b517b3eb0ac810748ad60f64801ae6806a95"
+        },
+        "historical/frozen-install.log": {
+          "bytes": 84,
+          "retainedRawUtf8": true,
+          "sha256": "751e9693988b3660513cf60d461fde559cd1e03dec01752b2085eb49811dd884"
+        },
+        "historical/full20/build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "fa7846f1e5601921642213b2d99956688b4b80027dda2c8335f5cba05ddf8dde"
+        },
+        "historical/malformed-green-driver.log": {
+          "bytes": 28,
+          "retainedRawUtf8": true,
+          "sha256": "dc2e8dac11e6b3f17958cb3e1170b517b3eb0ac810748ad60f64801ae6806a95"
+        },
+        "historical/malformed-green/build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "ee003e36b3c637cec952ca7f1a7e218207b0bfd659d638991d5b71ad6eb8a41e"
+        },
+        "historical/malformed-red-driver.log": {
+          "bytes": 90,
+          "retainedRawUtf8": true,
+          "sha256": "03f138cb5ea2807700c73602623a48207cd3b5e278a52a8d899cafd219578364"
+        },
+        "historical/malformed-red/build.log": {
+          "bytes": 67,
+          "retainedRawUtf8": true,
+          "sha256": "18066693ffdd6f9e68ac28f466a5d14025aed97f9075c2eb69052fea4cc9a710"
+        },
+        "historical/missing-source-red.log": {
+          "bytes": 380,
+          "omission": "Incidental executor-local absolute path; original exact extent/hash retained, raw not distributed.",
+          "retainedRawUtf8": false,
+          "sha256": "c269e9560993abb3d617cd3de8dc4410747778ca19fd809df2f177e9e47599e2"
+        },
+        "historical/ssr-first.log": {
+          "bytes": 1546,
+          "omission": "Incidental executor-local absolute path; original exact extent/hash retained, raw not distributed.",
+          "retainedRawUtf8": false,
+          "sha256": "3023e8e69f42a2324c3912c6786f1608761974aac1038076edf2bd1ff798e337"
+        },
+        "historical/ssr-green.log": {
+          "bytes": 502,
+          "retainedRawUtf8": true,
+          "sha256": "a58ee799425aeb25d0b2d11daeb2cd3e962a82b3568ed314a048b21161a1bdbb"
+        },
+        "historical/ssr-malformed-green.log": {
+          "bytes": 502,
+          "retainedRawUtf8": true,
+          "sha256": "d64f7e0ff3a3988294afb29b84e5e92d80d4ea918e38e326d08edd22e438452f"
+        },
+        "historical/strict-first.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "4464fc7b845a848434cadb7666df2a88514c2a0e5e9defa2e6dc1e6181d45878"
+        },
+        "historical/strict-fixture-final.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "298fc9e2f14fce8357598adb35190987ca1a2c52c756f350a95b2a9eb9d988ac"
+        },
+        "historical/strict-fixture.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "e1c302957a9ab54946bcfb8ef732473959304a8e91789f66930369a44667ee2a"
+        },
+        "historical/strict-malformed-green.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "69ad1244573ba0fe88c43fbefda7faff0a75683db0c3b88ca4797824e1d33286"
+        },
+        "historical/strict-malformed-red-fixture.log": {
+          "bytes": 43,
+          "retainedRawUtf8": true,
+          "sha256": "a6eb6bb0d894a64006ed1f8c748898a6b0f5651695fcd8516fe2add20f831257"
+        },
+        "projection/frozen.log": {
+          "bytes": 84,
+          "retainedRawUtf8": true,
+          "sha256": "cb4b74eb4ea7417ef9b0f038ec02862a6e308ae28310cc26a0ca2fc8971cec85"
+        },
+        "projection/locks-after.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "projection/locks-before.txt": {
+          "bytes": 231,
+          "retainedRawUtf8": true,
+          "sha256": "3f43e5f11008e242c64c388edfbf9bdb441eab401bd4df015da97849b3b2fdea"
+        },
+        "projection/projected-paths-after.txt": {
+          "bytes": 544,
+          "retainedRawUtf8": true,
+          "sha256": "8093337cc59e8b04716ca1f12139effcc2182f6b96ff0a7a71f91a29acfaf185"
+        },
+        "projection/projected-paths.txt": {
+          "bytes": 544,
+          "retainedRawUtf8": true,
+          "sha256": "8093337cc59e8b04716ca1f12139effcc2182f6b96ff0a7a71f91a29acfaf185"
+        },
+        "projection/projection-identity.txt": {
+          "bytes": 172,
+          "retainedRawUtf8": true,
+          "sha256": "64efa2bf9e278e5400c4505eb19dc86bbc768fbf56f3502ac8364eec889f4963"
+        },
+        "projection/root-bootstrap.log": {
+          "bytes": 1443,
+          "retainedRawUtf8": true,
+          "sha256": "27d3f99a7d76b65f95eb4bd3483c8fffc817d22eb888a29ad3589e73dbb6bf42"
+        },
+        "projection/root-check.log": {
+          "bytes": 338,
+          "retainedRawUtf8": true,
+          "sha256": "d9b6351fd9d6f76a0c9b98d755a468cacdc7f9270b2088de56b3ef881dfd07b6"
+        }
+      },
+      "omittedRawCount": 4,
+      "packed": {
+        "bytes": 6486,
+        "sha256": "0f55926267199dcf84810da2b1e693dc963b9808cb38b45fde88807407318bfa"
+      },
+      "raw": {
+        "bytes": 23665,
+        "sha256": "9ad8821c5f5c7fec1d03694b225a54bcc2f2b6874568da57fb2333af07cc47e4"
+      },
+      "retainedRawUtf8Count": 50
+    },
+    "publicEntryGreen": {
+      "expects": 22,
+      "strictFiles": 491,
+      "tests": 5
+    },
+    "publicEntryRed": {
+      "actualExit": 1,
+      "scope": "Actual missing named entry before registration"
+    },
+    "rootCheck": "Pass"
+  },
+  "status": "Pass scoped private joined original local sandbox Chromium and source registration only",
+  "ticket": "UI-008"
+}
