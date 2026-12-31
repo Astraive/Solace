@@ -114,15 +114,26 @@ def close_restore(page,button,panel,kind):
     require(events.count(identity)==1 and button.get_attribute("aria-expanded")=="false","restore-same-trigger-once")
     return {"active":active_id(page),"events":events,"restoreCount":events.count(identity),"remainingPanels":count(page)}
 
+def malformed_control(page,receipt,mode):
+    label="Malformed "+mode+" trigger";title="Malformed "+mode+" panel"
+    button=trigger(page,label);button.focus();page.keyboard.press("Enter");settle(page)
+    row={"id":"malformed-"+mode+"-scope-refused","panels":count(page),"triggerExpanded":button.get_attribute("aria-expanded"),
+         "triggerId":button.get_attribute("id"),"active":active_id(page),
+         "triggerNearest":button.evaluate("el=>el.closest('[data-solace-theme]')?.getAttribute('data-solace-theme')"),
+         "malformedHostNearest":page.locator('#malformed-host').evaluate("el=>el.closest('[data-solace-theme]')?.getAttribute('data-solace-theme')")}
+    receipt["observations"].append(row)
+    require(row["malformedHostNearest"]=="unsupported" and row["triggerNearest"]==("light" if mode=="host" else "unsupported"),"malformed-fixture-identity")
+    require(row["panels"]==0 and row["triggerExpanded"]=="false" and row["active"]==row["triggerId"],"malformed-nearest-scope-refused")
+
 def main():
-    parser=ArgumentParser();parser.add_argument("--browser-executable",type=Path,required=True);parser.add_argument("--bun-executable",type=Path,required=True);parser.add_argument("--receipt-dir",type=Path,required=True);args=parser.parse_args()
+    parser=ArgumentParser();parser.add_argument("--browser-executable",type=Path,required=True);parser.add_argument("--bun-executable",type=Path,required=True);parser.add_argument("--receipt-dir",type=Path,required=True);parser.add_argument("--case-set",choices=("all","malformed-scope"),default="all");args=parser.parse_args()
     out=args.receipt_dir.resolve();require(not out.exists() and not out.is_relative_to(ROOT),"fresh-external-receipt-dir");out.mkdir()
     receipt={"schema":"solace.ui008-popover-browser.v1","actualStatus":"Not run","browserExecuted":False,
-        "scope":"Original local React actual pinned Chromium native nonmodal popover geometry/focus/AX and scoped host ownership only; no editor/agent operation, physical AT speech, other platforms or performance claim.","observations":[],"steps":[]}
+        "scope":"Original local React actual pinned Chromium native nonmodal popover geometry/focus/AX and scoped host ownership only; no editor/agent operation, physical AT speech, other platforms or performance claim.","observations":[],"steps":[],"caseSet":args.case_set}
     stage="optimized-python-refused";server=None
     try:
         require(__debug__,stage);stage="source-identity";receipt["source"]=source_identity()
-        oracle=json.loads((HERE/"expectations-v1.json").read_text());require(oracle["fixtureId"]=="ui008-original-anchored-popover-v1","fixture-id");receipt["fixture"]=pin(HERE/"expectations-v1.json")
+        oracle=json.loads((HERE/"expectations-v1.json").read_text());require(oracle["fixtureId"]=="ui008-original-anchored-popover-v1" and oracle["revision"]==2,"fixture-id");receipt["fixture"]=pin(HERE/"expectations-v1.json")
         stage="tool-prerequisite";bun=args.bun_executable.resolve(strict=True);binary=args.browser_executable.resolve(strict=True)
         require(pin(bun)["sha256"]==BUN_SHA and subprocess.check_output([str(bun),"--revision"],text=True).strip()=="1.5.0+9749a871a","bun-identity")
         require(pin(binary)["sha256"]==CHROMIUM_SHA and importlib.metadata.version("playwright")=="1.62.0","browser-identity")
@@ -161,45 +172,54 @@ def main():
                     ctx=browser.new_context(viewport=viewport,device_scale_factor=1,forced_colors="active" if forced else "none",reduced_motion="reduce" if forced else "no-preference",color_scheme="light")
                     ctx.route("**/*",lambda route:route.continue_() if route.request.url in allowed else route.abort())
                     page=ctx.new_page();page.on("request",lambda req:requests.append(req.url));page.on("pageerror",lambda error:errors.append(str(error)));page.on("console",lambda m:console.append({"type":m.type,"text":m.text}) if m.type in ("error","warning") else None);loaded(page,origin);return ctx,page
-                for viewport in oracle["viewports"]:
-                    ctx,page=context(viewport)
+                if args.case_set=="malformed-scope":
+                    ctx,page=context(oracle["viewports"][1])
                     try:
-                        for index,edge in enumerate(oracle["edgeLabels"]):
-                            stage=f'edge-{viewport["width"]}-{edge}';button,panel,obs=open_keyboard(page,edge+" trigger",edge+" panel","Space" if index%2 else "Enter")
-                            row={"id":stage,"open":obs,"ax":panel.aria_snapshot()};receipt["observations"].append(row)
-                            require(obs["activeId"]==edge+"-first" and obs["localHost"] and obs["theme"]=="light" and obs["describedBy"],"edge-first-focus-theme-description")
-                            require(obs["background"]==oracle["light"]["background"] and obs["color"]==oracle["light"]["text"],"edge-paint")
-                            page.keyboard.press("Tab");last=page.locator("#"+edge+"-last");page.wait_for_function("id=>document.activeElement?.id===id",arg=edge+"-last");row["lastControl"]=last.evaluate(HIT)
-                            require(row["lastControl"]["active"] and row["lastControl"]["within"] and row["lastControl"]["hit"] and row["lastControl"]["scroll"]>0,"last-control-reachable")
-                            if viewport["width"]==360 and index==3: page.screenshot(path=str(out/"edge-small.png"));row["screenshot"]=pin(out/"edge-small.png")
-                            row["close"]=close_restore(page,button,panel,"escape");require(row["close"]["remainingPanels"]==0,"edge-cleanup")
+                        for mode in ("host","anchor"):
+                            stage="malformed-"+mode+"-scope-refused";malformed_control(page,receipt,mode)
                     finally:fail_observation(page);ctx.close()
-                ctx,page=context(oracle["viewports"][1]);
-                try:
-                    stage="explicit-close";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"close")})
-                    stage="outside-focusable";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");clear_trace(page);page.locator("#outside").click();panel.wait_for(state="detached");require(active_id(page)=="outside" and page.locator("#outside-count").inner_text()=="1","outside-preserved")
-                    receipt["observations"].append({"id":stage,"active":active_id(page),"outsideClicks":1,"events":trace(page),"panels":count(page)})
-                    stage="tab-leaves-nonmodal";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");page.keyboard.press("Tab");page.keyboard.press("Tab");page.keyboard.press("Tab");panel.wait_for(state="detached");require(active_id(page)=="editor-neighbor","tab-outside-reachable");receipt["observations"].append({"id":stage,"active":active_id(page),"panels":count(page)})
-                    for mode,remove,restore in (("anchor-removal","remove-anchor","return-anchor"),("owner-removal","remove-wrapper","return-wrapper"),("disabled-anchor","disable-anchor","enable-anchor")):
-                        stage=mode;button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");identity=button.get_attribute("id");page.evaluate("window.popoverFixture.captureTrigger('Owner trigger')");clear_trace(page);apply(page,remove);panel.wait_for(state="detached");settle(page)
-                        before=page.evaluate("window.popoverFixture.captured()");events=trace(page);active=active_id(page)
-                        require(identity not in events and "editor-neighbor" not in events and active!="editor-neighbor" and count(page)==0,"removed-anchor-no-fallback")
-                        require(before["connected"]==(mode=="disabled-anchor"),"actual-anchor-lifetime")
-                        apply(page,restore);settle(page);fresh=page.evaluate("window.popoverFixture.captured()");require(fresh["currentSame"]==(mode=="disabled-anchor") and trigger(page,"Owner trigger").get_attribute("aria-expanded")=="false" and count(page)==0,"replacement-not-reopened")
-                        receipt["observations"].append({"id":stage,"before":before,"after":fresh,"events":events,"active":active,"panels":count(page)})
-                    stage="same-scope-portal";button,panel,obs=open_keyboard(page,"Portal trigger","Portal panel");require(obs["parent"]=="same-scope-host" and not obs["localHost"] and obs["theme"]=="light","portal-owner")
-                    receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"escape")})
-                    stage="portal-host-removal";button,panel,obs=open_keyboard(page,"Portal trigger","Portal panel");clear_trace(page);apply(page,"remove-host");panel.wait_for(state="detached");settle(page);require(count(page)==0 and trigger(page,"Portal trigger").get_attribute("aria-expanded")=="false" and page.locator("#same-scope-host").count()==0,"portal-removal-no-fallback");receipt["observations"].append({"id":stage,"events":trace(page),"active":active_id(page),"panels":count(page)});apply(page,"return-host")
-                    stage="foreign-scope-refused";button=trigger(page,"Foreign trigger");button.focus();page.keyboard.press("Enter");settle(page);require(count(page)==0 and button.get_attribute("aria-expanded")=="false" and active_id(page)==button.get_attribute("id"),"foreign-scope-refused");receipt["observations"].append({"id":stage,"panels":count(page),"active":active_id(page)})
-                    stage="dark-local";button,panel,obs=open_keyboard(page,"Dark local trigger","Dark local panel");require(obs["theme"]=="dark" and obs["localHost"] and obs["background"]==oracle["dark"]["background"] and obs["color"]==oracle["dark"]["text"],"dark-local-paint");receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"escape")})
-                    stage="nested-opposite-theme";trigger(page,"Outer vendor trigger").click();outer=dialog(page,"Outer vendor panel");outer.wait_for(state="visible");button,panel,obs=open_keyboard(page,"Nested local trigger","Nested local panel");require(obs["theme"]=="dark" and obs["localHost"] and obs["parent"]!="same-scope-host" and obs["background"]==oracle["dark"]["background"] and outer.is_visible(),"nested-portal-no-inheritance");row={"id":stage,"open":obs,"outerStillOpen":True,"close":close_restore(page,button,panel,"escape")};require(outer.is_visible(),"nested-close-preserves-outer");outer.get_by_role("button",name="Outer close").click();outer.wait_for(state="detached");receipt["observations"].append(row)
-                    require(page.locator("#editor-text").input_value()=="Original draft" and page.locator("#outside-color").evaluate("el=>({color:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor})")==oracle["outside"],"outside-authoring-unchanged")
-                finally:fail_observation(page);ctx.close()
-                ctx,page=context(oracle["viewports"][0],True)
-                try:
-                    stage="reduced-forced";button,panel,obs=open_keyboard(page,"north-west trigger","north-west panel");require(obs["forced"] and obs["reduced"] and obs["transition"]=="0s" and obs["animation"]=="0s","reduced-motion-actual")
-                    page.screenshot(path=str(out/"forced-reduced.png"));row={"id":stage,"open":obs,"screenshot":pin(out/"forced-reduced.png"),"close":close_restore(page,button,panel,"escape")};receipt["observations"].append(row)
-                finally:fail_observation(page);ctx.close()
+                else:
+                    for viewport in oracle["viewports"]:
+                        ctx,page=context(viewport)
+                        try:
+                            for index,edge in enumerate(oracle["edgeLabels"]):
+                                stage=f'edge-{viewport["width"]}-{edge}';button,panel,obs=open_keyboard(page,edge+" trigger",edge+" panel","Space" if index%2 else "Enter")
+                                row={"id":stage,"open":obs,"ax":panel.aria_snapshot()};receipt["observations"].append(row)
+                                require(obs["activeId"]==edge+"-first" and obs["localHost"] and obs["theme"]=="light" and obs["describedBy"],"edge-first-focus-theme-description")
+                                require(obs["background"]==oracle["light"]["background"] and obs["color"]==oracle["light"]["text"],"edge-paint")
+                                page.keyboard.press("Tab");last=page.locator("#"+edge+"-last");page.wait_for_function("id=>document.activeElement?.id===id",arg=edge+"-last");row["lastControl"]=last.evaluate(HIT)
+                                require(row["lastControl"]["active"] and row["lastControl"]["within"] and row["lastControl"]["hit"] and row["lastControl"]["scroll"]>0,"last-control-reachable")
+                                if viewport["width"]==360 and index==3: page.screenshot(path=str(out/"edge-small.png"));row["screenshot"]=pin(out/"edge-small.png")
+                                row["close"]=close_restore(page,button,panel,"escape");require(row["close"]["remainingPanels"]==0,"edge-cleanup")
+                        finally:fail_observation(page);ctx.close()
+                    ctx,page=context(oracle["viewports"][1]);
+                    try:
+                        stage="explicit-close";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"close")})
+                        stage="outside-focusable";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");clear_trace(page);page.locator("#outside").click();panel.wait_for(state="detached");require(active_id(page)=="outside" and page.locator("#outside-count").inner_text()=="1","outside-preserved")
+                        receipt["observations"].append({"id":stage,"active":active_id(page),"outsideClicks":1,"events":trace(page),"panels":count(page)})
+                        stage="tab-leaves-nonmodal";button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");page.keyboard.press("Tab");page.keyboard.press("Tab");page.keyboard.press("Tab");panel.wait_for(state="detached");require(active_id(page)=="editor-neighbor","tab-outside-reachable");receipt["observations"].append({"id":stage,"active":active_id(page),"panels":count(page)})
+                        for mode,remove,restore in (("anchor-removal","remove-anchor","return-anchor"),("owner-removal","remove-wrapper","return-wrapper"),("disabled-anchor","disable-anchor","enable-anchor")):
+                            stage=mode;button,panel,obs=open_keyboard(page,"Owner trigger","Owner panel");identity=button.get_attribute("id");page.evaluate("window.popoverFixture.captureTrigger('Owner trigger')");clear_trace(page);apply(page,remove);panel.wait_for(state="detached");settle(page)
+                            before=page.evaluate("window.popoverFixture.captured()");events=trace(page);active=active_id(page)
+                            require(identity not in events and "editor-neighbor" not in events and active!="editor-neighbor" and count(page)==0,"removed-anchor-no-fallback")
+                            require(before["connected"]==(mode=="disabled-anchor"),"actual-anchor-lifetime")
+                            apply(page,restore);settle(page);fresh=page.evaluate("window.popoverFixture.captured()");require(fresh["currentSame"]==(mode=="disabled-anchor") and trigger(page,"Owner trigger").get_attribute("aria-expanded")=="false" and count(page)==0,"replacement-not-reopened")
+                            receipt["observations"].append({"id":stage,"before":before,"after":fresh,"events":events,"active":active,"panels":count(page)})
+                        stage="same-scope-portal";button,panel,obs=open_keyboard(page,"Portal trigger","Portal panel");require(obs["parent"]=="same-scope-host" and not obs["localHost"] and obs["theme"]=="light","portal-owner")
+                        receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"escape")})
+                        stage="portal-host-removal";button,panel,obs=open_keyboard(page,"Portal trigger","Portal panel");clear_trace(page);apply(page,"remove-host");panel.wait_for(state="detached");settle(page);require(count(page)==0 and trigger(page,"Portal trigger").get_attribute("aria-expanded")=="false" and page.locator("#same-scope-host").count()==0,"portal-removal-no-fallback");receipt["observations"].append({"id":stage,"events":trace(page),"active":active_id(page),"panels":count(page)});apply(page,"return-host")
+                        stage="foreign-scope-refused";button=trigger(page,"Foreign trigger");button.focus();page.keyboard.press("Enter");settle(page);require(count(page)==0 and button.get_attribute("aria-expanded")=="false" and active_id(page)==button.get_attribute("id"),"foreign-scope-refused");receipt["observations"].append({"id":stage,"panels":count(page),"active":active_id(page)})
+                        for mode in ("host","anchor"):
+                            stage="malformed-"+mode+"-scope-refused";malformed_control(page,receipt,mode)
+                        stage="dark-local";button,panel,obs=open_keyboard(page,"Dark local trigger","Dark local panel");require(obs["theme"]=="dark" and obs["localHost"] and obs["background"]==oracle["dark"]["background"] and obs["color"]==oracle["dark"]["text"],"dark-local-paint");receipt["observations"].append({"id":stage,"open":obs,"close":close_restore(page,button,panel,"escape")})
+                        stage="nested-opposite-theme";trigger(page,"Outer vendor trigger").click();outer=dialog(page,"Outer vendor panel");outer.wait_for(state="visible");button,panel,obs=open_keyboard(page,"Nested local trigger","Nested local panel");require(obs["theme"]=="dark" and obs["localHost"] and obs["parent"]!="same-scope-host" and obs["background"]==oracle["dark"]["background"] and outer.is_visible(),"nested-portal-no-inheritance");row={"id":stage,"open":obs,"outerStillOpen":True,"close":close_restore(page,button,panel,"escape")};require(outer.is_visible(),"nested-close-preserves-outer");outer.get_by_role("button",name="Outer close").click();outer.wait_for(state="detached");receipt["observations"].append(row)
+                        require(page.locator("#editor-text").input_value()=="Original draft" and page.locator("#outside-color").evaluate("el=>({color:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor})")==oracle["outside"],"outside-authoring-unchanged")
+                    finally:fail_observation(page);ctx.close()
+                    ctx,page=context(oracle["viewports"][0],True)
+                    try:
+                        stage="reduced-forced";button,panel,obs=open_keyboard(page,"north-west trigger","north-west panel");require(obs["forced"] and obs["reduced"] and obs["transition"]=="0s" and obs["animation"]=="0s","reduced-motion-actual")
+                        page.screenshot(path=str(out/"forced-reduced.png"));row={"id":stage,"open":obs,"screenshot":pin(out/"forced-reduced.png"),"close":close_restore(page,button,panel,"escape")};receipt["observations"].append(row)
+                    finally:fail_observation(page);ctx.close()
                 stage="local-clean-browser";receipt.update({"allRequestsLocal":all(r in allowed for r in requests),"requestPaths":[urlsplit(r).path for r in requests],"servedPaths":actual_requests,"pageErrors":errors,"console":console})
                 require(receipt["allRequestsLocal"] and not errors and not console and set(actual_requests)==set(served),stage)
             finally:browser.close()

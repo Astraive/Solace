@@ -19,6 +19,7 @@ function Fixture() {
   const [anchor, setAnchor] = useState(true), [disabled, setDisabled] = useState(false), [wrapper, setWrapper] = useState(true);
   const [showHost, setShowHost] = useState(true);
   const [sameHost, setSameHost] = useState<HTMLDivElement | null>(null), [foreignHost, setForeignHost] = useState<HTMLDivElement | null>(null);
+  const [malformedHost, setMalformedHost] = useState<HTMLDivElement | null>(null);
   const [outsideCount, setOutsideCount] = useState(0);
   const trace = useRef<string[]>([]), captured = useRef<HTMLButtonElement | null>(null), capturedLabel = useRef("");
   useLayoutEffect(() => {
@@ -67,6 +68,10 @@ function Fixture() {
             <Popover label="Dark local trigger" title="Dark local panel"><Content id="dark-local" /></Popover>
           </ThemeProvider>
           <Popover label="Foreign trigger" title="Foreign panel" portalHost={foreignHost}><Content id="foreign" /></Popover>
+          <div data-solace-theme="unsupported"><div id="malformed-host" ref={setMalformedHost} />
+            <Popover label="Malformed anchor trigger" title="Malformed anchor panel"><Content id="malformed-anchor" /></Popover>
+          </div>
+          <Popover label="Malformed host trigger" title="Malformed host panel" portalHost={malformedHost}><Content id="malformed-host" /></Popover>
           {sameHost && <VendorPopover container={sameHost} modal={false} presentation="popover">
             <VendorTrigger>Outer vendor trigger</VendorTrigger>
             <VendorContent className="fixture-vendor-panel"><VendorTitle>Outer vendor panel</VendorTitle>
