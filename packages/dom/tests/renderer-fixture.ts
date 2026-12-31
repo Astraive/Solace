@@ -57,7 +57,9 @@ async function run(scenario:string,descriptorSourceSha256:string){
   }
   const controller={
     mount(child:HTMLElement){callbacks.push("mount");container=child;badge=document.createElement("span");badge.textContent="Note: "+required(projections.at(-1)).block.text;
-      child.append(badge); if(scenario==="mount-throw")throw Error("private mount detail");},
+      child.append(badge);
+      if(scenario==="container-mutated"){child.contentEditable="true";child.removeAttribute("data-solace-dom-decoration");}
+      if(scenario==="mount-throw")throw Error("private mount detail");},
     update(value:ParagraphDecorationProjection){callbacks.push("update");note(value);containerIdentity&&=required(badge).parentNode===container;
       required(badge).textContent="Note: "+value.block.text;if(scenario==="update-throw")throw Error("private update detail");},
     dispose(){callbacks.push("dispose");badge?.remove();if(scenario==="dispose-throw")throw Error("private dispose detail");},
@@ -86,13 +88,18 @@ async function run(scenario:string,descriptorSourceSha256:string){
   let preflightInspects=0;let attached:DecorationAttachment|null=null;let refusal:string|null=null;let secondRefusal:string|null=null;let result:unknown=null;
   const stages:unknown[]=[];
   function observe(id:string){
+    // An explicit reader checkpoint is intentionally before collecting
+    // the actual decoration DOM. It does not claim immediate detection of
+    // unobserved mutations in unrelated editor descendants.
+    const state=attached?.state??null;
     const own=slot.querySelector("[data-solace-dom-decoration]");
     const sel=document.getSelection();
-    stages.push({id,state:attached?.state??null,diagnostic:attached?.diagnostic??null,cleanupFailed:attached?.cleanupFailed??false,
+    stages.push({id,state,diagnostic:attached?.diagnostic??null,cleanupFailed:attached?.cleanupFailed??false,
       refusal,secondRefusal,callbacks:[...callbacks],projections:structuredClone(projections),projectionFrozen,copied,containerIdentity,
       ownChildren:slot.querySelectorAll("[data-solace-dom-decoration]").length,decorationText:own?.textContent??null,
       fallbackRole:own?.querySelector("[role=status]")?.getAttribute("role")??(own?.getAttribute("role")??null),
-      ownChildIdentity:own===null?null:own===container,slotConnected:slot.isConnected,surfaceConnected:surface.element.isConnected,
+      ownChildIdentity:own===null?null:own===container,acquiredContainerConnected:container?.isConnected??false,
+      acquiredContainerParentIsSlot:container?.parentNode===slot,slotChildElementCount:slot.childElementCount,slotConnected:slot.isConnected,surfaceConnected:surface.element.isConnected,
       sentinelSame:slot.querySelector("#slot-sentinel")===sentinel,sentinelText:sentinel.textContent,siblingControlSame:document.querySelector("#control")===control,
       focusedControl:document.activeElement===control,pSame:p.firstChild===pText,qSame:q.firstChild===qText,pText:pText.data,qText:qText.data,
       selection:{anchorQ:sel?.anchorNode===qText,focusQ:sel?.focusNode===qText,anchorOffset:sel?.anchorOffset??null,focusOffset:sel?.focusOffset??null},
@@ -121,6 +128,12 @@ async function run(scenario:string,descriptorSourceSha256:string){
       delayed.resolve(controller);await turn();await attached.settled;await turn();observe("settled");
     } else {
       await attached.settled;await turn();observe("settled");
+      if(scenario==="dirty-native-text"){
+        // Actual unowned browser Text mutation, no SDK operation; the
+        // genuine DOM adapter fences itself. Explicit decoration checkpoint
+        // must retire its stale presentation without touching this Text.
+        pText.data="foreign ink";await turn();observe("dirty-state-check");
+      }
       if(scenario==="duplicate-slot"){
         const second=attachRegisteredParagraphDecoration(slot,registered.registry,owner,"example.annotation.note",session,surface,"P");
         if(second.kind==="refused")secondRefusal=second.reason;else second.attachment.dispose();
