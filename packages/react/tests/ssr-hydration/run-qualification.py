@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Actual private local packed React SSR/hydration; original ordinary ABI5, no engine auto-init."""
 from __future__ import annotations
-import argparse,base64,gzip,hashlib,importlib.util,importlib.metadata,json,os,shutil,subprocess,tarfile,threading,tomllib
+import argparse,base64,gzip,hashlib,importlib.util,importlib.metadata,json,os,re,shutil,subprocess,tarfile,threading,tomllib
 from collections import Counter
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -292,7 +292,12 @@ def main():
         cfg("tsconfig.positive.json",["consumer-browser.tsx","consumer-types.tsx"]);cfg("tsconfig.negative.json",["consumer-negative.tsx","private-negative.ts"])
         stage="installed-type-check";run("installed-strict",[bun,"check","--no-script","-p","tsconfig.positive.json"],consumer)
         negative=run("installed-type-negative",[bun,"check","--no-script","-p","tsconfig.negative.json"],consumer,1)
-        require(b"consumer-negative.tsx" in negative and b"private-negative.ts" in negative and b"TS" in negative,"typed-refusals")
+        typed=re.findall(rb"^(consumer-negative\.tsx|private-negative\.ts)\((\d+),\d+\): error (TS\d+):",negative,re.MULTILINE)
+        expected=[(b"consumer-negative.tsx",b"2",b"TS2322"),(b"consumer-negative.tsx",b"3",b"TS2322"),
+                  (b"consumer-negative.tsx",b"4",b"TS2322"),(b"consumer-negative.tsx",b"5",b"TS2559"),
+                  (b"private-negative.ts",b"1",b"TS2305"),(b"private-negative.ts",b"2",b"TS2305"),(b"private-negative.ts",b"3",b"TS2307")]
+        require(typed==expected and b"Found 7 errors in 2 files" in negative,"typed-refusals")
+        receipt["typedRefusals"]=[{"file":f.decode(),"line":int(n),"code":c.decode()} for f,n,c in typed]
         stage="installed-node-server";calibration=json.loads(run("node-watchpoint-calibration",[node,"node-ssr.mjs","calibrate"],consumer));server=json.loads(run("node-installed-ssr",[node,"node-ssr.mjs"],consumer))
         require(calibration["restored"] and len(calibration["actualAttempts"])==12 and not calibration["adapterLoaded"] and server["restored"] and server["hostGlobalsObserved"]==[] and server["exactRenderCount"]==5,"actual-node-watchpoint")
         receipt["calibration"]=calibration;receipt["server"]=server
