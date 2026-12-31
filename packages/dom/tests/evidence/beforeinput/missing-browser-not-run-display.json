@@ -1,0 +1,99 @@
+{
+  "browserExecuted": false,
+  "failureCode": "[Errno 2] No such file or directory: <absent browser control path omitted>",
+  "schema": "solace.dom006-checked-beforeinput-browser-v1",
+  "scope": "Original single nonempty unmarked paragraph checked beforeinput, actual local Chromium and injected checked SDK recording only; no actual engine or full editor/package/platform claim.",
+  "source": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/adr/dom-input-contract.md": {
+        "bytes": 26617,
+        "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/dom/src/input/before-input.ts": {
+        "bytes": 5942,
+        "sha256": "8fd0c37b1c8f7141e6957c562a3e578de458637bd4d92f6ca374ce5e13b3565a"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 22951,
+        "sha256": "320d34324daacac6283bf799d53906b3a53a15cd5f924bbd6534e936e26e3524"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 15312,
+        "sha256": "d020e86deb402dc54b617cdffb7ccb71d462e0bf8420cc12e4e4193477f49079"
+      },
+      "packages/dom/tests/beforeinput-calibration-v1.json": {
+        "bytes": 7492,
+        "sha256": "6c7ded5abc024644572c5b0076e6f7770fa2553afa320fc4287722ad0c873189"
+      },
+      "packages/dom/tests/beforeinput-expectations-v1.json": {
+        "bytes": 44446,
+        "sha256": "550ea80e7da208126c70381e13c0ade3b3c6c41b1723372a156ef3c21f69ed91"
+      },
+      "packages/dom/tests/beforeinput-fixture.ts": {
+        "bytes": 7737,
+        "sha256": "b8bb5de73d89746377278e3f2aee680e3821a4de3949e663012f50ca30989648"
+      },
+      "packages/dom/tests/run-beforeinput-browser.py": {
+        "bytes": 14617,
+        "sha256": "79cdc59ce1eded7281894e5cacbdba1b4fc55beb366c41338123eceb490bd129"
+      },
+      "packages/dom/tests/tsconfig.beforeinput.json": {
+        "bytes": 316,
+        "sha256": "b7e4c6d612a8196fb89d9396a7ee89b0a8dda6acc958c845c9890db1a3f9ffcc"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 15759,
+        "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/document-io.ts": {
+        "bytes": 22594,
+        "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+      },
+      "packages/sdk/src/effects.ts": {
+        "bytes": 8551,
+        "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+      },
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/selection.ts": {
+        "bytes": 21413,
+        "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      }
+    },
+    "revision": "bb803fc8e21d91925e1baf8395ac4c91f6ac8317",
+    "status": "",
+    "tree": "ac03897a59415de6c0718a248d3cd4e16c51b059"
+  },
+  "stages": [],
+  "status": "Not run"
+}
