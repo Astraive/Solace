@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build and exercise the private SDK extension/change stream entry in a fresh external consumer.
+"""Build and exercise the private SDK selection/extension/change stream entry in a fresh external consumer.
 
-This verifies scoped recording-binding lifecycle and projection, not a
+This verifies scoped recording-binding lifecycle, projection and selection, not a
 registry release, real engine binding or browser runtime.
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ EXPECTED_ENTRIES = {
     "package/dist/commands.d.ts": "dist/commands.d.ts",
     "package/dist/changes.d.ts": "dist/changes.d.ts",
     "package/dist/extensions.d.ts": "dist/extensions.d.ts",
+    "package/dist/selection.d.ts": "dist/selection.d.ts",
 }
 
 
@@ -166,7 +167,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SESSION_CONTRACT", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -364,6 +365,56 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         require(sum(f"error {code}:" in line and f"'{name}'" in line for line in private_lines) == 1,
                 "private-operation-type-negative-diagnostic")
 
+    # Independent original selector fixture: copy its every admitted byte
+    # into the same fresh frozen external consumer, without any source alias.
+    selector_fixture = ROOT / "tests/fixtures/sdk/selection-v1"
+    admission = json.loads((selector_fixture / "fixture-admission-v1.json").read_bytes())
+    selector_files = {
+        "consumer-selection.mjs": "consumer-selection.mjs",
+        "expected-observation-v1.json": "selector-expected.json",
+        "positive.ts": "selector-positive.ts",
+        "type-negative.ts": "selector-negative.ts",
+        "private-negative.ts": "selector-private-negative.ts",
+    }
+    require(set(admission["files"]) == set(selector_files)
+            and admission["schema"] == "solace.sdk006-private-packed-observation-plan.v1"
+            and {file.name for file in selector_fixture.iterdir()}
+                == set(selector_files) | {"fixture-admission-v1.json"}, "selector-fixture-inventory")
+    for name, target in selector_files.items():
+        file = selector_fixture / name
+        require(file.is_file() and not file.is_symlink(), "selector-fixture-regular")
+        content = file.read_bytes()
+        require(admission["files"][name] == {"bytes": len(content), "sha256": helper.hbytes(content)},
+                "selector-fixture-identity")
+        (consumer / target).write_bytes(content)
+    expected_selector = json.loads((consumer / "selector-expected.json").read_bytes())
+    selector_observed = {}
+    for name, executable in [("node", node), ("bun", bun)]:
+        body = json.loads(run(f"{name}-selector-consumer", executable,
+                              ["consumer-selection.mjs"], consumer, child_env=consumer_env))
+        require(body == {**expected_selector, "runtime": name}, "selector-consumer-observation")
+        selector_observed[name] = body
+    for case in ("selector-positive", "selector-negative", "selector-private-negative"):
+        helper.write(consumer / f"{case}.json", {"compilerOptions": strict, "include": [f"{case}.ts"]})
+    run("selector-type-positive", bun, ["check", "--no-script", "-p", "selector-positive.json"],
+        consumer, child_env=consumer_env)
+    selector_negative = run("selector-type-negative", bun,
+        ["check", "--no-script", "-p", "selector-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    require(sum("error TS2322:" in line and "sdk-selection-read-v2" in line
+                and "sdk-selection-read-v1" in line for line in selector_negative) == 2
+            and sum("error TS2345:" in line and "history" in line for line in selector_negative) == 1
+            and sum("error TS" in line for line in selector_negative) == 3,
+            "selector-negative-diagnostic")
+    selector_private = run("selector-private-type-negative", bun,
+        ["check", "--no-script", "-p", "selector-private-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    for name in ("checkedReply", "checkedRequest", "requestedEndpoint"):
+        require(sum("error TS2305:" in line and f"'{name}'" in line
+                    for line in selector_private) == 1, "selector-private-negative-diagnostic")
+    require(sum("error TS" in line for line in selector_private) == 3,
+            "selector-private-negative-count")
+
     # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
     # emitting JS, declaration or tarball.
@@ -393,10 +444,13 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
                  "packages/sdk/src/changes.ts", "packages/sdk/test/changes.test.ts", "packages/sdk/test/stream-trace.test.ts",
                  "packages/sdk/src/extensions.ts", "packages/sdk/test/extensions.test.ts", "packages/sdk/test/extension-stream.test.ts",
                  "tests/fixtures/sdk/changes-v1/recording-stream-v1.json",
-                 "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts"]
+                 "scripts/check-bun-workspace.ts", "tests/workspace/bun-bootstrap.test.ts",
+                 "packages/sdk/src/selection.ts", "packages/sdk/test/selection.test.ts",
+                 *[str((selector_fixture / name).relative_to(ROOT))
+                   for name in sorted([*selector_files, "fixture-admission-v1.json"])]]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-extension-entry-receipt.v1",
-        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream and extension recording only; no engine/browser or renderer execution",
+        "schema": "solace.sdk-selection-entry-receipt.v1",
+        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension and selection recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -405,7 +459,10 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "archive": {"name": archive.name, **archive_pin, "sha512Integrity": tar_integrity},
         "consumerInstalls": consumer_installs, "frozenConsumerLockUnchanged": True,
         "artifacts": artifacts, "installedArtifactsMatch": True, "installerMetadata": installer_metadata,
-        "consumers": observed,
+        "consumers": observed, "selectorConsumers": selector_observed,
+        "selectorFixtureAdmissionSha256": helper.hfile(selector_fixture / "fixture-admission-v1.json"),
+        "selectorTypeNegative": "two TS2322 wrong selector contract and one TS2345 invalid history channel",
+        "selectorPrivateTypeNegative": "TS2305 checkedReply, checkedRequest, requestedEndpoint",
         "typeNegative": "TS2322 wrong-contract and sdk-extension-v2 refuse exact public version contracts",
         "privateOperationTypeNegative": "TS2305 (four raw operation/projected capture/register imports), TS2724 (readCompactDelivery and registeredSessions); all six absent",
         "presentationRefusal": {"code": "headless:source-import", "archiveCount": 0, "distPresent": False},
@@ -415,8 +472,9 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "realEngineBindingInPackedConsumer": "Not run", "checkedCommandSurface": "Pass",
         "projection": "Pass: scoped recording binding only; real engine binding/browser Not run",
         "extension": "Pass: installed public extension registration and checked recording command only; real ordinary browser proof separate",
+        "selection": "Pass: installed read-only injected recording authority, backward multibyte range, anchor deletion and explicit observer disposal only",
     })
-    print("SDK packed public lifecycle, recording change stream, extensions and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream, extensions, selectors and boundary checks: Pass")
 
 
 if __name__ == "__main__":
