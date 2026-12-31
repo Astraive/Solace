@@ -1,0 +1,1505 @@
+{
+  "schema": "solace.dom004-independent-expectation.v1",
+  "fixtureId": "dom004-original-unicode-selection-local-recording-v1",
+  "issue": 176,
+  "status": "Not run",
+  "scope": "Original finite synthetic browser fixture, independent expected-only. Accepted checked SDK selection reader over exact local read-only keyed projection, no native Rust/WASM authority, general selection/IME/edit/render/AT/device or latency claim. Actual Chromium must retain genuine native endpoints, direction, reader requests/results and ownership/revision/source evidence. Source implementation and actual execution separate.",
+  "source": {
+    "revision": "d3617fd61d157afb40d0de4ef114c87bf3c2d18c",
+    "tree": "2a7b82eaec6e7cb142efaf99a5d1e872742f6421",
+    "admittedHardDependencies": [
+      173,
+      175
+    ],
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 17779,
+        "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 14283,
+        "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+      },
+      "packages/sdk/src/selection.ts": {
+        "bytes": 21413,
+        "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "docs/architecture/document-engine.md": {
+        "bytes": 4386,
+        "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+      }
+    }
+  },
+  "policy": {
+    "context": "Exact opaque documentId/lineageId/revision and observed view/registered Text identity; revisions are literal opaque labels, not arithmetic. Never accept stale same-context token after explicit same-revision recovery.",
+    "direction": "Preserve anchor/focus roles and affinities, determine actual direction by admitted root/preorder and per-leaf offsets; never sort endpoints into new roles. Local scalar conversion is mechanical validation only. Grapheme ordinals and boundary admission are genuine injected authority results, not independent browser segmentation.",
+    "ownership": "Actual native Text identity + exact current registered owned plain paragraph; no ancestor/nearest/clamp heuristic, no decoration, foreign/session mismatch, element or detached nodes. Failure leaves live selection and model unchanged; no read for local invalid positions, no command mutation.",
+    "request": "For native read, exact utf16-code-unit request to observeSelection with supplied affinity. For explicit reverse UTF8 anchor input, exact utf8-byte read through same observer after local scalar byte validation, returned bytes/u16 agree with mechanically expected coordinates, adjusted false; then exact same token restore. No guessed grapheme normalization or independent Intl.Segmenter. Authority refusal propagated finite. If valid local mechanical values but dishonestly wrong grapheme ordinal, JS has no independent semantic segmentation oracle; don't claim detection absent actual authority semantics.",
+    "recording": "Only one separately authorized genuine injected SDK Move; mapping/restoration never invokes edit command. Same-revision capture/recover is explicit. Actual reader can return finite Refused on non-EGC scalar position; no clamp. Browser might not preserve requested mid-surrogate Selection; record actual result before claiming physical negative, and if it normalizes use separately admitted explicit raw contrast and mark native route Not run."
+  },
+  "fixture": {
+    "context": {
+      "documentId": "dom-selection-recording",
+      "lineageId": "selection-a",
+      "revision": "r0"
+    },
+    "foreignContext": {
+      "documentId": "dom-selection-recording",
+      "lineageId": "selection-b",
+      "revision": "r0"
+    },
+    "rootChildren": [
+      "A",
+      "G"
+    ],
+    "blocks": [
+      {
+        "id": "A",
+        "type": "paragraph",
+        "headingLevel": 0,
+        "text": "plain",
+        "markRuns": [],
+        "properties": [],
+        "childIds": []
+      },
+      {
+        "id": "G",
+        "type": "group",
+        "headingLevel": 0,
+        "text": "",
+        "markRuns": [],
+        "properties": [],
+        "childIds": [
+          "Z",
+          "C"
+        ]
+      },
+      {
+        "id": "Z",
+        "type": "paragraph",
+        "headingLevel": 0,
+        "text": "q👩‍💻w",
+        "markRuns": [],
+        "properties": [],
+        "childIds": []
+      },
+      {
+        "id": "C",
+        "type": "paragraph",
+        "headingLevel": 0,
+        "text": "éZ",
+        "markRuns": [],
+        "properties": [],
+        "childIds": []
+      }
+    ],
+    "foreignRoot": {
+      "rootChildren": [
+        "A"
+      ],
+      "block": {
+        "id": "A",
+        "type": "paragraph",
+        "headingLevel": 0,
+        "text": "plain",
+        "markRuns": [],
+        "properties": [],
+        "childIds": []
+      }
+    },
+    "expectedBeforePreorder": [
+      "A",
+      "G",
+      "Z",
+      "C"
+    ],
+    "expectedAfterMovePreorder": [
+      "A",
+      "G",
+      "C",
+      "Z"
+    ],
+    "otherHostSiblings": [
+      "Outside original",
+      "Outside after"
+    ],
+    "rowCount": 4,
+    "textNodeCount": 3,
+    "literalCoordinateTables": {
+      "A": {
+        "utf8Hex": "706c61696e",
+        "boundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            5,
+            5,
+            5
+          ]
+        ]
+      },
+      "Z": {
+        "utf8Hex": "71f09f91a9e2808df09f92bb77",
+        "boundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            6,
+            12,
+            2
+          ],
+          [
+            7,
+            13,
+            3
+          ]
+        ],
+        "scalarInteriorNonGrapheme": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "midSurrogateUtf16": [
+          2,
+          5
+        ],
+        "midScalarUtf8": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ]
+      },
+      "C": {
+        "utf8Hex": "65cc815a",
+        "boundaries": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            3,
+            4,
+            2
+          ]
+        ],
+        "scalarInteriorNonGrapheme": [
+          [
+            1,
+            1
+          ]
+        ],
+        "midScalarUtf8": [
+          2
+        ]
+      }
+    },
+    "coordinateOrder": [
+      "utf16CodeUnit",
+      "utf8Byte",
+      "graphemeOrdinal"
+    ],
+    "move": {
+      "contextRevision": "r0",
+      "operations": [
+        {
+          "kind": "move",
+          "target": {
+            "kind": "block",
+            "id": "C"
+          },
+          "parent": {
+            "kind": "block",
+            "id": "G"
+          },
+          "index": 0
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      },
+      "expectedTransition": {
+        "baseRevision": "r0",
+        "contextRevision": "r1",
+        "record": {
+          "kind": "Move",
+          "id": "C",
+          "oldParent": "G",
+          "oldIndex": 1,
+          "newParent": "G",
+          "newIndex": 0
+        },
+        "affectedIds": [
+          "C",
+          "G"
+        ],
+        "rootListChanged": false,
+        "roots": [
+          "A",
+          "G"
+        ],
+        "GChildren": [
+          "C",
+          "Z"
+        ],
+        "preorder": [
+          "A",
+          "G",
+          "C",
+          "Z"
+        ]
+      },
+      "note": "Exact accepted CommandOperation and CompactRecord vocabulary; literal semantic IDs/order/indexes and one separately authorized invoke fixed. No text modification.",
+      "history": {
+        "kind": "command"
+      }
+    }
+  },
+  "authorityReply": {
+    "activeMarks": [],
+    "availability": {
+      "undo": false,
+      "redo": false
+    },
+    "negative": "Finite independently declared fixture refusal code invalid-range / not-grapheme-boundary for Z u3/u4 and C u1 (synthetic reader contract, not observed real Rust diagnostics). No generic returned arbitrary grammar or invented command availability."
+  },
+  "trace": [
+    {
+      "id": "ready",
+      "status": "Not run",
+      "action": "Initial actual owned read-only projection and reader attach",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "model": "initial",
+        "captureDelta": 1,
+        "actualRows": 4,
+        "actualTextNodes": 3
+      },
+      "expectedCumulative": {
+        "readerCalls": 0,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "ascii-native",
+      "status": "Not run",
+      "action": "Map actual native collapsed caret and round-trip through token",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "A",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 3
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "A",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 3,
+            "graphemeOrdinal": 3,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          }
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "A",
+            "utf16Offset": 3
+          },
+          "focus": {
+            "ownedTextBlockId": "A",
+            "utf16Offset": 3
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 1,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "emoji-native-start",
+      "status": "Not run",
+      "action": "Map actual native collapsed caret and round-trip through token",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "before"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          }
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 2,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "emoji-native-end",
+      "status": "Not run",
+      "action": "Map actual native collapsed caret and round-trip through token",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 6
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "Z",
+            "utf8Byte": 12,
+            "utf16CodeUnit": 6,
+            "graphemeOrdinal": 2,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 12
+          }
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 6
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 6
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 3,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "combining-native-end",
+      "status": "Not run",
+      "action": "Map actual native collapsed caret and round-trip through token",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          }
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 4,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "backward-native",
+      "status": "Not run",
+      "action": "Actual native Selection.setBaseAndExtent C u2 anchor then Z u1 focus; map and restore",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "backward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 5,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "reverse-emoji-byte-caret",
+      "status": "Not run",
+      "action": "Resolve portable byte caret then native restore",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 12
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "Z",
+            "utf8Byte": 12,
+            "utf16CodeUnit": 6,
+            "graphemeOrdinal": 2,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 12
+          }
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 6
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 6
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 6,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "reverse-backward-byte-range",
+      "status": "Not run",
+      "action": "Explicit portable C byte3 anchor before and Z byte1 focus after; current known same roles backward; resolve and restore",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 3
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "backward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 7,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "reverse-invalid-midbyte",
+      "status": "Not run",
+      "action": "Portable Z byte2 (inside woman UTF8 scalar), exact current context",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "reasonClass": "not-scalar-boundary",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 7,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "emoji-non-egc-before-joiner",
+      "status": "Not run",
+      "action": "Actual mechanically valid Unicode scalar boundary inside one grapheme; no clamp; reader returns finite synthetic refusal",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 3
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "authority-refused",
+        "diagnostic": {
+          "code": "invalid-range",
+          "reason": "not-grapheme-boundary"
+        },
+        "selectionUnchanged": true,
+        "mechanicalByte": 5
+      },
+      "expectedCumulative": {
+        "readerCalls": 8,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "emoji-non-egc-after-joiner",
+      "status": "Not run",
+      "action": "Actual mechanically valid Unicode scalar boundary inside one grapheme; no clamp; reader returns finite synthetic refusal",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 4
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "authority-refused",
+        "diagnostic": {
+          "code": "invalid-range",
+          "reason": "not-grapheme-boundary"
+        },
+        "selectionUnchanged": true,
+        "mechanicalByte": 8
+      },
+      "expectedCumulative": {
+        "readerCalls": 9,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "combining-non-egc",
+      "status": "Not run",
+      "action": "Actual mechanically valid Unicode scalar boundary inside one grapheme; no clamp; reader returns finite synthetic refusal",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "authority-refused",
+        "diagnostic": {
+          "code": "invalid-range",
+          "reason": "not-grapheme-boundary"
+        },
+        "selectionUnchanged": true,
+        "mechanicalByte": 1
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "native-mid-surrogate",
+      "status": "Not run",
+      "action": "Attempt native actual Z UTF16 offset2 (middle of surrogate pair); observe exact native retained endpoint before testing",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused-if-exact-native-offset-observed",
+        "reasonClass": "not-scalar-boundary",
+        "selectionUnchanged": true
+      },
+      "fallbackIfBrowserNormalizes": "Mark native physical contrast Not run and separately test explicit raw offset2 on exact owned leaf; never call normalized native selection a mid-surrogate observation.",
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "foreign-decoration",
+      "status": "Not run",
+      "action": "Native point inside host-owned foreign decoration",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "group-point",
+      "status": "Not run",
+      "action": "Native endpoint on G group element rather than its owned Text",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "paragraph-element",
+      "status": "Not run",
+      "action": "Native endpoint on paragraph wrapper itself, not its owned Text",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "cross-owner",
+      "status": "Not run",
+      "action": "Anchor owned A Text and focus foreign second root same lexical block A",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "foreign-owner",
+      "status": "Not run",
+      "action": "Both endpoints foreign second session",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "detached-text",
+      "status": "Not run",
+      "action": "Explicit detached old/nonregistered Text position",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "selectionUnchanged": true,
+        "modelUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 10,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "malformed-adjusted",
+      "status": "Not run",
+      "action": "Injected reader returns otherwise shaped mapped A caret at expected native u3 but reports adjusted=true; local refuses restoration/no clamp",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "A",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 3
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "reply-refused",
+        "reasonClass": "unexpected-adjustment",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 11,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "malformed-mechanical-numbers",
+      "status": "Not run",
+      "action": "Injected reader reports Z byte12 but u16=5 for requested actual u6, or mismatched byte; refusal no token/restore",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 6
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "reply-refused",
+        "reasonClass": "mechanical-coordinate-mismatch",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 12,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "keep-old-token",
+      "status": "Not run",
+      "action": "Map actual backward native C u2 to Z u1 and retain exact token for later stale control",
+      "currentRevision": "r0",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "backward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        }
+      },
+      "expectedCumulative": {
+        "readerCalls": 13,
+        "authorityInvokes": 0,
+        "captures": 1
+      }
+    },
+    {
+      "id": "authorized-move",
+      "status": "Not run",
+      "action": "Separately authorized checked SDK Move C within G from old index1 to new index0; derive new accepted current view/context, not selection-map command",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 1,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "changed",
+        "fromRevision": "r0",
+        "toRevision": "r1",
+        "rootListChanged": false,
+        "affectedIds": [
+          "C",
+          "G"
+        ],
+        "rootChildren": [
+          "A",
+          "G"
+        ],
+        "groupChildren": [
+          "C",
+          "Z"
+        ],
+        "preorder": [
+          "A",
+          "G",
+          "C",
+          "Z"
+        ],
+        "textUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 13,
+        "authorityInvokes": 1,
+        "captures": 1
+      }
+    },
+    {
+      "id": "stale-old-token",
+      "status": "Not run",
+      "action": "Attempt exact previous old r0 token after r1 Move",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "reasonClass": "stale-revision-or-view",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 13,
+        "authorityInvokes": 1,
+        "captures": 1
+      }
+    },
+    {
+      "id": "reverse-stale-context",
+      "status": "Not run",
+      "action": "Attempt portable Z byte12 with exact old r0 context when active r1",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "reasonClass": "stale-revision-or-view",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 13,
+        "authorityInvokes": 1,
+        "captures": 1
+      }
+    },
+    {
+      "id": "same-roles-forward-reordered",
+      "status": "Not run",
+      "action": "Actual native C u2 anchor / Z u1 focus after Move is now forward, same original roles/affinities/Unicode coordinates; map/restore and retain current r1 token",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "forward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 14,
+        "authorityInvokes": 1,
+        "captures": 1
+      }
+    },
+    {
+      "id": "async-stale",
+      "status": "Not run",
+      "action": "Start genuine deferred read at current r1 owned endpoint; explicitly recover same opaque revision r1 before release (exact source view rebuilt), then settle read",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "A",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 3
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "stale-read-refused",
+        "sameOpaqueRevision": true,
+        "captureDelta": 1,
+        "oldTextDetached": true,
+        "noToken": true,
+        "selectionUnchangedByCompletion": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 15,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    },
+    {
+      "id": "same-revision-old-token",
+      "status": "Not run",
+      "action": "Attempt token minted before same opaque r1 recover; prior Text identity detached despite same context values",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "reasonClass": "stale-view-or-detached",
+        "sameOpaqueRevision": true,
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 15,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    },
+    {
+      "id": "same-revision-old-raw-node",
+      "status": "Not run",
+      "action": "Explicit detached old native Text endpoint from previous view",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "local-refused",
+        "reasonClass": "detached-or-not-owned",
+        "selectionUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 15,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    },
+    {
+      "id": "fresh-recovered-native",
+      "status": "Not run",
+      "action": "Map and restore fresh new owned native C u2 anchor / Z u1 focus, same r1 opaque but new view identity",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 2
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf16-code-unit",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "forward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 16,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    },
+    {
+      "id": "fresh-recovered-reverse",
+      "status": "Not run",
+      "action": "Portable cross-role C byte3 anchor before / Z byte1 focus after; fresh r1 view, exact forward, same token restore",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 1,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": {
+        "kind": "range",
+        "anchor": {
+          "blockId": "C",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 3
+          },
+          "affinity": "before"
+        },
+        "focus": {
+          "blockId": "Z",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 1
+          },
+          "affinity": "after"
+        }
+      },
+      "expected": {
+        "kind": "mapped",
+        "selection": {
+          "kind": "mapped-range",
+          "anchor": {
+            "blockId": "C",
+            "utf8Byte": 3,
+            "utf16CodeUnit": 2,
+            "graphemeOrdinal": 1,
+            "affinity": "before",
+            "adjusted": false,
+            "lastMechanicalByte": 3
+          },
+          "focus": {
+            "blockId": "Z",
+            "utf8Byte": 1,
+            "utf16CodeUnit": 1,
+            "graphemeOrdinal": 1,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 1
+          },
+          "direction": "forward"
+        },
+        "native": {
+          "anchor": {
+            "ownedTextBlockId": "C",
+            "utf16Offset": 2
+          },
+          "focus": {
+            "ownedTextBlockId": "Z",
+            "utf16Offset": 1
+          }
+        },
+        "tokenRestoreReaderDelta": 0
+      },
+      "expectedCumulative": {
+        "readerCalls": 17,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    },
+    {
+      "id": "dispose",
+      "status": "Not run",
+      "action": "Dispose mapper/owned DOM attachment and leave caller-owned binding disposal explicit; later old read/token refused without authority call",
+      "currentRevision": "r1",
+      "expectedReaderCallsDelta": 0,
+      "expectedAuthorityInvokesDelta": 0,
+      "expectedReaderRequest": null,
+      "expected": {
+        "kind": "disposed",
+        "oldTokensRefused": true,
+        "noOwnedChild": true,
+        "callerFinalDetach": 1,
+        "callerFinalRelease": 1,
+        "otherHostSiblingsUnchanged": true
+      },
+      "expectedCumulative": {
+        "readerCalls": 17,
+        "authorityInvokes": 1,
+        "captures": 2
+      }
+    }
+  ],
+  "exclusions": [
+    "No installed DOM package or ordinary ABI5 reader claim",
+    "No automatic DOM Selection change on map refusal",
+    "No synthetic host move relabeled as document selection edit",
+    "No physical assistive-technology, IME, other devices, browser-wide behavior, performance, complete Unicode segmentation claim"
+  ],
+  "totals": {
+    "proposedRows": 32,
+    "readerCalls": 17,
+    "authorityInvokes": 1,
+    "explicitCaptures": 2,
+    "mechanicalTokenRestoresAddCalls": 0,
+    "qualification": "Expected only, all Not run. Foreign second owner setup and own capture/cleanup must be separately observed and not silently counted as primary."
+  }
+}

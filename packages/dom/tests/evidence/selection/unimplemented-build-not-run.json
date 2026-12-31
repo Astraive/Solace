@@ -1,0 +1,109 @@
+{
+  "browserExecuted": false,
+  "buildExit": 1,
+  "buildLog": {
+    "bytes": 295,
+    "sha256": "de9ae9bc9a5ee5bb41a73d94b783accb1af3ad062daf432a9e8f58cb431407c9"
+  },
+  "developerUnimplementedRed": true,
+  "failureCode": "actual-selection-browser-build",
+  "fixture": {
+    "bytes": 42056,
+    "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+  },
+  "schema": "solace.dom004-selection-browser-v1",
+  "scope": "Actual Chromium and accepted public checked SDK over original finite injected selection reader; no actual Rust/WASM read authority or general editor/platform claim.",
+  "source": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/adr/dom-input-contract.md": {
+        "bytes": 26617,
+        "sha256": "bc53be9f2f61983a59e6703e4385c700b60ed32463965682ee39dee777ab51fb"
+      },
+      "docs/architecture/contracts/selection-offsets.md": {
+        "bytes": 13676,
+        "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+      },
+      "docs/architecture/document-engine.md": {
+        "bytes": 4386,
+        "sha256": "8a8a8682e2cee43a5ad6700e6840c0099ba4078909da7a8dfebec4fddbea722d"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/dom/src/mount.ts": {
+        "bytes": 17779,
+        "sha256": "e56850698937c77f4267718c9a2775199bc20e5a8717e82ac6ee7c468a0b34f9"
+      },
+      "packages/dom/src/reconcile.ts": {
+        "bytes": 14283,
+        "sha256": "c6f2f8c2966552f4f35b5da6f039df514ca4365c9793bbdabac6196beaf3c3ce"
+      },
+      "packages/dom/tests/run-selection-browser.py": {
+        "bytes": 16353,
+        "sha256": "0744c5c0d1fd7a64450773d4727c2fb313006af17aa4251cfd4a14b8a1eb29dc"
+      },
+      "packages/dom/tests/selection-expectations-v1.json": {
+        "bytes": 42056,
+        "sha256": "28bc726a62ff8fabd78d349fe794024df2a63471bffbff6fc514af59df87c0aa"
+      },
+      "packages/dom/tests/selection-fixture.ts": {
+        "bytes": 16649,
+        "sha256": "e6d7423c2fc340e446a9dbca913bff5ea4f6c3ce6b8d430702bd52a368409b7e"
+      },
+      "packages/dom/tests/tsconfig.selection.json": {
+        "bytes": 322,
+        "sha256": "c1eb90477f99530e9b33b80c94106ee74accb50d0f591cee20ec262ee7d56975"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 15759,
+        "sha256": "a96bd09b4934a6a7fb5290d33eb90b7d780611228d7026b91dec42ad4fca2c6a"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/document-io.ts": {
+        "bytes": 22594,
+        "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+      },
+      "packages/sdk/src/effects.ts": {
+        "bytes": 8551,
+        "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+      },
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/src/selection.ts": {
+        "bytes": 21413,
+        "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      }
+    },
+    "revision": "4c709734e4ed1f6635746ad8674030c1361fcbb7",
+    "status": "?? packages/dom/tests/run-selection-browser.py\n?? packages/dom/tests/selection-expectations-v1.json\n?? packages/dom/tests/selection-fixture.ts\n?? packages/dom/tests/tsconfig.selection.json\n",
+    "tree": "cd4c7f74d049d009a57522d1cec142502b316d0d"
+  },
+  "stages": [],
+  "status": "Not run"
+}

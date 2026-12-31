@@ -1,0 +1,228 @@
+{
+  "inputs": {
+    "packages/dom/tests/selection-fixture.ts": {
+      "bytes": 16649,
+      "imports": [
+        {
+          "path": "packages/sdk/src/index.ts",
+          "kind": "import-statement",
+          "original": "../../sdk/src/index.js"
+        },
+        {
+          "path": "packages/dom/src/mount.ts",
+          "kind": "import-statement",
+          "original": "../src/mount.js"
+        },
+        {
+          "path": "packages/dom/src/selection-map.ts",
+          "kind": "import-statement",
+          "original": "../src/selection-map.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/session.ts": {
+      "bytes": 23103,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/commands.ts": {
+      "bytes": 29319,
+      "imports": [
+        {
+          "path": "packages/sdk/src/session.ts",
+          "kind": "import-statement",
+          "original": "./session.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/changes.ts": {
+      "bytes": 22039,
+      "imports": [
+        {
+          "path": "packages/sdk/src/session.ts",
+          "kind": "import-statement",
+          "original": "./session.js"
+        },
+        {
+          "path": "packages/sdk/src/commands.ts",
+          "kind": "import-statement",
+          "original": "./commands.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/extensions.ts": {
+      "bytes": 27779,
+      "imports": [
+        {
+          "path": "packages/sdk/src/session.ts",
+          "kind": "import-statement",
+          "original": "./session.js"
+        },
+        {
+          "path": "packages/sdk/src/commands.ts",
+          "kind": "import-statement",
+          "original": "./commands.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/selection.ts": {
+      "bytes": 21413,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/effects.ts": {
+      "bytes": 8551,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/document-io.ts": {
+      "bytes": 22594,
+      "imports": [
+        {
+          "path": "packages/sdk/src/session.ts",
+          "kind": "import-statement",
+          "original": "./session.js"
+        },
+        {
+          "path": "packages/sdk/src/changes.ts",
+          "kind": "import-statement",
+          "original": "./changes.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/sdk/src/index.ts": {
+      "bytes": 3269,
+      "imports": [
+        {
+          "path": "packages/sdk/src/session.ts",
+          "kind": "import-statement",
+          "original": "./session.js"
+        },
+        {
+          "path": "packages/sdk/src/commands.ts",
+          "kind": "import-statement",
+          "original": "./commands.js"
+        },
+        {
+          "path": "packages/sdk/src/changes.ts",
+          "kind": "import-statement",
+          "original": "./changes.js"
+        },
+        {
+          "path": "packages/sdk/src/extensions.ts",
+          "kind": "import-statement",
+          "original": "./extensions.js"
+        },
+        {
+          "path": "packages/sdk/src/selection.ts",
+          "kind": "import-statement",
+          "original": "./selection.js"
+        },
+        {
+          "path": "packages/sdk/src/effects.ts",
+          "kind": "import-statement",
+          "original": "./effects.js"
+        },
+        {
+          "path": "packages/sdk/src/document-io.ts",
+          "kind": "import-statement",
+          "original": "./document-io.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/dom/src/reconcile.ts": {
+      "bytes": 15312,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/dom/src/mount.ts": {
+      "bytes": 19978,
+      "imports": [
+        {
+          "path": "packages/sdk/src/index.ts",
+          "kind": "import-statement",
+          "original": "../../sdk/src/index.js"
+        },
+        {
+          "path": "packages/dom/src/reconcile.ts",
+          "kind": "import-statement",
+          "original": "./reconcile.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/dom/src/selection-map.ts": {
+      "bytes": 17179,
+      "imports": [
+        {
+          "path": "packages/sdk/src/index.ts",
+          "kind": "import-statement",
+          "original": "../../sdk/src/index.js"
+        },
+        {
+          "path": "packages/dom/src/mount.ts",
+          "kind": "import-statement",
+          "original": "./mount.js"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./fixture.mjs": {
+      "bytes": 124086,
+      "inputs": {
+        "packages/sdk/src/session.ts": {
+          "bytesInOutput": 13420
+        },
+        "packages/sdk/src/commands.ts": {
+          "bytesInOutput": 20328
+        },
+        "packages/sdk/src/changes.ts": {
+          "bytesInOutput": 16863
+        },
+        "packages/sdk/src/extensions.ts": {
+          "bytesInOutput": 102
+        },
+        "packages/sdk/src/selection.ts": {
+          "bytesInOutput": 16388
+        },
+        "packages/sdk/src/effects.ts": {
+          "bytesInOutput": 0
+        },
+        "packages/sdk/src/document-io.ts": {
+          "bytesInOutput": 205
+        },
+        "packages/sdk/src/index.ts": {
+          "bytesInOutput": 0
+        },
+        "packages/dom/src/reconcile.ts": {
+          "bytesInOutput": 12383
+        },
+        "packages/dom/src/mount.ts": {
+          "bytesInOutput": 16010
+        },
+        "packages/dom/src/selection-map.ts": {
+          "bytesInOutput": 13174
+        },
+        "packages/dom/tests/selection-fixture.ts": {
+          "bytesInOutput": 14872
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "packages/dom/tests/selection-fixture.ts"
+    }
+  }
+}
