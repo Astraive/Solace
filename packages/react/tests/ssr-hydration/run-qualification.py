@@ -235,7 +235,7 @@ def main():
         write(compiler/"tsconfig.json",config)
         stage="actual-private-react-build";run("source-strict",[bun,"check","--no-script","-p","tsconfig.json"],compiler)
         built=out/"react-build";graph=out/"react-metafile.json"
-        run("react-build",[bun,"build","packages/react/src/ssr-entry.ts","--format=esm","--target=browser","--packages=external","--dts","--outdir",built,"--metafile",graph],compiler)
+        run("react-build",[bun,"build","packages/react/src/ssr-entry.ts","--format=esm","--target=browser","--packages=external","--dts","--outdir="+str(built),"--metafile="+str(graph)],compiler)
         metadata=json.loads(read(graph));require(set(module_inventory(metadata))==set(SOURCE_FILES),"exact-react-source-graph")
         externals={x["path"] for v in metadata["inputs"].values() for x in v["imports"] if x.get("external")}
         require(externals=={"react","react/jsx-runtime","solace-sdk"},"exact-external-react-sdk")
@@ -296,7 +296,7 @@ def main():
         require(resolver_text.count("ERR_PACKAGE_PATH_NOT_EXPORTED")==3 and "solace-wasm-local-fixture/dist/solace-bootstrap.mjs" in resolver_text,"actual-private-resolver")
         receipt["resolver"]=resolver_text.splitlines()
         stage="actual-installed-browser-build";browser_js=out/"fixture.js";browser_meta=out/"browser-metafile.json"
-        run("browser-build",[bun,"build","consumer-browser.tsx","--target=browser","--format=esm","--production","--outfile",browser_js,"--metafile",browser_meta],consumer)
+        run("browser-build",[bun,"build","consumer-browser.tsx","--target=browser","--format=esm","--production","--outfile="+str(browser_js),"--metafile="+str(browser_meta)],consumer)
         bgraph=json.loads(read(browser_meta));names=module_inventory(bgraph)
         require("node_modules/solace-react/dist/ssr-entry.js" in names and "node_modules/solace-sdk/dist/index.js" in names and sum("solace-sdk/" in name for name in names)==1 and not any("packages/" in n or "solace-wasm-local-fixture/" in n for n in names) and next(iter(bgraph["outputs"].values()))["imports"]==[],"installed-browser-single-sdk")
         receipt["browserArtifact"]={"js":hfile(browser_js),"metafile":hfile(browser_meta),"inputs":names}
