@@ -1,6 +1,6 @@
 """Finite UI-015 external staged artifact policy.
 
-This version intentionally admits the fifteen current accepted UI subpaths only. Adding
+The current version admits exactly seventeen accepted UI subpaths (including Tooltip). Adding
 an accepted component requires a separately reviewed policy update and fresh
 qualification; it never guesses a public entry from a source filename.
 """
@@ -17,7 +17,7 @@ PEER = {"react": "19.3.1"}
 DEV = {"@types/react": "19.3.4", "@types/react-dom": "19.3.0",
        "react": "19.3.1", "react-dom": "19.3.1"}
 # Keys are PUBLIC names, not an inferred source glob.
-ENTRIES = {
+HISTORICAL_ENTRIES = {
     "tokens": ("tokens.ts", ("tokens.d.ts", "token-data.d.ts"),
                ("tokens.ts", "token-data.ts"), ()),
     "theme": ("ThemeProvider.tsx", ("ThemeProvider.d.ts",),
@@ -39,11 +39,20 @@ ENTRIES = {
     "toolbar": ("Toolbar.tsx", ("Toolbar.d.ts", "selection-control.d.ts"),
                 ("Toolbar.tsx", "selection-control.tsx"), ("react", "react/jsx-runtime", "@ui-sdk/react/toolbar")),
 }
-CSS = ("theme.css", "buttons.css", "selection-controls.css", "status.css",
+HISTORICAL_CSS = ("theme.css", "buttons.css", "selection-controls.css", "status.css",
        "dialog.css", "popover.css", "toolbar.css")
-SOURCE_EXPORTS = {
-    "./" + name: "./src/" + row[0] for name, row in ENTRIES.items()
-} | {"./" + name: "./src/" + name for name in CSS}
+# Explicitly separate the old accepted 15-role proof from the new finite
+# owner policy. Historical helpers are only used by historical policy tests.
+ENTRIES = HISTORICAL_ENTRIES | {
+    "tooltip": ("Tooltip.tsx", ("Tooltip.d.ts",), ("Tooltip.tsx",),
+                ("react", "react/jsx-runtime", "@ui-sdk/react/tooltip")),
+}
+CSS = HISTORICAL_CSS + ("tooltip.css",)
+def source_exports(entries, styles):
+    return {"./"+name:"./src/"+row[0] for name,row in entries.items()} | {
+            "./"+name:"./src/"+name for name in styles}
+SOURCE_EXPORTS = source_exports(ENTRIES,CSS)
+HISTORICAL_SOURCE_EXPORTS = source_exports(HISTORICAL_ENTRIES,HISTORICAL_CSS)
 
 
 class Refusal(ValueError):
@@ -55,11 +64,11 @@ def require(ok, code):
         raise Refusal(code)
 
 
-def admit_source_manifest(manifest):
+def _admit_source_manifest(manifest, expected):
     require(isinstance(manifest, dict) and manifest.get("name") == PACKAGE
             and manifest.get("version") == VERSION and manifest.get("private") is True
             and manifest.get("type") == "module", "source-package-identity")
-    require(manifest.get("exports") == SOURCE_EXPORTS, "unreviewed-source-export")
+    require(manifest.get("exports") == expected, "unreviewed-source-export")
     require(manifest.get("dependencies") == VENDOR and manifest.get("peerDependencies") == PEER
             and manifest.get("devDependencies") == DEV, "unreviewed-dependency")
     require(set(manifest) == {"name","version","private","type","exports","scripts",
@@ -68,17 +77,23 @@ def admit_source_manifest(manifest):
     return PACKAGE, VERSION
 
 
-def artifact_manifest(admitted):
+def admit_source_manifest(manifest):
+    return _admit_source_manifest(manifest,SOURCE_EXPORTS)
+
+def admit_historical_source_manifest(manifest):
+    return _admit_source_manifest(manifest,HISTORICAL_SOURCE_EXPORTS)
+
+def _artifact_manifest(admitted,entries,styles):
     require(admitted == (PACKAGE, VERSION), "source-not-admitted")
     exports, files = {}, []
-    for name, (entry, declarations, _, _) in ENTRIES.items():
+    for name, (entry, declarations, _, _) in entries.items():
         stem = PurePosixPath(entry).stem
         base = "dist/" + name + "/"
         exports["./" + name] = {"types": "./" + base + stem + ".d.ts",
                               "import": "./" + base + stem + ".js",
                               "default": "./" + base + stem + ".js"}
         files.extend([base + stem + ".js", *(base + d for d in declarations)])
-    for name in CSS:
+    for name in styles:
         style = "dist/css/" + name
         exports["./" + name] = {"types": "./" + style + ".d.ts",
                                  "import": "./" + style, "default": "./" + style}
@@ -87,6 +102,13 @@ def artifact_manifest(admitted):
     return {"name": PACKAGE, "version": VERSION, "private": True, "type": "module",
             "exports": exports, "files": sorted(files), "peerDependencies": dict(PEER),
             "dependencies": dict(VENDOR)}
+
+
+def artifact_manifest(admitted):
+    return _artifact_manifest(admitted,ENTRIES,CSS)
+
+def historical_artifact_manifest(admitted):
+    return _artifact_manifest(admitted,HISTORICAL_ENTRIES,HISTORICAL_CSS)
 
 
 def pin(raw):
@@ -179,13 +201,17 @@ def audit_consumer(meta, role, verified_core_files=()):
     selected = {"host.tsx", package_prefix + "dist/theme/ThemeProvider.js",
                 package_prefix + "dist/buttons/buttons.js", package_prefix + "dist/css/theme.css",
                 package_prefix + "dist/css/buttons.css"}
+    tooltip_selected = {"tooltip-host.tsx", package_prefix + "dist/theme/ThemeProvider.js",
+                       package_prefix + "dist/tooltip/Tooltip.js", package_prefix + "dist/css/theme.css",
+                       package_prefix + "dist/css/tooltip.css"}
     permitted_deps = ("node_modules/react/", "node_modules/react-dom/", "node_modules/scheduler/",
                       "node_modules/@ui-sdk/core/", "node_modules/@ui-sdk/react/")
-    require(role in {"tokens","host"}, "unknown-consumer-role")
+    require(role in {"tokens","host","tooltip-host"}, "unknown-consumer-role")
     if role == "tokens":
         require(set(inputs) == token_paths, "unexpected-token-consumer-input")
         require(len(outputs) == 1 and next(iter(outputs)).endswith(".js"), "unexpected-token-output")
     else:
+        selected = selected if role=="host" else tooltip_selected
         require(selected <= set(inputs), "missing-selected-consumer-input")
         require(all(p in selected or p.startswith(permitted_deps) for p in inputs),
                 "unexpected-host-consumer-input")
@@ -204,7 +230,7 @@ def audit_consumer(meta, role, verified_core_files=()):
             # Bun 1.5 may retain source-only relative import edges to an
             # actual same-package tree-shaken core file. Do not generalize
             # to data-token, other vendor, CSS, workspace or external edges.
-            require(role=="host" and path.startswith(core_prefix) and target.startswith(core_prefix)
+            require(role in {"host","tooltip-host"} and path.startswith(core_prefix) and target.startswith(core_prefix)
                     and path.endswith(".js") and target.endswith(".js")
                     and path in verified and target in verified and target not in contributions
                     and item.get("kind")=="import-statement" and item.get("external") is not True

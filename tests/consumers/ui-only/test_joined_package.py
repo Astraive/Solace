@@ -10,7 +10,8 @@ import unittest
 HERE = Path(__file__).absolute().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "packages/ui/scripts"))
-from package_stage import admit_source_manifest, artifact_manifest, manifest_bytes, Refusal
+from package_stage import (admit_historical_source_manifest as admit_source_manifest,
+                           historical_artifact_manifest as artifact_manifest, manifest_bytes, Refusal)
 
 BANK = json.loads((HERE / "joined-expectation-v2.json").read_bytes())
 BASE = "2150159406081e55b22225ef6a55d4c23892c96c"
