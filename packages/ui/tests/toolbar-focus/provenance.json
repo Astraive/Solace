@@ -1,0 +1,47 @@
+{
+  "acceptedSource": {
+    "revision": "bea21f5239a28506152764409e10ec9093f5b893",
+    "rootLock": {
+      "bytes": 3326,
+      "sha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57"
+    },
+    "tree": "418f171eada45b614e86b3b6d68383161e8b6efc"
+  },
+  "issue": 222,
+  "scope": "Original isolated Solace synthetic fixture with independent QA expected-only revision. Root-authorized local pinned Chromium test, no actual editor/agent/physical AT/IME platform/performance qualification; source/fixture/tool pins required for actual evidence. Retain exact bank/source/tool receipts and distinct actual Fail/Not run. No shared UI paths until explicit serial integration.",
+  "sourcePins": {
+    "packages/ui/src/Toolbar.tsx": {
+      "bytes": 11200,
+      "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+    },
+    "packages/ui/src/toolbar.css": {
+      "bytes": 2593,
+      "sha256": "1b973c99ab86c650509321cf1586f90ff3270e7e4e4ca271ee47286a238a7d7c"
+    },
+    "packages/ui/tests/toolbar-focus.test.tsx": {
+      "bytes": 3125,
+      "sha256": "70ed6871320903db3856d783b05b1a19d8c1b4190ec785fe98f43a938e916094"
+    },
+    "packages/ui/tests/toolbar-focus/fixture.html": {
+      "bytes": 707,
+      "sha256": "10b8c948c4f9b3bbabc900c7ec6f8d5f09840419ee625b4cbc0a49f53527ed50"
+    },
+    "packages/ui/tests/toolbar-focus/fixture.tsx": {
+      "bytes": 5391,
+      "sha256": "93851545367571833914e5746fbb223cc74053f94f648014da381311c3ced62f"
+    },
+    "packages/ui/tests/toolbar-focus/independent-expectation-v1.json": {
+      "bytes": 26464,
+      "sha256": "ca03c4ae87fdb769e81394277ebe3d0224dc5843d07101f90ff85e459c3784d3"
+    },
+    "packages/ui/tests/toolbar-focus/run-toolbar-browser.py": {
+      "bytes": 22942,
+      "sha256": "81050cbbb35cd8c1d36c2d810bafeca15a2fd0d70a066adc2b4f7e520616748d"
+    },
+    "packages/ui/tests/toolbar-focus/tsconfig.json": {
+      "bytes": 213,
+      "sha256": "f2e5fe191fb988944a38c2221bd4ea48dd729a623c8ad47a42af824a2874ae6f"
+    }
+  },
+  "target": "original-local-react-toolbar-browser-v1"
+}
