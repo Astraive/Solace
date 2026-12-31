@@ -1,0 +1,85 @@
+{
+  "inputs": {
+    "tests/browser/icons/svg-instance-fixture.ts": {
+      "bytes": 3899,
+      "imports": [
+        {
+          "path": "packages/icons/glyphs/undo.svg",
+          "kind": "import-statement",
+          "original": "../../../packages/icons/glyphs/undo.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "packages/icons/glyphs/warning.svg",
+          "kind": "import-statement",
+          "original": "../../../packages/icons/glyphs/warning.svg",
+          "with": { "type": "text" }
+        },
+        {
+          "path": "packages/icons/src/glyph-source.ts",
+          "kind": "import-statement",
+          "original": "../../../packages/icons/src/glyph-source"
+        },
+        {
+          "path": "packages/icons/src/svg-render.ts",
+          "kind": "import-statement",
+          "original": "../../../packages/icons/src/svg-render"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/icons/glyphs/undo.svg": {
+      "bytes": 272,
+      "imports": [
+      ]
+    },
+    "packages/icons/glyphs/warning.svg": {
+      "bytes": 270,
+      "imports": [
+      ]
+    },
+    "packages/icons/src/glyph-source.ts": {
+      "bytes": 10917,
+      "imports": [
+      ],
+      "format": "esm"
+    },
+    "packages/icons/src/svg-render.ts": {
+      "bytes": 3996,
+      "imports": [
+        {
+          "path": "packages/icons/src/glyph-source.ts",
+          "kind": "import-statement",
+          "original": "./glyph-source.ts"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./svg-instance-fixture.mjs": {
+      "bytes": 15516,
+      "inputs": {
+        "packages/icons/glyphs/undo.svg": {
+          "bytesInOutput": 295
+        },
+        "packages/icons/glyphs/warning.svg": {
+          "bytesInOutput": 296
+        },
+        "packages/icons/src/glyph-source.ts": {
+          "bytesInOutput": 9206
+        },
+        "packages/icons/src/svg-render.ts": {
+          "bytesInOutput": 2395
+        },
+        "tests/browser/icons/svg-instance-fixture.ts": {
+          "bytesInOutput": 3128
+        }
+      },
+      "imports": [
+      ],
+      "exports": [],
+      "entryPoint": "tests/browser/icons/svg-instance-fixture.ts"
+    }
+  }
+}
