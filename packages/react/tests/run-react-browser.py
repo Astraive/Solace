@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Actual isolated React development lifecycle and accepted guarded DOM/SDK."""
-import argparse, hashlib, importlib.metadata, json, os, shutil, subprocess, threading
+import argparse, hashlib, importlib.metadata, json, os, re, shutil, subprocess, threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -344,6 +344,11 @@ def main():
             receipt.update(actualStatus="Fail",failure="missing-adapter-strict-red")
         else:
             run([bun,"check","--no-script","-p","packages/react/tests/tsconfig.json"],compiler,env,logs,steps,"actual-react-strict")
+            refused_stdout,refused_stderr=run([bun,"check","--no-script","-p","packages/react/tests/tsconfig.negative.json"],
+                compiler,env,logs,steps,"actual-react-type-boundary-refusals",None)
+            diagnostics=re.findall(rb"types-negative\.tsx\((\d+),\d+\): error TS(\d+):",refused_stdout+refused_stderr)
+            require({int(n) for n,_ in diagnostics}=={3,4,5},"react-typed-boundary-refusal")
+            receipt["typedRefusalDiagnostics"]=[[int(n),int(code)] for n,code in diagnostics]
             run([bun,"build","packages/react/tests/react-lifecycle-fixture.tsx","--target=browser","--format=esm",
                 '--define=process.env.NODE_ENV:"development"',"--outfile="+str(out/"fixture.js"),
                 "--metafile="+str(out/"metafile.json")],compiler,env,logs,steps,"actual-development-browser-build")

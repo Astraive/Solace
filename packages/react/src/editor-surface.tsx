@@ -3,7 +3,7 @@ import { DomMountError, mountDom, type DomAttachment, type DomMountOptions } fro
 
 type SurfaceSession = Parameters<typeof mountDom>[1];
 export type SurfaceErrorCode = DomMountError["code"] | "mount-failed";
-export type EditorSurfaceProps = Readonly<DomMountOptions & {
+export type EditorSurfaceProps = Readonly<Pick<DomMountOptions, "editable" | "label"> & {
   /** The host owns this session and explicitly disposes it. */
   session: SurfaceSession;
   /** Only a current, successfully ready attachment may notify. */

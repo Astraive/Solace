@@ -192,7 +192,10 @@ const fixtureApi={
   async finish(){
     for(const slot of Object.keys(entries) as Slot[])unmount(slot);
     for(const session of Object.values(sessions))await session.dispose();
-    return snapshot();
+    const final=snapshot();
+    EventTarget.prototype.addEventListener=nativeAdd;
+    EventTarget.prototype.removeEventListener=nativeRemove;
+    return final;
   },
 };
 declare global {interface Window {reactFixture:typeof fixtureApi}}
