@@ -118,14 +118,19 @@ export function attachRegisteredParagraphDecoration<I>(slot:HTMLElement,registry
   const observer=new win.MutationObserver(records=>{
     if(records.some(record=>[...record.removedNodes].some(node=>scopeNodes.has(node)||node===child))||!connected())
       retire("detached-scope");
+    else checkpoint();
   });
   for(const n of scopeNodes)observer.observe(n,n instanceof win.HTMLElement
     ?{childList:true,attributes:true,attributeFilter:["contenteditable","data-solace-dom-root"]}
     :{childList:true});
+  // The exact host-created wrapper remains noneditable and ownership
+  // marked. Watch only its two owner attributes, not renderer content.
+  observer.observe(child,{attributes:true,attributeFilter:["contenteditable","data-solace-dom-decoration"]});
   function connected():boolean{
     return slots.get(slot)===owner&&slot.isConnected&&element.isConnected&&slot.parentNode===slotParent&&element.parentNode===surfaceParent
       &&slot.getRootNode()===doc&&element.getRootNode()===doc&&element.matches(ROOT)
       &&!slot.closest(ROOT)&&!slot.querySelector(ROOT)&&!slot.closest("[contenteditable]")&&!slot.isContentEditable&&child.parentNode===slot
+      &&child.getAttribute("data-solace-dom-decoration")===""&&child.contentEditable==="false"&&!child.isContentEditable
       &&surface.state!=="disposed"&&surface.state!=="detached"&&session.state!=="disposed"&&session.state!=="disposing";
   }
   function terminalForStream():boolean{return state==="disposed"||state==="unavailable";}
@@ -167,6 +172,14 @@ export function attachRegisteredParagraphDecoration<I>(slot:HTMLElement,registry
   function liveProjection():boolean{
     const now=current();
     return !!held&&!!now&&same(held.context,now.context)&&heldView===now.view;
+  }
+  // An explicit attachment read or observed ownership edge rechecks the
+  // held actual stream and DOM owner. A dirty host-owned native Text can
+  // fence the DOM independently of an SDK notice. Do not observe the
+  // editing subtree or claim detection of an unobserved intermediate change.
+  function checkpoint():void{
+    if(ensureConnected()&&held&&(state==="ready"||state==="pending")&&!liveProjection())
+      unavailable("projection-stale");
   }
   function acceptController(value:unknown):void{
     let parsed:ParagraphDecorationController|null;
@@ -221,7 +234,7 @@ export function attachRegisteredParagraphDecoration<I>(slot:HTMLElement,registry
     } catch {unavailable("projection-stale");}
   },()=>unavailable("projection-stale"));
   const attachment:DecorationAttachment=Object.freeze({
-    get state(){ensureConnected();return state;},
+    get state(){checkpoint();return state;},
     get diagnostic(){return diagnostic;},get cleanupFailed(){return cleanupFailed;},settled,
     dispose(){retire();}
   });
