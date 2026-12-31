@@ -168,7 +168,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["ExtensionLifecycleError", "SDK_COMPACT_DELIVERY_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "registerExtensions", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
