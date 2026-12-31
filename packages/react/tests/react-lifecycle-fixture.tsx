@@ -164,7 +164,7 @@ const fixtureApi={
       contract:SDK_SESSION_CONTRACT,profile:"react001-original-recording-v1",open:request=>{
         const port=ports[request.input];if(!port)throw Error("wrong recording input");return port;
       }};
-    for(const key of Object.keys(ports))sessions[key]=await openSession(factory,{kind:"open",documentId:bank.documentId,input:key});
+    for(const key of Object.keys(ports))sessions[key]=await openSession(factory,{kind:"open",documentId:bank.sourceFixture.documentId,input:key});
     return snapshot();
   },
   mount,change,unmount,snapshot,
