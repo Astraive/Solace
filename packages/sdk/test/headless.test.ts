@@ -168,3 +168,11 @@ test("selection module admits only its explicit erased local type imports", () =
   writeFileSync(path, exactSelectionSource.replace("./commands.js", "../editor/index.js"));
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
 });
+
+test("refuses a build manifest that omits the required built-output closure check", () => {
+  const root = fixture();
+  const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  manifest.scripts.build = "bun run check && bun build src/index.ts --dts --format=esm --target=browser --packages=external --outdir=dist";
+  writeFileSync(join(root, "package.json"), JSON.stringify(manifest));
+  expect(() => verifyHeadless(root)).toThrow("headless:manifest");
+});

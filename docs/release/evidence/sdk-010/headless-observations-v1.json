@@ -1,0 +1,77 @@
+{
+  "logs": {
+    "bun-calibration.log": {
+      "bytes": 1257,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "{\"schema\":\"solace.sdk010-headless-import-observation.v1\",\"mode\":\"calibration\",\"runtime\":\"bun\",\"actualStatus\":\"Pass\",\"importExecuted\":false,\"importSucceeded\":false,\"factorySupplied\":false,\"factoryInvocations\":0,\"valueExports\":[],\"domFreeBefore\":true,\"guardIntact\":true,\"guardRestored\":true,\"guardAttempts\":15,\"watchpoints\":[{\"id\":\"window\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"document\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"navigator\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"HTMLElement\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"customElements\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"fetch\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"WebSocket\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"XMLHttpRequest\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"EventSource\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"Worker\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"WebAssembly\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"localStorage\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"sessionStorage\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"process.dlopen\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"process.getBuiltinModule\",\"initialOwnProperty\":true,\"attempts\":1}],\"privateSubpaths\":[]}\n",
+      "sha256": "d31e35fd4092d4b61d1a0934960b5588feb290b4963fd79746cf3f4dbb8ffb75"
+    },
+    "bun-installed.log": {
+      "bytes": 2193,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "{\"schema\":\"solace.sdk010-headless-import-observation.v1\",\"mode\":\"installed\",\"runtime\":\"bun\",\"actualStatus\":\"Pass\",\"importExecuted\":true,\"importSucceeded\":true,\"factorySupplied\":false,\"factoryInvocations\":0,\"valueExports\":[\"ExtensionLifecycleError\",\"SDK_COMPACT_DELIVERY_VERSION\",\"SDK_EXTENSION_CONTRACT\",\"SDK_SELECTION_READ_VERSION\",\"SDK_SESSION_CONTRACT\",\"SelectionStateError\",\"SessionLifecycleError\",\"attachChanges\",\"invokeRegisteredCommand\",\"observeSelection\",\"openRegisteredSession\",\"openSession\",\"registerExtensions\",\"resolveRegisteredRenderer\",\"submitBatch\",\"submitCommand\"],\"domFreeBefore\":true,\"guardIntact\":true,\"guardRestored\":true,\"guardAttempts\":0,\"watchpoints\":[{\"id\":\"window\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"document\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"navigator\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"HTMLElement\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"customElements\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"fetch\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"WebSocket\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"XMLHttpRequest\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"EventSource\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"Worker\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"WebAssembly\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"localStorage\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"sessionStorage\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"process.dlopen\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"process.getBuiltinModule\",\"initialOwnProperty\":true,\"attempts\":0}],\"privateSubpaths\":[{\"specifier\":\"solace-sdk/dist/index.js\",\"physicalFilePresent\":true,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_MODULE_NOT_FOUND\",\"importCode\":\"ERR_MODULE_NOT_FOUND\"},{\"specifier\":\"solace-sdk/dist/index.d.ts\",\"physicalFilePresent\":true,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_MODULE_NOT_FOUND\",\"importCode\":\"ERR_MODULE_NOT_FOUND\"},{\"specifier\":\"solace-sdk/extensions\",\"physicalFilePresent\":false,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_MODULE_NOT_FOUND\",\"importCode\":\"ERR_MODULE_NOT_FOUND\"}],\"resolved\":\"node_modules/solace-sdk/dist/index.js\"}\n",
+      "sha256": "98e5c97ed34484fd468bb99cd782531d83a7faa54ed63f27d6e1b26315d7cbfd"
+    },
+    "bun-revision.log": {
+      "bytes": 16,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "1.5.0+9749a871a\n",
+      "sha256": "a95f5ea95378df76979a233905caeb524aad902f67bf6dbe504d31ef7b6cdb29"
+    },
+    "installed-output-closure.log": {
+      "bytes": 938,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "{\"runtimeEntry\":\"dist/index.js\",\"typeRoot\":\"dist/index.d.ts\",\"declarations\":[\"dist/changes.d.ts\",\"dist/commands.d.ts\",\"dist/extensions.d.ts\",\"dist/index.d.ts\",\"dist/selection.d.ts\",\"dist/session.d.ts\"],\"declarationEdges\":[{\"from\":\"dist/changes.d.ts\",\"to\":\"dist/commands.d.ts\"},{\"from\":\"dist/changes.d.ts\",\"to\":\"dist/session.d.ts\"},{\"from\":\"dist/commands.d.ts\",\"to\":\"dist/session.d.ts\"},{\"from\":\"dist/extensions.d.ts\",\"to\":\"dist/commands.d.ts\"},{\"from\":\"dist/extensions.d.ts\",\"to\":\"dist/session.d.ts\"},{\"from\":\"dist/index.d.ts\",\"to\":\"dist/changes.d.ts\"},{\"from\":\"dist/index.d.ts\",\"to\":\"dist/commands.d.ts\"},{\"from\":\"dist/index.d.ts\",\"to\":\"dist/extensions.d.ts\"},{\"from\":\"dist/index.d.ts\",\"to\":\"dist/selection.d.ts\"},{\"from\":\"dist/index.d.ts\",\"to\":\"dist/session.d.ts\"},{\"from\":\"dist/selection.d.ts\",\"to\":\"dist/changes.d.ts\"},{\"from\":\"dist/selection.d.ts\",\"to\":\"dist/commands.d.ts\"},{\"from\":\"dist/selection.d.ts\",\"to\":\"dist/session.d.ts\"}]}\n",
+      "sha256": "baef5fefaea173952f1a6f203072beec31e97191d7f0970311619cb305afd49c"
+    },
+    "missing-declaration-check.log": {
+      "bytes": 53,
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "rawUtf8": "built-entry:missing-declaration:dist/extensions.d.ts\n",
+      "sha256": "8b765b4f286827ddeabb90c98c9259dc36f348e59a0c802aad943b8962f8b8c8"
+    },
+    "missing-declaration-types.log": {
+      "bytes": 192,
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "rawUtf8": "node_modules/solace-sdk/dist/index.d.ts(4,647): error TS2307: Cannot find module './extensions.js' or its corresponding type declarations.\nFound 1 error in 1 file, checked 100 files [31.69ms]\n",
+      "sha256": "5890d3bd9a61123ba67d44111607778b2b3215aee426e9c5c2d98f94abfe89e9"
+    },
+    "node-calibration.log": {
+      "bytes": 1259,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "{\"schema\":\"solace.sdk010-headless-import-observation.v1\",\"mode\":\"calibration\",\"runtime\":\"node\",\"actualStatus\":\"Pass\",\"importExecuted\":false,\"importSucceeded\":false,\"factorySupplied\":false,\"factoryInvocations\":0,\"valueExports\":[],\"domFreeBefore\":true,\"guardIntact\":true,\"guardRestored\":true,\"guardAttempts\":15,\"watchpoints\":[{\"id\":\"window\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"document\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"navigator\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"HTMLElement\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"customElements\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"fetch\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"WebSocket\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"XMLHttpRequest\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"EventSource\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"Worker\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"WebAssembly\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"localStorage\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"sessionStorage\",\"initialOwnProperty\":false,\"attempts\":1},{\"id\":\"process.dlopen\",\"initialOwnProperty\":true,\"attempts\":1},{\"id\":\"process.getBuiltinModule\",\"initialOwnProperty\":true,\"attempts\":1}],\"privateSubpaths\":[]}\n",
+      "sha256": "d7e367746bedf2c573ea2751ac5e7561fe3cce8dd2924a20e5a72bed02c56bd6"
+    },
+    "node-installed.log": {
+      "bytes": 2249,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "{\"schema\":\"solace.sdk010-headless-import-observation.v1\",\"mode\":\"installed\",\"runtime\":\"node\",\"actualStatus\":\"Pass\",\"importExecuted\":true,\"importSucceeded\":true,\"factorySupplied\":false,\"factoryInvocations\":0,\"valueExports\":[\"ExtensionLifecycleError\",\"SDK_COMPACT_DELIVERY_VERSION\",\"SDK_EXTENSION_CONTRACT\",\"SDK_SELECTION_READ_VERSION\",\"SDK_SESSION_CONTRACT\",\"SelectionStateError\",\"SessionLifecycleError\",\"attachChanges\",\"invokeRegisteredCommand\",\"observeSelection\",\"openRegisteredSession\",\"openSession\",\"registerExtensions\",\"resolveRegisteredRenderer\",\"submitBatch\",\"submitCommand\"],\"domFreeBefore\":true,\"guardIntact\":true,\"guardRestored\":true,\"guardAttempts\":0,\"watchpoints\":[{\"id\":\"window\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"document\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"navigator\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"HTMLElement\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"customElements\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"fetch\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"WebSocket\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"XMLHttpRequest\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"EventSource\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"Worker\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"WebAssembly\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"localStorage\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"sessionStorage\",\"initialOwnProperty\":false,\"attempts\":0},{\"id\":\"process.dlopen\",\"initialOwnProperty\":true,\"attempts\":0},{\"id\":\"process.getBuiltinModule\",\"initialOwnProperty\":true,\"attempts\":0}],\"privateSubpaths\":[{\"specifier\":\"solace-sdk/dist/index.js\",\"physicalFilePresent\":true,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\",\"importCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\"},{\"specifier\":\"solace-sdk/dist/index.d.ts\",\"physicalFilePresent\":true,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\",\"importCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\"},{\"specifier\":\"solace-sdk/extensions\",\"physicalFilePresent\":false,\"resolveRefused\":true,\"refused\":true,\"resolveCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\",\"importCode\":\"ERR_PACKAGE_PATH_NOT_EXPORTED\"}],\"resolved\":\"node_modules/solace-sdk/dist/index.js\"}\n",
+      "sha256": "4f84d9ff6b7a0aa731d6e82df7381d472fb9660f8d1149936d9c70b2d052c822"
+    },
+    "node-version.log": {
+      "bytes": 9,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "v24.24.0\n",
+      "sha256": "b97641592daa193e7ff61a44969dabe6aeff702ee4a0e12ca0c53760af079466"
+    },
+    "strict-public-types.log": {
+      "bytes": 42,
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "rawUtf8": "\u2713 No type errors in 101 files [37.25ms]\n",
+      "sha256": "89e8ab9f3aca54626f2cd5f9e020353b7f03490dd778c30cc23ab6553876691a"
+    }
+  },
+  "scope": "Exact fresh headless runner step stdout/stderr merged UTF-8 bytes. Re-encode rawUtf8 to verify each pin. No rebuilt/derived observation.",
+  "sourceRevision": "f5cde5b55a1cd825d14b9139184417f8c3c186be",
+  "sourceTree": "f7ed5de8fdd74a3714b4ecf8f1218b0d513c124d"
+}

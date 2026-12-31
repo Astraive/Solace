@@ -1,0 +1,552 @@
+{
+  "acceptedBase": {
+    "issue": 175,
+    "revision": "44a21e498035b96b3890314065129a6f86e1e985",
+    "tree": "2199ed98183a52e0261931a75db99b4775b6b8e3"
+  },
+  "actualCurrentChecks": {
+    "allHeadlessStepsExpected": true,
+    "allPackStepsExpected": true,
+    "bootstrapTests": {
+      "expectations": 125,
+      "failed": 0,
+      "passed": 17
+    },
+    "buildClosure": {
+      "buildAuxiliary": "dist/index.aot.ts",
+      "declarationEdges": [
+        {
+          "from": "dist/changes.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/changes.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/commands.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/extensions.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/extensions.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/changes.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/extensions.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/selection.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/changes.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/session.d.ts"
+        }
+      ],
+      "declarations": [
+        "dist/changes.d.ts",
+        "dist/commands.d.ts",
+        "dist/extensions.d.ts",
+        "dist/index.d.ts",
+        "dist/selection.d.ts",
+        "dist/session.d.ts"
+      ],
+      "runtimeEntry": "dist/index.js",
+      "typeRoot": "dist/index.d.ts"
+    },
+    "copiedInstallUnchanged": true,
+    "headlessObservations": {
+      "bun-calibration": {
+        "factoryInvocations": 0,
+        "factorySupplied": false,
+        "guardAttempts": 15,
+        "guardIntact": true,
+        "guardRestored": true,
+        "importExecuted": false,
+        "importSucceeded": false,
+        "privateSubpaths": [],
+        "watchpointCount": 15
+      },
+      "bun-installed": {
+        "factoryInvocations": 0,
+        "factorySupplied": false,
+        "guardAttempts": 0,
+        "guardIntact": true,
+        "guardRestored": true,
+        "importExecuted": true,
+        "importSucceeded": true,
+        "privateSubpaths": [
+          {
+            "importCode": "ERR_MODULE_NOT_FOUND",
+            "physicalFilePresent": true,
+            "refused": true,
+            "resolveCode": "ERR_MODULE_NOT_FOUND",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/dist/index.js"
+          },
+          {
+            "importCode": "ERR_MODULE_NOT_FOUND",
+            "physicalFilePresent": true,
+            "refused": true,
+            "resolveCode": "ERR_MODULE_NOT_FOUND",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/dist/index.d.ts"
+          },
+          {
+            "importCode": "ERR_MODULE_NOT_FOUND",
+            "physicalFilePresent": false,
+            "refused": true,
+            "resolveCode": "ERR_MODULE_NOT_FOUND",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/extensions"
+          }
+        ],
+        "watchpointCount": 15
+      },
+      "node-calibration": {
+        "factoryInvocations": 0,
+        "factorySupplied": false,
+        "guardAttempts": 15,
+        "guardIntact": true,
+        "guardRestored": true,
+        "importExecuted": false,
+        "importSucceeded": false,
+        "privateSubpaths": [],
+        "watchpointCount": 15
+      },
+      "node-installed": {
+        "factoryInvocations": 0,
+        "factorySupplied": false,
+        "guardAttempts": 0,
+        "guardIntact": true,
+        "guardRestored": true,
+        "importExecuted": true,
+        "importSucceeded": true,
+        "privateSubpaths": [
+          {
+            "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "physicalFilePresent": true,
+            "refused": true,
+            "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/dist/index.js"
+          },
+          {
+            "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "physicalFilePresent": true,
+            "refused": true,
+            "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/dist/index.d.ts"
+          },
+          {
+            "importCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "physicalFilePresent": false,
+            "refused": true,
+            "resolveCode": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+            "resolveRefused": true,
+            "specifier": "solace-sdk/extensions"
+          }
+        ],
+        "watchpointCount": 15
+      }
+    },
+    "headlessSteps": 10,
+    "installedClosure": {
+      "declarationEdges": [
+        {
+          "from": "dist/changes.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/changes.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/commands.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/extensions.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/extensions.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/changes.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/extensions.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/selection.d.ts"
+        },
+        {
+          "from": "dist/index.d.ts",
+          "to": "dist/session.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/changes.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/commands.d.ts"
+        },
+        {
+          "from": "dist/selection.d.ts",
+          "to": "dist/session.d.ts"
+        }
+      ],
+      "declarations": [
+        "dist/changes.d.ts",
+        "dist/commands.d.ts",
+        "dist/extensions.d.ts",
+        "dist/index.d.ts",
+        "dist/selection.d.ts",
+        "dist/session.d.ts"
+      ],
+      "runtimeEntry": "dist/index.js",
+      "typeRoot": "dist/index.d.ts"
+    },
+    "missingDeclaration": {
+      "checkerDiagnostic": "built-entry:missing-declaration:dist/extensions.d.ts",
+      "checkerExit": 1,
+      "otherRolesUnchanged": true,
+      "rebuildAttempted": false,
+      "removed": "dist/extensions.d.ts",
+      "stillAbsent": true,
+      "strictTypeDiagnostic": "TS2307: ./extensions.js",
+      "strictTypeExit": 1
+    },
+    "originalInstallUnchanged": true,
+    "packProcedurePins": 32,
+    "packSteps": 20,
+    "publicStrictCompilerFiles": 101,
+    "publicTypeCount": 71,
+    "publicValueCount": 16,
+    "rootCheck": "Pass",
+    "sdkTests": {
+      "expectations": 750,
+      "failed": 0,
+      "passed": 120,
+      "strictSourceFiles": 100,
+      "strictTestFiles": 270
+    }
+  },
+  "archive": {
+    "name": "solace-sdk-0.0.0.tgz",
+    "sha256": "def711e1a89510d5253102b52bddee5c1d2ee7e9bca877afcf92caa933c6125d",
+    "sha512Integrity": "sha512-CnInhUgWaIBOIs2QxAvnauVpFrl/3WqXznIeN4CWzCfZyLHkpTawbuAvEllHGgj9r3sOHf3I2UQmmGCmtjsoCw==",
+    "sizeBytes": 25149
+  },
+  "artifactRoles": [
+    {
+      "path": "dist/changes.d.ts",
+      "sha256": "2033fc61601b81cd967e917e17ab1d41bfff70465fabab7aa667379bd493e0c6",
+      "sizeBytes": 1771
+    },
+    {
+      "path": "dist/commands.d.ts",
+      "sha256": "65a83fd23f7be0b41fa6b94e525af3e36ce3f097b858a561109299c3383c99f8",
+      "sizeBytes": 8953
+    },
+    {
+      "path": "dist/extensions.d.ts",
+      "sha256": "609cbdafa9289e6c4a9319cdd6e00d5a9c32362c25fe474273cd83044a7101cc",
+      "sizeBytes": 6973
+    },
+    {
+      "path": "dist/index.d.ts",
+      "sha256": "9a0dd76b62f2b0b4162340262e8c2c66e05bf3ee5604dd198f5152b9552c775d",
+      "sizeBytes": 2218
+    },
+    {
+      "path": "dist/index.js",
+      "sha256": "da6a365ce7f4c4dfcc084c9b5d6801e2a5e18b5e06e7721bde513e00f7b1a61f",
+      "sizeBytes": 87185
+    },
+    {
+      "path": "dist/selection.d.ts",
+      "sha256": "5dcdd7f3f2afab116baf1a936aa211266223ff4223147786d5fa2dec7529fd2f",
+      "sizeBytes": 3074
+    },
+    {
+      "path": "dist/session.d.ts",
+      "sha256": "bbd37109a5da0ee7618c614bc736c9e47c28a99ff110fd5b7a376f662d92b3c5",
+      "sizeBytes": 4265
+    },
+    {
+      "path": "package.json",
+      "sha256": "3a777fcc40b1b682ff7e4f9ea61b249427e76f8a40bd41ee717d9f3088bedd4c",
+      "sizeBytes": 881
+    }
+  ],
+  "freshJoinedTestFirst": {
+    "baseBeforeRegistration": "45b9783095609390e8b2eed10d7c502f3fb74e24",
+    "green": "39/39, 88 expectations: precise manifest check and tests; pure runner 4/4",
+    "logs": {
+      "actual-headless-driver.log": {
+        "bytes": 35,
+        "sha256": "cc8dd29a985c4af108add1e42a622609a52d833a7c1c839726b98dcd9b375b5a"
+      },
+      "actual-pack-driver.log": {
+        "bytes": 102,
+        "sha256": "a9578ea50f47fb6c733a43205973f6f6e1b6b77fd62de4e19ce7ec02f285568e"
+      },
+      "build-registration-green.log": {
+        "bytes": 3518,
+        "sha256": "6061334738bdc507f1a910f66ced00932ae20df4749fee0418e0eb1206c64aeb"
+      },
+      "build-registration-red.log": {
+        "bytes": 3372,
+        "sha256": "9f9c5ac61e9404d96e003c8909f4927b6108f1677106df6272a713bf8d5c933d"
+      },
+      "runner-joined-calibration.log": {
+        "bytes": 102,
+        "sha256": "d52cbb1058abf83e3acb402d1c2b8ee089749613d6075f5d973dd66c8ef09200"
+      }
+    },
+    "red": "27 pass / 1 fail: required closure omission accepted by prior manifest checker"
+  },
+  "frozenConsumer": {
+    "frozen": {
+      "artifactsMatch": true,
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "2a896d88d1a30554a0ee4e2a124b136aa1cda61873c104f1c91bae2b859700b1",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "ec9c8f8c4b93f134f8d5fb5a0f8c96e616ca94dac7fa34c759882ce56d3aa405",
+        "sizeBytes": 411
+      }
+    },
+    "seed": {
+      "artifactsMatch": true,
+      "installerMetadata": {
+        "name": ".bun-tag",
+        "sha256": "2a896d88d1a30554a0ee4e2a124b136aa1cda61873c104f1c91bae2b859700b1",
+        "sizeBytes": 95
+      },
+      "lock": {
+        "sha256": "ec9c8f8c4b93f134f8d5fb5a0f8c96e616ca94dac7fa34c759882ce56d3aa405",
+        "sizeBytes": 411
+      }
+    }
+  },
+  "isolatedPreparation": {
+    "acceptedBase": "1fe41cd29cf4df0dc7e6cada84d3eecb367b865f",
+    "historicalUnretained": "Earlier pre-reset 8adf851 isolated results not used as fresh product proof.",
+    "isolatedSource": "2bab46a3cf88e886d4b94de29d5be9470abbfc73",
+    "isolatedTree": "18ff24a484eced4060a3fab37c62c2597a2b9cc8",
+    "logs": {
+      "build-aux-green.log": {
+        "bytes": 740,
+        "sha256": "576aa122e3ab560f97bbd1d01703787af0ebf4ddecbf2a3c4211a6ed5fe761b5"
+      },
+      "build-aux-red.log": {
+        "bytes": 1874,
+        "sha256": "3f1334533f66ea1fd9756297b6c4acd990b6787d902bb75876e3fb7e74a481aa"
+      },
+      "isolated-final-full.log": {
+        "bytes": 11553,
+        "sha256": "4c0de2685fc189108b47e433388120c71388dc5389cbce15dd7b35561936b948"
+      },
+      "isolated-strict-after-aux.log": {
+        "bytes": 43,
+        "sha256": "7e0ccea52f0b5fe643b45189dc4b543f93687136268f73a5b121c097e9b4f9bb"
+      },
+      "output-closure-green.log": {
+        "bytes": 641,
+        "sha256": "c9bece95c7d0b4a05f31809234a3c1bbf9fa3bd5eb6bcfbe7d4ddf7ee514ffe5"
+      },
+      "output-closure-red.log": {
+        "bytes": 397,
+        "sha256": "3c58c16be035feb1c601b9469201b75e7e8b8085764723597e5c6b321ae332f3"
+      },
+      "probe-green.log": {
+        "bytes": 537,
+        "sha256": "db0d504b04b1d5a05ba867ac22a9e66d67a6a3cd3454e9e4248b13ac5eda432d"
+      },
+      "probe-red.log": {
+        "bytes": 4523,
+        "sha256": "419a82e409fc4fbbb3fdc2876a4a750c2986450cf1ae30007bf265c21b15b87a"
+      },
+      "runner-final-green.log": {
+        "bytes": 102,
+        "sha256": "79f67ba8a97920a34cec119dace8230172188faa3db2533e13a06374aeb2ef49"
+      },
+      "runner-red.log": {
+        "bytes": 342,
+        "sha256": "069b43607ac206052ce3ccec5cfff70f3940d50d33f70e57119bf8cc59daedc0"
+      },
+      "synthetic-bun-calibration.log": {
+        "bytes": 1257,
+        "sha256": "d31e35fd4092d4b61d1a0934960b5588feb290b4963fd79746cf3f4dbb8ffb75"
+      },
+      "synthetic-bun-installed.log": {
+        "bytes": 1846,
+        "sha256": "5c86fe9ad4b509e419f866ea1519d451088e55ee872769e157784ed200abe7cb"
+      },
+      "synthetic-node-calibration.log": {
+        "bytes": 1259,
+        "sha256": "d7e367746bedf2c573ea2751ac5e7561fe3cce8dd2924a20e5a72bed02c56bd6"
+      },
+      "synthetic-node-installed.log": {
+        "bytes": 1902,
+        "sha256": "50cdf7c1b207e84b6c7fa12f5223d638024f02761dd14b932f5a8f645123b627"
+      },
+      "synthetic-types-missing.log": {
+        "bytes": 190,
+        "sha256": "4dc38cd589c94bb471a696f6aeb04954ef3d5de96c7f085ec1418568839bcf82"
+      },
+      "synthetic-types-positive.log": {
+        "bytes": 41,
+        "sha256": "47a418af1bbd966c76d7ce0e1d906d5f3df844c9cd391b7c38f16619478b829e"
+      }
+    },
+    "pureRunnerTests": 4,
+    "scope": "Earlier recovered isolated source/tests; synthetic/core only, no installed Solace product replay. Exact final isolated commit after code measured; restacked six source files unchanged.",
+    "sdkTests": {
+      "expectations": 635,
+      "failed": 0,
+      "passed": 105,
+      "strictTestFiles": 268
+    }
+  },
+  "issue": 206,
+  "measuredCommitChain": [
+    "9653949e76f1fa4f25a0ce32db6836dbde6d0373 e0c894eb52e8f9a071119b783b4a01efafa43a05 test(sdk): check complete built headless declaration output [SDK-010]",
+    "fe65879398bb7a6bd17746a4a08b59a0b3276ae8 07ff6612fb5673852d7278d68d18281fa8b532ec test(sdk): observe installed entry before host initialization [SDK-010]",
+    "45b9783095609390e8b2eed10d7c502f3fb74e24 77a91971b471c3f3645c203e98035b348b7f2c3d test(sdk): bind headless installed proof to current frozen package [SDK-010]",
+    "f5cde5b55a1cd825d14b9139184417f8c3c186be f7ed5de8fdd74a3714b4ecf8f1218b0d513c124d test(sdk): require built-entry closure during private pack [SDK-010]"
+  ],
+  "measuredPaths": {
+    "packages/sdk/package.json": {
+      "bytes": 881,
+      "sha256": "3a777fcc40b1b682ff7e4f9ea61b249427e76f8a40bd41ee717d9f3088bedd4c"
+    },
+    "packages/sdk/scripts/check-built-entry.ts": {
+      "bytes": 6677,
+      "sha256": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e"
+    },
+    "packages/sdk/scripts/check-headless.ts": {
+      "bytes": 12274,
+      "sha256": "f683e62152c0224fe11121249593a11f3e7698a6ab6fdebeebf38e6971ca5e61"
+    },
+    "packages/sdk/test/built-entry.test.ts": {
+      "bytes": 5022,
+      "sha256": "47841d58faacd1b8cb14ad23602aa7026110033b44bc2f5291d8846cafb9b752"
+    },
+    "packages/sdk/test/headless-entry/probe-import.mjs": {
+      "bytes": 6438,
+      "sha256": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56"
+    },
+    "packages/sdk/test/headless-entry/run_headless_entry.py": {
+      "bytes": 22576,
+      "sha256": "0d6ba03a764242d0ef5d02971e3152876330f592043f5c5065a4723b38438f71"
+    },
+    "packages/sdk/test/headless-entry/test_runner.py": {
+      "bytes": 3988,
+      "sha256": "8867694028aa19e039563bb18b916243c3b6f33b6a0a757a787ade1d739f7a2c"
+    },
+    "packages/sdk/test/headless-import-probe.test.ts": {
+      "bytes": 3429,
+      "sha256": "7b3189ed36cdc10002879e998439e2fe7735b7b9c7f88ee8f108e4061286b655"
+    },
+    "packages/sdk/test/headless.test.ts": {
+      "bytes": 9465,
+      "sha256": "60cbcce5bbbd3cbb037c42f4e5fdcc9342778d933e59ae7c403ce1cc9da1879b"
+    },
+    "packages/sdk/test/verify-packed.py": {
+      "bytes": 31749,
+      "sha256": "fc0f24c2df615bccb5725d554bbbcb0c5a075359ef25c48e48e5a39bdd024192"
+    }
+  },
+  "measuredSource": {
+    "bunLockSha256": "2096a41173fc20fb06d95ad0f93bd9395f64083cf924c82ac18977f74adb8f57",
+    "bunManifestSha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454",
+    "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "cargoManifestSha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d",
+    "cleanStatusSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "localGitConfigSha256": "45ff03b0f35136d6d7f7773099f0de171ae12b054f9fab422cd1d3355ec244c9",
+    "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+    "sourceRevision": "f5cde5b55a1cd825d14b9139184417f8c3c186be",
+    "sourceTree": "f7ed5de8fdd74a3714b4ecf8f1218b0d513c124d"
+  },
+  "notQualified": [
+    "real engine binding",
+    "browser or desktop runtime",
+    "native initialization generally",
+    "OS networking/security sandbox",
+    "CJS or runtime bundler compatibility",
+    "registry publication",
+    "physical performance"
+  ],
+  "packet": {
+    "README.md": {
+      "bytes": 6760,
+      "sha256": "ec85b297f976a4193802dc67979097ba1a79023a6476756e2533c135e34a96e6"
+    },
+    "headless-observations-v1.json": {
+      "bytes": 11580,
+      "sha256": "f1ccf9246363a1ac4c9ca2adb8ff006acdfe293f84ec7c8749669ef326faa7c1"
+    },
+    "headless-receipt.json": {
+      "bytes": 41259,
+      "sha256": "fe05cf33ac3ac3c279440e3cd5664ce53272ece2717b50ffe79450acb4425ee2"
+    },
+    "packed-receipt.json": {
+      "bytes": 21042,
+      "sha256": "cc7c34a011dd643190ba0b956160b736bf84c19386ac794aa08a4a5b53e1705e"
+    }
+  },
+  "schema": "solace.sdk010-headless-entry-qualification.v1",
+  "sourceUnchanged": true,
+  "status": "Pass: scoped private installed ESM package boundary only",
+  "tools": {
+    "bun": {
+      "revision": "1.5.0+9749a871a",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "node": {
+      "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+      "version": "v24.24.0"
+    }
+  }
+}

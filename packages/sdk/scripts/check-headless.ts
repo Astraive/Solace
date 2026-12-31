@@ -18,7 +18,7 @@ const manifest = {
   scripts: {
     "check:boundary": "bun scripts/check-headless.ts",
     check: "bun run check:boundary && bun check --no-script -p tsconfig.json",
-    build: "bun run check && bun build src/index.ts --dts --format=esm --target=browser --packages=external --outdir=dist",
+    build: "bun run check && bun build src/index.ts --dts --format=esm --target=browser --packages=external --outdir=dist && bun scripts/check-built-entry.ts",
     test: "bun run check && bun check --no-script -p tsconfig.test.json && bun test --timeout 60000 test",
     prepack: "bun run build",
   },
