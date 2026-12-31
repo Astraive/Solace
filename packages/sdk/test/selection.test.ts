@@ -70,7 +70,7 @@ test("portable caret, backward range and changed marks notify only relevant comp
   await observer.read(request("initial",selectionBackward));
   expect(selection).toHaveLength(3);expect(marks).toHaveLength(2);expect(availability).toHaveLength(2);
   expect(observer.state("selection")).toEqual({kind:"known",context:ctx("initial"),value:mappedBackward});
-  reader.response=valid("initial",mappedBackward,["bold","italic"]);
+  reader.response=valid("initial",mappedBackward,["bold","emphasis"]);
   await observer.read(request("initial",selectionBackward));
   expect(selection).toHaveLength(3);expect(marks).toHaveLength(3);expect(availability).toHaveLength(2);
   await observer.read(request("initial",selectionBackward));
@@ -171,11 +171,11 @@ test("receipt normalization owns immutable data; unsubscribed and throwing liste
     activeMarks:["bold"],availability:{undo:true,redo:false}};
   reader.response=mutable;
   await observer.read(request("initial",selectionCaret));
-  mutable.activeMarks[0]="italic";mutable.availability.undo=false;
+  mutable.activeMarks[0]="emphasis";mutable.availability.undo=false;
   expect(observer.state("marks")).toEqual({kind:"known",context:ctx("initial"),value:["bold"]});
   expect(observer.state("availability")).toEqual({kind:"known",context:ctx("initial"),value:{undo:true,redo:false}});
   expect(Object.isFrozen(observer.state("marks"))).toBe(true);
-  reader.response=valid("initial",mappedCaret,["italic"],false,false);
+  reader.response=valid("initial",mappedCaret,["emphasis"],false,false);
   await observer.read(request("initial",selectionCaret));
   expect(failed).toBe(1);expect(removed).toBe(0);expect(marks).toHaveLength(3);expect(availability).toHaveLength(3);
   observer.dispose();await session.dispose();
