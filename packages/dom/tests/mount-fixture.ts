@@ -69,13 +69,16 @@ const rootA=document.querySelector<HTMLElement>("#a")!, rootB=document.querySele
 const hosts={a:rootA,b:rootB};
 let rows:Record<"a"|"b",Row>, old:HTMLElement|null=null, releaseCapture:(()=>void)|null=null;
 const observed:EventRow[]=[];
-let revoke=false;
+let revoke: "hold" | "reenable" | null = null;
 for(const [key,root] of Object.entries(hosts)){
   root.addEventListener("beforeinput",event=>{
     const e=event as InputEvent;
     observed.push({root:key,type:e.type,trusted:e.isTrusted,cancelable:e.cancelable,prevented:e.defaultPrevented,
       inputType:e.inputType,data:e.data,ranges:e.getTargetRanges().length});
-    if(revoke && key==="a") { revoke=false;rows.a.mount.setEditable(false); }
+    if(revoke && key==="a") {
+      const mode=revoke;revoke=null;rows.a.mount.setEditable(false);
+      if(mode==="reenable")rows.a.mount.setEditable(true);
+    }
   });
 }
 function read(key:"a"|"b"){
@@ -120,7 +123,8 @@ const fixtureApi={
     try{mountDom(unused,rows.a.session,{editable:true});values.push("unexpected");}catch(error){values.push((error as {code?:string}).code??"unknown");}
     unused.remove();return values;
   },
-  revokeNext(){revoke=true;},
+  revokeNext(){revoke="hold";},
+  revokeAndEnableNext(){revoke="reenable";},
   enable(key:"a"|"b"){rows[key].mount.setEditable(true);},
   dirty(){rows.a.mount.element.textContent="unowned native mutation";},
   async recover(key:"a"|"b"){await rows[key].mount.recover();rows[key].node=rows[key].mount.element.firstChild;return this.read();},

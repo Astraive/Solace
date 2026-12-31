@@ -110,7 +110,15 @@ def main():
                     page.evaluate("() => new Promise(resolve => document.getElementById('a').ownerDocument.defaultView.setTimeout(resolve, 0))")
                     revoked=observe("revoked");assert_state(revoked,"a","a1","Aé!",1,1,False);assert_state(revoked,"b","b1","sun?",1,1)
                     require(revoked["events"][-1]["prevented"] and revoked["events"][-1]["trusted"],"preentry-revoked-event")
-                    page.evaluate("mountFixture.enable('a')");case=page.evaluate("mountFixture.synthetic('a','forged')")
+                    # A distinct literal refused gesture. Restoring permission in the same
+                    # later native listener must not resurrect its cancelled proposal.
+                    page.evaluate("mountFixture.enable('a'); mountFixture.caret('a'); mountFixture.revokeAndEnableNext()")
+                    page.keyboard.insert_text("y")
+                    page.evaluate("() => new Promise(resolve => document.getElementById('a').ownerDocument.defaultView.setTimeout(resolve, 0))")
+                    renewed=observe("revoked-reenabled");assert_state(renewed,"a","a1","Aé!",1,1);assert_state(renewed,"b","b1","sun?",1,1)
+                    require(renewed["events"][-1]=={"root":"a","type":"beforeinput","trusted":True,"cancelable":True,"prevented":True,
+                                "inputType":"insertText","data":"y","ranges":1},"revoked-reenabled-trusted-no-call")
+                    case=page.evaluate("mountFixture.synthetic('a','forged')")
                     require(case=={"dispatch":False,"prevented":True,"trusted":False},"synthetic-owned-refusal");assert_state(observe("synthetic-refused"),"a","a1","Aé!",1,1)
                     page.evaluate("mountFixture.gap()");gap=observe("gap")
                     require(gap["b"]["status"]=="needs-snapshot" and gap["b"]["context"] is None and not gap["b"]["editable"] and gap["b"]["text"]=="sun?" and gap["b"]["model"]["blocks"][0]["text"]=="sun?*","gap-fenced")
