@@ -2,6 +2,7 @@
 //! production core API, not the off-default sealed verification route.
 use solace_core::{
     Revision,
+    block_deletion::DeletionTarget,
     block_schema::{
         CORE_VALIDATION_PROFILE, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot,
         SchemaDefinition, SchemaRegistry,
@@ -12,7 +13,8 @@ use solace_core::{
     projection_budget::{ProjectedTransactionError, ProjectedTransactionSession, ProjectionBudget},
     rich_text::RichText,
     selection_mapping::{
-        AnchorRequest, SelectionMapping, SelectionRequest, SelectionTransactionOutcome,
+        AnchorRequest, EndpointRole, SelectionCarryError, SelectionMapping, SelectionRequest,
+        SelectionTransactionOutcome, UnresolvedReason,
     },
     text_offsets::{Affinity, OffsetUnit, TextOffset},
     transactions::{
@@ -83,7 +85,7 @@ fn a() -> Arc<SchemaBoundSnapshot> {
 }
 fn session(maximum: u64) -> ProjectedTransactionSession {
     // Finite trusted native test accounting, not the actual SPS1 extent.
-    ProjectedTransactionSession::new(a(), ProjectionBudget::new(maximum, 127, 18, 2, 1, 9)).unwrap()
+    ProjectedTransactionSession::new(a(), ProjectionBudget::new(maximum, 124, 18, 2, 1, 9)).unwrap()
 }
 fn caret(s: &ProjectedTransactionSession, byte: i64) -> SelectionRequest {
     SelectionRequest::Caret(AnchorRequest::new(
@@ -224,10 +226,10 @@ fn assert_same_context(a: &TransactionContext, b: &TransactionContext) {
 }
 #[test]
 fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot() {
-    // A: 5 rows IDs10 text14 => 127+90+20+14=251.
-    // B: 7 rows IDs14 text23 => 127+126+28+23=304.
-    let mut s = session(304);
-    assert_eq!(s.projection_bytes(), 251);
+    // A: 5 rows IDs10 text14 => 124+90+20+14=248.
+    // B: 7 rows IDs14 text23 => 124+126+28+23=301.
+    let mut s = session(301);
+    assert_eq!(s.projection_bytes(), 248);
     assert!(s.undo_top().is_none() && s.redo_top().is_none());
     let initial = s.revisioned_snapshot();
     let initial_context = s.context();
@@ -262,7 +264,7 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
     );
     assert_selection(&s, &edited, 5);
     assert_eq!(s.context().base_revision, rev(1));
-    assert_eq!(s.projection_bytes(), 304);
+    assert_eq!(s.projection_bytes(), 301);
     let b = s.revisioned_snapshot();
     let bctx = s.context();
     let group = s.undo_top().unwrap();
@@ -275,7 +277,16 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
         ),
         (rev(1), rev(1), 1)
     );
-    assert_eq!(group.logical_bytes, charge);
+    assert_eq!(group.logical_bytes, 415);
+    assert_eq!(charge, 415);
+    let TransactionOutcome::Changed(ordinary) = edited.transaction() else {
+        panic!("actual admitted ordinary nested edit")
+    };
+    assert_eq!(ordinary.handoff_charge(), Some(275));
+    let compact = ordinary.change_set().unwrap();
+    assert_eq!(compact.affected_block_ids(), [id("G3"), id("G1"), id("P3")]);
+    assert!(!compact.root_list_changed());
+    assert_eq!(compact.records().count(), 2);
     assert!(s.redo_top().is_none());
     assert_eq!(
         b.view().model().lookup(&id("G1")).unwrap().child_ids(),
@@ -286,8 +297,11 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
         [id("P3")]
     );
     assert_eq!(text(&s, "P3"), "solar ink");
-    let other = session(304);
+    let mut other = session(301);
+    append(&mut other, 5, "?", HistoryIntent::Command);
     let otherctx = other.context();
+    assert_eq!(otherctx.base_revision, bctx.base_revision);
+    let other_snapshot = other.revisioned_snapshot();
     let saved = s.history_summary();
     let h = s.history_handoffs().entries().back().unwrap().clone();
     let q = s.outbound_handoffs().entries().back().unwrap().clone();
@@ -299,6 +313,11 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
         "base-revision-mismatch",
     );
     reject(s.undo(otherctx), "invalid-target", "wrong-document");
+    assert!(Arc::ptr_eq(
+        other_snapshot.view(),
+        other.revisioned_snapshot().view()
+    ));
+    assert_eq!(other.context().base_revision, rev(1));
     assert_same_context(&s.context(), &bctx);
     assert!(Arc::ptr_eq(b.view(), s.revisioned_snapshot().view()));
     assert_eq!(s.history_summary(), saved);
@@ -316,8 +335,16 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
     ));
     let u = restored(s.undo(s.context()).unwrap());
     assert_replay(&s, &u, HistoryDirection::Undo, 1, 2);
+    let TransactionOutcome::Changed(t) = u.transaction() else {
+        panic!("actual undo receipt")
+    };
+    let replay = t.history_replay().unwrap();
+    assert_eq!((replay.transaction_count(), replay.record_count()), (1, 2));
+    assert!(!replay.root_touched());
+    assert_eq!(replay.affected_ids(), [id("G3"), id("P3"), id("G1")]);
+    assert_eq!(t.handoff_charge(), Some(135));
     assert_selection(&s, &u, 5);
-    assert_eq!(s.projection_bytes(), 251);
+    assert_eq!(s.projection_bytes(), 248);
     same_model(initial.view(), s.revisioned_snapshot().view());
     assert!(s.is_retired_id(&id("G3")) && s.is_retired_id(&id("P3")));
     assert_eq!(
@@ -333,6 +360,10 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
     let ah = s.revisioned_snapshot();
     let ac = s.context();
     let hs = s.history_summary();
+    reject(s.redo(bctx), "stale-revision", "base-revision-mismatch");
+    reject(s.redo(other.context()), "invalid-target", "wrong-document");
+    assert_eq!(s.history_summary(), hs);
+    assert!(Arc::ptr_eq(ah.view(), s.revisioned_snapshot().view()));
     let UndoOutcome::EmptyHistory { context, barrier } = s.undo(ac.clone()).unwrap() else {
         panic!("empty undo with redo")
     };
@@ -342,9 +373,32 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
     assert!(Arc::ptr_eq(ah.view(), s.revisioned_snapshot().view()));
     let redo = restored(s.redo(s.context()).unwrap());
     assert_replay(&s, &redo, HistoryDirection::Redo, 2, 3);
+    let TransactionOutcome::Changed(t) = redo.transaction() else {
+        panic!("actual redo receipt")
+    };
+    let replay = t.history_replay().unwrap();
+    assert_eq!((replay.transaction_count(), replay.record_count()), (1, 2));
+    assert!(!replay.root_touched());
+    assert_eq!(replay.affected_ids(), [id("G1"), id("G3"), id("P3")]);
+    assert_eq!(t.handoff_charge(), Some(135));
+    for queue in [
+        s.history_handoffs().entries(),
+        s.outbound_handoffs().entries(),
+    ] {
+        assert_eq!(queue.len(), 3);
+        assert_eq!(
+            queue
+                .iter()
+                .map(|t| (t.base_revision(), t.revision()))
+                .collect::<Vec<_>>(),
+            [(rev(0), rev(1)), (rev(1), rev(2)), (rev(2), rev(3))]
+        );
+    }
+    assert_eq!(s.history_handoffs().byte_charge(), 545);
+    assert_eq!(s.outbound_handoffs().byte_charge(), 545);
     assert_selection(&s, &redo, 5);
     same_model(b.view(), s.revisioned_snapshot().view());
-    assert_eq!(s.projection_bytes(), 304);
+    assert_eq!(s.projection_bytes(), 301);
     assert!(!s.is_retired_id(&id("G3")) && !s.is_retired_id(&id("P3")));
     assert_eq!(
         (
@@ -370,7 +424,7 @@ fn default_projected_nested_replay_moves_same_real_group_and_requires_snapshot()
 fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
     let mut s = session(400);
     let initial = s.context();
-    let intent = HistoryIntent::Typing { run: 89 };
+    let intent = HistoryIntent::Typing { run: 7 };
     append(&mut s, 5, "!", intent);
     append(&mut s, 6, "?", intent);
     let group = s.undo_top().unwrap();
@@ -389,8 +443,16 @@ fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
     let q = s.outbound_handoffs().entries().back().unwrap().clone();
     let summary = s.history_summary();
     assert!(s.end_typing_run(initial).is_err());
+    let mut foreign = session(400);
+    append(&mut foreign, 5, "x", HistoryIntent::Command);
+    append(&mut foreign, 6, "y", HistoryIntent::Command);
+    assert_eq!(foreign.context().base_revision, s.context().base_revision);
+    assert!(s.end_typing_run(foreign.context()).is_err());
     assert_eq!(s.history_summary(), summary);
     s.end_typing_run(s.context()).unwrap();
+    let after_boundary = s.history_summary();
+    s.end_typing_run(s.context()).unwrap();
+    assert_eq!(s.history_summary(), after_boundary);
     assert!(!s.history_summary().typing_active);
     assert_eq!(s.history_summary().undo_groups, 1);
     assert_eq!(s.undo_top(), Some(group));
@@ -420,6 +482,12 @@ fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
     assert_selection(&s, &r, 7);
     assert_eq!(text(&s, "P1"), "alpha!?");
     assert_eq!(s.history_summary().redo_groups, 1);
+    let last = restored(s.redo(s.context()).unwrap());
+    assert_selection(&s, &last, 8);
+    assert_eq!(text(&s, "P1"), "alpha!?.");
+    let last = restored(s.undo(s.context()).unwrap());
+    assert_selection(&s, &last, 7);
+    assert_eq!(text(&s, "P1"), "alpha!?");
     append(&mut s, 7, "+", HistoryIntent::Command);
     assert_eq!(text(&s, "P1"), "alpha!?+");
     assert_eq!(s.history_summary().redo_groups, 0);
@@ -437,4 +505,106 @@ fn default_projected_grouping_boundary_stale_and_new_edit_clear_redo() {
     assert!(
         matches!(s.undo(s.context()).unwrap(),UndoOutcome::EmptyHistory{barrier:Some(x),..} if x==barrier)
     );
+}
+
+#[test]
+fn projected_new_nested_edit_refusal_keeps_true_history_empty_and_projection_unchanged() {
+    let mut s = session(300);
+    let held = s.revisioned_snapshot();
+    let initial = s.context();
+    let summary = s.history_summary();
+    let selection = caret(&s, 5);
+    let result = s.apply_with_history(
+        TransactionBatch {
+            context: initial.clone(),
+            operations: vec![
+                Operation::Insert {
+                    parent: Parent::Block(id("G1")),
+                    index: 1,
+                    block: Block::group(id("G3"), vec![]),
+                },
+                Operation::Insert {
+                    parent: Parent::Block(id("G3")),
+                    index: 0,
+                    block: Block::paragraph(id("P3"), "solar ink".into()),
+                },
+            ],
+        },
+        selection,
+        HistoryIntent::Command,
+    );
+    assert!(matches!(
+        result,
+        Err(ProjectedTransactionError::Projection(
+            solace_core::projection_budget::ProjectionAdmissionError::LimitExceeded {
+                maximum: 300
+            }
+        ))
+    ));
+    assert_same_context(&s.context(), &initial);
+    assert!(Arc::ptr_eq(held.view(), s.revisioned_snapshot().view()));
+    assert_eq!(s.projection_bytes(), 248);
+    assert_eq!(s.history_summary(), summary);
+    assert!(s.undo_top().is_none() && s.redo_top().is_none());
+    assert!(
+        s.history_handoffs().entries().is_empty() && s.outbound_handoffs().entries().is_empty()
+    );
+    assert!(!s.is_retired_id(&id("G3")) && !s.is_retired_id(&id("P3")));
+    assert!(matches!(
+        s.undo(s.context()).unwrap(),
+        UndoOutcome::EmptyHistory { barrier: None, .. }
+    ));
+    assert!(Arc::ptr_eq(held.view(), s.revisioned_snapshot().view()));
+}
+
+#[test]
+fn default_projected_history_restores_actual_lost_selection_without_fake_caret() {
+    let mut s = session(301);
+    let original = s.revisioned_snapshot();
+    let before = s.context();
+    let deleted = apply(
+        &mut s,
+        vec![Operation::Delete {
+            target: DeletionTarget::Block(id("P1")),
+        }],
+        5,
+        HistoryIntent::Command,
+    );
+    let lost = deleted.selection();
+    let SelectionMapping::Unresolved(selection) = lost.mapping() else {
+        panic!("real deleted endpoint loss")
+    };
+    assert_eq!(selection.affected().len(), 1);
+    assert_eq!(selection.affected()[0].role, EndpointRole::Caret);
+    assert_eq!(
+        selection.affected()[0].reason,
+        UnresolvedReason::DeletedBlock
+    );
+    assert!(selection.surviving().is_none());
+    assert!(matches!(
+        lost.request_for_context(&s.context()),
+        Err(SelectionCarryError::Unresolved)
+    ));
+    assert!(s.is_retired_id(&id("P1")));
+    let after = s.revisioned_snapshot();
+    let prior_loss = lost.mapping().clone();
+    let undo = restored(s.undo(s.context()).unwrap());
+    assert_replay(&s, &undo, HistoryDirection::Undo, 1, 2);
+    assert_selection(&s, &undo, 5);
+    assert!(!s.is_retired_id(&id("P1")));
+    same_model(original.view(), s.revisioned_snapshot().view());
+    assert!(matches!(
+        undo.selection().request_for_context(&before),
+        Err(SelectionCarryError::MappingUnavailable)
+    ));
+    let redo = restored(s.redo(s.context()).unwrap());
+    assert_replay(&s, &redo, HistoryDirection::Redo, 2, 3);
+    assert_eq!(redo.selection().mapping(), &prior_loss);
+    assert_same_context(redo.selection().context(), &s.context());
+    assert!(matches!(
+        redo.selection().request_for_context(&s.context()),
+        Err(SelectionCarryError::Unresolved)
+    ));
+    assert!(s.is_retired_id(&id("P1")));
+    same_model(after.view(), s.revisioned_snapshot().view());
 }
