@@ -135,6 +135,15 @@ def prepare_consumer(directory,tarball):
     write(directory/"tsconfig.negative.json",{"compilerOptions":web,"files":["types-negative.tsx"]})
 
 
+def scan_js_imports(bun,path,cwd,env,logs,steps,label):
+    script='console.log(JSON.stringify(new Bun.Transpiler({loader:"js"}).scanImports(await Bun.file(process.argv[1]).text())))'
+    raw,_=run([bun,"-e",script,str(path)],cwd,env,logs,steps,label)
+    rows=json.loads(raw)
+    require(isinstance(rows,list) and all(isinstance(r,dict) and isinstance(r.get("path"),str) for r in rows),
+            "actual-emitted-import-scan")
+    return rows
+
+
 def build_consumer(bun,consumer,out,env,logs,steps,label,entry,external=False):
     dest=out/("bundle-"+label);dest.mkdir()
     command=[bun,"build",entry,"--target=browser","--format=esm","--minify",
@@ -144,7 +153,11 @@ def build_consumer(bun,consumer,out,env,logs,steps,label,entry,external=False):
     meta=json.loads(read(dest/"metafile.json"))
     files={p.name:read(p) for p in dest.iterdir() if p.is_file() and p.name!="metafile.json"}
     require(files and all(Path(p).suffix in {".js",".css"} for p in files),"consumer-output-role")
-    return meta,files,{"metafile":pin(read(dest/"metafile.json")),"outputs":{p:pin(v) for p,v in files.items()}}
+    js=[p for p in files if p.endswith(".js")]
+    require(len(js)==1,"actual-consumer-js-role")
+    scanned=scan_js_imports(bun,dest/js[0],consumer,env,logs,steps,"scan-consumer-"+label)
+    return meta,files,{"metafile":pin(read(dest/"metafile.json")),"outputs":{p:pin(v) for p,v in files.items()},
+                      "actualEmittedImports":scanned}
 
 
 def graph_refusal(meta,role):
@@ -167,8 +180,9 @@ def build_artifact(bun,compiler_roots,out,env,logs,steps,label,expected,manifest
                  "--metafile="+str(work/"metafile.json")]
         run(command,compiler,env,logs,steps,"producer-"+label+"-"+name)
         graph=read(work/"metafile.json")
-        observed=audit_producer(json.loads(graph),name)
         stem=Path(entry).stem
+        scanned=scan_js_imports(bun,work/(stem+".js"),compiler,env,logs,steps,"scan-"+label+"-"+name)
+        observed=audit_producer(json.loads(graph),name,scanned)
         admitted={stem+".js",*declarations}
         omitted={stem+".aot.ts","metafile.json"}
         require({p.name for p in work.iterdir()}==admitted|omitted,"producer-emitted-role-inventory:"+name)
@@ -184,6 +198,9 @@ def build_artifact(bun,compiler_roots,out,env,logs,steps,label,expected,manifest
         raw=read(ROOT/"packages/ui/src"/name)
         require(pin(raw)==expected["basis"]["sourcePins"]["packages/ui/src/"+name],"css-source-drift")
         (css/name).write_bytes(raw)
+        # Explicit type-only side-effect entry. No ambient CSS wildcard or
+        # claimed JS values. Runtime import/default points at exact CSS.
+        (css/(name+".d.ts")).write_bytes(b"export {};\n")
     write(artifact/"package.json",manifest)
     files=scan(artifact)
     require(set(files)=={"package.json",*manifest["files"]},"staged-files-manifest")
@@ -244,7 +261,9 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
     bundles={}
     for role,entry in (("tokens","tokens.mjs"),("host","host.tsx")):
         meta,files,info=build_consumer(bun,clean,out,env,logs,steps,role,entry)
-        info["audit"]=audit_consumer(meta,role);graphs[role]=info;bundles[role]=files
+        info["audit"]=audit_consumer(meta,role)
+        require(not info["actualEmittedImports"],"unresolved-positive-consumer-import")
+        graphs[role]=info;bundles[role]=files
     for control,entry,external,role in (("engine","engine-leak.mjs",True,"host"),
             ("test-kit","test-kit-leak.mjs",True,"host"),("stray-css","stray-css.mjs",False,"tokens")):
         meta,_,info=build_consumer(bun,clean,out,env,logs,steps,control,entry,external)
@@ -252,6 +271,10 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
         require(audit["actualReason"].startswith("forbidden-engine-workspace-testkit")
                 if control!="stray-css" else audit["actualReason"]=="unexpected-token-consumer-input",
                 "wrong-negative-graph-cause:"+control)
+        if control in {"engine","test-kit"}:
+            want="solace-sdk" if control=="engine" else "solace-test-kit/fixture-registry"
+            require(any(row["path"]==want for row in info["actualEmittedImports"]),
+                    "negative-external-edge-not-in-actual-output")
         graphs[control]={**info,"audit":audit,"executed":False}
     receipt["actualGraphs"]=graphs
     from playwright.sync_api import sync_playwright

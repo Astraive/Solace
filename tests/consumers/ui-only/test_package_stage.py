@@ -31,7 +31,10 @@ class PolicyTests(unittest.TestCase):
         self.assertNotIn(".", result["exports"])
         self.assertEqual(result["exports"]["./tokens"]["import"], "./dist/tokens/tokens.js")
         self.assertEqual(result["exports"]["./tokens"]["types"], "./dist/tokens/tokens.d.ts")
-        self.assertEqual(result["exports"]["./buttons.css"], "./dist/css/buttons.css")
+        self.assertEqual(result["exports"]["./buttons.css"], {
+            "types":"./dist/css/buttons.css.d.ts","import":"./dist/css/buttons.css","default":"./dist/css/buttons.css"})
+        self.assertIn("dist/css/buttons.css.d.ts",result["files"])
+        self.assertEqual(sum(p.endswith(".css.d.ts") for p in result["files"]),4)
         self.assertTrue(all(path.startswith("dist/") for path in result["files"]))
         self.assertEqual(len(result["files"]), len(set(result["files"])))
 
@@ -68,6 +71,25 @@ class PolicyTests(unittest.TestCase):
         bad["outputs"]["leak.css"] = {"bytes": 1}
         with self.assertRaises(Refusal):
             audit_producer(bad, "tokens")
+
+    def test_actual_external_graph_and_emitted_scan_are_both_required(self):
+        name="packages/ui/src/ThemeProvider.tsx"
+        meta=graph([name],"ThemeProvider.js")
+        meta["inputs"][name]["imports"]=[{"path":"react","external":True},{"path":"react/jsx-runtime","external":True}]
+        emitted=[{"path":"react","kind":"import-statement"},{"path":"react/jsx-runtime","kind":"import-statement"}]
+        result=audit_producer(meta,"theme",emitted)
+        self.assertEqual(result["externalInputImports"],["react","react/jsx-runtime"])
+        self.assertEqual(result["emittedImports"],emitted)
+        self.assertEqual(result["reportedOutputExternalImports"],[])
+        with self.assertRaises(Refusal):audit_producer(meta,"theme",[])
+        with self.assertRaises(Refusal):
+            audit_producer(meta,"theme",emitted+[{"path":"solace-sdk","kind":"import-statement"}])
+
+    def test_input_external_engine_edge_refuses_before_selected_shape(self):
+        meta=graph(["engine-leak.mjs"],"engine.js")
+        meta["inputs"]["engine-leak.mjs"]["imports"]=[{"path":"solace-sdk","external":True}]
+        with self.assertRaisesRegex(Refusal,"forbidden-engine-workspace-testkit-import"):
+            audit_consumer(meta,"host")
 
     def test_consumer_exact_selected_inputs_and_no_stray_css(self):
         token = ["tokens.mjs", "node_modules/solace-ui/dist/tokens/tokens.js"]

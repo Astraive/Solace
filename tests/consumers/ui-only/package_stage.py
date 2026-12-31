@@ -23,11 +23,11 @@ ENTRIES = {
               ("ThemeProvider.tsx",), ("react", "react/jsx-runtime")),
     "buttons": ("buttons.tsx", ("buttons.d.ts", "Button.d.ts", "IconButton.d.ts"),
                 ("buttons.tsx", "Button.tsx", "IconButton.tsx"),
-                ("react", "react/jsx-runtime", "@ui-sdk/react/button")),
+                ("react/jsx-runtime", "@ui-sdk/react/button")),
     "selection-controls": ("selection-controls.tsx", ("selection-controls.d.ts", "Checkbox.d.ts",
                              "ToggleButton.d.ts", "selection-control.d.ts"),
                             ("selection-controls.tsx", "Checkbox.tsx", "ToggleButton.tsx", "selection-control.tsx"),
-                            ("react", "react/jsx-runtime", "@ui-sdk/react/checkbox", "@ui-sdk/react/toggle")),
+                            ("react/jsx-runtime", "@ui-sdk/react/checkbox", "@ui-sdk/react/toggle")),
     "status": ("status.tsx", ("status.d.ts", "StatusMessage.d.ts", "NotificationRegion.d.ts", "notification-state.d.ts"),
                ("status.tsx", "StatusMessage.tsx", "NotificationRegion.tsx", "notification-state.ts"),
                ("react", "react/jsx-runtime")),
@@ -71,8 +71,10 @@ def artifact_manifest(admitted):
                               "default": "./" + base + stem + ".js"}
         files.extend([base + stem + ".js", *(base + d for d in declarations)])
     for name in CSS:
-        exports["./" + name] = "./dist/css/" + name
-        files.append("dist/css/" + name)
+        style = "dist/css/" + name
+        exports["./" + name] = {"types": "./" + style + ".d.ts",
+                                 "import": "./" + style, "default": "./" + style}
+        files.extend([style,style+".d.ts"])
     require(len(files) == len(set(files)), "duplicate-artifact-role")
     return {"name": PACKAGE, "version": VERSION, "private": True, "type": "module",
             "exports": exports, "files": sorted(files), "peerDependencies": dict(PEER),
@@ -109,9 +111,13 @@ def _meta(meta):
             and isinstance(meta["inputs"], dict) and isinstance(meta["outputs"], dict)
             and 0 < len(meta["inputs"]) <= 4096 and 0 < len(meta["outputs"]) <= 8,
             "compiler-graph-shape")
-    for path in meta["inputs"]:
+    for path,row in meta["inputs"].items():
         require(not forbid(path), "forbidden-engine-workspace-testkit-input")
         canonical_input(path)
+        require(isinstance(row,dict) and isinstance(row.get("imports"),list),"compiler-input-shape")
+        for item in row["imports"]:
+            require(isinstance(item,dict) and isinstance(item.get("path"),str)
+                    and not forbid(item["path"]),"forbidden-engine-workspace-testkit-import")
     for data in meta["outputs"].values():
         require(isinstance(data, dict) and isinstance(data.get("imports"), list)
                 and isinstance(data.get("inputs"), dict), "compiler-output-shape")
@@ -122,7 +128,7 @@ def _meta(meta):
     return meta["inputs"], meta["outputs"]
 
 
-def audit_producer(meta, name):
+def audit_producer(meta, name, emitted_imports=()):
     require(name in ENTRIES, "unknown-producer-entry")
     inputs, outputs = _meta(meta)
     _, _, names, allowable = ENTRIES[name]
@@ -133,17 +139,29 @@ def audit_producer(meta, name):
     require(path.endswith(".js"), "unexpected-producer-output")
     # Compiler entry identity is a stronger condition than basename alone.
     require(output.get("entryPoint") == "packages/ui/src/" + ENTRIES[name][0], "wrong-producer-entry")
-    for name, row in inputs.items():
-        require(isinstance(row.get("imports"), list), "compiler-input-shape")
+    external_inputs=set()
+    for input_name, row in inputs.items():
         for item in row["imports"]:
-            require(isinstance(item, dict) and isinstance(item.get("path"), str), "compiler-import-shape")
-            require(not forbid(item["path"]), "forbidden-engine-workspace-testkit-import")
-            require(item["path"] in expected or item["path"] in allowable, "unexpected-producer-import")
-    paths = []
+            target=item["path"]
+            if target in expected:
+                require(item.get("external") is not True,"internal-producer-external-edge")
+            else:
+                require(target in allowable and item.get("external") is True,"unexpected-producer-import")
+                external_inputs.add(target)
+    require(external_inputs==set(allowable),"missing-producer-external-input-edge")
+    output_report=[]
     for item in output["imports"]:
-        require(item.get("external") is True and item["path"] in allowable, "unexpected-producer-import")
-        paths.append(item["path"])
-    return {"inputs": sorted(inputs), "output": path, "externalImports": sorted(set(paths))}
+        require(item.get("external") is True and item["path"] in allowable,"unexpected-producer-import")
+        output_report.append(item["path"])
+    # Bun 1.5 actual metafile outputs can omit external edges retained in
+    # actual JS. Independently scan the emitted bytes with pinned Bun,
+    # compare the exact set, and retain both actual observations.
+    emitted=list(emitted_imports)
+    require(all(isinstance(row,dict) and row.get("kind")=="import-statement"
+                and row.get("path") in allowable for row in emitted)
+            and {r["path"] for r in emitted}==set(allowable),"actual-emitted-producer-import-drift")
+    return {"inputs": sorted(inputs), "output": path, "externalInputImports": sorted(external_inputs),
+            "reportedOutputExternalImports": sorted(set(output_report)), "emittedImports": emitted}
 
 
 def audit_consumer(meta, role):
