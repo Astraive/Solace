@@ -1,0 +1,6 @@
+const rows = [];
+for (const spec of ["solace-ui","solace-ui/unknown","solace-ui/src/Button.tsx","solace-ui/dist/buttons/buttons.js"]) {
+  try { await import(spec); rows.push({spec,refused:false}); }
+  catch (e) { rows.push({spec,refused:true,code:typeof e.code==="string"?e.code:null}); }
+}
+console.log(JSON.stringify(rows));
