@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Local synthetic UI package host</title>
+<style>
+body { margin:19px; background-color:#f7e8d3; color:#243b55; font-family:monospace; font-size:17px; line-height:23px; }
+#outside-before,#outside-after { background-color:#14645a; color:#eafdf7; border:3px solid #8c4a17; border-radius:7px; padding:5px 11px; font-family:sans-serif; font-weight:600; font-size:15px; line-height:21px; box-sizing:content-box; }
+.authored { color:#2b6e91; background-color:#f4d35e; }
+</style>
+<body>
+<button type="button" id="outside-before">Outside before</button>
+<div id="local-host"></div>
+<button type="button" id="outside-after">Outside after</button>
+<script type="module" src="/host.js"></script>
+</body></html>

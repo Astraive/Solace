@@ -1,0 +1,1787 @@
+{
+  "acceptedSource": {
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772"
+  },
+  "actual": {
+    "accessibilityInventories": 3,
+    "actualStatus": "Pass",
+    "actualSteps": 59,
+    "browserExecuted": true,
+    "browserVersion": "156.0.8078.159",
+    "console": [],
+    "directPublicLoads": {
+      "css": {
+        "buttons.css": {
+          "entry": "node_modules/solace-ui/dist/css/buttons.css",
+          "pin": {
+            "bytes": 2955,
+            "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+          }
+        },
+        "dialog.css": {
+          "entry": "node_modules/solace-ui/dist/css/dialog.css",
+          "pin": {
+            "bytes": 2123,
+            "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+          }
+        },
+        "popover.css": {
+          "entry": "node_modules/solace-ui/dist/css/popover.css",
+          "pin": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          }
+        },
+        "selection-controls.css": {
+          "entry": "node_modules/solace-ui/dist/css/selection-controls.css",
+          "pin": {
+            "bytes": 1887,
+            "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+          }
+        },
+        "status.css": {
+          "entry": "node_modules/solace-ui/dist/css/status.css",
+          "pin": {
+            "bytes": 2575,
+            "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+          }
+        },
+        "theme.css": {
+          "entry": "node_modules/solace-ui/dist/css/theme.css",
+          "pin": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          }
+        },
+        "toolbar.css": {
+          "entry": "node_modules/solace-ui/dist/css/toolbar.css",
+          "pin": {
+            "bytes": 2742,
+            "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+          }
+        }
+      },
+      "js": {
+        "buttons": {
+          "entry": "node_modules/solace-ui/dist/buttons/buttons.js",
+          "exports": [
+            "Button",
+            "IconButton"
+          ]
+        },
+        "dialog": {
+          "entry": "node_modules/solace-ui/dist/dialog/Dialog.js",
+          "exports": [
+            "Dialog"
+          ]
+        },
+        "popover": {
+          "entry": "node_modules/solace-ui/dist/popover/Popover.js",
+          "exports": [
+            "Popover"
+          ]
+        },
+        "selection-controls": {
+          "entry": "node_modules/solace-ui/dist/selection-controls/selection-controls.js",
+          "exports": [
+            "Checkbox",
+            "ToggleButton"
+          ]
+        },
+        "status": {
+          "entry": "node_modules/solace-ui/dist/status/status.js",
+          "exports": [
+            "NotificationRegion",
+            "StatusMessage",
+            "createNotificationQueue",
+            "dismissNotification",
+            "upsertNotification"
+          ]
+        },
+        "theme": {
+          "entry": "node_modules/solace-ui/dist/theme/ThemeProvider.js",
+          "exports": [
+            "ThemeProvider"
+          ]
+        },
+        "tokens": {
+          "entry": "node_modules/solace-ui/dist/tokens/tokens.js",
+          "exports": [
+            "SEMANTIC_THEMES",
+            "SEMANTIC_TOKEN_ROLES",
+            "validateSemanticTokens"
+          ]
+        },
+        "toolbar": {
+          "entry": "node_modules/solace-ui/dist/toolbar/Toolbar.js",
+          "exports": [
+            "Toolbar"
+          ]
+        }
+      }
+    },
+    "graphControls": {
+      "engine": {
+        "actualReason": "forbidden-engine-workspace-testkit-import",
+        "status": "Fail"
+      },
+      "stray-css": {
+        "actualReason": "unexpected-token-consumer-input",
+        "status": "Fail"
+      },
+      "test-kit": {
+        "actualReason": "forbidden-engine-workspace-testkit-import",
+        "status": "Fail"
+      }
+    },
+    "hostStages": 4,
+    "nativeActions": 11,
+    "nativeToken": {
+      "frozen": true,
+      "rejected": {
+        "ok": false,
+        "reason": "missing-role",
+        "role": "selection-mark"
+      },
+      "retained": true,
+      "roles": [
+        "canvas",
+        "surface",
+        "surface-raised",
+        "text",
+        "text-secondary",
+        "border",
+        "focus",
+        "hover",
+        "pressed",
+        "selection",
+        "selection-mark",
+        "solid-surface",
+        "solid-text"
+      ],
+      "runtimeExports": [
+        "SEMANTIC_THEMES",
+        "SEMANTIC_TOKEN_ROLES",
+        "validateSemanticTokens"
+      ],
+      "themes": {
+        "dark": {
+          "border": "#a0a0a0",
+          "canvas": "#111111",
+          "focus": "#f5f5f5",
+          "hover": "#333333",
+          "pressed": "#414141",
+          "selection": "#414141",
+          "selection-mark": "#f5f5f5",
+          "solid-surface": "#f5f5f5",
+          "solid-text": "#111111",
+          "surface": "#1d1d1d",
+          "surface-raised": "#2a2a2a",
+          "text": "#f5f5f5",
+          "text-secondary": "#c7c7c7"
+        },
+        "light": {
+          "border": "#666666",
+          "canvas": "#ffffff",
+          "focus": "#171717",
+          "hover": "#e5e5e5",
+          "pressed": "#d4d4d4",
+          "selection": "#d4d4d4",
+          "selection-mark": "#171717",
+          "solid-surface": "#171717",
+          "solid-text": "#ffffff",
+          "surface": "#f5f5f5",
+          "surface-raised": "#ebebeb",
+          "text": "#171717",
+          "text-secondary": "#525252"
+        }
+      }
+    },
+    "pageErrors": [],
+    "prunedVendorEdges": [
+      {
+        "original": "../kernel/early-text.js",
+        "source": "node_modules/@ui-sdk/core/dist/foundation/forms/form.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/early-text.js"
+      },
+      {
+        "original": "../kernel/order.js",
+        "source": "node_modules/@ui-sdk/core/dist/foundation/forms/form.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/order.js"
+      },
+      {
+        "original": "./value.js",
+        "source": "node_modules/@ui-sdk/core/dist/foundation/forms/form.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/forms/value.js"
+      },
+      {
+        "original": "./selects.js",
+        "source": "node_modules/@ui-sdk/core/dist/foundation/kernel/part.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/selects.js"
+      },
+      {
+        "original": "./option-names.js",
+        "source": "node_modules/@ui-sdk/core/dist/foundation/kernel/change.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/option-names.js"
+      },
+      {
+        "original": "./components/command/command-data.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/command/command-data.js"
+      },
+      {
+        "original": "./components/combobox/combobox-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/combobox/combobox-parts.js"
+      },
+      {
+        "original": "./components/menu/menu-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/menu/menu-parts.js"
+      },
+      {
+        "original": "./components/select/select-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/select/select-parts.js"
+      },
+      {
+        "original": "./components/tabs/tabs-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/tabs/tabs-parts.js"
+      },
+      {
+        "original": "./components/tooltip/tooltip-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/tooltip/tooltip-parts.js"
+      },
+      {
+        "original": "./components/toast/toast-parts.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/toast/toast-parts.js"
+      },
+      {
+        "original": "./components/toast/toaster.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/toast/toaster.js"
+      },
+      {
+        "original": "./components/field/field-outside.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/field/field-outside.js"
+      },
+      {
+        "original": "./components/file-input/file-input-api.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/file-input/file-input-api.js"
+      },
+      {
+        "original": "./components/token-input/token-input-view.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/components/token-input/token-input-view.js"
+      },
+      {
+        "original": "./foundation/forms/form-internals.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/forms/form-internals.js"
+      },
+      {
+        "original": "./foundation/forms/value.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/forms/value.js"
+      },
+      {
+        "original": "./foundation/kernel/controlled-lists.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/controlled-lists.js"
+      },
+      {
+        "original": "./foundation/kernel/given.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/given.js"
+      },
+      {
+        "original": "./foundation/kernel/live.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/live.js"
+      },
+      {
+        "original": "./foundation/kernel/render-attrs.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/render-attrs.js"
+      },
+      {
+        "original": "./foundation/kernel/order.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/order.js"
+      },
+      {
+        "original": "./foundation/kernel/early-text.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/kernel/early-text.js"
+      },
+      {
+        "original": "./foundation/lists/listbox-engine.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/lists/listbox-engine.js"
+      },
+      {
+        "original": "./foundation/lists/listbox-keys.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/lists/listbox-keys.js"
+      },
+      {
+        "original": "./foundation/lists/listbox-select-all.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/lists/listbox-select-all.js"
+      },
+      {
+        "original": "./foundation/platform/platform.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/platform/platform.js"
+      },
+      {
+        "original": "./foundation/number/parse.js",
+        "source": "node_modules/@ui-sdk/core/dist/renderer.js",
+        "target": "node_modules/@ui-sdk/core/dist/foundation/number/parse.js"
+      }
+    ],
+    "receipt": {
+      "bytes": 173614,
+      "sha256": "eee880ecc49278c22004e7219f8f7ee438e87f5240d79f4c666b72bb07262a2f"
+    },
+    "requests": [
+      "/token.html",
+      "/token.js",
+      "/host.html",
+      "/host.js",
+      "/theme.css",
+      "/buttons.css"
+    ],
+    "runtimeRefusals": [
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui/unknown"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui/src/Button.tsx"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui/dist/buttons/buttons.js"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui/dist/toolbar/Toolbar.js"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "refused": true,
+        "spec": "solace-ui/unknown.css"
+      }
+    ],
+    "sandboxActualArgsVerified": true,
+    "screenshots": {
+      "keyboard-focus.png": {
+        "bytes": 23952,
+        "sha256": "8d8680b10933c77df903534e392a24e6b7ee6db7ffbddbf980226d4623f67c08"
+      },
+      "scopes-dark.png": {
+        "bytes": 23356,
+        "sha256": "0073ce6993eabc109231f514e15656f2eed146d0ae5f4d7938743b6d8426a164"
+      },
+      "scopes-restored.png": {
+        "bytes": 23354,
+        "sha256": "fb958efbefdef8bcf481aa3cdad088a7c1dad40c88d74352b7bbc41b146db351"
+      }
+    },
+    "selectedGraphInputs": 40,
+    "tokenGraphInputs": [
+      "node_modules/solace-ui/dist/tokens/tokens.js",
+      "tokens.mjs"
+    ],
+    "trustedEvents": 27,
+    "typedRefusals": [
+      [
+        1,
+        2307
+      ],
+      [
+        2,
+        2307
+      ],
+      [
+        3,
+        2307
+      ],
+      [
+        4,
+        2307
+      ],
+      [
+        6,
+        2724
+      ],
+      [
+        8,
+        2322
+      ],
+      [
+        9,
+        2307
+      ],
+      [
+        10,
+        2882
+      ]
+    ]
+  },
+  "archive": {
+    "archive": {
+      "bytes": 17645,
+      "sha256": "3c324410da63f557c4ada74b0e547c6205e952c88272e74ac68fdb2925746e2f"
+    },
+    "members": {
+      "dist/buttons/Button.d.ts": {
+        "bytes": 910,
+        "sha256": "1607aaae07f03a5cb29d56848397a1dcb181127939013c836db05a7065c00c1c"
+      },
+      "dist/buttons/IconButton.d.ts": {
+        "bytes": 365,
+        "sha256": "2be95589861b2bf98e56aabb13c6a4104138d1494f093518014d1df775aebde9"
+      },
+      "dist/buttons/buttons.d.ts": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "dist/buttons/buttons.js": {
+        "bytes": 2881,
+        "sha256": "1468408d60f519928b37dbe3035a6d7db9c1117e4981397177aa461bc0aeeea6"
+      },
+      "dist/css/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "dist/css/buttons.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "dist/css/dialog.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "dist/css/popover.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "dist/css/selection-controls.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "dist/css/status.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "dist/css/theme.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/css/toolbar.css": {
+        "bytes": 2742,
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      },
+      "dist/css/toolbar.css.d.ts": {
+        "bytes": 11,
+        "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      },
+      "dist/dialog/Dialog.d.ts": {
+        "bytes": 1205,
+        "sha256": "4ad10552b9c7ce21c46f2e2ef069e05e8f1a2b65a1d4799880e157695d8a19f4"
+      },
+      "dist/dialog/Dialog.js": {
+        "bytes": 6551,
+        "sha256": "db4dbae5375a25528cf26eed0e83a058b41a0b648ffd95be4eac188997a7494d"
+      },
+      "dist/popover/Popover.d.ts": {
+        "bytes": 783,
+        "sha256": "cc5049659e7dd291f29d0d2f10b1d8e7165984cb55683ecb5718d2404f84e557"
+      },
+      "dist/popover/Popover.js": {
+        "bytes": 7825,
+        "sha256": "53ae2d5dfd6d52de1bcc49f973a1ea107967b46ab2d5c5a5d6c734629cf3d02d"
+      },
+      "dist/selection-controls/Checkbox.d.ts": {
+        "bytes": 313,
+        "sha256": "6af82a00cc9722f05baf7e5a9e7152e59a30687d2293c18b7d7ecbf4aaee1c9a"
+      },
+      "dist/selection-controls/ToggleButton.d.ts": {
+        "bytes": 328,
+        "sha256": "df00c4169ca9c59958bc7e8650edd24dab8566bd4ad0d532ef2d9e942016dfc0"
+      },
+      "dist/selection-controls/selection-control.d.ts": {
+        "bytes": 467,
+        "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+      },
+      "dist/selection-controls/selection-controls.d.ts": {
+        "bytes": 298,
+        "sha256": "5db0fa67bc0e81d1e7592ff384498c3fe1778216baf6096fb6cffcc307baf99a"
+      },
+      "dist/selection-controls/selection-controls.js": {
+        "bytes": 2174,
+        "sha256": "02d0fc1bedef404afdd5618959ed131b9c81ff8d4117f94724a757d442e800fa"
+      },
+      "dist/status/NotificationRegion.d.ts": {
+        "bytes": 801,
+        "sha256": "d20f475aad9d0ec287c905bd833a1695441bddf77e7c851c8397024661948af0"
+      },
+      "dist/status/StatusMessage.d.ts": {
+        "bytes": 821,
+        "sha256": "93d4a6b716302893a92bcb846503da611a2471039d3d57d0145f422ef7b0a85d"
+      },
+      "dist/status/notification-state.d.ts": {
+        "bytes": 2210,
+        "sha256": "3dfb6bc26bb097c6fbb9faa92c6c73fd33252ce9fe9eac0d199b2bf1529562c0"
+      },
+      "dist/status/status.d.ts": {
+        "bytes": 464,
+        "sha256": "4b4ec47c4801bd47bd31330e89ae557475527ab4e66c30996b4d3a16f658147f"
+      },
+      "dist/status/status.js": {
+        "bytes": 6928,
+        "sha256": "5554185b607f4057ad4cde1f660a8695d20358a050f371617400ca98c7339ccd"
+      },
+      "dist/theme/ThemeProvider.d.ts": {
+        "bytes": 773,
+        "sha256": "e0cbfce0ffef9e23a32ad59b5eaf30770a1eb5376777d36be7077f3d9b185bf9"
+      },
+      "dist/theme/ThemeProvider.js": {
+        "bytes": 1173,
+        "sha256": "75c0a6779dc576e4b1e3665fc5eaf235f8923aaaa3d1d0f81308c725c3fe96e2"
+      },
+      "dist/tokens/token-data.d.ts": {
+        "bytes": 1754,
+        "sha256": "ad7f78756f8e346179aa48849715baf56f71b8bebb661d18508344666d93809e"
+      },
+      "dist/tokens/tokens.d.ts": {
+        "bytes": 1083,
+        "sha256": "8d48aa762095ddbc7ca80d08bb7e1d1587fac7740eeef5cfe70e3327722d307a"
+      },
+      "dist/tokens/tokens.js": {
+        "bytes": 2759,
+        "sha256": "922eeb6b0b566ddcc0d81b6768ee6e718f8cde48276b13632fff2bcb5385069f"
+      },
+      "dist/toolbar/Toolbar.d.ts": {
+        "bytes": 1057,
+        "sha256": "e80409dc68471edd99d62357cbf8b919484592e145128f26c203be43da995017"
+      },
+      "dist/toolbar/Toolbar.js": {
+        "bytes": 9482,
+        "sha256": "701091bd0d3bd5a809af59ac9f79de182fe4e1a1c01199daa5bc5b819ef320a4"
+      },
+      "dist/toolbar/selection-control.d.ts": {
+        "bytes": 467,
+        "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+      },
+      "package.json": {
+        "bytes": 4194,
+        "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+      }
+    }
+  },
+  "artifactManifest": {
+    "dependencies": {
+      "@ui-sdk/core": "0.1.0-beta.26",
+      "@ui-sdk/react": "0.1.0-beta.26"
+    },
+    "exports": {
+      "./buttons": {
+        "default": "./dist/buttons/buttons.js",
+        "import": "./dist/buttons/buttons.js",
+        "types": "./dist/buttons/buttons.d.ts"
+      },
+      "./buttons.css": {
+        "default": "./dist/css/buttons.css",
+        "import": "./dist/css/buttons.css",
+        "types": "./dist/css/buttons.css.d.ts"
+      },
+      "./dialog": {
+        "default": "./dist/dialog/Dialog.js",
+        "import": "./dist/dialog/Dialog.js",
+        "types": "./dist/dialog/Dialog.d.ts"
+      },
+      "./dialog.css": {
+        "default": "./dist/css/dialog.css",
+        "import": "./dist/css/dialog.css",
+        "types": "./dist/css/dialog.css.d.ts"
+      },
+      "./popover": {
+        "default": "./dist/popover/Popover.js",
+        "import": "./dist/popover/Popover.js",
+        "types": "./dist/popover/Popover.d.ts"
+      },
+      "./popover.css": {
+        "default": "./dist/css/popover.css",
+        "import": "./dist/css/popover.css",
+        "types": "./dist/css/popover.css.d.ts"
+      },
+      "./selection-controls": {
+        "default": "./dist/selection-controls/selection-controls.js",
+        "import": "./dist/selection-controls/selection-controls.js",
+        "types": "./dist/selection-controls/selection-controls.d.ts"
+      },
+      "./selection-controls.css": {
+        "default": "./dist/css/selection-controls.css",
+        "import": "./dist/css/selection-controls.css",
+        "types": "./dist/css/selection-controls.css.d.ts"
+      },
+      "./status": {
+        "default": "./dist/status/status.js",
+        "import": "./dist/status/status.js",
+        "types": "./dist/status/status.d.ts"
+      },
+      "./status.css": {
+        "default": "./dist/css/status.css",
+        "import": "./dist/css/status.css",
+        "types": "./dist/css/status.css.d.ts"
+      },
+      "./theme": {
+        "default": "./dist/theme/ThemeProvider.js",
+        "import": "./dist/theme/ThemeProvider.js",
+        "types": "./dist/theme/ThemeProvider.d.ts"
+      },
+      "./theme.css": {
+        "default": "./dist/css/theme.css",
+        "import": "./dist/css/theme.css",
+        "types": "./dist/css/theme.css.d.ts"
+      },
+      "./tokens": {
+        "default": "./dist/tokens/tokens.js",
+        "import": "./dist/tokens/tokens.js",
+        "types": "./dist/tokens/tokens.d.ts"
+      },
+      "./toolbar": {
+        "default": "./dist/toolbar/Toolbar.js",
+        "import": "./dist/toolbar/Toolbar.js",
+        "types": "./dist/toolbar/Toolbar.d.ts"
+      },
+      "./toolbar.css": {
+        "default": "./dist/css/toolbar.css",
+        "import": "./dist/css/toolbar.css",
+        "types": "./dist/css/toolbar.css.d.ts"
+      }
+    },
+    "files": [
+      "dist/buttons/Button.d.ts",
+      "dist/buttons/IconButton.d.ts",
+      "dist/buttons/buttons.d.ts",
+      "dist/buttons/buttons.js",
+      "dist/css/buttons.css",
+      "dist/css/buttons.css.d.ts",
+      "dist/css/dialog.css",
+      "dist/css/dialog.css.d.ts",
+      "dist/css/popover.css",
+      "dist/css/popover.css.d.ts",
+      "dist/css/selection-controls.css",
+      "dist/css/selection-controls.css.d.ts",
+      "dist/css/status.css",
+      "dist/css/status.css.d.ts",
+      "dist/css/theme.css",
+      "dist/css/theme.css.d.ts",
+      "dist/css/toolbar.css",
+      "dist/css/toolbar.css.d.ts",
+      "dist/dialog/Dialog.d.ts",
+      "dist/dialog/Dialog.js",
+      "dist/popover/Popover.d.ts",
+      "dist/popover/Popover.js",
+      "dist/selection-controls/Checkbox.d.ts",
+      "dist/selection-controls/ToggleButton.d.ts",
+      "dist/selection-controls/selection-control.d.ts",
+      "dist/selection-controls/selection-controls.d.ts",
+      "dist/selection-controls/selection-controls.js",
+      "dist/status/NotificationRegion.d.ts",
+      "dist/status/StatusMessage.d.ts",
+      "dist/status/notification-state.d.ts",
+      "dist/status/status.d.ts",
+      "dist/status/status.js",
+      "dist/theme/ThemeProvider.d.ts",
+      "dist/theme/ThemeProvider.js",
+      "dist/tokens/token-data.d.ts",
+      "dist/tokens/tokens.d.ts",
+      "dist/tokens/tokens.js",
+      "dist/toolbar/Toolbar.d.ts",
+      "dist/toolbar/Toolbar.js",
+      "dist/toolbar/selection-control.d.ts"
+    ],
+    "name": "solace-ui",
+    "peerDependencies": {
+      "react": "19.3.1"
+    },
+    "private": true,
+    "type": "module",
+    "version": "0.0.0"
+  },
+  "banks": {
+    "joined": {
+      "bytes": 24319,
+      "sha256": "9c9c2eaffb0602ba3973bb7db068ea205f251d253f3a3ed898c073073400c606"
+    },
+    "original": {
+      "bytes": 25192,
+      "sha256": "bdaecc32910d0bb29b91ada91d3034de7fda1c85172ba6ea0b3982af9046f14a"
+    }
+  },
+  "compilerMetafileCount": 21,
+  "frozenInstall": {
+    "cache": {
+      "inputEntries": 2822,
+      "inputInventory": {
+        "bytes": 500336,
+        "sha256": "53f6ab7428416f0e41bf50b42c531286e0921570d9b1bb6a4445bb7291ae40d7"
+      }
+    },
+    "compilerRegistryTrees": {
+      "@types/react": {
+        "inventory": {
+          "bytes": 2065,
+          "sha256": "89968e6cb2ccb23c7b9f0035abe4b5de5d50029f5e65fe3c088c8da4fdda727e"
+        },
+        "regularFiles": 16
+      },
+      "@types/react-dom": {
+        "inventory": {
+          "bytes": 2150,
+          "sha256": "589c625317923a499150165c22ae609b454380d8c6fa95291be2a47bc3850743"
+        },
+        "regularFiles": 17
+      },
+      "@ui-sdk/core": {
+        "inventory": {
+          "bytes": 127842,
+          "sha256": "22d7c20aaaf1c06dc93084511a56b42217888ce88c2c324c7603d320e7a30741"
+        },
+        "regularFiles": 848
+      },
+      "@ui-sdk/react": {
+        "inventory": {
+          "bytes": 33585,
+          "sha256": "25bb888e14421e4d2aae29edb2351123339f2198e3de729f109df4ffefedb410"
+        },
+        "regularFiles": 252
+      },
+      "csstype": {
+        "inventory": {
+          "bytes": 624,
+          "sha256": "9f2151988cf639be19c30fb7737bc200d61943b1d39300bcef86faaa2811db95"
+        },
+        "regularFiles": 5
+      },
+      "react": {
+        "inventory": {
+          "bytes": 3879,
+          "sha256": "9ecd311927702c429bc31110b883da950810d9af4d8ebc6aaaa3266644905079"
+        },
+        "regularFiles": 27
+      },
+      "react-dom": {
+        "inventory": {
+          "bytes": 6054,
+          "sha256": "1b95840f8ce3d16b838173138dff2d19262eeb6380abcb52c4e7e8f6e7b7ee8b"
+        },
+        "regularFiles": 43
+      },
+      "scheduler": {
+        "inventory": {
+          "bytes": 2086,
+          "sha256": "53957923e08da79b003a9f21a4f62434b8b75137dfa7f11605bf0c6d001bbeb5"
+        },
+        "regularFiles": 15
+      }
+    },
+    "installedArtifacts": [
+      {
+        "installerMetadata": {
+          ".bun-tag": {
+            "bytes": 95,
+            "sha256": "4d677ca166a9c8b0dcc5f6e169cebe9c48928be42fdbc2e1143d1918349ac86d"
+          },
+          "exactSRI": "sha512-1Hl8ztla2YwIPWMBcwQvz0Z5GqfG3URwMrAs4hhqoL19Y6yrLZp/XWVI1W3lYIBc+jnjP/gIl3i7+8ej7ziMFg=="
+        },
+        "members": {
+          "dist/buttons/Button.d.ts": {
+            "bytes": 910,
+            "sha256": "1607aaae07f03a5cb29d56848397a1dcb181127939013c836db05a7065c00c1c"
+          },
+          "dist/buttons/IconButton.d.ts": {
+            "bytes": 365,
+            "sha256": "2be95589861b2bf98e56aabb13c6a4104138d1494f093518014d1df775aebde9"
+          },
+          "dist/buttons/buttons.d.ts": {
+            "bytes": 144,
+            "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+          },
+          "dist/buttons/buttons.js": {
+            "bytes": 2881,
+            "sha256": "1468408d60f519928b37dbe3035a6d7db9c1117e4981397177aa461bc0aeeea6"
+          },
+          "dist/css/buttons.css": {
+            "bytes": 2955,
+            "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+          },
+          "dist/css/buttons.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/dialog.css": {
+            "bytes": 2123,
+            "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+          },
+          "dist/css/dialog.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/popover.css": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          },
+          "dist/css/popover.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/selection-controls.css": {
+            "bytes": 1887,
+            "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+          },
+          "dist/css/selection-controls.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/status.css": {
+            "bytes": 2575,
+            "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+          },
+          "dist/css/status.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/theme.css": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          },
+          "dist/css/theme.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/toolbar.css": {
+            "bytes": 2742,
+            "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+          },
+          "dist/css/toolbar.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/dialog/Dialog.d.ts": {
+            "bytes": 1205,
+            "sha256": "4ad10552b9c7ce21c46f2e2ef069e05e8f1a2b65a1d4799880e157695d8a19f4"
+          },
+          "dist/dialog/Dialog.js": {
+            "bytes": 6551,
+            "sha256": "db4dbae5375a25528cf26eed0e83a058b41a0b648ffd95be4eac188997a7494d"
+          },
+          "dist/popover/Popover.d.ts": {
+            "bytes": 783,
+            "sha256": "cc5049659e7dd291f29d0d2f10b1d8e7165984cb55683ecb5718d2404f84e557"
+          },
+          "dist/popover/Popover.js": {
+            "bytes": 7825,
+            "sha256": "53ae2d5dfd6d52de1bcc49f973a1ea107967b46ab2d5c5a5d6c734629cf3d02d"
+          },
+          "dist/selection-controls/Checkbox.d.ts": {
+            "bytes": 313,
+            "sha256": "6af82a00cc9722f05baf7e5a9e7152e59a30687d2293c18b7d7ecbf4aaee1c9a"
+          },
+          "dist/selection-controls/ToggleButton.d.ts": {
+            "bytes": 328,
+            "sha256": "df00c4169ca9c59958bc7e8650edd24dab8566bd4ad0d532ef2d9e942016dfc0"
+          },
+          "dist/selection-controls/selection-control.d.ts": {
+            "bytes": 467,
+            "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+          },
+          "dist/selection-controls/selection-controls.d.ts": {
+            "bytes": 298,
+            "sha256": "5db0fa67bc0e81d1e7592ff384498c3fe1778216baf6096fb6cffcc307baf99a"
+          },
+          "dist/selection-controls/selection-controls.js": {
+            "bytes": 2174,
+            "sha256": "02d0fc1bedef404afdd5618959ed131b9c81ff8d4117f94724a757d442e800fa"
+          },
+          "dist/status/NotificationRegion.d.ts": {
+            "bytes": 801,
+            "sha256": "d20f475aad9d0ec287c905bd833a1695441bddf77e7c851c8397024661948af0"
+          },
+          "dist/status/StatusMessage.d.ts": {
+            "bytes": 821,
+            "sha256": "93d4a6b716302893a92bcb846503da611a2471039d3d57d0145f422ef7b0a85d"
+          },
+          "dist/status/notification-state.d.ts": {
+            "bytes": 2210,
+            "sha256": "3dfb6bc26bb097c6fbb9faa92c6c73fd33252ce9fe9eac0d199b2bf1529562c0"
+          },
+          "dist/status/status.d.ts": {
+            "bytes": 464,
+            "sha256": "4b4ec47c4801bd47bd31330e89ae557475527ab4e66c30996b4d3a16f658147f"
+          },
+          "dist/status/status.js": {
+            "bytes": 6928,
+            "sha256": "5554185b607f4057ad4cde1f660a8695d20358a050f371617400ca98c7339ccd"
+          },
+          "dist/theme/ThemeProvider.d.ts": {
+            "bytes": 773,
+            "sha256": "e0cbfce0ffef9e23a32ad59b5eaf30770a1eb5376777d36be7077f3d9b185bf9"
+          },
+          "dist/theme/ThemeProvider.js": {
+            "bytes": 1173,
+            "sha256": "75c0a6779dc576e4b1e3665fc5eaf235f8923aaaa3d1d0f81308c725c3fe96e2"
+          },
+          "dist/tokens/token-data.d.ts": {
+            "bytes": 1754,
+            "sha256": "ad7f78756f8e346179aa48849715baf56f71b8bebb661d18508344666d93809e"
+          },
+          "dist/tokens/tokens.d.ts": {
+            "bytes": 1083,
+            "sha256": "8d48aa762095ddbc7ca80d08bb7e1d1587fac7740eeef5cfe70e3327722d307a"
+          },
+          "dist/tokens/tokens.js": {
+            "bytes": 2759,
+            "sha256": "922eeb6b0b566ddcc0d81b6768ee6e718f8cde48276b13632fff2bcb5385069f"
+          },
+          "dist/toolbar/Toolbar.d.ts": {
+            "bytes": 1057,
+            "sha256": "e80409dc68471edd99d62357cbf8b919484592e145128f26c203be43da995017"
+          },
+          "dist/toolbar/Toolbar.js": {
+            "bytes": 9482,
+            "sha256": "701091bd0d3bd5a809af59ac9f79de182fe4e1a1c01199daa5bc5b819ef320a4"
+          },
+          "dist/toolbar/selection-control.d.ts": {
+            "bytes": 467,
+            "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+          },
+          "package.json": {
+            "bytes": 4194,
+            "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+          }
+        },
+        "physicalPathContained": true
+      },
+      {
+        "installerMetadata": {
+          ".bun-tag": {
+            "bytes": 95,
+            "sha256": "4d677ca166a9c8b0dcc5f6e169cebe9c48928be42fdbc2e1143d1918349ac86d"
+          },
+          "exactSRI": "sha512-1Hl8ztla2YwIPWMBcwQvz0Z5GqfG3URwMrAs4hhqoL19Y6yrLZp/XWVI1W3lYIBc+jnjP/gIl3i7+8ej7ziMFg=="
+        },
+        "members": {
+          "dist/buttons/Button.d.ts": {
+            "bytes": 910,
+            "sha256": "1607aaae07f03a5cb29d56848397a1dcb181127939013c836db05a7065c00c1c"
+          },
+          "dist/buttons/IconButton.d.ts": {
+            "bytes": 365,
+            "sha256": "2be95589861b2bf98e56aabb13c6a4104138d1494f093518014d1df775aebde9"
+          },
+          "dist/buttons/buttons.d.ts": {
+            "bytes": 144,
+            "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+          },
+          "dist/buttons/buttons.js": {
+            "bytes": 2881,
+            "sha256": "1468408d60f519928b37dbe3035a6d7db9c1117e4981397177aa461bc0aeeea6"
+          },
+          "dist/css/buttons.css": {
+            "bytes": 2955,
+            "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+          },
+          "dist/css/buttons.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/dialog.css": {
+            "bytes": 2123,
+            "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+          },
+          "dist/css/dialog.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/popover.css": {
+            "bytes": 2501,
+            "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+          },
+          "dist/css/popover.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/selection-controls.css": {
+            "bytes": 1887,
+            "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+          },
+          "dist/css/selection-controls.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/status.css": {
+            "bytes": 2575,
+            "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+          },
+          "dist/css/status.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/theme.css": {
+            "bytes": 948,
+            "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+          },
+          "dist/css/theme.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/css/toolbar.css": {
+            "bytes": 2742,
+            "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+          },
+          "dist/css/toolbar.css.d.ts": {
+            "bytes": 11,
+            "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+          },
+          "dist/dialog/Dialog.d.ts": {
+            "bytes": 1205,
+            "sha256": "4ad10552b9c7ce21c46f2e2ef069e05e8f1a2b65a1d4799880e157695d8a19f4"
+          },
+          "dist/dialog/Dialog.js": {
+            "bytes": 6551,
+            "sha256": "db4dbae5375a25528cf26eed0e83a058b41a0b648ffd95be4eac188997a7494d"
+          },
+          "dist/popover/Popover.d.ts": {
+            "bytes": 783,
+            "sha256": "cc5049659e7dd291f29d0d2f10b1d8e7165984cb55683ecb5718d2404f84e557"
+          },
+          "dist/popover/Popover.js": {
+            "bytes": 7825,
+            "sha256": "53ae2d5dfd6d52de1bcc49f973a1ea107967b46ab2d5c5a5d6c734629cf3d02d"
+          },
+          "dist/selection-controls/Checkbox.d.ts": {
+            "bytes": 313,
+            "sha256": "6af82a00cc9722f05baf7e5a9e7152e59a30687d2293c18b7d7ecbf4aaee1c9a"
+          },
+          "dist/selection-controls/ToggleButton.d.ts": {
+            "bytes": 328,
+            "sha256": "df00c4169ca9c59958bc7e8650edd24dab8566bd4ad0d532ef2d9e942016dfc0"
+          },
+          "dist/selection-controls/selection-control.d.ts": {
+            "bytes": 467,
+            "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+          },
+          "dist/selection-controls/selection-controls.d.ts": {
+            "bytes": 298,
+            "sha256": "5db0fa67bc0e81d1e7592ff384498c3fe1778216baf6096fb6cffcc307baf99a"
+          },
+          "dist/selection-controls/selection-controls.js": {
+            "bytes": 2174,
+            "sha256": "02d0fc1bedef404afdd5618959ed131b9c81ff8d4117f94724a757d442e800fa"
+          },
+          "dist/status/NotificationRegion.d.ts": {
+            "bytes": 801,
+            "sha256": "d20f475aad9d0ec287c905bd833a1695441bddf77e7c851c8397024661948af0"
+          },
+          "dist/status/StatusMessage.d.ts": {
+            "bytes": 821,
+            "sha256": "93d4a6b716302893a92bcb846503da611a2471039d3d57d0145f422ef7b0a85d"
+          },
+          "dist/status/notification-state.d.ts": {
+            "bytes": 2210,
+            "sha256": "3dfb6bc26bb097c6fbb9faa92c6c73fd33252ce9fe9eac0d199b2bf1529562c0"
+          },
+          "dist/status/status.d.ts": {
+            "bytes": 464,
+            "sha256": "4b4ec47c4801bd47bd31330e89ae557475527ab4e66c30996b4d3a16f658147f"
+          },
+          "dist/status/status.js": {
+            "bytes": 6928,
+            "sha256": "5554185b607f4057ad4cde1f660a8695d20358a050f371617400ca98c7339ccd"
+          },
+          "dist/theme/ThemeProvider.d.ts": {
+            "bytes": 773,
+            "sha256": "e0cbfce0ffef9e23a32ad59b5eaf30770a1eb5376777d36be7077f3d9b185bf9"
+          },
+          "dist/theme/ThemeProvider.js": {
+            "bytes": 1173,
+            "sha256": "75c0a6779dc576e4b1e3665fc5eaf235f8923aaaa3d1d0f81308c725c3fe96e2"
+          },
+          "dist/tokens/token-data.d.ts": {
+            "bytes": 1754,
+            "sha256": "ad7f78756f8e346179aa48849715baf56f71b8bebb661d18508344666d93809e"
+          },
+          "dist/tokens/tokens.d.ts": {
+            "bytes": 1083,
+            "sha256": "8d48aa762095ddbc7ca80d08bb7e1d1587fac7740eeef5cfe70e3327722d307a"
+          },
+          "dist/tokens/tokens.js": {
+            "bytes": 2759,
+            "sha256": "922eeb6b0b566ddcc0d81b6768ee6e718f8cde48276b13632fff2bcb5385069f"
+          },
+          "dist/toolbar/Toolbar.d.ts": {
+            "bytes": 1057,
+            "sha256": "e80409dc68471edd99d62357cbf8b919484592e145128f26c203be43da995017"
+          },
+          "dist/toolbar/Toolbar.js": {
+            "bytes": 9482,
+            "sha256": "701091bd0d3bd5a809af59ac9f79de182fe4e1a1c01199daa5bc5b819ef320a4"
+          },
+          "dist/toolbar/selection-control.d.ts": {
+            "bytes": 467,
+            "sha256": "40bd308d71f02ca5a4da2ca0c722905b59159924ff52b617eaa55035c65ddca6"
+          },
+          "package.json": {
+            "bytes": 4194,
+            "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+          }
+        },
+        "physicalPathContained": true
+      }
+    ],
+    "rawProjectedRows": 8,
+    "registryTrees": {
+      "@types/react": {
+        "inventory": {
+          "bytes": 2065,
+          "sha256": "89968e6cb2ccb23c7b9f0035abe4b5de5d50029f5e65fe3c088c8da4fdda727e"
+        },
+        "regularFiles": 16
+      },
+      "@types/react-dom": {
+        "inventory": {
+          "bytes": 2150,
+          "sha256": "589c625317923a499150165c22ae609b454380d8c6fa95291be2a47bc3850743"
+        },
+        "regularFiles": 17
+      },
+      "@ui-sdk/core": {
+        "inventory": {
+          "bytes": 127842,
+          "sha256": "22d7c20aaaf1c06dc93084511a56b42217888ce88c2c324c7603d320e7a30741"
+        },
+        "regularFiles": 848
+      },
+      "@ui-sdk/react": {
+        "inventory": {
+          "bytes": 33585,
+          "sha256": "25bb888e14421e4d2aae29edb2351123339f2198e3de729f109df4ffefedb410"
+        },
+        "regularFiles": 252
+      },
+      "csstype": {
+        "inventory": {
+          "bytes": 624,
+          "sha256": "9f2151988cf639be19c30fb7737bc200d61943b1d39300bcef86faaa2811db95"
+        },
+        "regularFiles": 5
+      },
+      "react": {
+        "inventory": {
+          "bytes": 3879,
+          "sha256": "9ecd311927702c429bc31110b883da950810d9af4d8ebc6aaaa3266644905079"
+        },
+        "regularFiles": 27
+      },
+      "react-dom": {
+        "inventory": {
+          "bytes": 6054,
+          "sha256": "1b95840f8ce3d16b838173138dff2d19262eeb6380abcb52c4e7e8f6e7b7ee8b"
+        },
+        "regularFiles": 43
+      },
+      "scheduler": {
+        "inventory": {
+          "bytes": 2086,
+          "sha256": "53957923e08da79b003a9f21a4f62434b8b75137dfa7f11605bf0c6d001bbeb5"
+        },
+        "regularFiles": 15
+      }
+    },
+    "sourceAndSharedCacheUnchanged": true,
+    "sourceFallback": false
+  },
+  "historicalStaged": {
+    "qualification": {
+      "bytes": 18773,
+      "sha256": "667e6168cedd102528feb2b62970356fb046cb3dbe59e385e9ae48a8209327ae"
+    },
+    "revision": "240a7b77fb404656a7d2891724b385a51f109832",
+    "status": "Historical staged nine-export Pass; separate actual original trials and immutable evidence retained; no current attribution.",
+    "tree": "764ba22203a8bd11e7111fbb8b8525458f2e3f04"
+  },
+  "issue": 229,
+  "measuredSource": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1644,
+        "sha256": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64"
+      },
+      "packages/ui/scripts/build-workspace.py": {
+        "bytes": 3396,
+        "sha256": "ad8d8110ff36b384f9683bb625adb1f8079d901b1d4491bf12c03bc220e1903f"
+      },
+      "packages/ui/scripts/pack_roles.py": {
+        "bytes": 2877,
+        "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+      },
+      "packages/ui/scripts/package-admission.json": {
+        "bytes": 10210,
+        "sha256": "e0425248a7f47dc6aae63e8e1e07d562f9311a0dc901e2e039e28d8904bc7231"
+      },
+      "packages/ui/scripts/package_build.py": {
+        "bytes": 15952,
+        "sha256": "473df0b1edd070f897c3722d58da86e54967d566153a9a3838cba64f0e951db9"
+      },
+      "packages/ui/scripts/package_stage.py": {
+        "bytes": 15041,
+        "sha256": "9c2abf56b88e07d73efec44d981ba1843c012d2dbf0b1103a284eed124e3a56a"
+      },
+      "packages/ui/scripts/workspace_guard.py": {
+        "bytes": 6115,
+        "sha256": "bacd16f387709baa69fbf982381939e343e077f68dec64bdcf0148dd62a1d9e1"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/Checkbox.tsx": {
+        "bytes": 897,
+        "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 7139,
+        "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+      },
+      "packages/ui/src/IconButton.tsx": {
+        "bytes": 390,
+        "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+      },
+      "packages/ui/src/NotificationRegion.tsx": {
+        "bytes": 3016,
+        "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/StatusMessage.tsx": {
+        "bytes": 1573,
+        "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/ToggleButton.tsx": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      },
+      "packages/ui/src/Toolbar.tsx": {
+        "bytes": 11200,
+        "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/src/notification-state.ts": {
+        "bytes": 4574,
+        "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+      },
+      "packages/ui/src/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "packages/ui/src/selection-control.tsx": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "packages/ui/src/status.tsx": {
+        "bytes": 470,
+        "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/src/toolbar.css": {
+        "bytes": 2742,
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      },
+      "packages/ui/tsconfig.json": {
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      "packages/ui/tsconfig.test.json": {
+        "bytes": 131,
+        "sha256": "1d340f752656a9a55edba68d890cf16f8680fba75aa81dcd5ae6b74da49163fd"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 913,
+        "sha256": "dc18dbb2f6244a6e66012ca3b474100edb9e8e896f8e57e09ab0dd2125d14e0d"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 399,
+        "sha256": "1923fdcc93b6f3306a3e8ec4f4afc22bce5f15bc9bd8f7f079aad7d6a31d3fc7"
+      },
+      "tests/consumers/ui-only/README.md": {
+        "bytes": 7531,
+        "sha256": "47c095e49a32da38f51162b6b932c1b31e1903a8809beb50a42634a3247b848f"
+      },
+      "tests/consumers/ui-only/browser_host.py": {
+        "bytes": 13750,
+        "sha256": "838d6fe16ab78441f0333852babbc10aa47ac76de5403ebf2eddab3f36f33c9c"
+      },
+      "tests/consumers/ui-only/engine-leak.mjs": {
+        "bytes": 158,
+        "sha256": "267d7ab45209d707fa0d00082dcc6b3b594ab911fb919b90cd3015e9766ac77c"
+      },
+      "tests/consumers/ui-only/expectations-v1.json": {
+        "bytes": 25192,
+        "sha256": "bdaecc32910d0bb29b91ada91d3034de7fda1c85172ba6ea0b3982af9046f14a"
+      },
+      "tests/consumers/ui-only/host.html": {
+        "bytes": 758,
+        "sha256": "e62963526fe1cdeb07fd16737377cbbf8309f9f39cbc7c571e0d79803614e2f1"
+      },
+      "tests/consumers/ui-only/host.tsx": {
+        "bytes": 2074,
+        "sha256": "2cac3ab1845a44c79730461cebf5b5f14377e45e2c223f5bd4deab998ddf5aeb"
+      },
+      "tests/consumers/ui-only/joined-expectation-v2.json": {
+        "bytes": 24319,
+        "sha256": "9c9c2eaffb0602ba3973bb7db068ea205f251d253f3a3ed898c073073400c606"
+      },
+      "tests/consumers/ui-only/run_consumer.py": {
+        "bytes": 16377,
+        "sha256": "2293f3a71f27c4c1e9ef3dcef079f7cd57be4c2ee72c9c7ca77ca67bdbfba82e"
+      },
+      "tests/consumers/ui-only/runtime-public.mjs": {
+        "bytes": 899,
+        "sha256": "9726f480e7bf93e35a55e2cdf621acff714610949318ef881552c1d7d44c964f"
+      },
+      "tests/consumers/ui-only/runtime-refusals.mjs": {
+        "bytes": 386,
+        "sha256": "33d61acde4f7ab7e0df91dcb4edaa8002d1990711fd0785555e33f5dd5d49a7d"
+      },
+      "tests/consumers/ui-only/stray-css.mjs": {
+        "bytes": 112,
+        "sha256": "33e69829cd3a0a3166c1a989bccdae77eb3d830f210e3b47dbd5ed027f0638ff"
+      },
+      "tests/consumers/ui-only/test-kit-leak.mjs": {
+        "bytes": 187,
+        "sha256": "eff4ff1dc6e0139e8347b96c5e7804a3e51702ba71123ae4935f3137aef9f26e"
+      },
+      "tests/consumers/ui-only/test_joined_package.py": {
+        "bytes": 2312,
+        "sha256": "03ed7d251ad2cbb1ec6db960538a6b1abaa583ca5e4b0b63d3104f276d415e40"
+      },
+      "tests/consumers/ui-only/test_lock_projection.py": {
+        "bytes": 2999,
+        "sha256": "dc085291f783acf5658c86a87f34a7c84573e53f0d69a485efe687915a2ba1ae"
+      },
+      "tests/consumers/ui-only/test_pack_roles.py": {
+        "bytes": 2011,
+        "sha256": "bd38c1adebddc799422d0bbfae4675eb48f2c70b94229fe5f84c2dc695784d6c"
+      },
+      "tests/consumers/ui-only/test_package_stage.py": {
+        "bytes": 8367,
+        "sha256": "3a0f3bb77855383babf092dacc63b8e666a7c9ebb2e4e65c5e9a1dd5c7ae45c1"
+      },
+      "tests/consumers/ui-only/test_workspace_guard.py": {
+        "bytes": 6925,
+        "sha256": "eed870be88f54b1887d8b05834ce53437bb8f468460695510576bf1a765bc277"
+      },
+      "tests/consumers/ui-only/token-types.ts": {
+        "bytes": 355,
+        "sha256": "674a3221badffc69e582002b0f3545dc32d463668ee90dee305912f740bfcbb9"
+      },
+      "tests/consumers/ui-only/tokens.mjs": {
+        "bytes": 660,
+        "sha256": "a2532cac1f48d7c599aab7d10e5031d5c41acd22faafa75d04e7d67153075049"
+      },
+      "tests/consumers/ui-only/types-negative.tsx": {
+        "bytes": 547,
+        "sha256": "1d9e2d9909d66ff0dd1256d625c98afd47b8d21b956e52586cbd19dea0cecae4"
+      },
+      "tests/consumers/ui-only/types-positive.tsx": {
+        "bytes": 2508,
+        "sha256": "04455f827e1c2a2ea8821f06cb3f7deecd8f74154333a8a24275a9ce56480f38"
+      }
+    },
+    "revision": "5ebeff128a8266d2336296265d0127146fd27b78",
+    "tree": "ce36d65d55f5abef01ea878b598956442adf00f7"
+  },
+  "metadataOnlyFollowingMeasurement": true,
+  "notQualified": [
+    "registry publish or namespace reservation",
+    "actual engine/workspace operations or agent permissions",
+    "physical AT speech and desktop/device coverage",
+    "all-component browser behavior from direct module load",
+    "new shared dependency/lock or generalized hostile-filesystem guarantees"
+  ],
+  "packetFiles": {
+    "artifact-manifest.json": {
+      "raw": {
+        "bytes": 4194,
+        "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+      },
+      "stored": {
+        "bytes": 4194,
+        "sha256": "be6bf255198d96030dfc7da63f384617bced98c53c6814dc2d5e84b376deec65"
+      }
+    },
+    "compiler-manifest.json": {
+      "raw": {
+        "bytes": 347,
+        "sha256": "3113a129631cf7b66268e77f729b6519be9bb19547ceb575c8d029334308d406"
+      },
+      "stored": {
+        "bytes": 347,
+        "sha256": "3113a129631cf7b66268e77f729b6519be9bb19547ceb575c8d029334308d406"
+      }
+    },
+    "compiler-metafiles.json.gz": {
+      "raw": {
+        "bytes": 65736,
+        "sha256": "5640a91ff08f798f26fa3670d10e4789a2b0075fe15db0b9f313e1d44bcd6066"
+      },
+      "stored": {
+        "bytes": 4519,
+        "sha256": "5afa314ae2039e4d84cff51e1263712ae16243c1c8d05f9e26905dfd11d01fa3"
+      }
+    },
+    "compiler-projected-lock.txt": {
+      "raw": {
+        "bytes": 1978,
+        "sha256": "33bdd80567eea0cd1c2b1418e53fce18a7a81c43359f1b909f709e6c800951a4"
+      },
+      "stored": {
+        "bytes": 1978,
+        "sha256": "33bdd80567eea0cd1c2b1418e53fce18a7a81c43359f1b909f709e6c800951a4"
+      }
+    },
+    "consumer-manifest.json": {
+      "raw": {
+        "bytes": 325,
+        "sha256": "ee7731c64f93928f77646a0c8dc2fb5e30a77d6e2839d1ab5175342c6ede0423"
+      },
+      "stored": {
+        "bytes": 325,
+        "sha256": "ee7731c64f93928f77646a0c8dc2fb5e30a77d6e2839d1ab5175342c6ede0423"
+      }
+    },
+    "consumer-projected-lock.txt": {
+      "raw": {
+        "bytes": 2243,
+        "sha256": "88a170038940d6c5b432d9bc7da13f9082114315f68be245629760ccf1d49388"
+      },
+      "stored": {
+        "bytes": 2243,
+        "sha256": "88a170038940d6c5b432d9bc7da13f9082114315f68be245629760ccf1d49388"
+      }
+    },
+    "consumer-receipt.json.gz": {
+      "raw": {
+        "bytes": 173614,
+        "sha256": "eee880ecc49278c22004e7219f8f7ee438e87f5240d79f4c666b72bb07262a2f"
+      },
+      "stored": {
+        "bytes": 23764,
+        "sha256": "ae6b6d9350f8d8f6813fa5f8dbde89c86ff83ef7f456339ef0d7851bc2a80404"
+      }
+    },
+    "graph-prerequisite-fail.json": {
+      "raw": {
+        "bytes": 1631,
+        "sha256": "cb34d556306bf9c41278598434f78a6d6594b0ec41ae3534334fee6a72dcc435"
+      },
+      "stored": {
+        "bytes": 1631,
+        "sha256": "cb34d556306bf9c41278598434f78a6d6594b0ec41ae3534334fee6a72dcc435"
+      }
+    },
+    "graph.json": {
+      "raw": {
+        "bytes": 2789,
+        "sha256": "fce3c6740cef0082f5feba26046dd6dc8dcf07e342576e30bbbbb0225a101dc3"
+      },
+      "stored": {
+        "bytes": 2789,
+        "sha256": "fce3c6740cef0082f5feba26046dd6dc8dcf07e342576e30bbbbb0225a101dc3"
+      }
+    },
+    "keyboard-focus.png": {
+      "raw": {
+        "bytes": 23952,
+        "sha256": "8d8680b10933c77df903534e392a24e6b7ee6db7ffbddbf980226d4623f67c08"
+      },
+      "stored": {
+        "bytes": 23952,
+        "sha256": "8d8680b10933c77df903534e392a24e6b7ee6db7ffbddbf980226d4623f67c08"
+      }
+    },
+    "missing-browser-not-run-reference.json": {
+      "raw": {
+        "bytes": 448,
+        "sha256": "ef1217298c9fbef4804c26cb7ed056c8a221a077191c9e5589b3850ab13bcb2a"
+      },
+      "stored": {
+        "bytes": 448,
+        "sha256": "ef1217298c9fbef4804c26cb7ed056c8a221a077191c9e5589b3850ab13bcb2a"
+      }
+    },
+    "optimized-not-run.json": {
+      "raw": {
+        "bytes": 387,
+        "sha256": "b6313094a48a5d3f4042b4ad518d90bc87ef0ba0ca9167dd25efab40b15daacf"
+      },
+      "stored": {
+        "bytes": 387,
+        "sha256": "b6313094a48a5d3f4042b4ad518d90bc87ef0ba0ca9167dd25efab40b15daacf"
+      }
+    },
+    "scopes-dark.png": {
+      "raw": {
+        "bytes": 23356,
+        "sha256": "0073ce6993eabc109231f514e15656f2eed146d0ae5f4d7938743b6d8426a164"
+      },
+      "stored": {
+        "bytes": 23356,
+        "sha256": "0073ce6993eabc109231f514e15656f2eed146d0ae5f4d7938743b6d8426a164"
+      }
+    },
+    "scopes-restored.png": {
+      "raw": {
+        "bytes": 23354,
+        "sha256": "fb958efbefdef8bcf481aa3cdad088a7c1dad40c88d74352b7bbc41b146db351"
+      },
+      "stored": {
+        "bytes": 23354,
+        "sha256": "fb958efbefdef8bcf481aa3cdad088a7c1dad40c88d74352b7bbc41b146db351"
+      }
+    },
+    "token-tsconfig.json": {
+      "raw": {
+        "bytes": 361,
+        "sha256": "43e3a89d756b46c675d1318546be60d7d91df231e22eb9fd8b10a4da93f57eb2"
+      },
+      "stored": {
+        "bytes": 361,
+        "sha256": "43e3a89d756b46c675d1318546be60d7d91df231e22eb9fd8b10a4da93f57eb2"
+      }
+    },
+    "verification-logs.json.gz": {
+      "raw": {
+        "bytes": 65968,
+        "sha256": "bcd190d0732229fad837fbed2bddf75dbf1701bf91521ae07196c23467631cf2"
+      },
+      "stored": {
+        "bytes": 13287,
+        "sha256": "516112c4a2d2c81b8e76915670dd271264754c394765e548136912ea4843e435"
+      }
+    },
+    "web-tsconfig.json": {
+      "raw": {
+        "bytes": 935,
+        "sha256": "c01cf21ce40b9901b339eeb2815589457c7e4ed20846e83f0a7f0b0011f30934"
+      },
+      "stored": {
+        "bytes": 935,
+        "sha256": "c01cf21ce40b9901b339eeb2815589457c7e4ed20846e83f0a7f0b0011f30934"
+      }
+    },
+    "workspace-first.json.gz": {
+      "raw": {
+        "bytes": 51751,
+        "sha256": "38e3750261f830b403f55a66b23e984aebd208d65f651790e17e1ed1289ee375"
+      },
+      "stored": {
+        "bytes": 10983,
+        "sha256": "5004abb2f6657074ad6cb0a99ceaa08ba65c77ebe034041de33abd4f5ef73500"
+      }
+    },
+    "workspace-repeat.json.gz": {
+      "raw": {
+        "bytes": 51751,
+        "sha256": "91c75a6a248ababc256b7c6728fee27341e051545a9974d7cb5a1f90b6a3ed31"
+      },
+      "stored": {
+        "bytes": 10986,
+        "sha256": "2b4c90672f4fbc7a5aa9a786a5da1b1d49e614120f87627aa5cafa0efa48b099"
+      }
+    }
+  },
+  "prelaunch": {
+    "missingBrowser": {
+      "actualExit": 4,
+      "actualStatus": "Not run",
+      "raw": {
+        "bytes": 495,
+        "sha256": "fd3c8e2c4945bb01d7f19010bd63f9c209487d8285f44f3df55e0d0f540ad8ac"
+      },
+      "safeReference": "missing-browser-not-run-reference.json"
+    },
+    "optimized": {
+      "actualExit": 4,
+      "actualStatus": "Not run",
+      "raw": {
+        "bytes": 387,
+        "sha256": "b6313094a48a5d3f4042b4ad518d90bc87ef0ba0ca9167dd25efab40b15daacf"
+      }
+    }
+  },
+  "rootLock": {
+    "bytes": 3477,
+    "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+  },
+  "schema": "solace.ui015.current-private-package-qualification.v2",
+  "scope": "Explicit private Bun workspace build and actual current local packed fifteen named subpaths. Selected actual installed Button and ThemeProvider plus separate data-only token host; direct named loads/CSS resolution and typed closure are not behavioral qualification of all components.",
+  "sourceManifest": {
+    "bytes": 1644,
+    "sha256": "707937f768360ddc0adfee52307abef0bac2545d27a17864969dc976adb0cf64"
+  },
+  "static": {
+    "actualInitialUnpinnedCargoGraphFailRetained": true,
+    "guardTdd": "Actual missing workspace_guard implementation RED; added bounded guard and 19 scoped tests Pass.",
+    "hooks": 19,
+    "policyTdd": "Actual original nine-entry policy refused current admitted export: genuine RED, then 14 scoped tests pass; 19 after independent guard.",
+    "rootBootstrap": {
+      "expects": 125,
+      "pass": 17
+    },
+    "rootChecker": true,
+    "rootFrozenOffline": true,
+    "ui": {
+      "expects": 442,
+      "files": 11,
+      "pass": 56
+    },
+    "workspaceGraph": {
+      "edges": 3,
+      "present": 7,
+      "violations": 0
+    }
+  },
+  "status": "Pass",
+  "ticket": "UI-015",
+  "twoIdenticalActualArchives": true,
+  "verificationLogs": {
+    "actualOriginals": 144,
+    "omittedOnlyExactDigest": 7,
+    "rawRetained": 137
+  },
+  "workspace": {
+    "exactArchiveAndRoles": true,
+    "exactRoles": 41,
+    "first": {
+      "bytes": 51751,
+      "sha256": "38e3750261f830b403f55a66b23e984aebd208d65f651790e17e1ed1289ee375"
+    },
+    "firstActivation": "activated",
+    "guard": {
+      "actualDisposableRefusals": true,
+      "sourceManifestRegAndBound": true,
+      "trackedIgnoredGate": true,
+      "trustedSerializedScope": true,
+      "unitTests": 19
+    },
+    "repeat": {
+      "bytes": 51751,
+      "sha256": "91c75a6a248ababc256b7c6728fee27341e051545a9974d7cb5a1f90b6a3ed31"
+    },
+    "repeatActivation": "unchanged",
+    "sameTargetInodeActual": true
+  }
+}

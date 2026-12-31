@@ -1,0 +1,638 @@
+{
+  "schema": "solace.ui015-independent-packed-expectation.v1",
+  "fixtureId": "ui015-independent-packed-host-2026-12-31",
+  "ticket": "#229 UI-015",
+  "status": "Not run",
+  "scope": "Original synthetic fixture for approved private local UI package artifact qualification. Current accepted source, explicit built data/JS/type/style subpaths; no registry, distribution, editor, external assets, user content, real device or physical screen-reader output. No execution or shared writes.",
+  "basis": {
+    "revision": "789dcd055db7268556c0ece4afa24a949567463e",
+    "tree": "fe7eabee89e26cd7a9690119fd8e0a247e002741",
+    "sourcePins": {
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/Checkbox.tsx": {
+        "bytes": 897,
+        "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+      },
+      "packages/ui/src/IconButton.tsx": {
+        "bytes": 390,
+        "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+      },
+      "packages/ui/src/NotificationRegion.tsx": {
+        "bytes": 3016,
+        "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+      },
+      "packages/ui/src/StatusMessage.tsx": {
+        "bytes": 1573,
+        "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/ToggleButton.tsx": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/notification-state.ts": {
+        "bytes": 4574,
+        "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+      },
+      "packages/ui/src/selection-control.tsx": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "packages/ui/src/status.tsx": {
+        "bytes": 470,
+        "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1268,
+        "sha256": "901af40070bc9670ae5014389a90145282b8c77b799e5181e8e13bdbdea2dbcd"
+      },
+      "packages/ui/tsconfig.json": {
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 331,
+        "sha256": "4f0374faa7a33e005477b75a2d30f48fdde717147616959c6749b8d040d12dc8"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      }
+    },
+    "vendorPins": {
+      "react/package.json": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "react/docs/components/button.md": {
+        "bytes": 15918,
+        "sha256": "f4f76edd68d677689b2cd42237709b72dfc32315462fbe78f10981e234f775bd"
+      },
+      "react/dist/button.d.ts": {
+        "bytes": 1312,
+        "sha256": "b02bdceea9c328fc7c33c51930d3f42eae99c75893a841f7147f4da47dd18df7"
+      },
+      "react/dist/button.js": {
+        "bytes": 927,
+        "sha256": "7ff0a5ca75617df5d2499ed63fb3684b98e1a1c1e0eee9783beca2ebb4558cc7"
+      },
+      "core/package.json": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "core/dist/components/button/button.d.ts": {
+        "bytes": 11465,
+        "sha256": "3fb2c36104bc48a3e1627d2c8090ada10516819c56edb3e683ccd2763405e123"
+      },
+      "core/dist/components/button/button.js": {
+        "bytes": 3748,
+        "sha256": "8459a3e9dd59c63bc32a7db8703011dec76e2aa190fd8db62836f5dc65fb80df"
+      }
+    },
+    "acceptedExports": {
+      "./tokens": "./src/tokens.ts",
+      "./theme.css": "./src/theme.css",
+      "./theme": "./src/ThemeProvider.tsx",
+      "./buttons": "./src/buttons.tsx",
+      "./buttons.css": "./src/buttons.css",
+      "./selection-controls": "./src/selection-controls.tsx",
+      "./selection-controls.css": "./src/selection-controls.css",
+      "./status": "./src/status.tsx",
+      "./status.css": "./src/status.css"
+    }
+  },
+  "targetPlan": "Pinned Bun 1.5.0, exact root frozen dependency closure, independent local Node/Bun or browser token consumer, actual real sandboxed Chromium 156 with local-only asset requests, version-matched @ui-sdk/core/react 0.1.0-beta.26 and React/ReactDOM 19.3.1. Exact final current tool/build/artifact identities to be measured independently.",
+  "deps": {
+    "production": {
+      "@ui-sdk/core": "0.1.0-beta.26",
+      "@ui-sdk/react": "0.1.0-beta.26"
+    },
+    "peer": {
+      "react": "19.3.1"
+    },
+    "cleanHostOwn": {
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "@types/react": "19.3.4",
+      "@types/react-dom": "19.3.0"
+    },
+    "note": "Host ReactDOM and type packages are host/dev, not a token-only input or built UI artifact external. Installed dependency inventory is different from runtime loaded/import graph; verify both precisely. Preserve all existing root lock bytes; no new dependency registration."
+  },
+  "artifactContract": {
+    "name": "solace-ui",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "existingSubpaths": [
+      "./tokens",
+      "./theme.css",
+      "./theme",
+      "./buttons",
+      "./buttons.css",
+      "./selection-controls",
+      "./selection-controls.css",
+      "./status",
+      "./status.css"
+    ],
+    "typedJS": [
+      "./tokens",
+      "./theme",
+      "./buttons",
+      "./selection-controls",
+      "./status"
+    ],
+    "css": [
+      "./theme.css",
+      "./buttons.css",
+      "./selection-controls.css",
+      "./status.css"
+    ],
+    "outputShape": "Five independent entry bundles and declaration closure under dist/<entry>/; four independent opt-in exact-byte CSS files under dist/css; no root/barrel, wildcard, source alias, source TS, unexported direct dist paths, test code, AOT emitter intermediates, engine binaries or registry publish. Explicit regular finite file allowlist derived from generated per-entry closure; exact paths/types reviewed before actual execution.",
+    "expectedModuleInputs": {
+      "tokens": [
+        "packages/ui/src/token-data.ts",
+        "packages/ui/src/tokens.ts"
+      ],
+      "theme": [
+        "packages/ui/src/ThemeProvider.tsx"
+      ],
+      "buttons": [
+        "packages/ui/src/Button.tsx",
+        "packages/ui/src/IconButton.tsx",
+        "packages/ui/src/buttons.tsx"
+      ],
+      "selection-controls": [
+        "packages/ui/src/Checkbox.tsx",
+        "packages/ui/src/ToggleButton.tsx",
+        "packages/ui/src/selection-control.tsx",
+        "packages/ui/src/selection-controls.tsx"
+      ],
+      "status": [
+        "packages/ui/src/NotificationRegion.tsx",
+        "packages/ui/src/StatusMessage.tsx",
+        "packages/ui/src/notification-state.ts",
+        "packages/ui/src/status.tsx"
+      ]
+    },
+    "expectedPerEntryExternalRuntime": {
+      "tokens": [],
+      "theme": [
+        "react",
+        "react/jsx-runtime"
+      ],
+      "buttons": [
+        "@ui-sdk/react/button",
+        "react/jsx-runtime"
+      ],
+      "selection-controls": [
+        "@ui-sdk/react/checkbox",
+        "@ui-sdk/react/toggle",
+        "react/jsx-runtime"
+      ],
+      "status": [
+        "react",
+        "react/jsx-runtime"
+      ]
+    },
+    "caveat": "The exact build tool may express JSX import form differently; qualify exact actual input and runtime import graph per owner predeclared build procedure, not satisfy expected with fake modules. Types may cross local type closure and React types, no other runtime dependency. All per-entry source import paths under approved ui package only, type-only edge classification separate.",
+    "cssExactSourcePaths": [
+      "packages/ui/src/theme.css",
+      "packages/ui/src/buttons.css",
+      "packages/ui/src/selection-controls.css",
+      "packages/ui/src/status.css"
+    ],
+    "refusedLeakage": [
+      "solace-sdk or any old/new engine facade, solace-core/codec/wasm/native, editor/DOM adapter/workspace/app, solace-test-kit, test/fixture/bench, UI source package path alias, raw vendor barrel CSS/global style/reset, undeclared external package names, unexported raw vendor APIs"
+    ],
+    "installedVerification": "Build twice exact output files/hash and tar deterministic if supported/reported. Capture actual sealed archive members, source/render/declaration inventories, clean independent local .tgz install and fresh frozen reinstall same archive; distinguish Bun installer metadata .bun-tag exact SRI and archive regular members. Verify bare installed import resolution paths and no workspace fallback. No reliance on package source aliases or direct relative UI source imports."
+  },
+  "tokenOnly": {
+    "import": "solace-ui/tokens",
+    "runtimeExports": [
+      "SEMANTIC_THEMES",
+      "SEMANTIC_TOKEN_ROLES",
+      "validateSemanticTokens"
+    ],
+    "roles": [
+      "canvas",
+      "surface",
+      "surface-raised",
+      "text",
+      "text-secondary",
+      "border",
+      "focus",
+      "hover",
+      "pressed",
+      "selection",
+      "selection-mark",
+      "solid-surface",
+      "solid-text"
+    ],
+    "themes": {
+      "light": {
+        "canvas": "#ffffff",
+        "surface": "#f5f5f5",
+        "surface-raised": "#ebebeb",
+        "text": "#171717",
+        "text-secondary": "#525252",
+        "border": "#666666",
+        "focus": "#171717",
+        "hover": "#e5e5e5",
+        "pressed": "#d4d4d4",
+        "selection": "#d4d4d4",
+        "selection-mark": "#171717",
+        "solid-surface": "#171717",
+        "solid-text": "#ffffff"
+      },
+      "dark": {
+        "canvas": "#111111",
+        "surface": "#1d1d1d",
+        "surface-raised": "#2a2a2a",
+        "text": "#f5f5f5",
+        "text-secondary": "#c7c7c7",
+        "border": "#a0a0a0",
+        "focus": "#f5f5f5",
+        "hover": "#333333",
+        "pressed": "#414141",
+        "selection": "#414141",
+        "selection-mark": "#f5f5f5",
+        "solid-surface": "#f5f5f5",
+        "solid-text": "#111111"
+      }
+    },
+    "negative": {
+      "input": "Exact light role map except omitted selection-mark",
+      "result": {
+        "ok": false,
+        "reason": "missing-role",
+        "role": "selection-mark"
+      }
+    },
+    "expectedGraph": {
+      "ownerSourceInputs": [
+        "src/token-data.ts",
+        "src/tokens.ts"
+      ],
+      "ownerExternalRuntimeImports": [],
+      "consumerUiInputs": [
+        "installed tokens JS only"
+      ],
+      "forbiddenContributions": [
+        "react",
+        "react-dom",
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "CSS",
+        "engine",
+        "workspace",
+        "test-kit",
+        "other UI entrypoint"
+      ]
+    },
+    "expected": "Actual DOM-free host tokens import and actual token-only browser build/run on exact installed artifact (not loaded from original source). Both compare all 26 exact values, ordered roles and typed negative no fallback. Actual bundler metafile and exact emitted import absence/no CSS output; package peer presence in installed inventory not evidence it loaded."
+  },
+  "hostFixture": {
+    "IDs": {
+      "outsideBefore": "outside-before",
+      "lightRoot": "light-root",
+      "lightButton": "light-action",
+      "darkRoot": "dark-root",
+      "darkButton": "dark-action",
+      "disabledButton": "disabled-action",
+      "outsideAfter": "outside-after",
+      "lightAuthored": "light-authored",
+      "darkAuthored": "dark-authored"
+    },
+    "labels": {
+      "outside-before": "Outside before",
+      "light-action": "Local light draft",
+      "dark-action": "Local dark draft",
+      "disabled-action": "Disabled local draft",
+      "outside-after": "Outside after"
+    },
+    "scopeSetup": "Two actual independent root ThemeProvider with explicit light/dark, no global document theme attributes, same named Button imported from installed public buttons subpath. Host itself explicitly chooses local canvas paint by CSS variables; do not expect ThemeProvider itself to style body or canvas. The two disabled/enabled instances use the same public Button primitive with local no-op or recording actions.",
+    "themeCanvasHostStyle": {
+      "background-color": "var(--solace-canvas, #f6f8fb)",
+      "color": "var(--solace-text, #243b55)"
+    },
+    "hostUnrelatedCSS": {
+      "body": {
+        "margin": "19px",
+        "background-color": "#f7e8d3",
+        "color": "#243b55",
+        "font-family": "monospace",
+        "font-size": "17px",
+        "line-height": "23px"
+      },
+      "#outside-before,#outside-after": {
+        "background-color": "#14645a",
+        "color": "#eafdf7",
+        "border-top-style": "solid",
+        "border-top-width": "3px",
+        "border-top-color": "#8c4a17",
+        "border-radius": "7px",
+        "padding": "5px 11px",
+        "font-family": "sans-serif",
+        "font-weight": "600",
+        "font-size": "15px",
+        "line-height": "21px",
+        "box-sizing": "content-box"
+      },
+      "authorText": {
+        "color": "#2b6e91",
+        "background-color": "#f4d35e",
+        "text": "Original authored sample"
+      }
+    },
+    "expectedComputedUnaffected": {
+      "body": {
+        "marginTop": "19px",
+        "backgroundColor": "rgb(247, 232, 211)",
+        "color": "rgb(36, 59, 85)",
+        "fontFamily": "monospace",
+        "fontSize": "17px",
+        "lineHeight": "23px"
+      },
+      "external": {
+        "backgroundColor": "rgb(20, 100, 90)",
+        "color": "rgb(234, 253, 247)",
+        "borderTopColor": "rgb(140, 74, 23)",
+        "borderTopWidth": "3px",
+        "borderTopStyle": "solid",
+        "borderTopLeftRadius": "7px",
+        "paddingTop": "5px",
+        "paddingLeft": "11px",
+        "fontFamily": "sans-serif",
+        "fontWeight": "600",
+        "fontSize": "15px",
+        "lineHeight": "21px",
+        "boxSizing": "content-box"
+      },
+      "authored": {
+        "color": "rgb(43, 110, 145)",
+        "backgroundColor": "rgb(244, 211, 94)",
+        "text": "Original authored sample"
+      },
+      "outsideThemeVariables": "All 13 --solace-* custom properties empty outside explicit scoped root/unthemed globals. No data-solace-theme on html/body or siblings."
+    },
+    "expectedThemed": {
+      "light": {
+        "canvas": "rgb(255, 255, 255)",
+        "canvasColor": "rgb(23, 23, 23)",
+        "buttonBG": "rgb(245, 245, 245)",
+        "buttonColor": "rgb(23, 23, 23)",
+        "buttonBorder": "rgb(102, 102, 102)",
+        "focusColor": "rgb(23, 23, 23)",
+        "focusStyle": "solid",
+        "focusWidth": "2px",
+        "focusOffset": "3px"
+      },
+      "dark": {
+        "canvas": "rgb(17, 17, 17)",
+        "canvasColor": "rgb(245, 245, 245)",
+        "buttonBG": "rgb(29, 29, 29)",
+        "buttonColor": "rgb(245, 245, 245)",
+        "buttonBorder": "rgb(160, 160, 160)",
+        "focusColor": "rgb(245, 245, 245)",
+        "focusStyle": "solid",
+        "focusWidth": "2px",
+        "focusOffset": "3px",
+        "disabledColor": "rgb(199, 199, 199)",
+        "disabledBG": "rgb(29, 29, 29)"
+      }
+    },
+    "baselineScope": "Host's original HTML/style and actual two root DOM before opt-in CSS; explicit installed theme+buttons CSS applied after baseline. Do not assert exact browser UA button defaults or read expected values from stylesheet during qualification. Snapshot before/after exact host computed fields and identity. No source alias, actual served CSS bytes match archive."
+  },
+  "trace": [
+    {
+      "id": "pre-css",
+      "status": "Not run",
+      "action": "Render host and both roots with no Solace CSS yet, host stylesheet only. Capture own computed global/outside/inline author props and variable absence, actual role/name/native disabled.",
+      "expectedAuthoredUnchanged": true,
+      "expectedLedger": []
+    },
+    {
+      "id": "opt-in-styles",
+      "status": "Not run",
+      "action": "Load exact installed theme.css and buttons.css only. Wait actual CSS load. Compare all fixed host fields and 13 variables per scope; normal plain button surface/text/border. Native role/button name and disabled; no source reset.",
+      "expectedThemeRoots": [
+        "light",
+        "dark"
+      ],
+      "expectedOutsideUnchanged": true,
+      "expectedLedger": []
+    },
+    {
+      "id": "keyboard",
+      "status": "Not run",
+      "actions": [
+        [
+          "Focus outside before as setup",
+          "outside-before",
+          []
+        ],
+        [
+          "Tab",
+          "light-action",
+          []
+        ],
+        [
+          "Enter",
+          "light-action",
+          [
+            "light-action"
+          ]
+        ],
+        [
+          "Space",
+          "light-action",
+          [
+            "light-action",
+            "light-action"
+          ]
+        ],
+        [
+          "Tab",
+          "dark-action",
+          [
+            "light-action",
+            "light-action"
+          ]
+        ],
+        [
+          "Enter",
+          "dark-action",
+          [
+            "light-action",
+            "light-action",
+            "dark-action"
+          ]
+        ],
+        [
+          "Space",
+          "dark-action",
+          [
+            "light-action",
+            "light-action",
+            "dark-action",
+            "dark-action"
+          ]
+        ],
+        [
+          "Tab",
+          "outside-after",
+          [
+            "light-action",
+            "light-action",
+            "dark-action",
+            "dark-action"
+          ]
+        ],
+        [
+          "Shift+Tab",
+          "dark-action",
+          [
+            "light-action",
+            "light-action",
+            "dark-action",
+            "dark-action"
+          ]
+        ]
+      ],
+      "rowShape": [
+        "actor",
+        "expectedActiveId",
+        "expectedLocalActionLedger"
+      ],
+      "expectedFocusedStyle": true,
+      "disabledNeverFocused": true,
+      "actualKeyTrustRequired": true
+    },
+    {
+      "id": "pointer-and-disabled",
+      "status": "Not run",
+      "actions": [
+        {
+          "actor": "Trusted pointer click actual light-action",
+          "expectedLedger": [
+            "light-action",
+            "light-action",
+            "dark-action",
+            "dark-action",
+            "light-action"
+          ],
+          "expectedActive": "light-action or native platform actual focus if consistent; no fabricated focus"
+        },
+        {
+          "actor": "Actual pointer hit disabled-action (coordinate or native test force only to bypass automation auto-wait), not programmatic click",
+          "expectedLedger": [
+            "light-action",
+            "light-action",
+            "dark-action",
+            "dark-action",
+            "light-action"
+          ],
+          "expectedActivePolicy": "never disabled action; no native click/action proposal"
+        }
+      ],
+      "expectedNoEngineCalls": true
+    },
+    {
+      "id": "scoped-theme-switch",
+      "status": "Not run",
+      "action": "Host explicitly switches root light to dark (and root dark to light if desired), compare actual exact new scope variables/button colors and all outside/root/authored identity, restore original. No global body/class/color reset and no new local action ledger.",
+      "expectedInitialRoots": [
+        "light",
+        "dark"
+      ],
+      "expectedSwitchedRoots": [
+        "dark",
+        "dark"
+      ],
+      "expectedRestoredRoots": [
+        "light",
+        "dark"
+      ],
+      "expectedLedger": [
+        "light-action",
+        "light-action",
+        "dark-action",
+        "dark-action",
+        "light-action"
+      ]
+    },
+    {
+      "id": "exact-package-negative",
+      "status": "Not run",
+      "action": "From clean installed consumer try undeclared root `solace-ui`, `solace-ui/unknown`, `solace-ui/src/Button.tsx` and actual existing unexported direct dist path identified from sealed tree. Independently actual runtime refusals and appropriate strict compiler/type-resolution refusal; positive use exact named Button/ThemeProvider/tokens and type-only exports.",
+      "expected": "No undeclared export/alias/raw source or private artifact path resolves. Distinguish physically absent unknown path from physically present private path refusal."
+    },
+    {
+      "id": "engine-leak-control",
+      "status": "Not run",
+      "action": "Disposable untrusted negative source/add exact engine-facade import `solace-sdk` (existing project package, no actual authority invocation). Run same production graph/ownership checker; if using externalized import to let compiler produce actual metadata, keep import in emitted graph and audit refuses actual edge, not mere missing-module build failure. Do not modify package root source or execute/import engine for negative.",
+      "expected": "Actual checker refuses forbidden engine dependency or exact external import with finite graph reason; separately assert source/package lock/approved positive unaffected. No substitute fake module, no publish, no broader engine test."
+    }
+  ],
+  "verification": [
+    "Current exact Git/lock/procedure/fixture and actual build/bundle/tar SHA, all actual regular archive/installed roles and exact independent package manifest; install with only owner-approved local tar/cache and frozen same lock, no script execution. Reconcile new accepted public exports if any intervening serial change before measuring; preserve all prior rows and do not reattribute this nine-entry desk bank.",
+    "Actual owner per-entry build graph inputs, emitted imports, independent no transitive engine/workspace/test-kit/CSS on data token path; actual browser production consumer bundle named Button/theme only, React host/vendor exact version, no eager load other UI entries, exact selected CSS loads and no hidden stylesheet side effect. Scope reflects actual compiler graph and contribution, not merely package.json declarations.",
+    "Actual raw bundle/meta and local browser sandbox/tool identity, only declared local requests/no error, own snapshot of actual computed styles and AX/name/role/disabled/focus, real trusted pointer/keyboard actions and actual no disabled callback, separate local host-only ledger. An explicit configured local agent action may be added only if root authorizes exact installed behavior; otherwise state native fallback and no agent claim.",
+    "All source styles are exact accepted byte-sourced scoped CSS; no global resets or product/editor functionality. Test baseline unthemed body/outside/original authored data and after CSS/theme switch both computed, not inspect expected CSS text alone. Native use explicit forced colors only if actually tested; no broad visual/AT/device claim.",
+    "Exact current/source manifests unchanged unless separately approved registration; unknown export negative and actual engine leakage calibration retained. No silent retries or replacement of Fail/Not run. Reserve hosted root publication to owner after independent final review."
+  ]
+}
