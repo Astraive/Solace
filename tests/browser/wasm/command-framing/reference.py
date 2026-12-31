@@ -50,6 +50,9 @@ def generate():
         key={"id":case,"expectedKind":kind,"stamp":"1","baseRevision":"0","finalRevision":revision,"documentId":json.loads(initial)["documentId"]}
         for name,raw in zip(("initial","command","delta","final"),(initial,command,delta,final),strict=True):
             file=f"{case}-{name}";fixtures[file]=raw;key[name]={"file":file,**pin(raw)}
+        for name,model,rev in (("initialSnapshot",initial,0),("finalSnapshot",final,int(revision))):
+            snapshot=recipe["projection"](json.loads(model),rev)
+            file=f"{case}-{name}";fixtures[file]=snapshot;key[name]={"file":file,**pin(snapshot)}
         # Raw stamp and exact wire shape of command and delta, never rewritten.
         req(command[:4]==b"SDP1" and delta[:4]==b"SCP1" and int.from_bytes(command[12:20],"little")==1 and int.from_bytes(delta[13:21],"little")==1,"accepted-stamp-one")
         case_rows.append(key)

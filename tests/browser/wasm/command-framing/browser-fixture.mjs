@@ -36,6 +36,14 @@ async function exportExact(b,h,expected,ctx){
  while(at<raw.length){const part=b.readChunk(start.transfer,i);const n=Math.min(1048576,raw.length-at);req(part.kind==="chunk"&&part.index===i&&part.total===raw.length&&part.bytes.byteLength===n,"actual-export-chunk");raw.set(part.bytes,at);at+=n;i++;req(part.end===(at===raw.length),"actual-export-end");}
  const end=b.completeTransfer(start.transfer);req(end.kind==="complete"&&end.total===raw.length&&end.completion===null,"actual-export-complete");eq(contextOnly(end.context),ctx,"actual-export-complete-context");exact(raw,expected,"actual-full-canonical-model");return {...await pin(raw),chunks:i,context:ctx};
 }
+async function snapshotExact(b,h,expected,ctx){
+ const start=b.beginSnapshot(h);req(start.kind==="started"&&start.total===expected.byteLength,"actual-snapshot-start");eq(contextOnly(start.context),ctx,"snapshot-context");
+ const raw=new Uint8Array(start.total);let at=0,i=0;
+ while(at<raw.length){const part=b.readChunk(start.transfer,i),n=Math.min(1048576,raw.length-at);req(part.kind==="chunk"&&part.index===i&&part.total===raw.length&&part.bytes.byteLength===n,"actual-snapshot-chunk");raw.set(part.bytes,at);at+=n;i++;req(part.end===(at===raw.length),"actual-snapshot-end");}
+ const end=b.completeTransfer(start.transfer);req(end.kind==="complete"&&end.total===raw.length&&end.completion!==null,"actual-snapshot-complete");eq(contextOnly(end.context),ctx,"snapshot-complete-context");exact(raw,expected,"actual-full-sps1");
+ // Capture only; this measurement host does not install a renderer or adopt.
+ return {...await pin(raw),chunks:i,context:ctx};
+}
 function closed(b,h){req(b.close(h).kind==="closed","actual-close");req(ok(b.liveDocumentCount(),"live-after-close")===0,"no-live-after-close");req(b.teardown().kind==="closed","actual-teardown");req(ok(b.liveDocumentCount(),"live-after-teardown")===0,"no-live-after-teardown");return {close:"closed",teardown:"closed",liveAfter:0};}
 function clock(){const v=performance.now();req(Number.isFinite(v)&&v>=0,"invalid-clock");return v;}
 async function convert(raw,role,arm,expected){
@@ -60,11 +68,12 @@ async function dispatchActual(b,h,held,command,caseRow,arm,measure=true){
  eq(contextOnly(result.context).revision,actual.revision,"actual-result-revision");
  const continuity=b.checkPatchContinuity(held,result);eq(continuity,{kind:caseRow.expectedKind==="changed"?"contiguous-to-stage":"no-change"},"actual-continuity");
  const model=await exportExact(b,h,env.inputs[caseRow.final.file],contextOnly(actual));
- return {command:transfer.evidence??null,delta:converted.evidence??null,kind:result.kind,projection:result.projection??null,patch:structural,context:contextOnly(actual),model,continuity};
+ const snapshot=await snapshotExact(b,h,env.inputs[caseRow.finalSnapshot.file],contextOnly(actual));
+ return {command:transfer.evidence??null,delta:converted.evidence??null,kind:result.kind,projection:result.projection??null,patch:structural,context:contextOnly(actual),model,snapshot,continuity};
 }
 window.prepare=async({approved,manifest,inputs})=>{
  const base=new URL("/dist/",location.origin).href, all=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,from64(v)]));
- for(const c of manifest.cases)for(const key of ["initial","command","delta","final"])await checkPin(all[c[key].file],c[key],"original-"+key);
+ for(const c of manifest.cases)for(const key of ["initial","command","delta","final","initialSnapshot","finalSnapshot"])await checkPin(all[c[key].file],c[key],"original-"+key);
  await checkPin(all[manifest.ordinaryInvalid.file],manifest.ordinaryInvalid,"original-invalid");
  const mod=await loader(approved,base);env={approved,manifest,inputs:all,mod,base};
  const samples=Array.from({length:513},()=>clock()), steps=samples.slice(1).map((x,i)=>x-samples[i]);req(steps.every(x=>x>=0)&&steps.some(x=>x>0),"unresolved-clock");
@@ -73,7 +82,7 @@ window.prepare=async({approved,manifest,inputs})=>{
 window.attempt=async(caseId,arm)=>{
  const caseRow=env.manifest.cases.find(x=>x.id===caseId);req(caseRow&&["baseline","candidate"].includes(arm),"attempt-identity");
  const {b,h,context}=await fresh(caseRow);
- try{const initial=await exportExact(b,h,env.inputs[caseRow.initial.file],contextOnly(context));const result=await dispatchActual(b,h,context,env.inputs[caseRow.command.file],caseRow,arm,true);const cleanup=closed(b,h);return {status:"Pass",caseId,arm,initial,...result,cleanup};}
+ try{const initial=await exportExact(b,h,env.inputs[caseRow.initial.file],contextOnly(context));const initialSnapshot=await snapshotExact(b,h,env.inputs[caseRow.initialSnapshot.file],contextOnly(context));const result=await dispatchActual(b,h,context,env.inputs[caseRow.command.file],caseRow,arm,true);const cleanup=closed(b,h);return {status:"Pass",caseId,arm,initial,initialSnapshot,...result,cleanup};}
  catch(e){try{b.teardown();}catch{} throw e;}
 };
 window.negativeControls=async()=>{
