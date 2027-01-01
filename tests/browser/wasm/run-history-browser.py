@@ -155,7 +155,14 @@ def main():
                             page.on("request",lambda e:requests.append(e.url))
                             page.goto(origin+"/",wait_until="load",timeout=60000)
                             page.wait_for_function(f"typeof window.{entry}==='function'",timeout=30000)
-                            observed=page.evaluate(f"input=>window.{entry}(input)",payload)
+                            try:
+                                observed=page.evaluate(f"input=>window.{entry}(input)",payload)
+                            except Exception:
+                                try:current["cleanupAttempts"]=page.evaluate("window.historyCleanupAttempts??[]")
+                                except Exception:current["cleanupAttemptsUnavailable"]=True
+                                raise
+                            current["cleanupAttempts"]=observed["cleanupAttempts"]
+                            assert len(current["cleanupAttempts"])==4 and all(x["kind"]=="closed" for x in current["cleanupAttempts"])
                             output=out/f"{case}-actual-observation.json"
                             output.write_text(json.dumps(observed,indent=2,sort_keys=True)+"\n")
                             current["observationSha256"]=digest(output.read_bytes());current["observationBytes"]=output.stat().st_size

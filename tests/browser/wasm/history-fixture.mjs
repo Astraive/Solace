@@ -10,6 +10,20 @@ const ok=(r,label)=>{check(r.kind==="ok",label);return r.value;};
 const refused=(r,code,label)=>{check(r.kind==="refused"&&r.diagnostic.code===code,label);return r.diagnostic;};
 const opened=(r,label)=>{check(r.kind==="opened",label);return r.handle;};
 const closed=(r,label)=>check(r.kind==="closed",label);
+// Test-owned cleanup ledger. Claim each local handle/owner before calling
+// this helper, record the actual finite result, and never retry an
+// uncertain/refused release. A later cleanup is still attempted once.
+function cleanupCall(attempts,label,call){
+  let result;
+  try{result=call();}
+  catch{attempts.push({label,kind:"threw"});throw Error("fixture-"+label+"-cleanup-threw");}
+  attempts.push({label,kind:result.kind,...(result.diagnostic?{code:result.diagnostic.code}:{})});
+  closed(result,label);
+}
+function finishCleanup(attempt){
+  try{attempt();return true;}catch{return false;}
+}
+
 const witness=async b=>({bytes:b.byteLength,sha256:await sha(b),hex:hex(b)});
 const contextOnly=({lineage,...rest})=>rest;
 async function load(approved,base){
@@ -89,7 +103,8 @@ window.runHistory=async({approved,bank,inputs,pins})=>{
   const b=init.binding,A=bytes(inputs.A),B=bytes(inputs.B),edit=bytes(inputs.edit),patch=bytes(inputs.patch);
   const modelA=JSON.parse(decode.decode(A)),modelB=JSON.parse(decode.decode(B));
   const history=[],snapshots=[],exports=[],negative={};
-  let h=null,other=null,otherHandle=null,teardownAttempted=false;
+  let h=null,other=null,otherHandle=null,teardownAttempted=false,originalFailure=null;
+  const cleanupAttempts=[];window.historyCleanupAttempts=cleanupAttempts;
   try{
     h=opened(b.openKnownPortable(A),"open");
     eq(ok(b.liveDocumentCount(),"live1"),1,"live1");
@@ -124,7 +139,8 @@ window.runHistory=async({approved,bank,inputs,pins})=>{
     refused(b.replayHistory(h,foreign,"undo"),"invalid-history-context","foreign-replay");
     refused(other.readHistoryBytes(initialRead),"invalid-history-receipt","foreign-receipt");
     refused(b.readHistoryState(otherHandle,held),"invalid-handle","foreign-handle");
-    closed(other.close(otherHandle),"foreign-close");otherHandle=null;closed(other.teardown(),"foreign-teardown");other=null;
+    const foreignHandle=otherHandle;otherHandle=null;cleanupCall(cleanupAttempts,"foreign-close",()=>other.close(foreignHandle));
+    const foreignOwner=other;other=null;cleanupCall(cleanupAttempts,"foreign-teardown",()=>foreignOwner.teardown());
     await observation(1,held,"undo");await observation(2,held,"redo");
     const ordinary=b.dispatch(h,held.lineage,edit);
     check(ordinary.kind==="accepted"&&ordinary.projection==="compact","ordinary-accepted");
@@ -169,15 +185,25 @@ window.runHistory=async({approved,bank,inputs,pins})=>{
     await observation(8,held,"read");await observation(9,held,"boundary");await observation(10,held,"redo");
     const exB=await receive(b,b.beginExport(h,target),pins.B,"export-b3");
     eq(hex(exB.raw),hex(B),"export-b3-exact");exports.push(exB.witness);
-    const old=h;closed(b.close(h),"close");h=null;
+    const old=h;h=null;cleanupCall(cleanupAttempts,"close",()=>b.close(old));
     refused(b.readHistoryState(old,held),"invalid-handle","closed-history");
     eq(await witness(ok(b.readHistoryBytes(undone),"retained-history")),bank.rows[4].response,"retained-raw");
-    eq(ok(b.liveDocumentCount(),"live0"),0,"live0");teardownAttempted=true;closed(b.teardown(),"teardown");
-    return {history,snapshots,exports,negative,ordinary:{raw:await witness(actualPatch),stagedBeforeCarry:true,implicitCapture:false,context:contextOnly(ordinary.context)},liveAfterClose:0,closed:true,foreignClosed:true};
-  }finally{
-    if(other){if(otherHandle)other.close(otherHandle);other.teardown();}
-    if(h)b.close(h);
-    if(!teardownAttempted){teardownAttempted=true;b.teardown();}
+    eq(ok(b.liveDocumentCount(),"live0"),0,"live0");teardownAttempted=true;cleanupCall(cleanupAttempts,"teardown",()=>b.teardown());
+    return {history,snapshots,exports,negative,ordinary:{raw:await witness(actualPatch),stagedBeforeCarry:true,implicitCapture:false,context:contextOnly(ordinary.context)},liveAfterClose:0,closed:true,foreignClosed:true,cleanupAttempts};
+  }catch(error){originalFailure=error;throw error;}
+  finally{
+    let allClosed=true;
+    const attempt=(label,fn)=>{if(!finishCleanup(()=>cleanupCall(cleanupAttempts,label,fn)))allClosed=false;};
+    if(other){
+      const owner=other;other=null;
+      if(otherHandle){const token=otherHandle;otherHandle=null;attempt("finally-foreign-close",()=>owner.close(token));}
+      attempt("finally-foreign-teardown",()=>owner.teardown());
+    }
+    if(h){const token=h;h=null;attempt("finally-close",()=>b.close(token));}
+    if(!teardownAttempted){teardownAttempted=true;attempt("finally-teardown",()=>b.teardown());}
+    // Keep the original fixture failure while separately recording every
+    // one-shot cleanup disposition in the browser-owned ledger.
+    if(!allClosed&&!originalFailure)throw Error("fixture-cleanup-failed");
   }
 };
 
@@ -204,7 +230,8 @@ window.runActiveTyping=async({approved,typing,inputs})=>{
   const options={artifactBaseUrl:base,approvedRecord:approved,requestedFamilies:approved.manifest.actualFamilies.slice()};
   const init=await mod.initializeHistory(options);check(init.kind==="ready","typing-init");
   const b=init.binding,A=bytes(inputs.A),original=JSON.parse(decode.decode(A));
-  let h=null,other=null,otherHandle=null,teardownAttempted=false;
+  let h=null,other=null,otherHandle=null,teardownAttempted=false,originalFailure=null;
+  const cleanupAttempts=[];window.historyCleanupAttempts=cleanupAttempts;
   const history=[],snapshots=[],ordinary=[],controls={};
   try{
     h=opened(b.openKnownPortable(A),"typing-open");
@@ -267,7 +294,8 @@ window.runActiveTyping=async({approved,typing,inputs})=>{
     for(const step of typing.commandSequence.slice(0,2))foreign=(await edit(other,otherHandle,foreign,step,foreignView)).next;
     eq(contextOnly(foreign),contextOnly(held),"typing-foreign-lexical");
     controls.foreignBoundary=refused(b.endTypingRun(h,foreign),"invalid-history-context","typing-foreign-boundary");
-    closed(other.close(otherHandle),"typing-other-close");otherHandle=null;closed(other.teardown(),"typing-other-teardown");other=null;
+    const foreignHandle=otherHandle;otherHandle=null;cleanupCall(cleanupAttempts,"typing-other-close",()=>other.close(foreignHandle));
+    const foreignOwner=other;other=null;cleanupCall(cleanupAttempts,"typing-other-teardown",()=>foreignOwner.teardown());
     const boundary=await observe(2);await observe(2,true);await observe(3);
     check(boundary.kind==="typing-run-ended"&&boundary.context.revision==="2","typing-active-boundary");
     a=await edit(b,h,held,typing.commandSequence[2],staged);held=a.next;ordinary.push(a.witness);
@@ -279,12 +307,22 @@ window.runActiveTyping=async({approved,typing,inputs})=>{
       await capture(Number(restored.context.revision),true);
     }
     await observe(9);
-    closed(b.close(h),"typing-close");h=null;eq(ok(b.liveDocumentCount(),"typing-live0"),0,"typing-live0");
-    teardownAttempted=true;closed(b.teardown(),"typing-teardown");
-    return {history,snapshots,ordinary,controls,liveAfterClose:0,closed:true,ordinaryImplicitCapture:false};
-  }finally{
-    if(other){if(otherHandle)other.close(otherHandle);other.teardown();}
-    if(h)b.close(h);
-    if(!teardownAttempted){teardownAttempted=true;b.teardown();}
+    const live=h;h=null;cleanupCall(cleanupAttempts,"typing-close",()=>b.close(live));eq(ok(b.liveDocumentCount(),"typing-live0"),0,"typing-live0");
+    teardownAttempted=true;cleanupCall(cleanupAttempts,"typing-teardown",()=>b.teardown());
+    return {history,snapshots,ordinary,controls,liveAfterClose:0,closed:true,ordinaryImplicitCapture:false,cleanupAttempts};
+  }catch(error){originalFailure=error;throw error;}
+  finally{
+    let allClosed=true;
+    const attempt=(label,fn)=>{if(!finishCleanup(()=>cleanupCall(cleanupAttempts,label,fn)))allClosed=false;};
+    if(other){
+      const owner=other;other=null;
+      if(otherHandle){const token=otherHandle;otherHandle=null;attempt("finally-foreign-close",()=>owner.close(token));}
+      attempt("finally-foreign-teardown",()=>owner.teardown());
+    }
+    if(h){const token=h;h=null;attempt("finally-close",()=>b.close(token));}
+    if(!teardownAttempted){teardownAttempted=true;attempt("finally-teardown",()=>b.teardown());}
+    // Keep the original fixture failure while separately recording every
+    // one-shot cleanup disposition in the browser-owned ledger.
+    if(!allClosed&&!originalFailure)throw Error("fixture-cleanup-failed");
   }
 };
