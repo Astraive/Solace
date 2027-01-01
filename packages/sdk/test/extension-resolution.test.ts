@@ -2,17 +2,17 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { SDK_SESSION_CONTRACT, registerExtensions, openRegisteredSession, invokeRegisteredCommand, attachChanges,
-  type ExtensionManifest, type ExtensionBindingCapabilities, type ExtensionCompatibility,
+  type ExtensionManifest, type ExtensionBindingCapabilities, type ExtensionCompatibility, type RegistrationRefusalReason,
   type BindingContext, type BindingFactory, type BindingOperation, type BindingDelivery, type BindingCommandReply,
   type CommandBatch, type CompactDeliveryV1, type ProjectionBlock, type ProjectionSnapshot, type ScopedSessionBinding } from "../src/index.js";
-import { resolveExtensionPlan, type ExtensionPlanEntry, type ExtensionPeer, type ExtensionPlanRefusal } from "../src/extension-resolution.js";
+import { resolveExtensionPlan, type ExtensionPlanEntry, type ExtensionPeer, type ExtensionPlanRefusal, type ExtensionPlanDiagnostic, type ResolvedExtension } from "../src/extension-resolution.js";
 
 type Spec={id:string;revision:number;priority:number;peers:readonly ExtensionPeer[]};
-type SemanticExpected={reason:string;participants?:readonly string[];owner?:string;peer?:string;minRevision?:number;
-  maxRevision?:number;selectedRevision?:number|null;cycles?:readonly (readonly string[])[];excluded?:readonly string[];registrationReason?:string};
+type SemanticExpected={reason:ExtensionPlanDiagnostic["code"];participants?:readonly string[];owner?:string;peer?:string;minRevision?:number;
+  maxRevision?:number;selectedRevision?:number|null;cycles?:readonly (readonly string[])[];excluded?:readonly string[];registrationReason?:RegistrationRefusalReason};
 type Negative={id:string;entries?:readonly Spec[];expected:SemanticExpected};
 type Oracle={schema:string;status:string;literalManifestCommon:Omit<ExtensionManifest,"id"|"revision">;
-  positive:{entries:readonly Spec[];permutations:readonly (readonly string[])[];expected:{order:readonly string[];orderRows:readonly unknown[];genuineRegistryOrder:readonly string[]}};
+  positive:{entries:readonly Spec[];permutations:readonly (readonly string[])[];expected:{order:readonly string[];orderRows:readonly ResolvedExtension[];genuineRegistryOrder:readonly string[]}};
   negative:readonly Negative[]};
 const raw=readFileSync(new URL("../../../tests/fixtures/sdk/extension-resolution-v1/expectations.json",import.meta.url));
 const bank=JSON.parse(raw.toString("utf8")) as Oracle;
@@ -80,14 +80,15 @@ function negativeCase(row:Negative):ExtensionPlanEntry[]{
   }
 }
 function checkSemantic(result:ExtensionPlanRefusal,expected:SemanticExpected){
-  const d=result.diagnostic;expect(d.code).toBe(expected.reason as typeof d.code);
+  const d=result.diagnostic;expect(d.code).toBe(expected.reason);
   if(expected.participants)expect(d.participants).toEqual(expected.participants);
   if(expected.owner!==undefined||expected.peer!==undefined){
-    expect("owner" in d&&d.owner).toBe(expected.owner);expect("peer" in d&&d.peer).toBe(expected.peer);
+    expect("owner" in d&&d.owner).toBe(required(expected.owner));expect("peer" in d&&d.peer).toBe(required(expected.peer));
     expect(d.participants).toEqual([...new Set([required(expected.owner),required(expected.peer)])].sort());
   }
   if(expected.minRevision!==undefined){
-    expect("required" in d&&d.required).toEqual({minRevision:expected.minRevision,maxRevision:expected.maxRevision});
+    expect("required" in d&&d.required).toEqual({minRevision:expected.minRevision,maxRevision:required(expected.maxRevision)});
+    if(expected.selectedRevision===undefined)throw Error("missing independent selected revision");
     expect("selectedRevision" in d&&d.selectedRevision).toBe(expected.selectedRevision);
   }
   if(expected.cycles){expect("cycles" in d&&d.cycles).toEqual(expected.cycles);for(const id of expected.excluded??[])expect(d.participants).not.toContain(id);}
@@ -102,8 +103,8 @@ test("independent exact graph bank preserves six shuffled plans and genuine regi
     const input=order.map(id=>entry(required(bank.positive.entries.find(s=>s.id===id))));
     const prior=structuredClone(input);const result=resolveExtensionPlan(h.factory,declaration,input);
     if(result.kind!=="resolved")throw Error("expected real registry");
-    expect(result.plan.order).toEqual(bank.positive.expected.orderRows);expect(result.plan.order.map(x=>x.id)).toEqual(bank.positive.expected.order);
-    expect(result.registry.extensions.map(x=>x.id)).toEqual(bank.positive.expected.genuineRegistryOrder);
+    expect(result.plan.order).toEqual(bank.positive.expected.orderRows);expect(result.plan.order.map(x=>x.id)).toEqual([...bank.positive.expected.order]);
+    expect(result.registry.extensions.map(x=>x.id)).toEqual([...bank.positive.expected.genuineRegistryOrder]);
     expect(result.registry.extensions.map(x=>x.revision)).toEqual(result.plan.order.map(x=>x.revision));
     expect(deepFrozen(result.plan)).toBe(true);expect(input).toEqual(prior);expect(h.ledger()).toEqual({opens:0,proposals:0,presentations:0,ports:[]});
     results.push({inputOrder:[...order],plan:result.plan,registryOrder:result.registry.extensions.map(x=>({id:x.id,revision:x.revision})),frozen:deepFrozen(result.plan),beforeOpen:h.ledger()});selected=result;
@@ -148,7 +149,7 @@ test("all independently pinned graph refusals leave an already-open exact genuin
 });
 
 test("additional finite refusal shapes, priority never bypasses actual registry and no accessors read",()=>{
-  const h=host(),cases:{id:string;input:readonly ExtensionPlanEntry[];code:string;registrationReason?:string}[]=[
+  const h=host(),cases:{id:string;input:readonly ExtensionPlanEntry[];code:ExtensionPlanDiagnostic["code"];registrationReason?:RegistrationRefusalReason}[]=[
     {id:"zero-revision",input:[entry(spec("example.zero",0))],code:"invalid-plan"},
     {id:"zero-peer-revision",input:[entry(spec("example.zero",1,0,[peer("example.other","optional",0,1)]))],code:"invalid-plan"},
     {id:"nan-priority",input:[entry(spec("example.invalid",1,Number.NaN))],code:"invalid-plan"},
@@ -162,7 +163,7 @@ test("additional finite refusal shapes, priority never bypasses actual registry 
   let accessorReads=0;
   const trapped={manifest:manifest(spec("example.trap")),priority:0,get peers():readonly ExtensionPeer[]{accessorReads++;throw Error("must not read");}};
   cases.push({id:"accessor",input:[trapped],code:"invalid-plan"});
-  const results=cases.map(row=>{const denied=refusal(resolveExtensionPlan(h.factory,declaration,row.input));expect(denied.diagnostic.code).toBe(row.code as typeof denied.diagnostic.code);
+  const results=cases.map(row=>{const denied=refusal(resolveExtensionPlan(h.factory,declaration,row.input));expect(denied.diagnostic.code).toBe(row.code);
     if(row.registrationReason)expect("registrationReason" in denied.diagnostic&&denied.diagnostic.registrationReason).toBe(row.registrationReason);
     return {id:row.id,diagnostic:denied.diagnostic};});
   expect(accessorReads).toBe(0);expect(h.ledger()).toEqual({opens:0,proposals:0,presentations:0,ports:[]});
@@ -192,4 +193,26 @@ test("planning accepted executable descriptors does not call proposal, presentat
   expect(result.plan.order).toEqual([{id,revision:1,priority:0,peers:[]}]);expect(result.registry.extensions[0]?.commands[0]?.id).toBe(id+".append");
   expect(result.registry.extensions[0]?.renderers[0]?.id).toBe(id+".present");
   observed("no-planning-callbacks",{plan:result.plan,registry:result.registry.extensions,ledger:h.ledger()});
+});
+
+test("empty plan, identical duplicate and actual registry identity drift cannot expose partial or mismatched registry",()=>{
+  const h=host(),empty=resolveExtensionPlan(h.factory,declaration,[]);
+  if(empty.kind!=="resolved")throw Error("empty host-selected graph refused");
+  expect(empty.plan.order).toEqual([]);expect(empty.registry.extensions).toEqual([]);
+  const duplicated=entry(spec("example.same"));const same=refusal(resolveExtensionPlan(h.factory,declaration,[duplicated,duplicated]));
+  expect(same.diagnostic).toEqual({code:"duplicate-extension-id",participants:["example.same"],revisions:[1,1]});
+  // Trusted adversarial host fixture: actual descriptor identity changes
+  // between graph inspection and the genuine registry's own admission.
+  // Do not claim security against arbitrary Proxy code; refuse only the
+  // resulting mismatched actual registry before exposing any plan/session.
+  let identityReads=0;const original=manifest(spec("example.original"));
+  const drift=new Proxy(original,{getOwnPropertyDescriptor(target,key){
+    const d=Reflect.getOwnPropertyDescriptor(target,key);
+    if(key==="id"&&d&&"value"in d){identityReads++;if(identityReads>1)return {...d,value:"example.substituted"};}
+    return d;
+  }});
+  const denied=refusal(resolveExtensionPlan(h.factory,declaration,[{manifest:drift,priority:0,peers:[]}]));
+  expect(denied.diagnostic).toEqual({code:"registration-mismatch",participants:["example.original"]});
+  expect(identityReads).toBe(2);expect(h.ledger()).toEqual({opens:0,proposals:0,presentations:0,ports:[]});
+  observed("actual-registry-drift",{empty:empty.plan,identicalDuplicate:same.diagnostic,denied:denied.diagnostic,identityReads,ledger:h.ledger()});
 });
