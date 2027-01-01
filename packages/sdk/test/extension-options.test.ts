@@ -55,7 +55,7 @@ function host(){
       ports.push(port);return port;
     }
   };
-  return {factory,ports,ledger():Ledger{return {opens,captures,subscribes,invokes,detaches,releases,proposalCalls,presentationCalls};}};
+  return {factory,ports,noteProposal(){proposalCalls++;},notePresentation(){presentationCalls++;},ledger():Ledger{return {opens,captures,subscribes,invokes,detaches,releases,proposalCalls,presentationCalls};}};
 }
 type Host=ReturnType<typeof host>;
 function resolve(h:Host,overrides:readonly ExtensionOptionOverride[]=f.Aoverrides,
@@ -284,4 +284,29 @@ test("single-read kind classification uses one exact own definition snapshot",()
   expect(result.kind).toBe("resolved");expect(kindReads).toBe(1);
   if(result.kind==="resolved")expect(result.plan.initial).toEqual(f.A0);
   expect(h.ledger()).toEqual(f.ledgerZero);
+});
+
+test("genuine registered proposal and renderer callbacks are never invoked by local option planning or update",async()=>{
+  const h=host(),extensionId="example.option-actual-callback",presentationOwner={};
+  const source=required(f.entries.find(x=>x.manifest.id===base));
+  const entry:ExtensionPlanEntry={manifest:{...source.manifest,id:extensionId,revision:1,
+    blocks:[{id:extensionId+".paragraph",blockType:"paragraph"}],
+    commands:[{id:extensionId+".append",operations:["replace-text"],propose(){h.noteProposal();throw Error("must not propose");}}],
+    renderers:[{id:extensionId+".present",blockType:"paragraph",target:"example.local",present(){h.notePresentation();throw Error("must not present");}}]},priority:0,peers:[]};
+  const capabilities={...f.capabilities,presentation:[{target:"example.local",owner:presentationOwner}]};
+  const result=resolveExtensionOptions(h.factory,capabilities,[entry],[{extensionId,revision:1,
+    options:[{kind:"boolean",key:"show-label",effect:"presentation",runtime:"local",defaultValue:true}]}],[]);
+  if(result.kind!=="resolved")throw Error("expected genuine callback-bearing registration");
+  expect(h.ledger()).toEqual(f.ledgerZero);
+  const opened=await openConfiguredSession(result.plan,bank.actualLifecycle.request),{session,configuration}=opened;
+  try{
+    const stream=await attachChanges(session),context=stream.context,view=stream.view,held=required(configuration.snapshot);
+    const update=configuration.reconfigure(held,[owner(extensionId,"show-label",false)]);
+    expect(update.kind).toBe("updated");
+    expect(configuration.snapshot).toEqual({options:[{extensionId,revision:1,values:[{key:"show-label",value:false,effect:"presentation",runtime:"local"}]}]});
+    expect(stream.context).toBe(context);expect(stream.view).toBe(view);expect(session.state).toBe("ready");
+    expect(h.ledger()).toEqual(f.ledgerReady);configuration.dispose();expect(h.ledger()).toEqual(f.ledgerReady);
+    await session.dispose();expect(h.ledger()).toEqual(f.ledgerDone);
+    observed("actual-callback-counters",{update,context,view,ledger:h.ledger()});
+  }finally{configuration.dispose();await session.dispose();}
 });
