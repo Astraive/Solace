@@ -1,0 +1,1181 @@
+{
+  "schema": "solace-independent-core046-explicit-native-operation-trace-v1",
+  "issue": 155,
+  "status": "Expected only; Not run. Independent literal fixture and bounded test candidate; no alteration of accepted source or runtime.",
+  "basis": {
+    "revision": "9a1a1e8e88126939ff745401b4e7d2782bced1fc",
+    "tree": "0939d2d3fe52b9062121a7be44c7083c06a6f937",
+    "pins": [
+      {
+        "path": "Cargo.toml",
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      {
+        "path": "crates/solace-core/Cargo.toml",
+        "mode": "100644",
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      {
+        "path": "crates/solace-core/src/lib.rs",
+        "mode": "100644",
+        "blob": "9d632c49214d8843c2ba16a751f3bcdb3253c6c8",
+        "bytes": 3070,
+        "sha256": "b093fc5215f165b32b8c0117141948568e3323e08dc9fd60d484ebe3eb611bdb"
+      },
+      {
+        "path": "crates/solace-core/src/model.rs",
+        "mode": "100644",
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      {
+        "path": "crates/solace-core/src/block_schema.rs",
+        "mode": "100644",
+        "blob": "1075adf2c6af934d2dbbe8e51878fa3f8afd1633",
+        "bytes": 27908,
+        "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+      },
+      {
+        "path": "crates/solace-core/src/rich_text.rs",
+        "mode": "100644",
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      {
+        "path": "crates/solace-core/src/guarded_session.rs",
+        "mode": "100644",
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      {
+        "path": "crates/solace-core/src/transactions.rs",
+        "mode": "100644",
+        "blob": "4873be647115d2af0697390e1125afa44211ea26",
+        "bytes": 33173,
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      {
+        "path": "crates/solace-core/src/transaction_input.rs",
+        "mode": "100644",
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      {
+        "path": "crates/solace-core/src/transaction_error.rs",
+        "mode": "100644",
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      {
+        "path": "crates/solace-core/src/transaction_handoff.rs",
+        "mode": "100644",
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      {
+        "path": "crates/solace-core/src/change_sets.rs",
+        "mode": "100644",
+        "blob": "29776313dc98525c037bf73b2cbfd1eb0ca72d11",
+        "bytes": 26335,
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      {
+        "path": "crates/solace-core/src/change_sets/fixture_trace.rs",
+        "mode": "100644",
+        "blob": "0ea6cb938f218e802f2f4305ec94cb1c09c52f37",
+        "bytes": 18533,
+        "sha256": "e11245c4e43164430f8950d069eec53513fc33ca7e6baac246f5bb05be5c56ec"
+      },
+      {
+        "path": "crates/solace-core/src/undo.rs",
+        "mode": "100644",
+        "blob": "4a6c125234245918b2d342fd1fdcef6e96a26977",
+        "bytes": 40221,
+        "sha256": "fde0f0bbd80a757ee5a47fefde28c816831f5c6cc24de52a3e77461818aa3ab0"
+      },
+      {
+        "path": "crates/solace-core/src/block_store.rs",
+        "mode": "100644",
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      {
+        "path": "crates/solace-core/src/selection_mapping.rs",
+        "mode": "100644",
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      {
+        "path": "crates/solace-core/src/text_offsets.rs",
+        "mode": "100644",
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      {
+        "path": "crates/solace-core/tests/guarded_session.rs",
+        "mode": "100644",
+        "blob": "b41176dcee9b9adceea1c9d523759d05bbdf0ab9",
+        "bytes": 7691,
+        "sha256": "25f5ad26bdd85d7d36fa0a599eef3baf720788f056d5be103024a6da22ec67c9"
+      },
+      {
+        "path": "crates/solace-core/tests/trace_replay.rs",
+        "mode": "100644",
+        "blob": "d284471c5d3bbe5909f10594a21a04911b062282",
+        "bytes": 41481,
+        "sha256": "6b53ddd11f2b53b065ca2348b9a2405f87ad2d676d511f3a54c06bfa2b68cf74"
+      },
+      {
+        "path": "crates/solace-core/tests/trace_replay_fixtures/manifest-v1.json",
+        "mode": "100644",
+        "blob": "2f5a79bd41764d71347351fa587a8ed2619463db",
+        "bytes": 3115,
+        "sha256": "f54e84fe264c86280eb8667935f68bc393ac020e3dd25e83abd824f1890769c5"
+      },
+      {
+        "path": "crates/solace-core/src/transaction_metadata.rs",
+        "mode": "100644",
+        "blob": "4f442af647473a9f8828754f7e346d035830504f",
+        "bytes": 10257,
+        "sha256": "263e0fb11bad941ef1f341e57c38c842618d837463c7dd32d2ad1523dabf2b5c"
+      }
+    ]
+  },
+  "scope": {
+    "paths": [
+      "docs/architecture/decisions/operation-replay.md",
+      "tests/fixtures/editor/operation-replay.json",
+      "crates/solace-core/tests/operation_replay.rs",
+      "crates/solace-core/tests/support/operation_replay_candidate.rs"
+    ],
+    "candidateOnly": true,
+    "noGeneralWireAuthority": true,
+    "allowed": [
+      "whole unmarked known text leaf replace",
+      "known heading level property replacement"
+    ],
+    "disallowed": [
+      "structural editing",
+      "mark edits",
+      "partial offsets",
+      "history serialization",
+      "generic inverse synthesis",
+      "schema/profile adoption",
+      "foreign session authority",
+      "authentication"
+    ],
+    "bounds": {
+      "frameBytes": 8192,
+      "forwardStepsMin": 1,
+      "forwardStepsMax": 4,
+      "textBytesPerValue": 256,
+      "idAscii": "[A-Za-z0-9_-]{1,32}",
+      "witnessBlocks": 16,
+      "witnessTotalTextBytes": 4096,
+      "witnessLeafBytes": 256,
+      "witnessRunsPerLeaf": 32
+    },
+    "parseOrder": "Frame bound and exact LF grammar; canonical header and literal supported schema/profile; canonical revision and checked successor; finite distinct forward targets, exact typed changing rows; independently supplied inverse exact reverse swapped values. Candidate semantic witness/target checks before dispatch. No authentication claim. Both checked base+1 and successor+1 must fit u64 for explicit inverse; direct typed construction shares encoded 8192-byte cap."
+  },
+  "fixture": {
+    "documentId": "qa-trace-046",
+    "schema": "solace.review-core@1",
+    "profile": "core-validation-v1",
+    "initialModel": {
+      "roots": [
+        "G",
+        "Q"
+      ],
+      "preorder": [
+        "G",
+        "P",
+        "H",
+        "Q"
+      ],
+      "rows": [
+        {
+          "id": "G",
+          "kind": "group",
+          "children": [
+            "P",
+            "H"
+          ],
+          "properties": {}
+        },
+        {
+          "id": "P",
+          "kind": "paragraph",
+          "children": [],
+          "text": "Aé🙂Z",
+          "properties": {},
+          "marks": []
+        },
+        {
+          "id": "H",
+          "kind": "heading",
+          "children": [],
+          "text": "title",
+          "properties": {
+            "level": 2
+          },
+          "marks": []
+        },
+        {
+          "id": "Q",
+          "kind": "paragraph",
+          "children": [],
+          "text": "side",
+          "properties": {},
+          "marks": [
+            {
+              "startByte": 0,
+              "endByte": 4,
+              "marks": [
+                "bold"
+              ]
+            }
+          ]
+        }
+      ],
+      "protected": [
+        "Q"
+      ]
+    },
+    "finalModel": {
+      "roots": [
+        "G",
+        "Q"
+      ],
+      "preorder": [
+        "G",
+        "P",
+        "H",
+        "Q"
+      ],
+      "rows": [
+        {
+          "id": "G",
+          "kind": "group",
+          "children": [
+            "P",
+            "H"
+          ],
+          "properties": {}
+        },
+        {
+          "id": "P",
+          "kind": "paragraph",
+          "children": [],
+          "text": "Aé🙂Z!",
+          "properties": {},
+          "marks": []
+        },
+        {
+          "id": "H",
+          "kind": "heading",
+          "children": [],
+          "text": "title",
+          "properties": {
+            "level": 5
+          },
+          "marks": []
+        },
+        {
+          "id": "Q",
+          "kind": "paragraph",
+          "children": [],
+          "text": "side",
+          "properties": {},
+          "marks": [
+            {
+              "startByte": 0,
+              "endByte": 4,
+              "marks": [
+                "bold"
+              ]
+            }
+          ]
+        }
+      ],
+      "protected": [
+        "Q"
+      ]
+    },
+    "inputRowOrder": [
+      "Q",
+      "H",
+      "G",
+      "P"
+    ],
+    "forwardFrame": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+    "inverseOrdinaryFrame": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=1\nsuccessor=2\nforward=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\ninverse=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\n",
+    "sourceText": {
+      "old": "Aé🙂Z",
+      "oldBytes": 8,
+      "oldHex": "41c3a9f09f99825a",
+      "updated": "Aé🙂Z!",
+      "updatedBytes": 9,
+      "updatedHex": "41c3a9f09f99825a21"
+    },
+    "operationsForward": [
+      {
+        "kind": "TextSplice",
+        "index": 0,
+        "id": "P",
+        "startByte": 0,
+        "endByte": 8,
+        "insertedText": "Aé🙂Z!"
+      },
+      {
+        "kind": "Properties",
+        "index": 1,
+        "id": "H",
+        "entries": [
+          [
+            "level",
+            5
+          ]
+        ]
+      }
+    ],
+    "operationsIndependentInverse": [
+      {
+        "kind": "Properties",
+        "index": 0,
+        "id": "H",
+        "entries": [
+          [
+            "level",
+            2
+          ]
+        ]
+      },
+      {
+        "kind": "TextSplice",
+        "index": 1,
+        "id": "P",
+        "startByte": 0,
+        "endByte": 9,
+        "insertedText": "Aé🙂Z"
+      }
+    ],
+    "forwardFramePin": {
+      "bytes": 233,
+      "sha256": "a932d0595a3e245a006eb18c3c263390bb182cbe933509308056fce2fa664489"
+    },
+    "inverseOrdinaryFramePin": {
+      "bytes": 233,
+      "sha256": "48cb08d7a31c7b15ab6ec7f25d4c5c464488a674f9715702c0fe5789d0f772d6"
+    }
+  },
+  "positive": [
+    {
+      "id": "parse-exact-frame",
+      "expected": {
+        "canonicalRoundtripExact": true,
+        "base": 0,
+        "successor": 1,
+        "forward": [
+          "T|P|41c3a9f09f99825a|41c3a9f09f99825a21",
+          "H|H|2|5"
+        ],
+        "inverse": [
+          "H|H|5|2",
+          "T|P|41c3a9f09f99825a21|41c3a9f09f99825a"
+        ]
+      }
+    },
+    {
+      "id": "checked-ordinary-forward",
+      "initial": {
+        "revision": 0,
+        "model": "initialModel",
+        "undoGroups": 0,
+        "redoGroups": 0,
+        "historyHandoffs": 0,
+        "outboundHandoffs": 0,
+        "protectedAssociations": true
+      },
+      "expected": {
+        "revision": 1,
+        "model": "finalModel",
+        "undoGroups": 1,
+        "redoGroups": 0,
+        "historyHandoffs": 1,
+        "outboundHandoffs": 1,
+        "protectedAssociations": true,
+        "effects": [
+          {
+            "kind": "TextSplice",
+            "index": 0,
+            "id": "P",
+            "startByte": 0,
+            "endByte": 8,
+            "insertedText": "Aé🙂Z!"
+          },
+          {
+            "kind": "Properties",
+            "index": 1,
+            "id": "H",
+            "entries": [
+              [
+                "level",
+                5
+              ]
+            ]
+          }
+        ],
+        "affected": [
+          "P",
+          "H"
+        ],
+        "rootTouched": false,
+        "historyGroup": {
+          "firstRevision": 1,
+          "lastRevision": 1,
+          "transactionCount": 1
+        },
+        "noPortableInverseNativeRows": true,
+        "originalHeldViewExact": true
+      }
+    },
+    {
+      "id": "independent-explicit-inverse",
+      "setup": "Separate genuinely freshly admitted guarded owner at r1 from literal accepted final semantics, same lexical doc but distinct actual lineage from original. New actual context minted by that owner.",
+      "initial": {
+        "revision": 1,
+        "model": "finalModel",
+        "undoGroups": 0,
+        "redoGroups": 0,
+        "historyHandoffs": 0,
+        "outboundHandoffs": 0,
+        "protectedAssociations": true
+      },
+      "expected": {
+        "revision": 2,
+        "model": "initialModel",
+        "undoGroups": 1,
+        "redoGroups": 0,
+        "historyHandoffs": 1,
+        "outboundHandoffs": 1,
+        "protectedAssociations": true,
+        "effects": [
+          {
+            "kind": "Properties",
+            "index": 0,
+            "id": "H",
+            "entries": [
+              [
+                "level",
+                2
+              ]
+            ]
+          },
+          {
+            "kind": "TextSplice",
+            "index": 1,
+            "id": "P",
+            "startByte": 0,
+            "endByte": 9,
+            "insertedText": "Aé🙂Z"
+          }
+        ],
+        "affected": [
+          "H",
+          "P"
+        ],
+        "rootTouched": false,
+        "originalForwardOwnerUntouched": true,
+        "actualNewLineage": true
+      }
+    },
+    {
+      "id": "actual-original-undo",
+      "initial": {
+        "revision": 1,
+        "model": "finalModel",
+        "undoGroups": 1,
+        "redoGroups": 0,
+        "historyHandoffs": 1,
+        "outboundHandoffs": 1,
+        "protectedAssociations": true
+      },
+      "expected": {
+        "revision": 2,
+        "model": "initialModel",
+        "undoGroups": 0,
+        "redoGroups": 1,
+        "historyHandoffs": 2,
+        "outboundHandoffs": 2,
+        "protectedAssociations": true,
+        "replay": {
+          "direction": "Undo",
+          "transactionCount": 1,
+          "recordCount": 2,
+          "affected": [
+            "H",
+            "P"
+          ],
+          "rootTouched": false,
+          "ordinaryEffects": []
+        },
+        "specializedNotOrdinary": true
+      }
+    },
+    {
+      "id": "actual-original-redo",
+      "initial": {
+        "revision": 2,
+        "model": "initialModel",
+        "undoGroups": 0,
+        "redoGroups": 1,
+        "historyHandoffs": 2,
+        "outboundHandoffs": 2,
+        "protectedAssociations": true
+      },
+      "expected": {
+        "revision": 3,
+        "model": "finalModel",
+        "undoGroups": 1,
+        "redoGroups": 0,
+        "historyHandoffs": 3,
+        "outboundHandoffs": 3,
+        "protectedAssociations": true,
+        "replay": {
+          "direction": "Redo",
+          "transactionCount": 1,
+          "recordCount": 2,
+          "affected": [
+            "P",
+            "H"
+          ],
+          "rootTouched": false,
+          "ordinaryEffects": []
+        },
+        "specializedNotOrdinary": true
+      }
+    },
+    {
+      "id": "native-guard-protected-delete",
+      "setup": "separate initial genuine guarded owner",
+      "operation": {
+        "kind": "Delete",
+        "target": "Q"
+      },
+      "expected": {
+        "kind": "native-refused",
+        "error": {
+          "kind": "PreservationRequired",
+          "operationIndex": 0
+        },
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "actual-local-move-and-undo-contrast",
+      "setup": "separate initial genuine native guarded owner",
+      "operation": {
+        "kind": "Move",
+        "target": "P",
+        "parent": "G",
+        "postDetachIndex": 1
+      },
+      "expected": {
+        "changedRevision": 1,
+        "order": [
+          "H",
+          "P"
+        ],
+        "actualUndoRevision": 2,
+        "restoredOrder": [
+          "P",
+          "H"
+        ],
+        "portableCandidateClassification": "UnsupportedOperation",
+        "nativeOwnerOrdinaryPermissionNotWidened": true
+      }
+    },
+    {
+      "id": "near-maximum-finite-parse-only",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=18446744073709551613\nsuccessor=18446744073709551614\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "parsed",
+        "baseDecimal": "18446744073709551613",
+        "successorDecimal": "18446744073709551614",
+        "inverseSuccessorDecimal": "18446744073709551615",
+        "canonicalRoundtripExact": true,
+        "nativeApplication": "Not run"
+      }
+    }
+  ],
+  "parseRefusals": [
+    {
+      "id": "empty-frame",
+      "input": "",
+      "expected": {
+        "kind": "refused",
+        "reason": "FrameExtent",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "missing-final-lf",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidFrame",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "crlf",
+      "input": "solace-trace-candidate-v1\r\ndoc=qa-trace-046\r\nschema=solace.review-core@1\r\nprofile=core-validation-v1\r\nbase=0\r\nsuccessor=1\r\nforward=2\r\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\r\nH|H|2|5\r\ninverse=2\r\nH|H|5|2\r\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\r\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidFrame",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "extra-trailing-lf",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidFrame",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "version2",
+      "input": "solace-trace-candidate-v2\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "UnsupportedVersion",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "unknown-field",
+      "input": "solace-trace-candidate-v1\ndocument=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidFrame",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "wrong-schema",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=fixture.unadmitted@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "UnsupportedSchema",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "wrong-profile",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=fixture.other-profile\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "UnsupportedProfile",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "empty-document",
+      "input": "solace-trace-candidate-v1\ndoc=\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidIdentity",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "document-forbidden-delimiter",
+      "input": "solace-trace-candidate-v1\ndoc=qa|trace\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidIdentity",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "document-33-ascii",
+      "input": "solace-trace-candidate-v1\ndoc=DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidIdentity",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "target-id-empty",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT||41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT||41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidIdentity",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "target-id-too-long",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidIdentity",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "base-leading-zero",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=00\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidFrame",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "revision-not-successor",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=2\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "RevisionRange",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "revision-overflow",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=18446744073709551615\nsuccessor=0\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "RevisionRange",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "inverse-successor-overflow",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=18446744073709551614\nsuccessor=18446744073709551615\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "RevisionRange",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "forward-empty",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=0\ninverse=0\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "OperationLimit",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "forward-count-five",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=5\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\nH|H2|2|5\nH|H3|2|5\nH|H4|2|5\ninverse=5\nH|H4|5|2\nH|H3|5|2\nH|H2|5|2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "OperationLimit",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "unknown-op",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nM|P|G|1\nH|H|2|5\ninverse=2\nH|H|5|2\nM|P|G|0\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "UnsupportedOperation",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "hex-odd",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|a|21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|21|a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidText",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "hex-uppercase",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41C3A9F09F99825A|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a21|41C3A9F09F99825A\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidText",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "hex-nonhex",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|zz|21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|21|zz\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidText",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "invalid-utf8",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|c0af|21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|21|c0af\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidText",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "text-257-bytes",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161|21\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|21|6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidText",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "heading-level-zero",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|0\ninverse=2\nH|H|0|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidLevel",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "heading-level-seven",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|7\ninverse=2\nH|H|7|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "InvalidLevel",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "duplicate-target",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nT|P|41c3a9f09f99825a21|21\ninverse=2\nT|P|21|41c3a9f09f99825a21\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "DuplicateTarget",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "declared-nochange-text",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a\nH|H|2|5\ninverse=2\nH|H|5|2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "NoChange",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "declared-nochange-heading",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|2\ninverse=2\nH|H|2|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "NoChange",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "missing-inverse-row",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=1\nH|H|5|2\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "IncompleteInverse",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "inverse-order-wrong",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\nH|H|5|2\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "IncompleteInverse",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "inverse-old-new-conflict",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|H|5|3\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "IncompleteInverse",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "inverse-target-conflict",
+      "input": "solace-trace-candidate-v1\ndoc=qa-trace-046\nschema=solace.review-core@1\nprofile=core-validation-v1\nbase=0\nsuccessor=1\nforward=2\nT|P|41c3a9f09f99825a|41c3a9f09f99825a21\nH|H|2|5\ninverse=2\nH|X|5|2\nT|P|41c3a9f09f99825a21|41c3a9f09f99825a\n",
+      "expected": {
+        "kind": "refused",
+        "reason": "IncompleteInverse",
+        "editableOwnerCall": false
+      }
+    },
+    {
+      "id": "frame-8193",
+      "input": {
+        "repeat": "A",
+        "count": 8193
+      },
+      "expected": {
+        "kind": "refused",
+        "reason": "FrameExtent",
+        "editableOwnerCall": false
+      }
+    }
+  ],
+  "semanticRefusals": [
+    {
+      "id": "wrong-actual-document",
+      "setup": "genuine separate native owner document qa-other-trace with otherwise exact model",
+      "input": "valid frame with original exact witness",
+      "expected": {
+        "kind": "refused",
+        "reason": "WrongBase",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "wrong-actual-revision",
+      "setup": "actual native owner after original forward r1, use original r0 frame",
+      "input": "original admitted r0 source witness",
+      "expected": {
+        "kind": "refused",
+        "reason": "WrongBase",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "wrong-witness-binding",
+      "setup": "original r0 owner, witness exact same model but lexical doc qa-other-trace or r1",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "WrongBase",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "same-identity-witness-content-differs",
+      "setup": "fresh genuine guarded owner same lexical doc/rev and P/H but Q text changed to 'salt'; unchanged Q bold range4",
+      "input": "valid frame & original literal witness",
+      "expected": {
+        "kind": "refused",
+        "reason": "WitnessMismatch",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "same-identity-witness-mark-differs",
+      "setup": "fresh genuine guarded owner same doc/rev Q text unchanged, Q mark Emphasis instead of Bold",
+      "input": "valid frame & original literal witness",
+      "expected": {
+        "kind": "refused",
+        "reason": "WitnessMismatch",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "same-identity-witness-order-differs",
+      "setup": "fresh genuine guarded owner same doc/rev G children H,P reversed",
+      "input": "valid frame & original literal witness",
+      "expected": {
+        "kind": "refused",
+        "reason": "WitnessMismatch",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "missing-target",
+      "setup": "fresh owner/source witness identical initial except P absent, G children H",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "TargetMissing",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "wrong-kind",
+      "setup": "fresh owner/exact witness P group, no text, childless; H,Q original",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "TargetKind",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "marked-target",
+      "setup": "fresh owner/exact witness initial P bold byte0..1, otherwise same",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "MarkedTarget",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "old-text-mismatch",
+      "setup": "fresh owner/exact witness P literal 'Aé🙂Y', H/Q original",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "TargetMismatch",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "late-heading-level-mismatch",
+      "setup": "fresh owner/exact witness P exact old and H level3 instead of2; earliest text valid, late step invalid; P remains old",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "TargetMismatch",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "view-block-count-limit",
+      "setup": "genuine owner exact witness add 13 empty paragraphs root after Q, total17 blocks",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "ViewLimit",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    },
+    {
+      "id": "view-text-leaf-limit",
+      "setup": "genuine owner exact witness Q text 's' repeated257 (mark remains0..4)",
+      "input": "valid frame",
+      "expected": {
+        "kind": "refused",
+        "reason": "ViewLimit",
+        "sameSnapshotAuthority": true,
+        "modelUnchanged": true,
+        "revisionUnchanged": true,
+        "undoRedoSummaryUnchanged": true,
+        "historyAndOutboundHandoffCountsAndEntryIdentityUnchanged": true,
+        "retiredIdsUnchanged": true,
+        "noNewCandidateReceipt": true
+      }
+    }
+  ],
+  "assertionBoundaries": [
+    "Same lexical document, schema, profile and revision do not reconstruct actual owner lineage; frame carries none. Genuine native caller-held context used at dispatch.",
+    "No native command on candidate preflight failure, infer from exact source reviewed single checked call plus preserved genuine state, not fabricated intercept counts.",
+    "Actual guarded associations protect Q from deletion/type loss, not content lock. Witness exact full bounded content including Q solely candidate precondition; no cryptographic proof.",
+    "No portable replay format, general import/export, native inverse history handoff, SDK/WASM/browser/remote or production edit claim. Full issue scope remains Hold where wider operations unqualified."
+  ]
+}
