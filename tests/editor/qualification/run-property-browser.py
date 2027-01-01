@@ -393,7 +393,9 @@ def main():
         bank_raw=regular(HERE/"property-browser-oracle-v1.json",65536)
         require(pin(bank_raw)=={"bytes":36918,"sha256":BANK_SHA},"independent-browser-bank")
         bank=json.loads(bank_raw)
-        require(bank["status"]=="Not run" and bank["frameEncoding"]["frames49"]==49,"independent-frame-plan")
+        require(bank["status"]=="Not run" and len(bank["cases"])==8 and
+                sum(len(row["frames"]) for row in bank["cases"])+1==49 and
+                bank["frameEncoding"]["frames49"]=="8 seeds ×6 and one minimal independent append-mark base0.","independent-frame-plan")
         original=json.loads(exact(HERE/"property-corpus.json",bank["basis"]["originalBank"],65536))
         before=source_identity(args.expected_source,args.current_main,bank)
         root=args.artifact_root.resolve();approved_path=args.approved_record.resolve();producer_path=args.producer_receipt.resolve()
