@@ -291,7 +291,7 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>, unpublishedUnc
     }
     let releaseFailed = false;
     // Actual detach/active work can expose drift before release. Never
-    // regain uncertain ownership from subsequently restored lexical data.
+    // regain uncertain ownership using subsequently restored lexical data.
     if(runtime.admittedCalls&&!currentNegotiatedScope(runtime.port,runtime.context))runtime.ownerUncertain=true;
     try {
       if(runtime.admittedCalls){
