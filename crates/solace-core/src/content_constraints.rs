@@ -1,10 +1,10 @@
-//! Private, disconnected CORE-032 Stage A content-constraint candidate.
-//! Only tests/content_constraints.rs includes this file: no live model/schema,
-//! codec, session, wire or plugin authority. The caller explicitly selects a
-//! compiled candidate role for an already admitted ordinary snapshot. No
-//! inferred role, injected fallback, allocated block ID or model mutation.
+//! CORE-032 private Stage B local content-constraint candidate.
+//! Stage A's finite compiler/validator is unchanged. An explicit local owner
+//! additionally validates the actual initial and final semantic snapshots.
+//! The ordinary schema/profile, model, codec, wire, and plugin authority stay
+//! unchanged. No inferred role, fallback insertion or mutable session escape.
 
-use solace_core::model::{BlockId, BlockType, DocumentSnapshot};
+use crate::model::{BlockId, BlockType, DocumentSnapshot};
 use std::collections::BTreeMap;
 
 const MAX_ROLES: usize = 32;
@@ -482,5 +482,142 @@ impl CompiledConstraints {
             ));
         }
         Ok(())
+    }
+}
+
+// The candidate remains an explicitly separate local authority, not a new
+// portable schema/profile or arbitrary trusted callback. Both native driver
+// paths receive the same concrete immutable compiled value by reference.
+use crate::{
+    block_schema::SchemaBoundSnapshot,
+    selection_mapping::{SelectionRequest, SelectionTransactionOutcome},
+    transactions::{
+        DriverError, HistoryTransitionIntake, InternalFault, PendingOutboundTransitions,
+        TransactionBatch, TransactionContext, TransactionError, TransactionOutcome,
+        TransactionSession,
+    },
+    undo::{HistoryDirection, HistoryGroupInfo, HistoryIntent, HistorySummary, UndoOutcome},
+};
+use std::sync::Arc;
+
+/// Distinct local final-candidate rejection, not an invented public wire
+/// class or a guessed index of one operation in a compound transaction.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ConstraintSessionError {
+    Core(TransactionError),
+    Constraint(Diagnostic),
+}
+impl ConstraintSessionError {
+    fn from_driver(error: DriverError) -> Self {
+        match error {
+            DriverError::Constraint(diagnostic) => Self::Constraint(diagnostic),
+            DriverError::Guarded(error) => Self::Core(error.ordinary()),
+            // This owner never requests projected admission.
+            DriverError::Projection(_) => Self::Core(TransactionError::Internal {
+                operation_index: None,
+                fault: InternalFault::InconsistentStage,
+            }),
+        }
+    }
+}
+
+/// Fresh local policy-bound owner. The underlying admitted snapshot is
+/// already an actual ordinary review-core view. The compiled policy is
+/// immutable for this lineage and is not part of the portable schema.
+/// No public raw session extraction, mutable model or policy rebinding.
+pub struct ConstrainedTransactionSession {
+    session: TransactionSession,
+    constraints: CompiledConstraints,
+}
+impl ConstrainedTransactionSession {
+    pub fn new(
+        snapshot: Arc<SchemaBoundSnapshot>,
+        constraints: CompiledConstraints,
+    ) -> Result<Self, Diagnostic> {
+        constraints.validate(snapshot.model())?;
+        Ok(Self {
+            session: TransactionSession::new(snapshot),
+            constraints,
+        })
+    }
+    pub fn context(&self) -> TransactionContext {
+        self.session.context()
+    }
+    pub fn view(&self) -> ConstrainedSnapshotView {
+        ConstrainedSnapshotView(self.session.snapshot())
+    }
+    pub fn is_retired_id(&self, id: &BlockId) -> bool {
+        self.session.is_retired_id(id)
+    }
+    pub fn history_summary(&self) -> HistorySummary {
+        self.session.history_summary()
+    }
+    pub fn undo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.undo_top()
+    }
+    pub fn redo_top(&self) -> Option<HistoryGroupInfo> {
+        self.session.redo_top()
+    }
+    pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
+        self.session.history_handoffs()
+    }
+    pub fn outbound_handoffs(&self) -> &PendingOutboundTransitions {
+        self.session.outbound_handoffs()
+    }
+    pub fn apply(
+        &mut self,
+        batch: TransactionBatch,
+    ) -> Result<TransactionOutcome, ConstraintSessionError> {
+        self.apply_with_selection(batch, SelectionRequest::Unrequested)
+            .map(|result| result.into_parts().0)
+    }
+    /// Explicit ordinary command intent and semantic selection only. The
+    /// compound's actual final candidate is checked once, not intermediate
+    /// unpublished stages. A semantic NoChange retains the known-good view.
+    pub fn apply_with_selection(
+        &mut self,
+        batch: TransactionBatch,
+        selection: SelectionRequest,
+    ) -> Result<SelectionTransactionOutcome, ConstraintSessionError> {
+        self.session
+            .apply_checked(
+                batch,
+                selection,
+                HistoryIntent::Command,
+                None,
+                None,
+                Some(&self.constraints),
+            )
+            .map_err(ConstraintSessionError::from_driver)
+    }
+    pub fn undo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ConstraintSessionError> {
+        self.replay(context, HistoryDirection::Undo)
+    }
+    pub fn redo(
+        &mut self,
+        context: TransactionContext,
+    ) -> Result<UndoOutcome, ConstraintSessionError> {
+        self.replay(context, HistoryDirection::Redo)
+    }
+    fn replay(
+        &mut self,
+        context: TransactionContext,
+        direction: HistoryDirection,
+    ) -> Result<UndoOutcome, ConstraintSessionError> {
+        self.session
+            .replay_checked(context, direction, None, None, Some(&self.constraints))
+            .map_err(ConstraintSessionError::from_driver)
+    }
+}
+
+/// Retained immutable local semantic capture. A borrow of the ordinary
+/// document data grants no inner schema-bound Arc, session or codec authority.
+pub struct ConstrainedSnapshotView(Arc<SchemaBoundSnapshot>);
+impl ConstrainedSnapshotView {
+    pub fn model(&self) -> &DocumentSnapshot {
+        self.0.model()
     }
 }

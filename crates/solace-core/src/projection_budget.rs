@@ -12,8 +12,9 @@ use crate::{
     },
     snapshot::RevisionedSnapshot,
     transactions::{
-        DriverError, HistoryTransitionIntake, PendingOutboundTransitions, TransactionBatch,
-        TransactionContext, TransactionError, TransactionOutcome, TransactionSession,
+        DriverError, HistoryTransitionIntake, InternalFault, PendingOutboundTransitions,
+        TransactionBatch, TransactionContext, TransactionError, TransactionOutcome,
+        TransactionSession,
     },
     undo::{HistoryDirection, HistoryGroupInfo, HistoryIntent, HistorySummary, UndoOutcome},
 };
@@ -299,10 +300,16 @@ impl ProjectedTransactionSession {
         direction: HistoryDirection,
     ) -> Result<UndoOutcome, ProjectedTransactionError> {
         self.session
-            .replay_checked(context, direction, None, Some(&mut self.projection))
+            .replay_checked(context, direction, None, Some(&mut self.projection), None)
             .map_err(|error| match error {
                 DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
                 DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+                DriverError::Constraint(_) => {
+                    ProjectedTransactionError::Core(TransactionError::Internal {
+                        operation_index: None,
+                        fault: InternalFault::InconsistentStage,
+                    })
+                }
             })
     }
     pub fn history_handoffs(&self) -> &HistoryTransitionIntake {
@@ -345,10 +352,23 @@ impl ProjectedTransactionSession {
         intent: HistoryIntent,
     ) -> Result<SelectionTransactionOutcome, ProjectedTransactionError> {
         self.session
-            .apply_checked(batch, selection, intent, None, Some(&mut self.projection))
+            .apply_checked(
+                batch,
+                selection,
+                intent,
+                None,
+                Some(&mut self.projection),
+                None,
+            )
             .map_err(|error| match error {
                 DriverError::Guarded(error) => ProjectedTransactionError::Core(error.ordinary()),
                 DriverError::Projection(error) => ProjectedTransactionError::Projection(error),
+                DriverError::Constraint(_) => {
+                    ProjectedTransactionError::Core(TransactionError::Internal {
+                        operation_index: None,
+                        fault: InternalFault::InconsistentStage,
+                    })
+                }
             })
     }
 }
@@ -420,7 +440,13 @@ mod verification_refusal {
         let mut lower =
             ProjectionState::new(old.view(), ProjectionBudget::new(0, 0, 18, 2, 1, 9)).unwrap();
         assert!(matches!(
-            session.replay_checked(context, HistoryDirection::Undo, None, Some(&mut lower)),
+            session.replay_checked(
+                context,
+                HistoryDirection::Undo,
+                None,
+                Some(&mut lower),
+                None
+            ),
             Err(DriverError::Projection(
                 ProjectionAdmissionError::LimitExceeded { maximum: 0 }
             ))

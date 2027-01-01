@@ -1,15 +1,14 @@
-//! CORE-032 private Stage A tests only. Original independent expected-only
-//! bank 29,008 bytes SHA256
+//! CORE-032 Stage A and private Stage B local tests. Original independent
+//! expected-only bank 29,008 bytes SHA256
 //! 69e5b78093d94a6765f2c9df8f7372fd366b15f73d0032cef7476d856f1bc69f
 //! pinned accepted a77197d9a1c0f0ea928ca5d4db7549618d6012dd.
-//! Candidate roles are an explicit external selection over an already admitted
-//! ordinary immutable snapshot. No custom live model, transaction, codec or
-//! auto-default authority; this file alone includes the private candidate.
-#[path = "../src/content_constraints.rs"]
-mod content_constraints;
+//! Stage A cases retain their original literals; Stage B invokes the explicit
+//! local native owner. No portable schema, codec, or auto-default authority.
 
 use BlockType::{Group, Heading, Paragraph};
-use content_constraints::{CompiledConstraints, Definition, Diagnostic, Phase, Reason, Role, Slot};
+use solace_core::content_constraints::{
+    CompiledConstraints, Definition, Diagnostic, Phase, Reason, Role, Slot,
+};
 use solace_core::{
     Revision,
     block_schema::{
@@ -756,7 +755,7 @@ fn genuine_baseline_constructor_controls_remain_outside_candidate() {
 // 6427e4363f1c92a18c60eb491456c97f9f622c1534b16abff86b8db6de895e1b.
 // Deliberately exercise real admitted native authority, not separate model
 // simulation. Public ordinary schema is unchanged; full portable scope Hold.
-use content_constraints::{
+use solace_core::content_constraints::{
     ConstrainedSnapshotView, ConstrainedTransactionSession, ConstraintSessionError,
 };
 use solace_core::{
