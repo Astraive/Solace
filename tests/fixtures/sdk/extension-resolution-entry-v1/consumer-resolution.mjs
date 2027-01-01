@@ -84,7 +84,7 @@ try {
       assert.equal(row[key],true);
     assert.equal(stream.state,"ready");refusals.push(row);
   }
-  const outcome=await sdk.invokeRegisteredCommand(registered.registry,session,definition.id,heldContext,prior.intent);
+  const outcome=await sdk.invokeRegisteredCommand(registered.registry,session,definition.id,heldContext,prior.intent,{authorize:()=>true});
   assert.equal(outcome.kind,"changed");assert.equal(stream.state,"ready");
   const ledger=h.ledger();
   const separateAuthorizedCommand={request:ledger.ports[0].commands[0],outcomeKind:outcome.kind,
