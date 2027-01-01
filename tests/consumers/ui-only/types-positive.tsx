@@ -16,7 +16,12 @@ import "solace-ui/buttons.css";
 import "solace-ui/selection-controls.css";
 import "solace-ui/status.css";
 
+import { Menu, type MenuProps, type MenuGroupDescriptor, type MenuCommandDescriptor } from "solace-ui/menu";
+import "solace-ui/menu.css";
 const action = () => {};
+const menuItem: MenuCommandDescriptor = {id:"review",label:"Review"};
+const menuGroup: MenuGroupDescriptor = {id:"group",label:"Local",items:[menuItem]};
+const menu: MenuProps = {label:"Document actions",groups:[menuGroup],onAction:action};
 const buttonProps: ButtonProps = {label:"Synthetic draft",onAction:action};
 const iconProps: IconButtonProps = {name:"Synthetic named icon",icon:<span>+</span>,onAction:action};
 const theme: ThemePreference = "dark";
@@ -44,5 +49,6 @@ export const admitted = {valid:validateSemanticTokens(tokens), nodes:
     <Popover {...popover}/>
     <Toolbar {...toolbar}/>
     <Tooltip {...tooltip}/>
+    <Menu {...menu}/>
   </ThemeProvider>
 };
