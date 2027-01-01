@@ -336,6 +336,24 @@ def main() -> None:
         result['missingOptionsDeclaration']={'removed':options_missing,'checkerExit':1,'checkerDiagnostic':options_direct,
             'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./extension-options.js','stillAbsent':True,
             'otherRolesAndTagUnchanged':True,'rebuildAttempted':False}
+        # Fourth distinct disposable missing declaration; no original install
+        # mutation, no build or install can repair the control.
+        cap_damaged=out/'consumer-missing-capability-declaration';shutil.copytree(consumer,cap_damaged)
+        cap_missing='dist/binding-capabilities.d.ts';require(cap_missing in roles,'capability-negative-required-declaration')
+        cap_bad=cap_damaged/'node_modules/solace-sdk';(cap_bad/cap_missing).unlink()
+        require(not (cap_bad/cap_missing).exists()
+                and all(read_regular(cap_bad,key)==data for key,data in artifacts.items() if key!=cap_missing)
+                and read_regular(cap_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'capability-negative-copy-identity')
+        cap_direct=run('missing-capability-declaration-check',bun,[str(checker),str(cap_bad)],cap_damaged,1).decode().strip()
+        require(cap_direct=='built-entry:missing-declaration:'+cap_missing,'capability-negative-declaration-observation')
+        cap_diagnostic=run('missing-capability-declaration-types',bun,['check','--no-script','-p','public.json'],cap_damaged,1).decode()
+        require('TS2307' in cap_diagnostic and './binding-capabilities.js' in cap_diagnostic,'capability-negative-type-observation')
+        require(not (cap_bad/cap_missing).exists()
+                and all(read_regular(cap_bad,key)==data for key,data in artifacts.items() if key!=cap_missing)
+                and read_regular(cap_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'capability-negative-no-rebuild')
+        result['missingCapabilityDeclaration']={'removed':cap_missing,'checkerExit':1,'checkerDiagnostic':cap_direct,
+            'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./binding-capabilities.js','stillAbsent':True,
+            'otherRolesAndTagUnchanged':True,'rebuildAttempted':False}
         result['copiedInstallAfter']=check_installed(consumer,artifacts,instances['frozen'],integrity)
         result['originalInstallAfter']={mode:check_installed(original/('consumer-'+mode),artifacts,instances[mode],integrity) for mode in instances}
         require(result['copiedInstallAfter']==copied and result['originalInstallAfter']==original_before
