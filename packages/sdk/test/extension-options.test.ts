@@ -254,3 +254,34 @@ test("exact finite option and patch limits remain local and fail closed",async()
     observed("finite-limits",{exact32:pass.plan.initial.options[0]?.values.length,aggregate,patch,state:c.state,ledger:h.ledger()});
   }finally{c.dispose();await session.dispose();}
 });
+
+test("single-read finite array extent uses own data descriptor without ordinary length access",()=>{
+  const h=host(),input=clone(f.descriptors);let ordinaryLengthReads=0;
+  const changing=new Proxy(input,{get(target,key,receiver){
+    if(key==="length"){ordinaryLengthReads++;return target.length+(ordinaryLengthReads>1?1:0);}
+    return Reflect.get(target,key,receiver);
+  }});
+  const result=resolve(h,f.Aoverrides,f.entries,changing);
+  // The finite own data extent is stable; the ordinary caller trap must
+  // never decide allocation, loop shape or an otherwise legal admission.
+  observed("array-extent-single-read",{kind:result.kind,ordinaryLengthReads,ledger:h.ledger()});
+  expect(result.kind).toBe("resolved");expect(ordinaryLengthReads).toBe(0);
+  if(result.kind==="resolved")expect(result.plan.initial).toEqual(f.A0);
+  expect(h.ledger()).toEqual(f.ledgerZero);
+});
+
+test("single-read kind classification uses one exact own definition snapshot",()=>{
+  const h=host(),descriptors=clone(f.descriptors) as unknown as RawDescriptor[];
+  const parent=findDescriptor(descriptors,base),index=parent.options.findIndex(x=>x.key==="density");
+  const original=required(parent.options[index]);let kindReads=0;
+  parent.options[index]=new Proxy(original,{getOwnPropertyDescriptor(target,key){
+    const desc=Reflect.getOwnPropertyDescriptor(target,key);
+    if(key==="kind"&&desc&&"value" in desc){kindReads++;if(kindReads>1)return {...desc,value:"boolean"};}
+    return desc;
+  }});
+  const result=resolve(h,f.Aoverrides,f.entries,asDescriptor(descriptors));
+  observed("kind-descriptor-single-read",{kind:result.kind,kindReads,ledger:h.ledger()});
+  expect(result.kind).toBe("resolved");expect(kindReads).toBe(1);
+  if(result.kind==="resolved")expect(result.plan.initial).toEqual(f.A0);
+  expect(h.ledger()).toEqual(f.ledgerZero);
+});
