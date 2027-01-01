@@ -1,0 +1,454 @@
+{
+  "base": "8158091a47c361f1b6075fa613fba701b8d19c59",
+  "baseTree": "7461e361dd79645ff61e5b11b53dffe20637361b",
+  "finalSourcePins": {
+    "packages/sdk/package.json": {
+      "blob": "071af1055a096def68c5789ed83aae4c8f532833",
+      "bytes": 982,
+      "mode": "100644",
+      "sha256": "c309d1ba27616ac92610e6355ec5829715e84008800c3702289b23fb1ad706fa"
+    },
+    "packages/sdk/scripts/check-headless.ts": {
+      "blob": "d33081ee88369004ad500a7ca352bf17496cba34",
+      "bytes": 19398,
+      "mode": "100644",
+      "sha256": "e85bd99e73fc826ad0bfbc7209c0026e3cff0eae729298aeb6d79f6b75e619c6"
+    },
+    "packages/sdk/src/extension-resolution.ts": {
+      "blob": "c9c928eccd1b96f343e7b9e402bd34dc57ba0c13",
+      "bytes": 11730,
+      "mode": "100644",
+      "sha256": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c"
+    },
+    "packages/sdk/src/index.ts": {
+      "blob": "bb3dff49512e4847388def12a2891e8d44587be3",
+      "bytes": 4001,
+      "mode": "100644",
+      "sha256": "3c273492268cd22f1d4fa0ec81a4c46ae8577a4fefb0bbda272cce841a32f635"
+    },
+    "packages/sdk/test/extension-resolution.test.ts": {
+      "blob": "366b3f60baed1050d168035cffc938d30cadf730",
+      "bytes": 20301,
+      "mode": "100644",
+      "sha256": "f1f18c8f0155011d0a42dd544664a42bc172ae12770f869a5d5239d29c8ec550"
+    },
+    "packages/sdk/test/headless-entry/run_headless_entry.py": {
+      "blob": "210862d2fc15b2c2600da8a6a59459c42702e54d",
+      "bytes": 24584,
+      "mode": "100644",
+      "sha256": "8d3cebce75840909e6fea42a7911cf90e7658c7f2f1cbc4b840585f6dc2db246"
+    },
+    "packages/sdk/test/headless.test.ts": {
+      "blob": "54a554b231b5fb3a5725068f83a9b74c2300e561",
+      "bytes": 15713,
+      "mode": "100644",
+      "sha256": "f5befd6994b068217684d1f594a6d0ee02dac2b96bb872dd9fcb775d8371c5eb"
+    },
+    "packages/sdk/test/verify-packed.py": {
+      "blob": "e26354adac5821f1846db52cefc54069e4786640",
+      "bytes": 49476,
+      "mode": "100644",
+      "sha256": "f4858d2789bb0ad1f1b955adf9b98d371b79ed36294ef1be5cf1370320e0eeb8"
+    },
+    "packages/sdk/tsconfig.json": {
+      "blob": "eb92a292e6fde31badf30030f072019aea223719",
+      "bytes": 476,
+      "mode": "100644",
+      "sha256": "dc20871d55cffd0835a6d7361509e7fb95416ff1418f77fa59ecfc6c03d432f3"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs": {
+      "blob": "0f641483614f105baa61895688167ebff1164115",
+      "bytes": 7060,
+      "mode": "100644",
+      "sha256": "81e8c8fcd44b21cbd0a60bf90f66f44fc0b86e18362c866ce420f15a2bc0534d"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json": {
+      "blob": "fac65d8bc8922732debd865db44869f84353c5ad",
+      "bytes": 1058,
+      "mode": "100644",
+      "sha256": "a08a65adcf7c2f998ac0691fe57bd5cdada05527fae9db7d52a874c3363454bc"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/independent-expectation-v1.json": {
+      "blob": "64dfc9e1f3c052dfe1e0d7e2d841ecd08b085957",
+      "bytes": 37680,
+      "mode": "100644",
+      "sha256": "cac2ff3d3e5fb508aaef9f268b01b3a81429214776fef6d4ecd31996e56992eb"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/positive.ts": {
+      "blob": "5a7e71bc71f98fa41aac272fa5610f39bd471952",
+      "bytes": 1469,
+      "mode": "100644",
+      "sha256": "419a51f790c45ff8d67f31367787c7637ecf55ccf91c58a99bf26ba9084ee8a2"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/private-negative.ts": {
+      "blob": "58c870784c9bf7bf6070c61c31e90e162865e02c",
+      "bytes": 138,
+      "mode": "100644",
+      "sha256": "1d5755f05da81f71253c0d6bf5bcc93d0d1bebe7fdd1f94dbd7c6804ba0b3106"
+    },
+    "tests/fixtures/sdk/extension-resolution-entry-v1/type-negative.ts": {
+      "blob": "7e1213031bc71273a49bb93e2b559c50440b17e6",
+      "bytes": 341,
+      "mode": "100644",
+      "sha256": "8383ace860a8e09486d6fe51613148df767329e376506e37c0586fed3160ecc5"
+    },
+    "tests/fixtures/sdk/extension-resolution-v1/expectations.json": {
+      "blob": "9794bedfb4bcf7e24759834a4ecc0d60215e25a7",
+      "bytes": 16666,
+      "mode": "100644",
+      "sha256": "6fc16e1be02f6800662b75b55be65e9259698b5c4f994d27566c5cdf52b7589b"
+    },
+    "tests/workspace/bun-bootstrap.test.ts": {
+      "blob": "ab9ba0ab5cbf3e9762c83e4640fc7f77f6feab6f",
+      "bytes": 9632,
+      "mode": "100644",
+      "sha256": "1a62b8147d5eba6f0b02457c70e4c2e03d5c2f9e1d92e74ffdecbb39b33dec05"
+    }
+  },
+  "historicalExactThreeSlicePairs": [
+    [
+      "bb0f621467bb1c6ac45ab29f05c17f54e2b93c35",
+      "65c3b45bbb8443b0f7aa46be03a243a04ec9d077"
+    ],
+    [
+      "7be53f61c6a1708788ac8e2a1927dc25fdc3271f",
+      "fd11fc90ae08b9b2613b05b50bbd2047085f8891"
+    ],
+    [
+      "5c02e9e773d2fb22539c27594b28afd5fd1a0b29",
+      "6e5c5d7494dc8a68dc65472be7da1ed9ba27371e"
+    ]
+  ],
+  "measured": "28fdf0da390afa29e2555d0b4513a225a6495fed",
+  "measuredTree": "9af94771b66d20ccabe05d67aa811b61e0d044e3",
+  "schema": "solace.sdk013-current-restack.v2",
+  "scope": "Eight ordered root-approved logical slices; first three preserve exact raw mode/blob deltas from previously reviewed private source. Subsequent resolver body differences are only the import-first and neutral-comment changes; explicit package/checker registration and new fixture controls are separately measured. No root lock, dependency or prior product authority change.",
+  "slices": [
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "restack-hook-bb0f6214.log",
+      "actualHookPin": {
+        "bytes": 323,
+        "sha256": "ee1f41837578d87acb4b2d3538e3459947fb93957401553ae718063f5e7d89f9"
+      },
+      "changed": {
+        "packages/sdk/test/extension-resolution.test.ts": {
+          "blob": "363b22db069a9bb2824bd3ac53f040a408c958b9",
+          "bytes": 18312,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "920abc25b7055d7fdda90f919c1f97a789bd8dbb2ba618b2688b5117436b4694",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-v1/expectations.json": {
+          "blob": "9794bedfb4bcf7e24759834a4ecc0d60215e25a7",
+          "bytes": 16666,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "6fc16e1be02f6800662b75b55be65e9259698b5c4f994d27566c5cdf52b7589b",
+          "status": "A"
+        }
+      },
+      "message": "test(sdk): specify finite extension dependency resolution [SDK-013]",
+      "parents": [
+        "8158091a47c361f1b6075fa613fba701b8d19c59"
+      ],
+      "revision": "65c3b45bbb8443b0f7aa46be03a243a04ec9d077",
+      "tree": "045605fd1968fbcc3f6ddcff70708007dda477cf"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "restack-hook-7be53f61.log",
+      "actualHookPin": {
+        "bytes": 235,
+        "sha256": "1f222c253dca8737053bfae3369c01bcfdeadbbadc4985fc500dd57e52fc38db"
+      },
+      "changed": {
+        "packages/sdk/src/extension-resolution.ts": {
+          "blob": "64d96a601a71ef6f6878c845fe825180b3d64b32",
+          "bytes": 11731,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "4b26b7c849ae55d298070c5a1e3ca08def241839bb2aee931f08ef520130d9bf",
+          "status": "A"
+        }
+      },
+      "message": "feat(sdk): resolve finite explicit extension dependencies [SDK-013]",
+      "parents": [
+        "65c3b45bbb8443b0f7aa46be03a243a04ec9d077"
+      ],
+      "revision": "fd11fc90ae08b9b2613b05b50bbd2047085f8891",
+      "tree": "2a6d64186eb01457e4a4bc19920b141e86b4e757"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "restack-hook-5c02e9e7.log",
+      "actualHookPin": {
+        "bytes": 197,
+        "sha256": "b41550c59295fa52b8cb6c8f2c26567ecc1d96907d7a1b99d6e7f44c2afec3ba"
+      },
+      "changed": {
+        "packages/sdk/test/extension-resolution.test.ts": {
+          "blob": "366b3f60baed1050d168035cffc938d30cadf730",
+          "bytes": 20301,
+          "mode": "100644",
+          "oldBlob": "363b22db069a9bb2824bd3ac53f040a408c958b9",
+          "oldMode": "100644",
+          "sha256": "f1f18c8f0155011d0a42dd544664a42bc172ae12770f869a5d5239d29c8ec550",
+          "status": "M"
+        }
+      },
+      "message": "test(sdk): verify strict graph diagnostics and registry identity [SDK-013]",
+      "parents": [
+        "fd11fc90ae08b9b2613b05b50bbd2047085f8891"
+      ],
+      "revision": "6e5c5d7494dc8a68dc65472be7da1ed9ba27371e",
+      "tree": "8d98e3a79e3d76c41a7c0816f2a685039baf6b15"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "entry-admission-test-hook.log",
+      "actualHookPin": {
+        "bytes": 155,
+        "sha256": "50082635b31b4779bbca146380fb9f3c388c8f1e747dbe9d7a8726504f39a110"
+      },
+      "changed": {
+        "packages/sdk/test/headless.test.ts": {
+          "blob": "54a554b231b5fb3a5725068f83a9b74c2300e561",
+          "bytes": 15713,
+          "mode": "100644",
+          "oldBlob": "eaee8f69dcdc8216018a00701d33acb1d76adb34",
+          "oldMode": "100644",
+          "sha256": "f5befd6994b068217684d1f594a6d0ee02dac2b96bb872dd9fcb775d8371c5eb",
+          "status": "M"
+        },
+        "tests/workspace/bun-bootstrap.test.ts": {
+          "blob": "ab9ba0ab5cbf3e9762c83e4640fc7f77f6feab6f",
+          "bytes": 9632,
+          "mode": "100644",
+          "oldBlob": "0968979a7cec9be60a5bd15167171314ffd0b4e1",
+          "oldMode": "100644",
+          "sha256": "1a62b8147d5eba6f0b02457c70e4c2e03d5c2f9e1d92e74ffdecbb39b33dec05",
+          "status": "M"
+        }
+      },
+      "message": "test(sdk): require exact extension resolution entry admission [SDK-013]",
+      "parents": [
+        "6e5c5d7494dc8a68dc65472be7da1ed9ba27371e"
+      ],
+      "revision": "15cb0f37a3169b05763344fee06804527c4b56e9",
+      "tree": "af1887684003f75cdb6779115b129cbd1470fbe2"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "entry-admission-source-hook.log",
+      "actualHookPin": {
+        "bytes": 156,
+        "sha256": "f6c2ac31c70f84375633d3f2efa9a5045a1023fd891c7542ff17217601e80f3a"
+      },
+      "changed": {
+        "packages/sdk/package.json": {
+          "blob": "071af1055a096def68c5789ed83aae4c8f532833",
+          "bytes": 982,
+          "mode": "100644",
+          "oldBlob": "444d86b39b0390c5818f330312f516641ebe470e",
+          "oldMode": "100644",
+          "sha256": "c309d1ba27616ac92610e6355ec5829715e84008800c3702289b23fb1ad706fa",
+          "status": "M"
+        },
+        "packages/sdk/scripts/check-headless.ts": {
+          "blob": "d33081ee88369004ad500a7ca352bf17496cba34",
+          "bytes": 19398,
+          "mode": "100644",
+          "oldBlob": "b2dd510e378513e2eb7f45770ef0077f4765e520",
+          "oldMode": "100644",
+          "sha256": "e85bd99e73fc826ad0bfbc7209c0026e3cff0eae729298aeb6d79f6b75e619c6",
+          "status": "M"
+        },
+        "packages/sdk/src/extension-resolution.ts": {
+          "blob": "c9c928eccd1b96f343e7b9e402bd34dc57ba0c13",
+          "bytes": 11730,
+          "mode": "100644",
+          "oldBlob": "64d96a601a71ef6f6878c845fe825180b3d64b32",
+          "oldMode": "100644",
+          "sha256": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c",
+          "status": "M"
+        },
+        "packages/sdk/src/index.ts": {
+          "blob": "bb3dff49512e4847388def12a2891e8d44587be3",
+          "bytes": 4001,
+          "mode": "100644",
+          "oldBlob": "8f561abbd34aaa361bd4893e448df258b71847ee",
+          "oldMode": "100644",
+          "sha256": "3c273492268cd22f1d4fa0ec81a4c46ae8577a4fefb0bbda272cce841a32f635",
+          "status": "M"
+        },
+        "packages/sdk/tsconfig.json": {
+          "blob": "eb92a292e6fde31badf30030f072019aea223719",
+          "bytes": 476,
+          "mode": "100644",
+          "oldBlob": "47ff399ab8a5a3683ad2acfb318e96a949677617",
+          "oldMode": "100644",
+          "sha256": "dc20871d55cffd0835a6d7361509e7fb95416ff1418f77fa59ecfc6c03d432f3",
+          "status": "M"
+        }
+      },
+      "message": "feat(sdk): admit finite extension resolver at the root entry [SDK-013]",
+      "parents": [
+        "15cb0f37a3169b05763344fee06804527c4b56e9"
+      ],
+      "revision": "5479b37bf348a69417a95d2e94b81d48afab868b",
+      "tree": "79760f79136759082669ea25c7b3d176455597be"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "packed-role-control-hook.log",
+      "actualHookPin": {
+        "bytes": 159,
+        "sha256": "dbc3bf1ec3c029f673638421de8d548b3f0df6269ebf49d519a91d5ca5e3876f"
+      },
+      "changed": {
+        "packages/sdk/test/headless-entry/run_headless_entry.py": {
+          "blob": "210862d2fc15b2c2600da8a6a59459c42702e54d",
+          "bytes": 24584,
+          "mode": "100644",
+          "oldBlob": "8dfe3442f770460c0e9db4240e6dfb279742cbdc",
+          "oldMode": "100644",
+          "sha256": "8d3cebce75840909e6fea42a7911cf90e7658c7f2f1cbc4b840585f6dc2db246",
+          "status": "M"
+        },
+        "packages/sdk/test/verify-packed.py": {
+          "blob": "1a8179f5f244d1defa5b416cff4f6f2dac1f2685",
+          "bytes": 45039,
+          "mode": "100644",
+          "oldBlob": "43966cea193ad93189b33a56ad76b3268a777289",
+          "oldMode": "100644",
+          "sha256": "fd04c4e0ff4da5aa360c185d18f6fd448af9de31938b104fbade4093ba144a7a",
+          "status": "M"
+        }
+      },
+      "message": "test(sdk): verify resolver declaration in isolated packed closure [SDK-013]",
+      "parents": [
+        "5479b37bf348a69417a95d2e94b81d48afab868b"
+      ],
+      "revision": "0b6772efef134d1595d5f94be8f2664168306788",
+      "tree": "80f47f00fae0337c878bbb60c8baa2221f95396b"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "installed-fixture-hook.log",
+      "actualHookPin": {
+        "bytes": 716,
+        "sha256": "70384ad40c1da6e71b41357935a99d43a759892ca396291c063f4368d5044e72"
+      },
+      "changed": {
+        "packages/sdk/test/verify-packed.py": {
+          "blob": "e26354adac5821f1846db52cefc54069e4786640",
+          "bytes": 49476,
+          "mode": "100644",
+          "oldBlob": "1a8179f5f244d1defa5b416cff4f6f2dac1f2685",
+          "oldMode": "100644",
+          "sha256": "f4858d2789bb0ad1f1b955adf9b98d371b79ed36294ef1be5cf1370320e0eeb8",
+          "status": "M"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs": {
+          "blob": "1f266b68d0a4f31a3cd6c8f90047b70682fe7f8a",
+          "bytes": 7039,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "a722bd9201158ed1d64645c40e760c8736859060380a8419efbb39a789b2fd03",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json": {
+          "blob": "c0dc702b1d43ffa223c11f1c044d4f5b8551ceae",
+          "bytes": 1058,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "d7d0a00a935160a14fac6e2b2f7c0fcc633a3b29bd40449307faa821cd813079",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/independent-expectation-v1.json": {
+          "blob": "64dfc9e1f3c052dfe1e0d7e2d841ecd08b085957",
+          "bytes": 37680,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "cac2ff3d3e5fb508aaef9f268b01b3a81429214776fef6d4ecd31996e56992eb",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/positive.ts": {
+          "blob": "5a7e71bc71f98fa41aac272fa5610f39bd471952",
+          "bytes": 1469,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "419a51f790c45ff8d67f31367787c7637ecf55ccf91c58a99bf26ba9084ee8a2",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/private-negative.ts": {
+          "blob": "58c870784c9bf7bf6070c61c31e90e162865e02c",
+          "bytes": 138,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "1d5755f05da81f71253c0d6bf5bcc93d0d1bebe7fdd1f94dbd7c6804ba0b3106",
+          "status": "A"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/type-negative.ts": {
+          "blob": "7e1213031bc71273a49bb93e2b559c50440b17e6",
+          "bytes": 341,
+          "mode": "100644",
+          "oldBlob": "0000000000000000000000000000000000000000",
+          "oldMode": "000000",
+          "sha256": "8383ace860a8e09486d6fe51613148df767329e376506e37c0586fed3160ecc5",
+          "status": "A"
+        }
+      },
+      "message": "test(sdk): qualify independent installed extension resolution and refusals [SDK-013]",
+      "parents": [
+        "0b6772efef134d1595d5f94be8f2664168306788"
+      ],
+      "revision": "a49b8eb239317f5a05568f184b8417f0074b3bf7",
+      "tree": "4024adb24ec8df4bdf030d937268e9493882b770"
+    },
+    {
+      "actualHookExit": 0,
+      "actualHookLog": "installed-authorization-hook.log",
+      "actualHookPin": {
+        "bytes": 156,
+        "sha256": "f819dcb5b4b8bf1ac649a166cb7f293710e1e6b4db94a8562af4fbad9c46c6bf"
+      },
+      "changed": {
+        "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs": {
+          "blob": "0f641483614f105baa61895688167ebff1164115",
+          "bytes": 7060,
+          "mode": "100644",
+          "oldBlob": "1f266b68d0a4f31a3cd6c8f90047b70682fe7f8a",
+          "oldMode": "100644",
+          "sha256": "81e8c8fcd44b21cbd0a60bf90f66f44fc0b86e18362c866ce420f15a2bc0534d",
+          "status": "M"
+        },
+        "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json": {
+          "blob": "fac65d8bc8922732debd865db44869f84353c5ad",
+          "bytes": 1058,
+          "mode": "100644",
+          "oldBlob": "c0dc702b1d43ffa223c11f1c044d4f5b8551ceae",
+          "oldMode": "100644",
+          "sha256": "a08a65adcf7c2f998ac0691fe57bd5cdada05527fae9db7d52a874c3363454bc",
+          "status": "M"
+        }
+      },
+      "message": "test(sdk): explicitly authorize independent prior-owner append [SDK-013]",
+      "parents": [
+        "a49b8eb239317f5a05568f184b8417f0074b3bf7"
+      ],
+      "revision": "28fdf0da390afa29e2555d0b4513a225a6495fed",
+      "tree": "9af94771b66d20ccabe05d67aa811b61e0d044e3"
+    }
+  ]
+}

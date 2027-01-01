@@ -1,0 +1,575 @@
+{
+  "schema": "solace.sdk013.independent-extension-resolution-expectations.v1",
+  "status": "Not run",
+  "issue": 300,
+  "ticket": "SDK-013",
+  "acceptedSource": {
+    "revision": "d69fac63986b43ca497bd1d0f53b6f0c4bd4701d",
+    "tree": "3e0a7b99f31d7b53c36a1f3f5a5a7438cc25364c",
+    "pins": {
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 23103,
+        "sha256": "1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 29319,
+        "sha256": "23d894b05fa88c8a90b0e99c9c1f44c77d818b4baecdad5147d4191033d83ed8"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3269,
+        "sha256": "a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee"
+      },
+      "packages/sdk/test/extensions.test.ts": {
+        "bytes": 16343,
+        "sha256": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82"
+      },
+      "packages/sdk/test/extension-stream.test.ts": {
+        "bytes": 6311,
+        "sha256": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 927,
+        "sha256": "cc5228c0fc7eb9c0942d8016167889d5f149cb89922a15e9c51fbac6bd6698bd"
+      },
+      "packages/sdk/tsconfig.json": {
+        "bytes": 427,
+        "sha256": "53a7ce422cc11af284e1acbcb048d03e2c2379b08dad92da41f3640c66217647"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      }
+    }
+  },
+  "basis": "Original finite synthetic extension graph independently designed before runtime. Existing genuine SDK registration v1 only; no automatic module installation, no new extension/core schema authority, no public-root registration or packed API. Synthetic origin hash is fixture metadata, not a source attestation.",
+  "literalManifestCommon": {
+    "api": {
+      "major": 1,
+      "minimumMinor": 0,
+      "maximumMinor": 0
+    },
+    "origin": {
+      "kind": "custom",
+      "maintainer": "synthetic fixture",
+      "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "compatibility": {
+      "bindingProfile": "recording-extension-v1",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc"
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json"
+      },
+      "requiredFeatures": [],
+      "optionalFeatures": []
+    },
+    "blocks": [],
+    "commands": [],
+    "renderers": [],
+    "codecs": []
+  },
+  "positive": {
+    "entries": [
+      {
+        "id": "example.foundation",
+        "revision": 2,
+        "priority": -10,
+        "peers": []
+      },
+      {
+        "id": "example.hint",
+        "revision": 1,
+        "priority": 5,
+        "peers": [
+          {
+            "id": "example.absent",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 2
+          }
+        ]
+      },
+      {
+        "id": "example.independent",
+        "revision": 1,
+        "priority": 10,
+        "peers": []
+      },
+      {
+        "id": "example.alpha",
+        "revision": 1,
+        "priority": 20,
+        "peers": [
+          {
+            "id": "example.foundation",
+            "kind": "required",
+            "minRevision": 2,
+            "maxRevision": 2
+          }
+        ]
+      },
+      {
+        "id": "example.beta",
+        "revision": 3,
+        "priority": 20,
+        "peers": [
+          {
+            "id": "example.foundation",
+            "kind": "required",
+            "minRevision": 1,
+            "maxRevision": 3
+          },
+          {
+            "id": "example.hint",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 1
+          }
+        ]
+      },
+      {
+        "id": "example.consumer",
+        "revision": 1,
+        "priority": 100,
+        "peers": [
+          {
+            "id": "example.alpha",
+            "kind": "required",
+            "minRevision": 1,
+            "maxRevision": 1
+          },
+          {
+            "id": "example.beta",
+            "kind": "required",
+            "minRevision": 3,
+            "maxRevision": 3
+          }
+        ]
+      }
+    ],
+    "permutations": [
+      [
+        "example.foundation",
+        "example.hint",
+        "example.independent",
+        "example.alpha",
+        "example.beta",
+        "example.consumer"
+      ],
+      [
+        "example.consumer",
+        "example.beta",
+        "example.alpha",
+        "example.independent",
+        "example.hint",
+        "example.foundation"
+      ],
+      [
+        "example.beta",
+        "example.independent",
+        "example.consumer",
+        "example.alpha",
+        "example.foundation",
+        "example.hint"
+      ],
+      [
+        "example.hint",
+        "example.consumer",
+        "example.foundation",
+        "example.beta",
+        "example.independent",
+        "example.alpha"
+      ],
+      [
+        "example.alpha",
+        "example.foundation",
+        "example.consumer",
+        "example.hint",
+        "example.beta",
+        "example.independent"
+      ],
+      [
+        "example.independent",
+        "example.beta",
+        "example.hint",
+        "example.consumer",
+        "example.alpha",
+        "example.foundation"
+      ]
+    ],
+    "expected": {
+      "order": [
+        "example.independent",
+        "example.hint",
+        "example.foundation",
+        "example.alpha",
+        "example.beta",
+        "example.consumer"
+      ],
+      "orderRows": [
+        {
+          "id": "example.independent",
+          "revision": 1,
+          "priority": 10,
+          "peers": []
+        },
+        {
+          "id": "example.hint",
+          "revision": 1,
+          "priority": 5,
+          "peers": [
+            {
+              "id": "example.absent",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 2,
+              "status": "absent",
+              "selectedRevision": null
+            }
+          ]
+        },
+        {
+          "id": "example.foundation",
+          "revision": 2,
+          "priority": -10,
+          "peers": []
+        },
+        {
+          "id": "example.alpha",
+          "revision": 1,
+          "priority": 20,
+          "peers": [
+            {
+              "id": "example.foundation",
+              "kind": "required",
+              "minRevision": 2,
+              "maxRevision": 2,
+              "status": "present",
+              "selectedRevision": 2
+            }
+          ]
+        },
+        {
+          "id": "example.beta",
+          "revision": 3,
+          "priority": 20,
+          "peers": [
+            {
+              "id": "example.foundation",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 3,
+              "status": "present",
+              "selectedRevision": 2
+            },
+            {
+              "id": "example.hint",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1,
+              "status": "present",
+              "selectedRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.consumer",
+          "revision": 1,
+          "priority": 100,
+          "peers": [
+            {
+              "id": "example.alpha",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1,
+              "status": "present",
+              "selectedRevision": 1
+            },
+            {
+              "id": "example.beta",
+              "kind": "required",
+              "minRevision": 3,
+              "maxRevision": 3,
+              "status": "present",
+              "selectedRevision": 3
+            }
+          ]
+        }
+      ],
+      "genuineRegistryOrder": [
+        "example.independent",
+        "example.hint",
+        "example.foundation",
+        "example.alpha",
+        "example.beta",
+        "example.consumer"
+      ],
+      "frozenPlanAndRowsAndPeers": true,
+      "noCallbacks": true
+    }
+  },
+  "policy": {
+    "revision": "Existing positive safe integer manifest.revision and positive inclusive [minRevision,maxRevision], no semver/package lookup. Revision 0 and range bound 0 refuse.",
+    "queue": "Kahn dependencies before dependents; every round choose highest numeric priority among ready then ASCII lex ID. Present required and optional edges constrain order; optional absent records absent selected null only. Peer output sorted by ASCII ID; do not mutate caller entries or allow priority bypass registry.",
+    "cycle": "Report actual strongly-connected components incl self-loop; exclude merely downstream blocked nodes. Each SCC member ASCII sorted; cycle list sorted by first ID; deterministic result independent input order."
+  },
+  "negative": [
+    {
+      "id": "duplicate-extension",
+      "change": "append second example.alpha with revision2 to original compatible graph",
+      "expected": {
+        "reason": "duplicate-extension-id",
+        "participants": [
+          "example.alpha"
+        ],
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "duplicate-peer",
+      "change": "example.beta declares foundation a second time, regardless of required vs optional or interval equivalence",
+      "expected": {
+        "reason": "duplicate-peer-id",
+        "owner": "example.beta",
+        "peer": "example.foundation",
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "missing-required",
+      "change": "example.alpha required example.missing [1,1], missing",
+      "expected": {
+        "reason": "missing-required-peer",
+        "owner": "example.alpha",
+        "peer": "example.missing",
+        "minRevision": 1,
+        "maxRevision": 1,
+        "selectedRevision": null,
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "required-incompatible",
+      "change": "example.alpha foundation required [3,4], actual foundation2",
+      "expected": {
+        "reason": "incompatible-peer-revision",
+        "owner": "example.alpha",
+        "peer": "example.foundation",
+        "minRevision": 3,
+        "maxRevision": 4,
+        "selectedRevision": 2,
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "optional-present-incompatible",
+      "change": "example.beta hint optional [2,3], actual hint1",
+      "expected": {
+        "reason": "incompatible-peer-revision",
+        "owner": "example.beta",
+        "peer": "example.hint",
+        "minRevision": 2,
+        "maxRevision": 3,
+        "selectedRevision": 1,
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "multiple-scc",
+      "entries": [
+        {
+          "id": "example.a",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.b",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.b",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.a",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.c",
+          "revision": 1,
+          "priority": 100,
+          "peers": [
+            {
+              "id": "example.a",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.d",
+          "revision": 1,
+          "priority": 10,
+          "peers": [
+            {
+              "id": "example.e",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.e",
+          "revision": 1,
+          "priority": 10,
+          "peers": [
+            {
+              "id": "example.d",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.f",
+          "revision": 1,
+          "priority": 5,
+          "peers": [
+            {
+              "id": "example.f",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.free",
+          "revision": 1,
+          "priority": 1000,
+          "peers": []
+        }
+      ],
+      "expected": {
+        "reason": "cycle",
+        "cycles": [
+          [
+            "example.a",
+            "example.b"
+          ],
+          [
+            "example.d",
+            "example.e"
+          ],
+          [
+            "example.f"
+          ]
+        ],
+        "participants": [
+          "example.a",
+          "example.b",
+          "example.d",
+          "example.e",
+          "example.f"
+        ],
+        "excluded": [
+          "example.c",
+          "example.free"
+        ],
+        "noRegistry": true,
+        "noPartialPlanOrRegistration": true
+      }
+    },
+    {
+      "id": "invalid-range",
+      "change": "required peer minRevision2 maxRevision1",
+      "expected": {
+        "reason": "invalid-plan",
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "invalid-revision-or-priority",
+      "change": "Revision 0, noninteger revision, minimum peer revision 0, or nonfinite priority",
+      "expected": {
+        "reason": "invalid-plan",
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "over-cap",
+      "change": "33 distinct original manifest IDs example.ext-a0 through example.ext-a32",
+      "expected": {
+        "reason": "graph-limit",
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "registry-namespace-conflict",
+      "change": "otherwise acyclic example.alpha and example.alpha.child from same common accepted fixture metadata",
+      "expected": {
+        "reason": "registration-refused",
+        "registrationReason": "overlapping-extension-namespace",
+        "noRegistry": true
+      }
+    },
+    {
+      "id": "registry-native-validation-conflict",
+      "change": "otherwise acyclic two distinct IDs both map known paragraph using their own descriptor IDs",
+      "expected": {
+        "reason": "registration-refused",
+        "registrationReason": "duplicate-block-mapping",
+        "noRegistry": true
+      }
+    }
+  ],
+  "existingOwner": {
+    "description": "Open one previously genuine registry/session through admitted existing registration before graph negatives, hold exact view/context/current registry immutable reference and real before counts. Contrasts must not close or reopen, attach/detach, capture, invoke/propose/present, mutate held context/view/model or registry, or create an accepted partial plan. Record exact before/after counters/identities. Prior existing session remains callable through its prior owner; separately explicitly authorized checked command only if included, then actual declared expected change separately. No prior input passed to graph resolver. Explicit host disposal once at end."
+  },
+  "notRun": [
+    "Real Rust/WASM, actual domain custom meaning, persisted extension package or arbitrary code sandbox, semver/npm resolution, public package export, cross-process registry, full S6 gate, any shared SDK registration."
+  ],
+  "supersedesDraft": {
+    "bytes": 16203,
+    "sha256": "bd53f2624cb5034d3fcd973eb23428f30d093ac6d96cf5061d13fc7f67a50e86",
+    "reason": "Pre-runtime desk precision: accepted registerExtensions requires revision >=1; positive intervals also explicitly approved. All original positive literals/orders remain exact."
+  }
+}

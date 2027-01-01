@@ -33,6 +33,7 @@ EXPECTED_ENTRIES = {
     "package/dist/effects.d.ts": "dist/effects.d.ts",
     "package/dist/document-io.d.ts": "dist/document-io.d.ts",
     "package/dist/history.d.ts": "dist/history.d.ts",
+    "package/dist/extension-resolution.d.ts": "dist/extension-resolution.d.ts",
 }
 
 
@@ -170,7 +171,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveExtensionPlan", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -572,6 +573,58 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         history_private_codes[name] = matches[0]
     require(sum("error TS" in line for line in history_private) == 3, "history-private-negative-count")
 
+    # Independent installed finite graph fixture. Genuine root resolver and
+    # registration/session APIs are exercised against a recording authority.
+    # No engine, module installer, or generic version solver is supplied.
+    resolver_fixture = ROOT / "tests/fixtures/sdk/extension-resolution-entry-v1"
+    resolver_admission = json.loads((resolver_fixture / "fixture-admission-v1.json").read_bytes())
+    resolver_files = {
+        "consumer-resolution.mjs": "consumer-resolution.mjs",
+        "independent-expectation-v1.json": "resolver-independent.json",
+        "positive.ts": "resolver-positive.ts",
+        "type-negative.ts": "resolver-negative.ts",
+        "private-negative.ts": "resolver-private-negative.ts",
+    }
+    require(set(resolver_admission["files"]) == set(resolver_files)
+            and resolver_admission["schema"] == "solace.sdk013-private-packed-observation-plan.v1"
+            and {file.name for file in resolver_fixture.iterdir()} == set(resolver_files) | {"fixture-admission-v1.json"},
+            "resolver-fixture-inventory")
+    for name, dest in resolver_files.items():
+        file = resolver_fixture / name
+        require(file.is_file() and not file.is_symlink(), "resolver-fixture-regular")
+        content = file.read_bytes()
+        require(resolver_admission["files"][name] == {"bytes": len(content), "sha256": helper.hbytes(content)},
+                "resolver-fixture-identity")
+        (consumer / dest).write_bytes(content)
+    expected_resolver = json.loads((consumer / "resolver-independent.json").read_bytes())["expectedObservation"]
+    resolver_observed = {}
+    for name, executable in [("node", node), ("bun", bun)]:
+        body = json.loads(run(f"{name}-resolver-consumer", executable,
+                              ["consumer-resolution.mjs"], consumer, child_env=consumer_env))
+        require(body == {**expected_resolver, "runtime": name}, "resolver-consumer-observation")
+        resolver_observed[name] = body
+    for case in ("resolver-positive", "resolver-negative", "resolver-private-negative"):
+        helper.write(consumer / f"{case}.json", {"compilerOptions": strict, "include": [f"{case}.ts"]})
+    run("resolver-type-positive", bun, ["check", "--no-script", "-p", "resolver-positive.json"],
+        consumer, child_env=consumer_env)
+    resolver_negative = run("resolver-type-negative", bun,
+        ["check", "--no-script", "-p", "resolver-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    for code, term in (("TS2322", "peer"), ("TS2339", "registry"), ("TS2339", "plan"), ("TS2540", "order")):
+        require(sum(f"error {code}:" in line and term in line for line in resolver_negative) == 1,
+                "resolver-type-negative-diagnostic")
+    require(sum("error TS" in line for line in resolver_negative) == 4, "resolver-type-negative-count")
+    resolver_private = run("resolver-private-type-negative", bun,
+        ["check", "--no-script", "-p", "resolver-private-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    resolver_private_codes = {}
+    for name in ("resolveCycles", "InvalidGraph", "positiveRevision"):
+        matches = ["TS2305" for line in resolver_private
+                   if "error TS2305:" in line and f"'{name}'" in line]
+        require(len(matches) == 1, "resolver-private-negative-diagnostic")
+        resolver_private_codes[name] = matches[0]
+    require(sum("error TS" in line for line in resolver_private) == 3, "resolver-private-negative-count")
+
     # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
     # emitting JS, declaration or tarball.
@@ -622,10 +675,14 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
                  "packages/sdk/src/history.ts", "packages/sdk/test/local-history.test.ts",
                  "tests/fixtures/sdk/local-history-v1/independent-expectation-v1.json",
                  *[str((history_fixture / name).relative_to(ROOT))
-                   for name in sorted(set(history_files) | {"fixture-admission-v1.json"})]]
+                   for name in sorted(set(history_files) | {"fixture-admission-v1.json"})],
+                 "packages/sdk/src/extension-resolution.ts", "packages/sdk/test/extension-resolution.test.ts",
+                 "tests/fixtures/sdk/extension-resolution-v1/expectations.json",
+                 *[str((resolver_fixture / name).relative_to(ROOT))
+                   for name in sorted(set(resolver_files) | {"fixture-admission-v1.json"})]]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-local-history-entry-receipt.v1",
-        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection, effects, portable exchange and local history recording only; no engine/browser or renderer execution",
+        "schema": "solace.sdk-extension-resolution-entry-receipt.v1",
+        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection, effects, portable exchange, local history and finite extension resolution recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -644,6 +701,11 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "ioTypeNegative": "TS2322 wrong authority and target version, TS2741 missing opaque pendingBrand",
         "ioPrivateTypeNegative": io_private_codes,
         "documentIO": "Pass: explicit scoped recording capture/portable exchange only; real codec/browser proof separate",
+        "resolverConsumers": resolver_observed,
+        "resolverFixtureAdmissionSha256": helper.hfile(resolver_fixture / "fixture-admission-v1.json"),
+        "resolverTypeNegative": "TS2322 invalid peer kind, TS2339 refused plan and registry, TS2540 readonly plan order",
+        "resolverPrivateTypeNegative": resolver_private_codes,
+        "extensionResolution": "Pass: finite explicit checked registration planning and recording session preservation, no installation or engine execution",
         "historyConsumers": history_observed,
         "historyFixtureAdmissionSha256": helper.hfile(history_fixture / "fixture-admission-v1.json"),
         "historyTypeNegative": "TS2322 wrong version, invalid replay direction and fabricated ordinary undo operation",

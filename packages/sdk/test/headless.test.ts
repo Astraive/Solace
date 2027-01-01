@@ -17,6 +17,7 @@ const exactEffectsSource = readFileSync(join(sdkRoot, "src/effects.ts"), "utf8")
 const exactDocumentIOSource = readFileSync(join(sdkRoot, "src/document-io.ts"), "utf8");
 const exactHistorySource = readFileSync(join(sdkRoot, "src/history.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
+const exactResolverSource = readFileSync(join(sdkRoot, "src/extension-resolution.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
 function fixture(): string {
@@ -31,6 +32,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/commands.ts"), exactCommandsSource);
   writeFileSync(join(root, "src/changes.ts"), exactChangesSource);
   writeFileSync(join(root, "src/extensions.ts"), exactExtensionSource);
+  writeFileSync(join(root, "src/extension-resolution.ts"), exactResolverSource);
   writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
   writeFileSync(join(root, "src/effects.ts"), exactEffectsSource);
   writeFileSync(join(root, "src/document-io.ts"), exactDocumentIOSource);
@@ -255,4 +257,29 @@ test("local history admits only its exact owned imports, version and named publi
   expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
   writeFileSync(path,exactHistorySource.replace("./commands.js","../editor/index.js"));
   expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
+});
+
+test("extension resolution admits only its exact root value and owned dependency edge", () => {
+  expect(Object.keys(publicIdentity)).toContain("resolveExtensionPlan");
+  for (const key of ["capture", "resolveCycles", "InvalidGraph"])
+    expect(Object.keys(publicIdentity)).not.toContain(key);
+  const root=fixture(),path=join(root,"src/extension-resolution.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for (const [extra,diagnostic] of [
+    ['import { createElement } from "react";',"headless:source-import"],
+    ['import type { ReactNode } from "react";',"headless:source-shape"],
+    ['void import("react");',"headless:source-import"],
+    ['const ambient = globalThis.document;',"headless:source-shape"],
+    ['export const privateState = true;',"headless:source-shape"],
+  ]){
+    writeFileSync(path,exactResolverSource+"\n"+extra);
+    expect(()=>verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  writeFileSync(path,exactResolverSource.replace("./extensions.js","../editor/index.js"));
+  expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
+  writeFileSync(path,exactResolverSource.replace("./session.js","../editor/index.js"));
+  expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+  rmSync(path);
+  symlinkSync(join(sdkRoot,"src/extension-resolution.ts"),path);
+  expect(()=>verifyHeadless(root)).toThrow("headless:sources");
 });

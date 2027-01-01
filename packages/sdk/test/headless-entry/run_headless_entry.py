@@ -300,6 +300,24 @@ def main() -> None:
         require('TS2307' in diagnostic and './extensions.js' in diagnostic,'missing-declaration-type-observation')
         require(not (bad/missing).exists() and all(read_regular(bad,key)==data for key,data in artifacts.items() if key!=missing),'negative-no-rebuild')
         result['missingDeclaration']={'removed':missing,'checkerExit':1,'checkerDiagnostic':direct,'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./extensions.js','stillAbsent':True,'otherRolesUnchanged':True,'rebuildAttempted':False}
+        # An independent second disposable copy loses only the newly admitted
+        # resolver declaration. Keep the original extensions contrast intact.
+        resolver_damaged=out/'consumer-missing-resolver-declaration';shutil.copytree(consumer,resolver_damaged)
+        resolver_missing='dist/extension-resolution.d.ts';require(resolver_missing in roles,'resolver-negative-required-declaration')
+        resolver_bad=resolver_damaged/'node_modules/solace-sdk';(resolver_bad/resolver_missing).unlink()
+        require(not (resolver_bad/resolver_missing).exists()
+                and all(read_regular(resolver_bad,key)==data for key,data in artifacts.items() if key!=resolver_missing)
+                and read_regular(resolver_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'resolver-negative-copy-identity')
+        resolver_direct=run('missing-resolver-declaration-check',bun,[str(checker),str(resolver_bad)],resolver_damaged,1).decode().strip()
+        require(resolver_direct=='built-entry:missing-declaration:'+resolver_missing,'resolver-negative-declaration-observation')
+        resolver_diagnostic=run('missing-resolver-declaration-types',bun,['check','--no-script','-p','public.json'],resolver_damaged,1).decode()
+        require('TS2307' in resolver_diagnostic and './extension-resolution.js' in resolver_diagnostic,'resolver-negative-type-observation')
+        require(not (resolver_bad/resolver_missing).exists()
+                and all(read_regular(resolver_bad,key)==data for key,data in artifacts.items() if key!=resolver_missing)
+                and read_regular(resolver_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'resolver-negative-no-rebuild')
+        result['missingResolverDeclaration']={'removed':resolver_missing,'checkerExit':1,'checkerDiagnostic':resolver_direct,
+            'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./extension-resolution.js','stillAbsent':True,
+            'otherRolesAndTagUnchanged':True,'rebuildAttempted':False}
         result['copiedInstallAfter']=check_installed(consumer,artifacts,instances['frozen'],integrity)
         result['originalInstallAfter']={mode:check_installed(original/('consumer-'+mode),artifacts,instances[mode],integrity) for mode in instances}
         require(result['copiedInstallAfter']==copied and result['originalInstallAfter']==original_before

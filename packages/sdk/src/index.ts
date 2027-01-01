@@ -147,3 +147,14 @@ export {
   type LocalHistoryRefusalReason,
   type LocalHistoryOutcome,
 } from "./history.js";
+export {
+  resolveExtensionPlan,
+  type ExtensionPeer,
+  type ExtensionPlanEntry,
+  type ResolvedExtensionPeer,
+  type ResolvedExtension,
+  type ExtensionPlan,
+  type ExtensionPlanDiagnostic,
+  type ExtensionPlanRefusal,
+  type ExtensionPlanResult,
+} from "./extension-resolution.js";
