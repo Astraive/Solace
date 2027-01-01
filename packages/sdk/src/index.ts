@@ -130,3 +130,20 @@ export {
   type CancelPortableResult,
   type DocumentIO,
 } from "./document-io.js";
+export {
+  SDK_LOCAL_HISTORY_VERSION,
+  readLocalHistory,
+  replayLocalHistory,
+  endLocalTypingRun,
+  type SdkLocalHistoryVersion,
+  type LocalHistoryDirection,
+  type LocalHistoryAction,
+  type LocalHistoryRequest,
+  type LocalHistoryGroup,
+  type LocalHistorySummary,
+  type LocalHistoryReplay,
+  type BindingLocalHistoryReply,
+  type LocalHistoryCapability,
+  type LocalHistoryRefusalReason,
+  type LocalHistoryOutcome,
+} from "./history.js";

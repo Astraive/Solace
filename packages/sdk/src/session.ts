@@ -1,3 +1,5 @@
+import type { LocalHistoryCapability, LocalHistoryRequest, BindingLocalHistoryReply } from "./history.js";
+
 export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;
 export type SdkSessionContract = typeof SDK_SESSION_CONTRACT;
 
@@ -22,6 +24,7 @@ type MaybePromise<T> = T | Promise<T>;
 // each successfully opened SDK facade exclusively owns its returned port.
 export interface ScopedSessionBinding<Command, Reply, View, Event> {
   readonly identity: BindingContext;
+  readonly localHistory?: LocalHistoryCapability;
   capture(): MaybePromise<BindingSnapshot<View>>;
   invoke(request: BindingOperation<Command>): MaybePromise<Reply>;
   subscribe(deliver: (event: BindingDelivery<Event>) => void): () => void;
@@ -37,7 +40,7 @@ export type SessionLifecycleState = "open-needs-snapshot" | "ready" | "fenced-ne
 export type SessionLifecycleCode = "invalid-open" | "unsupported-contract" | "cancelled" | "invalid-binding"
   | "binding-in-use" | "scope-mismatch" | "not-ready" | "busy" | "disposed"
   | "baseline-refused" | "listener-limit" | "cleanup-failed" | "foreign-session"
-  | "wrong-revision" | "unauthorized" | "binding-outcome-uncertain";
+  | "wrong-revision" | "unauthorized" | "binding-outcome-uncertain" | "history-unavailable";
 
 export class SessionLifecycleError extends Error {
   constructor(readonly code: SessionLifecycleCode) {
@@ -71,6 +74,7 @@ type ProjectionHooks<View> = {
 type Subscription<Event> = { listener: (event: BindingDelivery<Event>) => void };
 type Runtime<Command, Reply, View, Event> = {
   port: ScopedSessionBinding<Command, Reply, View, Event>;
+  localHistory: ((request: LocalHistoryRequest) => BindingLocalHistoryReply | Promise<BindingLocalHistoryReply>) | null;
   context: BindingContext;
   baseline: BindingContext | null;
   state: SessionLifecycleState;
@@ -124,6 +128,31 @@ function checkedContext(value: BindingContext): BindingContext {
 }
 function sameScope(a: BindingContext, b: BindingContext): boolean {
   return a.documentId === b.documentId && a.lineageId === b.lineageId;
+}
+// The genuine returned port selects the optional capability once. Plain
+// lexical context values never identify or select another live owner.
+function declaredLocalHistory(port: object): Runtime<unknown, unknown, unknown, unknown>["localHistory"] {
+  try {
+    const declared = Object.getOwnPropertyDescriptor(port, "localHistory");
+    if (!declared) {
+      if ("localHistory" in port) fail("invalid-binding");
+      return null;
+    }
+    if (!("value" in declared)) fail("invalid-binding");
+    if (declared.value === undefined) return null;
+    const receiver = declared.value;
+    if (!receiver || typeof receiver !== "object" || Array.isArray(receiver)
+      || ![Object.prototype, null].includes(Object.getPrototypeOf(receiver))) fail("invalid-binding");
+    const keys = Reflect.ownKeys(receiver);
+    if (keys.length !== 2 || !keys.includes("version") || !keys.includes("control")) fail("invalid-binding");
+    const version = Object.getOwnPropertyDescriptor(receiver, "version");
+    const control = Object.getOwnPropertyDescriptor(receiver, "control");
+    if (!version || !("value" in version) || version.value !== "sdk-local-history-v1"
+      || !control || !("value" in control) || typeof control.value !== "function") fail("invalid-binding");
+    const method = control.value as LocalHistoryCapability["control"];
+    // Capture the actual receiver and method, not a later property lookup.
+    return request => Reflect.apply(method, receiver, [request]);
+  } catch { return fail("invalid-binding"); }
 }
 function runtimeFor<C, R, V, E>(session: EditingSession<C, R, V, E>): Runtime<C, R, V, E> {
   const result = runtimes.get(session);
@@ -283,6 +312,7 @@ export async function openSession<Input, C, R, V, E>(
   if (claimedPorts.has(port)) fail("binding-in-use");
   claimedPorts.add(port);
   let context: BindingContext;
+  let localHistory: Runtime<C, R, V, E>["localHistory"] = null;
   let unregister: (() => void) | null = null;
   let mayRelease = true;
   try {
@@ -300,6 +330,7 @@ export async function openSession<Input, C, R, V, E>(
     if (context.documentId !== requested.documentId) fail("scope-mismatch");
     if (typeof port.capture !== "function" || typeof port.invoke !== "function"
         || typeof port.subscribe !== "function") fail("invalid-binding");
+    localHistory = declaredLocalHistory(port);
     if (cancelled()) fail("cancelled");
   } catch (error) {
     if (mayRelease) {
@@ -310,7 +341,7 @@ export async function openSession<Input, C, R, V, E>(
     throw error;
   }
   const runtime: Runtime<C, R, V, E> = {
-    port, context, baseline: null, state: "open-needs-snapshot", active: null,
+    port, localHistory, context, baseline: null, state: "open-needs-snapshot", active: null,
     activeKind: null, captureInterrupted: false, cleanup: null, detach: null, unregister,
     subscribers: new Set(), pending: [], projection: null, projectedPending: [], projectedPendingCharge: 0, projectionGapPending: false, delivering: false,
   };
@@ -524,5 +555,57 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
       r.activeKind = "projection-settled";
     }
     return result.value;
+  }, "checked");
+}
+
+// Private separate authority gate for genuine versioned local history.
+// It deliberately never feeds a specialized replay into compact staging.
+export function runCheckedHistoryOperation<C, R, V, E, Result>(
+  session: EditingSession<C, R, V, E>,
+  prepare: () => { readonly request: LocalHistoryRequest; readonly beforeEntry: () => void },
+  evaluate: (reply: BindingLocalHistoryReply, request: LocalHistoryRequest) =>
+    { readonly value: Result; readonly disposition: "keep" | "fence" },
+): Promise<{ readonly value: Result; readonly current: boolean; readonly baseline: BindingContext }> {
+  const r = runtimeFor(session);
+  if (closed(r)) fail("disposed");
+  const control = r.localHistory;
+  if (!control) fail("history-unavailable");
+  if (r.active || r.delivering) fail("busy");
+  if (r.state !== "ready" || !r.baseline) fail("not-ready");
+  const input = prepare();
+  const expected = input.request.context;
+  const admitted = r.baseline;
+  if (!sameScope(admitted, expected)) fail("scope-mismatch");
+  if (admitted.revision !== expected.revision) fail("wrong-revision");
+  input.beforeEntry();
+  return start(r, "operation", async () => {
+    if (r.state !== "ready" || !r.baseline) fail("not-ready");
+    if (!sameScope(r.baseline, expected)) fail("scope-mismatch");
+    if (r.baseline.revision !== expected.revision || r.baseline !== admitted) fail("wrong-revision");
+    input.beforeEntry();
+    if (closed(r)) fail("disposed");
+    if (r.state !== "ready" || r.baseline !== admitted) fail("not-ready");
+    let result: ReturnType<typeof evaluate>;
+    try {
+      r.activeKind = "operation";
+      const actualRequest = Object.freeze({ context: admitted, action: input.request.action });
+      result = evaluate(await control(actualRequest), actualRequest);
+    } catch {
+      fence(r);
+      fail("binding-outcome-uncertain");
+    }
+    // An unexpected in-flight observation is not an actual history reply
+    // or a matching ordinary compact. Conservatively fence rather than
+    // silently dropping it or publishing stale availability.
+    const current = !deliveryStopped(r) && r.state === "ready" && r.baseline === admitted
+      && result.disposition === "keep" && r.pending.length === 0 && r.projectedPending.length === 0;
+    if (!current && !closed(r)) fence(r);
+    r.pending.length = 0;
+    if (r.projection) {
+      r.projectedPending.length = 0;
+      r.projectedPendingCharge = 0;
+      r.activeKind = "projection-settled";
+    }
+    return { value: result.value, current, baseline: admitted };
   }, "checked");
 }

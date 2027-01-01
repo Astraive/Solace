@@ -1,0 +1,913 @@
+{
+  "schema": "solace.sdk-private-local-history-installed-independent-v1",
+  "status": "Not run",
+  "scope": "Original finite injected recording authority, not native history measurement. Future separate installed Node and Bun consumers import only the admitted package root (no source fallback), exact actual events and rows. The literal recording logical charge 241 is synthetic, not a measured native or wire charge. No engine, browser, release, general history parity, or issue completion.",
+  "basis": {
+    "revision": "78477e3e4a545f76466ea9708b6eb0fd7f4df9f0",
+    "tree": "2d32c9790a1cfdefa711975f96ce8ab505e0ce43",
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 948,
+        "sha256": "5f5866d8b17499581fe1d439e99f9f12cf959654620a16085867f0d57c22c47f"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3716,
+        "sha256": "a7976b7330c05e6c11b95698f8262514620299046c86dd8cbcc982fade16d455"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 27603,
+        "sha256": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 30834,
+        "sha256": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/history.ts": {
+        "bytes": 14158,
+        "sha256": "e0bfd68b1166af22253be61e5dc434f1584d0d6cc39dc9d08c1e3f12f2f227c1"
+      },
+      "packages/sdk/tsconfig.json": {
+        "bytes": 445,
+        "sha256": "cd724d70b90797aa62406e2cc3f0a75a89dd50c955bf1abbbaeb2e4c9318e1f6"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 18078,
+        "sha256": "b48387bcff63ffeeb59de7e571e4ea3580385d9fe4de34d2b96c608bd868ae78"
+      }
+    },
+    "priorRecordingBank": {
+      "bytes": 34478,
+      "sha256": "482cbce7632e8a2da4e5c0e0a874dbe6ac085a484e1f38f11d33ef74c1be13e9"
+    }
+  },
+  "fixture": {
+    "documentId": "packed-local-history",
+    "lineageId": "packed-history-a",
+    "revisions": [
+      "packed-seed",
+      "packed-edited",
+      "packed-undo",
+      "packed-redo"
+    ],
+    "views": {
+      "packed-seed": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "alpha",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      },
+      "packed-edited": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "alpha!",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      },
+      "packed-undo": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "alpha",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      },
+      "packed-redo": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "alpha!",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      }
+    },
+    "summaries": {
+      "empty": {
+        "undoGroups": 0,
+        "redoGroups": 0,
+        "logicalBytes": 0,
+        "barrier": null,
+        "evictedThrough": null,
+        "typingActive": false,
+        "undoTop": null,
+        "redoTop": null
+      },
+      "undo": {
+        "undoGroups": 1,
+        "redoGroups": 0,
+        "logicalBytes": 241,
+        "barrier": null,
+        "evictedThrough": null,
+        "typingActive": false,
+        "undoTop": {
+          "firstRevision": "packed-edited",
+          "lastRevision": "packed-edited",
+          "transactions": 1,
+          "logicalBytes": 241
+        },
+        "redoTop": null
+      },
+      "redo": {
+        "undoGroups": 0,
+        "redoGroups": 1,
+        "logicalBytes": 241,
+        "barrier": null,
+        "evictedThrough": null,
+        "typingActive": false,
+        "undoTop": null,
+        "redoTop": {
+          "firstRevision": "packed-edited",
+          "lastRevision": "packed-edited",
+          "transactions": 1,
+          "logicalBytes": 241
+        }
+      }
+    },
+    "ordinaryBatch": {
+      "context": {
+        "documentId": "packed-local-history",
+        "lineageId": "packed-history-a",
+        "revision": "packed-seed"
+      },
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P",
+          "startByte": 5,
+          "endByte": 5,
+          "text": "!"
+        }
+      ],
+      "selection": {
+        "kind": "caret",
+        "endpoint": {
+          "blockId": "P",
+          "offset": {
+            "unit": "utf8-byte",
+            "position": 5
+          },
+          "affinity": "after"
+        }
+      },
+      "history": {
+        "kind": "command"
+      }
+    },
+    "ordinaryChangedReply": {
+      "kind": "changed",
+      "context": {
+        "documentId": "packed-local-history",
+        "lineageId": "packed-history-a",
+        "revision": "packed-edited"
+      },
+      "baseRevision": "packed-seed",
+      "changes": {
+        "rootListChanged": false,
+        "affectedIds": [
+          "P"
+        ],
+        "records": [
+          {
+            "kind": "TextSplice",
+            "id": "P",
+            "startByte": 5,
+            "endByte": 5,
+            "insertedText": "!",
+            "markAdjustments": []
+          }
+        ],
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "P",
+            "utf8Byte": 6,
+            "utf16CodeUnit": 6,
+            "graphemeOrdinal": 6,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 6
+          }
+        }
+      }
+    },
+    "legacy": {
+      "noDeclaredLocalHistory": true,
+      "actions": [
+        "read",
+        "undo",
+        "end-typing-run"
+      ],
+      "expected": [
+        {
+          "kind": "host-refused",
+          "reason": "history-unavailable"
+        },
+        {
+          "kind": "host-refused",
+          "reason": "history-unavailable"
+        },
+        {
+          "kind": "host-refused",
+          "reason": "history-unavailable"
+        }
+      ],
+      "noHistoryCalls": true,
+      "disposeExactlyOnce": true
+    },
+    "heldGate": {
+      "action": "read",
+      "context": {
+        "documentId": "packed-local-history",
+        "lineageId": "packed-history-a",
+        "revision": "packed-undo"
+      },
+      "expected": {
+        "kind": "host-refused",
+        "reason": "not-ready"
+      }
+    },
+    "oneShotOwner": true
+  },
+  "expectedObservation": {
+    "schema": "solace.sdk-private-local-history-installed-observation-v1",
+    "oldSupported": false,
+    "oldControls": 0,
+    "trace": [
+      {
+        "id": "open-capture",
+        "kind": "snapshot",
+        "authorityRevision": "packed-seed",
+        "heldRevision": "packed-seed",
+        "streamState": "ready",
+        "text": "alpha",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 0,
+          "historyControls": 0,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 0,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "read-empty",
+        "kind": "history-state",
+        "authorityRevision": "packed-seed",
+        "heldRevision": "packed-seed",
+        "streamState": "ready",
+        "text": "alpha",
+        "summary": {
+          "undoGroups": 0,
+          "redoGroups": 0,
+          "logicalBytes": 0,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": null,
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 0,
+          "historyControls": 1,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 0,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "empty-undo",
+        "kind": "empty-history",
+        "authorityRevision": "packed-seed",
+        "heldRevision": "packed-seed",
+        "streamState": "ready",
+        "text": "alpha",
+        "direction": "undo",
+        "summary": {
+          "undoGroups": 0,
+          "redoGroups": 0,
+          "logicalBytes": 0,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": null,
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 0,
+          "historyControls": 2,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 0,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "empty-redo",
+        "kind": "empty-history",
+        "authorityRevision": "packed-seed",
+        "heldRevision": "packed-seed",
+        "streamState": "ready",
+        "text": "alpha",
+        "direction": "redo",
+        "summary": {
+          "undoGroups": 0,
+          "redoGroups": 0,
+          "logicalBytes": 0,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": null,
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 0,
+          "historyControls": 3,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 0,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "edit",
+        "kind": "changed",
+        "authorityRevision": "packed-edited",
+        "heldRevision": "packed-edited",
+        "streamState": "ready",
+        "text": "alpha!",
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "P",
+            "utf8Byte": 6,
+            "utf16CodeUnit": 6,
+            "graphemeOrdinal": 6,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 6
+          }
+        },
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 1,
+          "historyControls": 3,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 1,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "read-edited",
+        "kind": "history-state",
+        "authorityRevision": "packed-edited",
+        "heldRevision": "packed-edited",
+        "streamState": "ready",
+        "text": "alpha!",
+        "summary": {
+          "undoGroups": 1,
+          "redoGroups": 0,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          },
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 1,
+          "historyControls": 4,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 1,
+          "gapNotifications": 0,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "undo",
+        "kind": "restored",
+        "authorityRevision": "packed-undo",
+        "heldRevision": "packed-edited",
+        "streamState": "needs-snapshot",
+        "text": "alpha!",
+        "direction": "undo",
+        "summary": {
+          "undoGroups": 0,
+          "redoGroups": 1,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": null,
+          "redoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          }
+        },
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "P",
+            "utf8Byte": 5,
+            "utf16CodeUnit": 5,
+            "graphemeOrdinal": 5,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 5
+          }
+        },
+        "replay": {
+          "transactionCount": 1,
+          "recordCount": 1,
+          "rootTouched": false
+        },
+        "projection": "snapshot-required",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 1,
+          "historyControls": 5,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 1,
+          "gapNotifications": 1,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "held-gate",
+        "kind": "host-refused",
+        "authorityRevision": "packed-undo",
+        "heldRevision": "packed-edited",
+        "streamState": "needs-snapshot",
+        "text": "alpha!",
+        "reason": "not-ready",
+        "counts": {
+          "captures": 1,
+          "ordinaryInvokes": 1,
+          "historyControls": 5,
+          "snapshotNotifications": 1,
+          "deltaNotifications": 1,
+          "gapNotifications": 1,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "recover-undo",
+        "kind": "snapshot",
+        "authorityRevision": "packed-undo",
+        "heldRevision": "packed-undo",
+        "streamState": "ready",
+        "text": "alpha",
+        "counts": {
+          "captures": 2,
+          "ordinaryInvokes": 1,
+          "historyControls": 5,
+          "snapshotNotifications": 2,
+          "deltaNotifications": 1,
+          "gapNotifications": 1,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "read-restored-original",
+        "kind": "history-state",
+        "authorityRevision": "packed-undo",
+        "heldRevision": "packed-undo",
+        "streamState": "ready",
+        "text": "alpha",
+        "summary": {
+          "undoGroups": 0,
+          "redoGroups": 1,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": null,
+          "redoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          }
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 2,
+          "ordinaryInvokes": 1,
+          "historyControls": 6,
+          "snapshotNotifications": 2,
+          "deltaNotifications": 1,
+          "gapNotifications": 1,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "redo",
+        "kind": "restored",
+        "authorityRevision": "packed-redo",
+        "heldRevision": "packed-undo",
+        "streamState": "needs-snapshot",
+        "text": "alpha",
+        "direction": "redo",
+        "summary": {
+          "undoGroups": 1,
+          "redoGroups": 0,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          },
+          "redoTop": null
+        },
+        "selection": {
+          "kind": "mapped-caret",
+          "endpoint": {
+            "blockId": "P",
+            "utf8Byte": 6,
+            "utf16CodeUnit": 6,
+            "graphemeOrdinal": 6,
+            "affinity": "after",
+            "adjusted": false,
+            "lastMechanicalByte": 6
+          }
+        },
+        "replay": {
+          "transactionCount": 1,
+          "recordCount": 1,
+          "rootTouched": false
+        },
+        "projection": "snapshot-required",
+        "counts": {
+          "captures": 2,
+          "ordinaryInvokes": 1,
+          "historyControls": 7,
+          "snapshotNotifications": 2,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "recover-redo",
+        "kind": "snapshot",
+        "authorityRevision": "packed-redo",
+        "heldRevision": "packed-redo",
+        "streamState": "ready",
+        "text": "alpha!",
+        "counts": {
+          "captures": 3,
+          "ordinaryInvokes": 1,
+          "historyControls": 7,
+          "snapshotNotifications": 3,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "read-restored-edited",
+        "kind": "history-state",
+        "authorityRevision": "packed-redo",
+        "heldRevision": "packed-redo",
+        "streamState": "ready",
+        "text": "alpha!",
+        "summary": {
+          "undoGroups": 1,
+          "redoGroups": 0,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          },
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 3,
+          "ordinaryInvokes": 1,
+          "historyControls": 8,
+          "snapshotNotifications": 3,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "boundary",
+        "kind": "typing-run-ended",
+        "authorityRevision": "packed-redo",
+        "heldRevision": "packed-redo",
+        "streamState": "ready",
+        "text": "alpha!",
+        "summary": {
+          "undoGroups": 1,
+          "redoGroups": 0,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          },
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 3,
+          "ordinaryInvokes": 1,
+          "historyControls": 9,
+          "snapshotNotifications": 3,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "empty-redo-final",
+        "kind": "empty-history",
+        "authorityRevision": "packed-redo",
+        "heldRevision": "packed-redo",
+        "streamState": "ready",
+        "text": "alpha!",
+        "direction": "redo",
+        "summary": {
+          "undoGroups": 1,
+          "redoGroups": 0,
+          "logicalBytes": 241,
+          "barrier": null,
+          "evictedThrough": null,
+          "typingActive": false,
+          "undoTop": {
+            "firstRevision": "packed-edited",
+            "lastRevision": "packed-edited",
+            "transactions": 1,
+            "logicalBytes": 241
+          },
+          "redoTop": null
+        },
+        "projection": "current",
+        "counts": {
+          "captures": 3,
+          "ordinaryInvokes": 1,
+          "historyControls": 10,
+          "snapshotNotifications": 3,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 0,
+          "release": 0
+        }
+      },
+      {
+        "id": "dispose",
+        "kind": "disposed",
+        "authorityRevision": "packed-redo",
+        "heldRevision": null,
+        "streamState": "disposed",
+        "text": null,
+        "counts": {
+          "captures": 3,
+          "ordinaryInvokes": 1,
+          "historyControls": 10,
+          "snapshotNotifications": 3,
+          "deltaNotifications": 1,
+          "gapNotifications": 2,
+          "detach": 1,
+          "release": 1
+        }
+      }
+    ],
+    "events": [
+      {
+        "kind": "snapshot",
+        "revision": "packed-seed"
+      },
+      {
+        "kind": "delta",
+        "revision": "packed-edited",
+        "baseRevision": "packed-seed"
+      },
+      {
+        "kind": "resnapshot-required",
+        "heldRevision": "packed-edited",
+        "reason": "session-gap"
+      },
+      {
+        "kind": "snapshot",
+        "revision": "packed-undo"
+      },
+      {
+        "kind": "resnapshot-required",
+        "heldRevision": "packed-undo",
+        "reason": "session-gap"
+      },
+      {
+        "kind": "snapshot",
+        "revision": "packed-redo"
+      }
+    ],
+    "controls": [
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-seed"
+        },
+        "action": "read"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-seed"
+        },
+        "action": "undo"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-seed"
+        },
+        "action": "redo"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-edited"
+        },
+        "action": "read"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-edited"
+        },
+        "action": "undo"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-undo"
+        },
+        "action": "read"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-undo"
+        },
+        "action": "redo"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-redo"
+        },
+        "action": "read"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-redo"
+        },
+        "action": "end-typing-run"
+      },
+      {
+        "context": {
+          "documentId": "packed-local-history",
+          "lineageId": "packed-history-a",
+          "revision": "packed-redo"
+        },
+        "action": "redo"
+      }
+    ],
+    "ledger": {
+      "captures": 3,
+      "ordinaryInvokes": 1,
+      "historyControls": 10,
+      "snapshotNotifications": 3,
+      "deltaNotifications": 1,
+      "gapNotifications": 2,
+      "detach": 1,
+      "release": 1
+    },
+    "privateSubpathRefused": true
+  },
+  "negativeTyped": {
+    "wrongVersion": "TS2322 when literal v2 is assigned to LocalHistoryCapability.version",
+    "wrongDirection": "TS2322 when literal inverse is assigned to LocalHistoryDirection",
+    "fakeOrdinaryUndo": "TS2322 for literal undo assigned to CommandOperation.kind",
+    "privateRoot": [
+      "runCheckedHistoryOperation",
+      "readHistoryDiagnostic",
+      "readHistorySelection",
+      "sessionHasFactory",
+      "changeStreamHasFactory"
+    ],
+    "expectedPrivateDiagnostic": "TS2305 or bounded TS2724 only if actual pinned compiler gives exact diagnostic; retain actual predeclared-expectation discrepancy rather than invent results."
+  },
+  "packageScope": {
+    "regularArchiveMembers": 11,
+    "installedRegularMembers": 12,
+    "allowedNewRole": "dist/history.d.ts",
+    "solePublicSubpath": ".",
+    "privateSubpathRefused": "solace-sdk/history",
+    "noAdditionalDependencies": true,
+    "rootLockUnchanged": true
+  }
+}

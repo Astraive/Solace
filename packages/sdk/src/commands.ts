@@ -385,6 +385,34 @@ function compactSelection(value: unknown, b: Budget): CompactSelection {
     default: return bad();
   }
 }
+// Separate finite history metadata admission uses the existing selection
+// field copier without weakening ordinary compact admission.
+export function readHistorySelection(value: unknown): CompactSelection {
+  const selection = compactSelection(value, { left: 2 });
+  const endpoint = (item: MappedEndpoint) => {
+    if (item.blockId.length > 1024 || [item.utf8Byte,item.utf16CodeUnit,item.graphemeOrdinal,item.lastMechanicalByte]
+      .some(n => n > 0xffffffff)) return bad();
+  };
+  if (selection.kind === "mapped-caret") endpoint(selection.endpoint);
+  else if (selection.kind === "mapped-range") { endpoint(selection.anchor); endpoint(selection.focus); }
+  else if (selection.kind === "unresolved") {
+    const items = selection.affected;
+    if (!items.length || items.length > 2 || items.some(x => !["deleted-block","deleted-ancestor","specialized-mapping-unavailable","history-restore-unavailable"].includes(x.reason)))
+      return bad();
+    if (items.length === 2 && (items[0]?.role !== "anchor" || items[1]?.role !== "focus" || selection.surviving !== null))
+      return bad();
+    if (selection.surviving) {
+      if (items.length !== 1 || items[0]?.role === "caret" || items[0]?.role === selection.surviving.role) return bad();
+      endpoint(selection.surviving.endpoint);
+    }
+  }
+  return selection;
+}
+export function readHistoryDiagnostic(value: unknown): CommandDiagnostic {
+  const observed = diagnostic(value);
+  if (observed.operationIndex !== undefined) return bad();
+  return observed;
+}
 export function readCompactChanges(value: unknown): CompactChangeSet {
   const v = row(value, ["rootListChanged", "affectedIds", "records", "selection"]);
   const b = { left: MAX_FIELDS };
