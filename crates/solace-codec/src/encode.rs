@@ -9,6 +9,7 @@ use crate::{
 };
 use solace_core::{
     block_schema::{CORE_VALIDATION_PROFILE, SchemaBoundSnapshot, SchemaIdentity},
+    content_constraints::{ConstrainedSnapshotView, NativeCalloutSchema},
     guarded_session::GuardedSnapshotView,
     model::{Block, BlockId, BlockProperties, BlockType, DocumentSnapshot},
     rich_text::Mark,
@@ -195,6 +196,9 @@ impl<'a> KnownView<'a> {
 }
 fn preflight(view: KnownView<'_>) -> Result<(), EncodeError> {
     check_schema(view.schema, view.profile)?;
+    preflight_known_rows(view)
+}
+fn preflight_known_rows(view: KnownView<'_>) -> Result<(), EncodeError> {
     identity(view.model.document_id().as_str())?;
     for id in view.model.root_child_ids() {
         identity(id.as_str())?;
@@ -355,6 +359,32 @@ pub fn encode_snapshot(
     check_target(target)?;
     let view = KnownView::known(snapshot);
     preflight(view)?;
+    write_checked(view, &[], None)
+}
+/// Explicit native fixed-schema opt-in export. A real constrained view
+/// retains its minted schema identity and actual immutable semantic model;
+/// Stage B ordinary local views cannot impersonate this fixed schema. The
+/// caller supplies the exact fixed factory, not arbitrary schema text or
+/// raw bound Arc. The ordinary encoder's review-only guard remains unchanged.
+pub fn encode_native_callout_snapshot(
+    snapshot: &ConstrainedSnapshotView,
+    factory: &NativeCalloutSchema,
+    target: EncodeTarget<'_>,
+) -> Result<Vec<u8>, EncodeError> {
+    check_target(target)?;
+    let view = KnownView {
+        schema: snapshot.schema_identity(),
+        profile: snapshot.validation_profile(),
+        model: snapshot.model(),
+    };
+    if view.schema != factory.schema_identity() {
+        return Err(EncodeError::UnsupportedSchema);
+    }
+    if view.profile != factory.validation_profile() {
+        return Err(EncodeError::UnsupportedValidationProfile);
+    }
+    identity(view.schema.id())?;
+    preflight_known_rows(view)?;
     write_checked(view, &[], None)
 }
 /// Only the actual codec carrier can supply the checked immutable opaque

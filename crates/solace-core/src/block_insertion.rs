@@ -31,6 +31,7 @@ use crate::{
     change_sets::{
         MarkAdjustment, Supplement, TracePhase, actual_mark_region, splice_adjustments, trace_scope,
     },
+    content_constraints::{Diagnostic as ConstraintDiagnostic, NativeConstraintAdmissionError},
     mark_edits::{MarkEditAction, checked_mark, edit_mark},
     model::{
         Block, BlockId, BlockType, DocumentId, MAX_BLOCK_TEXT_BYTES, MAX_DOCUMENT_TEXT_BYTES,
@@ -106,6 +107,13 @@ impl Totals {
             property_bytes,
         })
     }
+}
+
+/// Internal final-stage admission distinguishes native fixed-schema
+/// content refusal from an unexpected ordinary accounting fault.
+pub(crate) enum FinalStageAdmissionError {
+    Inconsistent,
+    Constraint(ConstraintDiagnostic),
 }
 
 /// A provisional structural stage, initialized only from an admitted bound
@@ -796,7 +804,7 @@ impl StructuralStage {
     pub(crate) fn finish_transaction(
         self,
         revision: Revision,
-    ) -> Result<(Arc<SchemaBoundSnapshot>, HashSet<BlockId>), StageFailure> {
+    ) -> Result<(Arc<SchemaBoundSnapshot>, HashSet<BlockId>), FinalStageAdmissionError> {
         let Self {
             base,
             store,
@@ -808,19 +816,26 @@ impl StructuralStage {
         let (snapshot, property_bytes) = base
             .bound_schema()
             .admit_staged_model(base.model().document_id().clone(), revision, roots, blocks)
-            .map_err(|_| StageFailure::inconsistent())?;
+            .map_err(|error| match error {
+                NativeConstraintAdmissionError::Constraint(diagnostic) => {
+                    FinalStageAdmissionError::Constraint(diagnostic)
+                }
+                NativeConstraintAdmissionError::Ordinary(_) => {
+                    FinalStageAdmissionError::Inconsistent
+                }
+            })?;
         let text_bytes = snapshot
             .blocks()
             .iter()
             .try_fold(0usize, |total, block| {
                 total.checked_add(block.text().map_or(0, str::len))
             })
-            .ok_or_else(StageFailure::inconsistent)?;
+            .ok_or(FinalStageAdmissionError::Inconsistent)?;
         if snapshot.blocks().len() != totals.live_blocks
             || text_bytes != totals.text_bytes
             || property_bytes != totals.property_bytes
         {
-            return Err(StageFailure::inconsistent());
+            return Err(FinalStageAdmissionError::Inconsistent);
         }
         Ok((snapshot, retired_ids))
     }

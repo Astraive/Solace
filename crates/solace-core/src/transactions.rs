@@ -13,13 +13,14 @@
 use crate::{
     Revision,
     block_deletion::DeletionTarget,
-    block_insertion::StructuralStage,
+    block_insertion::{FinalStageAdmissionError, StructuralStage},
     block_moves::MoveTarget,
     block_schema::{PropertyValue, SchemaBoundSnapshot, SchemaIdentity},
     block_store::{LookupError, Parent, StoreError},
     change_sets::{
         CompactSummary, Supplement, TracePhase, capture_join, capture_split, trace_scope,
     },
+    content_constraints::{CompiledConstraints, Diagnostic as ConstraintDiagnostic},
     guarded_session::{GuardedError, ProtectionGuard},
     mark_edits::{MarkEditAction, checked_mark},
     model::{Block, BlockId, BlockType, DocumentId},
@@ -35,7 +36,7 @@ use crate::{
     },
     undo::{
         HistoryDirection, HistoryGroupInfo, HistoryIntent, HistoryReplayEffect, HistorySummary,
-        PendingHistory, UndoHistory, UndoOutcome, replay_candidate,
+        PendingHistory, ReplayCandidateError, UndoHistory, UndoOutcome, replay_candidate,
     },
 };
 use std::{collections::HashSet, sync::Arc};
@@ -283,6 +284,7 @@ pub enum TransactionOutcome {
 pub(crate) enum DriverError {
     Guarded(GuardedError),
     Projection(ProjectionAdmissionError),
+    Constraint(ConstraintDiagnostic),
 }
 impl From<GuardedError> for DriverError {
     fn from(error: GuardedError) -> Self {
@@ -412,10 +414,12 @@ impl TransactionSession {
         intent: HistoryIntent,
         guard: Option<&ProtectionGuard>,
     ) -> Result<SelectionTransactionOutcome, GuardedError> {
-        self.apply_checked(batch, selection, intent, guard, None)
+        self.apply_checked(batch, selection, intent, guard, None, None)
             .map_err(|error| match error {
                 DriverError::Guarded(error) => error,
-                DriverError::Projection(_) => internal(InternalFault::InconsistentStage).into(),
+                DriverError::Projection(_) | DriverError::Constraint(_) => {
+                    internal(InternalFault::InconsistentStage).into()
+                }
             })
     }
 
@@ -426,6 +430,7 @@ impl TransactionSession {
         intent: HistoryIntent,
         guard: Option<&ProtectionGuard>,
         projection: Option<&mut ProjectionState>,
+        constraints: Option<&CompiledConstraints>,
     ) -> Result<SelectionTransactionOutcome, DriverError> {
         let TransactionBatch {
             context,
@@ -512,14 +517,30 @@ impl TransactionSession {
             .revision()
             .checked_next()
             .ok_or_else(|| internal(InternalFault::RevisionExhausted))?;
-        let (snapshot, new_retired) = stage
-            .finish_transaction(revision)
-            .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        let (snapshot, new_retired) =
+            stage
+                .finish_transaction(revision)
+                .map_err(|error| match error {
+                    FinalStageAdmissionError::Constraint(diagnostic) => {
+                        DriverError::Constraint(diagnostic)
+                    }
+                    FinalStageAdmissionError::Inconsistent => {
+                        DriverError::from(internal(InternalFault::InconsistentStage))
+                    }
+                })?;
         if new_retired.iter().any(|id| self.retired_ids.contains(id)) {
             return Err(internal(InternalFault::InconsistentStage).into());
         }
         if let Some(guard) = guard {
             guard.snapshot(&snapshot)?;
+        }
+        // Optional concrete local content policy sees the actual immutable
+        // final candidate only, before selection/history/queues/state publish.
+        // Ordinary, guarded and projected owners pass None, so no traversal.
+        if let Some(constraints) = constraints {
+            constraints
+                .validate(snapshot.model())
+                .map_err(DriverError::Constraint)?;
         }
         let mut destination_context = context.clone();
         destination_context.base_revision = revision;
@@ -611,10 +632,12 @@ impl TransactionSession {
         direction: HistoryDirection,
         guard: Option<&ProtectionGuard>,
     ) -> Result<UndoOutcome, GuardedError> {
-        self.replay_checked(context, direction, guard, None)
+        self.replay_checked(context, direction, guard, None, None)
             .map_err(|error| match error {
                 DriverError::Guarded(error) => error,
-                DriverError::Projection(_) => internal(InternalFault::InconsistentStage).into(),
+                DriverError::Projection(_) | DriverError::Constraint(_) => {
+                    internal(InternalFault::InconsistentStage).into()
+                }
             })
     }
 
@@ -632,6 +655,7 @@ impl TransactionSession {
         direction: HistoryDirection,
         guard: Option<&ProtectionGuard>,
         projection: Option<&mut ProjectionState>,
+        constraints: Option<&CompiledConstraints>,
     ) -> Result<UndoOutcome, DriverError> {
         self.check_context(&context)?;
         let Some(group) = self.undo_history.top(direction) else {
@@ -659,9 +683,21 @@ impl TransactionSession {
                 revision,
             )
         })
-        .ok_or_else(|| internal(InternalFault::InconsistentStage))?;
+        .map_err(|error| match error {
+            ReplayCandidateError::Constraint(diagnostic) => DriverError::Constraint(diagnostic),
+            ReplayCandidateError::Inconsistent => {
+                DriverError::from(internal(InternalFault::InconsistentStage))
+            }
+        })?;
         if let Some(guard) = guard {
             guard.snapshot(&candidate.snapshot)?;
+        }
+        // Same retained concrete local policy on the real replay candidate,
+        // before this owner's actual state, retirement or stack moves.
+        if let Some(constraints) = constraints {
+            constraints
+                .validate(candidate.snapshot.model())
+                .map_err(DriverError::Constraint)?;
         }
         let mut destination_context = context.clone();
         destination_context.base_revision = revision;

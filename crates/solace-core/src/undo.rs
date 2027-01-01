@@ -8,6 +8,7 @@ use crate::{
     block_moves::MoveTarget,
     block_schema::SchemaBoundSnapshot,
     block_store::{LookupError, Parent},
+    content_constraints::{Diagnostic as ConstraintDiagnostic, NativeConstraintAdmissionError},
     model::{Block, BlockId, BlockProperties},
     selection_mapping::{MappedEndpoint, SelectionMapping, SelectionTransactionOutcome},
     text_offsets::{Affinity, LogicalDirection},
@@ -937,13 +938,17 @@ impl ReplayStage<'_> {
         Some(())
     }
 }
+pub(crate) enum ReplayCandidateError {
+    Inconsistent,
+    Constraint(ConstraintDiagnostic),
+}
 pub(crate) fn replay_candidate(
     current: &SchemaBoundSnapshot,
     prior_retired: &HashSet<BlockId>,
     group: &UndoGroup,
     direction: HistoryDirection,
     revision: Revision,
-) -> Option<ReplayCandidate> {
+) -> Result<ReplayCandidate, ReplayCandidateError> {
     // The exclusive temporary candidate copies current admitted records
     // once, like ordinary staging. It is never retained in undo history.
     let mut replay = ReplayStage {
@@ -964,14 +969,18 @@ pub(crate) fn replay_candidate(
         HistoryDirection::Undo => {
             for tx in group.transactions.iter().rev() {
                 for record in tx.records.iter().rev() {
-                    replay.apply_record(record, direction)?;
+                    replay
+                        .apply_record(record, direction)
+                        .ok_or(ReplayCandidateError::Inconsistent)?;
                 }
             }
         }
         HistoryDirection::Redo => {
             for tx in &group.transactions {
                 for record in &tx.records {
-                    replay.apply_record(record, direction)?;
+                    replay
+                        .apply_record(record, direction)
+                        .ok_or(ReplayCandidateError::Inconsistent)?;
                 }
             }
         }
@@ -1001,7 +1010,12 @@ pub(crate) fn replay_candidate(
             roots,
             rows.into_values().collect(),
         )
-        .ok()?;
+        .map_err(|error| match error {
+            NativeConstraintAdmissionError::Constraint(diagnostic) => {
+                ReplayCandidateError::Constraint(diagnostic)
+            }
+            NativeConstraintAdmissionError::Ordinary(_) => ReplayCandidateError::Inconsistent,
+        })?;
     // A retained valid group consists of a Changed command or adjacent
     // nonempty typing inserts. An impossible net-identical replay is not
     // a new revision or stack transfer merely because it had row records.
@@ -1014,9 +1028,9 @@ pub(crate) fn replay_candidate(
                 .zip(snapshot.blocks())
                 .all(|(a, b)| same_block(a, b)))
     {
-        return None;
+        return Err(ReplayCandidateError::Inconsistent);
     }
-    Some(ReplayCandidate {
+    Ok(ReplayCandidate {
         snapshot,
         retirement,
         effect: HistoryReplayEffect {
@@ -1151,15 +1165,15 @@ mod capture_controls {
             None,
         )
         .unwrap();
-        assert!(
+        assert!(matches!(
             replay_candidate(
                 &snapshot,
                 &HashSet::new(),
                 &group,
                 HistoryDirection::Undo,
                 current_revision.checked_next().unwrap()
-            )
-            .is_none()
-        );
+            ),
+            Err(ReplayCandidateError::Inconsistent)
+        ));
     }
 }

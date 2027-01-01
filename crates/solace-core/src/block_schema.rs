@@ -7,6 +7,10 @@
 
 use crate::{
     Revision,
+    content_constraints::{
+        CompiledConstraints, Diagnostic as ConstraintDiagnostic, NativeConstraintAdmissionError,
+        compile_fixed_native_callout,
+    },
     model::{
         Block, BlockId, BlockProperties, BlockType, Document, DocumentId, DocumentSnapshot,
         HeadingLevel, ModelError,
@@ -22,6 +26,8 @@ use std::{
 pub const CORE_VALIDATION_PROFILE: &str = "core-validation-v1";
 const REVIEW_SCHEMA_ID: &str = "solace.review-core";
 const REVIEW_SCHEMA_VERSION: u32 = 1;
+const NATIVE_CALLOUT_SCHEMA_ID: &str = "solace.native-callout";
+const NATIVE_CALLOUT_SCHEMA_VERSION: u32 = 1;
 const MAX_IDENTIFIER_BYTES: usize = 256;
 const MAX_SAFE_INTEGER: i64 = 9_007_199_254_740_991;
 
@@ -101,6 +107,9 @@ impl SchemaIdentity {
 
     pub(crate) fn is_review(&self) -> bool {
         self.id == REVIEW_SCHEMA_ID && self.version == REVIEW_SCHEMA_VERSION
+    }
+    fn is_native_callout(&self) -> bool {
+        self.id == NATIVE_CALLOUT_SCHEMA_ID && self.version == NATIVE_CALLOUT_SCHEMA_VERSION
     }
 }
 
@@ -219,6 +228,11 @@ impl SchemaRegistry {
     pub fn new(definitions: Vec<SchemaDefinition>) -> Result<Self, SchemaError> {
         let mut result = BTreeMap::new();
         for mut definition in definitions {
+            // Reserved fixed native schema identity cannot bind a supplied
+            // generic property declaration or alternate version.
+            if definition.identity.id() == NATIVE_CALLOUT_SCHEMA_ID {
+                return Err(SchemaError::InvalidSchemaRule);
+            }
             canonicalize_definition(&mut definition)?;
             if definition.identity.is_review() && definition != SchemaDefinition::review_core() {
                 return Err(SchemaError::InvalidSchemaRule);
@@ -243,7 +257,10 @@ impl SchemaRegistry {
         self.definitions
             .get(identity)
             .cloned()
-            .map(|definition| BoundSchema { definition })
+            .map(|definition| BoundSchema {
+                definition,
+                native_content: None,
+            })
             .ok_or(SchemaError::UnsupportedSchema)
     }
 }
@@ -334,6 +351,9 @@ fn canonicalize_rule(rule: &mut PropertyRule, depth: usize) -> Result<(), Schema
 #[derive(Clone)]
 pub struct BoundSchema {
     definition: Arc<SchemaDefinition>,
+    // Only the explicit fixed native factory can populate this. All
+    // ordinary registry bindings remain None and perform no content traversal.
+    native_content: Option<Arc<CompiledConstraints>>,
 }
 
 /// Borrowed original values, not a normalized or separately persisted model.
@@ -351,6 +371,33 @@ impl<'a> ValidatedProperties<'a> {
 }
 
 impl BoundSchema {
+    pub(crate) fn native_callout() -> Result<Self, ConstraintDiagnostic> {
+        let constraints = compile_fixed_native_callout()?;
+        let mut definition = SchemaDefinition::review_core();
+        definition.identity = SchemaIdentity {
+            id: NATIVE_CALLOUT_SCHEMA_ID.into(),
+            version: NATIVE_CALLOUT_SCHEMA_VERSION,
+        };
+        Ok(Self {
+            definition: Arc::new(definition),
+            native_content: Some(Arc::new(constraints)),
+        })
+    }
+    fn supports_known_model(&self) -> bool {
+        (self.identity().is_review() && self.native_content.is_none())
+            || (self.identity().is_native_callout() && self.native_content.is_some())
+    }
+    fn validate_native_content(
+        &self,
+        model: &DocumentSnapshot,
+    ) -> Result<(), NativeConstraintAdmissionError> {
+        if let Some(content) = &self.native_content {
+            content
+                .validate(model)
+                .map_err(NativeConstraintAdmissionError::Constraint)?;
+        }
+        Ok(())
+    }
     pub fn identity(&self) -> &SchemaIdentity {
         &self.definition.identity
     }
@@ -402,7 +449,7 @@ impl BoundSchema {
     /// Insertion staging can reuse this projection instead of a second
     /// schema table or independently guessed property accounting.
     pub(crate) fn validate_known_block(&self, block: &Block) -> Result<usize, SchemaError> {
-        if !self.identity().is_review() {
+        if !self.supports_known_model() {
             return Err(SchemaError::UnsupportedSchema);
         }
         let (block_type, properties) = known_block_properties(block)?;
@@ -421,7 +468,7 @@ impl BoundSchema {
         revision: Revision,
         roots: Vec<BlockId>,
         blocks: Vec<Block>,
-    ) -> Result<(Arc<SchemaBoundSnapshot>, usize), DocumentAdmissionError> {
+    ) -> Result<(Arc<SchemaBoundSnapshot>, usize), NativeConstraintAdmissionError> {
         let mut property_bytes = 0;
         for block in &blocks {
             add_charge(
@@ -432,10 +479,12 @@ impl BoundSchema {
         }
         let document = Document::try_new(document_id, revision, roots, blocks)
             .map_err(DocumentAdmissionError::Model)?;
+        let model = document.snapshot();
+        self.validate_native_content(&model)?;
         Ok((
             Arc::new(SchemaBoundSnapshot {
                 schema: self.clone(),
-                model: document.snapshot(),
+                model,
             }),
             property_bytes,
         ))
@@ -456,6 +505,45 @@ impl BoundSchema {
         if !self.identity().is_review() {
             return Err(SchemaError::UnsupportedSchema.into());
         }
+        let model = self.decode_known_model(document_id, revision, root_child_ids, blocks)?;
+        let snapshot = Arc::new(SchemaBoundSnapshot {
+            schema: self.clone(),
+            model,
+        });
+        Ok(SchemaBoundDocument { snapshot })
+    }
+
+    /// The explicit native fixed-schema factory alone may mint this bound
+    /// document. Validate the same retained descriptor as staging/replay
+    /// before issuing an actual schema-bound snapshot. No public codec path.
+    pub(crate) fn admit_native_callout_document(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        root_child_ids: Vec<BlockId>,
+        blocks: Vec<SchemaBlockInput>,
+    ) -> Result<Arc<SchemaBoundSnapshot>, NativeConstraintAdmissionError> {
+        if !self.identity().is_native_callout() || self.native_content.is_none() {
+            return Err(SchemaError::UnsupportedSchema.into());
+        }
+        let model = self.decode_known_model(document_id, revision, root_child_ids, blocks)?;
+        self.validate_native_content(&model)?;
+        Ok(Arc::new(SchemaBoundSnapshot {
+            schema: self.clone(),
+            model,
+        }))
+    }
+
+    // Same existing typed known-model admission and accounting for ordinary
+    // and explicitly supported native schema. Not a schema-bound snapshot
+    // mint; the selected caller completes its exact policy first.
+    fn decode_known_model(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        root_child_ids: Vec<BlockId>,
+        blocks: Vec<SchemaBlockInput>,
+    ) -> Result<Arc<DocumentSnapshot>, DocumentAdmissionError> {
         if blocks.len() > MAX_BLOCK_COUNT {
             return Err(DocumentAdmissionError::Model(
                 ModelError::BlockCountExceeded,
@@ -498,11 +586,7 @@ impl BoundSchema {
         }
         let document = Document::try_new(document_id, revision, root_child_ids, model_blocks)
             .map_err(DocumentAdmissionError::Model)?;
-        let snapshot = Arc::new(SchemaBoundSnapshot {
-            schema: self.clone(),
-            model: document.snapshot(),
-        });
-        Ok(SchemaBoundDocument { snapshot })
+        Ok(document.snapshot())
     }
 }
 
