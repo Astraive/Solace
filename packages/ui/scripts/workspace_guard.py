@@ -95,6 +95,25 @@ def verify_tooltip_manifest_extension(original,current):
     except (ValueError,TypeError) as error:
         raise Refusal("workspace-manifest-drift") from error
 
+def verify_menu_manifest_extension(original,current):
+    """Exact already-admitted #226 manifest to current typed Menu extension."""
+    try:
+        value=json.loads(original)
+        require(isinstance(value,dict) and isinstance(value.get("scripts"),dict)
+                and value["scripts"].get("build")==BUILD_SCRIPT
+                and isinstance(value.get("exports"),dict)
+                and len(value["exports"])==17 and "./menu" not in value["exports"]
+                and "./menu.css" not in value["exports"] and manifest_bytes(value)==original,
+                "workspace-manifest-drift")
+        test=value["scripts"].get("test")
+        require(isinstance(test,str) and test.endswith("tests/tooltip.test.tsx"),"workspace-manifest-drift")
+        value["exports"]["./menu"]="./src/Menu.tsx"
+        value["exports"]["./menu.css"]="./src/menu.css"
+        value["scripts"]["test"]+=" tests/menu-navigation.test.tsx"
+        require(manifest_bytes(value)==current,"workspace-manifest-drift")
+    except (ValueError,TypeError) as error:
+        raise Refusal("workspace-manifest-drift") from error
+
 def verify_tooltip_config_extension(original,current,names):
     try:
         value=json.loads(original)

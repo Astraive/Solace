@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--bun-executable", type=Path, required=True)
     parser.add_argument("--cache-dir", type=Path, required=True)
     args=parser.parse_args()
-    receipt={"schema":"solace.ui013.workspace-package.v2","actualStatus":"Not run",
+    receipt={"schema":"solace.ui009.workspace-package.v3","actualStatus":"Not run",
              "scope":"Private exact admitted source, fixed ignored local package root; no registry publishing.",
              "steps":[]}
     code=4
