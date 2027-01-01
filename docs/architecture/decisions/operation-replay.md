@@ -1,7 +1,8 @@
 # CORE-046: candidate operation trace and inverse boundary
 
-**Status:** Optional native research candidate pending the actual named fixture
-qualification. Not a wire protocol, persistence decision, general replay API,
+**Status:** Qualified scoped native research candidate. The exact independent
+synthetic reference replay and inverse tests passed; see the measured evidence
+below. Not a wire protocol, persistence decision, general replay API,
 production package or authentication mechanism.
 
 The existing [transaction owner](../../../crates/solace-core/src/transactions.rs)
@@ -91,3 +92,56 @@ network transport, collaboration, OT/CRDT rebase, or external operation
 receipt. No SDK/bridge/profile adoption or package registration. Future public
 integration requires separate exact data/authority, compatibility, retention
 and privacy review.
+
+
+## Actual qualification and scope
+
+The [safe native qualification](../../../crates/solace-core/tests/evidence/operation-replay-v1/qualification.json)
+records exact source/tree identities, pinned tool and locked archive identities,
+actual raw log digests/exits, retained safe actual marker text, historical
+qualification attribution and the original independent expected-only bank
+identity. The unchanged [independent bank](../../../tests/fixtures/editor/operation-replay.json)
+is 42,718 bytes, SHA-256
+`9a5b2e3837058a8f0d269ac6e6e357cb322559fba6a8bf7b8cacc0c302c1376c`.
+It is prospective, not execution data.
+
+| Measured source | Actual scope | Result |
+| --- | --- | --- |
+| historical `9c8902d` / `de274ff` | Genuine missing-support RED and named native fixture | Exit 101 then 5/5; independently witnessed before scratch reset; original raw lost, digest only |
+| reconstructed current `2778d565cf80a8fba835f828a996187fe349b810` | Named native, adjacent guard/history/transaction/revision-map, fmt | 5/5, 57/57 across nine distinct adjacent groups, fmt exit 0; genuine strict Clippy exit 101 on constant two-byte chunk lint |
+| corrected current `5857c4a1cdc5d61af2555d474f1d2d1f5c77251f` | Sole named native, fmt and strict Clippy after bounded one-line equivalent constant-chunk correction | 5/5, fmt and Clippy exit 0; prior adjacent result remains distinct and was not rerun |
+
+The prior four source paths and two historical Git trees were recovered
+byte-for-byte from retained source input and the unchanged independent bank,
+not the lost original commit objects or logs. The actual current restack and
+corrected measurement have new identities. Both fresh named marker streams
+are byte-identical, 67 lines / 5,209 bytes, SHA-256
+`52f34ede5eae34b1baf67a50b9ee0041216e3bac2638a4eb0d25aa5d47d415ee`;
+they also match the separately retained historical independently witnessed
+digest, without recovery or reattribution of old raw logs. Actual source,
+locks and contained 20 registry archive checks remained unchanged before
+and after each named run. The incoming accepted changes were disjoint from
+all four original owned paths and the 23 independent accepted source pins.
+
+The original actual forward command and a separate independently initiated
+forward each produce r1: P becomes `Aé🙂Z!` and H level 5, with unchanged
+IDs, exact parent/child ordering and protected marked Q. The separately
+admitted genuine r1 owner replays the explicit reverse ordered pair (H then
+P) and produces r2 with the original semantic model, not an old revision or
+lineage. Both canonical frames are 233 bytes and checked against independent
+literal bytes. The original owner's real distinct local undo and redo
+produce r2/r3 with the actual specialized two-record one-transaction replay
+metadata, not serialized private history.
+
+All 35 finite parser and 13 semantic refusals were exercised with exact
+unchanged retained model/context, history/handoff and retirement
+assertions. The wrong-base and divergent-witness cases, unsupported
+operation, incomplete inverse and valid-first/late mismatch are explicit.
+The genuine protected native Delete refusal and separate actual local Move
+and undo are distinct controls. The near-maximum revision input is parse
+only; no large-revision native runtime was claimed. Independent QA reviewed
+source and actual observations, including the exact refusal IDs/reasons and
+native effects; no fake native invocation counters. The decision qualifies
+only this bounded research candidate, not arbitrary replay/inversion,
+schema adoption, wire/persistence, production integration or network
+authority.
