@@ -1,0 +1,571 @@
+{
+  "actualCommands": {
+    "existing": "cargo test --locked --offline -p solace-core --test guarded_session --test undo --test redo --test transaction_handoff_retention --test projected_history --test undo_group_extension_independent --test selection_oracle --test revision_maps",
+    "fmt": "cargo fmt --all -- --check",
+    "green": "same command on complete independently reviewed current native public source",
+    "red": "cargo test --locked --offline -p solace-core --test transaction_metadata -- --test-threads=1 --nocapture",
+    "repositoryStatic": "python -B scripts/check-repository.py",
+    "strict": "cargo clippy --locked --offline -p solace-core --test transaction_metadata -- -D warnings",
+    "workspaceStatic": "cargo check --locked --offline --workspace"
+  },
+  "actualLogPins": {
+    "checks-042bf99/clippy": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 238,
+        "sha256": "abc51ee11c85f8699cfc6023c79f142030723f027e92abf3a0385e6e0b55f483"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    },
+    "checks-042bf99/existing": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 6108,
+        "sha256": "8b1223e7ce8b85224936c2c9ec2128435b2d43f094d1e452d38afea283d1207c"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    },
+    "checks-042bf99/fmt": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    },
+    "green-042bf99/test": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 4815,
+        "sha256": "eb58bf5103fb7888ab7e1f940c216df3ba9c500a1a109a0f258879ad6edbcd90"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    },
+    "red-acf0b2a/test": {
+      "actualExit": 101,
+      "actualExitPin": {
+        "bytes": 4,
+        "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+      },
+      "actualRawLog": {
+        "bytes": 7039,
+        "sha256": "d6223c275696aa0835f81aa2a259913514633134f3accd68dd41351d42cb1aba"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 363,
+        "sha256": "cec19ae33d894aad7e8ad6cb07a775926f82b539fbf696d8a4a7d841aa7cf600"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "acf0b2a67ae8ad9a9fe9ef30ebe9e7421eeb21a2",
+      "sourceTree": "b128d7a13febf699ca591abf73a7c1cd2d4e3ca7"
+    },
+    "workspace-042bf99/repository": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    },
+    "workspace-042bf99/workspace": {
+      "actualExit": 0,
+      "actualExitPin": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "actualRawLog": {
+        "bytes": 446,
+        "sha256": "fc1520eb2d3444848421744ba819bbd06ab4884031d6eadc87675b06364ca553"
+      },
+      "exactBeforeAfterSourceAndLockPins": {
+        "bytes": 476,
+        "sha256": "591b480d0425bab1d596dc30b3688dd7c9543e949fa7283fabd79dcfcaa16098"
+      },
+      "rawRetention": "Original measured actual extent and SHA only, authored safe marker excerpts elsewhere.",
+      "sourceCleanBeforeAfter": true,
+      "sourceRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+      "sourceTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9"
+    }
+  },
+  "actualNativeExecutablePinOnly": {
+    "bytes": 17252448,
+    "sha256": "7b78837828e6e13b16dbd27ec817b6dc9fb016880533cb76f5e3c3d7285170d8"
+  },
+  "actualPhysicalLockedArchives": {
+    "archiveCount": 20,
+    "archivePins": {
+      "block-buffer-0.12.3.crate": {
+        "bytes": 16321,
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+      },
+      "bumpalo-3.20.4.crate": {
+        "bytes": 99233,
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+      },
+      "cfg-if-1.0.5.crate": {
+        "bytes": 9578,
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      "cpufeatures-0.3.2.crate": {
+        "bytes": 26299,
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "hybrid-array-0.4.16.crate": {
+        "bytes": 37092,
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+      },
+      "libc-0.2.192.crate": {
+        "bytes": 866801,
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+      },
+      "proc-macro2-1.0.113.crate": {
+        "bytes": 60603,
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
+      },
+      "quote-1.0.47.crate": {
+        "bytes": 31622,
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "sha2-0.11.3.crate": {
+        "bytes": 33999,
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+      },
+      "syn-3.0.12.crate": {
+        "bytes": 314569,
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.27.crate": {
+        "bytes": 48807,
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      "unicode-segmentation-1.13.3.crate": {
+        "bytes": 112325,
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+      },
+      "wasm-bindgen-0.2.131.crate": {
+        "bytes": 85905,
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+      },
+      "wasm-bindgen-macro-0.2.131.crate": {
+        "bytes": 9627,
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+      },
+      "wasm-bindgen-macro-support-0.2.131.crate": {
+        "bytes": 130896,
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+      },
+      "wasm-bindgen-shared-0.2.131.crate": {
+        "bytes": 13715,
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+      }
+    },
+    "archiveTotalBytes": 2068288,
+    "beforeAfterArchivePinsExact": true,
+    "lockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+    "scope": "Actual 20 original locked archive identities, not redistributed."
+  },
+  "actualResults": {
+    "actualCaretRows": 5,
+    "actualGuardNativeRefusalRows": 4,
+    "actualLiteralStateRows": 11,
+    "actualNamedExit": 0,
+    "actualReplayRows": 4,
+    "actualTypedFinitePolicyRows": 21,
+    "adjacentExistingNativeGroups": [
+      5,
+      4,
+      7,
+      9,
+      2,
+      1,
+      12,
+      1
+    ],
+    "adjacentExistingNativePassed": 41,
+    "defaultWorkspaceStaticCheckExit": 0,
+    "exactSourceLockCleanBeforeAfter": true,
+    "fmtExit": 0,
+    "namedTestsFailed": 0,
+    "namedTestsPassed": 4,
+    "realNativePublicRoundTrip": true,
+    "repositoryCheckerExit": 0,
+    "strictExit": 0,
+    "testFirstRed": "Genuine named native compile exit101: unresolved new public module/method E0432/E0599, missing enum cascade E0425 and two secondary Arc type inference E0308 due unknown return. Preserved original log hash; no test correction or suppression after actual implementation.",
+    "workspaceScope": "Static default native-host compile of existing core, codec, wasm crates; no wasm runtime/build artifact/binding/browser assertion. No duplicated named native runtime."
+  },
+  "actualToolPins": {
+    "cargo": {
+      "bytes": 36719680,
+      "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+    },
+    "cargo-clippy": {
+      "bytes": 1212216,
+      "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+    },
+    "clippy-driver": {
+      "bytes": 15857152,
+      "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+    },
+    "rustc": {
+      "bytes": 646312,
+      "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+    },
+    "rustdoc": {
+      "bytes": 12645816,
+      "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+    },
+    "rustfmt": {
+      "bytes": 5405816,
+      "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+    }
+  },
+  "actualToolVersions": {
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "clippy": "clippy 0.1.101 (4fe83d837d 2026-12-22)",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "rustfmt": "rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)"
+  },
+  "criterionEvidence": [
+    {
+      "actual": "Current public API real formatting mark1..3 Changed metadata v1 Formatting / Command, selected separate actual native Command. Native format group r1. Explicit host run7 approves eligible actual typing after formatting origin first and typing origin second, independently of descriptive origin; real caret after [5,4,4]→[6,5,5], actual one typing group revisions2..3/2 transactions. Genuine undo r4/r5 and redo r6/r7 preserves native history/model/selection. Separately approved composition origin Command emits CompositionCommit choice and observed one native history group, not a typing run. Public Copy/consume returns genuine existing Changed same shared intake/outbound transition Arc.",
+      "criterion": "Synthetic command tagged formatting emits correct origin and separately approved history grouping behavior.",
+      "status": "Pass"
+    },
+    {
+      "actual": "18 genuine typed malformed metadata refusals with otherwise-valid mutating P3 append witness, exact actual snapshot reference/model/context/history summary/top/queue Arc identities/charges/retirement unchanged. Unknown origin or External hint, version, size, duplicate/missing, raw author/permission/ack/run refused. Explicit unapproved typing/composition and expired/foreign owner approval refused. Current approval plus stale/foreign batch and protected P2 delete/late scalar reach existing real native guarded checks and exact errors/atomic preservation. NoChange discards descriptive metadata/intent; rejection no receipt; no durable/sync/auth authority or storage field exists in this opt-in route. Source reviewed exact one direct guarded dispatch after bounded decode/policy; no intercepted native-call count asserted.",
+      "criterion": "Unknown, oversized or authority-like metadata cannot change authentication, bypass validation or mark an uncommitted edit durable.",
+      "status": "Pass within native local receipt boundary"
+    }
+  ],
+  "independentExpectedOnlyBank": {
+    "acceptedPins": 20,
+    "originalIndependentIdentity": {
+      "bytes": 28980,
+      "sha256": "cda5e547b91cb09a1e4d68cff28b743c40d221a890813de8acc4c16599462ea7"
+    },
+    "publicSafeProjection": {
+      "identity": {
+        "bytes": 28892,
+        "sha256": "5e1ce5d620f9bf07bdaa373f0c9df015c98726c8faae7c2e7ff387ce9af332ef"
+      },
+      "onlyRemovedProperty": "basis.priorPrivateIndependentBank.path",
+      "relativePath": "independent-bank-v1.json",
+      "sourceAttribution": "Independently derived safe publication projection from exact original expected-only bank. Only the private historical locator property removed; all literal expectations, source pins and original semantic/status fields unchanged. Original raw bank digest retained separately; not mislabeled as original raw bytes."
+    },
+    "scope": "Original current public native expected-only literal bank predeclared before test-first. 10 primary,18 raw malformed,7 actual/policy negatives, separate approved composition and actual public receipt consumption. Exact prior private bank historical, not current runtime.",
+    "status": "Expected only; Not run"
+  },
+  "independentReview": {
+    "QA": "New independent original expected-only current bank, independent exact post-RED test/design and prospective native source gate, then actual independent all11 raw scalar state rows, 21 finite/policy typed, 4 actual guarded diagnostics, 5 actual caret and 4 replay results, public Copy/consume existing Changed/queue identity and actual import/approval grouping checked; all20 accepted source pins exact. No duplicate native run.",
+    "finalMetadataPeer": "This evidence-only metadata is later than the exact measured source; final independent immutable packet review required before publication."
+  },
+  "issue": 152,
+  "nativeBoundary": {
+    "delegation": "One direct real existing guarded apply_with_history call after raw and policy checks, unchanged caller batch/selection. Actual existing guard is authoritative for semantic validation and grouping; no intercept counter or fake replay. Existing protection is association identity, not ordinary content lock.",
+    "explicitApproval": "Actual HostMetadataApproval::for_owner from caller already holding local guarded owner, full current document/schema/profile/revision/opaque lineage; explicit separately approved native Command, Typing{run}, CompositionCommit. Raw origin never selects intent, unknown/unapproved hint and foreign/expired approval refuse; no External/run/ack/identity authority key.",
+    "raw": "Already decoded PropertyRecord; accepted exact 3 scalar fields version Integer1, origin finite formatting/typing/composition/command, hint finite command/typing/composition. Bounded scan≤8, UTF-8 field key/text≤24. No arbitrary wire/parser or remote authentication claim.",
+    "receipt": "Copyable typed TransactionMetadata and selected approved native intent only beside actual Changed. MetadataTransactionOutcome.outcome() borrows original, into_outcome() consumes wrapper returning actual native owned outcome. NoChange no typed metadata/intent, refusal no receipt; ordinary CommittedTransition, history and queues receive no new descriptive field. Selected intent is not a promise of grouping. No storage or wire changes."
+  },
+  "priorPrivatePrototypeDistinct": {
+    "actualOriginalNativePin": {
+      "bytes": 4495,
+      "sha256": "c572b1715dc3f1d2893de2c8fddb24ae3eb9d983d8dd19a9bcb4e66cf18b1039"
+    },
+    "originalIndependentExpectedBank": {
+      "bytes": 24120,
+      "sha256": "1f4b7487e326373a7ecfe2e2125a6fc991690ca811457af0961f6b7be1e7bf90"
+    },
+    "scope": "Earlier isolated two test-only private prototype and fixture instrumentation only. Not reattributed as current public native proof; exact current source independently requalified as above.",
+    "source": "fd2f300283e5abf029c5aff40711dedca9f8aaeb",
+    "tree": "fcffc4dd92e782dfa4cc0afd38aad3d14261a0e2"
+  },
+  "retention": "Original raw expected bank retained privately; public safe projection omits only the private historical locator property and separately pins exact original/projection. Original path-bearing raw logs, executable, tools, vendor/cache and private recovery assets omitted; complete original log extents/digests/exits and exact safe selected current raw marker text retained. Public bank synthetic expected-only; no actual user data or external files.",
+  "schema": "solace.core043-native-opt-in-transaction-metadata-qualification-v1",
+  "scope": "Existing native guarded owner, bounded versioned descriptive metadata with explicit owner-bound separate approved history choice. Public module opt-in immediate Changed-only result. No authentication service, permission grant, durable or sync acknowledgement, arbitrary metadata persistence, queue/history record annotations, ordinary route alteration, wire/codec/SDK/WASM runtime/renderer/target claim.",
+  "selectedActualSafeMarkerStream": {
+    "counts": {
+      "CORE043P_CARET": 5,
+      "CORE043P_CHANGED": 7,
+      "CORE043P_NATIVE_REFUSAL": 4,
+      "CORE043P_NOCHANGE": 1,
+      "CORE043P_POLICY": 1,
+      "CORE043P_PUBLIC_ROUNDTRIP": 1,
+      "CORE043P_REFUSAL": 21,
+      "CORE043P_REPLAY": 4,
+      "CORE043P_STATE": 11
+    },
+    "markerCount": 55,
+    "markerText": "CORE043P_CHANGED r=1 origin=Formatting hint=Command explicitNative=Command\nCORE043P_REFUSAL wrong-version UnsupportedVersion typed_refusal=true unchanged=true\nCORE043P_REFUSAL wrong-version-type WrongType typed_refusal=true unchanged=true\nCORE043P_REFUSAL missing-version MissingField typed_refusal=true unchanged=true\nCORE043P_REFUSAL missing-origin MissingField typed_refusal=true unchanged=true\nCORE043P_REFUSAL missing-hint MissingField typed_refusal=true unchanged=true\nCORE043P_REFUSAL duplicate-origin DuplicateField typed_refusal=true unchanged=true\nCORE043P_REFUSAL unknown-raw-field UnknownField typed_refusal=true unchanged=true\nCORE043P_REFUSAL raw-history-run UnknownField typed_refusal=true unchanged=true\nCORE043P_REFUSAL raw-author UnknownField typed_refusal=true unchanged=true\nCORE043P_REFUSAL raw-permission UnknownField typed_refusal=true unchanged=true\nCORE043P_REFUSAL raw-ack UnknownField typed_refusal=true unchanged=true\nCORE043P_REFUSAL origin-uppercase UnknownOrigin typed_refusal=true unchanged=true\nCORE043P_REFUSAL origin-unknown UnknownOrigin typed_refusal=true unchanged=true\nCORE043P_REFUSAL origin-oversize Limit typed_refusal=true unchanged=true\nCORE043P_REFUSAL origin-not-text WrongType typed_refusal=true unchanged=true\nCORE043P_REFUSAL hint-external UnknownHint typed_refusal=true unchanged=true\nCORE043P_REFUSAL hint-case UnknownHint typed_refusal=true unchanged=true\nCORE043P_REFUSAL hint-not-text WrongType typed_refusal=true unchanged=true\nCORE043P_STATE r=1 P1=\"AéZ\" bold=true undo=Some((1, 1, 1)) redo=None typing=false\nCORE043P_STATE r=0 P1=\"AéZ\" bold=false undo=None redo=None typing=false\nCORE043P_CHANGED r=1 origin=Formatting hint=Command explicitNative=Command\nCORE043P_PUBLIC_ROUNDTRIP r=1 actual existing Changed and queue identity; metadata copied\nCORE043P_STATE r=1 P1=\"AéZ\" bold=true undo=Some((1, 1, 1)) redo=None typing=false\nCORE043P_NOCHANGE actual r1 no descriptive metadata\nCORE043P_POLICY unapproved typing despite formatting origin; exact unchanged owner\nCORE043P_CHANGED r=2 origin=Formatting hint=Typing explicitNative=Typing { run: 7 }\nCORE043P_CARET [5, 4, 4] affinity=After\nCORE043P_STATE r=2 P1=\"AéZ!\" bold=true undo=Some((2, 2, 1)) redo=None typing=true\nCORE043P_CHANGED r=3 origin=Typing hint=Typing explicitNative=Typing { run: 7 }\nCORE043P_CARET [6, 5, 5] affinity=After\nCORE043P_STATE r=3 P1=\"AéZ!?\" bold=true undo=Some((2, 3, 2)) redo=None typing=true\nCORE043P_CARET [4, 3, 3] affinity=After\nCORE043P_STATE r=4 P1=\"AéZ\" bold=true undo=Some((1, 1, 1)) redo=Some((2, 3, 2)) typing=false\nCORE043P_REPLAY r=4 Undo tx=2 rows=2\nCORE043P_STATE r=5 P1=\"AéZ\" bold=false undo=None redo=Some((1, 1, 1)) typing=false\nCORE043P_REPLAY r=5 Undo tx=1 rows=1\nCORE043P_STATE r=6 P1=\"AéZ\" bold=true undo=Some((1, 1, 1)) redo=Some((2, 3, 2)) typing=false\nCORE043P_REPLAY r=6 Redo tx=1 rows=1\nCORE043P_CARET [6, 5, 5] affinity=After\nCORE043P_STATE r=7 P1=\"AéZ!?\" bold=true undo=Some((2, 3, 2)) redo=None typing=false\nCORE043P_REPLAY r=7 Redo tx=2 rows=2\nCORE043P_CHANGED r=1 origin=Formatting hint=Command explicitNative=Command\nCORE043P_CHANGED r=1 origin=Formatting hint=Command explicitNative=Command\nCORE043P_NATIVE_REFUSAL protected-P2-delete PreservationRequired op=0\nCORE043P_NATIVE_REFUSAL invalid-range not-scalar-boundary op=Some(1)\nCORE043P_NATIVE_REFUSAL stale-revision base-revision-mismatch op=None\nCORE043P_NATIVE_REFUSAL invalid-target wrong-document op=None\nCORE043P_REFUSAL expired-host-approval ApprovalScopeMismatch typed_refusal=true unchanged=true\nCORE043P_REFUSAL foreign-host-approval ApprovalScopeMismatch typed_refusal=true unchanged=true\nCORE043P_REFUSAL composition-unapproved UnapprovedHint typed_refusal=true unchanged=true\nCORE043P_STATE r=1 P1=\"AéZ\" bold=true undo=Some((1, 1, 1)) redo=None typing=false\nCORE043P_CHANGED r=1 origin=Command hint=Composition explicitNative=CompositionCommit\nCORE043P_CARET [7, 4, 4] affinity=After\nCORE043P_STATE r=1 P1=\"AéZ日\" bold=false undo=Some((1, 1, 1)) redo=None typing=false\n",
+    "pin": {
+      "bytes": 4014,
+      "sha256": "1286ed3f0772a401f5be6360ed16ab0c991be1e84e6b4f1ac855da4c2bef664b"
+    },
+    "selectionRule": "For each original actual current public named test output line containing CORE043P_, retain exact substring from that literal through original LF. Actual receipt origin/hint, model text, history/top, caret triples and replay fields displayed after exact assertions. Labels, checked revision/boolean/approved choice, typed expected raw refusal/unchanged and protected guard equality, and public Copy/consume/queue identity are explicit equality witnesses after the real checked results/pointer/queue/history checks; not raw transport or intercepted invocation counts. Actual native class/reason/index printed from Guarded error. No whole log, private absolute paths, raw credential, artifact binary or irreversible external action."
+  },
+  "source": {
+    "acceptedTree": "75d8fa1e8a13fe4815ad2ecca3b0eeb97b9ecf36",
+    "actualAcceptedBasis": "27a8d4707af1b49dd7c2ddd38f0032c66b3e9896",
+    "currentNormalProjectionBeforeEvidence": {
+      "actualMain": "e6e7c3f8295563d5dbd1129da2100f3c63fe05bc",
+      "actualMainTree": "c9e2b3f78f99d892c7769715c73154401ea16ecf",
+      "all20AcceptedPinsExactOnCurrent": true,
+      "incomingDisjointPaths": [
+        "packages/sdk/package.json",
+        "packages/sdk/scripts/check-headless.ts",
+        "packages/sdk/src/extension-options.ts",
+        "packages/sdk/src/index.ts",
+        "packages/sdk/test/evidence/extension-options/README.md",
+        "packages/sdk/test/evidence/extension-options/bun-options-observed-v1.json",
+        "packages/sdk/test/evidence/extension-options/current-verification-logs-v1.json.gz",
+        "packages/sdk/test/evidence/extension-options/headless-receipt-v1.json.gz",
+        "packages/sdk/test/evidence/extension-options/installed-output-closure-v1.json",
+        "packages/sdk/test/evidence/extension-options/node-options-observed-v1.json",
+        "packages/sdk/test/evidence/extension-options/packed-receipt-v1.json.gz",
+        "packages/sdk/test/evidence/extension-options/prior-private-verification-logs-v1.json.gz",
+        "packages/sdk/test/evidence/extension-options/qualification-v1.json",
+        "packages/sdk/test/evidence/extension-options/source-observation-lines-v1.jsonl.gz",
+        "packages/sdk/test/extension-options.test.ts",
+        "packages/sdk/test/headless-entry/run_headless_entry.py",
+        "packages/sdk/test/headless.test.ts",
+        "packages/sdk/test/verify-packed.py",
+        "packages/sdk/tsconfig.json",
+        "tests/fixtures/sdk/extension-options-entry-v1/consumer-options.mjs",
+        "tests/fixtures/sdk/extension-options-entry-v1/fixture-admission-v1.json",
+        "tests/fixtures/sdk/extension-options-entry-v1/independent-expectation-v1.json",
+        "tests/fixtures/sdk/extension-options-entry-v1/positive.ts",
+        "tests/fixtures/sdk/extension-options-entry-v1/private-negative.ts",
+        "tests/fixtures/sdk/extension-options-entry-v1/type-negative.ts",
+        "tests/fixtures/sdk/extension-options-v1/expectations.json",
+        "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs",
+        "tests/fixtures/sdk/extension-resolution-entry-v1/current-root-surface-options-v1.json",
+        "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json",
+        "tests/workspace/bun-bootstrap.test.ts"
+      ],
+      "projectedTree": "f383af7053f0536b1fec6cef6a57b19feef90a69",
+      "scope": "Git readback only; measured runtime/compile source remains the separate exact private current candidate."
+    },
+    "independentOriginalTwentyAcceptedPins": {
+      "Cargo.lock": {
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "mode": "100644",
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "crates/solace-core/Cargo.toml": {
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "mode": "100644",
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "crates/solace-core/src/block_schema.rs": {
+        "blob": "1075adf2c6af934d2dbbe8e51878fa3f8afd1633",
+        "bytes": 27908,
+        "mode": "100644",
+        "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+      },
+      "crates/solace-core/src/guarded_session.rs": {
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "mode": "100644",
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "blob": "c917d5eb66362d9e2828776260b1b3de826d1119",
+        "bytes": 3040,
+        "mode": "100644",
+        "sha256": "fdca5ae93f539b32b5dbb868e799161116f3a8392b1b1eb4b32d1665d0e1070a"
+      },
+      "crates/solace-core/src/model.rs": {
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "mode": "100644",
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/revision_maps.rs": {
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "mode": "100644",
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "mode": "100644",
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "mode": "100644",
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "crates/solace-core/src/snapshot.rs": {
+        "blob": "3ef1ed468aa88e76b7850d5c00137b3c7b862394",
+        "bytes": 1911,
+        "mode": "100644",
+        "sha256": "4616b1cc780d78208611732eccefb2fff44cbf4a4bbf479c7ca259a1dbe7face"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "mode": "100644",
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "mode": "100644",
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "mode": "100644",
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/transaction_input.rs": {
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "mode": "100644",
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "blob": "4873be647115d2af0697390e1125afa44211ea26",
+        "bytes": 33173,
+        "mode": "100644",
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      "crates/solace-core/src/undo.rs": {
+        "blob": "4a6c125234245918b2d342fd1fdcef6e96a26977",
+        "bytes": 40221,
+        "mode": "100644",
+        "sha256": "fde0f0bbd80a757ee5a47fefde28c816831f5c6cc24de52a3e77461818aa3ab0"
+      },
+      "crates/solace-core/tests/redo.rs": {
+        "blob": "08d7c32a61a418bfd3feefdcfe0fe7140ec51ae8",
+        "bytes": 41864,
+        "mode": "100644",
+        "sha256": "21f8aadd31fed62098432c876a6fb4077eaa760696ef7660d9003b8c0542f6ae"
+      },
+      "crates/solace-core/tests/transactions.rs": {
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "mode": "100644",
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      "docs/architecture/contracts/history-contract.md": {
+        "blob": "9960c2ec886e97ba7f444502a02328c2591857f2",
+        "bytes": 15740,
+        "mode": "100644",
+        "sha256": "5ea116ae41a0e93fb74cf8316b0ca2f1352577c77aa25a40eefadafdb1596bc0"
+      },
+      "docs/architecture/contracts/validation-contract.md": {
+        "blob": "f7500f7f369a1679b8f2d11ff0dc01fafbe6ef98",
+        "bytes": 16850,
+        "mode": "100644",
+        "sha256": "35cfa69c4ebf954770914684df6b8b4aeb1f9874c44716b147c34b8faeb3aa07"
+      }
+    },
+    "libRegistration": "Only explicit module registration; actual original public test unchanged after test-first. No shared ordinary/guard/history/queue contract changed.",
+    "measuredRevision": "042bf9934338b8c8be86a2e29c514df0c25781a5",
+    "measuredThreeSourcePaths": {
+      "crates/solace-core/src/lib.rs": {
+        "blob": "9d632c49214d8843c2ba16a751f3bcdb3253c6c8",
+        "bytes": 3070,
+        "mode": "100644",
+        "sha256": "b093fc5215f165b32b8c0117141948568e3323e08dc9fd60d484ebe3eb611bdb"
+      },
+      "crates/solace-core/src/transaction_metadata.rs": {
+        "blob": "4f442af647473a9f8828754f7e346d035830504f",
+        "bytes": 10257,
+        "mode": "100644",
+        "sha256": "263e0fb11bad941ef1f341e57c38c842618d837463c7dd32d2ad1523dabf2b5c"
+      },
+      "crates/solace-core/tests/transaction_metadata.rs": {
+        "blob": "2c726dac2cb3e239158dfb713fd7941aa6c59100",
+        "bytes": 26919,
+        "mode": "100644",
+        "sha256": "fa90203ea32e04d4818dacbbe4d4fdb6c18530341d500d0f4b7c20a844078dc7"
+      }
+    },
+    "measuredTree": "3ec91c411886a6e6a607103dccef6f9598a7a2b9",
+    "orderedTwoSourceSlices": [
+      "acf0b2a67ae8ad9a9fe9ef30ebe9e7421eeb21a2",
+      "042bf9934338b8c8be86a2e29c514df0c25781a5"
+    ]
+  },
+  "status": "Pass scoped public native opt-in immediate transaction metadata result, no persisted/wire scope.",
+  "ticket": "CORE-043"
+}
