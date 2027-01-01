@@ -331,7 +331,7 @@ fn parse_hex(s: &str) -> Result<String, Refusal> {
         }
     }
     let mut raw = Vec::with_capacity(s.len() / 2);
-    for chunk in s.as_bytes().chunks_exact(2) {
+    for chunk in s.as_bytes().as_chunks::<2>().0 {
         raw.push(nibble(chunk[0])? * 16 + nibble(chunk[1])?);
     }
     String::from_utf8(raw).map_err(|_| Refusal::InvalidText)
