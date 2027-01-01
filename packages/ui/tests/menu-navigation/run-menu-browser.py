@@ -83,7 +83,7 @@ OBSERVE="""() => {
    return {id:e.dataset.solaceMenuId,role:e.getAttribute('role'),label:label.textContent,disabled:e.getAttribute('aria-disabled')==='true',
     active:e.hasAttribute('data-highlighted'),focused:focus===e||e.contains(focus),tabindex:e.getAttribute('tabindex'),marker:visible(cue)?cue.textContent:null,
     markerHidden:cue.getAttribute('aria-hidden'),disabledCue:disabled?.textContent??null,css:css(e),labelCss:css(label),markerCss:css(cue),disabledCss:disabled?css(disabled):null,
-    labelBox:rect(label),markerBox:rect(cue),disabledBox:disabled?rect(disabled):null};
+    rowBox:rect(e),labelBox:rect(label),markerBox:rect(cue),disabledBox:disabled?rect(disabled):null};
   }):[];
   return {owner,trigger:trigger?{name:trigger.textContent,expanded:trigger.getAttribute('aria-expanded'),hasPopup:trigger.getAttribute('aria-haspopup'),same,focused:focus===trigger,type:trigger.type}:null,
    open,panel:open?{role:panel.getAttribute('role'),css:css(panel),theme:panel.closest('[data-solace-theme]')?.dataset.solaceTheme,local:host.contains(panel)&&panel.closest('.solace-menu-owner')===trigger.closest('.solace-menu-owner'),
@@ -274,13 +274,15 @@ def browser_run(browser,assets,bank,supplements,out,receipt):
         active=obs["panels"][0]["rows"][2];disabled=obs["panels"][0]["rows"][1]
         require(obs["forced"] and obs["reduced"] and obs["opened"]==["document-actions"] and obs["active"]==["rename-note"] and obs["focus"]=="rename-note","actual-forced-reduced-active")
         require(active["css"]["transition"]=="0s" and active["css"]["animation"]=="0s" and obs["panels"][0]["panel"]["css"]["animation"]=="0s" and
-                active["css"]["outlineWidth"]=="2px" and active["css"]["outlineStyle"]=="solid","actual-forced-outline-motion")
+                active["css"]["outlineWidth"]=="2px" and active["css"]["outlineStyle"]=="solid" and
+                active["css"]["outline"]==obs["system"]["outline"],"actual-forced-outline-motion")
         path=out/"forced-reduced.png";page.screenshot(path=str(path))
         surface=rgb(obs["panels"][0]["panel"]["css"]["background"])
         forced["raster"]={name:raster(path,box,composite(fg,composite(bg,surface)),composite(bg,surface)) for name,box,fg,bg in (
             ("active-label",active["labelBox"],active["labelCss"]["color"],active["css"]["background"]),
             ("active-marker",active["markerBox"],active["markerCss"]["color"],active["css"]["background"]),
-            ("disabled-cue",disabled["disabledBox"],disabled["disabledCss"]["color"],disabled["css"]["background"]))}
+            ("disabled-cue",disabled["disabledBox"],disabled["disabledCss"]["color"],disabled["css"]["background"]),
+            ("active-ring",active["rowBox"],active["css"]["outline"],active["css"]["background"]))}
         require(all(r["foregroundInk"]>=8 and r["backgroundInk"]>=8 and r["ratio"]>=3 for r in forced["raster"].values()),"actual-forced-raster-readability")
         page.keyboard.press("Escape");page.locator("#document-actions .solace-menu-content").wait_for(state="hidden")
         dismissed=observe(page);forced["dismissed"]=dismissed;forced["finalLedger"]=page.evaluate("menuFixture.ledger()")

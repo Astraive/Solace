@@ -31,8 +31,8 @@
 @media(prefers-reduced-motion:reduce){.solace-menu-trigger,.solace-menu-content,.solace-menu-item{animation:none;transition:none;}}
 @media(forced-colors:active){
   .solace-menu-trigger,.solace-menu-item,.solace-menu-content{border-color:ButtonText;background:ButtonFace;color:ButtonText;}
-  .solace-menu-item[data-highlighted]{border-color:Highlight;background:Highlight;color:HighlightText;}
-  .solace-menu-item[data-highlighted] .solace-menu-active-cue{color:HighlightText;}
+  .solace-menu-item[data-highlighted]{border-color:Highlight;background:ButtonFace;color:ButtonText;}
+  .solace-menu-item[data-highlighted] .solace-menu-active-cue{color:ButtonText;}
   .solace-menu-item[aria-disabled="true"]{color:GrayText;border-color:GrayText;}
   .solace-menu-group-label,.solace-menu-separator{color:CanvasText;border-color:CanvasText;}
   .solace-menu-trigger:focus-visible,.solace-menu-item:focus-visible,.solace-menu-content:focus-visible{outline-color:Highlight;}
