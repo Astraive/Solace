@@ -13,7 +13,8 @@ const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
 ]}] as const satisfies readonly MenuGroupDescriptor[];
 const actions:string[]=[];
 let outsideActions=0;
-const actorEvents:{owner:string;target:string;type:string;trusted:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
+let preventNextRenameEnter=false;
+const actorEvents:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
 const decisions:{step:AgentAction;allowed:boolean}[]=[];
 let allowed:{ref:string;component:string;label:string;action:string}|null=null;
 const agent=createAgent({allow(step){
@@ -28,6 +29,7 @@ function Fixture(){
   useEffect(()=>{
     window.menuFixture={
       setTheme,hideInvoker:()=>setAnchor(false),restoreInvoker:()=>setAnchor(true),
+      preventNextEnter:()=>{preventNextRenameEnter=true;},
       ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions]}),
       async agentAttempt(action){
         const name=action==="setOpen"?"Document actions":"Read note";
@@ -66,8 +68,12 @@ for(const type of ["focusin","keydown","pointermove","pointerdown","click"] as c
       (target.closest(".solace-menu-trigger")?"trigger": target.closest(".solace-menu-content")?"content":target.id);
     if(!owner&&!["before-menu","outside-focus","after-menu"].includes(target.id))return;
     if(actorEvents.length>=1000)throw Error("fixture:actor-overflow");
-    const row:{owner:string;target:string;type:string;trusted:boolean;key?:string;pointerType?:string;detail?:number}={
-      owner:owner?.id??"outside",target:targetId,type:e.type,trusted:e.isTrusted};
+    if(preventNextRenameEnter&&owner?.id==="document-actions"&&targetId==="rename-note"&&
+       e instanceof KeyboardEvent&&e.type==="keydown"&&e.key==="Enter"&&e.isTrusted){
+      preventNextRenameEnter=false;e.preventDefault();
+    }
+    const row:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}={
+      owner:owner?.id??"outside",target:targetId,type:e.type,trusted:e.isTrusted,defaultPrevented:e.defaultPrevented};
     if(e instanceof KeyboardEvent)row.key=e.key;
     if(e instanceof PointerEvent)row.pointerType=e.pointerType;
     if(e instanceof MouseEvent)row.detail=e.detail;
@@ -80,6 +86,7 @@ declare global {
       setTheme:(theme:ResolvedTheme)=>void;
       hideInvoker:()=>void;
       restoreInvoker:()=>void;
+      preventNextEnter:()=>void;
       ledger:()=>unknown;
       agentAttempt:(action:"setOpen"|"press")=>Promise<unknown>;
     };

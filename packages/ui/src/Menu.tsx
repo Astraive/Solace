@@ -88,7 +88,7 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
   function captureKey(event:ReactKeyboardEvent<HTMLDivElement>) {
     keyboard.current=null;
     const native=event.nativeEvent,owner=opened.current,target=native.target;
-    if(!owner||activated.current===owner||!native.isTrusted||native.repeat||native.isComposing||
+    if(!owner||activated.current===owner||!native.isTrusted||native.defaultPrevented||native.repeat||native.isComposing||
         (native.key!=="Enter"&&native.key!==" ")||native.altKey||native.ctrlKey||native.metaKey||native.shiftKey||
         !(target instanceof Element)||!panel.current?.contains(target)||!stillOwned(owner,trigger.current,localHost.current))return;
     const row=target.closest("[data-solace-menu-id][data-highlighted]"), key=row?.getAttribute("data-solace-menu-id");

@@ -56,6 +56,12 @@ def graph(meta):
 def rgb(x):
     require(x.startswith("rgb("),"computed-color")
     return [int(v.strip()) for v in x[4:-1].split(",")]
+def composite(x,under):
+    if x.startswith("rgb("):return rgb(x)
+    require(x.startswith("rgba("),"computed-rgba-color")
+    vals=[float(v.strip()) for v in x[5:-1].split(",")]
+    require(len(vals)==4 and 0<=vals[3]<=1,"computed-rgba-components")
+    return [round(c*vals[3]+u*(1-vals[3])) for c,u in zip(vals[:3],under)]
 def hexrgb(x):return [int(x[i:i+2],16) for i in (1,3,5)]
 def lum(v):
     def ch(x):return x/12.92 if x<=0.04045 else ((x+0.055)/1.055)**2.4
@@ -193,6 +199,13 @@ def browser_run(browser,assets,bank,out,receipt):
             keys={"tab-main":"Tab","keyboard-open":"Enter","arrow-down-skip-disabled":"ArrowDown","arrow-up-skip-disabled":"ArrowUp","end-last":"End","home-first":"Home",
                   "arrow-up-wrap":"ArrowUp","arrow-down-wrap":"ArrowDown","keyboard-active-choose":"Enter","escape-open":"Enter","escape-close":"Escape",
                   "all-disabled-enter":"Enter","all-disabled-arrow":"ArrowDown","all-disabled-escape":"Escape"}
+            if tag=="keyboard-active-choose":
+                # Supplemental original owner control, not a rewrite of the frozen QA bank.
+                page.evaluate("menuFixture.preventNextEnter()");page.keyboard.press("Enter")
+                expect(page,{"id":"prevented-native-key-refused","expected":{"open":"document-actions",
+                    "active":"rename-note","focus":"rename-note","actions":[]}})
+                require(any(e["type"]=="keydown" and e.get("key")=="Enter" and e["trusted"] and e["defaultPrevented"]
+                    and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]),"actual-prevented-trusted-native-key")
             if tag in keys:page.keyboard.press(keys[tag])
             elif tag=="initial-closed":page.locator("#before-menu").focus()
             elif tag=="pointer-highlight":item(page,"rename-note").hover()
@@ -221,7 +234,8 @@ def browser_run(browser,assets,bank,out,receipt):
         require(active["css"]["transition"]=="0s" and active["css"]["animation"]=="0s" and obs["panels"][0]["panel"]["css"]["animation"]=="0s" and
                 active["css"]["outlineWidth"]=="2px" and active["css"]["outlineStyle"]=="solid","actual-forced-outline-motion")
         path=out/"forced-reduced.png";page.screenshot(path=str(path))
-        forced["raster"]={name:raster(path,box,rgb(fg),rgb(bg)) for name,box,fg,bg in (
+        surface=rgb(obs["panels"][0]["panel"]["css"]["background"])
+        forced["raster"]={name:raster(path,box,composite(fg,composite(bg,surface)),composite(bg,surface)) for name,box,fg,bg in (
             ("active-label",active["labelBox"],active["labelCss"]["color"],active["css"]["background"]),
             ("active-marker",active["markerBox"],active["markerCss"]["color"],active["css"]["background"]),
             ("disabled-cue",disabled["disabledBox"],disabled["disabledCss"]["color"],disabled["css"]["background"]))}
