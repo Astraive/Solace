@@ -152,15 +152,43 @@ def artifact_identity(root, approved_path, producer_path, bank):
     require(verification["status"]=="Pass" and verification["sourceRevision"]==HISTORICAL,"historical-static-artifact")
     manifest=exact(root/"artifact-manifest.json",expected["manifest"],65536)
     require(json.loads(manifest)==m and len(m["artifacts"])==6,"manifest-role-inventory")
-    roles={"artifact-manifest.json":pin(manifest),"approved-record":pin(approved_raw)}
+    served_roles={"artifact-manifest.json":pin(manifest)}
     served={"/dist/artifact-manifest.json":(manifest,"application/json")}
     for row in m["artifacts"]:
         raw=exact(root/row["path"],{"bytes":row["sizeBytes"],"sha256":row["sha256"]},128*1024*1024)
-        roles[row["path"]]=pin(raw)
+        served_roles[row["path"]]=pin(raw)
         media=("application/wasm" if row["kind"]=="wasm-module" else
                "text/javascript" if row["kind"] in ("generated-glue","js-wrapper") else "text/plain")
         served["/dist/"+row["path"]]=(raw,media)
-    require(len(roles)==expected["actualArtifactRoles"]==8,"physical-role-count")
+    # Six distribution roles plus the manifest are served; the historical
+    # producer's eighth artifact is the separate raw Rust WASM, never a
+    # browser route. The independently approved JSON is not a producer role.
+    require(root==producer_path.parent/"dist" and approved_path==producer_path.parent/"approved-build-candidate.json",
+            "historical-producer-physical-root")
+    expected_roles={
+        **{"dist/"+row["path"]:(row["kind"],row["sizeBytes"],row["sha256"]) for row in m["artifacts"]},
+        "dist/artifact-manifest.json":("artifact-manifest",len(manifest),pin(manifest)["sha256"]),
+    }
+    roles={}
+    for row in producer["artifacts"]:
+        path=row["path"]
+        require(path not in roles and (path in expected_roles or path=="producer/raw-solace-wasm.wasm"),
+                "historical-producer-role-path")
+        if path in expected_roles:
+            require((row["kind"],row["sizeBytes"],row["sha256"])==expected_roles[path],"producer-distribution-role")
+        else:
+            require(row["kind"]=="raw-rust-wasm","producer-raw-kind")
+        raw=exact(producer_path.parent/path,{"bytes":row["sizeBytes"],"sha256":row["sha256"]},128*1024*1024)
+        if path=="producer/raw-solace-wasm.wasm":require(raw[:8]==b"\x00asm\x01\x00\x00\x00","producer-raw-magic")
+        roles[path]={"kind":row["kind"],**pin(raw)}
+    require(set(roles)==set(expected_roles)|{"producer/raw-solace-wasm.wasm"} and len(roles)==expected["actualArtifactRoles"]==8
+            and len(served_roles)==7,"physical-producer-role-count")
+    build_logs={}
+    require([step["log"] for step in producer["steps"]]==["cargo-build.log","wasm-bindgen.log"],"producer-log-roles")
+    for step in producer["steps"]:
+        raw=regular(producer_path.parent/step["log"],1024*1024)
+        require(step["exitCode"]==0 and pin(raw)["sha256"]==step["logSha256"],"producer-build-log-pin")
+        build_logs[step["log"]]=pin(raw)
     # Historical actual archive identities are not rebuilt or redistributed.
     locked=tomllib.loads(git("show",HISTORICAL+":Cargo.lock").decode())["package"]
     records={(r["name"],r["version"]):r["checksum"] for r in locked if "checksum" in r}
@@ -174,7 +202,8 @@ def artifact_identity(root, approved_path, producer_path, bank):
         exact(files[0],{"bytes":row["sizeBytes"],"sha256":row["sha256"]},64*1024*1024)
     identity={"historicalSource":HISTORICAL,"historicalTree":HISTORICAL_TREE,"pair":expected["pair"],
               "producerReceipt":pin(producer_raw),"approved":pin(approved_raw),"manifest":pin(manifest),
-              "roles":roles,"historicalLockedArchives":actual_archives,"independentStatic":verification}
+              "producerRoles":roles,"servedRoles":served_roles,"actualProducerBuildLogs":build_logs,
+              "historicalLockedArchives":actual_archives,"independentStatic":verification}
     return approved,served,identity
 
 
