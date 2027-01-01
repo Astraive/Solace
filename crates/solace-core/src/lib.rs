@@ -29,6 +29,7 @@ pub mod text_offsets;
 mod transaction_error;
 mod transaction_handoff;
 pub mod transaction_input;
+pub mod transaction_metadata;
 pub mod transactions;
 mod tree_validation;
 pub mod undo;
