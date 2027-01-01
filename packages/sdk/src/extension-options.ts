@@ -88,10 +88,14 @@ function row(value:unknown,keys:readonly string[]):Row{
 }
 function list(value:unknown,cap:number,ext:string|null=null,key:string|null=null):unknown[]{
   if(!Array.isArray(value)||Object.getPrototypeOf(value)!==Array.prototype)return fail();
-  if(value.length>cap)return fail("option-limit",ext,key);
-  if(Reflect.ownKeys(value).length!==value.length+1)return fail();
+  const length=Object.getOwnPropertyDescriptor(value,"length");
+  if(!length||!("value" in length)||length.enumerable)return fail();
+  const extent=length.value;
+  if(typeof extent!=="number"||!Number.isSafeInteger(extent)||extent<0)return fail();
+  if(extent>cap)return fail("option-limit",ext,key);
+  if(Reflect.ownKeys(value).length!==extent+1)return fail();
   const result:unknown[]=[];
-  for(let i=0;i<value.length;i++)result.push(field(value,String(i)));
+  for(let i=0;i<extent;i++)result.push(field(value,String(i)));
   return result;
 }
 function id(value:unknown,pattern:RegExp):string{
@@ -115,9 +119,15 @@ function admittedValue(def:ExtensionOptionDefinition,value:unknown,ext:string):E
   }
 }
 function definition(value:unknown,ext:string):ExtensionOptionDefinition{
-  const object=plain(value),kind=field(object,"kind");
+  const object=plain(value),names=Reflect.ownKeys(object);
   const common=["key","effect","runtime","kind","defaultValue"];
-  const r=row(object,kind==="integer"?[...common,"minimum","maximum"]:kind==="enum"?[...common,"allowedValues"]:common);
+  const possible=[...common,"minimum","maximum","allowedValues"];
+  if(names.length<common.length||names.length>common.length+2||
+      names.some(name=>typeof name!=="string"||!possible.includes(name)))return fail();
+  const r:Row=Object.create(null);
+  for(const name of names as string[])r[name]=field(object,name);
+  const kind=r.kind,keys=kind==="integer"?[...common,"minimum","maximum"]:kind==="enum"?[...common,"allowedValues"]:common;
+  if(names.length!==keys.length||keys.some(key=>!names.includes(key)))return fail();
   const key=id(r.key,OPTION_KEY),effect=r.effect,runtime=r.runtime;
   if((effect!=="schema"&&effect!=="presentation")||(runtime!=="fixed"&&runtime!=="local")||
       (effect==="schema"&&runtime!=="fixed"))return fail("invalid-options",ext,key);
