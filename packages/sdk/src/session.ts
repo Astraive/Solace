@@ -266,7 +266,6 @@ function flush<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
 }
 function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>, unpublishedUncertainty=false): Promise<void> {
   if (runtime.cleanup) return runtime.cleanup;
-  if(runtime.admittedCalls&&(unpublishedUncertainty||!currentNegotiatedScope(runtime.port,runtime.context)))runtime.ownerUncertain=true;
   runtime.state = "disposing";
   runtime.subscribers.clear();
   runtime.pending.length = 0;
@@ -279,6 +278,7 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>, unpublishedUnc
   let resolve!: () => void;
   let reject!: (error: SessionLifecycleError) => void;
   runtime.cleanup = new Promise<void>((ok, no) => { resolve = ok; reject = no; });
+  if(runtime.admittedCalls&&(unpublishedUncertainty||!currentNegotiatedScope(runtime.port,runtime.context)))runtime.ownerUncertain=true;
   let detachFailed = false;
   const detach = runtime.detach;
   runtime.detach = null;
