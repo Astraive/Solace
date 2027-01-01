@@ -95,9 +95,13 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
     if(!row||!key||!items.has(key)||items.get(key)?.disabled||row!==owner.trigger.ownerDocument.activeElement)return;
     const witness={owner,row,id:key,event:native};keyboard.current=witness;
     // The pinned vendor synchronously invokes withSource(keyboard, () =>
-    // activeItem.click()). Only that one immediate same-row selection may
-    // carry this real native key witness; bare or later synthetic clicks cannot.
-    queueMicrotask(()=>{if(keyboard.current===witness)keyboard.current=null;});
+    // activeItem.click()) in the native portal host's bubble handler. Actual
+    // browser microtasks run between propagation listeners, before that
+    // handler. Retain for cleanup at the next task, but admit ONLY during
+    // this same original native key's ongoing exact owner-host bubble.
+    owner.trigger.ownerDocument.defaultView!.setTimeout(()=>{
+      if(keyboard.current===witness)keyboard.current=null;
+    },0);
   }
   function admitSelection(id:string,event:Event,source:string) {
     const owner=opened.current,target=event.target,row=target instanceof Element?target.closest("[data-solace-menu-id]"):null;
@@ -106,7 +110,8 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
         !stillOwned(owner,trigger.current,localHost.current))return false;
     if(!event.isTrusted){
       const witness=keyboard.current;keyboard.current=null;
-      if(!witness||!witness.event.isTrusted||source!=="keyboard"||event.type!=="click"||
+      if(!witness||!witness.event.isTrusted||witness.event.eventPhase!==Event.BUBBLING_PHASE||
+          witness.event.currentTarget!==owner.host||source!=="keyboard"||event.type!=="click"||
           !(event instanceof MouseEvent)||event.detail!==0||witness.owner!==owner||witness.id!==id||witness.row!==row||
           !row.hasAttribute("data-highlighted")||row!==owner.trigger.ownerDocument.activeElement)return false;
     }else keyboard.current=null;

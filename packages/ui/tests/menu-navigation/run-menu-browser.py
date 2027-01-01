@@ -202,10 +202,23 @@ def browser_run(browser,assets,bank,out,receipt):
             if tag=="keyboard-active-choose":
                 # Supplemental original owner control, not a rewrite of the frozen QA bank.
                 page.evaluate("menuFixture.preventNextEnter()");page.keyboard.press("Enter")
-                expect(page,{"id":"prevented-native-key-refused","expected":{"open":"document-actions",
+                expect(page,{"id":"prevented-trusted-enter","expected":{"open":"document-actions",
                     "active":"rename-note","focus":"rename-note","actions":[]}})
                 require(any(e["type"]=="keydown" and e.get("key")=="Enter" and e["trusted"] and e["defaultPrevented"]
                     and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]),"actual-prevented-trusted-native-key")
+                page.evaluate("menuFixture.armNestedEnter()");page.keyboard.press("Enter")
+                expect(page,{"id":"nested-script-during-key-refused","expected":{"open":"document-actions",
+                    "active":"rename-note","focus":"rename-note","actions":[]}})
+                nested=rows[-1]["ledger"]["nestedAttempts"]
+                require(nested==[{"nativeTrusted":True,"nativePhase":1,"samePanel":True,"before":0,"after":0,"prevented":True}]
+                        and any(e["type"]=="keydown" and e.get("key")=="Enter" and e["trusted"] for e in rows[-1]["newActorEvents"])
+                        and any(e["type"]=="click" and not e["trusted"] and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]),
+                        "actual-nested-script-during-native-key")
+                # Independent later browser call/task, same current owner and row.
+                item(page,"rename-note").evaluate("e=>e.click()")
+                expect(page,{"id":"later-stale-script-refused","expected":{"open":"document-actions",
+                    "active":"rename-note","focus":"rename-note","actions":[],"untrustedEvent":True}})
+                require(not any(e["type"]=="keydown" for e in rows[-1]["newActorEvents"]),"actual-stale-script-no-key")
             if tag in keys:page.keyboard.press(keys[tag])
             elif tag=="initial-closed":page.locator("#before-menu").focus()
             elif tag=="pointer-highlight":item(page,"rename-note").hover()

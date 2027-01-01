@@ -14,6 +14,7 @@ const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
 const actions:string[]=[];
 let outsideActions=0;
 let preventNextRenameEnter=false;
+const nestedAttempts:{nativeTrusted:boolean;nativePhase:number;samePanel:boolean;before:number;after:number;prevented:boolean}[]=[];
 const actorEvents:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
 const decisions:{step:AgentAction;allowed:boolean}[]=[];
 let allowed:{ref:string;component:string;label:string;action:string}|null=null;
@@ -30,7 +31,18 @@ function Fixture(){
     window.menuFixture={
       setTheme,hideInvoker:()=>setAnchor(false),restoreInvoker:()=>setAnchor(true),
       preventNextEnter:()=>{preventNextRenameEnter=true;},
-      ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions]}),
+      armNestedEnter:()=>{
+        const panel=document.querySelector<HTMLElement>("#document-actions .solace-menu-content");
+        const row=panel?.querySelector<HTMLElement>('[data-solace-menu-id="rename-note"][data-highlighted]');
+        if(!panel||!row||document.activeElement!==row)throw Error("fixture:nested-owner");
+        panel.addEventListener("keydown",e=>{
+          if(!e.isTrusted||e.key!=="Enter"||e.target!==row||e.defaultPrevented)throw Error("fixture:nested-key");
+          const before=actions.length,phase=e.eventPhase,samePanel=e.currentTarget===panel;
+          row.click();e.preventDefault();
+          nestedAttempts.push({nativeTrusted:e.isTrusted,nativePhase:phase,samePanel,before,after:actions.length,prevented:e.defaultPrevented});
+        },{capture:true,once:true});
+      },
+      ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions],nestedAttempts:[...nestedAttempts]}),
       async agentAttempt(action){
         const name=action==="setOpen"?"Document actions":"Read note";
         const prior=agent.snapshot();
@@ -87,6 +99,7 @@ declare global {
       hideInvoker:()=>void;
       restoreInvoker:()=>void;
       preventNextEnter:()=>void;
+      armNestedEnter:()=>void;
       ledger:()=>unknown;
       agentAttempt:(action:"setOpen"|"press")=>Promise<unknown>;
     };
