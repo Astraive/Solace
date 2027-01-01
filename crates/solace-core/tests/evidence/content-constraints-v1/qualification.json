@@ -1,0 +1,2095 @@
+{
+  "acceptance": {
+    "default": "Review-core ordinary remains default, no extra local traversal; explicit fixed schema default reader/preview refused, ordinary known/optional controls actual.",
+    "negative": "Actual missing/empty title, wrong order/nested group, cardinality, ambiguous fallback, cycles/expansion and typed malformed/header/optional refusals; failures return no accepted candidate and unchanged existing owner state.",
+    "positive": "Actual explicit fixed native single callout with Title and permitted nested Body; direct admission, real checked transaction/replay and explicit native decoder bind the same immutable compiled rule."
+  },
+  "actualCommands": {
+    "codec-adjacent": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-codec",
+      "--lib",
+      "--test",
+      "decode",
+      "--test",
+      "encode",
+      "--test",
+      "import_preview",
+      "--test",
+      "opaque_extensions",
+      "--test",
+      "round_trip",
+      "--test",
+      "migration",
+      "--test",
+      "qa_preview_independent",
+      "--",
+      "--test-threads=1"
+    ],
+    "codec-constraints": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-codec",
+      "--test",
+      "native_callout_constraints",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "core-adjacent": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--test",
+      "block_schema",
+      "--test",
+      "snapshot",
+      "--test",
+      "transactions",
+      "--test",
+      "undo",
+      "--test",
+      "redo",
+      "--test",
+      "guarded_session",
+      "--test",
+      "projected_history",
+      "--test",
+      "revision_maps",
+      "--test",
+      "projected_revision_maps",
+      "--",
+      "--test-threads=1"
+    ],
+    "core-constraints": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--test",
+      "content_constraints",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "core-strict": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--lib",
+      "--test",
+      "content_constraints",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "fmt": [
+      "rustfmt",
+      "--check",
+      "--edition",
+      "2024",
+      "--config",
+      "skip_children=true",
+      "crates/solace-core/src/content_constraints.rs",
+      "crates/solace-codec/src/decode.rs",
+      "crates/solace-codec/src/encode.rs",
+      "crates/solace-codec/tests/native_callout_constraints.rs"
+    ],
+    "strict": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-codec",
+      "--lib",
+      "--test",
+      "native_callout_constraints",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "workspace-static": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--workspace"
+    ]
+  },
+  "actualCurrent": {
+    "actualLogs": {
+      "codec-adjacent": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "passed": 59,
+        "passedGroups": [
+          18,
+          8,
+          7,
+          8,
+          2,
+          7,
+          2,
+          7
+        ],
+        "rawLog": {
+          "bytes": 7693,
+          "sha256": "70ccb2de7fbdc059637e0aa5bbb4cc53787590c2e74d31a823fd3a55965b79cc"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "codec-constraints": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "passed": 4,
+        "passedGroups": [
+          4
+        ],
+        "rawLog": {
+          "bytes": 8783,
+          "sha256": "f54f41cfdb96867d443db00306deb9462adaa2db1d80c8a276e4b9e9926a9d0a"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "core-adjacent": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "passed": 72,
+        "passedGroups": [
+          17,
+          5,
+          4,
+          5,
+          7,
+          9,
+          4,
+          9,
+          12
+        ],
+        "rawLog": {
+          "bytes": 9004,
+          "sha256": "077af375d00a3ff1f236b91299ee0cfacdc694cd6ceafb3923dd4e2be7812a9d"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "core-constraints": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "passed": 9,
+        "passedGroups": [
+          9
+        ],
+        "rawLog": {
+          "bytes": 14797,
+          "sha256": "452f287ec4af634d063d04a9d9115e132b158d85cd4f47d01ecd8564af2ed312"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "core-strict": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 194,
+          "sha256": "1be9887ed4dca27c252543ad197189192914fea7b72cca3adb65770a370b33fe"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "fmt": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "strict": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 196,
+          "sha256": "319e0177e722463a7e1e0e43a5f868b678a6a51696c37386550b0f741c02e8d2"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "workspace-static": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 440,
+          "sha256": "7cf2666f12572bc9f531471ffbd22b63664096f8115bff09ccf3e5b90142294f"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      }
+    },
+    "beforeAfter": {
+      "cache": {
+        "beforeAfter": {
+          "bytes": 4563,
+          "sha256": "798840c70249e7832cbb83818a391fb7447546d9e3e536e3a091e10b1da372e0"
+        },
+        "equal": true
+      },
+      "inventory": {
+        "beforeAfter": {
+          "bytes": 12136,
+          "sha256": "7584ee31a82ab891ea91e256bd7f3fe85dd45daf7d1acd2af44e9fc03ca5ed19"
+        },
+        "equal": true
+      },
+      "locks": {
+        "beforeAfter": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        },
+        "equal": true
+      },
+      "status": {
+        "beforeAfter": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "equal": true
+      }
+    },
+    "revision": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+    "sourceFilePins": [
+      {
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "mode": "100644",
+        "path": "Cargo.lock",
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      {
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "mode": "100644",
+        "path": "Cargo.toml",
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      {
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "mode": "100644",
+        "path": "bun.lock",
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      {
+        "blob": "eec9b16fca44b66c62d69cc11f3354a41ff16b0b",
+        "bytes": 273,
+        "mode": "100644",
+        "path": "crates/solace-codec/Cargo.toml",
+        "sha256": "e81b735239aac3f9646d167dc410d0a118760c9528ba075d8cf4c55d61e91c0c"
+      },
+      {
+        "blob": "c0a25493a432575089e8da6f7bf2e679739228bd",
+        "bytes": 7892,
+        "mode": "100644",
+        "path": "crates/solace-codec/benches/codec_cost.rs",
+        "sha256": "66eaafaebdb0dfa800e6f445d93a9507b4a5857aad77c43bbf310a0704f27f04"
+      },
+      {
+        "blob": "5bfb6414abd6dc86ef028a0e1a5655d684311a71",
+        "bytes": 11826,
+        "mode": "100644",
+        "path": "crates/solace-codec/benches/codec_cost/fixture.rs",
+        "sha256": "eab1bce99691cf63675b9561a940cd5f204ef2e945fdc4b331ea01885130d078"
+      },
+      {
+        "blob": "0333fa377b5b5eba67f501f79b0e1674fcb771bb",
+        "bytes": 4909,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/canonical_writer.rs",
+        "sha256": "34806242d4e602852496c02ff49da13513a1836e0f910b8c83cb521a4c6c63ba"
+      },
+      {
+        "blob": "8f3598595e6fb61b39612e37e1ecc2c157ac9210",
+        "bytes": 36537,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/decode.rs",
+        "sha256": "3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7"
+      },
+      {
+        "blob": "d04c3ed87ec8a48331fee0a141d2f968988a5a17",
+        "bytes": 7430,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/decode/fixture_migration.rs",
+        "sha256": "4661bedf292f3f214508becfde305792cb044c7252de46279fba78c3f9838927"
+      },
+      {
+        "blob": "7abceff8faf2c3046cc768627c9caf12bedbbef7",
+        "bytes": 6804,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/decode_error.rs",
+        "sha256": "51bc55130a9c54b884c242b427398bcedb60c2836563e82a70fd9a88e063c1f3"
+      },
+      {
+        "blob": "ed053550281d9b6b123203dc49e185cd0a683d77",
+        "bytes": 4491,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/decode_limits.rs",
+        "sha256": "f37cae5c8978f728dbf7f8cebcaad2ac60a816c33ad3f638eb098d2f7894021d"
+      },
+      {
+        "blob": "58af42b9ff0b11ce355d01fdc71668992d5c1366",
+        "bytes": 15788,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/encode.rs",
+        "sha256": "435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9"
+      },
+      {
+        "blob": "4045dd050548fb0bb569a773e492f0c8e56c1078",
+        "bytes": 18303,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/import_preview.rs",
+        "sha256": "7fceb350eb40759410e80b5d0009554495ce43b36e82999afd0fd64834d96924"
+      },
+      {
+        "blob": "d5dc93dfd865aabb117f3277ccd6ce94feb0901a",
+        "bytes": 3568,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/import_preview/synthetic.rs",
+        "sha256": "12a8d4d20281c4271a13ccb7ec6942c1dc46ba3eb5c8ee2a6b9706cfc35be1b2"
+      },
+      {
+        "blob": "dd7519dcd92513eaf7f774712c831b7441bd2acb",
+        "bytes": 9311,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/import_preview/synthetic_tests.rs",
+        "sha256": "c091d8dca850b70e19cc13c2b84362b1389c4b0d54c839ed0c23eea77463fba3"
+      },
+      {
+        "blob": "8075ea1f0a9424a823f1a5caea1ef014141b82ad",
+        "bytes": 271,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/lib.rs",
+        "sha256": "a2c8fd089bfcf136bb01ba21d9d124a88147e5330a95f1d918b8d0943d8684aa"
+      },
+      {
+        "blob": "6bea9c727df5dca7f41ff664612ae4b3bb04e38f",
+        "bytes": 2565,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/migration.rs",
+        "sha256": "4eb3e4eb8a7dca4b0bc798da204f575972b309e39ba767c756ec5509af62b9dd"
+      },
+      {
+        "blob": "79c9e14216b52afd3515cc0a63d0da6bf8fdd090",
+        "bytes": 13830,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/migration/fixture.rs",
+        "sha256": "24b7e90cf13db659161d8917a6f473098baa31ce0c9e6dac8df76d3d916933b1"
+      },
+      {
+        "blob": "cabde30e629a435362ce3864390b03611542d52e",
+        "bytes": 11263,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/migration/fixture_tests.rs",
+        "sha256": "3305e96f0b40a7be42a30ebc46dd911ea581720fcd84202d8d06c5bbe3b317f8"
+      },
+      {
+        "blob": "40bef5add6b42d1d00cc5b374c8cce01ac511fe4",
+        "bytes": 11028,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/opaque_extensions.rs",
+        "sha256": "17820948b8e1ddc813d0ba89906554699e330d76bdc6b794bbd562f42429a797"
+      },
+      {
+        "blob": "ca826b438d8cdd15f5ad3b09bd2d35b63448b2ae",
+        "bytes": 14959,
+        "mode": "100644",
+        "path": "crates/solace-codec/src/strict_json.rs",
+        "sha256": "b0dedcd0886e9cabb0e817a28ae0d88ffe2f4f53f2423e7bd63c6def03377aa6"
+      },
+      {
+        "blob": "c9fd7df60168bf03e625fb03f5059f1110031c7a",
+        "bytes": 14132,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/decode.rs",
+        "sha256": "4c95e2d96ff8c4b20ed5b08094f8308f5883f8c9c0ecd02014754c89901501ce"
+      },
+      {
+        "blob": "f64507fdc5767084e7edc0e6ec1cb0538bc7add7",
+        "bytes": 10598,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/decode_limits.rs",
+        "sha256": "7425c211451ff6d138ec3e0562f2ce09b0a7822fc06e1bc924b3c06a07a72950"
+      },
+      {
+        "blob": "8a0047141c9c0e0a7ec00842f2bf92671d71230d",
+        "bytes": 11892,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/encode.rs",
+        "sha256": "318923d4e8f102447d465381061734e2532050334a7247a53f04b24872d34cb5"
+      },
+      {
+        "blob": "589a75ad29747dcf745e412def862c51fa74822a",
+        "bytes": 69296,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/fixtures/decode-frozen-cases.rs",
+        "sha256": "51e0328e1e2e98b8b7607a22a2082e563cf3a52d51d5a8b3b9ca86e77b4abd42"
+      },
+      {
+        "blob": "92ce3012b2e1b0a9b9df0270e4adc49202b9f0df",
+        "bytes": 7223,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/fixtures/decode-limit-recipes.rs",
+        "sha256": "bd1b008f1e9c5d2bcaecb8a8e75ce8b28931bd448e4b076883692d4eada2e455"
+      },
+      {
+        "blob": "6d5fcb37113d28098d72a700fcbbef4e98176f8b",
+        "bytes": 2994,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/fixtures/decode-property-contrast-recipes.rs",
+        "sha256": "127455f0b8b43975275c403035a4b511005604e4fc7bf153d6f18f7edc8b6a45"
+      },
+      {
+        "blob": "dd727b77d819e1df1444728da46b23b9341c1f07",
+        "bytes": 4592,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/fixtures/preview_prior_session.rs",
+        "sha256": "1faeb33599f951196478b775dc6055dd597c3be95a13d26c2b644266beaa09e4"
+      },
+      {
+        "blob": "107f4d7a7092c7d5dfddc22efdd8ea439b83a3ab",
+        "bytes": 14739,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/import_preview.rs",
+        "sha256": "94c500e1d0ebefe78d70091d2f088374521d2354e7d37e3008d734cd54a064cb"
+      },
+      {
+        "blob": "579c59ffef27f6c12ea501e6379e1221e806bc35",
+        "bytes": 2938,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/migration.rs",
+        "sha256": "31a0e6d29167d30c18df1af49f37d982536e71564fd7985a354df83e6b7c175e"
+      },
+      {
+        "blob": "f2c55e0b6698a6b9dcd27ed3e539ec0597705fa5",
+        "bytes": 55222,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/native_callout_constraints.rs",
+        "sha256": "bfb2f7dd51d22c0bb1c45e479f5381e3d8efe37493895e356c22c98e91c8a573"
+      },
+      {
+        "blob": "fa2574da2ca65d91db9099058c53edc3152f9a14",
+        "bytes": 12416,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/opaque_extensions.rs",
+        "sha256": "b28efbe285a193df9ca13c7df44693b89920ad89936acb69a9c46600cf4b90be"
+      },
+      {
+        "blob": "b8b88a99bab1009c4117be8da698b7213f1b935b",
+        "bytes": 17753,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/qa_preview_independent.rs",
+        "sha256": "75c9bf16edf7cf1f2917a166bd7e84695e978a7f0b51dab05d05964f7b17cb73"
+      },
+      {
+        "blob": "2661b64b1140ea06fe954e9143cbd5cdcc79b9fe",
+        "bytes": 1559,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/round_trip.rs",
+        "sha256": "f6329c5f759fe4a42024f88efdbe449334e57d0f7fb7f357cd894da9b4198be7"
+      },
+      {
+        "blob": "1b2c169dd7921d2268e7ae87aa78926f0936a913",
+        "bytes": 18338,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/round_trip/known.rs",
+        "sha256": "74bf671c4b01429510f61586b4eac867bb5f029a7146089717ed88f33956ed23"
+      },
+      {
+        "blob": "a2943145c09af74645bab567739412a7dd69192b",
+        "bytes": 16118,
+        "mode": "100644",
+        "path": "crates/solace-codec/tests/round_trip/opaque.rs",
+        "sha256": "ffc3996cf1eafd2b030e5f905ed20c6fbe9a870d3ade385851644c759eee9e5a"
+      },
+      {
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "mode": "100644",
+        "path": "crates/solace-core/Cargo.toml",
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      {
+        "blob": "160bf42d756100b6b653d16e5aeb2aed8760c16b",
+        "bytes": 6621,
+        "mode": "100644",
+        "path": "crates/solace-core/benches/engine_cost.rs",
+        "sha256": "2c347d6b0d07f0bb1b132b93814a947d47f93d50b9a2ef780808aafe0d169eaf"
+      },
+      {
+        "blob": "cb0d3aaaab4d5b0948026faedf6baa675efcb955",
+        "bytes": 18186,
+        "mode": "100644",
+        "path": "crates/solace-core/benches/engine_cost/fixture.rs",
+        "sha256": "1c6fde1c17eb74aab9049cf13345c30ffdc41807db7acf56f661351b985731af"
+      },
+      {
+        "blob": "c9682172414a0422f87459ef45271d8cea1105c1",
+        "bytes": 1052,
+        "mode": "100644",
+        "path": "crates/solace-core/benches/long_text_storage.rs",
+        "sha256": "fdbf94241e345d498209df3f5928b9b509f8fc182e98a6181beded77d05e9338"
+      },
+      {
+        "blob": "7d5ec4ba433233f37f5a707f9c3b5dc0fdae89e1",
+        "bytes": 2907,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_deletion.rs",
+        "sha256": "df7e8486ad8b1d3792a98c0d61648a58e1429eecf6e9c9b94f5fdb3f40a7772e"
+      },
+      {
+        "blob": "f4389d02925864a9d46d704ffb5a96ad99e7acff",
+        "bytes": 36104,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_insertion.rs",
+        "sha256": "118f2485c08e5f7a1c34fd21b6caa3b77ca8697644e5dfafed2a933889149de2"
+      },
+      {
+        "blob": "09eeddda6756faf342d5d8e75dc85250c1fe147e",
+        "bytes": 5840,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_join.rs",
+        "sha256": "0124ad77282ad178b0880d7f3bc591d1a379f2dc0c62b287d6c8be210edfbaaa"
+      },
+      {
+        "blob": "ce8ec3b225bfb8186c32e71bc9ba795437e5ec11",
+        "bytes": 2410,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_moves.rs",
+        "sha256": "fd88f1724445ed81b508e9b1717809930e0e325905f322133cbece9ac34b1467"
+      },
+      {
+        "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+        "bytes": 31494,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_schema.rs",
+        "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+      },
+      {
+        "blob": "c3d2e6806c42917fe7d22a743b6e7a368330147a",
+        "bytes": 7231,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_split.rs",
+        "sha256": "d3eed5b5f3e36728af4228c1937145a785c241e4ce4d9377e6f38cc57ade102b"
+      },
+      {
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "mode": "100644",
+        "path": "crates/solace-core/src/block_store.rs",
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      {
+        "blob": "29776313dc98525c037bf73b2cbfd1eb0ca72d11",
+        "bytes": 26335,
+        "mode": "100644",
+        "path": "crates/solace-core/src/change_sets.rs",
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      {
+        "blob": "0ea6cb938f218e802f2f4305ec94cb1c09c52f37",
+        "bytes": 18533,
+        "mode": "100644",
+        "path": "crates/solace-core/src/change_sets/fixture_trace.rs",
+        "sha256": "e11245c4e43164430f8950d069eec53513fc33ca7e6baac246f5bb05be5c56ec"
+      },
+      {
+        "blob": "5596d15c2edd974f1e2e71d0ee1c19b3dce0e732",
+        "bytes": 27480,
+        "mode": "100644",
+        "path": "crates/solace-core/src/content_constraints.rs",
+        "sha256": "229dc61214b68998f72e2d48969177c068ab43b65d74d3f7847574e68760cb31"
+      },
+      {
+        "blob": "c2cb32fdf06ab64d14e28b43c6e37a3e1eb95c30",
+        "bytes": 20952,
+        "mode": "100644",
+        "path": "crates/solace-core/src/document_queries.rs",
+        "sha256": "dcb110dd5588dc6c0190c1dd06e1854b15e8ca3a4cae1049a3d4bef19d1a213d"
+      },
+      {
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "mode": "100644",
+        "path": "crates/solace-core/src/guarded_session.rs",
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      {
+        "blob": "41d3e720b4afee6d9f7a11dbad4c920c79798792",
+        "bytes": 3099,
+        "mode": "100644",
+        "path": "crates/solace-core/src/lib.rs",
+        "sha256": "b153364927142c72c154c72a755229cbad5dd5795fa60436ec38ebd8b2a8744c"
+      },
+      {
+        "blob": "7eeca47dec50f09883db7c23bab3e8c63f037713",
+        "bytes": 4401,
+        "mode": "100644",
+        "path": "crates/solace-core/src/mark_edits.rs",
+        "sha256": "884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2"
+      },
+      {
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "mode": "100644",
+        "path": "crates/solace-core/src/model.rs",
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      {
+        "blob": "9b8c2b6dedee11cdcb3c871acbe0a6609a6e7779",
+        "bytes": 23161,
+        "mode": "100644",
+        "path": "crates/solace-core/src/projection_budget.rs",
+        "sha256": "6cda7129b0e160e544f5017792eff3c71e77c0bef66252de946ecb0cc113009e"
+      },
+      {
+        "blob": "3827fc20f8afc7a0a0ac0ab349eaf14b4491661b",
+        "bytes": 9923,
+        "mode": "100644",
+        "path": "crates/solace-core/src/property_edits.rs",
+        "sha256": "dfe33cc18ec4b5ddbbcd7aabe86fe093f3cad16125b07b6040eb2a3b35e290b7"
+      },
+      {
+        "blob": "c2b269f3143487f17219e127b301a785c745f003",
+        "bytes": 27401,
+        "mode": "100644",
+        "path": "crates/solace-core/src/public_errors.rs",
+        "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+      },
+      {
+        "blob": "7f33d9f26597c96e3d755674f0670210dbbf50a4",
+        "bytes": 1271,
+        "mode": "100644",
+        "path": "crates/solace-core/src/redo.rs",
+        "sha256": "2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6"
+      },
+      {
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "mode": "100644",
+        "path": "crates/solace-core/src/revision_maps.rs",
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      {
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "mode": "100644",
+        "path": "crates/solace-core/src/rich_text.rs",
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      {
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "mode": "100644",
+        "path": "crates/solace-core/src/selection_mapping.rs",
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      {
+        "blob": "3ef1ed468aa88e76b7850d5c00137b3c7b862394",
+        "bytes": 1911,
+        "mode": "100644",
+        "path": "crates/solace-core/src/snapshot.rs",
+        "sha256": "4616b1cc780d78208611732eccefb2fff44cbf4a4bbf479c7ca259a1dbe7face"
+      },
+      {
+        "blob": "517e4dc9d3929c737911ef26f4fb9492028ff6f8",
+        "bytes": 9660,
+        "mode": "100644",
+        "path": "crates/solace-core/src/text_edits.rs",
+        "sha256": "8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953"
+      },
+      {
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "mode": "100644",
+        "path": "crates/solace-core/src/text_offsets.rs",
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      {
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transaction_error.rs",
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      {
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transaction_handoff.rs",
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      {
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transaction_input.rs",
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      {
+        "blob": "4f442af647473a9f8828754f7e346d035830504f",
+        "bytes": 10257,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transaction_metadata.rs",
+        "sha256": "263e0fb11bad941ef1f341e57c38c842618d837463c7dd32d2ad1523dabf2b5c"
+      },
+      {
+        "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+        "bytes": 34911,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transactions.rs",
+        "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+      },
+      {
+        "blob": "61296bd2f4a208bd729714d2f351bd576168b17a",
+        "bytes": 34083,
+        "mode": "100644",
+        "path": "crates/solace-core/src/transactions/history_stress_fixture.rs",
+        "sha256": "7d897dcab6699e329d3ff4b4e6cd03ffa6a689ef2af85fcf05ae8f8d407c3ddc"
+      },
+      {
+        "blob": "dc537dca6f8cf950af0b64d272920a5eb4499f83",
+        "bytes": 6558,
+        "mode": "100644",
+        "path": "crates/solace-core/src/tree_validation.rs",
+        "sha256": "512f7df44187a118c88f857ed1a04c87508a073886495de5e54a11d68ff33333"
+      },
+      {
+        "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+        "bytes": 40970,
+        "mode": "100644",
+        "path": "crates/solace-core/src/undo.rs",
+        "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+      },
+      {
+        "blob": "38d0bf72d2a44153fd79caadea7e47d75619da40",
+        "bytes": 19305,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_deletion.rs",
+        "sha256": "e5e9a003823b549f565a74518ee6d265a8cfc52412ce89091e5a83621243e88f"
+      },
+      {
+        "blob": "7d6830946fd6784250f5992bd986435131121e10",
+        "bytes": 14149,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_insertion.rs",
+        "sha256": "76ac2cff964eb09c6009afc3b74f45e97549df0297754565c55cbde387c30153"
+      },
+      {
+        "blob": "ca74751b039cb7f646af7fd101797681b0a2c320",
+        "bytes": 23153,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_join.rs",
+        "sha256": "dda9ff7e9a30786c8f436e9c66897d2bcfb2a4b6a32c7f136df29c106b1c23de"
+      },
+      {
+        "blob": "18bbd8946bce4bebbd88c26177a1a813a9cf216d",
+        "bytes": 17165,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_moves.rs",
+        "sha256": "185be00a6366b83125cdd20e9c557ea0f9c07c1af8e3a0b3d87f14c8b4cebc04"
+      },
+      {
+        "blob": "ef3e69018910a08fd6b33b586e551364a4e048be",
+        "bytes": 25985,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_schema.rs",
+        "sha256": "7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b"
+      },
+      {
+        "blob": "1e89d8e899bb1fe3387a16936bdfac038e710b2c",
+        "bytes": 20673,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_split.rs",
+        "sha256": "6646da0f96d1da8f0e4aa9c0b6a39a45e4bf390013719adcaf1fac90d98fb536"
+      },
+      {
+        "blob": "38403e895b822ba6f65821815eb71b179e24f77e",
+        "bytes": 10606,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/block_store.rs",
+        "sha256": "06330a4eb423493088154f867046e42baf788bee4430de99314b59fd0347a860"
+      },
+      {
+        "blob": "f6a907812cca342c446aaea08619a63f4fa59d62",
+        "bytes": 21072,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/change_sets.rs",
+        "sha256": "6998678f98dcdebe7c1386b1c90add20c3b7005b72d4f3036ef0335a7c5f2acb"
+      },
+      {
+        "blob": "dc69d0dd975af87da88b0c9fe62fe6538a7d5be7",
+        "bytes": 67179,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/content_constraints.rs",
+        "sha256": "9d1a0924683d090c71d205e6135f110806e54af5a588b7db6ed14a91276240f1"
+      },
+      {
+        "blob": "be81cc00f00ebade6cec4a635c31cae4876b7cba",
+        "bytes": 49261,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/document_queries.rs",
+        "sha256": "8f89a8bce3a5cd7079370331f176646d7e67abadefff4a90adb02c8b2cbad13e"
+      },
+      {
+        "blob": "2c01c154c0fcf80c8eeb3fcd13c7f96c29ab57dd",
+        "bytes": 37955,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/evidence/document-queries-v1/qualification.json",
+        "sha256": "c4cb3ce24cb48d8bd626705a3842ae86f0335b5956b166e862cf7f4dab7bd7d7"
+      },
+      {
+        "blob": "ac145d7110c878675b8e52b87d7d1978d5dd9d88",
+        "bytes": 51930,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/evidence/projected-revision-maps-v1/qualification.json",
+        "sha256": "2571a68cd688aa7ec1657264e5192fdda2f09bb7cb90b5e9e12214bb468c863b"
+      },
+      {
+        "blob": "d50c204f37ab736949b6c70826e7732876990f5d",
+        "bytes": 34741,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/evidence/revision-maps-v1/qualification.json",
+        "sha256": "92783802ec38b70074326b7b5fafa9682798eba9a1e7465b0275cd24e17f0375"
+      },
+      {
+        "blob": "b6655694acc8fd5c260eae5a2f8a2bc17b86fadc",
+        "bytes": 28892,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/evidence/transaction-metadata-v1/independent-bank-v1.json",
+        "sha256": "5e1ce5d620f9bf07bdaa373f0c9df015c98726c8faae7c2e7ff387ce9af332ef"
+      },
+      {
+        "blob": "c921c454f47c9273706879912fa1a90c87f5dbf0",
+        "bytes": 33716,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/evidence/transaction-metadata-v1/qualification.json",
+        "sha256": "94c6637c3103bb5d1603dff64982d7cd063548ac02f4e1488eaf88a603429eb1"
+      },
+      {
+        "blob": "b41176dcee9b9adceea1c9d523759d05bbdf0ab9",
+        "bytes": 7691,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/guarded_session.rs",
+        "sha256": "25f5ad26bdd85d7d36fa0a599eef3baf720788f056d5be103024a6da22ec67c9"
+      },
+      {
+        "blob": "b04301355e328b2115105f71600a71acc5094423",
+        "bytes": 25795,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/malformed_input.rs",
+        "sha256": "e3d15b4665d4174e1bf4ccc874250a76983f8794113328c97c3aa15bfe1ad27c"
+      },
+      {
+        "blob": "b38cbdc0b7f989705b9781f3fbd794194410816b",
+        "bytes": 13724,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/mark_edits.rs",
+        "sha256": "dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e"
+      },
+      {
+        "blob": "16d8be123d61bfd37ec741b27348db7e26bbef7c",
+        "bytes": 10730,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/model.rs",
+        "sha256": "32677560c5ebd07d777d6fecd8ab8d694757bafc1c04a9a2636057af1adf7982"
+      },
+      {
+        "blob": "b30c6130a22d2ca2d0a5bbefde276fcc124aeb0f",
+        "bytes": 23748,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/projected_history.rs",
+        "sha256": "829ccfadbe74c9dfb1d24aceee71116b21d7cb96401bc8eeae71b27f47166617"
+      },
+      {
+        "blob": "880b71de8f96a55dd7896716886e57621d33a6ba",
+        "bytes": 25040,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/projected_revision_maps.rs",
+        "sha256": "bba5cc4370ff6075fe02b3a1a235fc7925d96d125e8fd6edd1fca40154e4e44c"
+      },
+      {
+        "blob": "142720cf64e8ecc888540783d19bc971e4c1f112",
+        "bytes": 11965,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/projection_budget.rs",
+        "sha256": "5f260da26802a2a314ce448cd5f79ef4a181cd972e820b457906e5398b423617"
+      },
+      {
+        "blob": "6513408a29e4e293c1130b375ce81068c51b2006",
+        "bytes": 13769,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/property_edits.rs",
+        "sha256": "97660ba8badec476bdce0d9371749e62e922fbbe5dd18f868f0d9b510afb6843"
+      },
+      {
+        "blob": "52e17f1b3ff4ffebf7e1ed00ba1501678641ef91",
+        "bytes": 22580,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/public_errors.rs",
+        "sha256": "8278243ac717902812cded7ffe03baf568771cb689ccbbdd3124442bc134d520"
+      },
+      {
+        "blob": "08d7c32a61a418bfd3feefdcfe0fe7140ec51ae8",
+        "bytes": 41864,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/redo.rs",
+        "sha256": "21f8aadd31fed62098432c876a6fb4077eaa760696ef7660d9003b8c0542f6ae"
+      },
+      {
+        "blob": "32b83bb90bbd41f1f82f5b16496d56f90edb8c3e",
+        "bytes": 25510,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/revision_maps.rs",
+        "sha256": "c350b58428c8cd7434299f0dd123069633bf87739075c11694c8bc5d9e4e7e2b"
+      },
+      {
+        "blob": "89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2",
+        "bytes": 9300,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/rich_text.rs",
+        "sha256": "78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5"
+      },
+      {
+        "blob": "7d32f92bcb738e043bdbbc38264a1a7121722461",
+        "bytes": 51634,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/selection_fixtures/mod.rs",
+        "sha256": "dfb0ab012cc79b4b1a0124f98a096d23e014ffee15752b235ea313b21d92c799"
+      },
+      {
+        "blob": "e19f8bfa21e97890bf198230eff8f9436e501d1d",
+        "bytes": 13352,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/selection_mapping.rs",
+        "sha256": "bc73081112300161d73b7f9ca240a2348ea24e6901012e840824f817f969f39e"
+      },
+      {
+        "blob": "9d84a90fac6c9532f60119ad431adf64b37e4a04",
+        "bytes": 23118,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/selection_oracle.rs",
+        "sha256": "55709cb39f8f7d4a468003f63027e7ecd60620bda2ac829ce7a8b6cd1fa5aed5"
+      },
+      {
+        "blob": "87b2f6ef7132e9c186e430d397db2b5065ce0fc9",
+        "bytes": 24992,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/snapshot.rs",
+        "sha256": "e14672161a4d8127c96919e83c79f89c3a6c34ea4b4f7144ccf1b14922bf61b5"
+      },
+      {
+        "blob": "b694a0caacdc81559907d9d170ce6785e8c9da9b",
+        "bytes": 19683,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/snapshot_history_recovery_independent.rs",
+        "sha256": "5571feabc7c7ec1a2ee2acecb495c3e0d822899c53cf8ff90fcddc0bb28fcea7"
+      },
+      {
+        "blob": "f82f0348b52915d5db05d856927cf0175d0dd1bd",
+        "bytes": 15478,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/text_edits.rs",
+        "sha256": "47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed"
+      },
+      {
+        "blob": "53c98dac19ccd1203507a65aafc287f90bc930d3",
+        "bytes": 9332,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/text_offsets.rs",
+        "sha256": "52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25"
+      },
+      {
+        "blob": "f91cd8c6f2ac3d3554333ff57fe10b9fa25d15dd",
+        "bytes": 819,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/text_storage_study.rs",
+        "sha256": "1cdc9fae19b690600e486536261ec65626bfc87f426f1e5c69bcfa4bd35feb33"
+      },
+      {
+        "blob": "60ed419576e842d5db3d35308e2f1f7cee65e5e6",
+        "bytes": 6941,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/text_storage_study_fixtures/candidate.rs",
+        "sha256": "a2fb2a1bf13538bff4d0bb1cede2c5553f8520d21a2e68a0fada63f8cc4782c3"
+      },
+      {
+        "blob": "1f14b2abe073999d7e8b33cc04e8279d7da5a78c",
+        "bytes": 16591,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/text_storage_study_fixtures/mod.rs",
+        "sha256": "4a9f6ea34bdd45f977c8b1b8c031ef8137bf76123ae6910ce50a499a6f106a59"
+      },
+      {
+        "blob": "d284471c5d3bbe5909f10594a21a04911b062282",
+        "bytes": 41481,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/trace_replay.rs",
+        "sha256": "6b53ddd11f2b53b065ca2348b9a2405f87ad2d676d511f3a54c06bfa2b68cf74"
+      },
+      {
+        "blob": "3234e4d41f22c472dcb8caebe66c554748e40ea3",
+        "bytes": 4540,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/README.md",
+        "sha256": "b99933e0fab85a2f90e677cbeca8b4a15c13cd74031b9d0aba0a16b98d04224c"
+      },
+      {
+        "blob": "17bde68fe2a16936c3d00b63e96d0b7221b7b43a",
+        "bytes": 5824,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/inputs.rs",
+        "sha256": "6dcf6add189d12b79513a2014b537a1107b14b8f416fd7baec61a3ea03c049bf"
+      },
+      {
+        "blob": "2f5a79bd41764d71347351fa587a8ed2619463db",
+        "bytes": 3115,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/manifest-v1.json",
+        "sha256": "f54e84fe264c86280eb8667935f68bc393ac020e3dd25e83abd824f1890769c5"
+      },
+      {
+        "blob": "ba37a1e2d3587bb455489318ab808a52d0bf08b3",
+        "bytes": 9341,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/trace_replay_fixtures/mod.rs",
+        "sha256": "fc0ee0dc35a6295608605751862c84530b79a48f89906948a9a3b7393dcc0941"
+      },
+      {
+        "blob": "b26b36cc5bc53be1e4bb57cfb38a14d980b96fed",
+        "bytes": 8356,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transaction_handoff_retention.rs",
+        "sha256": "d39fdb3a68350ade10567e19ff50ee9b154c77b9c6ba13d8f90b5fdee2502848"
+      },
+      {
+        "blob": "5757d5901b3878da4c5355adce60707dd7ddda2f",
+        "bytes": 9558,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transaction_input.rs",
+        "sha256": "c3f165322a7579f082ae7cc318860fcace66c169d93f8cbe3558c42f1e9b19ea"
+      },
+      {
+        "blob": "2c726dac2cb3e239158dfb713fd7941aa6c59100",
+        "bytes": 26919,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transaction_metadata.rs",
+        "sha256": "fa90203ea32e04d4818dacbbe4d4fdb6c18530341d500d0f4b7c20a844078dc7"
+      },
+      {
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transactions.rs",
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      {
+        "blob": "3682d451902b5af231a0324ab5aa0ad3f1b84136",
+        "bytes": 28825,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transactions_independent.rs",
+        "sha256": "b822c7bf3bee61d4e9adafd2929279b32c8341e5e4e2339db706bca5b6eda5c1"
+      },
+      {
+        "blob": "44ad43eff2323f83ed2a30dd02279ba14aa3e1b9",
+        "bytes": 17723,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/transactions_structural_independent.rs",
+        "sha256": "e7dbd788e309adc27c58b3b6f461ebcef036421ab8b0c0f6fa7a828d793d59e0"
+      },
+      {
+        "blob": "cd03c5f91ede080b62665de8fa96e9d0111a480d",
+        "bytes": 6991,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/tree_validation.rs",
+        "sha256": "dc8741ba659fd49f3bf1c76544f3e41b86d391171d29290dd3797509ea61c563"
+      },
+      {
+        "blob": "ce24f26ed64a293fa7014bc8b1e8c00832604334",
+        "bytes": 30223,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/undo.rs",
+        "sha256": "bdf911814180e1450f49df18f1bc2325ed1efb68c8d8e7d6bcc5bcd4bb1803f4"
+      },
+      {
+        "blob": "e58a0c02792e56aca5f12915b963d21caf06ef91",
+        "bytes": 6380,
+        "mode": "100644",
+        "path": "crates/solace-core/tests/undo_group_extension_independent.rs",
+        "sha256": "5d91fd99eed025d54901d49ddcdb2551196eb6a2324a8ece8b465bc0bd027682"
+      }
+    ],
+    "sourceRecord": {
+      "bytes": 82,
+      "sha256": "02c6caed597d0fc867ebae379d5e773dc6cdb7f871f0c7ef4c8a71b2f6540ec1"
+    },
+    "tree": "566ec9495775180f1aee7a1338494199fad52d24"
+  },
+  "actualCurrentBeforeLintCorrection": {
+    "actualLogs": {
+      "codec-constraints": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 8905,
+          "sha256": "9b128d7b32138f22f01334a4c8aa54a5d81e4c980ec4442e0e19edcdbed9e322"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "core-constraints": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 14919,
+          "sha256": "5d83e973af9abd530f8ec957018b9e2ec506d57f5f30fd6c78d8ab57e6668229"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "fmt": {
+        "exit": 0,
+        "exitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      },
+      "strict": {
+        "exit": 101,
+        "exitPin": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "rawLog": {
+          "bytes": 1161,
+          "sha256": "e9cd99d42138ae248257323c7785178caa3e0e597e9ca44f06a4169f3151459d"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      }
+    },
+    "beforeAfter": {
+      "cache": {
+        "beforeAfter": {
+          "bytes": 4563,
+          "sha256": "798840c70249e7832cbb83818a391fb7447546d9e3e536e3a091e10b1da372e0"
+        },
+        "equal": true
+      },
+      "inventory": {
+        "beforeAfter": {
+          "bytes": 12136,
+          "sha256": "358d65b45a1a36d382b27d9d27b61573dc65c1762dcf9fc8e2393cc842d2b737"
+        },
+        "equal": true
+      },
+      "locks": {
+        "beforeAfter": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        },
+        "equal": true
+      },
+      "status": {
+        "beforeAfter": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "equal": true
+      }
+    },
+    "notRunAfterStrictFailure": [
+      "core-strict",
+      "codec-adjacent",
+      "core-adjacent",
+      "workspace-static"
+    ],
+    "revision": "e2199fa3b80096ba43c3a5a138f863e5dcb9f9d6",
+    "sourceInventoryRoleCount": 124,
+    "sourceRecord": {
+      "bytes": 82,
+      "sha256": "33e6e2e8246fda34731a8e381902eb21e36afc82b4d1936e856323868649a89f"
+    },
+    "tree": "1465b2f97c177a8a44bd4145977ffc5233b0d1ef"
+  },
+  "actualCurrentMissingApiRed": {
+    "actualLogs": {
+      "test": {
+        "exit": 101,
+        "exitPin": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "rawLog": {
+          "bytes": 2206,
+          "sha256": "6e5c5d92dd36674b2c9c4bf5ddedb57293d55ac323da2cc33a39d750c0bad56c"
+        },
+        "rawRetention": "Original local digest only; raw absolute-path-bearing logs not distributed."
+      }
+    },
+    "beforeAfter": {
+      "cache": {
+        "beforeAfter": {
+          "bytes": 4563,
+          "sha256": "798840c70249e7832cbb83818a391fb7447546d9e3e536e3a091e10b1da372e0"
+        },
+        "equal": true
+      },
+      "inventory": {
+        "beforeAfter": {
+          "bytes": 12136,
+          "sha256": "e4dd5ab4a2654d9f83c56596d3aebbc28bc42123d1f81cbaf57308a0b86042b8"
+        },
+        "equal": true
+      },
+      "locks": {
+        "beforeAfter": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        },
+        "equal": true
+      },
+      "status": {
+        "beforeAfter": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "equal": true
+      }
+    },
+    "revision": "d7f390b997698f04d3df598eca062b8aecf8449d",
+    "sourceInventoryRoleCount": 124,
+    "sourceRecord": {
+      "bytes": 82,
+      "sha256": "40cbf230a8331009aba3aeddeff4eeb990817fad3ca21be619a229982ff9fccd"
+    },
+    "tree": "a1be135d12273831384bf4b95668caffc062266d"
+  },
+  "actualExecutedNativeElfPins": {
+    "artifactRetention": "Pin only, no executable distributed.",
+    "codec-constraints": {
+      "bytes": 22999128,
+      "sha256": "4019877f71cacd7729f52ff507d18fc20d7783647e9e912666009fc8a182db51"
+    },
+    "core-constraints": {
+      "bytes": 19593472,
+      "sha256": "5ded415c680e34ad22fdde70a3caa807fe5733eb337fedbf09b65aaf6d89c195"
+    }
+  },
+  "actualPhysicalLockedArchives": {
+    "bytesTotal": 2068288,
+    "count": 20,
+    "equalsExactCurrentLockAndBeforeAfter": true,
+    "pins": {
+      "block-buffer-0.12.3.crate": {
+        "bytes": 16321,
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+      },
+      "bumpalo-3.20.4.crate": {
+        "bytes": 99233,
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+      },
+      "cfg-if-1.0.5.crate": {
+        "bytes": 9578,
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      "cpufeatures-0.3.2.crate": {
+        "bytes": 26299,
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "hybrid-array-0.4.16.crate": {
+        "bytes": 37092,
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+      },
+      "libc-0.2.192.crate": {
+        "bytes": 866801,
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+      },
+      "proc-macro2-1.0.113.crate": {
+        "bytes": 60603,
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
+      },
+      "quote-1.0.47.crate": {
+        "bytes": 31622,
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "sha2-0.11.3.crate": {
+        "bytes": 33999,
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+      },
+      "syn-3.0.12.crate": {
+        "bytes": 314569,
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.27.crate": {
+        "bytes": 48807,
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      "unicode-segmentation-1.13.3.crate": {
+        "bytes": 112325,
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+      },
+      "wasm-bindgen-0.2.131.crate": {
+        "bytes": 85905,
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+      },
+      "wasm-bindgen-macro-0.2.131.crate": {
+        "bytes": 9627,
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+      },
+      "wasm-bindgen-macro-support-0.2.131.crate": {
+        "bytes": 130896,
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+      },
+      "wasm-bindgen-shared-0.2.131.crate": {
+        "bytes": 13715,
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+      }
+    }
+  },
+  "actualToolPins": {
+    "cargo": {
+      "bytes": 36719680,
+      "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+    },
+    "cargo-clippy": {
+      "bytes": 1212216,
+      "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+    },
+    "clippy-driver": {
+      "bytes": 15857152,
+      "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+    },
+    "rustc": {
+      "bytes": 646312,
+      "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+    },
+    "rustdoc": {
+      "bytes": 12645816,
+      "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+    },
+    "rustfmt": {
+      "bytes": 5405816,
+      "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+    }
+  },
+  "actualToolVersionLogPins": {
+    "cargo": {
+      "bytes": 338,
+      "sha256": "f7bbfc8a642a26789d8793c37fd0187d0812e25d0d1216cc9d18c4a077ddc717"
+    },
+    "rustc": {
+      "bytes": 198,
+      "sha256": "e582bc0c85af96820a08c387aa34d86f27326eb54e3679012f364798ec954770"
+    }
+  },
+  "environment": "Pinned Rust/Cargo 1.101.0 x86_64 Debian, invocation-isolated HOME/CARGO_HOME/CARGO_TARGET_DIR, offline Cargo and exact physical archives, no network during product checks.",
+  "hardDependenciesCompleted": [
+    88,
+    89
+  ],
+  "historicalDistinct": {
+    "AandB": {
+      "scope": "Earlier measured disconnected A and explicit local review-core B remain separate. Current exact 9 tests really re-executed both with equal marker streams; no historical source/runtime reattribution or retroactive native bound support.",
+      "stageABank": {
+        "bytes": 29008,
+        "sha256": "69e5b78093d94a6765f2c9df8f7372fd366b15f73d0032cef7476d856f1bc69f"
+      },
+      "stageAMeasurementPin": {
+        "bytes": 8292,
+        "sha256": "94e59ee4e356f3bde12dc00c353791a77568a015159f5ce9f19cc2536c5bec8f"
+      },
+      "stageARevision": "da3096fd47ed4d4127b8883e53f1ea156c1866cf",
+      "stageBBank": {
+        "bytes": 31361,
+        "sha256": "6427e4363f1c92a18c60eb491456c97f9f622c1534b16abff86b8db6de895e1b"
+      },
+      "stageBMeasurementPin": {
+        "bytes": 10805,
+        "sha256": "bc5d5dda340d7f5d2b1f9c99a6518729ea67c948fb9cd462f49bb0b5a725bde9"
+      },
+      "stageBPrivateRecoveryZipPin": {
+        "bytes": 35928,
+        "sha256": "ac7e2a241e47a762d3f41797f1baca265c8d0328ffa0e26a9f3a1ca1cb8e07bd"
+      },
+      "stageBQualificationPin": {
+        "bytes": 36734,
+        "sha256": "fc3fca3ecf5d3fdfd85d091364dadc1b02115266dec1fa97b6cc02593e151c1e"
+      },
+      "stageBRevision": "a5e1efc7354ce36615322bef808915026c38e30e",
+      "stageBTree": "4ff20696bfac452ddd0a83f6b694b1362f6721b6"
+    },
+    "C": {
+      "actualNamed": {
+        "actualExit": 0,
+        "actualExitPin": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "actualRawLog": {
+          "bytes": 14913,
+          "sha256": "63d59b12380d35b0574f06db5a876bf3bfc833fb17deef89b45d637566f025e4"
+        },
+        "beforeAfterClean": true,
+        "beforeAfterExactSourceAndLockPins": {
+          "bytes": 793,
+          "sha256": "d652eb351fb36ecac4e18eed8e80c3d400fe9b89a0a58a5e0ab0d97c54035d73"
+        },
+        "rawRetention": "Private original digest only; no whole raw log redistributed.",
+        "source": {
+          "revision": "8ca1b44e0cdf0bdbd148c79604a4c5d9c76d0bdc",
+          "tree": "32e81f2ba9df1b5fc5b69f4240fd228f4f92639f"
+        }
+      },
+      "actualRed": {
+        "actualExit": 101,
+        "actualExitPin": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "actualRawLog": {
+          "bytes": 3456,
+          "sha256": "99fbce2cd82fee3c2a2e3cef88960f6799b6d752c9cb39e59a086138b8d33508"
+        },
+        "beforeAfterClean": true,
+        "beforeAfterExactSourceAndLockPins": {
+          "bytes": 793,
+          "sha256": "332b053a9c804febf3cd09cc1a4234906d6b9dbb7fb36aa86b29092cfc8fb9ef"
+        },
+        "rawRetention": "Private original digest only; no whole raw log redistributed.",
+        "source": {
+          "revision": "703e26ab5a9e455238940b76647f52582d5debc4",
+          "tree": "1425e149636fcf3b8a4e9e4667902004a9e37a8d"
+        }
+      },
+      "revision": "8ca1b44e0cdf0bdbd148c79604a4c5d9c76d0bdc",
+      "tree": "32e81f2ba9df1b5fc5b69f4240fd228f4f92639f"
+    },
+    "D": {
+      "codecAdjacent": {
+        "bytes": 7738,
+        "passed": 59,
+        "sha256": "6e16a03ca1eaafb15a0832e5407c673d222c12fce45a3e6f36507b7c358bba25"
+      },
+      "coreAdjacent": {
+        "bytes": 8349,
+        "passed": 67,
+        "sha256": "05a7cbf95c19e42885bedc378102f6eedab6b3d6493e5b3c85f5d900e1bce42f"
+      },
+      "earlierRed": [
+        {
+          "bytes": 6099,
+          "exit": 101,
+          "observed": "Missing APIs plus unrelated test-only SHA format E0277.",
+          "revision": "9dbf0f607a73fb6511453c42659b6c4e44a82ca6",
+          "sha256": "c34c5e008b57da0c4820294325af96829190c6278b14344093d8403c1d90d604",
+          "tree": "c901c1395af25551d8207ebb0ce7f0b8ad30e8ec"
+        },
+        {
+          "bytes": 4363,
+          "exit": 101,
+          "observed": "Corrected genuine missing APIs, E0277 absent.",
+          "revision": "f72597824cc1587380db47b243167865c3225ad5",
+          "sha256": "8fbb50405f79474d79a5843be127ff051846438a55ea6e3a66b2d551081f8f77",
+          "tree": "d78ceef3550dc8361deb88ec26fdd2e4767040fe"
+        }
+      ],
+      "historicalMarker": {
+        "bytes": 7984,
+        "count": 69,
+        "sha256": "014c36bbff679ac3b7214851094ce1ca6651859933c8f12f06db94d58f7ee37c"
+      },
+      "namedCodec": {
+        "bytes": 8937,
+        "passed": 4,
+        "sha256": "59c81e999a4d2c0fec64d0be4d15a16131e3f6581534b99af60b254b92ee2a30"
+      },
+      "namedCore": {
+        "bytes": 14929,
+        "passed": 9,
+        "sha256": "24f727a38b10e7d0cf4624086a23f0943401b8c8385384123b0f90fcdeeb0852"
+      },
+      "physicalRawUnavailableAfterReset": true,
+      "revision": "508dec8532adc202db831333f164dd5af107e570",
+      "status": "Historical independent actual PASS; no old raw or full product/test source byte-identity claim. Earlier reviewed product abbreviated blob prefixes match the newly reconstructed three files only. Current test is distinct.",
+      "tree": "94f0ee1d3efd1baf002ed99fe8e91973936d5d70"
+    },
+    "retention": "Old raw path-bearing logs unavailable after workspace reset; exact safe prior A/B/C qualification recovered and matches current marker streams, old D remains historical digest/peer evidence only. No old execution reattributed."
+  },
+  "independentCurrentReview": {
+    "QA": "Independent original two literal banks, restored basis, post-RED fixture, prospective product, partial actual strict failure/sole test correction and current all eight steps actual semantic/provenance PASS.",
+    "SecondPeer": "Independently rehashed current 124 mode/blob/body source roles and all 20 physical archives, actual eight logs/exits and explicit factory/parser/writer/default native authority, corrected test-only change PASS."
+  },
+  "independentOriginalExpectedOnlyBanks": {
+    "A": {
+      "bytes": 29008,
+      "sha256": "69e5b78093d94a6765f2c9df8f7372fd366b15f73d0032cef7476d856f1bc69f"
+    },
+    "B": {
+      "bytes": 31361,
+      "sha256": "6427e4363f1c92a18c60eb491456c97f9f622c1534b16abff86b8db6de895e1b"
+    },
+    "C": {
+      "bytes": 29402,
+      "sha256": "6ed901f1fa164612e83ed3435f2e351e0bab44dfe1afc4c68eafb84189b8d109"
+    },
+    "D": {
+      "bytes": 39652,
+      "sha256": "2ff57ff129a137b9bea873c54ba1c9c1a99ba217ffbe1db1d4eda10c9d7699b8"
+    },
+    "DCaseCounts": {
+      "decodeNegative": 22,
+      "encoderTargets": 3,
+      "primary": 10
+    },
+    "DCurrentBasisSupplement": {
+      "bytes": 12857,
+      "sha256": "4d62575507f934a803808de5e34c9bba1d5961a2c9364883b2f98bd5f6c102eb"
+    },
+    "DExactLiteralCompanion": {
+      "bytes": 31923,
+      "sha256": "9550488537a3abdf498ca0871f7c73e6e3feac04fe885ea877e2cf62d263c321"
+    },
+    "DExactLiteralPins": {
+      "alternateInput": {
+        "bytes": 1269,
+        "sha256": "1a3a35cf140f6d07def2e6fbd82cdb8e565660fdfcb553303d080f99f728c9f2"
+      },
+      "duplicateEnvelopeField": {
+        "bytes": 832,
+        "sha256": "dc2ce7c40573edcd3a53c41de0de326e348ed0222a5993a7d41564de5be4f9ce"
+      },
+      "emptyTitle": {
+        "bytes": 809,
+        "sha256": "48e34436dc979383dde9e050b2c9d57d294738e1bde3b3a6aa7053bb295dd608"
+      },
+      "explicitReviewSchema": {
+        "bytes": 811,
+        "sha256": "8c9b883c6a34db63c8e56ff9e75c151b0d89e007becc94667cf0b26ddff6f283"
+      },
+      "finalCanonical": {
+        "bytes": 912,
+        "sha256": "0ef2e83e96d73bf64b71787b0003e5968a532ebfbcfa5dc0c55f6909cbe0f69e"
+      },
+      "initialCanonical": {
+        "bytes": 814,
+        "sha256": "3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3"
+      },
+      "malformedBlocks": {
+        "bytes": 338,
+        "sha256": "a2cd55e83c7605fc6712e5ff5fbdd1e6d13d3eeb88ce33717a70d26defaaa9d8"
+      },
+      "missingTitle": {
+        "bytes": 709,
+        "sha256": "65dd5fc8945ea76e29cf8976f21999f06b6368cfe71b963f5bc7913b016539e1"
+      },
+      "optionalDuplicateDeclaration": {
+        "bytes": 863,
+        "sha256": "069767e1051395965697811246c243673c03205b3e60033aa385b0043667bb80"
+      },
+      "optionalMalformedBag": {
+        "bytes": 857,
+        "sha256": "4a2180a580aa2e474539f3e17c23921ab5e466ece503b16bf749612fb1a9c01b"
+      },
+      "ordinaryReviewFinalCanonical": {
+        "bytes": 909,
+        "sha256": "7e407b67d22e37e2f007018895807e3209592ee1dc35b6ae316b5c7cf5cff136"
+      },
+      "ordinaryReviewInitialCanonical": {
+        "bytes": 811,
+        "sha256": "8c9b883c6a34db63c8e56ff9e75c151b0d89e007becc94667cf0b26ddff6f283"
+      },
+      "ordinaryReviewOptional": {
+        "bytes": 913,
+        "sha256": "20ec5d9db5a7fa1c431dc268440767bd65528bd348cec3a2c27a2b661288fda5"
+      },
+      "overcapBody": {
+        "bytes": 1614,
+        "sha256": "7ab711fdd0886b1eb98dfb5a38f65aa1a68e80259a66b8c676f329d094b35bfa"
+      },
+      "requiredFeature": {
+        "bytes": 838,
+        "sha256": "753dd335a6e317932ad58d6e53d7490ac9b777894c33dca4f20c96949717906f"
+      },
+      "swappedTitle": {
+        "bytes": 814,
+        "sha256": "b8fa0f39aeb9599053a1ef9a5ba6f965db45d4b148edbafda1f4a859e165f74f"
+      },
+      "undeclaredBag": {
+        "bytes": 892,
+        "sha256": "d7ceeda88ecaf535d12c5ad641d5951e511c7143fbe844e42684b3af2f930765"
+      },
+      "unknownBlockType": {
+        "bytes": 820,
+        "sha256": "5b2ce7dc2c5ca165e0280e426a932cdb5262edb75fe4ea7f3d54aa549a0aece5"
+      },
+      "unknownTopField": {
+        "bytes": 842,
+        "sha256": "d39e27e5b5aa6f84ca93fdf5d0cdbfb7a9504e75cb4044a319ffb0589deccc9c"
+      },
+      "validOptionalBlockBag": {
+        "bytes": 916,
+        "sha256": "b536a55d9ad5be4d15914c7cb41374e2f5b4806cd85995e365e048a1e8bd8d26"
+      },
+      "validOptionalDeclared": {
+        "bytes": 838,
+        "sha256": "aa08595cb41a88d8947ede650c62950139f29e47badd3d65905d6a539d1ed56d"
+      },
+      "validOptionalDocumentBag": {
+        "bytes": 916,
+        "sha256": "7f2433a22759d3c83e4e80d329b5bba6184bbf721d0af6fd777f30fa45c9fa64"
+      },
+      "wrongEncoding": {
+        "bytes": 810,
+        "sha256": "89f751605100b7dc954e380f8ca0443c136f8815b8c659e52f5a5a289fd62edb"
+      },
+      "wrongFormatVersion": {
+        "bytes": 814,
+        "sha256": "d9e575bdfebb050a0d682357e430db5374e0468966b545370ae230f4a3940537"
+      },
+      "wrongProfile": {
+        "bytes": 814,
+        "sha256": "309195aac1b405a0b1840cde00132dc34448f78b0cae822685edc771ca479be0"
+      },
+      "wrongSchema": {
+        "bytes": 810,
+        "sha256": "819189459146d54dc7b4cd962efa08cd48af27fd5d7bb42b702980278bbd62d1"
+      },
+      "wrongSchemaVersion": {
+        "bytes": 814,
+        "sha256": "7a98a122e9b623b30756548fc02a86af389a5921f4a67adee9863ce6f27b81a0"
+      },
+      "wrongSegmentation": {
+        "bytes": 814,
+        "sha256": "6f803bae50c33fe891846cef08676b5dd7f38e4f5b954d5a450a8a1e163da9ba"
+      }
+    },
+    "status": "Independent original expected-only, not measured values. Current v8 supplement verifies original 28 Git mode/blob/body pins unchanged and exact additive #152/#311 union. New test embeds all 28 byte literals from original companion; no expectation derived from output."
+  },
+  "issue": 140,
+  "narrowCorrection": "Only default typed refusal test conversion err().expect -> expect_err with identical label; no product or expected change.",
+  "readmePin": {
+    "bytes": 9136,
+    "sha256": "df22fdea4f0115022944c86c708bc9dc3b7878325b4421345d376327c47fb8bb"
+  },
+  "retention": "Raw original digest pins retained without raw private-path-bearing logs; safe selected log marker suffixes are exact actual observation/equality-witness snippets, not separately instrumented call counts. Private source recovery preserved exact versioned source and banks; no private identifiers or raw path logs distributed.",
+  "schema": "solace.core032.native-content-constraints.qualification.v1",
+  "scope": "Known Group, Heading, Paragraph model. Finite immutable policy and explicit native fixed schema, bounded deterministic role/slot/node/child diagnostics, no arbitrary callbacks, default inference, fallback insertion, generic descriptor codec or raw session extraction. Native actual only.",
+  "selectedActualMarkers": {
+    "A": {
+      "count": 48,
+      "exactPreviousCurrentPartial": true,
+      "exactRetrievedHistoricalSafeQualification": true,
+      "pin": {
+        "bytes": 7429,
+        "sha256": "6fdbaafc88bdff38b683bc26783b3c10d17331f99db420aa5e7cda5b886ee41a"
+      },
+      "scope": "Exact selected substrings from actual log beginning at marker, in emission order, LF. May include assertion equality witnesses; not instrumented internal call counts.",
+      "source": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+      "text": "CORE032_ORDINARY case=duplicate-ordinary-id result=DuplicateBlockId candidate=Not_run\nCORE032_ORDINARY case=ordinary-cycle result=Cycle candidate=Not_run\nCORE032_ORDINARY case=ordinary-group-text result=InvalidFieldShape candidate=Not_run\nCORE032_VALIDATE case=minimum-exact result=Accepted ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=row-order-independent result=Accepted ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=explicit-empty-body-paragraph result=Accepted ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=nested-positive result=Accepted ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=missing-title result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=swapped-title-body result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=missing-body result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(1), preorder: Some(0), next_child: Some(1) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=empty-title result=Diagnostic { phase: Validate, reason: TitleTextRequired, role: Some(4), slot: None, preorder: Some(1), next_child: None } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=empty-body result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=nested-without-first-body-paragraph result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=nested-heading-illegal result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(2), slot: Some(0), preorder: Some(4), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=nested-empty-mandatory result=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(2), slot: Some(0), preorder: Some(4), next_child: Some(0) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=body-over-max result=Diagnostic { phase: Validate, reason: CardinalityExceeded, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(8) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=extra-unexpected-heading result=Diagnostic { phase: Validate, reason: UnexpectedChild, role: Some(0), slot: None, preorder: Some(2), next_child: Some(1) } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=root-kind-mismatch result=Diagnostic { phase: Validate, reason: RootKindMismatch, role: Some(1), slot: None, preorder: Some(0), next_child: None } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=root-count-two result=Diagnostic { phase: Validate, reason: RootCount, role: None, slot: None, preorder: None, next_child: None } ordinary_revision=0 unchanged=true\nCORE032_VALIDATE case=root-count-zero result=Diagnostic { phase: Validate, reason: RootCount, role: None, slot: None, preorder: None, next_child: None } ordinary_revision=0 unchanged=true\nCORE032_COMPILE case=duplicate-role result=Diagnostic { phase: Compile, reason: DuplicateRole, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=invalid-role-name-empty result=Diagnostic { phase: Compile, reason: InvalidRoleName, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=invalid-role-name-non-ascii result=Diagnostic { phase: Compile, reason: InvalidRoleName, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=invalid-role-name-65 result=Diagnostic { phase: Compile, reason: InvalidRoleName, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=unknown-root result=Diagnostic { phase: Compile, reason: UnknownRole, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=unknown-ref result=Diagnostic { phase: Compile, reason: UnknownRef, role: Some(1), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=overlap-alternatives result=Diagnostic { phase: Compile, reason: OverlappingKind, role: Some(1), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=overlap-slots result=Diagnostic { phase: Compile, reason: OverlappingKind, role: Some(1), slot: Some(1), preorder: None, next_child: None }\nCORE032_COMPILE case=cardinality-min-greater-max result=Diagnostic { phase: Compile, reason: InvalidCardinality, role: Some(0), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=cardinality-max33 result=Diagnostic { phase: Compile, reason: InvalidCardinality, role: Some(0), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=missing-required-fallback result=Diagnostic { phase: Compile, reason: MissingFallback, role: Some(1), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=duplicate-required-fallback result=Diagnostic { phase: Compile, reason: AmbiguousFallback, role: Some(1), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=foreign-required-fallback result=Diagnostic { phase: Compile, reason: InvalidFallback, role: Some(1), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=optional-must-not-specify-fallback result=Diagnostic { phase: Compile, reason: InvalidFallback, role: Some(0), slot: Some(1), preorder: None, next_child: None }\nCORE032_COMPILE case=leaf-slots-not-allowed result=Diagnostic { phase: Compile, reason: InvalidRoleShape, role: Some(4), slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=group-text-not-allowed result=Diagnostic { phase: Compile, reason: InvalidRoleShape, role: Some(0), slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=cycle-reachable result=Diagnostic { phase: Compile, reason: Cycle, role: Some(0), slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=cycle-unreachable result=Diagnostic { phase: Compile, reason: Cycle, role: Some(0), slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=compile-base result=Accepted expanded=47 depth=4\nCORE032_COMPILE case=compile-permuted result=Accepted expanded=47 depth=4\nCORE032_COMPILE case=raw-roles-33 result=Diagnostic { phase: Compile, reason: RoleLimitExceeded, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=raw-slots-9 result=Diagnostic { phase: Compile, reason: SlotLimitExceeded, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=raw-refs-129 result=Diagnostic { phase: Compile, reason: ReferenceLimitExceeded, role: None, slot: None, preorder: None, next_child: None }\nCORE032_COMPILE case=role-cap-exact result=Accepted expanded=1 depth=1\nCORE032_COMPILE case=depth16 result=Accepted expanded=16 depth=16\nCORE032_COMPILE case=depth17 result=Diagnostic { phase: Compile, reason: DepthLimitExceeded, role: Some(0), slot: Some(0), preorder: None, next_child: None }\nCORE032_COMPILE case=expanded4096 result=Accepted expanded=4096 depth=4\nCORE032_COMPILE case=expanded5461 result=Diagnostic { phase: Compile, reason: ExpansionLimitExceeded, role: Some(4), slot: Some(0), preorder: None, next_child: None }\n"
+    },
+    "B": {
+      "count": 18,
+      "exactPreviousCurrentPartial": true,
+      "exactRetrievedHistoricalSafeQualification": true,
+      "pin": {
+        "bytes": 2360,
+        "sha256": "e47acc43e364a1085fa1184c8be42daee6f1b329c96126b3986cb074d6ccd07f"
+      },
+      "scope": "Exact selected substrings from actual log beginning at marker, in emission order, LF. May include assertion equality witnesses; not instrumented internal call counts.",
+      "source": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+      "text": "CORE032B_STATE actual_revision=0 undo=0 redo=0 history=0 outbound=0 retireR=false\nCORE032B_STATE actual_revision=1 undo=1 redo=0 history=1 outbound=1 retireR=false\nCORE032B_CASE valid-final-command actual=Changed effects=[(0, \"Move\", \"T\"), (1, \"Move\", \"T\"), (2, \"TextSplice\", \"P\"), (3, \"Insert\", \"R\"), (4, \"Move\", \"Q\")] caret=5\nCORE032B_CASE net-zero-structural actual=NoChange unchanged=true\nCORE032B_CASE valid-edit-then-final-delete-title actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) unchanged=true\nCORE032B_CASE empty-required-title actual=Constraint(Diagnostic { phase: Validate, reason: TitleTextRequired, role: Some(4), slot: None, preorder: Some(1), next_child: None }) unchanged=true\nCORE032B_CASE swap-required-title-body actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) unchanged=true\nCORE032B_CASE paragraph-after-nested actual=Constraint(Diagnostic { phase: Validate, reason: UnexpectedChild, role: Some(0), slot: None, preorder: Some(2), next_child: Some(2) }) unchanged=true\nCORE032B_CASE ninth-body-paragraph actual=Constraint(Diagnostic { phase: Validate, reason: CardinalityExceeded, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(8) }) unchanged=true\nCORE032B_CASE late-core-offset-outside actual=Core(invalid-range,offset-outside-text,Some(1)) unchanged=true\nCORE032B_CASE stale-original-context actual=Core(stale-revision,base-revision-mismatch,None) unchanged=true\nCORE032B_CASE foreign-same-lexical-owner actual=Core(invalid-target,wrong-document,None) unchanged=true\nCORE032B_STATE actual_revision=2 undo=0 redo=1 history=2 outbound=2 retireR=true\nCORE032B_CASE real-undo replay=Undo count=5 affected=[\"Q\", \"N\", \"B\", \"R\", \"P\", \"T\", \"C\"] caret=4\nCORE032B_STATE actual_revision=3 undo=1 redo=0 history=3 outbound=3 retireR=false\nCORE032B_CASE real-redo replay=Redo count=5 affected=[\"T\", \"C\", \"P\", \"N\", \"R\", \"Q\", \"B\"] caret=5\nCORE032B_CASE ordinary-constructor-default-off actual_constraint_refused=Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }\nCORE032B_CASE ordinary-operation-default-off actual_revision=1 retiredT=true groups=1\n"
+    },
+    "C": {
+      "count": 28,
+      "exactPreviousCurrentPartial": true,
+      "exactRetrievedHistoricalSafeQualification": true,
+      "pin": {
+        "bytes": 3943,
+        "sha256": "fd1d3d1f414dc87eaf8d917bfcc59fa29d82ed9f5870a0841ac312f3b1f4fbbf"
+      },
+      "scope": "Exact selected substrings from actual log beginning at marker, in emission order, LF. May include assertion equality witnesses; not instrumented internal call counts.",
+      "source": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+      "text": "CORE032C_STATE schema=solace.native-callout version=1 profile=core-validation-v1 revision=0 undo=0 redo=0 history=0 outbound=0 retireR=false\nCORE032C_DIRECT native-fixed-admit-valid actual_schema=solace.native-callout version=1 profile=core-validation-v1 revision=0 owner_dropped=true\nCORE032C_STATE schema=solace.native-callout version=1 profile=core-validation-v1 revision=1 undo=1 redo=0 history=1 outbound=1 retireR=false\nCORE032C_CASE valid-final-command actual=Changed effects=[(0, \"Move\", \"T\"), (1, \"Move\", \"T\"), (2, \"TextSplice\", \"P\"), (3, \"Insert\", \"R\"), (4, \"Move\", \"Q\")] caret=5\nCORE032C_CASE net-zero-structural actual=NoChange unchanged=true\nCORE032C_CASE valid-edit-then-final-delete-title actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) unchanged=true\nCORE032C_CASE empty-required-title actual=Constraint(Diagnostic { phase: Validate, reason: TitleTextRequired, role: Some(4), slot: None, preorder: Some(1), next_child: None }) unchanged=true\nCORE032C_CASE swap-required-title-body actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) unchanged=true\nCORE032C_CASE paragraph-after-nested actual=Constraint(Diagnostic { phase: Validate, reason: UnexpectedChild, role: Some(0), slot: None, preorder: Some(2), next_child: Some(2) }) unchanged=true\nCORE032C_CASE ninth-body-paragraph actual=Constraint(Diagnostic { phase: Validate, reason: CardinalityExceeded, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(8) }) unchanged=true\nCORE032C_CASE late-core-offset-outside actual=Core(invalid-range,offset-outside-text,Some(1)) unchanged=true\nCORE032C_CASE stale-original-context actual=Core(stale-revision,base-revision-mismatch,None) unchanged=true\nCORE032C_CASE foreign-same-lexical-owner actual=Core(invalid-target,wrong-document,None) unchanged=true\nCORE032C_CASE native-owner-rejects-review-context actual=Core(schema-mismatch,unsupported-schema,None) unchanged=true\nCORE032C_CASE native-owner-rejects-foreign-same-schema actual=Core(invalid-target,wrong-document,None) unchanged=true\nCORE032C_CASE native-owner-rejects-stale-context actual=Core(stale-revision,base-revision-mismatch,None) unchanged=true\nCORE032C_STATE schema=solace.native-callout version=1 profile=core-validation-v1 revision=2 undo=0 redo=1 history=2 outbound=2 retireR=true\nCORE032C_CASE real-undo replay=Undo count=5 affected=[\"Q\", \"N\", \"B\", \"R\", \"P\", \"T\", \"C\"] caret=4\nCORE032C_STATE schema=solace.native-callout version=1 profile=core-validation-v1 revision=3 undo=1 redo=0 history=3 outbound=3 retireR=false\nCORE032C_CASE real-redo replay=Redo count=5 affected=[\"T\", \"C\", \"P\", \"N\", \"R\", \"Q\", \"B\"] caret=5\nCORE032C_DIRECT native-fixed-missing-title actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) })\nCORE032C_DIRECT native-fixed-empty-title actual=Constraint(Diagnostic { phase: Validate, reason: TitleTextRequired, role: Some(4), slot: None, preorder: Some(1), next_child: None })\nCORE032C_DIRECT native-fixed-swapped-title-body actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) })\nCORE032C_DIRECT native-fixed-body-overcap actual=Constraint(Diagnostic { phase: Validate, reason: CardinalityExceeded, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(8) })\nCORE032C_DIRECT native-fixed-ordinary-unknown-block-type actual=Ordinary(Schema(UnknownBlockType))\nCORE032C_DIRECT generic-registry-reserved-identity-spoof actual=InvalidSchemaRule\nCORE032C_DIRECT review-only-registry-fixed-native-bind-refused actual=UnsupportedSchema\nCORE032C_DIRECT ordinary-admission-still-default-off actual_schema=solace.review-core missing_title=true\n"
+    },
+    "D": {
+      "count": 69,
+      "exactPreviousCurrentPartial": true,
+      "pin": {
+        "bytes": 7967,
+        "sha256": "ae1b8ae4ce2f298d2d688eec77f3a121844fdbd814ebfafae76d16f556b69c04"
+      },
+      "scope": "Exact selected substrings from actual log beginning at marker, in emission order, LF. May include assertion equality witnesses; not instrumented internal call counts.",
+      "source": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+      "text": "CORE032D_BYTES initialCanonical bytes=814 sha256=3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3\nCORE032D_CASE explicit-candidate-direct-initial revision=0 schema=solace.native-callout\nCORE032D_BYTES initialCanonical bytes=814 sha256=3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3\nCORE032D_CASE explicit-candidate-decode-canonical actual_source_bytes=814 fresh_lineage=true revision=0\nCORE032D_BYTES initialCanonical bytes=814 sha256=3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3\nCORE032D_CASE explicit-decode-shuffled-pretty actual_source_bytes=1269 canonical=true\nCORE032D_BYTES finalCanonical bytes=912 sha256=0ef2e83e96d73bf64b71787b0003e5968a532ebfbcfa5dc0c55f6909cbe0f69e\nCORE032D_CASE native-checked-five-op-edit actual_effects=5 caret=5/5/5 undo=1 history=1 outbound=1\nCORE032D_BYTES finalCanonical bytes=912 sha256=0ef2e83e96d73bf64b71787b0003e5968a532ebfbcfa5dc0c55f6909cbe0f69e\nCORE032D_CASE fresh-explicit-final-reimport revision=0 fresh_lineage=true history_empty=true old_model_retained=true\nCORE032D_CASE ordinary-known-review-unchanged actual=Editable bytes=811\nCORE032D_CASE ordinary-known-review-optional-existing-unchanged actual=InspectionOnly optional=[\"example.fixture-note@1\"]\nCORE032D_CASE default-candidate-decode-refused actual=Rejected(DecodeDiagnostic(Portable(UnsupportedSchema)))\nCORE032D_CASE default-candidate-preview-refused outcome=RejectedUnsupported\nCORE032D_CASE explicit-candidate-encode-stageB-review-view-refused actual=UnsupportedSchema\nCORE032D_ENCODE_REFUSAL candidate-target-required actual=UnsupportedRequiredFeature\nCORE032D_ENCODE_REFUSAL candidate-target-optional actual=OpaqueExtensionPreservationRequired\nCORE032D_ENCODE_REFUSAL candidate-wrong-target-version actual=UnsupportedFormatVersion\nCORE032D_BYTES initialCanonical bytes=814 sha256=3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3\nCORE032D_DECODE_REFUSAL wrong-candidate-schema actual=Rejected(DecodeDiagnostic(Portable(UnsupportedSchema)))\nCORE032D_DECODE_REFUSAL explicit-candidate-review-schema-refused actual=Rejected(DecodeDiagnostic(Portable(UnsupportedSchema)))\nCORE032D_DECODE_REFUSAL wrong-candidate-schema-version actual=Rejected(DecodeDiagnostic(Portable(UnsupportedSchema)))\nCORE032D_DECODE_REFUSAL wrong-format-version actual=Rejected(DecodeDiagnostic(Portable(UnsupportedFormatVersion)))\nCORE032D_DECODE_REFUSAL wrong-validation-profile actual=Rejected(DecodeDiagnostic(Portable(UnsupportedValidationProfile)))\nCORE032D_DECODE_REFUSAL wrong-segmentation-profile actual=Rejected(DecodeDiagnostic(Portable(UnsupportedSegmentationProfile)))\nCORE032D_DECODE_REFUSAL wrong-encoding actual=Rejected(DecodeDiagnostic(Portable(UnsupportedEncoding)))\nCORE032D_DECODE_REFUSAL missing-title actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) direct_same=true\nCORE032D_DECODE_REFUSAL empty-title actual=Constraint(Diagnostic { phase: Validate, reason: TitleTextRequired, role: Some(4), slot: None, preorder: Some(1), next_child: None }) direct_same=true\nCORE032D_DECODE_REFUSAL swapped-title-body actual=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) }) direct_same=true\nCORE032D_DECODE_REFUSAL ninth-body-paragraph actual=Constraint(Diagnostic { phase: Validate, reason: CardinalityExceeded, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(8) }) direct_same=true\nCORE032D_DECODE_REFUSAL unknown-block-type actual=Rejected(DecodeDiagnostic(Core(UnknownBlockType)))\nCORE032D_DECODE_REFUSAL duplicate-envelope-field actual=Rejected(DecodeDiagnostic(Portable(DuplicatePropertyKey)))\nCORE032D_DECODE_REFUSAL malformed-block-array actual=Rejected(DecodeDiagnostic(Portable(InvalidFieldShape)))\nCORE032D_DECODE_REFUSAL unknown-top-field actual=Rejected(DecodeDiagnostic(Portable(UnsupportedFormatField)))\nCORE032D_DECODE_REFUSAL required-feature-unsupported actual=Rejected(DecodeDiagnostic(Portable(UnsupportedRequiredFeature)))\nCORE032D_DECODE_REFUSAL valid-optional-only-declared actual=UnsupportedOptional\nCORE032D_DECODE_REFUSAL valid-optional-document-sidecar actual=UnsupportedOptional\nCORE032D_DECODE_REFUSAL valid-optional-block-sidecar actual=UnsupportedOptional\nCORE032D_DECODE_REFUSAL undeclared-extension-bag actual=Rejected(DecodeDiagnostic(Portable(InvalidFieldShape)))\nCORE032D_DECODE_REFUSAL malformed-declared-optional-bag actual=Rejected(DecodeDiagnostic(Portable(InvalidFieldShape)))\nCORE032D_DECODE_REFUSAL duplicate-optional-declaration actual=Rejected(DecodeDiagnostic(Portable(InvalidFieldShape)))\nCORE032D_SOURCE initialCanonical bytes=814 sha256=3d04c895bcca497be30a1d6984c0e20c0c042fef65ef8907758398db41c96ac3\nCORE032D_SOURCE finalCanonical bytes=912 sha256=0ef2e83e96d73bf64b71787b0003e5968a532ebfbcfa5dc0c55f6909cbe0f69e\nCORE032D_SOURCE ordinaryReviewInitialCanonical bytes=811 sha256=8c9b883c6a34db63c8e56ff9e75c151b0d89e007becc94667cf0b26ddff6f283\nCORE032D_SOURCE ordinaryReviewFinalCanonical bytes=909 sha256=7e407b67d22e37e2f007018895807e3209592ee1dc35b6ae316b5c7cf5cff136\nCORE032D_SOURCE alternateInput bytes=1269 sha256=1a3a35cf140f6d07def2e6fbd82cdb8e565660fdfcb553303d080f99f728c9f2\nCORE032D_SOURCE wrongSchema bytes=810 sha256=819189459146d54dc7b4cd962efa08cd48af27fd5d7bb42b702980278bbd62d1\nCORE032D_SOURCE explicitReviewSchema bytes=811 sha256=8c9b883c6a34db63c8e56ff9e75c151b0d89e007becc94667cf0b26ddff6f283\nCORE032D_SOURCE wrongSchemaVersion bytes=814 sha256=7a98a122e9b623b30756548fc02a86af389a5921f4a67adee9863ce6f27b81a0\nCORE032D_SOURCE wrongFormatVersion bytes=814 sha256=d9e575bdfebb050a0d682357e430db5374e0468966b545370ae230f4a3940537\nCORE032D_SOURCE wrongProfile bytes=814 sha256=309195aac1b405a0b1840cde00132dc34448f78b0cae822685edc771ca479be0\nCORE032D_SOURCE wrongSegmentation bytes=814 sha256=6f803bae50c33fe891846cef08676b5dd7f38e4f5b954d5a450a8a1e163da9ba\nCORE032D_SOURCE wrongEncoding bytes=810 sha256=89f751605100b7dc954e380f8ca0443c136f8815b8c659e52f5a5a289fd62edb\nCORE032D_SOURCE missingTitle bytes=709 sha256=65dd5fc8945ea76e29cf8976f21999f06b6368cfe71b963f5bc7913b016539e1\nCORE032D_SOURCE emptyTitle bytes=809 sha256=48e34436dc979383dde9e050b2c9d57d294738e1bde3b3a6aa7053bb295dd608\nCORE032D_SOURCE swappedTitle bytes=814 sha256=b8fa0f39aeb9599053a1ef9a5ba6f965db45d4b148edbafda1f4a859e165f74f\nCORE032D_SOURCE overcapBody bytes=1614 sha256=7ab711fdd0886b1eb98dfb5a38f65aa1a68e80259a66b8c676f329d094b35bfa\nCORE032D_SOURCE unknownBlockType bytes=820 sha256=5b2ce7dc2c5ca165e0280e426a932cdb5262edb75fe4ea7f3d54aa549a0aece5\nCORE032D_SOURCE duplicateEnvelopeField bytes=832 sha256=dc2ce7c40573edcd3a53c41de0de326e348ed0222a5993a7d41564de5be4f9ce\nCORE032D_SOURCE malformedBlocks bytes=338 sha256=a2cd55e83c7605fc6712e5ff5fbdd1e6d13d3eeb88ce33717a70d26defaaa9d8\nCORE032D_SOURCE unknownTopField bytes=842 sha256=d39e27e5b5aa6f84ca93fdf5d0cdbfb7a9504e75cb4044a319ffb0589deccc9c\nCORE032D_SOURCE requiredFeature bytes=838 sha256=753dd335a6e317932ad58d6e53d7490ac9b777894c33dca4f20c96949717906f\nCORE032D_SOURCE validOptionalDeclared bytes=838 sha256=aa08595cb41a88d8947ede650c62950139f29e47badd3d65905d6a539d1ed56d\nCORE032D_SOURCE validOptionalDocumentBag bytes=916 sha256=7f2433a22759d3c83e4e80d329b5bba6184bbf721d0af6fd777f30fa45c9fa64\nCORE032D_SOURCE validOptionalBlockBag bytes=916 sha256=b536a55d9ad5be4d15914c7cb41374e2f5b4806cd85995e365e048a1e8bd8d26\nCORE032D_SOURCE undeclaredBag bytes=892 sha256=d7ceeda88ecaf535d12c5ad641d5951e511c7143fbe844e42684b3af2f930765\nCORE032D_SOURCE optionalMalformedBag bytes=857 sha256=4a2180a580aa2e474539f3e17c23921ab5e466ece503b16bf749612fb1a9c01b\nCORE032D_SOURCE optionalDuplicateDeclaration bytes=863 sha256=069767e1051395965697811246c243673c03205b3e60033aa385b0043667bb80\nCORE032D_SOURCE ordinaryReviewOptional bytes=913 sha256=20ec5d9db5a7fa1c431dc268440767bd65528bd348cec3a2c27a2b661288fda5\n"
+    }
+  },
+  "source": {
+    "acceptedTree": "a2dd39229b113b03b1de74ce00fb08f5b58c6fd6",
+    "currentReadback": "2e8c2ac056bd6e57bc546671cdb0b5b72399b3d7",
+    "currentReadbackTree": "4e0968b5ef714493288b738d6f12173e0ca9a1cf",
+    "incomingRelativePaths": [
+      "crates/solace-core/tests/evidence/operation-replay-v1/qualification.json",
+      "crates/solace-core/tests/operation_replay.rs",
+      "crates/solace-core/tests/support/operation_replay_candidate.rs",
+      "docs/architecture/decisions/operation-replay.md",
+      "packages/sdk/package.json",
+      "packages/sdk/scripts/check-headless.ts",
+      "packages/sdk/src/binding-capabilities.ts",
+      "packages/sdk/src/history.ts",
+      "packages/sdk/src/index.ts",
+      "packages/sdk/src/session.ts",
+      "packages/sdk/test/binding-capabilities-entry.test.ts",
+      "packages/sdk/test/binding-capabilities-owner-drift.test.ts",
+      "packages/sdk/test/binding-capabilities-owner.test.ts",
+      "packages/sdk/test/binding-capabilities.test.ts",
+      "packages/sdk/test/evidence/binding-capabilities/README.md",
+      "packages/sdk/test/evidence/binding-capabilities/bun-capability-observed-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/current-and-prior-verification-logs-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/headless-receipt-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/README.md",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/qualification.json",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/verification-logs.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/installed-output-closure-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/node-capability-observed-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/packed-receipt-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/qualification-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/source-recording-lines-v1.log.gz",
+      "packages/sdk/test/headless-entry/run_headless_entry.py",
+      "packages/sdk/test/headless.test.ts",
+      "packages/sdk/test/verify-packed.py",
+      "packages/sdk/tsconfig.json",
+      "tests/fixtures/editor/operation-replay.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/consumer-capabilities.mjs",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/current-accepted-admission-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/fixture-admission-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/independent-expectation-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/positive.ts",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/private-negative.ts",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/type-negative.ts",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-current-owner-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-dispose-reentry-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-entry-disposal-reentry-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-expectation-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-identity-drift-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-sticky-restore-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/tsconfig.source.json",
+      "tests/fixtures/sdk/extension-options-entry-v1/consumer-options.mjs",
+      "tests/fixtures/sdk/extension-options-entry-v1/current-root-surface-capabilities-v1.json",
+      "tests/fixtures/sdk/extension-options-entry-v1/fixture-admission-v1.json",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/current-root-surface-capabilities-v1.json",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json",
+      "tests/workspace/bun-bootstrap.test.ts"
+    ],
+    "measuredAcceptedBasis": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+    "measuredChangedPaths": [
+      "crates/solace-codec/src/decode.rs",
+      "crates/solace-codec/src/encode.rs",
+      "crates/solace-codec/tests/native_callout_constraints.rs",
+      "crates/solace-core/src/block_insertion.rs",
+      "crates/solace-core/src/block_schema.rs",
+      "crates/solace-core/src/content_constraints.rs",
+      "crates/solace-core/src/lib.rs",
+      "crates/solace-core/src/projection_budget.rs",
+      "crates/solace-core/src/transactions.rs",
+      "crates/solace-core/src/undo.rs",
+      "crates/solace-core/tests/content_constraints.rs"
+    ],
+    "measuredNineOrderedSlices": [
+      {
+        "changedRoles": [
+          {
+            "blob": "79cd426c6bafd0ac65de7a18123edaa0d58b159a",
+            "bytes": 22474,
+            "mode": "100644",
+            "path": "crates/solace-core/tests/content_constraints.rs",
+            "sha256": "8641f8bc56051d6f7ceb70565e1a8c73cba46afd2b7e46e2b0d33c65ab583291"
+          }
+        ],
+        "message": "test(core): pin finite content constraint candidate oracle [CORE-032]",
+        "parent": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+        "revision": "c6c7456c389698248a40b8f3347d2b211cfc1201",
+        "tree": "73184c295ab526ab8d28c831cc6ad9ea19550a45"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "da37ce2c3dbdf051c95b8d7bb0b52832ae9acd65",
+            "bytes": 17899,
+            "mode": "100644",
+            "path": "crates/solace-core/src/content_constraints.rs",
+            "sha256": "0e5c82d668aea79903a4da723452a23ce9b228c8965c6bac3b73d57cba843426"
+          }
+        ],
+        "message": "feat(core): isolate bounded declarative constraint candidate [CORE-032]",
+        "parent": "c6c7456c389698248a40b8f3347d2b211cfc1201",
+        "revision": "72a5f23584eee9e0f5b5fad639ae2043a9079c34",
+        "tree": "1315118aa572c046c651325ab73b7f4c43c3c359"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "c0e91280da7261893d536574bc329e0b30dae456",
+            "bytes": 47021,
+            "mode": "100644",
+            "path": "crates/solace-core/tests/content_constraints.rs",
+            "sha256": "e468a70edb4e2fac058a6b73819df440fca38bbb2f19f6a2a656a1077a0dd5fb"
+          }
+        ],
+        "message": "test(core): pin local constrained-session authority cases [CORE-032]",
+        "parent": "72a5f23584eee9e0f5b5fad639ae2043a9079c34",
+        "revision": "eb690f2591a96b0069c756a379f90b7d0004d625",
+        "tree": "e6b9d711f8da800c4ed414876df4938054de88d1"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "12f665d5d36d08af347f0e688f96a7aee2b661ee",
+            "bytes": 22975,
+            "mode": "100644",
+            "path": "crates/solace-core/src/content_constraints.rs",
+            "sha256": "49e94ecc5b2d32d0be372e07f0342403d34b82b65b3124e70e7392d946c1b10a"
+          },
+          {
+            "blob": "41d3e720b4afee6d9f7a11dbad4c920c79798792",
+            "bytes": 3099,
+            "mode": "100644",
+            "path": "crates/solace-core/src/lib.rs",
+            "sha256": "b153364927142c72c154c72a755229cbad5dd5795fa60436ec38ebd8b2a8744c"
+          },
+          {
+            "blob": "9b8c2b6dedee11cdcb3c871acbe0a6609a6e7779",
+            "bytes": 23161,
+            "mode": "100644",
+            "path": "crates/solace-core/src/projection_budget.rs",
+            "sha256": "6cda7129b0e160e544f5017792eff3c71e77c0bef66252de946ecb0cc113009e"
+          },
+          {
+            "blob": "7e5ffe81b1df160a6002ae0a2d1871f822156dc1",
+            "bytes": 34296,
+            "mode": "100644",
+            "path": "crates/solace-core/src/transactions.rs",
+            "sha256": "5364ab7ac4e72b6fba410ac39c0cfabf57ca391b430a866189834e57403d3da9"
+          },
+          {
+            "blob": "753cfd70727c018ee8cc9240e46cfdb3359d9c22",
+            "bytes": 46924,
+            "mode": "100644",
+            "path": "crates/solace-core/tests/content_constraints.rs",
+            "sha256": "52bd7d7b46a480a29d37ff395b752f6a1717d179f3a7d7ae35213c788a9cbf1f"
+          }
+        ],
+        "message": "feat(core): bind local constraints to native final candidates [CORE-032]",
+        "parent": "eb690f2591a96b0069c756a379f90b7d0004d625",
+        "revision": "a3e27240cbebf5b28b4c1b771354574fa62601a0",
+        "tree": "8b9c8a7f782272d72d8de7ddb73507b5f0811a00"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "dc69d0dd975af87da88b0c9fe62fe6538a7d5be7",
+            "bytes": 67179,
+            "mode": "100644",
+            "path": "crates/solace-core/tests/content_constraints.rs",
+            "sha256": "9d1a0924683d090c71d205e6135f110806e54af5a588b7db6ed14a91276240f1"
+          }
+        ],
+        "message": "test(core): pin native fixed-callout schema authority [CORE-032]",
+        "parent": "a3e27240cbebf5b28b4c1b771354574fa62601a0",
+        "revision": "23831df1af5103825d31c71a862f26f866d19d0b",
+        "tree": "bab01f189780fbf22e42c841ebe997d44df4a707"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "f4389d02925864a9d46d704ffb5a96ad99e7acff",
+            "bytes": 36104,
+            "mode": "100644",
+            "path": "crates/solace-core/src/block_insertion.rs",
+            "sha256": "118f2485c08e5f7a1c34fd21b6caa3b77ca8697644e5dfafed2a933889149de2"
+          },
+          {
+            "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+            "bytes": 31494,
+            "mode": "100644",
+            "path": "crates/solace-core/src/block_schema.rs",
+            "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+          },
+          {
+            "blob": "9d46d2e0c2ba18679f8726c6e2640b5f359d7283",
+            "bytes": 27210,
+            "mode": "100644",
+            "path": "crates/solace-core/src/content_constraints.rs",
+            "sha256": "be28e469c3a2d69243f3ea1ffa106cbb2da8bb7b55ad23c203e70ad806e44b20"
+          },
+          {
+            "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+            "bytes": 34911,
+            "mode": "100644",
+            "path": "crates/solace-core/src/transactions.rs",
+            "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+          },
+          {
+            "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+            "bytes": 40970,
+            "mode": "100644",
+            "path": "crates/solace-core/src/undo.rs",
+            "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+          }
+        ],
+        "message": "feat(core): bind fixed native callout constraints before snapshot mint [CORE-032]",
+        "parent": "23831df1af5103825d31c71a862f26f866d19d0b",
+        "revision": "64c379926e8e70ee9cc58a28b77be42db2509bd0",
+        "tree": "4e89822dbf820e2443ec2014db8e4f48632088d0"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "777bd588c600ced793812e17c1069f68d301f3e9",
+            "bytes": 55242,
+            "mode": "100644",
+            "path": "crates/solace-codec/tests/native_callout_constraints.rs",
+            "sha256": "3cd8302a91fc31e5060d04ab50f2c0e47ccf5320c318ca08e9f82bcf4fde99a9"
+          }
+        ],
+        "message": "test(codec): reconstruct fixed callout literal codec oracle [CORE-032]",
+        "parent": "64c379926e8e70ee9cc58a28b77be42db2509bd0",
+        "revision": "d7f390b997698f04d3df598eca062b8aecf8449d",
+        "tree": "a1be135d12273831384bf4b95668caffc062266d"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "8f3598595e6fb61b39612e37e1ecc2c157ac9210",
+            "bytes": 36537,
+            "mode": "100644",
+            "path": "crates/solace-codec/src/decode.rs",
+            "sha256": "3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7"
+          },
+          {
+            "blob": "58af42b9ff0b11ce355d01fdc71668992d5c1366",
+            "bytes": 15788,
+            "mode": "100644",
+            "path": "crates/solace-codec/src/encode.rs",
+            "sha256": "435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9"
+          },
+          {
+            "blob": "5596d15c2edd974f1e2e71d0ee1c19b3dce0e732",
+            "bytes": 27480,
+            "mode": "100644",
+            "path": "crates/solace-core/src/content_constraints.rs",
+            "sha256": "229dc61214b68998f72e2d48969177c068ab43b65d74d3f7847574e68760cb31"
+          }
+        ],
+        "message": "feat(codec): qualify explicit fixed native callout route [CORE-032]",
+        "parent": "d7f390b997698f04d3df598eca062b8aecf8449d",
+        "revision": "e2199fa3b80096ba43c3a5a138f863e5dcb9f9d6",
+        "tree": "1465b2f97c177a8a44bd4145977ffc5233b0d1ef"
+      },
+      {
+        "changedRoles": [
+          {
+            "blob": "f2c55e0b6698a6b9dcd27ed3e539ec0597705fa5",
+            "bytes": 55222,
+            "mode": "100644",
+            "path": "crates/solace-codec/tests/native_callout_constraints.rs",
+            "sha256": "bfb2f7dd51d22c0bb1c45e479f5381e3d8efe37493895e356c22c98e91c8a573"
+          }
+        ],
+        "message": "test(codec): express default refusal without redundant result conversion [CORE-032]",
+        "parent": "e2199fa3b80096ba43c3a5a138f863e5dcb9f9d6",
+        "revision": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+        "tree": "566ec9495775180f1aee7a1338494199fad52d24"
+      }
+    ],
+    "measuredRevision": "59f9db26ad5ccc209364e0fc361dc0c739551e65",
+    "measuredTree": "566ec9495775180f1aee7a1338494199fad52d24",
+    "normalProjectionBeforeEvidence": "26e4211209e9374ee64b8616566dab65d03a1add",
+    "originalStageCRecovered": {
+      "exactTwoCombinedFiles": "Only previously accepted lib registration and projected read-only map delegation hunks, preserved with constraint registration and explicit None driver adaptation; remaining prior owned paths exact.",
+      "restackTree": "4e89822dbf820e2443ec2014db8e4f48632088d0",
+      "revision": "8ca1b44e0cdf0bdbd148c79604a4c5d9c76d0bdc",
+      "safeQualification": {
+        "bytes": 49039,
+        "sha256": "66d442a7d80aef2e22131f7adb6e20e54edd08ec8e264d0be18fd01b1339f44c"
+      },
+      "sixSliceCurrentRestack": "64c379926e8e70ee9cc58a28b77be42db2509bd0",
+      "sourceBundle": {
+        "bytes": 27351,
+        "sha256": "560ad44b21ef8204f1aaefded42eaa7da17be74b728e3ba1b912cd0bffe09019"
+      },
+      "tree": "32e81f2ba9df1b5fc5b69f4240fd228f4f92639f"
+    },
+    "scopeAttribution": "Current read-only normal projection and incoming disjointness only. Actual named/runtime measured immutable earlier explicit tree, no reattribution. Final README and qualification are evidence-only."
+  },
+  "status": "Pass for explicit fixed native optional candidate, including shared compiled direct/transaction/replay/explicit codec validation. Unchanged default baseline; not a platform or ABI acceptance claim."
+}
