@@ -245,7 +245,7 @@ def actual_consumers(bun,browser,py_version,out,env,logs,steps,receipt,stage,acc
             receipt["tooltipActualBrowser"]={"scope":"Actual installed named Tooltip and ThemeProvider, exact opt-in local CSS roles only"}
             run_tooltip_browser(actual,tooltip_assets,tooltip_expected,out/"tooltip-browser",receipt["tooltipActualBrowser"])
             # Exact requested script route matches the installed host HTML. This
-            # corrects the prior lost-workspace procedure's actual 404 failure.
+            # corrects the prior lost-workspace procedure's actual unserved-script failure.
             menu_assets={
                 "/fixture.html":(read(clean/"menu-host.html"),"text/html"),
                 "/menu-host.js":(next(v for p,v in bundles["menu-host"].items() if p.endswith(".js")),"text/javascript"),
