@@ -12,12 +12,17 @@ use crate::{
 };
 use solace_codec::encode::{EncodeTarget, encode_snapshot};
 use solace_core::{
-    selection_mapping::SelectionTransactionOutcome,
+    selection_mapping::{
+        SelectionProjection, SelectionReadView, SelectionRequest, SelectionTransactionOutcome,
+        revision_maps::RevisionMapError,
+    },
     transactions::{TransactionContext, TransactionOutcome},
 };
 use std::rc::{Rc, Weak};
 
 pub const LIVE_HANDLE_LIMIT: usize = 16;
+const RETAINED_SELECTION_LIMIT: usize = 4;
+const RETAINED_SELECTION_LOGICAL_BYTES: u64 = 1_048_576;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HandleError {
@@ -170,6 +175,37 @@ pub struct TransferKey {
     serial: u64,
 }
 
+/// Native-only opaque named selection identity. A serial or portable document
+/// identifier cannot recreate this capability. Nothing is exported to a
+/// generated WASM or SDK boundary by this native registry API.
+pub struct RetainedSelectionKey {
+    owner: Weak<()>,
+    serial: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum RetainedSelectionError {
+    InvalidOwner,
+    InvalidReference,
+    StaleCurrent,
+    TransferBusy,
+    ReferenceLimit,
+    LogicalLimit,
+    SerialExhausted,
+    InvalidSource,
+    NativeMap(RevisionMapError),
+}
+
+struct RetainedSelection {
+    serial: u64,
+    origin: usize,
+    generation: u32,
+    stamp: u64,
+    charge: u64,
+    source: SelectionReadView,
+    initial: SelectionProjection,
+}
+
 struct CompletedCapture {
     serial: u64,
     stamp: u64,
@@ -235,6 +271,8 @@ pub struct HandleRegistry {
     next_transfer: Option<u64>,
     active_transfer: Option<OutputTransfer>,
     active_upload: Option<UploadTransfer>,
+    next_retained_selection: Option<u64>,
+    retained_selections: [Option<RetainedSelection>; RETAINED_SELECTION_LIMIT],
 }
 impl Default for HandleRegistry {
     fn default() -> Self {
@@ -251,11 +289,179 @@ impl HandleRegistry {
             next_transfer: Some(1),
             active_transfer: None,
             active_upload: None,
+            next_retained_selection: Some(1),
+            retained_selections: std::array::from_fn(|_| None),
         }
     }
 
     pub fn live_count(&self) -> usize {
         self.slots.iter().filter(|s| s.document.is_some()).count()
+    }
+
+    /// Registry-wide count and logical charge for actual held source views.
+    /// This deliberately narrower native limit is not a heap measurement or
+    /// a projection, transport, history-retention or caller-memory guarantee.
+    /// Duplicate source views are charged independently at admission.
+    pub fn retained_selection_usage(&self) -> (usize, u64) {
+        self.retained_selections
+            .iter()
+            .flatten()
+            .fold((0, 0), |(count, charge), row| {
+                (count + 1, charge + row.charge)
+            })
+    }
+
+    fn retained_owner(&self, key: &HandleKey) -> Result<(usize, u64), RetainedSelectionError> {
+        let index = self
+            .checked_slot(key)
+            .map_err(|_| RetainedSelectionError::InvalidOwner)?;
+        let stamp = self
+            .dispatch_stamp(index)
+            .map_err(|_| RetainedSelectionError::InvalidOwner)?;
+        Ok((index, stamp))
+    }
+
+    fn checked_retained_index(
+        &self,
+        origin: usize,
+        stamp: u64,
+        key: &RetainedSelectionKey,
+    ) -> Result<usize, RetainedSelectionError> {
+        if !Weak::ptr_eq(&key.owner, &Rc::downgrade(&self.owner)) {
+            return Err(RetainedSelectionError::InvalidReference);
+        }
+        let generation = self.slots[origin].generation;
+        self.retained_selections
+            .iter()
+            .position(|row| {
+                row.as_ref().is_some_and(|row| {
+                    row.serial == key.serial
+                        && row.origin == origin
+                        && row.generation == generation
+                        && row.stamp == stamp
+                })
+            })
+            .ok_or(RetainedSelectionError::InvalidReference)
+    }
+
+    fn retained_document(
+        &self,
+        index: usize,
+    ) -> Result<&BootstrapDocument, RetainedSelectionError> {
+        self.slots[index]
+            .document
+            .as_ref()
+            .ok_or(RetainedSelectionError::InvalidOwner)
+    }
+
+    fn check_retained_current(
+        document: &BootstrapDocument,
+        current: &TransactionContext,
+    ) -> Result<(), RetainedSelectionError> {
+        let actual = document.context();
+        if !actual.same_lineage(current)
+            || actual.document_id != current.document_id
+            || actual.schema_identity != current.schema_identity
+            || actual.validation_profile != current.validation_profile
+            || actual.base_revision != current.base_revision
+        {
+            return Err(RetainedSelectionError::StaleCurrent);
+        }
+        Ok(())
+    }
+
+    fn check_retained_idle(&self) -> Result<(), RetainedSelectionError> {
+        if self.active_transfer.is_some() || self.active_upload.is_some() {
+            return Err(RetainedSelectionError::TransferBusy);
+        }
+        Ok(())
+    }
+
+    /// Admit one named, actually checked canonical selection against the
+    /// current projected owner's exact context. Reserve a bounded retained
+    /// source slot/charge only after all checks succeed. No edit or transfer
+    /// is requested; the immutable source never escapes this registry.
+    pub fn retain_selection(
+        &mut self,
+        owner: &HandleKey,
+        current: &TransactionContext,
+        request: SelectionRequest,
+    ) -> Result<RetainedSelectionKey, RetainedSelectionError> {
+        let (origin, stamp) = self.retained_owner(owner)?;
+        let document = self.retained_document(origin)?;
+        Self::check_retained_current(document, current)?;
+        self.check_retained_idle()?;
+        let index = self
+            .retained_selections
+            .iter()
+            .position(Option::is_none)
+            .ok_or(RetainedSelectionError::ReferenceLimit)?;
+        let remaining = RETAINED_SELECTION_LOGICAL_BYTES
+            .checked_sub(self.retained_selection_usage().1)
+            .ok_or(RetainedSelectionError::LogicalLimit)?;
+        let serial = self
+            .next_retained_selection
+            .ok_or(RetainedSelectionError::SerialExhausted)?;
+        let generation = self.slots[origin].generation;
+        let (source, initial, charge) = document.retain_projected_selection(remaining, request)?;
+        self.retained_selections[index] = Some(RetainedSelection {
+            serial,
+            origin,
+            generation,
+            stamp,
+            charge,
+            source,
+            initial,
+        });
+        self.next_retained_selection = serial.checked_add(1);
+        Ok(RetainedSelectionKey {
+            owner: Rc::downgrade(&self.owner),
+            serial,
+        })
+    }
+
+    /// Read only the original registered selection, through the actual
+    /// native retained-history mapper and exact current owner. No caller
+    /// can replace the saved endpoints or manufacture a previous context.
+    /// Native mapping refusal leaves the bounded source held until explicit
+    /// release/close; it is never relabeled as a current nearby selection.
+    pub fn map_retained_selection(
+        &self,
+        owner: &HandleKey,
+        key: &RetainedSelectionKey,
+        current: &TransactionContext,
+    ) -> Result<SelectionProjection, RetainedSelectionError> {
+        let (origin, stamp) = self.retained_owner(owner)?;
+        let index = self.checked_retained_index(origin, stamp, key)?;
+        let document = self.retained_document(origin)?;
+        Self::check_retained_current(document, current)?;
+        self.check_retained_idle()?;
+        let row = self.retained_selections[index]
+            .as_ref()
+            .ok_or(RetainedSelectionError::InvalidReference)?;
+        let request = row
+            .initial
+            .request_for_context(row.source.context())
+            .map_err(|_| RetainedSelectionError::InvalidSource)?;
+        document.map_projected_retained_selection(&row.source, request)
+    }
+
+    /// Release exactly one live named source. Explicit release is allowed
+    /// during any transfer. Reused slots never revive a retired key, and
+    /// an invalid native release never removes another owner's source.
+    pub fn release_retained_selection(
+        &mut self,
+        owner: &HandleKey,
+        key: &RetainedSelectionKey,
+    ) -> Result<(), RetainedSelectionError> {
+        let (origin, stamp) = self.retained_owner(owner)?;
+        let index = self.checked_retained_index(origin, stamp, key)?;
+        drop(
+            self.retained_selections[index]
+                .take()
+                .ok_or(RetainedSelectionError::InvalidReference)?,
+        );
+        Ok(())
     }
 
     /// Preflight without allocating a session or decoding portable data.
@@ -881,6 +1087,13 @@ impl HandleRegistry {
         {
             self.active_transfer = None;
         }
+        // Retire all retained keys for this exact owning slot before its
+        // generation is invalidated and its document is released.
+        for retained in &mut self.retained_selections {
+            if retained.as_ref().is_some_and(|row| row.origin == index) {
+                *retained = None;
+            }
+        }
         // checked_slot established presence; invalidate first, then release.
         drop(
             self.slots[index]
@@ -898,6 +1111,10 @@ impl HandleRegistry {
         self.active_transfer = None;
         self.active_upload = None;
         // All keys are now invalid before any document is released.
+        // Drop the bounded retained sources before the document owners.
+        for retained in &mut self.retained_selections {
+            *retained = None;
+        }
         for slot in &mut self.slots {
             if slot.document.is_some() {
                 drop(slot.invalidate());
