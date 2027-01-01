@@ -33,6 +33,7 @@ EXPECTED_ENTRIES = {
     "package/dist/effects.d.ts": "dist/effects.d.ts",
     "package/dist/document-io.d.ts": "dist/document-io.d.ts",
     "package/dist/history.d.ts": "dist/history.d.ts",
+    "package/dist/extension-resolution.d.ts": "dist/extension-resolution.d.ts",
 }
 
 
@@ -170,7 +171,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "observeSelection", "openRegisteredSession", "openSession", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveExtensionPlan", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
