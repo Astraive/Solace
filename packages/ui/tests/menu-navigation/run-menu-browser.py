@@ -95,7 +95,7 @@ OBSERVE="""() => {
  return {panels,opened,active,focus:focusId,authored:{text:note.textContent,inline:note.getAttribute('style'),color:getComputedStyle(note).color},system:css(document.getElementById('system')),
   forced:matchMedia('(forced-colors:active)').matches,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches};
 }"""
-def browser_run(browser,assets,bank,out,receipt):
+def browser_run(browser,assets,bank,supplements,out,receipt):
     requests=[];served=[];errors=[];console=[]
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -200,25 +200,35 @@ def browser_run(browser,assets,bank,out,receipt):
                   "arrow-up-wrap":"ArrowUp","arrow-down-wrap":"ArrowDown","keyboard-active-choose":"Enter","escape-open":"Enter","escape-close":"Escape",
                   "all-disabled-enter":"Enter","all-disabled-arrow":"ArrowDown","all-disabled-escape":"Escape"}
             if tag=="keyboard-active-choose":
-                # Supplemental original owner control, not a rewrite of the frozen QA bank.
+                # Exact separate original independent fixture banks, not a rewrite
+                # of the 31-row main bank. Both supplements share current owner.
+                prevented,nested_bank=supplements
+                pe=prevented["expected"]
                 page.evaluate("menuFixture.preventNextEnter()");page.keyboard.press("Enter")
-                expect(page,{"id":"prevented-trusted-enter","expected":{"open":"document-actions",
-                    "active":"rename-note","focus":"rename-note","actions":[]}})
+                expect(page,{"id":pe["id"],"expected":{"open":"document-actions","active":pe["highlightedId"],
+                    "focus":pe["focusId"],"actions":pe["actions"]}})
                 require(any(e["type"]=="keydown" and e.get("key")=="Enter" and e["trusted"] and e["defaultPrevented"]
-                    and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]),"actual-prevented-trusted-native-key")
+                    and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]) and
+                    not any(e["type"]=="click" for e in rows[-1]["newActorEvents"]),"actual-prevented-trusted-native-key")
+                ne=nested_bank["rows"][0]["expected"]
                 page.evaluate("menuFixture.armNestedEnter()");page.keyboard.press("Enter")
-                expect(page,{"id":"nested-script-during-key-refused","expected":{"open":"document-actions",
-                    "active":"rename-note","focus":"rename-note","actions":[]}})
+                expect(page,{"id":nested_bank["rows"][0]["id"],"expected":{"open":"document-actions",
+                    "active":ne["activeId"],"focus":ne["focusId"],"actions":ne["actions"]}})
                 nested=rows[-1]["ledger"]["nestedAttempts"]
-                require(nested==[{"nativeTrusted":True,"nativePhase":1,"samePanel":True,"before":0,"after":0,"prevented":True}]
+                require(nested==[{"nativeTrusted":ne["originalNativeKeyTrusted"],"nativePhase":ne["originalKeyPhaseAtInjection"],
+                                  "samePanel":ne["originalKeyCurrentTargetAtInjection"]=="panel","before":0,"after":0,"prevented":True}]
                         and any(e["type"]=="keydown" and e.get("key")=="Enter" and e["trusted"] for e in rows[-1]["newActorEvents"])
-                        and any(e["type"]=="click" and not e["trusted"] and e["target"]=="rename-note" for e in rows[-1]["newActorEvents"]),
-                        "actual-nested-script-during-native-key")
-                # Independent later browser call/task, same current owner and row.
-                item(page,"rename-note").evaluate("e=>e.click()")
-                expect(page,{"id":"later-stale-script-refused","expected":{"open":"document-actions",
-                    "active":"rename-note","focus":"rename-note","actions":[],"untrustedEvent":True}})
-                require(not any(e["type"]=="keydown" for e in rows[-1]["newActorEvents"]),"actual-stale-script-no-key")
+                        and len([e for e in rows[-1]["newActorEvents"] if e["type"]=="click" and not e["trusted"]
+                                 and e["target"]=="rename-note"])==1,"actual-nested-script-during-native-key")
+                # Separate later browser call/task. Observe actual old event
+                # phase/currentTarget before one false click on same owner and row.
+                se=nested_bank["rows"][1]["expected"]
+                page.evaluate("menuFixture.staleScript()")
+                expect(page,{"id":nested_bank["rows"][1]["id"],"expected":{"open":"document-actions",
+                    "active":se["activeId"],"focus":se["focusId"],"actions":se["actions"],"untrustedEvent":True}})
+                require(rows[-1]["ledger"]["staleAttempts"]==[{"priorPhase":se["previousOriginalKeyPhase"],
+                            "priorCurrentTargetNull":se["previousOriginalKeyCurrentTarget"] is None,"before":0,"after":0}]
+                        and not any(e["type"]=="keydown" for e in rows[-1]["newActorEvents"]),"actual-stale-script-no-key")
             if tag in keys:page.keyboard.press(keys[tag])
             elif tag=="initial-closed":page.locator("#before-menu").focus()
             elif tag=="pointer-highlight":item(page,"rename-note").hover()
@@ -274,7 +284,14 @@ def main():
         require(__debug__,"optimized-python-refused");bun=a.bun_executable.resolve(strict=True);binary=a.browser_executable.resolve(strict=True)
         require(pin(file(bun))["sha256"]==BUN_SHA and pin(file(binary))["sha256"]==BROWSER_SHA and importlib.metadata.version("playwright")=="1.62.0","wrong-tool")
         raw=file(HERE/"independent-expectation-v1.json");require(pin(raw)["sha256"]==BANK_SHA,"independent-bank-drift");bank=json.loads(raw)
-        src=source(bank);deps=dependencies(bank);receipt.update(source=src,dependencies=deps,bank=pin(raw),bun=pin(file(bun)),browser=pin(file(binary)))
+        extra=[("independent-default-prevented-key-supplement-v1.json","2ef7289b3069e0563063da082628b690f020354a76a0d3b6849b12feb601e755"),
+               ("independent-ongoing-native-key-broker-negative-v1.json","adfdfa8a3000c1d9786f0526e8aec09e98264e3c87122e6e0232509a7f62a958")]
+        supplements=[];supplement_pins={}
+        for name,sha in extra:
+            data=file(HERE/name);require(pin(data)["sha256"]==sha,"independent-supplement-drift");supplements.append(json.loads(data));supplement_pins[name]=pin(data)
+        require(supplements[0]["originalBank"]==pin(raw) and supplements[1]["originalBank"]==pin(raw) and
+                supplements[1]["priorPreventedSupplement"]==supplement_pins[extra[0][0]],"independent-supplement-binding")
+        src=source(bank);deps=dependencies(bank);receipt.update(source=src,dependencies=deps,bank=pin(raw),supplementBanks=supplement_pins,bun=pin(file(bun)),browser=pin(file(binary)))
         rc=1
         for cmd,name in (([bun,"--revision"],"bun-version"),([bun,"check","--no-script","-p","packages/ui/tests/menu-navigation/tsconfig.json"],"strict"),
             ([bun,"test","packages/ui/tests/menu-navigation.test.tsx"],"unit"),([bun,"build","packages/ui/tests/menu-navigation/fixture.tsx","--target=browser","--format=esm",
@@ -292,7 +309,7 @@ def main():
                 argv=browser.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"]
                 require(browser.version=="156.0.8078.159" and not any("--no-sandbox" in z or "--disable-setuid-sandbox" in z for z in argv),"actual-sandbox")
                 receipt.update(browserExecuted=True,browserVersion=browser.version,sandboxActualArgsVerified=True)
-                browser_run(browser,assets,bank,out,receipt)
+                browser_run(browser,assets,bank,supplements,out,receipt)
             finally:browser.close()
         require(source(bank)==src and dependencies(bank)==deps,"source-dependency-drift")
         receipt.update(actualStatus="Pass",sourceUnchanged=True);rc=0

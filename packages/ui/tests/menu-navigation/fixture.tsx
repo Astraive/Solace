@@ -14,6 +14,8 @@ const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
 const actions:string[]=[];
 let outsideActions=0;
 let preventNextRenameEnter=false;
+let lastNestedKey:KeyboardEvent|null=null;
+const staleAttempts:{priorPhase:number;priorCurrentTargetNull:boolean;before:number;after:number}[]=[];
 const nestedAttempts:{nativeTrusted:boolean;nativePhase:number;samePanel:boolean;before:number;after:number;prevented:boolean}[]=[];
 const actorEvents:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
 const decisions:{step:AgentAction;allowed:boolean}[]=[];
@@ -37,12 +39,21 @@ function Fixture(){
         if(!panel||!row||document.activeElement!==row)throw Error("fixture:nested-owner");
         panel.addEventListener("keydown",e=>{
           if(!e.isTrusted||e.key!=="Enter"||e.target!==row||e.defaultPrevented)throw Error("fixture:nested-key");
+          lastNestedKey=e;
           const before=actions.length,phase=e.eventPhase,samePanel=e.currentTarget===panel;
           row.click();e.preventDefault();
           nestedAttempts.push({nativeTrusted:e.isTrusted,nativePhase:phase,samePanel,before,after:actions.length,prevented:e.defaultPrevented});
         },{capture:true,once:true});
       },
-      ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions],nestedAttempts:[...nestedAttempts]}),
+      staleScript:()=>{
+        const row=document.querySelector<HTMLElement>('#document-actions [data-solace-menu-id="rename-note"][data-highlighted]');
+        const old=lastNestedKey;
+        if(!row||document.activeElement!==row||!old)throw Error("fixture:stale-owner");
+        const priorPhase=old.eventPhase,priorCurrentTargetNull=old.currentTarget===null,before=actions.length;
+        row.click();staleAttempts.push({priorPhase,priorCurrentTargetNull,before,after:actions.length});
+        lastNestedKey=null;
+      },
+      ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions],nestedAttempts:[...nestedAttempts],staleAttempts:[...staleAttempts]}),
       async agentAttempt(action){
         const name=action==="setOpen"?"Document actions":"Read note";
         const prior=agent.snapshot();
@@ -100,6 +111,7 @@ declare global {
       restoreInvoker:()=>void;
       preventNextEnter:()=>void;
       armNestedEnter:()=>void;
+      staleScript:()=>void;
       ledger:()=>unknown;
       agentAttempt:(action:"setOpen"|"press")=>Promise<unknown>;
     };
