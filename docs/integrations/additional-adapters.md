@@ -430,3 +430,43 @@ both workspace lockfiles remain untouched.
 | `packages/sdk/src/index.ts` | 3269 | `a2f535a22c7699f38085b2a4d9ef63fdc9448b1d342878d94acb68c9e5315cee` |
 | `packages/sdk/src/selection.ts` | 21413 | `e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a` |
 | `packages/sdk/src/session.ts` | 23103 | `1994cb59645a78a9609910c4af28ac33b442792239d1ba5a75b44b2a7e9180a0` |
+
+
+### Subsequent accepted SDK source readback
+
+After the original desk review was sealed, normal main advanced through
+[PR 967](https://github.com/Astraive/Solace/pull/967) to
+`f05cff26d74585ec1bc57f9607399b33cc2e315a` (tree
+`8a3f29f07c5cb65f07fc50f9df07dd31d86dd1b9`). The 19 incoming SDK and
+test paths do not touch either proposed decision document or the
+existing DOM/React source, architecture, root manifests and lockfiles.
+The original 42-pin table above, including all 23 original independent
+bank pins, remains the original historical basis; 38 of those pins
+are byte-identical at this newer normal main. The four actual changed
+SDK files and new history module are listed below, not substituted into
+the independent bank.
+
+The root SDK manifest remains private `0.0.0` with the same named root
+export boundary, adding a history declaration role. The accepted new
+index exports an optional versioned local-history facade; only a
+genuinely declared host binding capability can service those checked
+operations. The session and command changes admit that distinct operation
+and finite response metadata, preserving the source-only DOM public
+distribution blocker and common ownership decision. A restored result
+requires explicit authoritative snapshot recovery; it does not grant
+framework state, a private helper import or a second engine mutation
+path. No optional wrapper claims undo/redo from this source support,
+nor replays the existing DOM/React or any framework receipt against new
+inputs. [SDK-011](https://github.com/Astraive/Solace/issues/209) remains
+open; the complete actual external consumer/compatible binding and
+optional target qualification are separate. The shared fixture, original
+review decisions, support exclusions and per-candidate Not run
+dispositions are unchanged.
+
+| Subsequent accepted repository path | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `packages/sdk/package.json` | 948 | `5f5866d8b17499581fe1d439e99f9f12cf959654620a16085867f0d57c22c47f` |
+| `packages/sdk/src/commands.ts` | 30834 | `731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46` |
+| `packages/sdk/src/history.ts` | 14189 | `a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24` |
+| `packages/sdk/src/index.ts` | 3716 | `a7976b7330c05e6c11b95698f8262514620299046c86dd8cbcc982fade16d455` |
+| `packages/sdk/src/session.ts` | 27603 | `2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0` |
