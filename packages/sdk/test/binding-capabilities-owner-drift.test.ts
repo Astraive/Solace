@@ -218,3 +218,50 @@ test(reentry.fixture.id,async()=>{
     noRecursiveCleanup:ledger.detach===1&&ledger.release===1};
   report(reentry.fixture.id,actual);subset(actual,reentry.fixture.expected);
 });
+
+import entryReentry from "../../../tests/fixtures/sdk/binding-capabilities-v1/independent-entry-disposal-reentry-supplement-v1.json";
+describe("trusted observable owner check cannot enter after disposal reentry",()=>{
+  for(const item of entryReentry.rows)test(item.id,async()=>{
+    const context=structuredClone(entryReentry.fixture.context),ledger=zero(),receivers:boolean[]=[];
+    let session:Session|null=null,cleanup:Promise<void>|undefined,armed=false,trapDisposeCalls=0;
+    let port:Port;
+    const history={version:SDK_LOCAL_HISTORY_VERSION,control(this:unknown,r:LocalHistoryRequest):BindingLocalHistoryReply{
+      receivers.push(this===history);ledger.historyControl++;expect(r).toEqual({context,action:"read"});
+      return {kind:"history-state",context,baseRevision:context.revision,summary:{undoGroups:0,redoGroups:0,logicalBytes:0,barrier:null,
+        evictedThrough:null,typingActive:false,undoTop:null,redoTop:null}};}};
+    const raw:Port={identity:structuredClone(context),
+      capture(){receivers.push(this===port);ledger.capture++;return {context,value:structuredClone(f.view) as ProjectionSnapshot};},
+      invoke(r){receivers.push(this===port);ledger.invoke++;expect(r).toEqual({context,command:entryReentry.fixture.batch});
+        return {kind:"no-change",context,baseRevision:context.revision,changes:{rootListChanged:false,affectedIds:[],records:[],selection:{kind:"unrequested"}}};},
+      subscribe(){receivers.push(this===port);ledger.subscribe++;return ()=>{ledger.detach++;};},
+      release(){receivers.push(this===port);ledger.release++;},
+    };
+    if(item.mode==="history")put(raw,"localHistory",history);
+    port=new Proxy(raw,{getOwnPropertyDescriptor(target,key){
+      if(armed&&key==="identity"&&trapDisposeCalls===0){trapDisposeCalls++;cleanup=session!.dispose();}
+      return Reflect.getOwnPropertyDescriptor(target,key);
+    }});
+    const offered=item.mode==="history"?f.historyOffer:f.basicOffer,needs=item.mode==="history"?f.historyRequirements:f.basicRequirements;
+    const factory:Factory={contract:SDK_SESSION_CONTRACT,profile:offered.profile,open(request){
+      expect(this).toBe(factory);expect(request).toEqual(req(context));ledger.open++;return port;}};
+    const plan=negotiateBindingCapabilities(factory,structuredClone(offered),structuredClone(needs));
+    if(plan.kind!=="negotiated")throw Error("fixture preflight refused");
+    session=await openNegotiatedSession(factory,req(context),plan.plan);
+    const initialAttach=item.id==="scope-read-disposes-before-initial-attach-capture";
+    if(!initialAttach)await attachChanges(session);
+    const before={...ledger};subset(before,item.beforeLedger);
+    armed=true;
+    let result:object;
+    if(initialAttach){
+      const a=await attempt(attachChanges(session));result={attachResult:a.error,streamReturned:a.value!==null};
+    }else if(item.mode==="history")result={historyResult:await readLocalHistory(session,context,{authorize:()=>true})};
+    else result={commandResult:await submitBatch(session,structuredClone(entryReentry.fixture.batch) as CommandBatch,{authorize:()=>true})};
+    const recordedCleanup=cleanup,later=session.dispose();
+    const cleanupResult=await attempt(recordedCleanup??later);
+    const actual={...result,actualCaptureDelta:ledger.capture-before.capture,actualInvokeDelta:ledger.invoke-before.invoke,
+      actualHistoryControlDelta:ledger.historyControl-before.historyControl,trapDisposeCalls,
+      actualOriginalReceiver:receivers.every(Boolean),afterCleanup:{state:session.state,query:readBindingCapabilities(session),
+        ledger:{...ledger},cleanupResolved:cleanupResult.error===null},laterDisposeSamePromise:recordedCleanup===later};
+    report(item.id,actual);subset(actual,item.expected);
+  });
+});

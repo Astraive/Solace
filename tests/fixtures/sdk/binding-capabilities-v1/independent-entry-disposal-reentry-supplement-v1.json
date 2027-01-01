@@ -1,0 +1,176 @@
+{
+  "schema": "solace.sdk030-independent-entry-disposal-reentry-supplement-v1",
+  "issue": 317,
+  "status": "Not run",
+  "scope": "Single approved finite trusted synthetic own descriptor trap at an explicit negotiated authority entry. No hostile Proxy isolation, no new authority, no provider mutation. Earlier five exact banks preserved.",
+  "priorDisposeSupplement": {
+    "bytes": 2613,
+    "sha256": "27368e70cfd766194c3ef4d42ec50b8905e223330435a04e867a41c6e0bb7fd3"
+  },
+  "fixture": {
+    "context": {
+      "documentId": "doc-binding-reentry-entry",
+      "lineageId": "lineage-binding-reentry-entry",
+      "revision": "r0"
+    },
+    "P1": "ink",
+    "sameOwnDocLineage": true,
+    "actualOriginalProxyReceiver": true,
+    "trap": "one own identity descriptor observation synchronously calls genuine s.dispose() once and caches actual cleanup promise while returning the same original own descriptor; arm only after open or ready attach. All later descriptor reads delegate without side effect.",
+    "batch": {
+      "context": {
+        "documentId": "doc-binding-reentry-entry",
+        "lineageId": "lineage-binding-reentry-entry",
+        "revision": "r0"
+      },
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P1",
+          "startByte": 0,
+          "endByte": 0,
+          "text": ""
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      },
+      "history": {
+        "kind": "command"
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "scope-read-disposes-before-initial-attach-capture",
+      "mode": "basic",
+      "arm": "after genuine open; before attachChanges",
+      "beforeLedger": {
+        "open": 1,
+        "capture": 0,
+        "invoke": 0,
+        "subscribe": 1,
+        "detach": 0,
+        "release": 0,
+        "historyControl": 0
+      },
+      "expected": {
+        "attachResult": {
+          "name": "SessionLifecycleError",
+          "code": "baseline-refused"
+        },
+        "streamReturned": false,
+        "actualCaptureDelta": 0,
+        "actualInvokeDelta": 0,
+        "actualHistoryControlDelta": 0,
+        "trapDisposeCalls": 1,
+        "actualOriginalReceiver": true,
+        "afterCleanup": {
+          "state": "disposed",
+          "query": {
+            "kind": "refused",
+            "reason": "disposed"
+          },
+          "ledger": {
+            "open": 1,
+            "capture": 0,
+            "invoke": 0,
+            "subscribe": 1,
+            "detach": 1,
+            "release": 1,
+            "historyControl": 0
+          },
+          "cleanupResolved": true
+        },
+        "laterDisposeSamePromise": true
+      }
+    },
+    {
+      "id": "scope-read-disposes-before-checked-invoke",
+      "mode": "basic",
+      "arm": "after genuine open+attach ready r0; explicit authorized no-change command as fixture",
+      "beforeLedger": {
+        "open": 1,
+        "capture": 1,
+        "invoke": 0,
+        "subscribe": 1,
+        "detach": 0,
+        "release": 0,
+        "historyControl": 0
+      },
+      "expected": {
+        "commandResult": {
+          "kind": "host-refused",
+          "reason": "disposed"
+        },
+        "actualCaptureDelta": 0,
+        "actualInvokeDelta": 0,
+        "actualHistoryControlDelta": 0,
+        "trapDisposeCalls": 1,
+        "actualOriginalReceiver": true,
+        "afterCleanup": {
+          "state": "disposed",
+          "query": {
+            "kind": "refused",
+            "reason": "disposed"
+          },
+          "ledger": {
+            "open": 1,
+            "capture": 1,
+            "invoke": 0,
+            "subscribe": 1,
+            "detach": 1,
+            "release": 1,
+            "historyControl": 0
+          },
+          "cleanupResolved": true
+        },
+        "laterDisposeSamePromise": true
+      }
+    },
+    {
+      "id": "scope-read-disposes-before-history-control",
+      "mode": "history",
+      "arm": "after genuine open+attach ready r0; actual valid readLocalHistory",
+      "beforeLedger": {
+        "open": 1,
+        "capture": 1,
+        "invoke": 0,
+        "subscribe": 1,
+        "detach": 0,
+        "release": 0,
+        "historyControl": 0
+      },
+      "expected": {
+        "historyResult": {
+          "kind": "host-refused",
+          "reason": "disposed"
+        },
+        "actualCaptureDelta": 0,
+        "actualInvokeDelta": 0,
+        "actualHistoryControlDelta": 0,
+        "trapDisposeCalls": 1,
+        "actualOriginalReceiver": true,
+        "afterCleanup": {
+          "state": "disposed",
+          "query": {
+            "kind": "refused",
+            "reason": "disposed"
+          },
+          "ledger": {
+            "open": 1,
+            "capture": 1,
+            "invoke": 0,
+            "subscribe": 1,
+            "detach": 1,
+            "release": 1,
+            "historyControl": 0
+          },
+          "cleanupResolved": true
+        },
+        "laterDisposeSamePromise": true
+      }
+    }
+  ],
+  "note": "The synchronous descriptor trap observes same valid scope and explicitly disposes actual owner, not identity drift. Check closed state immediately after observable scope check and before provider callback. Known detach occurs once; actual release once after active operation settles. Do not infer no broader Proxy attacks from finite probe. If actual RED unexpectedly publishes result, keep raw and no external effects claim."
+}
