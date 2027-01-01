@@ -15,6 +15,7 @@ const exactChangesSource = readFileSync(join(sdkRoot, "src/changes.ts"), "utf8")
 const exactSelectionSource = readFileSync(join(sdkRoot, "src/selection.ts"), "utf8");
 const exactEffectsSource = readFileSync(join(sdkRoot, "src/effects.ts"), "utf8");
 const exactDocumentIOSource = readFileSync(join(sdkRoot, "src/document-io.ts"), "utf8");
+const exactHistorySource = readFileSync(join(sdkRoot, "src/history.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
@@ -33,6 +34,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
   writeFileSync(join(root, "src/effects.ts"), exactEffectsSource);
   writeFileSync(join(root, "src/document-io.ts"), exactDocumentIOSource);
+  writeFileSync(join(root, "src/history.ts"), exactHistorySource);
   return root;
 }
 
@@ -230,4 +232,27 @@ test("portable exchange admits exact local edges and two known identity clauses 
   expect(() => verifyHeadless(root)).toThrow("headless:source-shape");
   writeFileSync(path, exactDocumentIOSource.replace("./changes.js", "../editor/index.js"));
   expect(() => verifyHeadless(root)).toThrow("headless:source-import");
+});
+
+test("local history admits only its exact owned imports, version and named public entry", () => {
+  const root=fixture(),path=join(root,"src/history.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for(const key of ["SDK_LOCAL_HISTORY_VERSION","readLocalHistory","replayLocalHistory","endLocalTypingRun"])
+    expect(Object.keys(publicIdentity)).toContain(key);
+  for(const key of ["runCheckedHistoryOperation","readHistorySelection","readHistoryDiagnostic"])
+    expect(Object.keys(publicIdentity)).not.toContain(key);
+  for(const [extra,diagnostic] of [
+    ['import type { ReactNode } from "react";',"headless:source-shape"],
+    ['void import("react");',"headless:source-import"],
+    ['const raw = globalThis.document;',"headless:source-shape"],
+    ['export const privateState = true;',"headless:source-shape"],
+    ['const duplicate = "sdk-local-history-v1";',"headless:source-shape"],
+  ]){
+    writeFileSync(path,exactHistorySource+"\n"+extra);
+    expect(()=>verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  writeFileSync(path,exactHistorySource.replace('"sdk-local-history-v1"','"sdk-local-history-v2"'));
+  expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(path,exactHistorySource.replace("./commands.js","../editor/index.js"));
+  expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
 });
