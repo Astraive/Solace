@@ -10,6 +10,7 @@ import * as publicIdentity from "../src/index.ts";
 const sdkRoot = fileURLToPath(new URL("../", import.meta.url));
 const temporary: string[] = [];
 const exactSource = readFileSync(join(sdkRoot, "src/index.ts"), "utf8");
+const exactCapabilitySource = readFileSync(join(sdkRoot, "src/binding-capabilities.ts"), "utf8");
 const exactSessionSource = readFileSync(join(sdkRoot, "src/session.ts"), "utf8");
 const exactChangesSource = readFileSync(join(sdkRoot, "src/changes.ts"), "utf8");
 const exactSelectionSource = readFileSync(join(sdkRoot, "src/selection.ts"), "utf8");
@@ -29,6 +30,7 @@ function fixture(): string {
     writeFileSync(join(root, name), readFileSync(join(sdkRoot, name)));
   }
   writeFileSync(join(root, "src/index.ts"), exactSource);
+  writeFileSync(join(root, "src/binding-capabilities.ts"), exactCapabilitySource);
   writeFileSync(join(root, "src/session.ts"), exactSessionSource);
   writeFileSync(join(root, "src/commands.ts"), exactCommandsSource);
   writeFileSync(join(root, "src/changes.ts"), exactChangesSource);
@@ -255,8 +257,11 @@ test("local history admits only its exact owned imports, version and named publi
     writeFileSync(path,exactHistorySource+"\n"+extra);
     expect(()=>verifyHeadless(root)).toThrow(diagnostic!);
   }
-  writeFileSync(path,exactHistorySource.replace('"sdk-local-history-v1"','"sdk-local-history-v2"'));
+  writeFileSync(path,exactHistorySource);
+  const versionPath=join(root,"src/binding-capabilities.ts");
+  writeFileSync(versionPath,exactCapabilitySource.replace('"sdk-local-history-v1"','"sdk-local-history-v2"'));
   expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+  writeFileSync(versionPath,exactCapabilitySource);
   writeFileSync(path,exactHistorySource.replace("./commands.js","../editor/index.js"));
   expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
 });
@@ -313,5 +318,55 @@ test("extension options admits only its exact public values and owned dependency
   }
   rmSync(path);
   symlinkSync(join(sdkRoot,"src/extension-options.ts"),path);
+  expect(()=>verifyHeadless(root)).toThrow("headless:sources");
+});
+
+test("negotiated capability owner has exact local edges and finite semantic literals", () => {
+  const root=fixture(),path=join(root,"src/binding-capabilities.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for (const key of ["BindingCapabilityError","negotiateBindingCapabilities","matchNegotiatedFactory","openNegotiatedSession","readBindingCapabilities"])
+    expect(Object.keys(publicIdentity)).toContain(key);
+  for (const key of ["matchedFactoryOpen","genuinePlan","currentNegotiatedScope","owners","Runtime"])
+    expect(Object.keys(publicIdentity)).not.toContain(key);
+  for (const [extra,diagnostic] of [
+    ['import { createElement } from "react";',"headless:source-import"],
+    ['import type { ReactNode } from "react";',"headless:source-shape"],
+    ['void import("react");',"headless:source-import"],
+    ['const ambient = globalThis.document;',"headless:source-shape"],
+    ['const ambient = document;',"headless:source-shape"],
+    ['const ambient = fetch;',"headless:source-shape"],
+    ['export const privateState = true;',"headless:source-shape"],
+    ['const repeated = "document-text-bytes";',"headless:source-shape"],
+    ['const repeated = "document-property-bytes";',"headless:source-shape"],
+    ['const repeated = "solace.document";',"headless:source-shape"],
+    ['const repeated = "sdk-session-v1";',"headless:source-shape"],
+    ['const repeated = "sdk-local-history-v1";',"headless:source-shape"],
+  ]){
+    writeFileSync(path,exactCapabilitySource+"\n"+extra);
+    expect(()=>verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  for (const [original,replacement] of [
+    ['"document-text-bytes":67108864','"document-text-bytes":1'],
+    ['"document-property-bytes":16777216','"document-property-bytes":1'],
+    ['"solace.document"','"wrong.format"'],
+    ['"sdk-session-v1"','"sdk-session-v2"'],
+  ]){
+    expect(exactCapabilitySource).toContain(original!);
+    writeFileSync(path,exactCapabilitySource.replace(original!,replacement!));
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+  }
+  writeFileSync(path,exactCapabilitySource);
+  for (const [module,source] of [["session",exactSessionSource],["history",exactHistorySource]] as const) {
+    const ownerPath=join(root,"src/"+module+".ts");
+    writeFileSync(ownerPath,source.replace("./binding-capabilities.js","../editor/index.js"));
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
+    writeFileSync(ownerPath,source+'\nconst repeated = "sdk-local-history-v1";');
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+    writeFileSync(ownerPath,source+'\nconst repeated = "sdk-session-v1";');
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+    writeFileSync(ownerPath,source);
+  }
+  rmSync(path);
+  symlinkSync(join(sdkRoot,"src/binding-capabilities.ts"),path);
   expect(()=>verifyHeadless(root)).toThrow("headless:sources");
 });

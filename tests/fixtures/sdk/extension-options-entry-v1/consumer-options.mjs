@@ -3,9 +3,22 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, relative } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { createHash } from "node:crypto";
 import * as sdk from "solace-sdk";
 
-const bank=JSON.parse(readFileSync(new URL("./options-independent.json",import.meta.url),"utf8"));
+const bankRaw=readFileSync(new URL("./options-independent.json",import.meta.url));
+const bank=JSON.parse(bankRaw.toString("utf8"));
+const capabilitySurface=JSON.parse(readFileSync(new URL("./options-capability-root-surface.json",import.meta.url),"utf8"));
+const capabilityRaw=readFileSync(new URL("./capability-independent.json",import.meta.url));
+const capabilityBank=JSON.parse(capabilityRaw.toString("utf8"));
+const pin=bytes=>({bytes:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});
+assert.equal(capabilitySurface.schema,"solace.sdk014-current-additive-capabilities-root-surface.v1");
+assert.deepEqual(capabilitySurface.originalIndependentBank,pin(bankRaw));
+assert.deepEqual(capabilitySurface.currentCapabilityBank,pin(capabilityRaw));
+assert.deepEqual(capabilitySurface.priorPackageExpected,bank.packageExpected);
+assert.deepEqual(capabilitySurface.addedValues,capabilityBank.packageExpected.addedValueNames);
+assert.deepEqual(capabilitySurface.addedTypes,capabilityBank.packageExpected.addedTypeNames);
+assert.equal(capabilitySurface.addedDeclaration,"dist/binding-capabilities.d.ts");
 const f=bank.fixtures, clone=structuredClone;
 const deepFrozen=value=>!value||typeof value!=="object"||(Object.isFrozen(value)&&Object.values(value).every(deepFrozen));
 function host(){
@@ -118,9 +131,16 @@ const entry={regularRoleCount:manifestRoles.length,installedRegularRoleCount:rol
   addedTypeNames:expected.addedTypeNames.filter(name=>types.includes(name)),privateSubpath,
   privateSubpathUnavailable:resolveRefused&&importRefused,
   forbiddenRootPrivateNamesAbsent:expected.forbiddenRootPrivateNames.filter(name=>!values.includes(name)&&!types.includes(name))};
-assert.deepEqual(entry,{regularRoleCount:expected.regularRoleCount,installedRegularRoleCount:expected.installedRegularRoleCount,
+assert.deepEqual(capabilitySurface.priorEntry,{regularRoleCount:expected.regularRoleCount,installedRegularRoleCount:expected.installedRegularRoleCount,
   roles:expected.roles,valueCount:expected.valueCount,typeCount:expected.typeCount,addedValueNames:expected.addedValueNames,
   addedTypeNames:expected.addedTypeNames,privateSubpath:expected.privateSubpath,
   privateSubpathUnavailable:expected.expectedPrivateSubpathUnavailable,forbiddenRootPrivateNamesAbsent:expected.forbiddenRootPrivateNames});
+assert.deepEqual(capabilitySurface.currentEntry,{...capabilitySurface.priorEntry,
+  regularRoleCount:14,installedRegularRoleCount:14,
+  roles:[...expected.roles,capabilitySurface.addedDeclaration].sort(),valueCount:35,typeCount:146});
+assert.deepEqual(entry,capabilitySurface.currentEntry);
+for(const name of capabilitySurface.addedValues)assert(values.includes(name));
+for(const name of capabilitySurface.addedTypes)assert(types.includes(name));
+assert(pkg.files.includes(capabilitySurface.addedDeclaration));
 assert.equal(typeof globalThis.document,"undefined");assert.equal(typeof globalThis.window,"undefined");
 console.log(JSON.stringify({...observation,entry,runtime:process.versions.bun?"bun":"node"}));

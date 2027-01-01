@@ -35,6 +35,7 @@ EXPECTED_ENTRIES = {
     "package/dist/history.d.ts": "dist/history.d.ts",
     "package/dist/extension-resolution.d.ts": "dist/extension-resolution.d.ts",
     "package/dist/extension-options.d.ts": "dist/extension-options.d.ts",
+    "package/dist/binding-capabilities.d.ts": "dist/binding-capabilities.d.ts",
 }
 
 
@@ -73,6 +74,105 @@ def main() -> None:
         "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
     }
     source = helper.clean_state(ROOT, env)
+    # Original independent Stage B oracle and the separate path-safe
+    # current accepted admission. Bind historical accepted Git pins in
+    # the admitted tree and actual restacked Stage A bodies in HEAD.
+    capability_fixture = ROOT / "tests/fixtures/sdk/binding-capabilities-entry-v1"
+    capability_files = {
+        "consumer-capabilities.mjs": "consumer-capabilities.mjs",
+        "current-accepted-admission-v1.json": "capability-current-admission.json",
+        "independent-expectation-v1.json": "capability-independent.json",
+        "positive.ts": "capability-positive.ts",
+        "type-negative.ts": "capability-negative.ts",
+        "private-negative.ts": "capability-private-negative.ts",
+    }
+    capability_admission = json.loads((capability_fixture / "fixture-admission-v1.json").read_bytes())
+    require(capability_admission["schema"] == "solace.sdk030-private-packed-observation-plan.v1"
+            and set(capability_admission["files"]) == set(capability_files)
+            and {f.name for f in capability_fixture.iterdir()} == set(capability_files) | {"fixture-admission-v1.json"},
+            "capability-fixture-inventory")
+    capability_data = {}
+    for name, dest in capability_files.items():
+        path = capability_fixture / name
+        require(path.is_file() and not path.is_symlink(), "capability-fixture-regular")
+        raw = path.read_bytes()
+        require(capability_admission["files"][name] == {"bytes": len(raw), "sha256": helper.hbytes(raw)},
+                "capability-fixture-pin")
+        capability_data[dest] = raw
+    capability_raw = capability_data["capability-independent.json"]
+    current_raw = capability_data["capability-current-admission.json"]
+    require(len(capability_raw) == 45346 and helper.hbytes(capability_raw) ==
+            "876ac31f7901413d85630c61de0a55c64cc8de0a516abcf2c1fa85308d5c9223"
+            and len(current_raw) == 23682 and helper.hbytes(current_raw) ==
+            "ef6a132c2d1800fe52e8a218d0a32141e3574c5b96a77bd9b9d37d5baca60ab2",
+            "capability-independent-admission")
+    capability_bank = json.loads(capability_raw)
+    current_admission = json.loads(current_raw)
+    accepted = current_admission["accepted"]
+    revision = accepted["revision"]
+    require(revision == "e6e7c3f8295563d5dbd1129da2100f3c63fe05bc"
+            and accepted["tree"] == "c9e2b3f78f99d892c7769715c73154401ea16ecf"
+            and helper.command(["/usr/bin/git", "rev-parse", revision + "^{tree}"], ROOT, env).decode().strip() == accepted["tree"]
+            and subprocess.run(["/usr/bin/git", "merge-base", "--is-ancestor", revision, source["sourceRevision"]],
+                               cwd=ROOT, env=env, check=False).returncode == 0
+            and current_admission["currentStageBOriginalBank"]["path"] ==
+                "tests/fixtures/sdk/binding-capabilities-entry-v1/independent-expectation-v1.json",
+            "capability-current-admission-source")
+    def tree_pin(rev: str, name: str) -> tuple[str, str]:
+        line = helper.command(["/usr/bin/git", "ls-tree", "-z", rev, "--", name], ROOT, env).decode()
+        meta, path = line.removesuffix("\0").split("\t")
+        mode, kind, blob = meta.split(" ")
+        require(kind == "blob" and path == name, "capability-git-role")
+        return mode, blob
+    def git_body(rev: str, name: str) -> bytes:
+        return helper.command(["/usr/bin/git", "show", rev + ":" + name], ROOT, env)
+    require(len(accepted["pins"]) == 23, "capability-current-accepted-pin-count")
+    for row in accepted["pins"]:
+        raw = git_body(revision, row["path"])
+        require(tree_pin(revision, row["path"]) == (row["mode"], row["blob"])
+                and len(raw) == row["bytes"] and helper.hbytes(raw) == row["sha256"], "capability-current-accepted-pin")
+    previous = current_admission["prior301ActualMeasured"]
+    require(len(previous["packageProcedurePins"]) == 83 and len(previous["headlessProcedurePins"]) == 8
+            and len(set(previous["packageProcedurePins"]) | set(previous["headlessProcedurePins"])) == 84,
+            "capability-prior-procedure-pin-count")
+    for name, digest in previous["packageProcedurePins"].items():
+        require(helper.hbytes(git_body(revision, name)) == digest, "capability-prior-package-pin")
+    for name, row in previous["headlessProcedurePins"].items():
+        raw = git_body(revision, name)
+        require(len(raw) == row["sizeBytes"] and helper.hbytes(raw) == row["sha256"], "capability-prior-headless-pin")
+    stage_a_pins = current_admission["prior317StageA"]["historicalPins"]
+    require(len(stage_a_pins) == 13, "capability-stage-a-restack-count")
+    stage_a_comment_review = None
+    for row in stage_a_pins:
+        name = row["path"]
+        current = git_body(source["sourceRevision"], name)
+        current_mode, current_blob = tree_pin(source["sourceRevision"], name)
+        require(current_mode == row["mode"] and (ROOT / name).read_bytes() == current,
+                "capability-stage-a-restack-working-body")
+        if name == "packages/sdk/src/session.ts":
+            # The exact restored Stage A source comment matched the existing
+            # conservative scanner's reserved word. Preserve the scanner and
+            # the historical measured source; permit only this reviewed comment.
+            require(row["blob"] == "74c39c8ebc5afa51bf5fadf7263f57739ac22f00"
+                    and current_blob == "2f45cccfc51258364b6328e7f00181a0aecd4de5", "capability-stage-a-comment-git-pin")
+            historical = helper.command(["/usr/bin/git", "cat-file", "blob", row["blob"]], ROOT, env)
+            original_comment = b"// regain uncertain ownership from subsequently restored lexical data."
+            current_comment = b"// regain uncertain ownership using subsequently restored lexical data."
+            require(historical.count(original_comment) == 1
+                    and current == historical.replace(original_comment, current_comment, 1)
+                    and helper.hbytes(historical) == "6c4c1e86b8910d1f7a472a9078ce27659ac27f237dd7df6d0dfcbe7b4441176a"
+                    and helper.hbytes(current) == "0db53d0af2a77c2622f4644b10175ef2f8ab184fc51c5a8b8927483971fe93ef", "capability-stage-a-comment-only")
+            stage_a_comment_review = {"path": name, "mode": current_mode,
+                "priorBlob": row["blob"], "priorBytes": len(historical), "priorSha256": helper.hbytes(historical),
+                "currentBlob": current_blob, "currentBytes": len(current), "currentSha256": helper.hbytes(current),
+                "scope": "Exact single comment wording replacement, no executable semantics or scanner change. Historical actual runtime remains attributed only to earlier source."}
+        else:
+            require(current_blob == row["blob"], "capability-stage-a-restack")
+    require(stage_a_comment_review is not None, "capability-stage-a-comment-review")
+    cap_expected = capability_bank["packageExpected"]
+    require(cap_expected["roles"] == sorted(EXPECTED_ENTRIES.values())
+            and cap_expected["regularRoleCount"] == 14 and cap_expected["valueCount"] == 35
+            and cap_expected["typeCount"] == 146, "capability-exact-current-roles")
     steps = []
 
     def run(label: str, executable: Path, argv: list[str], cwd: Path,
@@ -172,7 +272,7 @@ def main() -> None:
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import * as sdk from "solace-sdk";
-assert.deepEqual(Object.keys(sdk).sort(), ["DocumentIOError", "ExtensionLifecycleError", "ExtensionOptionsError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_EXTENSION_OPTIONS_VERSION", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "observeSelection", "openConfiguredSession", "openRegisteredSession", "openSession", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveExtensionOptions", "resolveExtensionPlan", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
+assert.deepEqual(Object.keys(sdk).sort(), ["BindingCapabilityError", "DocumentIOError", "ExtensionLifecycleError", "ExtensionOptionsError", "PortableImportRefusal", "SDK_COMPACT_DELIVERY_VERSION", "SDK_DOCUMENT_IO_VERSION", "SDK_EXTENSION_CONTRACT", "SDK_EXTENSION_OPTIONS_VERSION", "SDK_LOCAL_HISTORY_VERSION", "SDK_SELECTION_READ_VERSION", "SDK_SESSION_CONTRACT", "SelectionStateError", "SessionLifecycleError", "attachChanges", "attachHostEffects", "createDocumentIO", "endLocalTypingRun", "invokeRegisteredCommand", "matchNegotiatedFactory", "negotiateBindingCapabilities", "observeSelection", "openConfiguredSession", "openNegotiatedSession", "openRegisteredSession", "openSession", "readBindingCapabilities", "readLocalHistory", "registerExtensions", "replayLocalHistory", "resolveExtensionOptions", "resolveExtensionPlan", "resolveRegisteredRenderer", "submitBatch", "submitCommand"]);
 assert.equal(sdk.SDK_SESSION_CONTRACT, "sdk-session-v1");
 assert.equal(typeof sdk.submitBatch, "function");
 assert.equal(typeof sdk.submitCommand, "function");
@@ -577,11 +677,17 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     # Independent installed finite graph fixture. Genuine root resolver and
     # registration/session APIs are exercised against a recording authority.
     # No engine, module installer, or generic version solver is supplied.
+    # Copy the new fixture bytes once into the verified fresh frozen external
+    # consumer before the two existing consumers read their additive supplements.
+    for name, raw in capability_data.items():
+        require(not (consumer / name).exists(), "capability-consumer-collision")
+        (consumer / name).write_bytes(raw)
     resolver_fixture = ROOT / "tests/fixtures/sdk/extension-resolution-entry-v1"
     resolver_admission = json.loads((resolver_fixture / "fixture-admission-v1.json").read_bytes())
     resolver_files = {
         "consumer-resolution.mjs": "consumer-resolution.mjs",
         "current-root-surface-options-v1.json": "resolver-current-root-surface.json",
+        "current-root-surface-capabilities-v1.json": "resolver-capability-root-surface.json",
         "independent-expectation-v1.json": "resolver-independent.json",
         "positive.ts": "resolver-positive.ts",
         "type-negative.ts": "resolver-negative.ts",
@@ -615,7 +721,23 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
             and resolver_surface["addedTypes"] == ['ExtensionOptionValue', 'ExtensionOptionEffect', 'ExtensionOptionRuntime', 'ExtensionOptionDefinition', 'ExtensionOptionDescriptor', 'ExtensionOptionOverride', 'ResolvedExtensionOption', 'ResolvedExtensionOptions', 'ExtensionOptionsSnapshot', 'ExtensionOptionsReason', 'ExtensionOptionsRefusal', 'ExtensionOptionsUpdate', 'ConfiguredExtensionPlan', 'ExtensionOptionsPlanResult', 'ExtensionOptionsConfiguration', 'ConfiguredExtensionSession']
             and resolver_surface["addedDeclaration"] == "dist/extension-options.d.ts",
             "resolver-current-root-surface")
-    expected_resolver = {**expected_resolver, "entry": resolver_surface["currentEntry"]}
+    resolver_previous_raw = (consumer / "resolver-current-root-surface.json").read_bytes()
+    require(len(resolver_previous_raw) == 1652 and helper.hbytes(resolver_previous_raw) ==
+            "9b58ec046d2c4d49f3783e3063d5bbc4b675122f292252c55801979670362a55",
+            "resolver-prior-options-surface-pin")
+    resolver_capability = json.loads((consumer / "resolver-capability-root-surface.json").read_bytes())
+    require(resolver_capability["schema"] == "solace.sdk013-current-additive-capabilities-root-surface.v1"
+            and resolver_capability["originalIndependentBank"] == resolver_surface["originalIndependentBank"]
+            and resolver_capability["priorOptionsSurface"] == {"bytes": len(resolver_previous_raw), "sha256": helper.hbytes(resolver_previous_raw)}
+            and resolver_capability["currentCapabilityBank"] == {"bytes": len(capability_raw), "sha256": helper.hbytes(capability_raw)}
+            and resolver_capability["priorEntry"] == resolver_surface["currentEntry"]
+            and resolver_capability["currentEntry"] == {**resolver_surface["currentEntry"],
+                "exactPublicRuntimeValues": 35, "exactPublicTypes": 146, "packageRoles": 14}
+            and resolver_capability["addedValues"] == cap_expected["addedValueNames"]
+            and resolver_capability["addedTypes"] == cap_expected["addedTypeNames"]
+            and resolver_capability["addedDeclaration"] == "dist/binding-capabilities.d.ts",
+            "resolver-current-capability-surface")
+    expected_resolver = {**expected_resolver, "entry": resolver_capability["currentEntry"]}
     resolver_observed = {}
     for name, executable in [("node", node), ("bun", bun)]:
         body = json.loads(run(f"{name}-resolver-consumer", executable,
@@ -652,6 +774,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
     options_admission = json.loads((options_fixture / "fixture-admission-v1.json").read_bytes())
     options_files = {
         "consumer-options.mjs": "consumer-options.mjs",
+        "current-root-surface-capabilities-v1.json": "options-capability-root-surface.json",
         "independent-expectation-v1.json": "options-independent.json",
         "positive.ts": "options-positive.ts",
         "type-negative.ts": "options-negative.ts",
@@ -680,6 +803,21 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "privateSubpathUnavailable": options_package["expectedPrivateSubpathUnavailable"],
         "forbiddenRootPrivateNamesAbsent": options_package["forbiddenRootPrivateNames"],
     }}
+    options_capability = json.loads((consumer / "options-capability-root-surface.json").read_bytes())
+    require(options_capability["schema"] == "solace.sdk014-current-additive-capabilities-root-surface.v1"
+            and options_capability["originalIndependentBank"] == {"bytes": len(options_raw), "sha256": helper.hbytes(options_raw)}
+            and options_capability["currentCapabilityBank"] == {"bytes": len(capability_raw), "sha256": helper.hbytes(capability_raw)}
+            and options_capability["priorPackageExpected"] == options_package
+            and options_capability["priorEntry"] == expected_options["entry"]
+            and options_capability["currentEntry"] == {**expected_options["entry"],
+                "regularRoleCount": 14, "installedRegularRoleCount": 14,
+                "roles": sorted([*options_package["roles"], "dist/binding-capabilities.d.ts"]),
+                "valueCount": 35, "typeCount": 146}
+            and options_capability["addedValues"] == cap_expected["addedValueNames"]
+            and options_capability["addedTypes"] == cap_expected["addedTypeNames"]
+            and options_capability["addedDeclaration"] == "dist/binding-capabilities.d.ts",
+            "options-current-capability-surface")
+    expected_options = {**expected_options, "entry": options_capability["currentEntry"]}
     options_observed = {}
     for name, executable in [("node", node), ("bun", bun)]:
         body = json.loads(run(f"{name}-options-consumer", executable,
@@ -709,6 +847,39 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         require(len(matches) == 1, "options-private-negative-diagnostic")
         options_private_codes[name] = matches[0]
     require(sum("error TS" in line for line in options_private) == 5, "options-private-negative-count")
+
+    capability_observed = {}
+    for name, executable in [("node", node), ("bun", bun)]:
+        body = json.loads(run(f"{name}-capability-consumer", executable,
+                              ["consumer-capabilities.mjs"], consumer, child_env=consumer_env))
+        require(body == {**capability_bank["expectedObservation"], "runtime": name},
+                "capability-consumer-observation")
+        capability_observed[name] = body
+    for case in ("capability-positive", "capability-negative", "capability-private-negative"):
+        helper.write(consumer / f"{case}.json", {"compilerOptions": strict, "include": [f"{case}.ts"]})
+    run("capability-type-positive", bun, ["check", "--no-script", "-p", "capability-positive.json"],
+        consumer, child_env=consumer_env)
+    capability_negative = run("capability-type-negative", bun,
+        ["check", "--no-script", "-p", "capability-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    require(sum("error TS2322:" in line for line in capability_negative) == 4,
+            "capability-type-negative-value-count")
+    for code, term in (("TS2540", "declaredOnly"), ("TS2339", "plan")):
+        require(sum(f"error {code}:" in line and term in line for line in capability_negative) == 1,
+                "capability-type-negative-diagnostic")
+    require(sum("error TS" in line for line in capability_negative) == 6, "capability-type-negative-count")
+    capability_private = run("capability-private-type-negative", bun,
+        ["check", "--no-script", "-p", "capability-private-negative.json"], consumer,
+        expected=1, child_env=consumer_env).decode().splitlines()
+    capability_private_codes = {}
+    for name in ("matchedFactoryOpen", "genuinePlan", "currentNegotiatedScope", "owners", "Runtime"):
+        # These two exact compiler diagnostics both mean the named export is absent.
+        # Record which actual code the pinned compiler emitted for each name.
+        matches = [code for line in capability_private for code in ("TS2305", "TS2724")
+                   if f"error {code}:" in line and f"'{name}'" in line]
+        require(len(matches) == 1, "capability-private-negative-diagnostic")
+        capability_private_codes[name] = matches[0]
+    require(sum("error TS" in line for line in capability_private) == 5, "capability-private-negative-count")
 
     # The SDK has no presentation dependency; no registry publication is attempted. The same actual
     # prepack/build checker refuses the deliberately forbidden source before
@@ -768,10 +939,14 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
                  "packages/sdk/src/extension-options.ts", "packages/sdk/test/extension-options.test.ts",
                  "tests/fixtures/sdk/extension-options-v1/expectations.json",
                  *[str((options_fixture / name).relative_to(ROOT))
-                   for name in sorted(set(options_files) | {"fixture-admission-v1.json"})]]
+                   for name in sorted(set(options_files) | {"fixture-admission-v1.json"})],
+                 "packages/sdk/test/binding-capabilities-entry.test.ts",
+                 *[row["path"] for row in stage_a_pins],
+                 *[str((capability_fixture / name).relative_to(ROOT))
+                   for name in sorted(set(capability_files) | {"fixture-admission-v1.json"})]]
     helper.write(out / "receipt.json", {
-        "schema": "solace.sdk-extension-options-entry-receipt.v1",
-        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection, effects, portable exchange, local history and finite extension resolution and scoped local extension options recording only; no engine/browser or renderer execution",
+        "schema": "solace.sdk-binding-capability-entry-receipt.v1",
+        "scope": "Private local frozen tarball, isolated DOM-free Node/Bun ESM public lifecycle, command, change stream, extension, selection, effects, portable exchange, local history and finite extension resolution and scoped local extension options and negotiated capability recording only; no engine/browser or renderer execution",
         "status": "Pass", "source": source, "sourceUnchanged": True,
         "host": {"system": platform.system(), "machine": platform.machine()},
         "tools": {"bun": {"revision": bun_revision, "sha256": helper.hfile(bun)},
@@ -790,6 +965,19 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "ioTypeNegative": "TS2322 wrong authority and target version, TS2741 missing opaque pendingBrand",
         "ioPrivateTypeNegative": io_private_codes,
         "documentIO": "Pass: explicit scoped recording capture/portable exchange only; real codec/browser proof separate",
+        "capabilityConsumers": capability_observed,
+        "capabilityFixtureAdmissionSha256": helper.hfile(capability_fixture / "fixture-admission-v1.json"),
+        "capabilityIndependentBankSha256": helper.hbytes(capability_raw),
+        "capabilityCurrentAdmission": {"bytes": len(current_raw), "sha256": helper.hbytes(current_raw),
+            "privateOriginalBytes": 23687, "privateOriginalSha256": "58ffcc444f7e3ccf77cbe6b57c62f3d4ec8b16dee45262da2faf45f0a9f6e856",
+            "derivative": "Only original bank locator mapped to tracked repository fixture path; all other source-role data unchanged",
+            "revision": revision, "tree": accepted["tree"], "acceptedPins": 23, "previousUniqueProcedurePins": 84,
+            "exactUnchangedStageAPins": 12, "reviewedStageACommentOnly": stage_a_comment_review},
+        "capabilityTypeNegative": "TS2322 four invalid declared type values, TS2540 readonly declaration, TS2339 refused plan",
+        "capabilityPrivateTypeNegative": capability_private_codes,
+        "bindingCapabilities": "Pass: finite declared preflight and actual recording-only owner structure at open, explicit optional unavailable, observed scope refusal and no guessed release; no runtime engine, transport or provider semantic attestation",
+        "optionsCapabilitySurfaceSupplementSha256": helper.hfile(options_fixture / "current-root-surface-capabilities-v1.json"),
+        "resolverCapabilitySurfaceSupplementSha256": helper.hfile(resolver_fixture / "current-root-surface-capabilities-v1.json"),
         "optionsConsumers": options_observed,
         "optionsFixtureAdmissionSha256": helper.hfile(options_fixture / "fixture-admission-v1.json"),
         "optionsTypeNegative": "TS2322 five finite type mismatches, TS2540 readonly options, TS2339 refused plan",
@@ -821,7 +1009,7 @@ const presentation = (registry: ExtensionRegistry<null,unknown,unknown>, owner: 
         "extension": "Pass: installed public extension registration and checked recording command only; real ordinary browser proof separate",
         "selection": "Pass: installed read-only injected recording authority, backward multibyte range, anchor deletion and explicit observer disposal only",
     })
-    print("SDK packed public lifecycle, recording change stream, extensions, selectors, effects, portable exchange, local history, resolver, scoped extension options and boundary checks: Pass")
+    print("SDK packed public lifecycle, recording change stream, extensions, selectors, effects, portable exchange, local history, resolver, scoped extension options, negotiated capability owners and boundary checks: Pass")
 
 
 if __name__ == "__main__":

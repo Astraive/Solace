@@ -1,0 +1,375 @@
+{
+  "schema": "solace.sdk030-independent-negotiated-identity-sticky-restore-supplement-v1",
+  "issue": 317,
+  "status": "Not run",
+  "parent": {
+    "bytes": 44848,
+    "sha256": "8da1af89241fbcee1c8256254aab19be71ec15aedbebf79b57cea9d046d4284f"
+  },
+  "scope": "Additional root-authorized observable sticky owner uncertainty contrast; previous original bank current Stage A and identity drift supplement unchanged.",
+  "fixture": {
+    "initial": {
+      "documentId": "doc-binding-identity-drift",
+      "lineageId": "lineage-identity-A",
+      "revision": "r0"
+    },
+    "foreign": {
+      "documentId": "doc-binding-identity-drift",
+      "lineageId": "lineage-identity-foreign",
+      "revision": "r0"
+    },
+    "view": {
+      "rootChildIds": [
+        "P1"
+      ],
+      "blocks": [
+        {
+          "id": "P1",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "ink",
+          "markRuns": [],
+          "properties": [],
+          "childIds": []
+        }
+      ]
+    },
+    "command": {
+      "context": {
+        "documentId": "doc-binding-identity-drift",
+        "lineageId": "lineage-identity-A",
+        "revision": "r0"
+      },
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P1",
+          "startByte": 0,
+          "endByte": 0,
+          "text": ""
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      },
+      "history": {
+        "kind": "command"
+      }
+    }
+  },
+  "stages": [
+    {
+      "id": "open-ready",
+      "expected": {
+        "sessionState": "ready",
+        "query": {
+          "kind": "negotiated",
+          "declaration": {
+            "declaredOnly": true,
+            "contract": "sdk-session-v1",
+            "handshake": {
+              "major": 1,
+              "minor": 0
+            },
+            "profile": "fixture.binding-basic",
+            "schema": {
+              "id": "solace.review-core",
+              "version": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "limits": {
+                "tree-depth": 128,
+                "block-count": 100000,
+                "block-text-bytes": 1048576,
+                "document-text-bytes": 67108864,
+                "block-property-bytes": 65536,
+                "document-property-bytes": 16777216,
+                "property-depth": 32,
+                "batch-operations": 1024,
+                "batch-payload-bytes": 8388608,
+                "diagnostic-bytes": 1024
+              }
+            },
+            "portable": {
+              "format": "solace.document",
+              "formatVersion": 1,
+              "encoding": "utf8-json",
+              "requiredFeatures": [],
+              "optionalFeatures": []
+            },
+            "methods": {
+              "open": 1,
+              "capture": 1,
+              "invoke": 1,
+              "subscribe": 1,
+              "release": 1
+            },
+            "transportLimits": {
+              "commandBytes": 67108864,
+              "compactDeltaBytes": 16777216,
+              "snapshotBytes": 134217728,
+              "portableTransferBytes": 134217728,
+              "identityUtf8Bytes": 256
+            },
+            "optional": {
+              "localHistory": {
+                "state": "unavailable",
+                "reason": "not-exposed"
+              }
+            }
+          },
+          "observed": {
+            "mandatoryPortMethods": "callable-on-open",
+            "localHistory": "unavailable"
+          },
+          "sessionState": "ready"
+        },
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "observable-foreign-scope-checked-command",
+      "mutation": "replace own port.identity with valid different lineage",
+      "expected": {
+        "result": {
+          "kind": "host-refused",
+          "reason": "scope-mismatch"
+        },
+        "sessionState": "fenced-needs-snapshot",
+        "query": {
+          "kind": "negotiated",
+          "declaration": {
+            "declaredOnly": true,
+            "contract": "sdk-session-v1",
+            "handshake": {
+              "major": 1,
+              "minor": 0
+            },
+            "profile": "fixture.binding-basic",
+            "schema": {
+              "id": "solace.review-core",
+              "version": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "limits": {
+                "tree-depth": 128,
+                "block-count": 100000,
+                "block-text-bytes": 1048576,
+                "document-text-bytes": 67108864,
+                "block-property-bytes": 65536,
+                "document-property-bytes": 16777216,
+                "property-depth": 32,
+                "batch-operations": 1024,
+                "batch-payload-bytes": 8388608,
+                "diagnostic-bytes": 1024
+              }
+            },
+            "portable": {
+              "format": "solace.document",
+              "formatVersion": 1,
+              "encoding": "utf8-json",
+              "requiredFeatures": [],
+              "optionalFeatures": []
+            },
+            "methods": {
+              "open": 1,
+              "capture": 1,
+              "invoke": 1,
+              "subscribe": 1,
+              "release": 1
+            },
+            "transportLimits": {
+              "commandBytes": 67108864,
+              "compactDeltaBytes": 16777216,
+              "snapshotBytes": 134217728,
+              "portableTransferBytes": 134217728,
+              "identityUtf8Bytes": 256
+            },
+            "optional": {
+              "localHistory": {
+                "state": "unavailable",
+                "reason": "not-exposed"
+              }
+            }
+          },
+          "observed": {
+            "mandatoryPortMethods": "callable-on-open",
+            "localHistory": "unavailable"
+          },
+          "sessionState": "fenced-needs-snapshot"
+        },
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        },
+        "streamState": "needs-snapshot",
+        "heldContext": {
+          "documentId": "doc-binding-identity-drift",
+          "lineageId": "lineage-identity-A",
+          "revision": "r0"
+        },
+        "heldView": {
+          "rootChildIds": [
+            "P1"
+          ],
+          "blocks": [
+            {
+              "id": "P1",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "ink",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        },
+        "heldContextSame": true,
+        "heldViewSame": true,
+        "actualInvokeDelta": 0
+      }
+    },
+    {
+      "id": "restore-exact-lexical-original-identity",
+      "mutation": "caller sets port.identity back to original current own fields; no new owner proof acquired",
+      "expected": {
+        "state": "fenced-needs-snapshot",
+        "streamState": "needs-snapshot",
+        "heldViewAndContextSame": true,
+        "query": {
+          "kind": "negotiated",
+          "declaration": {
+            "declaredOnly": true,
+            "contract": "sdk-session-v1",
+            "handshake": {
+              "major": 1,
+              "minor": 0
+            },
+            "profile": "fixture.binding-basic",
+            "schema": {
+              "id": "solace.review-core",
+              "version": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc",
+              "limits": {
+                "tree-depth": 128,
+                "block-count": 100000,
+                "block-text-bytes": 1048576,
+                "document-text-bytes": 67108864,
+                "block-property-bytes": 65536,
+                "document-property-bytes": 16777216,
+                "property-depth": 32,
+                "batch-operations": 1024,
+                "batch-payload-bytes": 8388608,
+                "diagnostic-bytes": 1024
+              }
+            },
+            "portable": {
+              "format": "solace.document",
+              "formatVersion": 1,
+              "encoding": "utf8-json",
+              "requiredFeatures": [],
+              "optionalFeatures": []
+            },
+            "methods": {
+              "open": 1,
+              "capture": 1,
+              "invoke": 1,
+              "subscribe": 1,
+              "release": 1
+            },
+            "transportLimits": {
+              "commandBytes": 67108864,
+              "compactDeltaBytes": 16777216,
+              "snapshotBytes": 134217728,
+              "portableTransferBytes": 134217728,
+              "identityUtf8Bytes": 256
+            },
+            "optional": {
+              "localHistory": {
+                "state": "unavailable",
+                "reason": "not-exposed"
+              }
+            }
+          },
+          "observed": {
+            "mandatoryPortMethods": "callable-on-open",
+            "localHistory": "unavailable"
+          },
+          "sessionState": "fenced-needs-snapshot"
+        },
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "explicit-recover-after-lexical-restore",
+      "expected": {
+        "result": {
+          "name": "SessionLifecycleError",
+          "code": "baseline-refused"
+        },
+        "sessionState": "fenced-needs-snapshot",
+        "streamState": "needs-snapshot",
+        "actualCaptureDelta": 0,
+        "actualInvokeDelta": 0,
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "double-cleanup-after-restore",
+      "expected": {
+        "state": "disposed",
+        "error": {
+          "name": "SessionLifecycleError",
+          "code": "cleanup-failed"
+        },
+        "query": {
+          "kind": "refused",
+          "reason": "disposed"
+        },
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 1,
+          "release": 0,
+          "historyControl": 0
+        },
+        "sameCleanupOutcomeOnRepeatedDispose": true,
+        "releaseClaim": false,
+        "initialReservationRetained": true
+      }
+    }
+  ],
+  "note": "Only explicit observed drift causes sticky uncertainty. This cannot be regained by lexical data restoration; no claim provider identity is continuously inspected or hostile private data attested. No extra retry or reconstruction. Existing ready source, actual current held baseline and known detach remain owned."
+}

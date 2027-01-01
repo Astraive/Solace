@@ -1,0 +1,68 @@
+{
+  "schema": "solace.sdk030-independent-dispose-reentry-supplement-v1",
+  "issue": 317,
+  "status": "Not run",
+  "scope": "Single additional trusted synthetic own descriptor trap at negotiated disposal boundary. Not arbitrary Proxy/security isolation. Existing Stage A and two identity drift supplements unchanged.",
+  "basis": {
+    "priorOriginalDeclaration": {
+      "bytes": 44823,
+      "sha256": "f3238e88bee9015d13c5c3ccb1d79d99e766a0a1dbfadd6c4f97e13858860a90"
+    },
+    "priorOwner": {
+      "bytes": 36579,
+      "sha256": "b72a9d6ab219d1ff8e095d1fdd5f198e23edb3e6414fd8b52c075ab0ce4327dd"
+    },
+    "priorDrift": {
+      "bytes": 44848,
+      "sha256": "8da1af89241fbcee1c8256254aab19be71ec15aedbebf79b57cea9d046d4284f"
+    },
+    "priorSticky": {
+      "bytes": 11201,
+      "sha256": "22e9baaae28844f2e5a4d82dcbf5f8cd8b7ebaffcfcd47d859ddb9383e14bfa2"
+    }
+  },
+  "fixture": {
+    "id": "negotiated-disposal-reentry-descriptor",
+    "initial": "genuine current negotiated basic recording port, proxy itself is original owner and delegates own exact data fields, unique same doc/lineage",
+    "actualReadyBefore": {
+      "state": "ready",
+      "ledger": {
+        "open": 1,
+        "capture": 1,
+        "invoke": 0,
+        "subscribe": 1,
+        "detach": 0,
+        "release": 0,
+        "historyControl": 0
+      }
+    },
+    "arm": "only after actual open+capture. first explicit own identity descriptor read at disposal calls same genuine s.dispose() synchronously once and records returned Promise; no mutation or foreign context. Other reads delegate same original data descriptor and no reentry.",
+    "expected": {
+      "firstTrapReentryCount": 1,
+      "sameActualCleanupPromise": true,
+      "allLaterDisposeCallsSamePromise": true,
+      "actualIdentityDescriptorReadsAfterArm": 2,
+      "actualOriginalReceiver": true,
+      "afterDoubleAwait": {
+        "state": "disposed",
+        "query": {
+          "kind": "refused",
+          "reason": "disposed"
+        },
+        "ledger": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 1,
+          "release": 1,
+          "historyControl": 0
+        },
+        "cleanupResolved": true
+      },
+      "noAdditionalAuthorityOrGetterCalls": true,
+      "noRecursiveCleanup": true
+    },
+    "note": "Two legitimate identity observations: initial explicit cleanup boundary after unique Promise assignment plus after known detach/active work before original release. Keep actual raw trap count and same Promise identity separately; no proxy hostile attestation."
+  }
+}

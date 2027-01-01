@@ -1,0 +1,55 @@
+{
+  "addedDeclaration": "dist/binding-capabilities.d.ts",
+  "addedTypes": [
+    "DeclaredBindingMethod",
+    "DeclaredTransportLimit",
+    "BindingTransportLimits",
+    "DeclaredLocalHistory",
+    "BindingCapabilityOffer",
+    "BindingCapabilityRequirements",
+    "BindingCapabilityDeclaration",
+    "DeclaredBindingPlan",
+    "BindingCapabilityDiagnostic",
+    "BindingNegotiation",
+    "BindingFactoryMatch",
+    "BindingCapabilityPhase",
+    "BindingCapabilityOpenDiagnostic",
+    "BindingCapabilityRead"
+  ],
+  "addedValues": [
+    "BindingCapabilityError",
+    "negotiateBindingCapabilities",
+    "matchNegotiatedFactory",
+    "openNegotiatedSession",
+    "readBindingCapabilities"
+  ],
+  "currentCapabilityBank": {
+    "bytes": 45346,
+    "sha256": "876ac31f7901413d85630c61de0a55c64cc8de0a516abcf2c1fa85308d5c9223"
+  },
+  "currentEntry": {
+    "exactPublicRuntimeValues": 35,
+    "exactPublicTypes": 146,
+    "namedResolverValue": "resolveExtensionPlan",
+    "packageRoles": 14,
+    "privateSubpathRefused": true
+  },
+  "originalIndependentBank": {
+    "bytes": 37680,
+    "sha256": "cac2ff3d3e5fb508aaef9f268b01b3a81429214776fef6d4ecd31996e56992eb"
+  },
+  "priorEntry": {
+    "exactPublicRuntimeValues": 30,
+    "exactPublicTypes": 132,
+    "namedResolverValue": "resolveExtensionPlan",
+    "packageRoles": 13,
+    "privateSubpathRefused": true
+  },
+  "priorOptionsSurface": {
+    "bytes": 1652,
+    "sha256": "9b58ec046d2c4d49f3783e3063d5bbc4b675122f292252c55801979670362a55"
+  },
+  "schema": "solace.sdk013-current-additive-capabilities-root-surface.v1",
+  "scope": "Preserve the original SDK-013 independent semantics and prior SDK-014 additive surface exactly. Only the three current absolute totals advance and the named SDK-030 addition is independently checked.",
+  "status": "Not run at additive current fixture admission"
+}

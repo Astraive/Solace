@@ -3,7 +3,9 @@ import { SessionLifecycleError, runCheckedHistoryOperation,
 import { readHistoryDiagnostic, readHistorySelection,
   type CommandDiagnostic, type CommandOptions, type CompactSelection } from "./commands.js";
 
-export const SDK_LOCAL_HISTORY_VERSION = "sdk-local-history-v1" as const;
+import { SDK_LOCAL_HISTORY_VERSION } from "./binding-capabilities.js";
+
+export { SDK_LOCAL_HISTORY_VERSION };
 export type SdkLocalHistoryVersion = typeof SDK_LOCAL_HISTORY_VERSION;
 export type LocalHistoryDirection = "undo" | "redo";
 export type LocalHistoryAction = "read" | LocalHistoryDirection | "end-typing-run";
