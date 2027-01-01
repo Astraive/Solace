@@ -1,5 +1,5 @@
 import { Menu as SdkMenu, MenuTrigger, MenuContent, MenuGroup, MenuGroupLabel, MenuSeparator } from "@ui-sdk/react/menu";
-import { Fragment, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type FocusEvent as ReactFocusEvent } from "react";
 import { CommandMenuItem, type MenuCommandDescriptor } from "./MenuItem";
 export type { MenuCommandDescriptor } from "./MenuItem";
 
@@ -64,10 +64,11 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
   const opened=useRef<Owner|null>(null), generation=useRef<Owner|null>(null);
   const activated=useRef<Owner|null>(null), pending=useRef<Restore|null>(null);
   const keyboard=useRef<KeyWitness|null>(null), selection=useRef<SelectionWitness|null>(null);
+  const pointerInitial=useRef<Owner|null>(null);
   const [state,setState]=useState<Readonly<{open:boolean;owner:Owner|null}>>({open:false,owner:null});
   function revoke(owner:Owner) {
     if(opened.current!==owner)return;
-    opened.current=null;pending.current=null;keyboard.current=null;selection.current=null;setState({open:false,owner});
+    opened.current=null;pending.current=null;keyboard.current=null;selection.current=null;pointerInitial.current=null;setState({open:false,owner});
   }
   useLayoutEffect(()=>{
     const owner=opened.current;
@@ -84,7 +85,26 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
     for(const e of seen)attrs.observe(e,{attributes:true,attributeFilter:["hidden","inert","disabled","aria-hidden","data-solace-theme","class","style"]});
     return()=>{tree.disconnect();attrs.disconnect();};
   },[state.open,state.owner,anchorAvailable]);
-  useLayoutEffect(()=>()=>{opened.current=null;generation.current=null;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;},[]);
+  useLayoutEffect(()=>()=>{opened.current=null;generation.current=null;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;pointerInitial.current=null;},[]);
+  function pointerPanelFocus(event:ReactFocusEvent<HTMLDivElement>) {
+    const owner=pointerInitial.current,popup=panel.current;
+    if(!owner||opened.current!==owner||!popup||!(event.target instanceof Element)||!popup.contains(event.target))return;
+    // The pinned mouse-press route focuses the menu content rather than an
+    // item. Consume the same opening occurrence only on this actual native
+    // focus entry; never schedule a later focus or set the vendor's marker.
+    pointerInitial.current=null;
+    if(!event.nativeEvent.isTrusted||event.target!==popup||owner.trigger.ownerDocument.activeElement!==popup||
+        !owner.host.contains(popup)||!stillOwned(owner,trigger.current,localHost.current))return;
+    const first=[...popup.querySelectorAll<HTMLElement>('[role="menuitem"][data-solace-menu-id]')].find(row=>{
+      const id=row.getAttribute("data-solace-menu-id"),item=id?items.get(id):undefined;
+      return !!item&&!item.disabled&&row.isConnected&&row.ownerDocument===owner.trigger.ownerDocument&&
+        !row.hasAttribute("data-solace-menu-disabled")&&row.getAttribute("aria-disabled")!=="true"&&
+        row.getClientRects().length>0&&row.ownerDocument.defaultView?.getComputedStyle(row).visibility==="visible"&&
+        !row.closest('[hidden],[inert],[aria-hidden="true"]');
+    });
+    // A fully unavailable list leaves the real menu content focused.
+    first?.focus({preventScroll:true});
+  }
   function captureKey(event:ReactKeyboardEvent<HTMLDivElement>) {
     keyboard.current=null;
     const native=event.nativeEvent,owner=opened.current,target=native.target;
@@ -151,10 +171,15 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
           }
           const owner={trigger:button,host,theme};
           if(!stillOwned(owner,button,host)){details.cancel();return;}
-          opened.current=owner;generation.current=owner;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;setState({open:true,owner});
+          opened.current=owner;generation.current=owner;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;
+          const event=details.event;
+          pointerInitial.current=event instanceof PointerEvent&&event.isTrusted&&event.type==="pointerdown"&&
+            event.isPrimary&&event.pointerType==="mouse"&&event.button===0&&details.source==="mouse"&&
+            event.target instanceof Node&&button.contains(event.target)?owner:null;
+          setState({open:true,owner});
         }else{
           const owner=opened.current;if(!owner)return;
-          opened.current=null;keyboard.current=null;selection.current=null;
+          opened.current=null;keyboard.current=null;selection.current=null;pointerInitial.current=null;
           const active=owner.trigger.ownerDocument.activeElement, prior=panel.current;
           pending.current=(details.reason==="escape-key"||(details.reason==="item-press"&&activated.current===owner))
             &&(!active||active===owner.trigger.ownerDocument.body||prior?.contains(active))?{owner,panel:prior}:null;
@@ -165,7 +190,7 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
       {anchorAvailable&&<MenuTrigger type="button" ref={trigger} className="solace-menu-trigger">{label}</MenuTrigger>}
       <div ref={localHost} className="solace-menu-local-host"/>
       {state.owner&&<MenuContent ref={panel} container={state.owner.host} finalFocus="none"
-        side="bottom" align="start" sideOffset={8} collisionPadding={8} className="solace-menu-content" onKeyDownCapture={captureKey}>
+        side="bottom" align="start" sideOffset={8} collisionPadding={8} className="solace-menu-content" onKeyDownCapture={captureKey} onFocusCapture={pointerPanelFocus}>
         {groups.map((group,index)=><Fragment key={group.id}>
           {index>0&&<MenuSeparator className="solace-menu-separator"/>}
           <MenuGroup className="solace-menu-group"><MenuGroupLabel className="solace-menu-group-label">{group.label}</MenuGroupLabel>
