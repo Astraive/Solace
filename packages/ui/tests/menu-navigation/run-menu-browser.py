@@ -170,6 +170,15 @@ def browser_run(browser,assets,bank,out,receipt):
             require(t["same"] and t["focused"],"same-valid-trigger:"+tag)
         if wanted.get("untrustedEvent"):require(ledger["actorEvents"][-1]["type"]=="click" and ledger["actorEvents"][-1]["trusted"] is False,"actual-untrusted-contrast")
         if detail is not None:require(ledger["decisions"][-1]["allowed"] is True,"actual-scoped-agent-step")
+        previous=rows[-2]["ledger"]["actorEvents"] if len(rows)>1 else []
+        events=ledger["actorEvents"][len(previous):]
+        row["newActorEvents"]=events
+        key_steps={"tab-main":"Tab","keyboard-open":"Enter","arrow-down-skip-disabled":"ArrowDown","arrow-up-skip-disabled":"ArrowUp","end-last":"End","home-first":"Home",
+                   "arrow-up-wrap":"ArrowUp","arrow-down-wrap":"ArrowDown","keyboard-active-choose":"Enter","escape-open":"Enter","escape-close":"Escape",
+                   "all-disabled-enter":"Enter","all-disabled-arrow":"ArrowDown","all-disabled-escape":"Escape"}
+        if tag in key_steps:require(any(e["type"]=="keydown" and e.get("key")==key_steps[tag] and e["trusted"] for e in events),"actual-trusted-key:"+tag)
+        targets={"disabled-click":"pin-note","pointer-reopen":"trigger","pointer-choice":"archive-note","outside-open":"trigger","outside-focus-dismiss":"outside-focus","agent-opened-for-press":"trigger","all-disabled-open":"trigger"}
+        if tag in targets:require(any(e["type"]=="pointerdown" and e["target"]==targets[tag] and e["trusted"] and e.get("pointerType")=="mouse" for e in events),"actual-trusted-pointer:"+tag)
         if tag in ("keyboard-open","disabled-click","pointer-archive-highlight","all-disabled-open"):page.screenshot(path=str(out/(tag+".png")))
     def raster(path,box,ink,bg):
         from PIL import Image
@@ -260,5 +269,5 @@ def main():
         receipt.update(actualStatus="Pass",sourceUnchanged=True);rc=0
     except Exception as e:receipt.update(actualStatus="Not run" if rc==4 else "Fail",failureType=type(e).__name__,failure=str(e)[:500])
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n")
-    print(receipt["actualStatus"],receipt.get("failure","actual-source-only-tooltip"));return rc
+    print(receipt["actualStatus"],receipt.get("failure","actual-source-only-menu"));return rc
 if __name__=="__main__":raise SystemExit(main())
