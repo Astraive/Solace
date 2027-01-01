@@ -1,0 +1,1726 @@
+{
+  "schema": "solace.sdk014-independent-binding-capability-preflight-v1",
+  "issue": 317,
+  "status": "Not run",
+  "scope": "Prospective disconnected private source/test-only negotiation prototype; recording binding declarations and distinct existing SDK lifecycle checks, not native/engine/transport runtime. No shared admission or openSession changes.",
+  "basis": {
+    "acceptedRevision": "8158091a47c361f1b6075fa613fba701b8d19c59",
+    "acceptedTree": "7461e361dd79645ff61e5b11b53dffe20637361b",
+    "pins": {
+      "packages/sdk/src/session.ts": {
+        "bytes": 27603,
+        "sha256": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0"
+      },
+      "packages/sdk/src/history.ts": {
+        "bytes": 14189,
+        "sha256": "a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 30834,
+        "sha256": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3716,
+        "sha256": "a7976b7330c05e6c11b95698f8262514620299046c86dd8cbcc982fade16d455"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 948,
+        "sha256": "5f5866d8b17499581fe1d439e99f9f12cf959654620a16085867f0d57c22c47f"
+      },
+      "packages/sdk/test/session.test.ts": {
+        "bytes": 17012,
+        "sha256": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b"
+      },
+      "packages/sdk/test/local-history.test.ts": {
+        "bytes": 26016,
+        "sha256": "2a354dc8ab6359fc6b8a3c79935bac6b9690d07b6b50b063057e1ebe88bf0427"
+      },
+      "crates/solace-core/src/public_errors.rs": {
+        "bytes": 27401,
+        "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+      },
+      "crates/solace-core/src/block_schema.rs": {
+        "bytes": 27908,
+        "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+      },
+      "crates/solace-core/src/model.rs": {
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-wasm/browser/exchange-contract.json": {
+        "bytes": 1827,
+        "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+      },
+      "crates/solace-wasm/browser/history-contract.json": {
+        "bytes": 1939,
+        "sha256": "0a98f48150e0ae3acc5a18e1d8baecea6aa177c6c2e80bd3d9a1087d282e8e3a"
+      },
+      "docs/architecture/native-target-matrix.md": {
+        "bytes": 8445,
+        "sha256": "a6ce6cb9a2abaf39133dddf3de4dc787064a704e520a3fe01030d74115bbbaa3"
+      },
+      "docs/architecture/mobile-target-matrix.md": {
+        "bytes": 10047,
+        "sha256": "66087c8f443fa80b04c54ca2abc22e3e5a9196c49200fb8caa3304f4090294a9"
+      },
+      "docs/quality/target-matrix.md": {
+        "bytes": 15051,
+        "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      }
+    }
+  },
+  "acceptedFacts": {
+    "ordinaryAbi5Families": 19,
+    "optInAbi6Families": 22,
+    "historyOnlyFamilies": [
+      "read-history-state-v1",
+      "replay-local-history-v1",
+      "end-typing-run-v1"
+    ],
+    "historyControlBytes": 4096,
+    "sourceMeaning": "Schema/core limits are exact immutable accepted identities. Five transport ceilings are declared recording transport offer values aligned with accepted browser exchange/history contracts; not attested negotiated/native capabilities. No numeric history-control extension silently added to the ordinary offer; optional localHistory uses genuine exact public version."
+  },
+  "policy": {
+    "factory": "Original factory identity reference plus own data descriptors of contract/profile/callable open; do not invoke at negotiation. Reject accessor and untrusted structural shape without executing it. Do not grant capabilities from declaration metadata or function names. Proxy general behavior is not claimed.",
+    "plan": "Genuine opaque identity (WeakMap or equivalent), detached immutable data copy; own factory identity and captured exact contract/profile/open ref. No semantic equality promotion, no plan clone/admission across factory. Explicit match checks current original object and captured values, never opens or reopens. Advertised port methods are integer revisions, not callable attestation.",
+    "ordinary": "Once explicit host selects factory, test unchanged existing SDK openSession as separate actual lifecycle, not automatically driven by negotiation or a new public authority. Optional declaration drift after allocation does not become a fabricated authority: genuine existing localHistory absent returns history-unavailable; required-offered doesn't prove actual availability, full integration Hold.",
+    "diagnostics": "Expected semantic finite diagnostic codes/details; may use reason instead of code as owner agreed, no unbounded raw error strings; preopen no partial plan/no domain call.",
+    "transport": "Own finite safe integer positive declared ceilings, lower than caller minimum refuses. No native resource budget amplification, no delivery test.",
+    "scopeExclusions": [
+      "No native plugin or bridge implementation/installed device.",
+      "No actual ABI artifact/runtime or SDK package root changes.",
+      "No session open from negotiation, automatic capability fallback, forced retry or fabricated unavailable method.",
+      "No claim declaration attests returned semantic behavior, no unbound token."
+    ]
+  },
+  "fixtures": {
+    "basicOffer": {
+      "handshake": {
+        "major": 1,
+        "minor": 0
+      },
+      "sessionContract": "sdk-session-v1",
+      "profile": "fixture.binding-basic",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "limits": {
+          "tree-depth": 128,
+          "block-count": 100000,
+          "block-text-bytes": 1048576,
+          "document-text-bytes": 67108864,
+          "block-property-bytes": 65536,
+          "document-property-bytes": 16777216,
+          "property-depth": 32,
+          "batch-operations": 1024,
+          "batch-payload-bytes": 8388608,
+          "diagnostic-bytes": 1024
+        }
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json",
+        "requiredFeatures": [],
+        "optionalFeatures": []
+      },
+      "methods": {
+        "open": 1,
+        "capture": 1,
+        "invoke": 1,
+        "subscribe": 1,
+        "release": 1
+      },
+      "transportLimits": {
+        "commandBytes": 67108864,
+        "compactDeltaBytes": 16777216,
+        "snapshotBytes": 134217728,
+        "portableTransferBytes": 134217728,
+        "identityUtf8Bytes": 256
+      },
+      "optional": {
+        "localHistory": {
+          "state": "unavailable",
+          "reason": "not-exposed"
+        }
+      }
+    },
+    "historyOffer": {
+      "handshake": {
+        "major": 1,
+        "minor": 0
+      },
+      "sessionContract": "sdk-session-v1",
+      "profile": "fixture.binding-history",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc",
+        "limits": {
+          "tree-depth": 128,
+          "block-count": 100000,
+          "block-text-bytes": 1048576,
+          "document-text-bytes": 67108864,
+          "block-property-bytes": 65536,
+          "document-property-bytes": 16777216,
+          "property-depth": 32,
+          "batch-operations": 1024,
+          "batch-payload-bytes": 8388608,
+          "diagnostic-bytes": 1024
+        }
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json",
+        "requiredFeatures": [],
+        "optionalFeatures": []
+      },
+      "methods": {
+        "open": 1,
+        "capture": 1,
+        "invoke": 1,
+        "subscribe": 1,
+        "release": 1
+      },
+      "transportLimits": {
+        "commandBytes": 67108864,
+        "compactDeltaBytes": 16777216,
+        "snapshotBytes": 134217728,
+        "portableTransferBytes": 134217728,
+        "identityUtf8Bytes": 256
+      },
+      "optional": {
+        "localHistory": {
+          "state": "available",
+          "version": "sdk-local-history-v1"
+        }
+      }
+    },
+    "basicRequirements": {
+      "handshake": {
+        "major": 1,
+        "minimumMinor": 0,
+        "maximumMinor": 0
+      },
+      "sessionContract": "sdk-session-v1",
+      "requiredOptional": [],
+      "minimumTransport": {
+        "commandBytes": 1024,
+        "compactDeltaBytes": 1024,
+        "snapshotBytes": 4096,
+        "portableTransferBytes": 4096,
+        "identityUtf8Bytes": 64
+      }
+    },
+    "historyRequirements": {
+      "handshake": {
+        "major": 1,
+        "minimumMinor": 0,
+        "maximumMinor": 0
+      },
+      "sessionContract": "sdk-session-v1",
+      "requiredOptional": [
+        "localHistory"
+      ],
+      "minimumTransport": {
+        "commandBytes": 1024,
+        "compactDeltaBytes": 1024,
+        "snapshotBytes": 4096,
+        "portableTransferBytes": 4096,
+        "identityUtf8Bytes": 64
+      }
+    },
+    "ledgerZero": {
+      "open": 0,
+      "capture": 0,
+      "invoke": 0,
+      "subscribe": 0,
+      "detach": 0,
+      "release": 0,
+      "historyControl": 0
+    },
+    "contexts": {
+      "basic": {
+        "documentId": "doc-binding-basic",
+        "lineageId": "lineage-binding-basic",
+        "revision": "r0"
+      },
+      "history": {
+        "documentId": "doc-binding-history",
+        "lineageId": "lineage-binding-history",
+        "revision": "r0"
+      }
+    },
+    "baselineValue": {
+      "blockId": "P1",
+      "text": "ink"
+    },
+    "emptySummary": {
+      "undoGroups": 0,
+      "redoGroups": 0,
+      "logicalBytes": 0,
+      "barrier": null,
+      "evictedThrough": null,
+      "typingActive": false,
+      "undoTop": null,
+      "redoTop": null
+    }
+  },
+  "positivePlans": [
+    {
+      "id": "basic-no-history-required",
+      "offer": "basicOffer",
+      "needs": "basicRequirements",
+      "expected": {
+        "kind": "negotiated",
+        "contract": "sdk-session-v1",
+        "handshake": {
+          "major": 1,
+          "minor": 0
+        },
+        "profile": "fixture.binding-basic",
+        "transportLimits": {
+          "commandBytes": 67108864,
+          "compactDeltaBytes": 16777216,
+          "snapshotBytes": 134217728,
+          "portableTransferBytes": 134217728,
+          "identityUtf8Bytes": 256
+        },
+        "optional": {
+          "localHistory": {
+            "state": "unavailable",
+            "reason": "not-exposed"
+          }
+        },
+        "declaredOnly": true,
+        "genuineSameFactoryMatch": true,
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "history-optional",
+      "offer": "historyOffer",
+      "needs": "basicRequirements",
+      "expected": {
+        "kind": "negotiated",
+        "contract": "sdk-session-v1",
+        "handshake": {
+          "major": 1,
+          "minor": 0
+        },
+        "profile": "fixture.binding-history",
+        "transportLimits": {
+          "commandBytes": 67108864,
+          "compactDeltaBytes": 16777216,
+          "snapshotBytes": 134217728,
+          "portableTransferBytes": 134217728,
+          "identityUtf8Bytes": 256
+        },
+        "optional": {
+          "localHistory": {
+            "state": "available",
+            "version": "sdk-local-history-v1"
+          }
+        },
+        "declaredOnly": true,
+        "genuineSameFactoryMatch": true,
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "history-required",
+      "offer": "historyOffer",
+      "needs": "historyRequirements",
+      "expected": {
+        "kind": "negotiated",
+        "contract": "sdk-session-v1",
+        "handshake": {
+          "major": 1,
+          "minor": 0
+        },
+        "profile": "fixture.binding-history",
+        "transportLimits": {
+          "commandBytes": 67108864,
+          "compactDeltaBytes": 16777216,
+          "snapshotBytes": 134217728,
+          "portableTransferBytes": 134217728,
+          "identityUtf8Bytes": 256
+        },
+        "optional": {
+          "localHistory": {
+            "state": "available",
+            "version": "sdk-local-history-v1"
+          }
+        },
+        "declaredOnly": true,
+        "genuineSameFactoryMatch": true,
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "exact-minimum-transport-positive",
+      "offer": "basicOffer",
+      "needs": "basicRequirements",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits",
+        "operation": "replace",
+        "value": {
+          "commandBytes": 1024,
+          "compactDeltaBytes": 1024,
+          "snapshotBytes": 4096,
+          "portableTransferBytes": 4096,
+          "identityUtf8Bytes": 64
+        }
+      },
+      "expected": {
+        "kind": "negotiated",
+        "transportLimits": {
+          "commandBytes": 1024,
+          "compactDeltaBytes": 1024,
+          "snapshotBytes": 4096,
+          "portableTransferBytes": 4096,
+          "identityUtf8Bytes": 64
+        },
+        "declaredOnly": true,
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    }
+  ],
+  "preopenNegatives": [
+    {
+      "id": "offer-missing",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "",
+        "operation": "replace",
+        "value": null
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "extra-offer-key",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "unknown",
+        "operation": "add",
+        "value": "foreign"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "invalid-offer-accessor",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema",
+        "operation": "own-accessor",
+        "value": "counter increments if invoked"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "offer-inherited-property",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods",
+        "operation": "inherited-data",
+        "value": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 1,
+          "subscribe": 1,
+          "release": 1
+        }
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "requirements-extra",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "unknown",
+        "operation": "add",
+        "value": 1
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-requirements"
+        }
+      }
+    },
+    {
+      "id": "needs-minor-inverted",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "handshake.minimumMinor",
+        "operation": "replace",
+        "value": 1
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-requirements"
+        }
+      }
+    },
+    {
+      "id": "needs-unknown-optional",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "requiredOptional",
+        "operation": "replace",
+        "value": [
+          "streaming"
+        ]
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-requirements"
+        }
+      }
+    },
+    {
+      "id": "needs-duplicate-optional",
+      "base": "history",
+      "mutation": {
+        "target": "historyNeeds",
+        "path": "requiredOptional",
+        "operation": "replace",
+        "value": [
+          "localHistory",
+          "localHistory"
+        ]
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-requirements"
+        }
+      }
+    },
+    {
+      "id": "unknown-offer-major",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "handshake.major",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-handshake"
+        }
+      }
+    },
+    {
+      "id": "unknown-offer-minor",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "handshake.minor",
+        "operation": "replace",
+        "value": 1
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-handshake"
+        }
+      }
+    },
+    {
+      "id": "no-common-handshake-minor",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "handshake",
+        "operation": "replace",
+        "value": {
+          "major": 1,
+          "minimumMinor": 1,
+          "maximumMinor": 1
+        }
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-handshake"
+        }
+      }
+    },
+    {
+      "id": "different-offer-contract",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "sessionContract",
+        "operation": "replace",
+        "value": "sdk-session-v2"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-session-contract"
+        }
+      }
+    },
+    {
+      "id": "different-needs-contract",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "sessionContract",
+        "operation": "replace",
+        "value": "sdk-session-v2"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-session-contract"
+        }
+      }
+    },
+    {
+      "id": "noncallable-factory-open",
+      "base": "basic",
+      "mutation": {
+        "target": "factory",
+        "path": "open",
+        "operation": "replace",
+        "value": 7
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-factory"
+        }
+      }
+    },
+    {
+      "id": "factory-open-accessor",
+      "base": "basic",
+      "mutation": {
+        "target": "factory",
+        "path": "open",
+        "operation": "own-accessor",
+        "value": "counter increments if invoked"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-factory"
+        }
+      }
+    },
+    {
+      "id": "factory-contract-mismatch",
+      "base": "basic",
+      "mutation": {
+        "target": "factory",
+        "path": "contract",
+        "operation": "replace",
+        "value": "sdk-session-v2"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-session-contract"
+        }
+      }
+    },
+    {
+      "id": "factory-profile-mismatch",
+      "base": "basic",
+      "mutation": {
+        "target": "factory",
+        "path": "profile",
+        "operation": "replace",
+        "value": "fixture.binding-history"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "profile-mismatch"
+        }
+      }
+    },
+    {
+      "id": "wrong-schema-id",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.id",
+        "operation": "replace",
+        "value": "solace.other"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "wrong-schema-version",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.version",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "wrong-validation-profile",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.validationProfile",
+        "operation": "replace",
+        "value": "core-validation-v2"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "wrong-segmentation-profile",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.segmentationProfile",
+        "operation": "replace",
+        "value": "uax29-16.0.0-default-egc"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-tree-depth",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.tree-depth",
+        "operation": "replace",
+        "value": 129
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-block-count",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.block-count",
+        "operation": "replace",
+        "value": 100001
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-block-text-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.block-text-bytes",
+        "operation": "replace",
+        "value": 1048577
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-document-text-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.document-text-bytes",
+        "operation": "replace",
+        "value": 67108865
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-block-property-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.block-property-bytes",
+        "operation": "replace",
+        "value": 65537
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-document-property-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.document-property-bytes",
+        "operation": "replace",
+        "value": 16777217
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-property-depth",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.property-depth",
+        "operation": "replace",
+        "value": 33
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-batch-operations",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.batch-operations",
+        "operation": "replace",
+        "value": 1025
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-batch-payload-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.batch-payload-bytes",
+        "operation": "replace",
+        "value": 8388609
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "changed-core-diagnostic-bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "schema.limits.diagnostic-bytes",
+        "operation": "replace",
+        "value": 1025
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-schema"
+        }
+      }
+    },
+    {
+      "id": "portable-version",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "portable.formatVersion",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-portable"
+        }
+      }
+    },
+    {
+      "id": "portable-encoding",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "portable.encoding",
+        "operation": "replace",
+        "value": "binary"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-portable"
+        }
+      }
+    },
+    {
+      "id": "portable-required-feature",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "portable.requiredFeatures",
+        "operation": "replace",
+        "value": [
+          "fixture.unadmitted@1"
+        ]
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-portable"
+        }
+      }
+    },
+    {
+      "id": "portable-optional-feature",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "portable.optionalFeatures",
+        "operation": "replace",
+        "value": [
+          "fixture.unadmitted@1"
+        ]
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-portable"
+        }
+      }
+    },
+    {
+      "id": "missing-method-open",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.open",
+        "operation": "delete"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "missing-mandatory-method",
+          "method": "open"
+        }
+      }
+    },
+    {
+      "id": "missing-method-capture",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.capture",
+        "operation": "delete"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "missing-mandatory-method",
+          "method": "capture"
+        }
+      }
+    },
+    {
+      "id": "missing-method-invoke",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.invoke",
+        "operation": "delete"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "missing-mandatory-method",
+          "method": "invoke"
+        }
+      }
+    },
+    {
+      "id": "missing-method-subscribe",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.subscribe",
+        "operation": "delete"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "missing-mandatory-method",
+          "method": "subscribe"
+        }
+      }
+    },
+    {
+      "id": "missing-method-release",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.release",
+        "operation": "delete"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "missing-mandatory-method",
+          "method": "release"
+        }
+      }
+    },
+    {
+      "id": "wrong-method-open",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.open",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-method-version",
+          "method": "open"
+        }
+      }
+    },
+    {
+      "id": "wrong-method-capture",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.capture",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-method-version",
+          "method": "capture"
+        }
+      }
+    },
+    {
+      "id": "wrong-method-invoke",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.invoke",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-method-version",
+          "method": "invoke"
+        }
+      }
+    },
+    {
+      "id": "wrong-method-subscribe",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.subscribe",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-method-version",
+          "method": "subscribe"
+        }
+      }
+    },
+    {
+      "id": "wrong-method-release",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "methods.release",
+        "operation": "replace",
+        "value": 2
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-method-version",
+          "method": "release"
+        }
+      }
+    },
+    {
+      "id": "optional-history-required-but-unavailable",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "requiredOptional",
+        "operation": "replace",
+        "value": [
+          "localHistory"
+        ]
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "unsupported-optional",
+          "optional": "localHistory"
+        }
+      }
+    },
+    {
+      "id": "optional-history-version",
+      "base": "history",
+      "mutation": {
+        "target": "historyOffer",
+        "path": "optional.localHistory.version",
+        "operation": "replace",
+        "value": "sdk-local-history-v2"
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "incompatible-optional-version",
+          "optional": "localHistory"
+        }
+      }
+    },
+    {
+      "id": "transport-under-minimum-commandBytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.commandBytes",
+        "operation": "replace",
+        "value": 1023
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "insufficient-transport-limit",
+          "limit": "commandBytes"
+        }
+      }
+    },
+    {
+      "id": "transport-under-minimum-compactDeltaBytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.compactDeltaBytes",
+        "operation": "replace",
+        "value": 1023
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "insufficient-transport-limit",
+          "limit": "compactDeltaBytes"
+        }
+      }
+    },
+    {
+      "id": "transport-under-minimum-snapshotBytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.snapshotBytes",
+        "operation": "replace",
+        "value": 4095
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "insufficient-transport-limit",
+          "limit": "snapshotBytes"
+        }
+      }
+    },
+    {
+      "id": "transport-under-minimum-portableTransferBytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.portableTransferBytes",
+        "operation": "replace",
+        "value": 4095
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "insufficient-transport-limit",
+          "limit": "portableTransferBytes"
+        }
+      }
+    },
+    {
+      "id": "transport-under-minimum-identityUtf8Bytes",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.identityUtf8Bytes",
+        "operation": "replace",
+        "value": 63
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "insufficient-transport-limit",
+          "limit": "identityUtf8Bytes"
+        }
+      }
+    },
+    {
+      "id": "transport-negative",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.commandBytes",
+        "operation": "replace",
+        "value": -1
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "transport-noninteger",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.identityUtf8Bytes",
+        "operation": "replace",
+        "value": 63.5
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "transport-unsafe-integer",
+      "base": "basic",
+      "mutation": {
+        "target": "offer",
+        "path": "transportLimits.commandBytes",
+        "operation": "replace",
+        "value": 9007199254740992
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-offer"
+        }
+      }
+    },
+    {
+      "id": "minimum-transport-noninteger",
+      "base": "basic",
+      "mutation": {
+        "target": "needs",
+        "path": "minimumTransport.commandBytes",
+        "operation": "replace",
+        "value": 0.5
+      },
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-requirements"
+        }
+      }
+    }
+  ],
+  "planOwnershipContrasts": [
+    {
+      "id": "same-original-object",
+      "expected": {
+        "kind": "matched",
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "same-lexical-foreign-factory-even-same-open-reference",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "foreign-factory"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "structurally-cloned-token",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-plan"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "plain-forged-token",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "invalid-plan"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "mutate-original-descriptor-after-plan",
+      "expected": {
+        "copiedPlanUnchanged": true,
+        "genuineSameFactoryMatch": true,
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "mutate-factory-profile",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "factory-drift"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "mutate-factory-contract",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "factory-drift"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "replace-original-open-with-different-callable",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "factory-drift"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        }
+      }
+    },
+    {
+      "id": "replace-original-open-with-accessor",
+      "expected": {
+        "kind": "refused",
+        "diagnostic": {
+          "code": "factory-drift"
+        },
+        "ledger": {
+          "open": 0,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        },
+        "getterCalls": 0
+      }
+    }
+  ],
+  "separateExistingSdkActualExpected": [
+    {
+      "id": "basic-capture-read-no-optional-port",
+      "plan": "basic-no-history-required",
+      "expected": {
+        "openState": "open-needs-snapshot",
+        "baselineState": "ready",
+        "context": {
+          "documentId": "doc-binding-basic",
+          "lineageId": "lineage-binding-basic",
+          "revision": "r0"
+        },
+        "observedText": "ink",
+        "result": {
+          "kind": "host-refused",
+          "reason": "history-unavailable"
+        },
+        "sameAdmittedBaselineAfterRead": true,
+        "stateAfterRead": "ready",
+        "ledgerBeforeDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        },
+        "ledgerAfterDoubleDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 1,
+          "release": 1,
+          "historyControl": 0
+        },
+        "finalState": "disposed"
+      }
+    },
+    {
+      "id": "history-capture-read-real-versioned-port",
+      "plan": "history-required",
+      "expected": {
+        "openState": "open-needs-snapshot",
+        "baselineState": "ready",
+        "context": {
+          "documentId": "doc-binding-history",
+          "lineageId": "lineage-binding-history",
+          "revision": "r0"
+        },
+        "observedText": "ink",
+        "result": {
+          "kind": "history-state",
+          "context": {
+            "documentId": "doc-binding-history",
+            "lineageId": "lineage-binding-history",
+            "revision": "r0"
+          },
+          "baseRevision": "r0",
+          "summary": {
+            "undoGroups": 0,
+            "redoGroups": 0,
+            "logicalBytes": 0,
+            "barrier": null,
+            "evictedThrough": null,
+            "typingActive": false,
+            "undoTop": null,
+            "redoTop": null
+          },
+          "projection": "current"
+        },
+        "sameAdmittedBaselineAfterRead": true,
+        "stateAfterRead": "ready",
+        "ledgerBeforeDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 1
+        },
+        "ledgerAfterDoubleDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 1,
+          "release": 1,
+          "historyControl": 1
+        },
+        "finalState": "disposed"
+      }
+    },
+    {
+      "id": "history-declared-but-actual-returned-capability-absent",
+      "plan": "history-required",
+      "expected": {
+        "openState": "open-needs-snapshot",
+        "baselineState": "ready",
+        "context": {
+          "documentId": "doc-binding-history",
+          "lineageId": "lineage-binding-history",
+          "revision": "r0"
+        },
+        "observedText": "ink",
+        "result": {
+          "kind": "host-refused",
+          "reason": "history-unavailable"
+        },
+        "sameAdmittedBaselineAfterRead": true,
+        "stateAfterRead": "ready",
+        "ledgerBeforeDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 0,
+          "release": 0,
+          "historyControl": 0
+        },
+        "ledgerAfterDoubleDispose": {
+          "open": 1,
+          "capture": 1,
+          "invoke": 0,
+          "subscribe": 1,
+          "detach": 1,
+          "release": 1,
+          "historyControl": 0
+        },
+        "finalState": "disposed",
+        "runtimeIntegrationStatus": "Hold",
+        "note": "Existing SDK doesn't couple a preflight offer to returned port; actual no history control, no mutation, no facade denial by preflight itself."
+      }
+    },
+    {
+      "id": "mandatory-returned-port-method-malformed",
+      "plan": "basic-no-history-required",
+      "actualPortMutation": {
+        "capture": "not callable"
+      },
+      "expected": {
+        "kind": "rejected",
+        "reason": "invalid-binding",
+        "facadeReturned": false,
+        "ledger": {
+          "open": 1,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 1,
+          "historyControl": 0
+        },
+        "note": "Existing openSession validates known owned returned port, releases once, never subscribes or captures."
+      }
+    },
+    {
+      "id": "actual-malformed-optional-history-capability",
+      "plan": "history-required",
+      "actualPortMutation": {
+        "localHistory": {
+          "version": "sdk-local-history-v2",
+          "control": "callable recording function"
+        }
+      },
+      "expected": {
+        "kind": "rejected",
+        "reason": "invalid-binding",
+        "facadeReturned": false,
+        "ledger": {
+          "open": 1,
+          "capture": 0,
+          "invoke": 0,
+          "subscribe": 0,
+          "detach": 0,
+          "release": 1,
+          "historyControl": 0
+        }
+      }
+    }
+  ],
+  "wording": "All rows Not run. Counters are expected fixture-only record of genuine current SDK owner calls, not engine or new negotiated authority. Distinguish observed SDK postallocation refusal from preopen plan refusal. Fresh fixtures for negatives; one baseline/read/double dispose per lifecycle positive. No source write or execution by original oracle author.",
+  "preopenNegativeCommonExpected": {
+    "ledger": {
+      "open": 0,
+      "capture": 0,
+      "invoke": 0,
+      "subscribe": 0,
+      "detach": 0,
+      "release": 0,
+      "historyControl": 0
+    },
+    "getterCalls": 0,
+    "noPlan": true
+  }
+}
