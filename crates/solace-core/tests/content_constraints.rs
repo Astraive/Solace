@@ -751,3 +751,733 @@ fn genuine_baseline_constructor_controls_remain_outside_candidate() {
     );
     assert_eq!(before.revision(), Revision::initial());
 }
+
+// CORE-032 Stage B, independent literal bank 31,361 bytes SHA256
+// 6427e4363f1c92a18c60eb491456c97f9f622c1534b16abff86b8db6de895e1b.
+// Deliberately exercise real admitted native authority, not separate model
+// simulation. Public ordinary schema is unchanged; full portable scope Hold.
+use content_constraints::{
+    ConstrainedSnapshotView, ConstrainedTransactionSession, ConstraintSessionError,
+};
+use solace_core::{
+    block_deletion::DeletionTarget,
+    block_moves::MoveTarget,
+    block_schema::{PropertyValue, SchemaBoundSnapshot},
+    block_store::Parent,
+    change_sets::ChangeSetUnavailable,
+    model::BlockProperties,
+    selection_mapping::{AnchorRequest, SelectionMapping, SelectionProjection, SelectionRequest},
+    text_offsets::{Affinity, OffsetUnit, TextOffset},
+    transactions::{
+        CommittedTransition, Operation, OperationEffect, OutboundGap, TransactionBatch,
+        TransactionContext, TransactionError, TransactionOutcome, TransactionSession,
+    },
+    undo::{HistoryDirection, HistoryGroupInfo, HistorySummary, UndoOutcome},
+};
+
+fn sb_group(id_value: &str, children: &[&str]) -> SchemaBlockInput {
+    SchemaBlockInput {
+        id: id(id_value),
+        block_type: "group".into(),
+        properties: vec![],
+        child_ids: children.iter().map(|c| id(c)).collect(),
+        text: None,
+    }
+}
+fn sb_text(id_value: &str, text: &str, heading_level: Option<i64>) -> SchemaBlockInput {
+    SchemaBlockInput {
+        id: id(id_value),
+        block_type: if heading_level.is_some() {
+            "heading"
+        } else {
+            "paragraph"
+        }
+        .into(),
+        properties: heading_level
+            .map(|level| vec![("level".into(), PropertyValue::Integer(level))])
+            .unwrap_or_default(),
+        child_ids: vec![],
+        text: Some(RichText::try_new(text.into(), vec![]).unwrap()),
+    }
+}
+fn sb_revision(n: u64) -> Revision {
+    Revision::from_bridge_v1_bytes(n.to_le_bytes())
+}
+fn sb_admit(with_title: bool, final_state: bool, revision: u64) -> Arc<SchemaBoundSnapshot> {
+    // Original bank initial rows deliberately reverse semantic preorder.
+    let mut rows = if final_state {
+        vec![
+            sb_text("R", "next", None),
+            sb_group("N", &["R"]),
+            sb_text("Q", "nest", None),
+            sb_text("P", "body!", None),
+            sb_group("B", &["P", "Q", "N"]),
+        ]
+    } else {
+        vec![
+            sb_text("Q", "nest", None),
+            sb_group("N", &["Q"]),
+            sb_text("P", "body", None),
+            sb_group("B", &["P", "N"]),
+        ]
+    };
+    if with_title {
+        rows.push(sb_text("T", "Title", Some(2)));
+        rows.push(sb_group("C", &["T", "B"]));
+    } else {
+        rows.push(sb_group("C", &["B"]));
+    }
+    SchemaRegistry::new(vec![SchemaDefinition::review_core()])
+        .unwrap()
+        .bind(
+            &SchemaIdentity::new("solace.review-core", 1).unwrap(),
+            CORE_VALIDATION_PROFILE,
+        )
+        .unwrap()
+        .admit_document(
+            DocumentId::new("original-callout-stage-b").unwrap(),
+            sb_revision(revision),
+            vec![id("C")],
+            rows,
+        )
+        .unwrap()
+        .snapshot()
+}
+fn sb_compile() -> CompiledConstraints {
+    CompiledConstraints::compile(&base()).unwrap()
+}
+fn sb_move(target: &str, parent: &str, index: usize) -> Operation {
+    Operation::Move {
+        target: MoveTarget::Block(id(target)),
+        parent: Parent::Block(id(parent)),
+        index,
+    }
+}
+fn sb_replace(target: &str, start_byte: i64, end_byte: i64, text: &str) -> Operation {
+    Operation::ReplaceText {
+        target: id(target),
+        start_byte,
+        end_byte,
+        text: text.into(),
+    }
+}
+fn sb_append(target: &str, byte: i64, text: &str) -> Operation {
+    sb_replace(target, byte, byte, text)
+}
+fn sb_insert(target: &str, parent: &str, index: usize, text: &str) -> Operation {
+    Operation::Insert {
+        parent: Parent::Block(id(parent)),
+        index,
+        block: paragraph(target, text),
+    }
+}
+fn sb_delete(target: &str) -> Operation {
+    Operation::Delete {
+        target: DeletionTarget::Block(id(target)),
+    }
+}
+fn sb_batch(context: TransactionContext, operations: Vec<Operation>) -> TransactionBatch {
+    TransactionBatch {
+        context,
+        operations,
+    }
+}
+
+type SbRow = (
+    &'static str,
+    BlockType,
+    Option<&'static str>,
+    Option<u8>,
+    &'static [&'static str],
+);
+const SB_INITIAL: &[SbRow] = &[
+    ("C", Group, None, None, &["T", "B"]),
+    ("T", Heading, Some("Title"), Some(2), &[]),
+    ("B", Group, None, None, &["P", "N"]),
+    ("P", Paragraph, Some("body"), None, &[]),
+    ("N", Group, None, None, &["Q"]),
+    ("Q", Paragraph, Some("nest"), None, &[]),
+];
+const SB_FINAL: &[SbRow] = &[
+    ("C", Group, None, None, &["T", "B"]),
+    ("T", Heading, Some("Title"), Some(2), &[]),
+    ("B", Group, None, None, &["P", "Q", "N"]),
+    ("P", Paragraph, Some("body!"), None, &[]),
+    ("Q", Paragraph, Some("nest"), None, &[]),
+    ("N", Group, None, None, &["R"]),
+    ("R", Paragraph, Some("next"), None, &[]),
+];
+const SB_MISSING_TITLE: &[SbRow] = &[
+    ("C", Group, None, None, &["B"]),
+    ("B", Group, None, None, &["P", "N"]),
+    ("P", Paragraph, Some("body"), None, &[]),
+    ("N", Group, None, None, &["Q"]),
+    ("Q", Paragraph, Some("nest"), None, &[]),
+];
+const SB_IDS: [&str; 13] = [
+    "C", "T", "B", "P", "Q", "N", "R", "S1", "S2", "S3", "S4", "S5", "S6",
+];
+// S7 is tested explicitly alongside S1..S6 in the cardinality refusal.
+fn sb_model(s: &DocumentSnapshot, revision: u64, expected: &[SbRow]) {
+    assert_eq!(
+        s.document_id(),
+        &DocumentId::new("original-callout-stage-b").unwrap()
+    );
+    assert_eq!(s.revision(), sb_revision(revision));
+    assert_eq!(s.root_child_ids(), &[id("C")]);
+    assert_eq!(s.blocks().len(), expected.len());
+    for (b, &(name, kind, text, level, children)) in s.blocks().iter().zip(expected) {
+        assert_eq!(b.id(), &id(name));
+        assert_eq!(b.block_type(), kind);
+        assert_eq!(b.text(), text);
+        let props = level
+            .map(|level| BlockProperties::Heading {
+                level: HeadingLevel::new(level).unwrap(),
+            })
+            .unwrap_or(BlockProperties::Empty);
+        assert_eq!(b.properties(), props);
+        assert_eq!(
+            b.child_ids()
+                .iter()
+                .map(BlockId::as_str)
+                .collect::<Vec<_>>(),
+            children
+        );
+        assert!(b.rich_text().is_none_or(|r| r.runs().is_empty()));
+    }
+}
+fn sb_same_context(a: &TransactionContext, b: &TransactionContext) {
+    assert!(a.same_lineage(b));
+    assert_eq!(a.document_id, b.document_id);
+    assert_eq!(a.base_revision, b.base_revision);
+    assert_eq!(a.schema_identity, b.schema_identity);
+    assert_eq!(a.validation_profile, b.validation_profile);
+}
+fn sb_caret(context: &TransactionContext, byte: i64) -> SelectionRequest {
+    SelectionRequest::Caret(AnchorRequest::new(
+        context.clone(),
+        id("P"),
+        TextOffset::new(OffsetUnit::Utf8Byte, byte),
+        Affinity::After,
+    ))
+}
+fn sb_assert_caret(projection: &SelectionProjection, context: &TransactionContext, byte: u32) {
+    sb_same_context(projection.context(), context);
+    let SelectionMapping::MappedCaret(caret) = projection.mapping() else {
+        panic!("expected actual mapped caret");
+    };
+    assert_eq!(caret.block_id(), &id("P"));
+    let b = caret.boundary();
+    assert_eq!(
+        (b.utf8_byte(), b.utf16_code_unit(), b.grapheme_ordinal()),
+        (byte, byte, byte)
+    );
+    assert_eq!(caret.affinity(), Affinity::After);
+    assert!(!caret.adjusted());
+    assert_eq!(caret.last_mechanical_byte(), byte);
+}
+fn sb_id_names(ids: &[BlockId]) -> Vec<&str> {
+    ids.iter().map(BlockId::as_str).collect()
+}
+
+struct SbHeld {
+    view: ConstrainedSnapshotView,
+    context: TransactionContext,
+    history: HistorySummary,
+    tops: (Option<HistoryGroupInfo>, Option<HistoryGroupInfo>),
+    history_rows: Vec<Arc<CommittedTransition>>,
+    outbound_rows: Vec<Arc<CommittedTransition>>,
+    history_charge: usize,
+    outbound_charge: usize,
+    history_limits: (Option<Revision>, Option<Revision>),
+    outbound_gap: Option<OutboundGap>,
+    retired: Vec<bool>,
+}
+impl SbHeld {
+    fn capture(s: &ConstrainedTransactionSession) -> Self {
+        let h = s.history_handoffs();
+        let o = s.outbound_handoffs();
+        Self {
+            view: s.view(),
+            context: s.context(),
+            history: s.history_summary(),
+            tops: (s.undo_top(), s.redo_top()),
+            history_rows: h.entries().iter().cloned().collect(),
+            outbound_rows: o.entries().iter().cloned().collect(),
+            history_charge: h.byte_charge(),
+            outbound_charge: o.byte_charge(),
+            history_limits: (h.barrier(), h.evicted_through()),
+            outbound_gap: o.gap(),
+            retired: SB_IDS
+                .into_iter()
+                .chain(["S7"])
+                .map(|n| s.is_retired_id(&id(n)))
+                .collect(),
+        }
+    }
+    fn assert_unchanged(&self, s: &ConstrainedTransactionSession) {
+        let next = s.view();
+        assert!(std::ptr::eq(self.view.model(), next.model()));
+        same_snapshot(self.view.model(), next.model());
+        sb_same_context(&self.context, &s.context());
+        assert_eq!(self.history, s.history_summary());
+        assert_eq!(self.tops, (s.undo_top(), s.redo_top()));
+        let h = s.history_handoffs();
+        let o = s.outbound_handoffs();
+        assert_eq!(h.byte_charge(), self.history_charge);
+        assert_eq!(o.byte_charge(), self.outbound_charge);
+        assert_eq!((h.barrier(), h.evicted_through()), self.history_limits);
+        assert_eq!(o.gap(), self.outbound_gap);
+        assert_eq!(h.entries().len(), self.history_rows.len());
+        assert_eq!(o.entries().len(), self.outbound_rows.len());
+        for (actual, held) in h.entries().iter().zip(&self.history_rows) {
+            assert!(Arc::ptr_eq(actual, held));
+        }
+        for (actual, held) in o.entries().iter().zip(&self.outbound_rows) {
+            assert!(Arc::ptr_eq(actual, held));
+        }
+        assert_eq!(
+            SB_IDS
+                .into_iter()
+                .chain(["S7"])
+                .map(|n| s.is_retired_id(&id(n)))
+                .collect::<Vec<_>>(),
+            self.retired
+        );
+    }
+}
+fn sb_state(s: &ConstrainedTransactionSession, revision: u64, final_shape: bool) {
+    sb_model(
+        s.view().model(),
+        revision,
+        if final_shape { SB_FINAL } else { SB_INITIAL },
+    );
+    assert_eq!(s.context().base_revision, sb_revision(revision));
+    assert_eq!(
+        s.context().schema_identity,
+        SchemaIdentity::new("solace.review-core", 1).unwrap()
+    );
+    assert_eq!(s.context().validation_profile, CORE_VALIDATION_PROFILE);
+    let h = s.history_summary();
+    assert_eq!(
+        (h.undo_groups, h.redo_groups),
+        match revision {
+            0 => (0, 0),
+            2 => (0, 1),
+            _ => (1, 0),
+        }
+    );
+    assert_eq!(
+        (h.barrier, h.evicted_through, h.typing_active),
+        (None, None, false)
+    );
+    let top = if revision == 2 {
+        s.redo_top()
+    } else {
+        s.undo_top()
+    };
+    if revision == 0 {
+        assert!(top.is_none() && s.redo_top().is_none());
+        assert_eq!(h.logical_bytes, 0);
+    } else {
+        let top = top.unwrap();
+        assert_eq!(
+            (top.first_revision, top.last_revision, top.transactions),
+            (sb_revision(1), sb_revision(1), 1)
+        );
+        assert!(top.logical_bytes > 0);
+        assert_eq!(h.logical_bytes, top.logical_bytes);
+        assert!(if revision == 2 {
+            s.undo_top().is_none()
+        } else {
+            s.redo_top().is_none()
+        });
+    }
+    assert_eq!(s.history_handoffs().entries().len(), revision as usize);
+    assert_eq!(s.outbound_handoffs().entries().len(), revision as usize);
+    assert!(s.history_handoffs().barrier().is_none());
+    assert!(s.history_handoffs().evicted_through().is_none());
+    assert!(s.outbound_handoffs().gap().is_none());
+    assert_eq!(s.is_retired_id(&id("R")), revision == 2);
+    for n in SB_IDS.into_iter().chain(["S7"]).filter(|n| *n != "R") {
+        assert!(!s.is_retired_id(&id(n)));
+    }
+    println!(
+        "CORE032B_STATE actual_revision={} undo={} redo={} history={} outbound={} retireR={}",
+        u64::from_le_bytes(s.context().base_revision.bridge_v1_bytes()),
+        h.undo_groups,
+        h.redo_groups,
+        s.history_handoffs().entries().len(),
+        s.outbound_handoffs().entries().len(),
+        s.is_retired_id(&id("R"))
+    );
+}
+fn sb_transition(
+    s: &ConstrainedTransactionSession,
+    actual: &Arc<CommittedTransition>,
+    before: u64,
+) {
+    assert_eq!(actual.base_revision(), sb_revision(before));
+    assert_eq!(actual.revision(), sb_revision(before + 1));
+    assert!(actual.context().same_lineage(&s.context()));
+    assert!(Arc::ptr_eq(
+        actual,
+        s.history_handoffs().entries().back().unwrap()
+    ));
+    assert!(Arc::ptr_eq(
+        actual,
+        s.outbound_handoffs().entries().back().unwrap()
+    ));
+}
+fn sb_diagnostic((reason, role, slot, preorder, next_child): Location) -> Diagnostic {
+    Diagnostic {
+        phase: Phase::Validate,
+        reason,
+        role,
+        slot,
+        preorder,
+        next_child,
+    }
+}
+fn sb_constraint_refused(
+    s: &mut ConstrainedTransactionSession,
+    label: &str,
+    operations: Vec<Operation>,
+    expected: Diagnostic,
+) {
+    let held = SbHeld::capture(s);
+    let actual = s.apply(sb_batch(s.context(), operations)).err().unwrap();
+    assert_eq!(
+        actual,
+        ConstraintSessionError::Constraint(expected),
+        "{label}"
+    );
+    held.assert_unchanged(s);
+    println!("CORE032B_CASE {label} actual={actual:?} unchanged=true");
+}
+fn sb_core_refused(
+    s: &mut ConstrainedTransactionSession,
+    label: &str,
+    context: TransactionContext,
+    operations: Vec<Operation>,
+    expected: (&str, &str, Option<usize>),
+) {
+    let held = SbHeld::capture(s);
+    let actual = s.apply(sb_batch(context, operations)).err().unwrap();
+    let ConstraintSessionError::Core(TransactionError::Rejected(diag)) = actual else {
+        panic!("{label}: {actual:?}");
+    };
+    assert_eq!(
+        (diag.class(), diag.reason(), diag.operation_index()),
+        expected
+    );
+    held.assert_unchanged(s);
+    println!(
+        "CORE032B_CASE {label} actual=Core({},{},{:?}) unchanged=true",
+        diag.class(),
+        diag.reason(),
+        diag.operation_index()
+    );
+}
+
+#[test]
+fn final_constraint_owner_uses_real_atomic_driver_and_history() {
+    let ordinary = sb_admit(true, false, 0);
+    let mut s = ConstrainedTransactionSession::new(Arc::clone(&ordinary), sb_compile()).unwrap();
+    sb_state(&s, 0, false);
+    let r0 = s.view();
+    assert!(std::ptr::eq(r0.model(), ordinary.model()));
+    let c0 = s.context();
+    let primary = s
+        .apply_with_selection(
+            sb_batch(
+                c0.clone(),
+                vec![
+                    sb_move("T", "C", 1),
+                    sb_move("T", "C", 0),
+                    sb_append("P", 4, "!"),
+                    sb_insert("R", "N", 1, "next"),
+                    sb_move("Q", "B", 1),
+                ],
+            ),
+            sb_caret(&c0, 4),
+        )
+        .unwrap();
+    let c1 = s.context();
+    sb_assert_caret(primary.selection(), &c1, 5);
+    let TransactionOutcome::Changed(actual) = primary.transaction() else {
+        panic!("expected actual changed");
+    };
+    sb_transition(&s, actual, 0);
+    let effects: Vec<_> = actual
+        .effects()
+        .iter()
+        .map(|e| {
+            let (kind, row) = match &e.effect {
+                OperationEffect::Move { id, .. } => ("Move", id),
+                OperationEffect::TextSplice { id, .. } => ("TextSplice", id),
+                OperationEffect::Insert { id, .. } => ("Insert", id),
+                _ => panic!("unexpected effect"),
+            };
+            (e.operation_index, kind, row.as_str())
+        })
+        .collect();
+    assert_eq!(
+        effects,
+        [
+            (0, "Move", "T"),
+            (1, "Move", "T"),
+            (2, "TextSplice", "P"),
+            (3, "Insert", "R"),
+            (4, "Move", "Q")
+        ]
+    );
+    let compact = actual.change_set().unwrap();
+    assert_eq!(
+        sb_id_names(compact.affected_block_ids()),
+        ["T", "C", "P", "R", "N", "Q", "B"]
+    );
+    assert!(!compact.root_list_changed());
+    assert_eq!(compact.records().count(), 5);
+    assert!(actual.history_replay().is_none());
+    sb_state(&s, 1, true);
+    let r1 = s.view();
+    sb_model(r0.model(), 0, SB_INITIAL);
+    let group = s.undo_top().unwrap();
+    println!("CORE032B_CASE valid-final-command actual=Changed effects={effects:?} caret=5");
+    let held = SbHeld::capture(&s);
+    let nochange = s
+        .apply(sb_batch(
+            c1.clone(),
+            vec![sb_move("T", "C", 1), sb_move("T", "C", 0)],
+        ))
+        .unwrap();
+    match nochange {
+        TransactionOutcome::NoChange { context, revision } => {
+            sb_same_context(&context, &c1);
+            assert_eq!(revision, sb_revision(1));
+        }
+        TransactionOutcome::Changed(_) => panic!("net-zero emitted change"),
+    }
+    held.assert_unchanged(&s);
+    println!("CORE032B_CASE net-zero-structural actual=NoChange unchanged=true");
+    let missing_title = sb_diagnostic((
+        Reason::MissingRequiredSlot,
+        Some(1),
+        Some(0),
+        Some(0),
+        Some(0),
+    ));
+    sb_constraint_refused(
+        &mut s,
+        "valid-edit-then-final-delete-title",
+        vec![sb_append("P", 5, "?"), sb_delete("T")],
+        missing_title,
+    );
+    sb_constraint_refused(
+        &mut s,
+        "empty-required-title",
+        vec![sb_replace("T", 0, 5, "")],
+        sb_diagnostic((Reason::TitleTextRequired, Some(4), None, Some(1), None)),
+    );
+    sb_constraint_refused(
+        &mut s,
+        "swap-required-title-body",
+        vec![sb_move("T", "C", 1)],
+        missing_title,
+    );
+    sb_constraint_refused(
+        &mut s,
+        "paragraph-after-nested",
+        vec![sb_move("P", "B", 2)],
+        sb_diagnostic((Reason::UnexpectedChild, Some(0), None, Some(2), Some(2))),
+    );
+    let extra_names = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"];
+    sb_constraint_refused(
+        &mut s,
+        "ninth-body-paragraph",
+        extra_names
+            .iter()
+            .enumerate()
+            .map(|(i, n)| sb_insert(n, "B", i + 2, "extra"))
+            .collect(),
+        sb_diagnostic((
+            Reason::CardinalityExceeded,
+            Some(0),
+            Some(0),
+            Some(2),
+            Some(8),
+        )),
+    );
+    for n in extra_names {
+        assert!(s.view().model().lookup(&id(n)).is_err());
+        assert!(!s.is_retired_id(&id(n)));
+    }
+    sb_core_refused(
+        &mut s,
+        "late-core-offset-outside",
+        c1.clone(),
+        vec![sb_append("P", 5, "?"), sb_append("P", 999, "x")],
+        ("invalid-range", "offset-outside-text", Some(1)),
+    );
+    sb_core_refused(
+        &mut s,
+        "stale-original-context",
+        c0.clone(),
+        vec![sb_append("P", 5, "?")],
+        ("stale-revision", "base-revision-mismatch", None),
+    );
+    let foreign =
+        ConstrainedTransactionSession::new(sb_admit(true, true, 1), sb_compile()).unwrap();
+    let cf = foreign.context();
+    assert!(!cf.same_lineage(&c1));
+    assert_eq!(
+        (
+            cf.document_id.clone(),
+            cf.base_revision,
+            cf.schema_identity.clone(),
+            cf.validation_profile.clone()
+        ),
+        (
+            c1.document_id.clone(),
+            c1.base_revision,
+            c1.schema_identity.clone(),
+            c1.validation_profile.clone()
+        )
+    );
+    sb_core_refused(
+        &mut s,
+        "foreign-same-lexical-owner",
+        cf,
+        vec![sb_append("P", 5, "?")],
+        ("invalid-target", "wrong-document", None),
+    );
+    held.assert_unchanged(&s);
+    sb_model(r0.model(), 0, SB_INITIAL);
+    sb_model(r1.model(), 1, SB_FINAL);
+    let prior_queue = SbHeld::capture(&s);
+    let UndoOutcome::Restored(undo) = s.undo(c1).unwrap() else {
+        panic!("expected real undo");
+    };
+    sb_assert_caret(undo.selection(), &s.context(), 4);
+    let TransactionOutcome::Changed(u) = undo.transaction() else {
+        panic!("missing replay");
+    };
+    sb_transition(&s, u, 1);
+    assert!(u.effects().is_empty());
+    assert_eq!(
+        u.change_set().err(),
+        Some(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    );
+    let j = u.history_replay().unwrap();
+    assert_eq!(
+        (
+            j.direction(),
+            j.transaction_count(),
+            j.record_count(),
+            j.root_touched()
+        ),
+        (HistoryDirection::Undo, 1, 5, false)
+    );
+    assert_eq!(
+        sb_id_names(j.affected_ids()),
+        ["Q", "N", "B", "R", "P", "T", "C"]
+    );
+    sb_state(&s, 2, false);
+    assert_eq!(s.redo_top(), Some(group));
+    assert!(Arc::ptr_eq(
+        &prior_queue.history_rows[0],
+        &s.history_handoffs().entries()[0]
+    ));
+    assert!(Arc::ptr_eq(
+        &prior_queue.outbound_rows[0],
+        &s.outbound_handoffs().entries()[0]
+    ));
+    let r2 = s.view();
+    println!(
+        "CORE032B_CASE real-undo replay={:?} count={} affected={:?} caret=4",
+        j.direction(),
+        j.record_count(),
+        sb_id_names(j.affected_ids())
+    );
+    let UndoOutcome::Restored(redo) = s.redo(s.context()).unwrap() else {
+        panic!("expected real redo");
+    };
+    sb_assert_caret(redo.selection(), &s.context(), 5);
+    let TransactionOutcome::Changed(d) = redo.transaction() else {
+        panic!("missing replay");
+    };
+    sb_transition(&s, d, 2);
+    assert!(d.effects().is_empty());
+    assert_eq!(
+        d.change_set().err(),
+        Some(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    );
+    let j = d.history_replay().unwrap();
+    assert_eq!(
+        (
+            j.direction(),
+            j.transaction_count(),
+            j.record_count(),
+            j.root_touched()
+        ),
+        (HistoryDirection::Redo, 1, 5, false)
+    );
+    assert_eq!(
+        sb_id_names(j.affected_ids()),
+        ["T", "C", "P", "N", "R", "Q", "B"]
+    );
+    sb_state(&s, 3, true);
+    assert_eq!(s.undo_top(), Some(group));
+    assert!(Arc::ptr_eq(u, &s.history_handoffs().entries()[1]));
+    assert!(Arc::ptr_eq(u, &s.outbound_handoffs().entries()[1]));
+    sb_model(r0.model(), 0, SB_INITIAL);
+    sb_model(r1.model(), 1, SB_FINAL);
+    sb_model(r2.model(), 2, SB_INITIAL);
+    println!(
+        "CORE032B_CASE real-redo replay={:?} count={} affected={:?} caret=5",
+        j.direction(),
+        j.record_count(),
+        sb_id_names(j.affected_ids())
+    );
+}
+
+#[test]
+fn ordinary_routes_remain_default_off_without_constraint_authority() {
+    let invalid_for_candidate = sb_admit(false, false, 0);
+    sb_model(invalid_for_candidate.model(), 0, SB_MISSING_TITLE);
+    let diag = ConstrainedTransactionSession::new(Arc::clone(&invalid_for_candidate), sb_compile())
+        .err()
+        .unwrap();
+    assert_eq!(
+        diag,
+        sb_diagnostic((
+            Reason::MissingRequiredSlot,
+            Some(1),
+            Some(0),
+            Some(0),
+            Some(0)
+        ))
+    );
+    sb_model(invalid_for_candidate.model(), 0, SB_MISSING_TITLE);
+    println!("CORE032B_CASE ordinary-constructor-default-off actual_constraint_refused={diag:?}");
+    let ordinary = sb_admit(true, false, 0);
+    let mut session = TransactionSession::new(Arc::clone(&ordinary));
+    let result = session
+        .apply(sb_batch(session.context(), vec![sb_delete("T")]))
+        .unwrap();
+    let TransactionOutcome::Changed(actual) = result else {
+        panic!("ordinary route changed");
+    };
+    assert_eq!(actual.revision(), sb_revision(1));
+    sb_model(session.snapshot().model(), 1, SB_MISSING_TITLE);
+    sb_model(ordinary.model(), 0, SB_INITIAL);
+    assert!(session.is_retired_id(&id("T")));
+    assert_eq!(session.history_summary().undo_groups, 1);
+    println!(
+        "CORE032B_CASE ordinary-operation-default-off actual_revision={} retiredT={} groups={}",
+        u64::from_le_bytes(actual.revision().bridge_v1_bytes()),
+        session.is_retired_id(&id("T")),
+        session.history_summary().undo_groups
+    );
+}
