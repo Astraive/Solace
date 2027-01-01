@@ -1,6 +1,7 @@
-//! CORE-032 private Stage B local content-constraint candidate.
-//! Stage A's finite compiler/validator is unchanged. An explicit local owner
-//! additionally validates the actual initial and final semantic snapshots.
+//! CORE-032 private native content-constraint candidates.
+//! Stage A's finite compiler/validator is unchanged. Stage B is an explicit
+//! local policy on an ordinary owner. Stage C binds the fixed compiled rules
+//! into a distinct native-only schema and validates each actual snapshot mint.
 //! The ordinary schema/profile, model, codec, wire, and plugin authority stay
 //! unchanged. No inferred role, fallback insertion or mutable session escape.
 
@@ -485,11 +486,16 @@ impl CompiledConstraints {
     }
 }
 
-// The candidate remains an explicitly separate local authority, not a new
-// portable schema/profile or arbitrary trusted callback. Both native driver
-// paths receive the same concrete immutable compiled value by reference.
+// The native candidates remain separate from portable schema/codec authority.
+// Stage B supplies an optional local policy; Stage C retains the exact same
+// kind of concrete immutable compiler in its private bound native schema.
 use crate::{
-    block_schema::SchemaBoundSnapshot,
+    Revision,
+    block_schema::{
+        BoundSchema, DocumentAdmissionError, SchemaBlockInput, SchemaBoundSnapshot, SchemaError,
+        SchemaIdentity,
+    },
+    model::DocumentId,
     selection_mapping::{SelectionRequest, SelectionTransactionOutcome},
     transactions::{
         DriverError, HistoryTransitionIntake, InternalFault, PendingOutboundTransitions,
@@ -499,6 +505,105 @@ use crate::{
     undo::{HistoryDirection, HistoryGroupInfo, HistoryIntent, HistorySummary, UndoOutcome},
 };
 use std::sync::Arc;
+
+/// Only this fixed, versioned native schema selects its literal descriptor.
+/// No registry-provided executable callback or caller-supplied alternate
+/// definition can bind the reserved identity.
+pub(crate) fn compile_fixed_native_callout() -> Result<CompiledConstraints, Diagnostic> {
+    fn slot(allowed: &str, min: usize, max: usize, required: bool) -> Slot {
+        Slot {
+            allowed: vec![allowed.into()],
+            min,
+            max,
+            fallback: if required {
+                vec![allowed.into()]
+            } else {
+                vec![]
+            },
+        }
+    }
+    fn role(name: &str, kind: BlockType, nonempty_text: bool, slots: Vec<Slot>) -> Role {
+        Role {
+            name: name.into(),
+            kind,
+            nonempty_text,
+            slots,
+        }
+    }
+    CompiledConstraints::compile(&Definition {
+        root: "Callout".into(),
+        roles: vec![
+            role(
+                "Callout",
+                BlockType::Group,
+                false,
+                vec![slot("Title", 1, 1, true), slot("Body", 1, 1, true)],
+            ),
+            role("Title", BlockType::Heading, true, vec![]),
+            role(
+                "Body",
+                BlockType::Group,
+                false,
+                vec![slot("Paragraph", 1, 8, true), slot("Nested", 0, 4, false)],
+            ),
+            role(
+                "Nested",
+                BlockType::Group,
+                false,
+                vec![slot("Paragraph", 1, 8, true)],
+            ),
+            role("Paragraph", BlockType::Paragraph, false, vec![]),
+        ],
+    })
+}
+
+/// Typed native-only bound admission. The existing ordinary public schema,
+/// transaction and wire error enums are not widened.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeConstraintAdmissionError {
+    Ordinary(DocumentAdmissionError),
+    Constraint(Diagnostic),
+}
+impl From<DocumentAdmissionError> for NativeConstraintAdmissionError {
+    fn from(error: DocumentAdmissionError) -> Self {
+        Self::Ordinary(error)
+    }
+}
+impl From<SchemaError> for NativeConstraintAdmissionError {
+    fn from(error: SchemaError) -> Self {
+        Self::Ordinary(DocumentAdmissionError::Schema(error))
+    }
+}
+
+/// Explicit fixed native schema factory. Its exact compiled descriptor is
+/// retained by each admitted snapshot, including after this handle is
+/// dropped. No raw bound schema, replaceable descriptor or portable codec
+/// path is exported.
+pub struct NativeCalloutSchema {
+    bound: BoundSchema,
+}
+impl NativeCalloutSchema {
+    pub fn new() -> Result<Self, Diagnostic> {
+        Ok(Self {
+            bound: BoundSchema::native_callout()?,
+        })
+    }
+    pub fn admit_session(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        roots: Vec<BlockId>,
+        blocks: Vec<SchemaBlockInput>,
+    ) -> Result<ConstrainedTransactionSession, NativeConstraintAdmissionError> {
+        let snapshot =
+            self.bound
+                .admit_native_callout_document(document_id, revision, roots, blocks)?;
+        Ok(ConstrainedTransactionSession {
+            session: TransactionSession::new(snapshot),
+            local_constraints: None,
+        })
+    }
+}
 
 /// Distinct local final-candidate rejection, not an invented public wire
 /// class or a guessed index of one operation in a compound transaction.
@@ -521,23 +626,34 @@ impl ConstraintSessionError {
     }
 }
 
-/// Fresh local policy-bound owner. The underlying admitted snapshot is
-/// already an actual ordinary review-core view. The compiled policy is
-/// immutable for this lineage and is not part of the portable schema.
-/// No public raw session extraction, mutable model or policy rebinding.
+/// Fresh constrained owner, either Stage B explicit local policy on an
+/// ordinary review-core view or Stage C on the fixed native bound schema.
+/// Stage C has no additional local validator: actual bound minting checks
+/// its retained descriptor. No raw session extraction or policy rebinding.
 pub struct ConstrainedTransactionSession {
     session: TransactionSession,
-    constraints: CompiledConstraints,
+    local_constraints: Option<CompiledConstraints>,
 }
 impl ConstrainedTransactionSession {
     pub fn new(
         snapshot: Arc<SchemaBoundSnapshot>,
         constraints: CompiledConstraints,
     ) -> Result<Self, Diagnostic> {
+        // Stage B is intentionally ordinary-only. A bound native schema
+        // cannot be downgraded or stacked with an unrelated local policy.
+        if !snapshot.schema_identity().is_review() {
+            return Err(validate_error(
+                Reason::InconsistentOrdinarySnapshot,
+                None,
+                None,
+                None,
+                None,
+            ));
+        }
         constraints.validate(snapshot.model())?;
         Ok(Self {
             session: TransactionSession::new(snapshot),
-            constraints,
+            local_constraints: Some(constraints),
         })
     }
     pub fn context(&self) -> TransactionContext {
@@ -586,7 +702,7 @@ impl ConstrainedTransactionSession {
                 HistoryIntent::Command,
                 None,
                 None,
-                Some(&self.constraints),
+                self.local_constraints.as_ref(),
             )
             .map_err(ConstraintSessionError::from_driver)
     }
@@ -608,7 +724,13 @@ impl ConstrainedTransactionSession {
         direction: HistoryDirection,
     ) -> Result<UndoOutcome, ConstraintSessionError> {
         self.session
-            .replay_checked(context, direction, None, None, Some(&self.constraints))
+            .replay_checked(
+                context,
+                direction,
+                None,
+                None,
+                self.local_constraints.as_ref(),
+            )
             .map_err(ConstraintSessionError::from_driver)
     }
 }
@@ -619,5 +741,11 @@ pub struct ConstrainedSnapshotView(Arc<SchemaBoundSnapshot>);
 impl ConstrainedSnapshotView {
     pub fn model(&self) -> &DocumentSnapshot {
         self.0.model()
+    }
+    pub fn schema_identity(&self) -> &SchemaIdentity {
+        self.0.schema_identity()
+    }
+    pub fn validation_profile(&self) -> &'static str {
+        self.0.validation_profile()
     }
 }

@@ -13,7 +13,7 @@
 use crate::{
     Revision,
     block_deletion::DeletionTarget,
-    block_insertion::StructuralStage,
+    block_insertion::{FinalStageAdmissionError, StructuralStage},
     block_moves::MoveTarget,
     block_schema::{PropertyValue, SchemaBoundSnapshot, SchemaIdentity},
     block_store::{LookupError, Parent, StoreError},
@@ -36,7 +36,7 @@ use crate::{
     },
     undo::{
         HistoryDirection, HistoryGroupInfo, HistoryIntent, HistoryReplayEffect, HistorySummary,
-        PendingHistory, UndoHistory, UndoOutcome, replay_candidate,
+        PendingHistory, ReplayCandidateError, UndoHistory, UndoOutcome, replay_candidate,
     },
 };
 use std::{collections::HashSet, sync::Arc};
@@ -517,9 +517,17 @@ impl TransactionSession {
             .revision()
             .checked_next()
             .ok_or_else(|| internal(InternalFault::RevisionExhausted))?;
-        let (snapshot, new_retired) = stage
-            .finish_transaction(revision)
-            .map_err(|_| internal(InternalFault::InconsistentStage))?;
+        let (snapshot, new_retired) =
+            stage
+                .finish_transaction(revision)
+                .map_err(|error| match error {
+                    FinalStageAdmissionError::Constraint(diagnostic) => {
+                        DriverError::Constraint(diagnostic)
+                    }
+                    FinalStageAdmissionError::Inconsistent => {
+                        DriverError::from(internal(InternalFault::InconsistentStage))
+                    }
+                })?;
         if new_retired.iter().any(|id| self.retired_ids.contains(id)) {
             return Err(internal(InternalFault::InconsistentStage).into());
         }
@@ -675,7 +683,12 @@ impl TransactionSession {
                 revision,
             )
         })
-        .ok_or_else(|| internal(InternalFault::InconsistentStage))?;
+        .map_err(|error| match error {
+            ReplayCandidateError::Constraint(diagnostic) => DriverError::Constraint(diagnostic),
+            ReplayCandidateError::Inconsistent => {
+                DriverError::from(internal(InternalFault::InconsistentStage))
+            }
+        })?;
         if let Some(guard) = guard {
             guard.snapshot(&candidate.snapshot)?;
         }
