@@ -1,0 +1,95 @@
+{
+  "schema": "solace.ui009.independent-pointer-owner-opening-supplement.v1",
+  "issue": 220,
+  "ticket": "UI-009",
+  "status": "Not run",
+  "basis": {
+    "source": "4eeaca30ab3cb710831935d992ad0d8c70809dc2",
+    "priorReceipt": {
+      "bytes": 259698,
+      "sha256": "bea756be8a28a3deda1ec69e28da1efc2681b17aec2e25eeebcf982337d87b28",
+      "status": "Fail at pointer-reopen; all earlier broker controls actual separate success"
+    },
+    "originalBank": {
+      "bytes": 23579,
+      "sha256": "f48a27806adf47a2cec5e1c87b154cfd9440469cce4d2848b1ef4ad8a842b937"
+    },
+    "preventedBank": {
+      "bytes": 2331,
+      "sha256": "2ef7289b3069e0563063da082628b690f020354a76a0d3b6849b12feb601e755"
+    },
+    "dispatchBank": {
+      "bytes": 3901,
+      "sha256": "adfdfa8a3000c1d9786f0526e8aec09e98264e3c87122e6e0232509a7f62a958"
+    }
+  },
+  "purpose": "Additional original expected-only pointer-open convergence and false event negative, predeclared after prior separate genuine pointer-focus failure. Preserve original bank and criteria, all previous receipts and scopes.",
+  "rows": [
+    {
+      "id": "pointer-reopen",
+      "actor": {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointerType": "mouse",
+        "button": 0,
+        "target": "document-actions"
+      },
+      "expected": {
+        "opened": [
+          "document-actions"
+        ],
+        "active": [
+          "read-note"
+        ],
+        "focus": "read-note",
+        "actions": [
+          "rename-note"
+        ],
+        "sameThemeOwner": true
+      },
+      "note": "Actual genuine panel self-focus from pinned vendor popup path may be intermediate. New one-use convergence must lead actual first rendered enabled registered menu item and vendor own focusin highlight. No manually set marker or synthetic activation."
+    },
+    {
+      "id": "false-pointer-open-refused",
+      "after": "outside-dismiss",
+      "actor": {
+        "type": "pointerdown",
+        "trusted": false,
+        "pointerType": "mouse",
+        "button": 0,
+        "target": "document-actions"
+      },
+      "expected": {
+        "opened": [],
+        "active": [],
+        "focus": "outside",
+        "actionsUnchanged": true,
+        "outsideUnchanged": true,
+        "noPendingPointerConvergence": true
+      },
+      "note": "Dispatch a real script-generated DOM PointerEvent while actual outside focus. Do not use independent subsequent click as substitute. Keep existing false click and agent contrast distinct; no genuine pointer gesture or authority."
+    },
+    {
+      "id": "all-disabled-pointer-open",
+      "actor": {
+        "type": "pointerdown",
+        "trusted": true,
+        "pointerType": "mouse",
+        "button": 0,
+        "target": "unavailable-actions"
+      },
+      "expected": {
+        "opened": [
+          "unavailable-actions"
+        ],
+        "active": [],
+        "focus": "menu-content",
+        "actionsUnchanged": true,
+        "disabledTabStops": 0
+      },
+      "note": "No first eligible row. Leave actual vendor panel focus, no fabricated active item."
+    }
+  ],
+  "ownerGuard": "Exact current owner and genuine trusted pointerdown trigger-press, exact trigger target, mouse primary button, current same enabled anchor and host containment/theme; consume once only on actual vendor panel self-focus, visible enabled registered row selection uses literal declared item order and native focus; vendor focusin marks highlight. Clear on close, revoke, owner change, unmount. No delayed external focus theft, raw controller or agent imperative open. Test literal finite event scope only, not arbitrary malicious code security.",
+  "scope": "A narrow local menu focus path. No host action except previously authored trusted selection, no editor command, no physical screen reader, device or general SDK claim."
+}

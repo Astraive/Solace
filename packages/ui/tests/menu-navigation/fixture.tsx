@@ -17,7 +17,7 @@ let preventNextRenameEnter=false;
 let lastNestedKey:KeyboardEvent|null=null;
 const staleAttempts:{priorPhase:number;priorCurrentTargetNull:boolean;before:number;after:number}[]=[];
 const nestedAttempts:{nativeTrusted:boolean;nativePhase:number;samePanel:boolean;before:number;after:number;prevented:boolean}[]=[];
-const actorEvents:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
+const actorEvents:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;button?:number;detail?:number}[]=[];
 const decisions:{step:AgentAction;allowed:boolean}[]=[];
 let allowed:{ref:string;component:string;label:string;action:string}|null=null;
 const agent=createAgent({allow(step){
@@ -83,7 +83,7 @@ function Fixture(){
     </main>
   </ThemeProvider>;
 }
-for(const type of ["focusin","keydown","pointermove","pointerdown","click"] as const){
+for(const type of ["focusin","keydown","pointermove","pointerdown","pointerup","click"] as const){
   document.addEventListener(type,e=>{
     const target=e.target;if(!(target instanceof Element))return;
     const owner=target.closest("section");
@@ -95,10 +95,10 @@ for(const type of ["focusin","keydown","pointermove","pointerdown","click"] as c
        e instanceof KeyboardEvent&&e.type==="keydown"&&e.key==="Enter"&&e.isTrusted){
       preventNextRenameEnter=false;e.preventDefault();
     }
-    const row:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;detail?:number}={
+    const row:{owner:string;target:string;type:string;trusted:boolean;defaultPrevented:boolean;key?:string;pointerType?:string;button?:number;detail?:number}={
       owner:owner?.id??"outside",target:targetId,type:e.type,trusted:e.isTrusted,defaultPrevented:e.defaultPrevented};
     if(e instanceof KeyboardEvent)row.key=e.key;
-    if(e instanceof PointerEvent)row.pointerType=e.pointerType;
+    if(e instanceof PointerEvent){row.pointerType=e.pointerType;row.button=e.button;}
     if(e instanceof MouseEvent)row.detail=e.detail;
     actorEvents.push(row);
   },true);

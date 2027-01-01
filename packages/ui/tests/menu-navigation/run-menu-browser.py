@@ -202,7 +202,7 @@ def browser_run(browser,assets,bank,supplements,out,receipt):
             if tag=="keyboard-active-choose":
                 # Exact separate original independent fixture banks, not a rewrite
                 # of the 31-row main bank. Both supplements share current owner.
-                prevented,nested_bank=supplements
+                prevented,nested_bank,pointer_bank=supplements
                 pe=prevented["expected"]
                 page.evaluate("menuFixture.preventNextEnter()");page.keyboard.press("Enter")
                 expect(page,{"id":pe["id"],"expected":{"open":"document-actions","active":pe["highlightedId"],
@@ -240,7 +240,16 @@ def browser_run(browser,assets,bank,supplements,out,receipt):
             elif tag=="pointer-archive-highlight":item(page,"archive-note").hover()
             elif tag=="pointer-choice":item(page,"archive-note").click()
             elif tag=="outside-focus-dismiss":page.locator("#outside-focus").click()
-            elif tag=="untrusted-trigger-refused":trigger(page).evaluate("e=>e.click()")
+            elif tag=="untrusted-trigger-refused":
+                negative=supplements[2]["rows"][1];prior=rows[-1]["ledger"]
+                trigger(page).evaluate("""e=>{const init={bubbles:true,cancelable:true,pointerType:"mouse",button:0,isPrimary:true,pointerId:1};
+                    e.dispatchEvent(new PointerEvent("pointerdown",init));e.dispatchEvent(new PointerEvent("pointerup",init));}""")
+                expect(page,{"id":negative["id"],"expected":{"open":None,"active":None,"focus":"outside-focus","actions":prior["actions"]}})
+                current=rows[-1];events=current["newActorEvents"]
+                require([(e["type"],e["owner"],e["target"],e["trusted"],e.get("pointerType"),e.get("button")) for e in events if e["type"].startswith("pointer")]==
+                    [("pointerdown","document-actions","trigger",False,"mouse",0),("pointerup","document-actions","trigger",False,"mouse",0)]
+                    and current["ledger"]["outsideActions"]==prior["outsideActions"],"actual-false-pointer-no-open-or-action")
+                trigger(page).evaluate("e=>e.click()")
             elif tag=="local-agent-open-refused":detail=page.evaluate("menuFixture.agentAttempt('setOpen')")
             elif tag=="untrusted-item-refused":item(page,"read-note").evaluate("e=>e.click()")
             elif tag=="local-agent-item-refused":detail=page.evaluate("menuFixture.agentAttempt('press')")
@@ -248,6 +257,16 @@ def browser_run(browser,assets,bank,supplements,out,receipt):
             elif tag=="all-disabled-open":trigger(page,"unavailable-actions").click()
             else:raise RuntimeError("unknown-expectation:"+tag)
             expect(page,step,detail)
+            if tag in ("pointer-reopen","all-disabled-open"):
+                actual=rows[-1];pr=supplements[2]["rows"][0 if tag=="pointer-reopen" else 2]
+                need=pr["expected"];a=actual["actual"];owner=pr["actor"]["target"]
+                require(a["opened"]==need["opened"] and a["active"]==need["active"] and a["focus"]==need["focus"] and
+                    any(e["type"]=="pointerdown" and e["owner"]==owner and e["target"]=="trigger" and e["trusted"] and
+                        e.get("pointerType")=="mouse" and e.get("button")==0 for e in actual["newActorEvents"]),"actual-pointer-owner-opening")
+                if tag=="pointer-reopen":require(actual["ledger"]["actions"]==need["actions"],"actual-pointer-first-enabled-action-free")
+                if tag=="all-disabled-open":
+                    require(all(r["disabled"] and r["tabindex"] is None for p in a["panels"] for r in p["rows"]),"actual-all-disabled-no-tab-stops")
+                actual["pointerSupplementRow"]=pr["id"]
         ledger=rows[-1]["ledger"];require(ledger["actions"]==bank["expectedTotals"]["expectedNormalActionIds"] and ledger["outsideActions"]==1,"exact-final-host-ledger")
         page=new_page(forced=True);page.locator("#before-menu").focus();page.keyboard.press("Tab");page.keyboard.press("Enter");page.keyboard.press("ArrowDown")
         page.wait_for_function("document.querySelector('[data-solace-menu-id=rename-note][data-highlighted]')!==null")
@@ -285,12 +304,15 @@ def main():
         require(pin(file(bun))["sha256"]==BUN_SHA and pin(file(binary))["sha256"]==BROWSER_SHA and importlib.metadata.version("playwright")=="1.62.0","wrong-tool")
         raw=file(HERE/"independent-expectation-v1.json");require(pin(raw)["sha256"]==BANK_SHA,"independent-bank-drift");bank=json.loads(raw)
         extra=[("independent-default-prevented-key-supplement-v1.json","2ef7289b3069e0563063da082628b690f020354a76a0d3b6849b12feb601e755"),
-               ("independent-ongoing-native-key-broker-negative-v1.json","adfdfa8a3000c1d9786f0526e8aec09e98264e3c87122e6e0232509a7f62a958")]
+               ("independent-ongoing-native-key-broker-negative-v1.json","adfdfa8a3000c1d9786f0526e8aec09e98264e3c87122e6e0232509a7f62a958"),
+               ("independent-pointer-owner-opening-supplement-v1.json","b7e23ba752029b3c32cf125cd2fc0a1137620a2a603e136e25b737b9c1f9f59e")]
         supplements=[];supplement_pins={}
         for name,sha in extra:
             data=file(HERE/name);require(pin(data)["sha256"]==sha,"independent-supplement-drift");supplements.append(json.loads(data));supplement_pins[name]=pin(data)
         require(supplements[0]["originalBank"]==pin(raw) and supplements[1]["originalBank"]==pin(raw) and
-                supplements[1]["priorPreventedSupplement"]==supplement_pins[extra[0][0]],"independent-supplement-binding")
+                supplements[1]["priorPreventedSupplement"]==supplement_pins[extra[0][0]] and
+                supplements[2]["basis"]["originalBank"]==pin(raw) and supplements[2]["basis"]["preventedBank"]==supplement_pins[extra[0][0]]
+                and supplements[2]["basis"]["dispatchBank"]==supplement_pins[extra[1][0]],"independent-supplement-binding")
         src=source(bank);deps=dependencies(bank);receipt.update(source=src,dependencies=deps,bank=pin(raw),supplementBanks=supplement_pins,bun=pin(file(bun)),browser=pin(file(binary)))
         rc=1
         for cmd,name in (([bun,"--revision"],"bun-version"),([bun,"check","--no-script","-p","packages/ui/tests/menu-navigation/tsconfig.json"],"strict"),
