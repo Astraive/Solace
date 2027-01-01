@@ -32,11 +32,19 @@ class Refusal(Exception):
 PARITY_FIXTURE_SCOPE = "wasm010-sealed-parity-fixture-v1"
 BOUNDARY_COST_FIXTURE_SCOPE = "wasm011-boundary-cost-fixture-v1"
 
+HISTORY_SCOPE = "wasm015-history-replay-v1"
 SCOPES=("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1","wasm007-explicit-exchange-v1")
+# Keep the existing legacy runner selection unchanged. Only explicit artifact
+# tooling and independent scope matrices admit the added ordinary history.
+ALL_SCOPES=SCOPES+(HISTORY_SCOPE,)
 def plan_for_scope(scope: str) -> dict[str, Any]:
     # Caller selects reviewed explicit scope, never the untrusted manifest.
     if scope==SCOPES[0]:
         return PLAN
+    if scope==HISTORY_SCOPE:
+        static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser/history-contract.json").read_text())
+        require(static["scope"]==HISTORY_SCOPE,"unsupported-bootstrap-family")
+        return {**PLAN,"staticManifest":static,"cargoFlags":PLAN["cargoFlags"]+["--features","ordinary-history-replay"]}
     if scope in SCOPES[1:]:
         name=("handles-contract.json" if scope==SCOPES[1] else "dispatch-contract.json" if scope==SCOPES[2] else "patches-contract.json" if scope==SCOPES[3] else "exchange-contract.json")
         static=json.loads((Path(__file__).resolve().parents[1]/"crates/solace-wasm/browser"/name).read_text())
@@ -62,6 +70,7 @@ def approved_schema(plan: dict[str,Any]) -> str:
     scope=plan["staticManifest"]["scope"]
     if scope==PARITY_FIXTURE_SCOPE:return "solace.wasm-parity-fixture-approved-build.v1"
     if scope==BOUNDARY_COST_FIXTURE_SCOPE:return "solace.wasm-boundary-cost-fixture-approved-build.v1"
+    if scope==HISTORY_SCOPE:return "solace.wasm-history-approved-build.v1"
     if scope==SCOPES[4]:return "solace.wasm-exchange-approved-build.v1"
     if scope==SCOPES[3]:return "solace.wasm-patches-approved-build.v1"
     if scope==SCOPES[2]:return "solace.wasm-dispatch-approved-build.v1"
@@ -188,7 +197,7 @@ def verify(root:Path,approved_path:Path,plan:dict[str,Any]=PLAN)->dict[str,Any]:
 
 def main()->int:
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--artifact-root",required=True,type=Path);p.add_argument("--approved-record",required=True,type=Path);p.add_argument("--scope",choices=SCOPES,default=SCOPES[0])
+    p.add_argument("--artifact-root",required=True,type=Path);p.add_argument("--approved-record",required=True,type=Path);p.add_argument("--scope",choices=ALL_SCOPES,default=SCOPES[0])
     a=p.parse_args()
     try:result=verify(a.artifact_root,a.approved_record,plan_for_scope(a.scope))
     except Refusal as e:

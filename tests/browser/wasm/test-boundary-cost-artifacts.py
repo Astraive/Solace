@@ -22,6 +22,8 @@ SCOPE = "wasm011-boundary-cost-fixture-v1"
 class BoundaryArtifact(unittest.TestCase):
     def test_distinct_fixed_opt_in_profile(self):
         self.assertEqual(len(V.SCOPES), 5)
+        self.assertEqual(len(V.ALL_SCOPES), 6)
+        self.assertNotIn("boundary-cost-verification", V.plan_for_scope(V.HISTORY_SCOPE)["cargoFlags"])
         with self.assertRaisesRegex(V.Refusal, "unsupported-bootstrap-family"):
             V.plan_for_scope(SCOPE)
         ordinary = V.plan_for_scope(V.SCOPES[4])
@@ -48,7 +50,7 @@ class BoundaryArtifact(unittest.TestCase):
                     "artifacts": [{"kind": k, "path": path, "sizeBytes": 1, "sha256": "f"*64} for k,path in p["artifactPaths"].items()]}
         good = manifest(plan)
         V.validate_manifest(good, plan)
-        for p in [ordinary, V.parity_fixture_plan()]:
+        for p in [ordinary, V.parity_fixture_plan(), V.plan_for_scope(V.HISTORY_SCOPE)]:
             with self.assertRaisesRegex(V.Refusal, "manifest-scope-or-version"):
                 V.validate_manifest(good, p)
             with self.assertRaisesRegex(V.Refusal, "manifest-scope-or-version"):

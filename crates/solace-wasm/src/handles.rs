@@ -381,6 +381,47 @@ impl HandleRegistry {
         })
     }
 
+    /// Explicit ordinary history profile. Both real owner keys, current
+    /// projected context and absence of an originating transfer are required.
+    /// Two bounded responses are reserved before the only authority call.
+    #[cfg(feature = "ordinary-history-replay")]
+    pub fn history_control(
+        &mut self,
+        key: &HandleKey,
+        lineage: &HandleKey,
+        source: &[u8],
+    ) -> Result<Vec<u8>, DispatchHandleError> {
+        self.history_control_with_extent(key, lineage, source, CONTROL_BYTES)
+    }
+
+    #[cfg(feature = "ordinary-history-replay")]
+    fn history_control_with_extent(
+        &mut self,
+        key: &HandleKey,
+        lineage: &HandleKey,
+        source: &[u8],
+        maximum: usize,
+    ) -> Result<Vec<u8>, DispatchHandleError> {
+        let index = self.checked_slot(key)?;
+        let stamp = self.dispatch_stamp(index)?;
+        let asserted = self.dispatch_context(lineage)?;
+        if self
+            .active_transfer
+            .as_ref()
+            .is_some_and(|t| t.origin == index)
+        {
+            return Err(DispatchHandleError::TransferBusy);
+        }
+        let control = reserve_control()?;
+        let fallback = reserve_control()?;
+        let document = self.slots[index]
+            .document
+            .as_mut()
+            .ok_or(HandleError::InvalidHandle)?;
+        let receipt = document.history_control(asserted.context, asserted.stamp, source)?;
+        crate::bridge_history::encode(receipt, stamp, control, fallback, maximum)
+    }
+
     // Only the sealed fixed-synthetic runner can call this feature-gated
     // local method. No generated/public arbitrary replay handle.
     #[cfg(feature = "parity-verification")]
@@ -870,6 +911,81 @@ impl HandleRegistry {
 mod tests {
     use super::*;
     const A: &[u8] = include_bytes!("../../../tests/fixtures/wasm/handles-v1/A-ink.json");
+
+    #[cfg(feature = "ordinary-history-replay")]
+    #[test]
+    fn artificial_history_response_extent_preserves_accepted_revision_and_never_retries() {
+        const SOURCE: &[u8] =
+            include_bytes!("../../../tests/fixtures/wasm/parity-v1/portable-A.json");
+        const EDIT: &[u8] =
+            include_bytes!("../../../tests/fixtures/wasm/parity-v1/insert-nested.bin");
+        let hex = |s: &str| {
+            s.as_bytes()
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|x| u8::from_str_radix(std::str::from_utf8(x).unwrap(), 16).unwrap())
+                .collect::<Vec<_>>()
+        };
+        let mut r = HandleRegistry::new();
+        let key = r.open_dispatch_known_portable(SOURCE).unwrap();
+        r.dispatch(&key, &key, EDIT).unwrap();
+        let undo = hex(
+            "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000001",
+        );
+        let redo = hex(
+            "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763020000000000000002",
+        );
+        // Test-private artificial output extent: one less than actual
+        // 189 bytes, NOT a reachable ordinary runtime configuration.
+        assert_eq!(
+            r.history_control_with_extent(&key, &key, &undo, 188)
+                .unwrap(),
+            hex(
+                "534852310106780001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676301000000000000000200000000000000"
+            )
+        );
+        assert_eq!(
+            r.context(&key).unwrap().base_revision.bridge_v1_bytes(),
+            2u64.to_le_bytes()
+        );
+        assert!(r.document(&key).unwrap().block_type("G3").is_err());
+        assert!(r.history_control(&key, &key, &undo).is_err());
+        assert_eq!(
+            r.history_control_with_extent(&key, &key, &redo, 188)
+                .unwrap(),
+            hex(
+                "534852310107780001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676302000000000000000300000000000000"
+            )
+        );
+        assert_eq!(
+            r.context(&key).unwrap().base_revision.bridge_v1_bytes(),
+            3u64.to_le_bytes()
+        );
+        assert_eq!(r.document(&key).unwrap().text("P3").unwrap(), "solar ink");
+        let read = hex(
+            "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763030000000000000000",
+        );
+        assert_eq!(
+            r.history_control_with_extent(&key, &key, &read, 1),
+            Err(DispatchHandleError::NotCommitted)
+        );
+        let boundary = hex(
+            "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763030000000000000003",
+        );
+        assert_eq!(
+            r.history_control_with_extent(&key, &key, &boundary, 1),
+            Err(DispatchHandleError::OutcomeUncertain)
+        );
+        assert_eq!(
+            r.history_control(&key, &key, &read).unwrap(),
+            hex(
+                "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676303000000000000000300000000000000010000009f0100000000000101000000000000000100000000000000010000009f01000000"
+            )
+        );
+        r.close(&key).unwrap();
+        assert_eq!(r.live_count(), 0);
+    }
 
     #[test]
     fn actual_accepted_compact_limit_retains_real_successor_and_nochange_never_fakes_change() {

@@ -27,3 +27,6 @@ pub mod parity;
 
 #[cfg(feature = "boundary-cost-verification")]
 pub mod boundary_cost;
+
+#[cfg(feature = "ordinary-history-replay")]
+mod bridge_history;

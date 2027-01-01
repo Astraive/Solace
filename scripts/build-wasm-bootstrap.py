@@ -71,7 +71,7 @@ def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->
     for n in ("receipt-dir","toolchain-dir","wasm-bindgen-bin","bun-bin","cargo-cache-dir"):
         p.add_argument("--"+n,type=Path,required=True)
     if not parity_fixture and not boundary_cost_fixture:
-        p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
+        p.add_argument("--scope",choices=V.ALL_SCOPES,default=V.SCOPES[0])
     a=p.parse_args()
     PLAN=V.boundary_cost_fixture_plan() if boundary_cost_fixture else V.parity_fixture_plan() if parity_fixture else V.plan_for_scope(a.scope)
     scope=PLAN["staticManifest"]["scope"]
@@ -131,6 +131,15 @@ def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->
                 (ROOT/"crates/solace-wasm/browser/exchange.d.mts").read_bytes(),PLAN,pair,before["sourceRevision"])
             (dist/"solace-bootstrap.mjs").write_bytes(wrapper)
             (dist/"solace-bootstrap.d.mts").write_bytes(declaration)
+        elif scope==V.HISTORY_SCOPE:
+            # Sole explicit ordinary history opt-in; legacy artifact
+            # templates are unchanged and never select this feature.
+            spec=importlib.util.spec_from_file_location("history_wrapper",ROOT/"scripts/derive-wasm-history-wrapper.py")
+            derive=importlib.util.module_from_spec(spec);spec.loader.exec_module(derive)
+            wrapper,declaration=derive.derive((ROOT/"crates/solace-wasm/browser/bootstrap.mjs").read_bytes(),
+                (ROOT/"crates/solace-wasm/browser/exchange.d.mts").read_bytes(),PLAN,pair,before["sourceRevision"])
+            (dist/"solace-bootstrap.mjs").write_bytes(wrapper)
+            (dist/"solace-bootstrap.d.mts").write_bytes(declaration)
         elif parity_fixture:
             # Separate, test-only loader, never a product bridge wrapper.
             loader_dir=ROOT/"tests/browser/wasm"
@@ -158,7 +167,7 @@ def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->
         receipt["artifacts"]=[artifact(k,dist/p,out) for k,p in PLAN["artifactPaths"].items()]+[artifact("artifact-manifest",dist/"artifact-manifest.json",out),artifact("raw-rust-wasm",raw_copy,out)]
         receipt["manifestSha256"]=approved["manifestSha256"];receipt["buildPairId"]=pair
         receipt["expectedRecordSha256"]=hfile(expected);receipt["independentByteCheck"]=verified
-        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM011 measurement-only equivalent artifact; browser runtime Not run" if boundary_cost_fixture else "actual clean emitted WASM010 sealed synthetic verification-only artifact; browser runtime Not run" if parity_fixture else "actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run" if exchange_profile else "actual clean emitted WASM006 compact patch artifacts; browser runtime Not run" if patch_profile else "actual clean emitted WASM005 bounded dispatch control artifacts; browser runtime Not run" if dispatch_profile else "actual clean emitted WASM004 handle lifecycle artifacts; browser runtime Not run" if handle_profile else "actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
+        receipt["status"]="Pass";receipt["scope"]="actual clean emitted WASM015 ordinary explicit local history replay artifacts; browser runtime Not run" if scope==V.HISTORY_SCOPE else "actual clean emitted WASM011 measurement-only equivalent artifact; browser runtime Not run" if boundary_cost_fixture else "actual clean emitted WASM010 sealed synthetic verification-only artifact; browser runtime Not run" if parity_fixture else "actual clean emitted WASM007 explicit snapshot/portable exchange artifacts; browser runtime Not run" if exchange_profile else "actual clean emitted WASM006 compact patch artifacts; browser runtime Not run" if patch_profile else "actual clean emitted WASM005 bounded dispatch control artifacts; browser runtime Not run" if dispatch_profile else "actual clean emitted WASM004 handle lifecycle artifacts; browser runtime Not run" if handle_profile else "actual clean emitted WASM003 bootstrap artifacts; browser runtime Not run"
     except (RuntimeError,OSError,ValueError,subprocess.SubprocessError,V.Refusal) as e:
         receipt["reason"]=e.code if isinstance(e,V.Refusal) else str(e) if isinstance(e,RuntimeError) else type(e).__name__
         receipt["artifacts"]=[];receipt["status"]="Fail"

@@ -33,9 +33,13 @@ def manifest(plan, payloads):
 class SealedProfile(unittest.TestCase):
     def test_fixture_opt_in_cannot_select_product(self):
         self.assertEqual(len(V.SCOPES), 5)
+        self.assertEqual(len(V.ALL_SCOPES), 6)
         for scope in V.SCOPES:
-            plan = V.plan_for_scope(scope)
-            self.assertNotIn("--features", plan["cargoFlags"])
+            self.assertNotIn("--features", V.plan_for_scope(scope)["cargoFlags"])
+        history = V.plan_for_scope(V.HISTORY_SCOPE)
+        self.assertEqual(history["cargoFlags"], V.PLAN["cargoFlags"] + ["--features", "ordinary-history-replay"])
+        for scope in V.ALL_SCOPES:
+            self.assertNotIn("parity-verification", V.plan_for_scope(scope)["cargoFlags"])
         with self.assertRaisesRegex(V.Refusal, "unsupported-bootstrap-family"):
             V.plan_for_scope(SCOPE)
         plan = V.parity_fixture_plan()
@@ -51,7 +55,7 @@ class SealedProfile(unittest.TestCase):
         payloads = {path: b"synthetic" for path in parity["artifactPaths"].values()}
         m = manifest(parity, payloads)
         V.validate_manifest(m, parity)
-        for profile in V.SCOPES:
+        for profile in V.ALL_SCOPES:
             prod = V.plan_for_scope(profile)
             other = manifest(prod, payloads)
             with self.assertRaisesRegex(V.Refusal, "manifest-scope-or-version"):
