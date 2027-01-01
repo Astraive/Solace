@@ -1,0 +1,116 @@
+{
+  "base": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+  "baseTree": "8a3f29f07c5cb65f07fc50f9df07dd31d86dd1b9",
+  "exactAddedPaths": [
+    "examples/headless-editor/README.md",
+    "examples/headless-editor/build-consumer.mjs",
+    "examples/headless-editor/consumer.ts",
+    "examples/headless-editor/current-admission-v2.json",
+    "examples/headless-editor/history-type-negative.ts",
+    "examples/headless-editor/independent-expectation-v1.json",
+    "examples/headless-editor/resolve.mjs",
+    "examples/headless-editor/run-packed-headless.py",
+    "examples/headless-editor/tsconfig.json"
+  ],
+  "head": "2d6d70febdd01af7536f32ee622494194dbf41b7",
+  "hookInstall": {
+    "bytes": 55,
+    "sha256": "9f08151c94a104e257aa3fb3a4b33b2d0a6c887b036bfe48a4ad92852564f78a"
+  },
+  "logicalSlices": [
+    {
+      "changedBlobs": {
+        "examples/headless-editor/build-consumer.mjs": {
+          "blob": "b198ce2a5e41de1d3619acfc4fdcd40cdb9e5e9e",
+          "bytes": 1349,
+          "mode": "100644",
+          "sha256": "908c42a8c9718016738a57a7b4f49f0a78333006e2d22f931f3fbcf8a4fb62bd"
+        },
+        "examples/headless-editor/consumer.ts": {
+          "blob": "56f38fd7ca98f787fa296f7210b34122d19dd94c",
+          "bytes": 45341,
+          "mode": "100644",
+          "sha256": "7650969067196eae1c96fc49358ba60a5bde3b3c5fda4a811269b48963df2e86"
+        },
+        "examples/headless-editor/history-type-negative.ts": {
+          "blob": "15b37b558eb645bd5a8bdc0b5d0584aa182612a0",
+          "bytes": 441,
+          "mode": "100644",
+          "sha256": "6424c778b2df3c0f1bb3e62250ff73d309367417954fae5b04117df0a18c5c1e"
+        },
+        "examples/headless-editor/independent-expectation-v1.json": {
+          "blob": "97d6547d953c283f16785035cd2dab1ce6517234",
+          "bytes": 48822,
+          "mode": "100644",
+          "sha256": "ad59c3c9a8ade070341056d337c218242b00bb59cafe04ac38f96360bd01b9ba"
+        },
+        "examples/headless-editor/resolve.mjs": {
+          "blob": "cd0404da9415f837a83633ce0a0742262028411b",
+          "bytes": 1488,
+          "mode": "100644",
+          "sha256": "ed68e76bec5ca309bd2d97011c6a5226084065b30b1333dd178a0a65530a82bb"
+        },
+        "examples/headless-editor/tsconfig.json": {
+          "blob": "ce0fe963980f2de04dafff861f89781a37ab8cbd",
+          "bytes": 259,
+          "mode": "100644",
+          "sha256": "13599def94362a53db3e2eca0d47993d852180feadeb1edad696cbf5948f30ea"
+        }
+      },
+      "commit": "ddf1830a4bf178765ff554ff4471c9d824e21e3b",
+      "hookLog": {
+        "bytes": 539,
+        "sha256": "993c3219ebe1039bee10653f7863e33716f6943f5e2a489878fa187273f0c86f"
+      },
+      "message": "test(sdk): preserve original standalone history fixture [SDK-011]",
+      "parent": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+      "tree": "33b839dc2015dd66ddb26683ef320372a32552f8"
+    },
+    {
+      "changedBlobs": {
+        "examples/headless-editor/README.md": {
+          "blob": "0601d497980a51bbc76d1e434442d5c0b4e7a8cf",
+          "bytes": 4698,
+          "mode": "100644",
+          "sha256": "d9324623e327cb0dcffcd48ff0303dace89ad0c4338f6acc189c76a802e77865"
+        },
+        "examples/headless-editor/current-admission-v2.json": {
+          "blob": "46bfa5d2200c64dabb1c12169a55295ea438fb68",
+          "bytes": 14164,
+          "mode": "100644",
+          "sha256": "5c1b2d30b10d01837fd4afc24dfe941479c3fbfc5bcdf681711dd9a907c00176"
+        },
+        "examples/headless-editor/run-packed-headless.py": {
+          "blob": "9ce562e67bb82144c1682c34f75ea0afa2a3616f",
+          "bytes": 40614,
+          "mode": "100644",
+          "sha256": "b015c873f99c037cf27ec5814d463a190af73b9885b102926b139831fab1cdba"
+        }
+      },
+      "commit": "2d6d70febdd01af7536f32ee622494194dbf41b7",
+      "hookLog": {
+        "bytes": 351,
+        "sha256": "a1df121cbce2e6c469825ad3a1c36a965997304db9c9f6dfca59ddf487812448"
+      },
+      "message": "test(sdk): admit exact current accepted history artifacts [SDK-011]",
+      "parent": "ddf1830a4bf178765ff554ff4471c9d824e21e3b",
+      "tree": "200615be10088b14d1c47a4c17c65687e2b02569"
+    }
+  ],
+  "negativePreflight": {
+    "bytes": 2359,
+    "sha256": "a3357c7afff80fd907cad10d6f0837ae5389556bbd94db98163075fc5ea2ca73"
+  },
+  "originalFixturePins": {
+    "bytes": 939,
+    "sha256": "20e884f3df90233ed29a8233b39d464788a5e9847ec1cf41e5bed1f38c8d9a9b"
+  },
+  "positivePreflight": {
+    "bytes": 21524,
+    "sha256": "8b3a94a8d67e7bacc8b6cb7a7f60475c7bb28e17aacad10e9f1282d4d6128c34"
+  },
+  "schema": "solace.sdk011-current-example-source-v1",
+  "scope": "Two exact example-only source slices, nine added paths. Actual fresh M artifacts and read-only positive/negative controls passed, browser pending independent gate.",
+  "sourceClean": true,
+  "tree": "200615be10088b14d1c47a4c17c65687e2b02569"
+}

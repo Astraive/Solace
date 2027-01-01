@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "consumer.ts": {
+      "bytes": 45341,
+      "imports": [
+        {
+          "path": "solace-wasm-local-fixture",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "solace-sdk",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "solace-sdk",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "./consumer.mjs": {
+      "bytes": 41203,
+      "inputs": {
+        "consumer.ts": {
+          "bytesInOutput": 41135
+        }
+      },
+      "imports": [
+      ],
+      "exports": [
+        "readRunDiagnostic",
+        "runPackedHeadless"
+      ],
+      "entryPoint": "consumer.ts"
+    }
+  }
+}
