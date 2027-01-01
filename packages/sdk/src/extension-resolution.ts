@@ -1,10 +1,11 @@
-/** Optional, explicit dependency planning over the existing finite SDK
- * registration boundary. It cannot install packages, introduce schema
- * capabilities, call an extension or open a session. */
 import { registerExtensions, type ExtensionBindingCapabilities, type ExtensionManifest,
   type ExtensionRegistry, type RegistrationRefusalReason } from "./extensions.js";
 import type { BindingFactory } from "./session.js";
 import type { BindingCommandReply, CommandBatch } from "./commands.js";
+
+/** Optional, explicit dependency planning over the existing finite SDK
+ * registration boundary. It cannot install packages, introduce schema
+ * capabilities, call an extension or open a session. */
 
 export type ExtensionPeer = Readonly<{ id:string;kind:"required"|"optional";minRevision:number;maxRevision:number }>;
 export type ExtensionPlanEntry = Readonly<{manifest:ExtensionManifest;priority:number;peers:readonly ExtensionPeer[]}>;
@@ -128,7 +129,7 @@ function resolveCycles(remaining:readonly string[],dependencies:Map<string,Set<s
  * Among currently ready nodes, higher priority wins, then ASCII lexical
  * ID. These integer revisions are manifest revisions, not npm versions.
  * A complete read-only metadata plan is returned only with a genuine
- * existing registry from exactly that order. No previous session is taken
+ * existing registry in exactly that order. No previous session is taken
  * as an input or touched. Trusted external JS is not a security sandbox. */
 export function resolveExtensionPlan<I,V,E>(
   factory:BindingFactory<I,CommandBatch,BindingCommandReply,V,E>,
