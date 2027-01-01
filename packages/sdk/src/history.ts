@@ -157,7 +157,8 @@ function host(reason:LocalHistoryRefusalReason):LocalHistoryOutcome{return Objec
 function controls(value:CommandOptions):()=>void {
   const v=row(value,[],["authorize","cancelled"]);
   if("authorize" in v&&typeof v.authorize!=="function"||"cancelled" in v&&typeof v.cancelled!=="function")return bad();
-  const authorize=v.authorize as CommandOptions["authorize"],cancelled=v.cancelled as CommandOptions["cancelled"];
+  const authorize=typeof v.authorize==="function"?v.authorize:undefined;
+  const cancelled=typeof v.cancelled==="function"?v.cancelled:undefined;
   return () => {
     try{if(cancelled?.())throw new SessionLifecycleError("cancelled");}
     catch{throw new SessionLifecycleError("cancelled");}
