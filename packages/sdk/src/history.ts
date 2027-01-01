@@ -171,8 +171,12 @@ async function perform<C,R,V,E>(session:EditingSession<C,R,V,E>, expected:Bindin
   try{
     // The genuine session/capability gate precedes envelope inspection.
     const settled=await runCheckedHistoryOperation(session,()=>{
-      const request=Object.freeze({context:context(expected),action:one(action,["read","undo","redo","end-typing-run"])});
-      return {request,beforeEntry:controls(options)};
+      // All structural parsing here is pre-entry. A throwing caller proxy
+      // is malformed input, not evidence of a call or a committed change.
+      try {
+        const request=Object.freeze({context:context(expected),action:one(action,["read","undo","redo","end-typing-run"])});
+        return {request,beforeEntry:controls(options)};
+      } catch { return bad(); }
     },evaluate);
     const current=settled.current&&session.state==="ready"&&session.lastAdmittedContext===settled.baseline;
     const result=settled.value;

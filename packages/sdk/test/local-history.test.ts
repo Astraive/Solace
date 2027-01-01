@@ -132,6 +132,23 @@ test("legacy unsupported, forged owner and wrong scope/cancel/auth do not enter 
   expect(port.calls.length).toBe(0);expect(stream.view).toBe(same);await session.dispose();
 });
 
+test("throwing structural caller envelopes refuse before authority without an invented fence",async()=>{
+  const {port,session,stream,notifications}=await setup(),prior=stream.view,held=stream.context;
+  let traps=0;
+  const trap=()=>{traps++;throw Error("untrusted structural envelope");};
+  for(const handler of [{getPrototypeOf:trap},{ownKeys:trap},{getOwnPropertyDescriptor:trap}]){
+    const badContext=new Proxy(ctx("seed"),handler);
+    const badOptions=new Proxy({authorize:()=>true},handler);
+    expect(await readLocalHistory(session,badContext)).toEqual({kind:"host-refused",reason:"invalid-envelope"});
+    expect(await replayLocalHistory(session,ctx("seed"),"undo",badOptions)).toEqual({kind:"host-refused",reason:"invalid-envelope"});
+    expect(stream.view).toBe(prior);expect(stream.context).toBe(held);expect(stream.state).toBe("ready");
+    expect(notifications.map(x=>x.kind)).toEqual(["snapshot"]);
+    expect([port.calls.length,port.commands,port.captures]).toEqual([0,0,1]);
+  }
+  expect(traps).toBe(6);
+  expect((await readLocalHistory(session,ctx("seed"))).kind).toBe("history-state");
+  expect(port.calls.length).toBe(1);await session.dispose();
+});
 const requestOpen = {kind:"open",documentId:ctx("seed").documentId,input:null} as const;
 test("absent and explicitly undefined capability do not probe or block ordinary commands",async()=>{
   for(const explicit of [false,true]){
