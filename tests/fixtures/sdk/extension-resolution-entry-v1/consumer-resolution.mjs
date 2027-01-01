@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
+import { createHash } from "node:crypto";
 import * as sdk from "solace-sdk";
 
-const bank=JSON.parse(readFileSync(new URL("./resolver-independent.json",import.meta.url),"utf8"));
+const bankRaw=readFileSync(new URL("./resolver-independent.json",import.meta.url));
+const bank=JSON.parse(bankRaw.toString("utf8"));
+const currentSurface=JSON.parse(readFileSync(new URL("./resolver-current-root-surface.json",import.meta.url),"utf8"));
+assert.equal(currentSurface.schema,"solace.sdk013-current-additive-options-root-surface.v1");
+assert.deepEqual(currentSurface.originalIndependentBank,{bytes:bankRaw.length,sha256:createHash("sha256").update(bankRaw).digest("hex")});
+assert.deepEqual(currentSurface.historicalEntry,bank.expectedObservation.entry);
+assert.deepEqual(currentSurface.currentEntry,{...bank.expectedObservation.entry,
+  exactPublicRuntimeValues:30,exactPublicTypes:132,packageRoles:13});
 const common=bank.manifestCommon;
 const scope=common.compatibility;
 const declaration={scope,blocks:["paragraph"],operations:["replace-text"],codecDirections:[],presentation:[]};
@@ -110,6 +118,9 @@ const entry={namedResolverValue:typeof sdk.resolveExtensionPlan==="function"?sdk
   exactPublicRuntimeValues:Object.keys(sdk).length,exactPublicTypes:types.length,packageRoles:pkg.files.length+1};
 assert.equal(typeof globalThis.document,"undefined");
 assert.equal(typeof globalThis.window,"undefined");
+for(const name of currentSurface.addedValues)assert(Object.keys(sdk).includes(name));
+for(const name of currentSurface.addedTypes)assert(types.includes(name));
+assert(pkg.files.includes(currentSurface.addedDeclaration));
 const body={positive,prior:priorObservation,entry};
-assert.deepEqual(body,bank.expectedObservation);
+assert.deepEqual(body,{...bank.expectedObservation,entry:currentSurface.currentEntry});
 console.log(JSON.stringify({...body,runtime:process.versions.bun?"bun":"node"}));
