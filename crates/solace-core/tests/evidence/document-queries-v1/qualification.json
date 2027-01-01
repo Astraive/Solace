@@ -1,0 +1,476 @@
+{
+  "actualCommands": {
+    "existing": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--test",
+      "snapshot",
+      "--test",
+      "tree_validation",
+      "--test",
+      "text_offsets",
+      "--",
+      "--test-threads=1"
+    ],
+    "fmt": [
+      "rustfmt",
+      "--check",
+      "--edition",
+      "2024",
+      "--config",
+      "skip_children=true",
+      "crates/solace-core/src/document_queries.rs",
+      "crates/solace-core/src/lib.rs",
+      "crates/solace-core/tests/document_queries.rs"
+    ],
+    "query": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--test",
+      "document_queries",
+      "--",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "strict": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "-p",
+      "solace-core",
+      "--lib",
+      "--test",
+      "document_queries",
+      "--",
+      "-D",
+      "warnings"
+    ]
+  },
+  "actualLogPins": {
+    "current/existing-regressions": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 2699,
+        "sha256": "34865cf25d1bca8623274c8072a007dae678a6d971ce842abe4c69d6cc0bde01"
+      }
+    },
+    "current/fmt": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "current/query": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 18361,
+        "sha256": "0abeda431143494c9ebaa9b5c1b98dd0da9e65b09813d297338539fff8330dd3"
+      }
+    },
+    "current/strict": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 186,
+        "sha256": "fcc72d446f340d0ec79e266d9b3450ac541305bece2b6b2f6091273404dbca6b"
+      }
+    },
+    "prior/existing-regressions": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 2813,
+        "sha256": "191d59542655464332836499b1453df4b1ef53496553e03136dd04a8271c0c48"
+      }
+    },
+    "prior/fmt": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "prior/green": {
+      "actualExit": 0,
+      "originalLog": {
+        "bytes": 18361,
+        "sha256": "953fed74889c1201908935e6c485e229b796aac72a29acffa6594d133ed1ded0"
+      }
+    },
+    "prior/red": {
+      "actualExit": 101,
+      "originalLog": {
+        "bytes": 545,
+        "sha256": "b3443c376f34ff946eb56fa37d8ae8236a5a728e5b4584bf68d65023c4b576fd"
+      }
+    },
+    "prior/strict": {
+      "actualExit": 101,
+      "originalLog": {
+        "bytes": 1194,
+        "sha256": "c3d5663022c4819904ba0f64c55333a6ac8eaae04e73b74b2f5a5f740f71c97e"
+      }
+    }
+  },
+  "actualNativeExecutablePinOnly": {
+    "bytes": 17026080,
+    "sha256": "af6e65d05a8b129610f7698d00283f4d63e675b632a1ee1ab5fcf76d9b66283b"
+  },
+  "actualSource": {
+    "acceptedBase": "e11592639546be44c135a79c6ab6b26ce0d97147",
+    "acceptedBaseTree": "84f13d08df47ab43613faeb29334e45d35c6a86d",
+    "acceptedCoreInventory": {
+      "count": 74,
+      "sha256": "b9a283af5e6aaae2376a81fbaf1d3fa76752dde52bf5de1536538905bdc288c8",
+      "unchangedModeBlobPath": true
+    },
+    "incomingDisjointPaths": 53,
+    "locksUnchangedBeforeAfter": true,
+    "measuredRevision": "29f406617890f8d8afbde7ab4095b0d250417ca7",
+    "measuredTree": "84ed05f9174757527c14214ad4ad277623010644",
+    "observedCurrentMainAtMetadata": "2daa3951b26371431be1cb8fa6cff878cb618a2a",
+    "observedCurrentMainTree": "a4a345ef2c965ae1a1beda69192d88359ca81490",
+    "preEvidenceTopicNormalProjection": "46e833487bee2432e11e73594871e590af13a8c3",
+    "sourceCleanBeforeAfter": true,
+    "sourceFiles": {
+      "crates/solace-core/src/document_queries.rs": {
+        "blob": "c2cb32fdf06ab64d14e28b43c6e37a3e1eb95c30",
+        "bytes": 20952,
+        "mode": "100644",
+        "sha256": "dcb110dd5588dc6c0190c1dd06e1854b15e8ca3a4cae1049a3d4bef19d1a213d"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "blob": "c917d5eb66362d9e2828776260b1b3de826d1119",
+        "bytes": 3040,
+        "mode": "100644",
+        "sha256": "fdca5ae93f539b32b5dbb868e799161116f3a8392b1b1eb4b32d1665d0e1070a"
+      },
+      "crates/solace-core/tests/document_queries.rs": {
+        "blob": "be81cc00f00ebade6cec4a635c31cae4876b7cba",
+        "bytes": 49261,
+        "mode": "100644",
+        "sha256": "8f89a8bce3a5cd7079370331f176646d7e67abadefff4a90adb02c8b2cbad13e"
+      }
+    },
+    "unchangedLocks": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      }
+    }
+  },
+  "actualToolBinaryPins": {
+    "cargo": {
+      "bytes": 36719680,
+      "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+    },
+    "cargo-clippy": {
+      "bytes": 1212216,
+      "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+    },
+    "clippy-driver": {
+      "bytes": 15857152,
+      "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+    },
+    "rustc": {
+      "bytes": 646312,
+      "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+    },
+    "rustdoc": {
+      "bytes": 12645816,
+      "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+    },
+    "rustfmt": {
+      "bytes": 5405816,
+      "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+    }
+  },
+  "actualToolVersions": {
+    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)\n",
+    "clippy": "clippy 0.1.101 (4fe83d837d 2026-12-22)\n",
+    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8\n",
+    "rustfmt": "rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)\n"
+  },
+  "actualVerifiedLockedNativeArchives": {
+    "archiveCount": 20,
+    "archivePins": {
+      "block-buffer-0.12.3.crate": {
+        "bytes": 16321,
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+      },
+      "bumpalo-3.20.4.crate": {
+        "bytes": 99233,
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+      },
+      "cfg-if-1.0.5.crate": {
+        "bytes": 9578,
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      "cpufeatures-0.3.2.crate": {
+        "bytes": 26299,
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+      },
+      "crypto-common-0.2.2.crate": {
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      "digest-0.11.3.crate": {
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      "hybrid-array-0.4.16.crate": {
+        "bytes": 37092,
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+      },
+      "libc-0.2.192.crate": {
+        "bytes": 866801,
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+      },
+      "proc-macro2-1.0.113.crate": {
+        "bytes": 60603,
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
+      },
+      "quote-1.0.47.crate": {
+        "bytes": 31622,
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      "rustversion-1.0.23.crate": {
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      "sha2-0.11.3.crate": {
+        "bytes": 33999,
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+      },
+      "syn-3.0.12.crate": {
+        "bytes": 314569,
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+      },
+      "typenum-1.20.1.crate": {
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      "unicode-ident-1.0.27.crate": {
+        "bytes": 48807,
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      "unicode-segmentation-1.13.3.crate": {
+        "bytes": 112325,
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+      },
+      "wasm-bindgen-0.2.131.crate": {
+        "bytes": 85905,
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+      },
+      "wasm-bindgen-macro-0.2.131.crate": {
+        "bytes": 9627,
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+      },
+      "wasm-bindgen-macro-support-0.2.131.crate": {
+        "bytes": 130896,
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+      },
+      "wasm-bindgen-shared-0.2.131.crate": {
+        "bytes": 13715,
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+      }
+    },
+    "bytes": 2068288,
+    "isolatedCopy": true,
+    "lockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+  },
+  "currentResults": {
+    "actualCheckedOperations": 2,
+    "actualContextHistoryQueuesPreserved": true,
+    "fmtExit": 0,
+    "namedTestsFailed": 0,
+    "namedTestsPassed": 2,
+    "nativeOnly": true,
+    "observedMarkerCounts": {
+      "CORE036_ACTUAL": 1,
+      "CORE036_CURSOR": 48,
+      "CORE036_DIRECT": 7,
+      "CORE036_MARK": 13,
+      "CORE036_NEIGHBOR": 10,
+      "CORE036_PRESERVATION": 1,
+      "CORE036_REFUSAL": 27
+    },
+    "originalRevision": 0,
+    "queryWorkOffOrdinaryEditPath": true,
+    "retainedOldCaptureReadableForExactHistoricalExpectation": true,
+    "sameLexicalForeignLineageRefused": true,
+    "snapshotTestsPassed": 4,
+    "staleAndForeignExpectedContextsRefused": true,
+    "strictExit": 0,
+    "successorRevision": 1,
+    "textOffsetTestsPassed": 10,
+    "treeValidationTestsPassed": 10
+  },
+  "distinctPriorActual": {
+    "correctedMeasured": {
+      "revision": "29f406617890f8d8afbde7ab4095b0d250417ca7",
+      "scope": "Only test helper tuple grouping; independent flattened all13 mark and10 neighbor exact original argument tokens modulo format/trailing commas, both assertion bodies exact, module/lib byte-identical; fresh actual full scoped run."
+    },
+    "firstGreen": {
+      "existingRegressionTests": 24,
+      "nativeQueryTests": 2,
+      "revision": "8ea78a53db240a5dd00cfe35f94473730a0a0446",
+      "status": "Pass",
+      "tree": "759668de511d7fd14f9b2290e80e0687edb8d5d4"
+    },
+    "firstStrict": {
+      "reason": "Actual Clippy -D warnings rejected only two test helper argument counts (mark_case 11/7; neighbor_case 8/7). No library diagnostic. No lint suppression.",
+      "revision": "8ea78a53db240a5dd00cfe35f94473730a0a0446",
+      "status": "Fail"
+    },
+    "testFirstRed": {
+      "reason": "Actual E0432 unresolved import solace_core::document_queries (missing new module).",
+      "revision": "2c142c70e7264c13993366ccceafbee080f1a75a",
+      "status": "Fail",
+      "tree": "4a92a1c9303d17d4e788b2e8ae3a008331ce54c4"
+    }
+  },
+  "independentExpectationBank": {
+    "acceptedInputPins": {
+      "Cargo.lock": {
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "mode": "100644",
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "crates/solace-core/Cargo.toml": {
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "mode": "100644",
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "crates/solace-core/src/block_schema.rs": {
+        "blob": "1075adf2c6af934d2dbbe8e51878fa3f8afd1633",
+        "bytes": 27908,
+        "mode": "100644",
+        "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+      },
+      "crates/solace-core/src/block_store.rs": {
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "mode": "100644",
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "blob": "079bbbb40b51765879d2be338be5a9aa04c2381f",
+        "bytes": 3014,
+        "mode": "100644",
+        "sha256": "66591c69ede3c25ca89b36960dea33db908aa831330746ef87b2f3cdaa84a178"
+      },
+      "crates/solace-core/src/model.rs": {
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "mode": "100644",
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "mode": "100644",
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/src/snapshot.rs": {
+        "blob": "3ef1ed468aa88e76b7850d5c00137b3c7b862394",
+        "bytes": 1911,
+        "mode": "100644",
+        "sha256": "4616b1cc780d78208611732eccefb2fff44cbf4a4bbf479c7ca259a1dbe7face"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "mode": "100644",
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "mode": "100644",
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "mode": "100644",
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "blob": "4873be647115d2af0697390e1125afa44211ea26",
+        "bytes": 33173,
+        "mode": "100644",
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      "crates/solace-core/tests/snapshot.rs": {
+        "blob": "87b2f6ef7132e9c186e430d397db2b5065ce0fc9",
+        "bytes": 24992,
+        "mode": "100644",
+        "sha256": "e14672161a4d8127c96919e83c79f89c3a6c34ea4b4f7144ccf1b14922bf61b5"
+      },
+      "crates/solace-core/tests/text_offsets.rs": {
+        "blob": "53c98dac19ccd1203507a65aafc287f90bc930d3",
+        "bytes": 9332,
+        "mode": "100644",
+        "sha256": "52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25"
+      },
+      "docs/architecture/contracts/document-semantics.md": {
+        "blob": "116503b02a81fac3b40fcd246e8976c5abe4d16f",
+        "bytes": 9729,
+        "mode": "100644",
+        "sha256": "2430bffd61866fc5003bb01600a932370ae3aac5336b392dbab97ef62d3e056d"
+      },
+      "docs/architecture/contracts/selection-offsets.md": {
+        "blob": "952e67c2fa8859da982e45c6c9a71d4e99fc7cbc",
+        "bytes": 13676,
+        "mode": "100644",
+        "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+      }
+    },
+    "bytes": 47738,
+    "counts": {
+      "cursors": 59,
+      "direct": 7,
+      "extraFlatCapCalibrations": 2,
+      "neighbors": 10,
+      "refusals": 27
+    },
+    "sha256": "a74b74cb60ac6b079bcba2834f3905ba326856ed5ca304e45ef401ab6b431fb0",
+    "status": "Not run, expected-only independent literal authored before test source"
+  },
+  "independentReview": {
+    "DOC": "Independent narrow test-only correction flattened all13 mark/10 neighbor helper invocations and exact retained assertion bodies, no product change or lint suppression; no duplicate runtime.",
+    "QA": "Independent expected bank, prospective source gate and both narrow tuple correction and actual current all107 markers compared with literal cases; exact 20 actual locked archive copies, source/lock preservation and current checks; no duplicate runtime."
+  },
+  "issue": 144,
+  "retention": "Original actual raw logs remain private; complete extent/hash/actual exit recorded. No absolute private path or executable/vendor artifacts distributed.",
+  "schema": "solace.core036-native-revisioned-query-qualification-v1",
+  "scope": "No model/ordinary edit code or dependency/lock changes; no SDK, WASM, wire, native device, browser, visual caret, global indexing, performance or full S6 claim.",
+  "selectedActualSafeMarkerStream": {
+    "byteEqualEarlierActualSelectedMarkerStream": true,
+    "bytes": 17723,
+    "markerCount": 107,
+    "markerText": "CORE036_ACTUAL checked_operations=2 revision=0->1 same_lineage=true\nCORE036_DIRECT on=old parent=G1 result=Root\nCORE036_DIRECT on=old parent=H2 result=G3\nCORE036_DIRECT on=old parent=P2 result=G1\nCORE036_DIRECT on=fresh parent=P2 result=G2\nCORE036_DIRECT revision=0 block=P1 kind=Paragraph text_bytes=20 runs=2\nCORE036_DIRECT revision=1 block=P1 kind=Paragraph text_bytes=21 runs=2\nCORE036_DIRECT revision=0 block=H1 kind=Heading text_bytes=5 runs=0\nCORE036_CURSOR case=root revision=0 result=[\"G1\", \"H1\", \"G2\"] visits=3 terminal=Complete sticky=true\nCORE036_CURSOR case=g1 revision=0 result=[\"P1\", \"G3\", \"P2\"] visits=3 terminal=Complete sticky=true\nCORE036_CURSOR case=g3 revision=0 result=[\"H2\"] visits=1 terminal=Complete sticky=true\nCORE036_CURSOR case=g2 revision=0 result=[\"P3\"] visits=1 terminal=Complete sticky=true\nCORE036_CURSOR case=leaf revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=child-result-cap revision=0 result=[\"P1\"] visits=1 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=child-work-cap revision=0 result=[\"P1\"] visits=1 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=child-cap-priority revision=0 result=[\"P1\"] visits=1 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=child-exact-cap revision=0 result=[\"P1\", \"G3\", \"P2\"] visits=3 terminal=Complete sticky=true\nCORE036_CURSOR case=nonempty-results-zero revision=0 result=[] visits=0 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=nonempty-work-zero revision=0 result=[] visits=0 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=h2-ancestors revision=0 result=[\"G3\", \"G1\"] visits=2 terminal=Complete sticky=true\nCORE036_CURSOR case=g1-root-excluded revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=p3-ancestors revision=0 result=[\"G2\"] visits=1 terminal=Complete sticky=true\nCORE036_CURSOR case=ancestor-result-cap revision=0 result=[\"G3\"] visits=1 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=ancestor-work-cap revision=0 result=[\"G3\"] visits=1 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=old-all revision=0 result=[\"G1\", \"P1\", \"G3\", \"H2\", \"P2\", \"H1\", \"G2\", \"P3\"] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=old-subrange revision=0 result=[\"G3\", \"H2\", \"P2\", \"H1\"] visits=4 terminal=Complete sticky=true\nCORE036_CURSOR case=empty-range revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=empty-end revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=preorder-result-two revision=0 result=[\"G3\", \"H2\"] visits=2 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=preorder-work-two revision=0 result=[\"G3\", \"H2\"] visits=2 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=preorder-exact-end revision=0 result=[\"G2\", \"P3\"] visits=2 terminal=Complete sticky=true\nCORE036_CURSOR case=desc-depth0 revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=desc-depth1 revision=0 result=[\"P1\", \"G3\", \"P2\"] visits=3 terminal=Complete sticky=true\nCORE036_CURSOR case=desc-depth2 revision=0 result=[\"P1\", \"G3\", \"H2\", \"P2\"] visits=4 terminal=Complete sticky=true\nCORE036_CURSOR case=desc-depth128 revision=0 result=[\"P1\", \"G3\", \"H2\", \"P2\"] visits=4 terminal=Complete sticky=true\nCORE036_CURSOR case=leaf-none revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_CURSOR case=desc-work-cap revision=0 result=[\"P1\"] visits=1 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=desc-heading-filter revision=0 result=[\"H2\"] visits=4 terminal=Complete sticky=true\nCORE036_CURSOR case=paragraphs revision=0 result=[\"P1\", \"P2\", \"P3\"] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=heading2 revision=0 result=[\"H1\"] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=heading3 revision=0 result=[\"H2\"] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=heading2-cap-remaining revision=0 result=[\"H1\"] visits=6 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=paragraph-emphasis revision=0 result=[\"P1\", \"P3\"] visits=11 terminal=Complete sticky=true\nCORE036_CURSOR case=bold revision=0 result=[\"P1\"] visits=10 terminal=Complete sticky=true\nCORE036_CURSOR case=emphasis revision=0 result=[\"P1\", \"P3\"] visits=11 terminal=Complete sticky=true\nCORE036_CURSOR case=filter-kind-before-mark revision=0 result=[] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=work-before-mark1 revision=0 result=[] visits=2 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=work-before-mark2 revision=0 result=[] visits=3 terminal=WorkBudget sticky=true\nCORE036_CURSOR case=result-after-mark2 revision=0 result=[\"P1\"] visits=4 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=fresh-all revision=1 result=[\"G1\", \"P1\", \"G3\", \"H2\", \"H1\", \"G2\", \"P3\", \"P2\"] visits=8 terminal=Complete sticky=true\nCORE036_CURSOR case=fresh-g1 revision=1 result=[\"P1\", \"G3\"] visits=2 terminal=Complete sticky=true\nCORE036_CURSOR case=fresh-g2 revision=1 result=[\"P3\", \"P2\"] visits=2 terminal=Complete sticky=true\nCORE036_CURSOR case=fresh-p2-ancestors revision=1 result=[\"G2\"] visits=1 terminal=Complete sticky=true\nCORE036_CURSOR case=old-p2-ancestors revision=0 result=[\"G1\"] visits=1 terminal=Complete sticky=true\nCORE036_MARK case=full-marks revision=0 result=[(4, 15, [Bold]), (15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=cross-tag-range revision=0 result=[(4, 15, [Bold]), (15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=narrow-not-clipped revision=0 result=[(15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=first-not-clipped revision=0 result=[(4, 15, [Bold])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=filter-emphasis revision=0 result=[(15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=filter-bold revision=0 result=[(4, 15, [Bold]), (15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=suffix-no-match revision=0 result=[] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=valid-empty revision=0 result=[] visits=0 terminal=Complete sticky=true\nCORE036_MARK case=mark-result1 revision=0 result=[(4, 15, [Bold])] visits=1 terminal=ResultLimit sticky=true\nCORE036_MARK case=mark-work1 revision=0 result=[(4, 15, [Bold])] visits=1 terminal=WorkBudget sticky=true\nCORE036_MARK case=mark-filter-work1 revision=0 result=[] visits=1 terminal=WorkBudget sticky=true\nCORE036_MARK case=mark-exact-end revision=0 result=[(4, 15, [Bold]), (15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_MARK case=fresh-retained-mark revision=1 result=[(4, 15, [Bold]), (15, 19, [Bold, Emphasis])] visits=2 terminal=Complete sticky=true\nCORE036_NEIGHBOR case=root-middle previous=Some(\"G1\") next=Some(\"G2\") visits=2 terminal=Complete\nCORE036_NEIGHBOR case=root-first previous=None next=Some(\"H1\") visits=1 terminal=Complete\nCORE036_NEIGHBOR case=root-last previous=Some(\"H1\") next=None visits=3 terminal=Complete\nCORE036_NEIGHBOR case=g3-middle previous=Some(\"P1\") next=Some(\"P2\") visits=2 terminal=Complete\nCORE036_NEIGHBOR case=p2-last previous=Some(\"G3\") next=None visits=3 terminal=Complete\nCORE036_NEIGHBOR case=single-h2 previous=None next=None visits=1 terminal=Complete\nCORE036_NEIGHBOR case=exhausted previous=None next=None visits=2 terminal=WorkBudget\nCORE036_NEIGHBOR case=zero previous=None next=None visits=0 terminal=WorkBudget\nCORE036_NEIGHBOR case=fresh-p2 previous=Some(\"P3\") next=None visits=2 terminal=Complete\nCORE036_NEIGHBOR case=fresh-g3 previous=Some(\"P1\") next=None visits=2 terminal=Complete\nCORE036_REFUSAL case=schema-mismatch reason=SchemaMismatch\nCORE036_REFUSAL case=profile-mismatch reason=ProfileMismatch\nCORE036_REFUSAL case=foreign-doc reason=ForeignContext\nCORE036_REFUSAL case=foreign-same-lexical-lineage reason=ForeignContext\nCORE036_REFUSAL case=stale-old-capture-with-new-expected reason=StaleRevision\nCORE036_REFUSAL case=stale-new-capture-with-old-expected reason=StaleRevision\nCORE036_REFUSAL case=unknown-block reason=UnknownBlock\nCORE036_REFUSAL case=unknown-parent reason=UnknownBlock\nCORE036_REFUSAL case=unknown-children reason=UnknownBlock\nCORE036_REFUSAL case=unknown-ancestors reason=UnknownBlock\nCORE036_REFUSAL case=unknown-neighbors reason=UnknownBlock\nCORE036_REFUSAL case=unknown-descendants reason=UnknownBlock\nCORE036_REFUSAL case=preorder-reversed reason=InvalidRange\nCORE036_REFUSAL case=preorder-over reason=InvalidRange\nCORE036_REFUSAL case=depth-over reason=InvalidBudget\nCORE036_REFUSAL case=work-over reason=InvalidBudget\nCORE036_REFUSAL case=result-over reason=InvalidBudget\nCORE036_REFUSAL case=mid-utf8-scalar reason=Offset(NotScalarBoundary)\nCORE036_REFUSAL case=mid-utf16-surrogate reason=Offset(NotScalarBoundary)\nCORE036_REFUSAL case=mid-zwj-cluster reason=Offset(NotGraphemeBoundary)\nCORE036_REFUSAL case=mid-combining reason=Offset(NotGraphemeBoundary)\nCORE036_REFUSAL case=outside-egc reason=Offset(OffsetOutsideText)\nCORE036_REFUSAL case=reverse-marks reason=InvalidRange\nCORE036_REFUSAL case=group-mark reason=UnsupportedBlock\nCORE036_REFUSAL case=text-budget-under reason=TextBudget\nCORE036_REFUSAL case=fresh-text-budget-under reason=TextBudget\nCORE036_REFUSAL case=text-budget-over reason=InvalidBudget\nCORE036_PRESERVATION historical=true current=true context=true history=true queues=true\nCORE036_CURSOR case=flat-513 revision=0 result=[\"P000\", \"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P012\", \"P013\", \"P014\", \"P015\", \"P016\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\", \"P023\", \"P024\", \"P025\", \"P026\", \"P027\", \"P028\", \"P029\", \"P030\", \"P031\", \"P032\", \"P033\", \"P034\", \"P035\", \"P036\", \"P037\", \"P038\", \"P039\", \"P040\", \"P041\", \"P042\", \"P043\", \"P044\", \"P045\", \"P046\", \"P047\", \"P048\", \"P049\", \"P050\", \"P051\", \"P052\", \"P053\", \"P054\", \"P055\", \"P056\", \"P057\", \"P058\", \"P059\", \"P060\", \"P061\", \"P062\", \"P063\", \"P064\", \"P065\", \"P066\", \"P067\", \"P068\", \"P069\", \"P070\", \"P071\", \"P072\", \"P073\", \"P074\", \"P075\", \"P076\", \"P077\", \"P078\", \"P079\", \"P080\", \"P081\", \"P082\", \"P083\", \"P084\", \"P085\", \"P086\", \"P087\", \"P088\", \"P089\", \"P090\", \"P091\", \"P092\", \"P093\", \"P094\", \"P095\", \"P096\", \"P097\", \"P098\", \"P099\", \"P100\", \"P101\", \"P102\", \"P103\", \"P104\", \"P105\", \"P106\", \"P107\", \"P108\", \"P109\", \"P110\", \"P111\", \"P112\", \"P113\", \"P114\", \"P115\", \"P116\", \"P117\", \"P118\", \"P119\", \"P120\", \"P121\", \"P122\", \"P123\", \"P124\", \"P125\", \"P126\", \"P127\", \"P128\", \"P129\", \"P130\", \"P131\", \"P132\", \"P133\", \"P134\", \"P135\", \"P136\", \"P137\", \"P138\", \"P139\", \"P140\", \"P141\", \"P142\", \"P143\", \"P144\", \"P145\", \"P146\", \"P147\", \"P148\", \"P149\", \"P150\", \"P151\", \"P152\", \"P153\", \"P154\", \"P155\", \"P156\", \"P157\", \"P158\", \"P159\", \"P160\", \"P161\", \"P162\", \"P163\", \"P164\", \"P165\", \"P166\", \"P167\", \"P168\", \"P169\", \"P170\", \"P171\", \"P172\", \"P173\", \"P174\", \"P175\", \"P176\", \"P177\", \"P178\", \"P179\", \"P180\", \"P181\", \"P182\", \"P183\", \"P184\", \"P185\", \"P186\", \"P187\", \"P188\", \"P189\", \"P190\", \"P191\", \"P192\", \"P193\", \"P194\", \"P195\", \"P196\", \"P197\", \"P198\", \"P199\", \"P200\", \"P201\", \"P202\", \"P203\", \"P204\", \"P205\", \"P206\", \"P207\", \"P208\", \"P209\", \"P210\", \"P211\", \"P212\", \"P213\", \"P214\", \"P215\", \"P216\", \"P217\", \"P218\", \"P219\", \"P220\", \"P221\", \"P222\", \"P223\", \"P224\", \"P225\", \"P226\", \"P227\", \"P228\", \"P229\", \"P230\", \"P231\", \"P232\", \"P233\", \"P234\", \"P235\", \"P236\", \"P237\", \"P238\", \"P239\", \"P240\", \"P241\", \"P242\", \"P243\", \"P244\", \"P245\", \"P246\", \"P247\", \"P248\", \"P249\", \"P250\", \"P251\", \"P252\", \"P253\", \"P254\", \"P255\", \"P256\", \"P257\", \"P258\", \"P259\", \"P260\", \"P261\", \"P262\", \"P263\", \"P264\", \"P265\", \"P266\", \"P267\", \"P268\", \"P269\", \"P270\", \"P271\", \"P272\", \"P273\", \"P274\", \"P275\", \"P276\", \"P277\", \"P278\", \"P279\", \"P280\", \"P281\", \"P282\", \"P283\", \"P284\", \"P285\", \"P286\", \"P287\", \"P288\", \"P289\", \"P290\", \"P291\", \"P292\", \"P293\", \"P294\", \"P295\", \"P296\", \"P297\", \"P298\", \"P299\", \"P300\", \"P301\", \"P302\", \"P303\", \"P304\", \"P305\", \"P306\", \"P307\", \"P308\", \"P309\", \"P310\", \"P311\", \"P312\", \"P313\", \"P314\", \"P315\", \"P316\", \"P317\", \"P318\", \"P319\", \"P320\", \"P321\", \"P322\", \"P323\", \"P324\", \"P325\", \"P326\", \"P327\", \"P328\", \"P329\", \"P330\", \"P331\", \"P332\", \"P333\", \"P334\", \"P335\", \"P336\", \"P337\", \"P338\", \"P339\", \"P340\", \"P341\", \"P342\", \"P343\", \"P344\", \"P345\", \"P346\", \"P347\", \"P348\", \"P349\", \"P350\", \"P351\", \"P352\", \"P353\", \"P354\", \"P355\", \"P356\", \"P357\", \"P358\", \"P359\", \"P360\", \"P361\", \"P362\", \"P363\", \"P364\", \"P365\", \"P366\", \"P367\", \"P368\", \"P369\", \"P370\", \"P371\", \"P372\", \"P373\", \"P374\", \"P375\", \"P376\", \"P377\", \"P378\", \"P379\", \"P380\", \"P381\", \"P382\", \"P383\", \"P384\", \"P385\", \"P386\", \"P387\", \"P388\", \"P389\", \"P390\", \"P391\", \"P392\", \"P393\", \"P394\", \"P395\", \"P396\", \"P397\", \"P398\", \"P399\", \"P400\", \"P401\", \"P402\", \"P403\", \"P404\", \"P405\", \"P406\", \"P407\", \"P408\", \"P409\", \"P410\", \"P411\", \"P412\", \"P413\", \"P414\", \"P415\", \"P416\", \"P417\", \"P418\", \"P419\", \"P420\", \"P421\", \"P422\", \"P423\", \"P424\", \"P425\", \"P426\", \"P427\", \"P428\", \"P429\", \"P430\", \"P431\", \"P432\", \"P433\", \"P434\", \"P435\", \"P436\", \"P437\", \"P438\", \"P439\", \"P440\", \"P441\", \"P442\", \"P443\", \"P444\", \"P445\", \"P446\", \"P447\", \"P448\", \"P449\", \"P450\", \"P451\", \"P452\", \"P453\", \"P454\", \"P455\", \"P456\", \"P457\", \"P458\", \"P459\", \"P460\", \"P461\", \"P462\", \"P463\", \"P464\", \"P465\", \"P466\", \"P467\", \"P468\", \"P469\", \"P470\", \"P471\", \"P472\", \"P473\", \"P474\", \"P475\", \"P476\", \"P477\", \"P478\", \"P479\", \"P480\", \"P481\", \"P482\", \"P483\", \"P484\", \"P485\", \"P486\", \"P487\", \"P488\", \"P489\", \"P490\", \"P491\", \"P492\", \"P493\", \"P494\", \"P495\", \"P496\", \"P497\", \"P498\", \"P499\", \"P500\", \"P501\", \"P502\", \"P503\", \"P504\", \"P505\", \"P506\", \"P507\", \"P508\", \"P509\", \"P510\", \"P511\"] visits=512 terminal=ResultLimit sticky=true\nCORE036_CURSOR case=flat-512 revision=0 result=[\"P000\", \"P001\", \"P002\", \"P003\", \"P004\", \"P005\", \"P006\", \"P007\", \"P008\", \"P009\", \"P010\", \"P011\", \"P012\", \"P013\", \"P014\", \"P015\", \"P016\", \"P017\", \"P018\", \"P019\", \"P020\", \"P021\", \"P022\", \"P023\", \"P024\", \"P025\", \"P026\", \"P027\", \"P028\", \"P029\", \"P030\", \"P031\", \"P032\", \"P033\", \"P034\", \"P035\", \"P036\", \"P037\", \"P038\", \"P039\", \"P040\", \"P041\", \"P042\", \"P043\", \"P044\", \"P045\", \"P046\", \"P047\", \"P048\", \"P049\", \"P050\", \"P051\", \"P052\", \"P053\", \"P054\", \"P055\", \"P056\", \"P057\", \"P058\", \"P059\", \"P060\", \"P061\", \"P062\", \"P063\", \"P064\", \"P065\", \"P066\", \"P067\", \"P068\", \"P069\", \"P070\", \"P071\", \"P072\", \"P073\", \"P074\", \"P075\", \"P076\", \"P077\", \"P078\", \"P079\", \"P080\", \"P081\", \"P082\", \"P083\", \"P084\", \"P085\", \"P086\", \"P087\", \"P088\", \"P089\", \"P090\", \"P091\", \"P092\", \"P093\", \"P094\", \"P095\", \"P096\", \"P097\", \"P098\", \"P099\", \"P100\", \"P101\", \"P102\", \"P103\", \"P104\", \"P105\", \"P106\", \"P107\", \"P108\", \"P109\", \"P110\", \"P111\", \"P112\", \"P113\", \"P114\", \"P115\", \"P116\", \"P117\", \"P118\", \"P119\", \"P120\", \"P121\", \"P122\", \"P123\", \"P124\", \"P125\", \"P126\", \"P127\", \"P128\", \"P129\", \"P130\", \"P131\", \"P132\", \"P133\", \"P134\", \"P135\", \"P136\", \"P137\", \"P138\", \"P139\", \"P140\", \"P141\", \"P142\", \"P143\", \"P144\", \"P145\", \"P146\", \"P147\", \"P148\", \"P149\", \"P150\", \"P151\", \"P152\", \"P153\", \"P154\", \"P155\", \"P156\", \"P157\", \"P158\", \"P159\", \"P160\", \"P161\", \"P162\", \"P163\", \"P164\", \"P165\", \"P166\", \"P167\", \"P168\", \"P169\", \"P170\", \"P171\", \"P172\", \"P173\", \"P174\", \"P175\", \"P176\", \"P177\", \"P178\", \"P179\", \"P180\", \"P181\", \"P182\", \"P183\", \"P184\", \"P185\", \"P186\", \"P187\", \"P188\", \"P189\", \"P190\", \"P191\", \"P192\", \"P193\", \"P194\", \"P195\", \"P196\", \"P197\", \"P198\", \"P199\", \"P200\", \"P201\", \"P202\", \"P203\", \"P204\", \"P205\", \"P206\", \"P207\", \"P208\", \"P209\", \"P210\", \"P211\", \"P212\", \"P213\", \"P214\", \"P215\", \"P216\", \"P217\", \"P218\", \"P219\", \"P220\", \"P221\", \"P222\", \"P223\", \"P224\", \"P225\", \"P226\", \"P227\", \"P228\", \"P229\", \"P230\", \"P231\", \"P232\", \"P233\", \"P234\", \"P235\", \"P236\", \"P237\", \"P238\", \"P239\", \"P240\", \"P241\", \"P242\", \"P243\", \"P244\", \"P245\", \"P246\", \"P247\", \"P248\", \"P249\", \"P250\", \"P251\", \"P252\", \"P253\", \"P254\", \"P255\", \"P256\", \"P257\", \"P258\", \"P259\", \"P260\", \"P261\", \"P262\", \"P263\", \"P264\", \"P265\", \"P266\", \"P267\", \"P268\", \"P269\", \"P270\", \"P271\", \"P272\", \"P273\", \"P274\", \"P275\", \"P276\", \"P277\", \"P278\", \"P279\", \"P280\", \"P281\", \"P282\", \"P283\", \"P284\", \"P285\", \"P286\", \"P287\", \"P288\", \"P289\", \"P290\", \"P291\", \"P292\", \"P293\", \"P294\", \"P295\", \"P296\", \"P297\", \"P298\", \"P299\", \"P300\", \"P301\", \"P302\", \"P303\", \"P304\", \"P305\", \"P306\", \"P307\", \"P308\", \"P309\", \"P310\", \"P311\", \"P312\", \"P313\", \"P314\", \"P315\", \"P316\", \"P317\", \"P318\", \"P319\", \"P320\", \"P321\", \"P322\", \"P323\", \"P324\", \"P325\", \"P326\", \"P327\", \"P328\", \"P329\", \"P330\", \"P331\", \"P332\", \"P333\", \"P334\", \"P335\", \"P336\", \"P337\", \"P338\", \"P339\", \"P340\", \"P341\", \"P342\", \"P343\", \"P344\", \"P345\", \"P346\", \"P347\", \"P348\", \"P349\", \"P350\", \"P351\", \"P352\", \"P353\", \"P354\", \"P355\", \"P356\", \"P357\", \"P358\", \"P359\", \"P360\", \"P361\", \"P362\", \"P363\", \"P364\", \"P365\", \"P366\", \"P367\", \"P368\", \"P369\", \"P370\", \"P371\", \"P372\", \"P373\", \"P374\", \"P375\", \"P376\", \"P377\", \"P378\", \"P379\", \"P380\", \"P381\", \"P382\", \"P383\", \"P384\", \"P385\", \"P386\", \"P387\", \"P388\", \"P389\", \"P390\", \"P391\", \"P392\", \"P393\", \"P394\", \"P395\", \"P396\", \"P397\", \"P398\", \"P399\", \"P400\", \"P401\", \"P402\", \"P403\", \"P404\", \"P405\", \"P406\", \"P407\", \"P408\", \"P409\", \"P410\", \"P411\", \"P412\", \"P413\", \"P414\", \"P415\", \"P416\", \"P417\", \"P418\", \"P419\", \"P420\", \"P421\", \"P422\", \"P423\", \"P424\", \"P425\", \"P426\", \"P427\", \"P428\", \"P429\", \"P430\", \"P431\", \"P432\", \"P433\", \"P434\", \"P435\", \"P436\", \"P437\", \"P438\", \"P439\", \"P440\", \"P441\", \"P442\", \"P443\", \"P444\", \"P445\", \"P446\", \"P447\", \"P448\", \"P449\", \"P450\", \"P451\", \"P452\", \"P453\", \"P454\", \"P455\", \"P456\", \"P457\", \"P458\", \"P459\", \"P460\", \"P461\", \"P462\", \"P463\", \"P464\", \"P465\", \"P466\", \"P467\", \"P468\", \"P469\", \"P470\", \"P471\", \"P472\", \"P473\", \"P474\", \"P475\", \"P476\", \"P477\", \"P478\", \"P479\", \"P480\", \"P481\", \"P482\", \"P483\", \"P484\", \"P485\", \"P486\", \"P487\", \"P488\", \"P489\", \"P490\", \"P491\", \"P492\", \"P493\", \"P494\", \"P495\", \"P496\", \"P497\", \"P498\", \"P499\", \"P500\", \"P501\", \"P502\", \"P503\", \"P504\", \"P505\", \"P506\", \"P507\", \"P508\", \"P509\", \"P510\", \"P511\"] visits=512 terminal=Complete sticky=true\n",
+    "selectionRule": "For each original actual current query stdout/stderr line containing CORE036_, retain exact bytes starting at that literal and through original LF. No path-bearing build lines or entire raw log included; typed acceptance/refusal and route witnesses printed only after actual test assertions. Cursor/mark result lists and visit counts are observed actual; DIRECT/NEIGHBOR/REFUSAL expected labels and terminal labels are equality witnesses after actual checked results. Mark endpoint triples asserted by the unchanged test bodies, not printed numerically. No claim that the entire raw log or source bytes are the selected text.",
+    "sha256": "9c46acf6ba8c1d195e7d0cbd412fb042873a721fb869e40b5aab3c9ba5b080e0"
+  },
+  "status": "Pass for explicit native read-only revisioned snapshot query scope only"
+}
