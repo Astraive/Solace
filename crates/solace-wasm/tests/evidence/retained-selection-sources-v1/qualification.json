@@ -1,0 +1,1397 @@
+{
+  "actual": {
+    "adjacentProjected": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 17,
+      "targets": {
+        "projected_revision_maps": 5,
+        "projection_budget": 3,
+        "revision_maps": 9
+      }
+    },
+    "adjacentRegistry": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 16,
+      "targets": {
+        "bridge_exchange": 7,
+        "bridge_patches": 3,
+        "dispatch_handles": 2,
+        "handles": 3,
+        "qa_exchange_transfer": 1
+      }
+    },
+    "capacity": {
+      "aggregateEqualityEach": 524288,
+      "aggregateReplacement": [
+        2,
+        1048576
+      ],
+      "closeReclaimed": [
+        0,
+        0
+      ],
+      "countAfterRelease": [
+        3,
+        756
+      ],
+      "countLimit": 4,
+      "countReplacement": [
+        4,
+        1008
+      ],
+      "initialFourLogicalCharge": 1008,
+      "overHalfAllowed": [
+        1,
+        600157
+      ],
+      "releaseOne": [
+        1,
+        524288
+      ],
+      "secondOverHalfRefusedUsage": [
+        1,
+        600157
+      ],
+      "thirdRefusedUsage": [
+        2,
+        1048576
+      ],
+      "twoEquality": [
+        2,
+        1048576
+      ]
+    },
+    "countExpiry": {
+      "actualAcceptedDispatches": 101,
+      "currentRevision": 101,
+      "expiredR0": "HistoryUnavailable source0/current101",
+      "heldInitialCosts": [
+        138,
+        139
+      ],
+      "heldUsageAtExpiry": [
+        2,
+        277
+      ],
+      "meaning": "Genuine retained native history count expiry as inherited; no arbitrary transition reconstruction or new retention policy.",
+      "releaseUsage": [
+        0,
+        0
+      ],
+      "retainedR1MappedCurrent": [
+        104,
+        104,
+        104
+      ],
+      "separateDiagnosticCurrentProjectionBytes": 239
+    },
+    "formatExit": 0,
+    "identityAndTransfers": {
+      "actualTransferInfoUnchanged": true,
+      "closeOnlyOwnerAfter": [
+        1,
+        252
+      ],
+      "closeOnlyOwnerBefore": [
+        3,
+        756
+      ],
+      "invalidOriginalSourceUsageBeforeAfter": [
+        0,
+        0
+      ],
+      "meaning": "Actual typed native errors for foreign registry/owner/ref/current source, nonprojected owner, malformed source, released/stale and transfer busy; actual same lexical independent lineages, no old key revival.",
+      "outputOtherOwnerBlocksRetainAndMap": true,
+      "releaseDuringOutputAndUpload": true,
+      "reopenActualStamp": 3,
+      "reopenUsage": [
+        2,
+        504
+      ],
+      "teardownUsage": [
+        0,
+        0
+      ],
+      "uploadBlocksRetainAndMap": true
+    },
+    "namedNative": {
+      "exit": 0,
+      "failed": 0,
+      "passed": 7
+    },
+    "primary": {
+      "actualAcceptedDispatches": 4,
+      "actualRoots": [
+        [
+          "G0",
+          "H1"
+        ],
+        [
+          "G0",
+          "H1"
+        ],
+        [
+          "P2",
+          "G0",
+          "H1"
+        ],
+        [
+          "G0",
+          "H1"
+        ],
+        [
+          "H1"
+        ]
+      ],
+      "afterAffinityAtRevision1": [
+        5,
+        4,
+        3
+      ],
+      "afterMove": "Forward",
+      "beforeAffinityOriginal": [
+        4,
+        3,
+        2
+      ],
+      "caretAncestorLossRevision": 4,
+      "earliestRangeAnchorLossRevision": 3,
+      "explicitDiagnosticSnapshotExtents": [
+        252,
+        253,
+        253,
+        228,
+        156
+      ],
+      "explicitReleaseAfterLossUsage": [
+        0,
+        0
+      ],
+      "meaning": "Direct actual native checked command/model/map/typed error witnesses. Separate diagnostic native snapshot transfer total and explicit cancel only; not map-triggered capture, no adoption. Other actual owner unchanged.",
+      "rangeDirectionBeforeStableMove": "Backward",
+      "retainedUsageAcrossRevisions": [
+        4,
+        1008
+      ]
+    },
+    "strictExit": 0,
+    "wireSdkBrowser": "Not run / not exposed."
+  },
+  "actualLogPins": {
+    "adjacentProjected": {
+      "actualExit": 0,
+      "command": "cargo test --offline --locked -p solace-core --test projected_revision_maps --test projection_budget --test revision_maps -- --test-threads=1",
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 2370,
+        "sha256": "9f484f3f6796c3d2a2209fccf588ace110834c317957e6b98769bc494878b1b4"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8"
+    },
+    "adjacentRegistry": {
+      "actualExit": 0,
+      "command": "cargo test --offline --locked -p solace-wasm --test handles --test dispatch_handles --test bridge_exchange --test qa_exchange_transfer --test bridge_patches -- --test-threads=1",
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 3045,
+        "sha256": "02ac75aff072146d76ebe2e311694984246a7352fdff3e89e4bdcc105830d0ec"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8"
+    },
+    "correctedMissingMethods": {
+      "actualExit": 101,
+      "command": "cargo test --offline --locked -p solace-wasm --test retained_selection_sources -- --test-threads=1",
+      "exitOriginal": {
+        "bytes": 4,
+        "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+      },
+      "original": {
+        "bytes": 20352,
+        "sha256": "69648bd7cab29b871c8a374e1d625d2ae337df557e9e0c6e0494c1cc94acc087"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "47ff7bbe1f9f23c71e8dfe6a4f0a82ab65c3d0b1"
+    },
+    "firstMissingMethods": {
+      "actualExit": 101,
+      "command": "cargo test --offline --locked -p solace-wasm --test retained_selection_sources -- --test-threads=1",
+      "exitOriginal": {
+        "bytes": 4,
+        "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+      },
+      "original": {
+        "bytes": 20642,
+        "sha256": "69719d130b755d5e454d26ed9b84724889ecece014dee6278cc1c4a571570215"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "4ae16fdfca5557c0efd326299ebf6a274b1b1f68"
+    },
+    "format": {
+      "actualExit": 0,
+      "command": "cargo fmt --all -- --check",
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8"
+    },
+    "namedNative": {
+      "actualExit": 0,
+      "command": "cargo test --offline --locked -p solace-wasm --test retained_selection_sources -- --nocapture --test-threads=1",
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 29563,
+        "sha256": "cd5c2efde74fd225557b48120108037947e119f85c16eb0c186eaf8e919191ad"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8"
+    },
+    "strict": {
+      "actualExit": 0,
+      "command": "cargo clippy --offline --locked -p solace-wasm --test retained_selection_sources -- -D warnings",
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 485,
+        "sha256": "8453e69ac1808c1def35d9a22af765d40f64d6334a18919c1d643f1d56c59662"
+      },
+      "rawRetention": "Original raw actual output retained privately; whole path-bearing log not copied into qualification.",
+      "sourceRevision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8"
+    }
+  },
+  "basis": {
+    "actualMeasuredAcceptedOrderedParents": [
+      "9a1a1e8e88126939ff745401b4e7d2782bced1fc",
+      "4c409331afd09c5d5d75eafb6ecca682fcc2e7cd"
+    ],
+    "actualMeasuredAcceptedRevision": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+    "actualMeasuredAcceptedTree": "a2dd39229b113b03b1de74ce00fb08f5b58c6fd6",
+    "all28NativeBasisPinsUnchangedAgainstFreshMain": true,
+    "attribution": "Native runs remain on exact measured historical source against accepted 7b53d6cb. Current actual 88223a98 changed 47 SDK-only paths; all 28 native relevant basis bodies/modes/blobs independently unchanged. No rerun or reattribution on new SDK main.",
+    "freshActualAcceptedAtNativeScopeReadback": "88223a98d2d27ac945380513af357116a0c0d21e",
+    "freshActualAcceptedTree": "825809d41c66443fc74fea9d956dfb9e6c850636",
+    "incomingPaths": [
+      "packages/sdk/package.json",
+      "packages/sdk/scripts/check-headless.ts",
+      "packages/sdk/src/binding-capabilities.ts",
+      "packages/sdk/src/history.ts",
+      "packages/sdk/src/index.ts",
+      "packages/sdk/src/session.ts",
+      "packages/sdk/test/binding-capabilities-entry.test.ts",
+      "packages/sdk/test/binding-capabilities-owner-drift.test.ts",
+      "packages/sdk/test/binding-capabilities-owner.test.ts",
+      "packages/sdk/test/binding-capabilities.test.ts",
+      "packages/sdk/test/evidence/binding-capabilities/README.md",
+      "packages/sdk/test/evidence/binding-capabilities/bun-capability-observed-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/current-and-prior-verification-logs-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/headless-receipt-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/README.md",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/qualification.json",
+      "packages/sdk/test/evidence/binding-capabilities/historical-stage-a/verification-logs.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/installed-output-closure-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/node-capability-observed-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/packed-receipt-v1.json.gz",
+      "packages/sdk/test/evidence/binding-capabilities/qualification-v1.json",
+      "packages/sdk/test/evidence/binding-capabilities/source-recording-lines-v1.log.gz",
+      "packages/sdk/test/headless-entry/run_headless_entry.py",
+      "packages/sdk/test/headless.test.ts",
+      "packages/sdk/test/verify-packed.py",
+      "packages/sdk/tsconfig.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/consumer-capabilities.mjs",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/current-accepted-admission-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/fixture-admission-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/independent-expectation-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/positive.ts",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/private-negative.ts",
+      "tests/fixtures/sdk/binding-capabilities-entry-v1/type-negative.ts",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-current-owner-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-dispose-reentry-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-entry-disposal-reentry-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-expectation-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-identity-drift-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/independent-sticky-restore-supplement-v1.json",
+      "tests/fixtures/sdk/binding-capabilities-v1/tsconfig.source.json",
+      "tests/fixtures/sdk/extension-options-entry-v1/consumer-options.mjs",
+      "tests/fixtures/sdk/extension-options-entry-v1/current-root-surface-capabilities-v1.json",
+      "tests/fixtures/sdk/extension-options-entry-v1/fixture-admission-v1.json",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/current-root-surface-capabilities-v1.json",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json",
+      "tests/workspace/bun-bootstrap.test.ts"
+    ],
+    "incomingSdkOnlyPathCount": 47,
+    "pins": {
+      "Cargo.lock": {
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "mode": "100644",
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "Cargo.toml": {
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "mode": "100644",
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "crates/solace-codec/src/decode.rs": {
+        "blob": "491f6971d1f5caf938a9cc4ad1d28aefa27c5116",
+        "bytes": 31958,
+        "mode": "100644",
+        "sha256": "d88cc6b05602ee73670b5d83668b8b6b35c109193f1ae9dfd6a02f6f9a25a2c0"
+      },
+      "crates/solace-core/src/projection_budget.rs": {
+        "blob": "cf02f4e7cae69854ce7c571c428d7ce13801b24c",
+        "bytes": 22351,
+        "mode": "100644",
+        "sha256": "a312f0b0df454ce1311c9ef6bbfeaac8d6dc91e4680aafe2af73822cc23fca40"
+      },
+      "crates/solace-core/src/revision_maps.rs": {
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "mode": "100644",
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "mode": "100644",
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "mode": "100644",
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "mode": "100644",
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "blob": "4873be647115d2af0697390e1125afa44211ea26",
+        "bytes": 33173,
+        "mode": "100644",
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      "crates/solace-core/tests/projected_revision_maps.rs": {
+        "blob": "880b71de8f96a55dd7896716886e57621d33a6ba",
+        "bytes": 25040,
+        "mode": "100644",
+        "sha256": "bba5cc4370ff6075fe02b3a1a235fc7925d96d125e8fd6edd1fca40154e4e44c"
+      },
+      "crates/solace-wasm/Cargo.toml": {
+        "blob": "5c1deecfdfebf7d5ff337bbb37448ad321da1342",
+        "bytes": 723,
+        "mode": "100644",
+        "sha256": "83fec9866ae5c131c02b99c653b67ef418ccface0e48986d4ae5f257570e68af"
+      },
+      "crates/solace-wasm/browser/dispatch-contract.json": {
+        "blob": "4862d1ee31cfcdd62e18e88621b98999892f0d51",
+        "bytes": 1304,
+        "mode": "100644",
+        "sha256": "438ae8469bc923ade040ca14161760be1f0ba070cdd4e4872d73ef0134d112ed"
+      },
+      "crates/solace-wasm/browser/exchange-contract.json": {
+        "blob": "5add701371d047f81490aefa1a834ec52c0667be",
+        "bytes": 1827,
+        "mode": "100644",
+        "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+      },
+      "crates/solace-wasm/browser/handles-contract.json": {
+        "blob": "21fd0e731329e6b0726b74a6c4dfe58306b2038c",
+        "bytes": 1157,
+        "mode": "100644",
+        "sha256": "d92feb6a38dd6f95a43eb616d672e7c98a5fdaf4e387c5079dec6823a4416769"
+      },
+      "crates/solace-wasm/src/bridge_exchange.rs": {
+        "blob": "a0cedc2414085d52dadd5e9f30ece927bcce9313",
+        "bytes": 11530,
+        "mode": "100644",
+        "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+      },
+      "crates/solace-wasm/src/bridge_patches.rs": {
+        "blob": "99997957ae003328673fc896684d91ff3a9f33c6",
+        "bytes": 25837,
+        "mode": "100644",
+        "sha256": "78a43386fa4339e01db9d1f393b7f9c0ba59f6cee91d91b5de37e7075ae6fbb7"
+      },
+      "crates/solace-wasm/src/build_and_load.rs": {
+        "blob": "b96833f660f3ea3a056ece1230580f9cdd454312",
+        "bytes": 12116,
+        "mode": "100644",
+        "sha256": "279739785f0782b9adfcb53f1054d139766f562a8c3507044e3012604fd14355"
+      },
+      "crates/solace-wasm/src/dispatch.rs": {
+        "blob": "8020c9b26ea787ed754ef7a839242fc8d19985db",
+        "bytes": 25330,
+        "mode": "100644",
+        "sha256": "f7691b10aa69a4df352b1f4e49dcf67bb32d3dfb0deaabb1fd38d9678ceb5f9d"
+      },
+      "crates/solace-wasm/src/handles.rs": {
+        "blob": "0957a0a9519ad94823bd012c1e4bfbf3ac8b160e",
+        "bytes": 42986,
+        "mode": "100644",
+        "sha256": "84e5cf996f4194c89f037f3a1e27d7a7f384d30565eb45eb616883f67a9b5ecf"
+      },
+      "crates/solace-wasm/src/handles_exports.rs": {
+        "blob": "733388c06d1e0b0af26db068e3ca5350f8a3c1e1",
+        "bytes": 21787,
+        "mode": "100644",
+        "sha256": "efd98f5dbaa44b5278bba9224d1a005c6d717957c766a657d70b5ff4e6ef1333"
+      },
+      "crates/solace-wasm/src/lib.rs": {
+        "blob": "9b9cc10ca0244f752570ae035c8de7131b922845",
+        "bytes": 651,
+        "mode": "100644",
+        "sha256": "06853c73b74a5b6790b4674d29481b7fe77191a97f7e983dff9dcc78fcd0a37a"
+      },
+      "crates/solace-wasm/tests/dispatch_handles.rs": {
+        "blob": "6fc1eeb8a679af43c31db8b691f8a4c4c39513ce",
+        "bytes": 6405,
+        "mode": "100644",
+        "sha256": "3b9198254cadaea3f7a731ad454616ac9053d58c3eca5c28341e4305eca6a34e"
+      },
+      "crates/solace-wasm/tests/handles.rs": {
+        "blob": "ec01c1b1f79b44727586a1d031ba71ed599329be",
+        "bytes": 6479,
+        "mode": "100644",
+        "sha256": "c645fd3ea19fc4dd84b7015185d88927c34bafdd6d5f440aafb989f50c2e7bc3"
+      },
+      "crates/solace-wasm/tests/qa_exchange_transfer.rs": {
+        "blob": "6f264257499b80766e58705f963aec7cede6a7fb",
+        "bytes": 9371,
+        "mode": "100644",
+        "sha256": "8940f3eac669181edafbaf1306a4d328c6be6658d20282b93a7ab23b4ce1dd5a"
+      },
+      "rust-toolchain.toml": {
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "mode": "100644",
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "tests/fixtures/wasm/dispatch-v1/a.json": {
+        "blob": "fdaffcb37c5691a9fa9ee481c59c1945a8fda7d5",
+        "bytes": 785,
+        "mode": "100644",
+        "sha256": "ef9849d37ac6a463b6f73bd20df372734ad38191195b3e90265f4817150fb2fb"
+      },
+      "tests/fixtures/wasm/handles-v1/A-ink.json": {
+        "blob": "c6cc11d8fe7c16f3aa43416428e37665a0a82eee",
+        "bytes": 399,
+        "mode": "100644",
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      },
+      "tests/fixtures/wasm/parity-v1/input_recipe.py": {
+        "blob": "eafe091089fee42e56b976540615dc20dbf4dfec",
+        "bytes": 4061,
+        "mode": "100644",
+        "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+      }
+    }
+  },
+  "historicalReds": [
+    {
+      "actualExit": 101,
+      "errorCounts": {
+        "E0308": 1,
+        "E0432": 1,
+        "E0599": 57
+      },
+      "scope": "True missing new registry types/methods, with downstream type inference diagnostic; first original test-only RED preserved.",
+      "source": {
+        "message": "test(wasm): specify bounded native retained selection registry [SDK-024]",
+        "parent": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+        "paths": {
+          "crates/solace-wasm/tests/retained_selection_sources.rs": {
+            "blob": "cae7b6fa26d9e57878665ab3d5bfffea3169cdab",
+            "bytes": 62801,
+            "mode": "100644",
+            "sha256": "592f085ff9b79c2235915b7ee0d564ebe3f06f7f9b5caeb21ebebd061583c715"
+          }
+        },
+        "revision": "4ae16fdfca5557c0efd326299ebf6a274b1b1f68",
+        "tree": "2cbf06214dc3d0146dd2b278dcedd5ccb615e85b"
+      }
+    },
+    {
+      "actualExit": 101,
+      "errorCounts": {
+        "E0308": 1,
+        "E0432": 1,
+        "E0599": 57
+      },
+      "scope": "Independent original-bank precision correction only: move four identical InvalidSource cases before first reference and assert actual empty usage and A/B unchanged; seeded cross-owner cases untouched. Fresh corrected missing-method RED independently reviewed; both REDs actual distinct.",
+      "source": {
+        "message": "test(wasm): verify invalid retained source admission on empty registry [SDK-024]",
+        "parent": "4ae16fdfca5557c0efd326299ebf6a274b1b1f68",
+        "paths": {
+          "crates/solace-wasm/tests/retained_selection_sources.rs": {
+            "blob": "44b45f5092d53166b41a768ae07f1d29cfee38ba",
+            "bytes": 63058,
+            "mode": "100644",
+            "sha256": "6606ab26eb2e9b19cfe587485edce61816c0fd31e7126ff33053df169bc69bb1"
+          }
+        },
+        "revision": "47ff7bbe1f9f23c71e8dfe6a4f0a82ab65c3d0b1",
+        "tree": "3dc541c2a000027534b04ae378d2472d2a3a44cb"
+      }
+    }
+  ],
+  "independentOriginalBanks": {
+    "expected": {
+      "pin": {
+        "bytes": 39300,
+        "sha256": "561296daff9a67e4546ce9fbfa4e952bd148cf5f356e1335fe1f8a191746e3c6"
+      },
+      "status": "Original independent expected-only / Not run; exact source expectations reviewed before actual."
+    },
+    "framePins": [
+      {
+        "bytes": 153,
+        "id": "primary-r0-insert",
+        "sha256": "02b8252c00ac7c21d4ec25d99da2d02ba98a24640b99394173665fab9f0311f9"
+      },
+      {
+        "bytes": 138,
+        "id": "primary-r1-move",
+        "sha256": "38ed88f89d30c4592601d89985bcb3bd2db65217fc1cdf3f90be1470730c4bde"
+      },
+      {
+        "bytes": 133,
+        "id": "primary-r2-delete",
+        "sha256": "52b76260f3ca8862c5a44bb6a5b539778e98f6ad58a788158ab9bc63eb24c08e"
+      },
+      {
+        "bytes": 133,
+        "id": "primary-r3-delete-ancestor",
+        "sha256": "30bf55a6051a5fa2059ea15357963ea094576b3905634b0c6e7e9133a0106af2"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r0-append",
+        "sha256": "fdb37ff6d4493be9bc4ce7683c50bbc9b9f31f163711e38a0de273d4db5d1b7f"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r1-append",
+        "sha256": "76e71baaefbc0f6afc8d96ea8145e645667ad8949235484a63e5b0ab821d06b8"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r2-append",
+        "sha256": "1c67ac5f8cc6326d4ae41ab9e6690ebe2f4cb3ec044b05d365431e9e1972edb0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r3-append",
+        "sha256": "36290bb9e6d24e660d4fe3f152d128f37d6d2335e862256fc65bdb4636722232"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r4-append",
+        "sha256": "73506c060b969f9048eeb4cd15d792acaddc8d6d3f1c06e73116b7044e2fbf43"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r5-append",
+        "sha256": "e90fb4d33d9866c30df8f1220b173bd9b6855275101a744529dd5d2dfe995968"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r6-append",
+        "sha256": "449a82a0445024e1fa2570c9d81fe671a861ec697cd55ee834a6afb88cc87945"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r7-append",
+        "sha256": "b3035fc3bd7c7730f7aab7bbc265b931881f1f40c933a0f9b55f36342ce09dc0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r8-append",
+        "sha256": "542a8435194b2dc21c56ea634456ccae1f7293b5fd6f1a79149261bc1a645d4f"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r9-append",
+        "sha256": "ab697e349922dfb95087c3d6af3c815e2473ae08fcd1ec73c95f043acd6a27e6"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r10-append",
+        "sha256": "9a24b3c61fa413c26192f9fdb61848c65d32b035a5ea2f5e1e6bac2ae6472eaf"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r11-append",
+        "sha256": "a3f6a83564878e810c241476f4bcb14822550a8a82f0d3098d63088a48b516e7"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r12-append",
+        "sha256": "45f938397b2190f3516735086878fc24110f4d59b6c9e57d27daad0eeb7bb74b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r13-append",
+        "sha256": "1fd2c8818f61aa3b386ef89abe8f45bb093d2faeae944ce5842515c294bb9144"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r14-append",
+        "sha256": "880edb2f3e937b8100b0365ac195916c8886770f17bb44ea99cc0e62ad63df76"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r15-append",
+        "sha256": "24c93998430dd1a8f49db106e1ffed75d1ab23c80de0bcf5fd601e27d1f4f061"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r16-append",
+        "sha256": "139e0667c3d008b2d5964faafb64121ae5e53d1d5d8153bab74846045cb454ad"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r17-append",
+        "sha256": "b08e1e9705d2292315a102371405931257413868a5ec872d360be3c88646b182"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r18-append",
+        "sha256": "b9976422205e549b71373378d4bbba41adbfa39cc12787f236204dad36cfad7b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r19-append",
+        "sha256": "86f89a2a9adbd81b6d6b302db589818bb5abbc0cde7baab4a84282fdb694142c"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r20-append",
+        "sha256": "03d202b7e8540a939a1a197bf432a93621fb6550053d28a1c6a648638f6dcbc4"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r21-append",
+        "sha256": "998da21d6b66ba3ee85f2d3861f2a29965be51f4de01994cdfb36fdd0c70d868"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r22-append",
+        "sha256": "8b722927c0011c505e35e4f48b7b74571259a944f343eaebc6ee632fb9df558d"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r23-append",
+        "sha256": "a4f3f5d6a25ca336def580ebf2e70ce5161972c33f6295008f91eb986d71931b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r24-append",
+        "sha256": "7c3d7b7991ff65bbccb77f79ce14e6430658ed5c2f937e9fbd9c56d205f05ddd"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r25-append",
+        "sha256": "23172f63f28c5e9ff0ae3bd4d099905e8abcf2f653d99d48e81d3093ed49b120"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r26-append",
+        "sha256": "383ea1ac9b6215553f0399098811ea55cdcf397d810dd8866deda1d6b8b25f4b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r27-append",
+        "sha256": "66d6d6d961a3b20e83cf9ba11fc62c2a07b5453924945e9305ab8115662bfb6c"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r28-append",
+        "sha256": "cc0cd340ece97f825fc85095ec169e1868ff1aed3a0897ac61083a027340366f"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r29-append",
+        "sha256": "4e9958d5540d4b0fb52b2fd85f9f8114e245a0be64cc90fa80825ae83a694e06"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r30-append",
+        "sha256": "c93756524cffe6acdbe71c5e3182d52b7f76b3d5a4d2c3277c8bc9cb34fa4890"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r31-append",
+        "sha256": "5b81bf265893bf92f65b2193b192c12b29c84ae3f93eb0495e8a7e611f287481"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r32-append",
+        "sha256": "cc9f45e55823894e2a88e54200f4a44c92c8bd80500ed8c7309308310bb5fdb0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r33-append",
+        "sha256": "e063c9e9943b3f2f29017e5773f446951487558698c4eba9c3fa46713b0ba562"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r34-append",
+        "sha256": "acded6599bc125e4009d009fdd2793d32d13c9823784b3045f6a026a4c46c943"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r35-append",
+        "sha256": "e7bfdd62ae24bf4981be1c87cec4455a1ca7f7dacea241462fa1038f0d837ffe"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r36-append",
+        "sha256": "eb7f10c4302c44b0024ca25e8a8b47887c120bbae9b195de053c5db778d7582b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r37-append",
+        "sha256": "43174fc7bb08f216901d031038e46f5bf70226c534132ad57c76f593054ea47b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r38-append",
+        "sha256": "98911ccfd82962035af63ca7387458eb6971ce6b3008e962507c515546693987"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r39-append",
+        "sha256": "35b3c37fbc3f2a118d4ddad312fe7cf105c8cb2c20c26b668dd5825710b89e1e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r40-append",
+        "sha256": "9a70423dd9064c68b6c06c0a84da89b1121703f7b9b65d996ee51ad3f84a4824"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r41-append",
+        "sha256": "e69f3a2a83eed00f9a9b6f77d954625f258a77d4570ac9352d484d7851268985"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r42-append",
+        "sha256": "c3f17ffd52579104b58b07486aa20f4eae53a6ef5cf3f356dce8996316c00db3"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r43-append",
+        "sha256": "1e263883a51942d68ecadee13e49f4d8317ddb7ba549e32491a7f46f6a592847"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r44-append",
+        "sha256": "5ed761abcfe9bf5b75facae97bad680238168cec0d95be73f8b0a79711d06fd5"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r45-append",
+        "sha256": "b1ec61af0762247578f09f37064062b9fe4226075140d128b74c471dfdf1d3cc"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r46-append",
+        "sha256": "f6f6f3c0434ee8d43e6e06814f036a383980ae07a21168de70549fa18c02deb0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r47-append",
+        "sha256": "da74b484bbc86af1b64236529461fcfd8c8f542da4d83ff4a6853549ea7cff12"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r48-append",
+        "sha256": "240ba3558761a12baa82a2ca4eacc47358e1a41d83b18c0510b3b2e675104e1e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r49-append",
+        "sha256": "34434ccd0db1ee52954ce496c04b22dc0b690f2a29821fac0b8e426be893bff9"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r50-append",
+        "sha256": "9d5692a790fbf4d92f54036c0419ceeae18bdb70ae540ffc41157475083efacc"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r51-append",
+        "sha256": "e8a2c45ac05bfb21e18a52b5905aa41facd7a497e0a3c6a9c56690bf47c6a6eb"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r52-append",
+        "sha256": "550d0e61a7ed0e5ed45ae9173f235128813480039aa112867b0bf48f21355ca4"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r53-append",
+        "sha256": "35a2da1062a953000564da4fcc505a8d4edc5d153a9a74020ac55f2a283e89e7"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r54-append",
+        "sha256": "5f32eaa7dbe40d39ec97e81da86abbcc58251d4d8f1381c9e100815362a398f3"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r55-append",
+        "sha256": "622b139b675d450db8d7b8b32c304b34047241509346e0c4f2a75bf6bb22010c"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r56-append",
+        "sha256": "79cb740c481b150d29226488acea2601519c6535531e2dc6bcb98ba38ec8fbdb"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r57-append",
+        "sha256": "6d6cbc94e7550c56cf38fa7fb850d2db43b6ed0d961c7c4888145a398c0d58b0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r58-append",
+        "sha256": "247d82b3111dc66a52343166b681dacf75e404463071974b4b50e2184ec382c8"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r59-append",
+        "sha256": "6944a2d0bc3bb14898737fb552587b3477f2361d471c6f3db3ffd08207441a18"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r60-append",
+        "sha256": "e0cb287103ce584cb11d0f3fc87b30be5f5444b0fb7ecc2ea072769731149ba0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r61-append",
+        "sha256": "8fd5ecab9590d27c881dbbc9713dc99ffbd436d36b8b911137faaefef9a33868"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r62-append",
+        "sha256": "52d7f488dc5be28fc1bb9145e3baa5f363eb58c20abee548fa11bcbea0679011"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r63-append",
+        "sha256": "05b242078beed67db1494bb0abde0ad839465f6f31eebbda3cfd356baa08a109"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r64-append",
+        "sha256": "7916e8a0529825792e05a101c1b8d2b3020aebcc62b2e3e259c525239433f96e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r65-append",
+        "sha256": "cd205ccea45624521802cb99b64946d3916e25ef4d21b76900adc5e326c1b4f9"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r66-append",
+        "sha256": "30006ba59d19dd4023c799cd73b741dc4ea4a999f8eed075da0b324e3be4dfff"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r67-append",
+        "sha256": "b14e432b1f504643ccc3ac704ae8ecebd5d3adbb66f6028cefbd563c3df42f56"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r68-append",
+        "sha256": "2defdf38605302ce00094d44d5c7fd4b40bb1de23c62c844f89a2022975f8466"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r69-append",
+        "sha256": "f95bedfac3c78ecd43bc769f76a53cef1a647bcd1f4c44058efded8fd5539e8b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r70-append",
+        "sha256": "3e96c422b97e2bbf45f6e56e9d5db4caaeb66b671d05b04cabe10b0966d82338"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r71-append",
+        "sha256": "103f11d3697bde305295c42e6bb07d096eedde706ecd3662b3c444702aafad55"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r72-append",
+        "sha256": "f595ac9aaf276d2c9ed111425cbaf2bcb250e59861d516cd13da0d10dbeefc84"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r73-append",
+        "sha256": "0bfcc580641168dffee6a7ba97ee087e3e52224baad6daa8572cc6e023cabfe9"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r74-append",
+        "sha256": "a8d6e54d40d6aa31aec0805cdc9c899cf49601281c772af98a69bf068babbf55"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r75-append",
+        "sha256": "52edad6b7301ac7e7b1073dba32b5cb0c30af929c89c1239fd3dec217d4b0672"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r76-append",
+        "sha256": "6032ce0753b6fd13b7f1332dd7602690c526852dc428095272ecb8355e8a405e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r77-append",
+        "sha256": "bdc932d9286ebda50fb7d62c9229cae210c35f084881d423882c821b49923f3e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r78-append",
+        "sha256": "a527b58c3c5b21ef01860c2313c2163e59486c321b16dd4222739cacd5b18d86"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r79-append",
+        "sha256": "07f591d71916242a02ee56ce6094a75859e519ffb5d37a025902554c77d7a35e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r80-append",
+        "sha256": "fff0fa3adfd540f5f17fb2b9848467b2b739a7e4d1bdb6c6c412b2818f71f67e"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r81-append",
+        "sha256": "c649085293b45ed5bd2c399517d72902d6f8f0f90da1ce7d5194350c9b9278c7"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r82-append",
+        "sha256": "8d83e2e17c6423e2f4ea96928bfc63b1fe5202070e1660125ee908dc5ebafc32"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r83-append",
+        "sha256": "19fee71ca61437f84052605527e95940fb6acdd2090eabd89d993eb978b3a642"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r84-append",
+        "sha256": "043680b820f3680e5502e9eeac5300c2a72cc984c2405533333d7ac775480ec0"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r85-append",
+        "sha256": "c4c7d08cf95a4d7643b1a4c5752114c8e164d29fd3e1810eab74d5cfd0a71699"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r86-append",
+        "sha256": "16eeb0f03c89f938a0f4d6b5984789f8e16298f6357a5fbdaff9eab93a57039a"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r87-append",
+        "sha256": "bc5639b1f9ee39db0e18a977de31e96f4674d242000e94bf5c1737f5db07efd5"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r88-append",
+        "sha256": "1edd3ab17a87cf310bc0c9be9ebb8f967d0c277fc6102fcdc4752a387b672330"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r89-append",
+        "sha256": "e1a79f292ebb5f9fdc3397481f2345bc175be5aaeeb12f88048c9e778dba0dea"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r90-append",
+        "sha256": "ebe815d66ea070c93b9d38ca4c96f7bc000d9757dbab5715d01be2f2b619d0d4"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r91-append",
+        "sha256": "20aeba445adae8deb12b1558049cfffb88801a3137b84cbd4f801df6931033c9"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r92-append",
+        "sha256": "9721c874454419f9d1b90ceab041a5c3afe33ccd18fa6f9f57aa93a73f28ae5b"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r93-append",
+        "sha256": "85ba262f0dd437c7a2eb15b4036693d0e5f086babecb794bac943f1679804cfc"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r94-append",
+        "sha256": "3f780b4c9c455f58fd2d2655e952386a835e392bea01d594da2b5d1998441527"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r95-append",
+        "sha256": "d0e55bf588a9401248f58acab203f9cfe5a6f25f194f472b8a993399e848a37d"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r96-append",
+        "sha256": "1ab2f3edd05a6a6c94504cffffd7cd9dee010f1b6523282f4c50af9a826a745f"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r97-append",
+        "sha256": "17288103c8d921cedd5b6421348d0eca632d7f4e5e1d633e987d399b625ebaa9"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r98-append",
+        "sha256": "b8593667bb39db8c2e7f2c8578632cbdd169954aee2a03df4340ba86c8efe706"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r99-append",
+        "sha256": "4d206b790b0e7e0f542d07c06b08ebdfad0262124a319d686b6c3ba78559907c"
+      },
+      {
+        "bytes": 139,
+        "id": "expiry-r100-append",
+        "sha256": "718b5450c05d41bbe877b4322090d60827ffcabf41bf3134cab220fb94a0492b"
+      }
+    ],
+    "frames": {
+      "pin": {
+        "bytes": 42577,
+        "sha256": "b47d083414b5348944835df05bd38eebae8f807c129a0ccce70675881dbfee97"
+      },
+      "status": "Original independent expected-only 105 existing SDP1 frame bodies, each exact literal/extent/SHA verified, then embedded as test source literals. JSON itself not executed; all105 actual dispatch calls from these exact original bytes."
+    }
+  },
+  "issue": 311,
+  "lockedCache": {
+    "lockAndArchivePins": {
+      "archives": [
+        {
+          "bytes": 16321,
+          "name": "block-buffer",
+          "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+          "version": "0.12.3"
+        },
+        {
+          "bytes": 99233,
+          "name": "bumpalo",
+          "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+          "version": "3.20.4"
+        },
+        {
+          "bytes": 9578,
+          "name": "cfg-if",
+          "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "version": "1.0.5"
+        },
+        {
+          "bytes": 26299,
+          "name": "cpufeatures",
+          "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+          "version": "0.3.2"
+        },
+        {
+          "bytes": 15449,
+          "name": "crypto-common",
+          "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+          "version": "0.2.2"
+        },
+        {
+          "bytes": 28955,
+          "name": "digest",
+          "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+          "version": "0.11.3"
+        },
+        {
+          "bytes": 37092,
+          "name": "hybrid-array",
+          "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+          "version": "0.4.16"
+        },
+        {
+          "bytes": 866801,
+          "name": "libc",
+          "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+          "version": "0.2.192"
+        },
+        {
+          "bytes": 60603,
+          "name": "proc-macro2",
+          "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+          "version": "1.0.113"
+        },
+        {
+          "bytes": 31622,
+          "name": "quote",
+          "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+          "version": "1.0.47"
+        },
+        {
+          "bytes": 21013,
+          "name": "rustversion",
+          "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+          "version": "1.0.23"
+        },
+        {
+          "bytes": 33999,
+          "name": "sha2",
+          "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+          "version": "0.11.3"
+        },
+        {
+          "bytes": 314569,
+          "name": "syn",
+          "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+          "version": "3.0.12"
+        },
+        {
+          "bytes": 105479,
+          "name": "typenum",
+          "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version": "1.20.1"
+        },
+        {
+          "bytes": 48807,
+          "name": "unicode-ident",
+          "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+          "version": "1.0.27"
+        },
+        {
+          "bytes": 112325,
+          "name": "unicode-segmentation",
+          "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+          "version": "1.13.3"
+        },
+        {
+          "bytes": 85905,
+          "name": "wasm-bindgen",
+          "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 9627,
+          "name": "wasm-bindgen-macro",
+          "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 130896,
+          "name": "wasm-bindgen-macro-support",
+          "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 13715,
+          "name": "wasm-bindgen-shared",
+          "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+          "version": "0.2.131"
+        }
+      ],
+      "cargoLock": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "physicalArchiveBytes": 2068288,
+    "receiptPin": {
+      "bytes": 3592,
+      "sha256": "a528010fbe415e4412ef6d10a40d81cd7bebbe776a9411e6e4f6b12039e5909f"
+    },
+    "verifiedActualCountBeforeAndAfter": 20,
+    "wrapperPrecision": "Separate actual adjacent launcher outer shell exit127 occurred only at trailing attempted Python cache-check (python absent on narrowed pinned PATH), after all actual named/adjacent/strict/fmt exit receipts were 0 and source before/after SHA checks succeeded. Standalone read-only verification using available Python subsequently exited0 and rehashed exact all 20 archives and clean source. No test rerun; launcher failure not mislabeled Rust/test failure or hidden."
+  },
+  "measured": {
+    "base": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+    "beforeAndAfterPins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "crates/solace-wasm/src/build_and_load.rs": {
+        "bytes": 14430,
+        "sha256": "05ab1a08db4f3185b20385003970a7555ebf88e6fad7ce89963990a83fd32207"
+      },
+      "crates/solace-wasm/src/handles.rs": {
+        "bytes": 51217,
+        "sha256": "627b2505cf17dbac0cb062eb4a4df3930aa3e2e7720777beaeee439266c730a4"
+      },
+      "crates/solace-wasm/tests/retained_selection_sources.rs": {
+        "bytes": 63058,
+        "sha256": "6606ab26eb2e9b19cfe587485edce61816c0fd31e7126ff33053df169bc69bb1"
+      }
+    },
+    "cleanBeforeAfterVerified": true,
+    "paths": {
+      "crates/solace-wasm/src/build_and_load.rs": {
+        "blob": "194ee82a9c7fb955237e27134e89dd04f651eaa8",
+        "bytes": 14430,
+        "mode": "100644",
+        "sha256": "05ab1a08db4f3185b20385003970a7555ebf88e6fad7ce89963990a83fd32207"
+      },
+      "crates/solace-wasm/src/handles.rs": {
+        "blob": "0afda0432f4a69602c910e22b16b5e687d113be5",
+        "bytes": 51217,
+        "mode": "100644",
+        "sha256": "627b2505cf17dbac0cb062eb4a4df3930aa3e2e7720777beaeee439266c730a4"
+      },
+      "crates/solace-wasm/tests/retained_selection_sources.rs": {
+        "blob": "44b45f5092d53166b41a768ae07f1d29cfee38ba",
+        "bytes": 63058,
+        "mode": "100644",
+        "sha256": "6606ab26eb2e9b19cfe587485edce61816c0fd31e7126ff33053df169bc69bb1"
+      }
+    },
+    "revision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8",
+    "slices": [
+      {
+        "message": "test(wasm): specify bounded native retained selection registry [SDK-024]",
+        "parent": "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+        "paths": {
+          "crates/solace-wasm/tests/retained_selection_sources.rs": {
+            "blob": "cae7b6fa26d9e57878665ab3d5bfffea3169cdab",
+            "bytes": 62801,
+            "mode": "100644",
+            "sha256": "592f085ff9b79c2235915b7ee0d564ebe3f06f7f9b5caeb21ebebd061583c715"
+          }
+        },
+        "revision": "4ae16fdfca5557c0efd326299ebf6a274b1b1f68",
+        "tree": "2cbf06214dc3d0146dd2b278dcedd5ccb615e85b"
+      },
+      {
+        "message": "test(wasm): verify invalid retained source admission on empty registry [SDK-024]",
+        "parent": "4ae16fdfca5557c0efd326299ebf6a274b1b1f68",
+        "paths": {
+          "crates/solace-wasm/tests/retained_selection_sources.rs": {
+            "blob": "44b45f5092d53166b41a768ae07f1d29cfee38ba",
+            "bytes": 63058,
+            "mode": "100644",
+            "sha256": "6606ab26eb2e9b19cfe587485edce61816c0fd31e7126ff33053df169bc69bb1"
+          }
+        },
+        "revision": "47ff7bbe1f9f23c71e8dfe6a4f0a82ab65c3d0b1",
+        "tree": "3dc541c2a000027534b04ae378d2472d2a3a44cb"
+      },
+      {
+        "message": "feat(wasm): retain bounded native named selection sources [SDK-024]",
+        "parent": "47ff7bbe1f9f23c71e8dfe6a4f0a82ab65c3d0b1",
+        "paths": {
+          "crates/solace-wasm/src/build_and_load.rs": {
+            "blob": "194ee82a9c7fb955237e27134e89dd04f651eaa8",
+            "bytes": 14430,
+            "mode": "100644",
+            "sha256": "05ab1a08db4f3185b20385003970a7555ebf88e6fad7ce89963990a83fd32207"
+          },
+          "crates/solace-wasm/src/handles.rs": {
+            "blob": "0afda0432f4a69602c910e22b16b5e687d113be5",
+            "bytes": 51217,
+            "mode": "100644",
+            "sha256": "627b2505cf17dbac0cb062eb4a4df3930aa3e2e7720777beaeee439266c730a4"
+          }
+        },
+        "revision": "c6006e4a55dd851bf928f2eaa4c4726e426a01c8",
+        "tree": "88a7e4c6a592dea68401c5a15c3b4c5282d16873"
+      }
+    ],
+    "tree": "88a7e4c6a592dea68401c5a15c3b4c5282d16873"
+  },
+  "nativeTools": {
+    "binaryPins": {
+      "cargo": {
+        "bytes": 36719680,
+        "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+      },
+      "cargo-clippy": {
+        "bytes": 1212216,
+        "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+      },
+      "clippy-driver": {
+        "bytes": 15857152,
+        "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+      },
+      "rustc": {
+        "bytes": 646312,
+        "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+      },
+      "rustfmt": {
+        "bytes": 5405816,
+        "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+      }
+    },
+    "cargoVersion": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "execution": "Verified pinned common native tools and separately copied exact physical cache/index; offline locked native only.",
+    "rustcVersion": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "rustfmtVersion": "rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)"
+  },
+  "reviews": {
+    "actual": "Independent Release current actual native provenance PASS and independent QA current actual full literal review PASS (105 exact frame lengths/hashes, 20 primary mapping rows, model/usage/cap/expiry/transfer and zero-ref negative) before metadata-only seal. Independent final immutable metadata peers still required for recovery/publication.",
+    "preRuntime": "Independent QA and Release first post-RED scope review identified one test-only literal empty-usage discrepancy; root approved exact correction. Both peers reviewed corrected source before actual corrected missing-method RED; independent corrected post-RED gate before exact root two-file source grant. Both independently reviewed c6006e4 immutable prospective source before sole named GREEN root grant."
+  },
+  "safeActualMarkers": {
+    "bytes": 28533,
+    "categories": {
+      "aggregate": 2,
+      "diagnostic-snapshot": 6,
+      "dispatch": 105,
+      "map": 27,
+      "model": 5,
+      "refusal": 51,
+      "reopen": 1,
+      "transfer": 2,
+      "usage": 36
+    },
+    "lineCount": 235,
+    "selectionRule": "Exact original bytes from literal SDK024_REGISTRY_ACTUAL through original LF, removing only leading test harness prefix. Direct typed returned values, model/usage/transfer/affected results and separate explicit diagnostic snapshot extents are actual; equality flags, validated loop indices, and charge literals asserted equal to direct usage are assertion witnesses, not separate physical memory observations. Actual raw paths omitted only by retaining these exact marker slices and pinning whole original logs.",
+    "sha256": "ca4aef4da4d39a25be516aaa0c320c8dccdf39ac84c633c90a6f2d386d8c583a",
+    "text": "SDK024_REGISTRY_ACTUAL usage aggregate-524131-first=(1, 524288) live=1\nSDK024_REGISTRY_ACTUAL usage aggregate-equality=(2, 1048576) live=1\nSDK024_REGISTRY_ACTUAL refusal aggregate-equality-third=LogicalLimit\nSDK024_REGISTRY_ACTUAL usage aggregate-equality-refused=(2, 1048576) live=1\nSDK024_REGISTRY_ACTUAL usage aggregate-equality-release-one=(1, 524288) live=1\nSDK024_REGISTRY_ACTUAL usage aggregate-equality-replacement=(2, 1048576) live=1\nSDK024_REGISTRY_ACTUAL refusal aggregate-released-not-retargeted=InvalidReference\nSDK024_REGISTRY_ACTUAL usage aggregate-equality-close-live-refs=(2, 1048576) live=1\nSDK024_REGISTRY_ACTUAL aggregate sourceBytes=524549 modelTextBytes=524131 charge=524288 unchanged=true\nSDK024_REGISTRY_ACTUAL usage aggregate-close=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL usage aggregate-600000-first=(1, 600157) live=1\nSDK024_REGISTRY_ACTUAL refusal aggregate-over-half-second=LogicalLimit\nSDK024_REGISTRY_ACTUAL usage aggregate-over-half-refused=(1, 600157) live=1\nSDK024_REGISTRY_ACTUAL aggregate sourceBytes=600418 modelTextBytes=600000 charge=600157 unchanged=true\nSDK024_REGISTRY_ACTUAL usage aggregate-close=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL refusal active-output-any-owner-retain=TransferBusy\nSDK024_REGISTRY_ACTUAL refusal active-output-any-owner-map=TransferBusy\nSDK024_REGISTRY_ACTUAL usage release-output-before=(2, 504) live=2\nSDK024_REGISTRY_ACTUAL usage release-output-after=(1, 252) live=2\nSDK024_REGISTRY_ACTUAL transfer output=(Snapshot, 252, Some(2), Some((\"qa-wasm-dispatch-v1\", 0))) unchanged=true\nSDK024_REGISTRY_ACTUAL refusal released-output-after-cancel=InvalidReference\nSDK024_REGISTRY_ACTUAL map other-ref-after-output-cancel current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(1, 252) preserved=true\nSDK024_REGISTRY_ACTUAL refusal active-upload-any-owner-retain=TransferBusy\nSDK024_REGISTRY_ACTUAL refusal active-upload-any-owner-map=TransferBusy\nSDK024_REGISTRY_ACTUAL usage release-upload=(0, 0) live=2\nSDK024_REGISTRY_ACTUAL transfer upload=(PortableUpload, 1, None, None) unchanged=true\nSDK024_REGISTRY_ACTUAL refusal released-upload-after-cancel=InvalidReference\nSDK024_REGISTRY_ACTUAL usage close-before=(3, 756) live=2\nSDK024_REGISTRY_ACTUAL usage close-after=(1, 252) live=1\nSDK024_REGISTRY_ACTUAL refusal closed-owner-read=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal closed-A-reference-from-B=InvalidReference\nSDK024_REGISTRY_ACTUAL refusal closed-A-reference-from-B=InvalidReference\nSDK024_REGISTRY_ACTUAL map B-still-current-after-A-close current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(1, 252) preserved=true\nSDK024_REGISTRY_ACTUAL reopen stamp=3 sameLexical=true distinctLineage=true\nSDK024_REGISTRY_ACTUAL refusal reopened-slot-not-retargeted=InvalidReference\nSDK024_REGISTRY_ACTUAL usage reopen=(2, 504) live=2\nSDK024_REGISTRY_ACTUAL usage teardown=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL refusal teardown-map=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal teardown-retain=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal teardown-release=InvalidOwner\nSDK024_REGISTRY_ACTUAL usage invalid-source-before=(0, 0) live=3\nSDK024_REGISTRY_ACTUAL refusal unrequested-selection=InvalidSource\nSDK024_REGISTRY_ACTUAL refusal scalar-interior-selection=InvalidSource\nSDK024_REGISTRY_ACTUAL refusal missing-selection-block=InvalidSource\nSDK024_REGISTRY_ACTUAL refusal foreign-request-lineage=InvalidSource\nSDK024_REGISTRY_ACTUAL usage invalid-source-after=(0, 0) live=3\nSDK024_REGISTRY_ACTUAL refusal foreign-registry-owner-retain=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal foreign-registry-owner-map=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal foreign-registry-owner-release=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal nonprojected-retain=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal nonprojected-map=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal nonprojected-release=InvalidOwner\nSDK024_REGISTRY_ACTUAL refusal foreign-same-lexical-current-retain=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal foreign-same-lexical-current-map=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-doc-retain=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-doc-map=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-schema-retain=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-schema-map=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-profile-retain=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-profile-map=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-revision-retain=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal wrong-current-revision-map=StaleCurrent\nSDK024_REGISTRY_ACTUAL refusal same-lexical-other-owner-key-map=InvalidReference\nSDK024_REGISTRY_ACTUAL refusal same-lexical-other-owner-key-release=InvalidReference\nSDK024_REGISTRY_ACTUAL refusal other-registry-reference-map=InvalidReference\nSDK024_REGISTRY_ACTUAL refusal other-registry-reference-release=InvalidReference\nSDK024_REGISTRY_ACTUAL map own-unchanged-after-refusals current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(1, 252) preserved=true\nSDK024_REGISTRY_ACTUAL map foreign-registry-own-unchanged current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(1, 252) preserved=true\nSDK024_REGISTRY_ACTUAL usage identity-cleanup-r=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL usage identity-cleanup-other=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL usage primary-r0=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL usage primary-r0=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL model primary-r0 roots=[\"G0\", \"H1\"] rows=[Row { id: \"G0\", kind: \"group\", children: [\"P1\", \"P2\"], text: None, marks: [], heading: None }, Row { id: \"P1\", kind: \"paragraph\", children: [], text: Some(\"Ae\\u{301}🙂Z\"), marks: [(0, 1, true, false), (4, 8, false, true)], heading: None }, Row { id: \"P2\", kind: \"paragraph\", children: [], text: Some(\"ink\"), marks: [], heading: None }, Row { id: \"H1\", kind: \"heading\", children: [], text: Some(\"heading\"), marks: [], heading: Some(2) }] distinctBUnchanged=true\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot primary-r0 bytes=252 canceled=true\nSDK024_REGISTRY_ACTUAL map primary-r0-before current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r0-after current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r0-rangeBefore current=0 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r0-rangeAfter current=0 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL dispatch 0->1 frameBytes=153 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL usage primary-r1=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL model primary-r1 roots=[\"G0\", \"H1\"] rows=[Row { id: \"G0\", kind: \"group\", children: [\"P1\", \"P2\"], text: None, marks: [], heading: None }, Row { id: \"P1\", kind: \"paragraph\", children: [], text: Some(\"Ae\\u{301}!🙂Z\"), marks: [(0, 1, true, false), (5, 9, false, true)], heading: None }, Row { id: \"P2\", kind: \"paragraph\", children: [], text: Some(\"ink\"), marks: [], heading: None }, Row { id: \"H1\", kind: \"heading\", children: [], text: Some(\"heading\"), marks: [], heading: Some(2) }] distinctBUnchanged=true\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot primary-r1 bytes=253 canceled=true\nSDK024_REGISTRY_ACTUAL map primary-r1-before current=1 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r1-after current=1 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r1-rangeBefore current=1 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r1-rangeAfter current=1 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }, direction: Backward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL dispatch 1->2 frameBytes=138 affected=[BlockId(\"P2\"), BlockId(\"G0\")] rootChanged=true\nSDK024_REGISTRY_ACTUAL usage primary-r2=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL model primary-r2 roots=[\"P2\", \"G0\", \"H1\"] rows=[Row { id: \"P2\", kind: \"paragraph\", children: [], text: Some(\"ink\"), marks: [], heading: None }, Row { id: \"G0\", kind: \"group\", children: [\"P1\"], text: None, marks: [], heading: None }, Row { id: \"P1\", kind: \"paragraph\", children: [], text: Some(\"Ae\\u{301}!🙂Z\"), marks: [(0, 1, true, false), (5, 9, false, true)], heading: None }, Row { id: \"H1\", kind: \"heading\", children: [], text: Some(\"heading\"), marks: [], heading: Some(2) }] distinctBUnchanged=true\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot primary-r2 bytes=253 canceled=true\nSDK024_REGISTRY_ACTUAL map primary-r2-before current=2 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r2-after current=2 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r2-rangeBefore current=2 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Forward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r2-rangeAfter current=2 outcome=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }, direction: Forward }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL dispatch 2->3 frameBytes=133 affected=[BlockId(\"P2\")] rootChanged=true\nSDK024_REGISTRY_ACTUAL usage primary-r3=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL model primary-r3 roots=[\"G0\", \"H1\"] rows=[Row { id: \"G0\", kind: \"group\", children: [\"P1\"], text: None, marks: [], heading: None }, Row { id: \"P1\", kind: \"paragraph\", children: [], text: Some(\"Ae\\u{301}!🙂Z\"), marks: [(0, 1, true, false), (5, 9, false, true)], heading: None }, Row { id: \"H1\", kind: \"heading\", children: [], text: Some(\"heading\"), marks: [], heading: Some(2) }] distinctBUnchanged=true\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot primary-r3 bytes=228 canceled=true\nSDK024_REGISTRY_ACTUAL map primary-r3-before current=3 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r3-after current=3 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL map primary-r3-rangeBefore current=3 outcome=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r3=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] })\nSDK024_REGISTRY_ACTUAL map primary-r3-rangeAfter current=3 outcome=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r3=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] })\nSDK024_REGISTRY_ACTUAL dispatch 3->4 frameBytes=133 affected=[BlockId(\"G0\"), BlockId(\"P1\")] rootChanged=true\nSDK024_REGISTRY_ACTUAL usage primary-r4=(4, 1008) live=2\nSDK024_REGISTRY_ACTUAL model primary-r4 roots=[\"H1\"] rows=[Row { id: \"H1\", kind: \"heading\", children: [], text: Some(\"heading\"), marks: [], heading: Some(2) }] distinctBUnchanged=true\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot primary-r4 bytes=156 canceled=true\nSDK024_REGISTRY_ACTUAL map primary-r4-before current=4 outcome=NativeMap(EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Caret, reason: DeletedAncestor }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r4=NativeMap(EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Caret, reason: DeletedAncestor }] })\nSDK024_REGISTRY_ACTUAL map primary-r4-after current=4 outcome=NativeMap(EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Caret, reason: DeletedAncestor }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r4=NativeMap(EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Caret, reason: DeletedAncestor }] })\nSDK024_REGISTRY_ACTUAL map primary-r4-rangeBefore current=4 outcome=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r4=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] })\nSDK024_REGISTRY_ACTUAL map primary-r4-rangeAfter current=4 outcome=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL refusal primary-r4=NativeMap(EndpointLost { revision: Revision(3), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] })\nSDK024_REGISTRY_ACTUAL usage explicit-release-after-loss=(0, 0) live=2\nSDK024_REGISTRY_ACTUAL usage count-cap=(4, 1008) live=1\nSDK024_REGISTRY_ACTUAL refusal registry-count-4=ReferenceLimit\nSDK024_REGISTRY_ACTUAL usage release-one=(3, 756) live=1\nSDK024_REGISTRY_ACTUAL refusal released-original-map=InvalidReference\nSDK024_REGISTRY_ACTUAL refusal repeated-release=InvalidReference\nSDK024_REGISTRY_ACTUAL usage count-replacement=(4, 1008) live=1\nSDK024_REGISTRY_ACTUAL refusal old-key-cannot-retarget=InvalidReference\nSDK024_REGISTRY_ACTUAL map new-key-after-release current=0 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) usage=(4, 1008) preserved=true\nSDK024_REGISTRY_ACTUAL usage count-close=(0, 0) live=0\nSDK024_REGISTRY_ACTUAL usage expiry-r0=(1, 138) live=1\nSDK024_REGISTRY_ACTUAL dispatch 0->1 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL usage expiry-r1=(2, 277) live=1\nSDK024_REGISTRY_ACTUAL dispatch 1->2 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 2->3 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 3->4 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 4->5 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 5->6 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 6->7 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 7->8 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 8->9 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 9->10 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 10->11 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 11->12 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 12->13 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 13->14 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 14->15 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 15->16 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 16->17 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 17->18 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 18->19 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 19->20 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 20->21 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 21->22 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 22->23 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 23->24 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 24->25 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 25->26 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 26->27 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 27->28 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 28->29 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 29->30 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 30->31 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 31->32 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 32->33 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 33->34 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 34->35 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 35->36 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 36->37 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 37->38 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 38->39 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 39->40 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 40->41 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 41->42 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 42->43 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 43->44 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 44->45 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 45->46 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 46->47 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 47->48 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 48->49 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 49->50 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 50->51 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 51->52 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 52->53 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 53->54 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 54->55 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 55->56 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 56->57 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 57->58 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 58->59 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 59->60 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 60->61 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 61->62 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 62->63 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 63->64 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 64->65 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 65->66 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 66->67 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 67->68 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 68->69 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 69->70 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 70->71 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 71->72 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 72->73 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 73->74 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 74->75 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 75->76 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 76->77 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 77->78 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 78->79 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 79->80 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 80->81 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 81->82 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 82->83 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 83->84 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 84->85 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 85->86 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 86->87 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 87->88 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 88->89 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 89->90 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 90->91 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 91->92 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 92->93 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 93->94 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 94->95 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 95->96 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 96->97 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 97->98 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 98->99 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 99->100 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL dispatch 100->101 frameBytes=139 affected=[BlockId(\"P1\")] rootChanged=false\nSDK024_REGISTRY_ACTUAL diagnostic-snapshot expiry-r101 bytes=239 canceled=true\nSDK024_REGISTRY_ACTUAL usage expiry-r101=(2, 277) live=1\nSDK024_REGISTRY_ACTUAL map expired-r0 current=101 outcome=NativeMap(HistoryUnavailable { source: Revision(0), current: Revision(101) }) usage=(2, 277) preserved=true\nSDK024_REGISTRY_ACTUAL refusal expired-r0=NativeMap(HistoryUnavailable { source: Revision(0), current: Revision(101) })\nSDK024_REGISTRY_ACTUAL map retained-r1-to101 current=101 outcome=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 104, utf16_code_unit: 104, grapheme_ordinal: 104 }, affinity: After, adjusted: false, last_mechanical_byte: 104 }) usage=(2, 277) preserved=true\nSDK024_REGISTRY_ACTUAL usage expiry-release=(0, 0) live=1\n"
+  },
+  "schema": "solace.sdk024-native-retained-selection-registry-support-qualification.v1",
+  "scope": {
+    "bounds": "Registry-wide fixed 4 entries, total held source logical projected extent <= 1048576 bytes. Charge from same actual projected session before mint/store; each same-source duplicate charged separately. These are declared logical held-view charges, not a heap, allocator, whole document, output transfer, model or performance measurement. No new history retention or pinning; explicit release, close and teardown reclaim scoped entries.",
+    "fences": "Exact current document/schema/profile/revision and actual opaque lineage; invalid owner/ref/source/current fail closed. Any active output/upload blocks retain/map; explicit owned release remains permitted. Native source map errors leave held source until explicit release/close; old key not revived by close/reopen/replacement.",
+    "notClaimed": [
+      "No auto-caret redirect, stale command rebase, hidden adoption or mutation, unqualified split/join/undo/redo guessing, durable/collaborative history or service.",
+      "No generated WASM export, existing ABI profile extension, new wire representation or SDK current retained-map binding. Separate private SDK unchanged-leaf-only reference candidate still cannot remap endpoint text edits; full SDK-024 remains Hold.",
+      "No physical heap measurement, allocation or speed benchmark, real browser/native device/host integration, general memory bound or forced serial exhaustion calibration."
+    ],
+    "ownership": "Existing native HandleRegistry checked projected owner and private weak registry identity, monotonic serial, original slot/generation/stamp. Named original selection is actually resolved on a genuine retained projected read view; admit only canonical unadjusted named caret/range. Read from that exact original context and the existing native projected retained-history mapper; no mutable inner owner, raw read view, snapshot, arbitrary old selection, command or rebase authority exposed."
+  },
+  "status": "Pass for exact native HandleRegistry retained named selection support only; full SDK-024 remains Hold. No WASM export, ABI, wire, SDK, package or target qualification.",
+  "ticket": "SDK-024"
+}
