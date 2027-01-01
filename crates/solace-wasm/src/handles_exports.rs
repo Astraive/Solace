@@ -150,6 +150,33 @@ pub fn solace_exchange_registry() -> Result<WasmHandleRegistry, JsValue> {
     })
 }
 
+// Explicit ordinary history profile. Neither legacy profile constructors
+// nor the sealed verification or measurement features enable this route.
+#[cfg(feature = "ordinary-history-replay")]
+#[wasm_bindgen]
+pub fn solace_history_build_metadata() -> String {
+    format!(
+        "wasm015-history-replay-v1|6|wasm015-bounded-history-control-v1|1|{PAIR}|{SOURCE}|open-projected-known-portable-v1,read-known-handle-state-v1,read-dispatch-context-v1,dispatch-compact-v1,read-compact-result-v1,check-patch-continuity-v1,carry-held-context-v1,close-handle-v1,teardown-handles-v1,begin-snapshot-v1,begin-portable-export-v1,read-exchange-chunk-v1,complete-exchange-transfer-v1,adopt-completed-snapshot-v1,begin-portable-import-v1,write-import-chunk-v1,preview-import-v1,accept-known-import-v1,cancel-exchange-transfer-v1,read-history-state-v1,replay-local-history-v1,end-typing-run-v1"
+    )
+}
+
+#[cfg(feature = "ordinary-history-replay")]
+#[wasm_bindgen]
+pub fn solace_history_registry() -> Result<WasmHandleRegistry, JsValue> {
+    if !configured_identity() || SCOPE != "wasm015-history-replay-v1" {
+        return Err(JsValue::from_str("bootstrap-not-configured"));
+    }
+    if ISSUED.with(|issued| issued.replace(true)) {
+        return Err(JsValue::from_str("handle-registry-fault"));
+    }
+    Ok(WasmHandleRegistry {
+        registry: HandleRegistry::new(),
+        dispatch_profile: true,
+        compact_profile: true,
+        exchange_profile: true,
+    })
+}
+
 // Measurement-only metadata and registry configuration. The ordinary
 // product constructor still refuses this scope; the test artifact uses
 // the same existing exchange-capable registry and generated classes.
@@ -446,6 +473,20 @@ impl WasmHandleRegistry {
                 .and_then(|receipt| receipt.into_compact_bytes())
         )
         .map_err(dispatch_error)
+    }
+    #[cfg(feature = "ordinary-history-replay")]
+    pub fn history_control(
+        &mut self,
+        key: &WasmHandleKey,
+        lineage: &WasmHandleKey,
+        source: &[u8],
+    ) -> Result<Vec<u8>, JsValue> {
+        if !self.exchange_profile || SCOPE != "wasm015-history-replay-v1" {
+            return Err(JsValue::from_str("invalid-handle"));
+        }
+        self.registry
+            .history_control(&key.key, &lineage.key, source)
+            .map_err(dispatch_error)
     }
     pub fn check_handle(&self, key: &WasmHandleKey) -> Result<(), JsValue> {
         measured_owner!(CheckHandle, self.registry.check_handle(&key.key)).map_err(handle_error)
