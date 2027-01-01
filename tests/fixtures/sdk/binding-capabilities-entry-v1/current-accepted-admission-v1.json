@@ -1,0 +1,415 @@
+{
+  "schema": "solace.sdk030-stage-b-current-accepted-source-admission-v1",
+  "issue": 317,
+  "status": "Current accepted-source pin admission read-only verified; Stage B expected package/runtime Not run. Root authorizes exact Stage A private source restack and test-only current entry/inventory RED only; no shared package edits yet.",
+  "accepted": {
+    "revision": "e6e7c3f8295563d5dbd1129da2100f3c63fe05bc",
+    "tree": "c9e2b3f78f99d892c7769715c73154401ea16ecf",
+    "normalOrderedParents": [
+      "27a8d4707af1b49dd7c2ddd38f0032c66b3e9896",
+      "7fb38345edb2022b0ccab1b05ae1e09f7e99e512"
+    ],
+    "pr": 977,
+    "issue301": "closed/completed",
+    "all23PriorProspectiveModeBlobExact": true,
+    "pins": [
+      {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "5cf13f11f07dffadc87511cd1775602f10fa9c29",
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      {
+        "path": "packages/sdk/package.json",
+        "mode": "100644",
+        "blob": "c1c4c94dfd46c1d7cbe49d7bca38ca1c185f3a31",
+        "bytes": 1013,
+        "sha256": "581c3307ed26b7f6bc8ef21b66f1bbf86f391b8316768b6f48b049adfd0eb7d5"
+      },
+      {
+        "path": "packages/sdk/scripts/check-built-entry.ts",
+        "mode": "100644",
+        "blob": "a801efe69b6add2a9d2b5fcb6a98e50b84bdd69d",
+        "bytes": 6677,
+        "sha256": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e"
+      },
+      {
+        "path": "packages/sdk/scripts/check-headless.ts",
+        "mode": "100644",
+        "blob": "ccb4a8c305adecb2fda2f5cd4430550eb07f0dbd",
+        "bytes": 21451,
+        "sha256": "520ba9a61641bbc7cab39003fbbba3ab1ef92560d5c75e638b80910d1c63b058"
+      },
+      {
+        "path": "packages/sdk/src/changes.ts",
+        "mode": "100644",
+        "blob": "c4b44e0c0eefa7579882640509fd0d506489bf9c",
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      {
+        "path": "packages/sdk/src/commands.ts",
+        "mode": "100644",
+        "blob": "435ba020f91c09e4644179066ef2aeb0cdc36aae",
+        "bytes": 30834,
+        "sha256": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46"
+      },
+      {
+        "path": "packages/sdk/src/document-io.ts",
+        "mode": "100644",
+        "blob": "64b446b530ea152d6cead691c4f77729a0fb71ff",
+        "bytes": 22594,
+        "sha256": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc"
+      },
+      {
+        "path": "packages/sdk/src/effects.ts",
+        "mode": "100644",
+        "blob": "7dd217e4486d3fa34f3e4b51a70ce233005f2d02",
+        "bytes": 8551,
+        "sha256": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a"
+      },
+      {
+        "path": "packages/sdk/src/extension-options.ts",
+        "mode": "100644",
+        "blob": "9d65df8ecda404d7138b6f4ec34bedd3cb58e57d",
+        "bytes": 17687,
+        "sha256": "bdbdd1c27dd896f673e5e7b0ea87e68112818925c55346fbf50c4ee358b65e97"
+      },
+      {
+        "path": "packages/sdk/src/extension-resolution.ts",
+        "mode": "100644",
+        "blob": "c9c928eccd1b96f343e7b9e402bd34dc57ba0c13",
+        "bytes": 11730,
+        "sha256": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c"
+      },
+      {
+        "path": "packages/sdk/src/extensions.ts",
+        "mode": "100644",
+        "blob": "c0b531954988f4b29c482436461342a184a87d30",
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      {
+        "path": "packages/sdk/src/history.ts",
+        "mode": "100644",
+        "blob": "6adf8a8507aa155907b2899b8f0dcf10be131df3",
+        "bytes": 14189,
+        "sha256": "a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24"
+      },
+      {
+        "path": "packages/sdk/src/index.ts",
+        "mode": "100644",
+        "blob": "b8344f5ddcc00070b0e30cd4cc341dc8106e8650",
+        "bytes": 4675,
+        "sha256": "f620deabcb083319f4ecd4f4d54272c77a0748ed2777fe095b381c297e16666a"
+      },
+      {
+        "path": "packages/sdk/src/selection.ts",
+        "mode": "100644",
+        "blob": "63c3e59f00c5bdc7f758e530a7bac05760438ba3",
+        "bytes": 21413,
+        "sha256": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a"
+      },
+      {
+        "path": "packages/sdk/src/session.ts",
+        "mode": "100644",
+        "blob": "e15b68b16ccd424a4956cf3304052f1827d2f4fc",
+        "bytes": 27603,
+        "sha256": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0"
+      },
+      {
+        "path": "packages/sdk/test/headless-entry/run_headless_entry.py",
+        "mode": "100644",
+        "blob": "9e87c8330ccba940e972c75aea52a9e3cfed6d9a",
+        "bytes": 26567,
+        "sha256": "a24b4f1f70c207db7ea0319e91adbbb7c24fa47d45646b55fc59e4000fcd33a5"
+      },
+      {
+        "path": "packages/sdk/test/headless.test.ts",
+        "mode": "100644",
+        "blob": "d81c9cfd79cc80e919d5646c68dcbf25ee4b1658",
+        "bytes": 17513,
+        "sha256": "87f8f4e876259663843b432357d2c2001a2342f3eb79b5f4836e871b2b933810"
+      },
+      {
+        "path": "packages/sdk/test/verify-packed.py",
+        "mode": "100644",
+        "blob": "30f5c88ea4b80eebe58d06795430600704ad5963",
+        "bytes": 56968,
+        "sha256": "68e7b3ee8aecff9d5bac88f7de235cd4e543185b1aeced4483ab23a20cdf7557"
+      },
+      {
+        "path": "packages/sdk/tsconfig.json",
+        "mode": "100644",
+        "blob": "95cca479a428473516705a3a63bddcdf70747b86",
+        "bytes": 504,
+        "sha256": "4f2b0d19a5344c66089b4fd1ad4d675054fd626f13fc93541d81088a6e9f11dc"
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      {
+        "path": "tests/workspace/bun-bootstrap.test.ts",
+        "mode": "100644",
+        "blob": "eaa540c63648d9074da1bcab39951bbe8e218484",
+        "bytes": 9660,
+        "sha256": "777589332668669671c24d68645d38a28abccb2bfa201744091b03713fbac082"
+      }
+    ],
+    "rootLockSha256": {
+      "bun": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+      "cargo": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    }
+  },
+  "prior301ActualMeasured": {
+    "revision": "6c32b7bc858401b55e072d82e24147cbebf4c99d",
+    "tree": "7ee8c551a0d0d40e9a94afafa1e13fd93f600feb",
+    "finalQualifiedRevision": "591939c818b961967b01c24218b98514e928fe96",
+    "qualifiedTree": "8c15ce829cab4011749d31691faa0b71dfa55686",
+    "actualScopedArchive": {
+      "bytes": 42094,
+      "sha256": "9a31a1c5fd6634c2f20ad223136351c55e4980ce281e38e2bd03890d07711ce9",
+      "regularRoles": 13,
+      "values": 30,
+      "types": 132
+    },
+    "packageProcedurePins": {
+      "packages/sdk/scripts/check-built-entry.ts": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e",
+      "packages/sdk/scripts/check-headless.ts": "520ba9a61641bbc7cab39003fbbba3ab1ef92560d5c75e638b80910d1c63b058",
+      "packages/sdk/src/changes.ts": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f",
+      "packages/sdk/src/commands.ts": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46",
+      "packages/sdk/src/document-io.ts": "ac143d20cf2ab51d5a0be1e027bcf922c78b07fe960911b56da9d2c098c034bc",
+      "packages/sdk/src/effects.ts": "7a155861d0983b97e4b9c31bbe49211a52b9252608257b3834d7bda0ff56762a",
+      "packages/sdk/src/extension-options.ts": "bdbdd1c27dd896f673e5e7b0ea87e68112818925c55346fbf50c4ee358b65e97",
+      "packages/sdk/src/extension-resolution.ts": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c",
+      "packages/sdk/src/extensions.ts": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188",
+      "packages/sdk/src/history.ts": "a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24",
+      "packages/sdk/src/index.ts": "f620deabcb083319f4ecd4f4d54272c77a0748ed2777fe095b381c297e16666a",
+      "packages/sdk/src/selection.ts": "e27a4111d20518d2636b73aa9a4898435254b260beab6c45340ed1efac43655a",
+      "packages/sdk/src/session.ts": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0",
+      "packages/sdk/test/built-entry.test.ts": "47841d58faacd1b8cb14ad23602aa7026110033b44bc2f5291d8846cafb9b752",
+      "packages/sdk/test/changes.test.ts": "6efd0f2be205f7789eaafdc7e6ed3fd4a9a403bb2aed2b38ed4295885c55644b",
+      "packages/sdk/test/commands.test.ts": "85cfa56bb55364b6b6f2e9917c86b57a3c4639962ac1912cf1571112a5cd319d",
+      "packages/sdk/test/document-io-owner.test.ts": "1288a6caa9afe078f15a7a0a21691585af3b52a39575cce05fca72836ea15815",
+      "packages/sdk/test/document-io.test.ts": "9f73a59eda53ce2ab08ca37f4b47f36fc8ea7e9046192f3559c34124b71d0e64",
+      "packages/sdk/test/effects.test.ts": "8d205d0e800dbf288bd017b5dd577ce328ffbbfe87b36a199d259f1e6a063946",
+      "packages/sdk/test/extension-options.test.ts": "38c64ca66e14575e48751c586f282e435eeb4b5b2a6d80fa3e607416310159d7",
+      "packages/sdk/test/extension-resolution.test.ts": "f1f18c8f0155011d0a42dd544664a42bc172ae12770f869a5d5239d29c8ec550",
+      "packages/sdk/test/extension-stream.test.ts": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148",
+      "packages/sdk/test/extensions.test.ts": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82",
+      "packages/sdk/test/headless-entry/probe-import.mjs": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56",
+      "packages/sdk/test/headless-entry/run_headless_entry.py": "a24b4f1f70c207db7ea0319e91adbbb7c24fa47d45646b55fc59e4000fcd33a5",
+      "packages/sdk/test/headless-entry/test_runner.py": "8867694028aa19e039563bb18b916243c3b6f33b6a0a757a787ade1d739f7a2c",
+      "packages/sdk/test/headless-import-probe.test.ts": "7b3189ed36cdc10002879e998439e2fe7735b7b9c7f88ee8f108e4061286b655",
+      "packages/sdk/test/headless.test.ts": "87f8f4e876259663843b432357d2c2001a2342f3eb79b5f4836e871b2b933810",
+      "packages/sdk/test/local-history.test.ts": "2a354dc8ab6359fc6b8a3c79935bac6b9690d07b6b50b063057e1ebe88bf0427",
+      "packages/sdk/test/selection.test.ts": "6e8897548c19ac38fb87b602ec06175ab605fb09e0e19514d13bf1ad2009f131",
+      "packages/sdk/test/session.test.ts": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b",
+      "packages/sdk/test/stream-trace.test.ts": "544353601387c84448fe6e46c7699f8ae96409209ced315c3405ce013fb4c27a",
+      "packages/sdk/test/tsconfig.effects-source.json": "6b85c51d7af42367f07c733ab6a5cc7fe4e7f4ad8005b241e4beda965d98a104",
+      "packages/sdk/test/tsconfig.effects.json": "7340faf8d5c1d53c28eac3d87761af02a787e432d82f8f4ecde0fdcce8ef0ca6",
+      "packages/sdk/test/verify-packed.py": "68e7b3ee8aecff9d5bac88f7de235cd4e543185b1aeced4483ab23a20cdf7557",
+      "scripts/check-bun-workspace.ts": "946bb1ef937998dd305eb90d7fe3267dd925fb501b72fe480303081f26fc928d",
+      "scripts/run-scoped-preflight.py": "7da0509003d14b86415ce2379298c8ba2b8568f558da36898833968963f5a126",
+      "tests/fixtures/sdk/changes-v1/recording-stream-v1.json": "91d421478b57361cdff57756515dbb815d9fb7b1e268f7246ee47d5c8e6a1183",
+      "tests/fixtures/sdk/document-io-entry-v1/consumer-io.mjs": "166f95ca57f41b13f410a4faa13724b3be4e1b0d5c6da7c8fc9ee804d67f4a8a",
+      "tests/fixtures/sdk/document-io-entry-v1/expected-observation-v1.json": "548ea36a113fb300de5584007e6a226ebd9f98973a8f7b9b9b7097bd2c1a1c26",
+      "tests/fixtures/sdk/document-io-entry-v1/fixture-admission-v1.json": "7b71c72d8b345adee58f87b7787701ae5d9f0b6fe5eab71c1d136b7e42565534",
+      "tests/fixtures/sdk/document-io-entry-v1/positive.ts": "9348cc82f6f3c4f1760bb751efa4604fdd791f7c739979f19535b2bb46a9f589",
+      "tests/fixtures/sdk/document-io-entry-v1/private-negative.ts": "a2c17ac404344019b12667b86ef268dbfe2dc3727f62cecda9c49be0b4d663f7",
+      "tests/fixtures/sdk/document-io-entry-v1/type-negative.ts": "71f2febdce561baa2bb7c79b24790a83e88a4a0db08b3addfb27ebbfda4a675f",
+      "tests/fixtures/sdk/document-io-v1/independent-expectation-v1.json": "33a73c7a61c718563fabd2cc2494deafdff98d884f0dcd2dba0a618789247772",
+      "tests/fixtures/sdk/document-io-v1/nested-after-edit.json": "a18f107e6a4d50bcb0d771823c5a56fb01db6dec4f0784233ad9331e8b69164c",
+      "tests/fixtures/sdk/document-io-v1/owner-scope-expectations-v1.json": "56708ef0551c1e11e8843005b43b0c1e48b6ea9b7d7ae26b8f44e759288a21be",
+      "tests/fixtures/sdk/effects-v1/consumer-effects.mjs": "e90dcffea03e4724ddf4739980435ccc8433d202c39e10490d0ec25e1111ca5e",
+      "tests/fixtures/sdk/effects-v1/expected-observation-v1.json": "5f1cce7555da5c9483d39ac96d30a134be8138659e79d494fcdac83093ffbafe",
+      "tests/fixtures/sdk/effects-v1/fixture-admission-v1.json": "5d228ee11592cbbfee76cd00f6a67343213a6a664bda959e0f9a31541458fa31",
+      "tests/fixtures/sdk/effects-v1/positive.ts": "f006c48bcd753a7b0c398ac600c1b0d2cee28daa730856260590bb088e7c2916",
+      "tests/fixtures/sdk/effects-v1/private-negative.ts": "3dae39c867246f0812983315153fa28f94b505bcfb119f93fc13476c128a1c4a",
+      "tests/fixtures/sdk/effects-v1/recording-effects-v1.json": "80bfe0b19cce53b19f00dc17422e82f0d66b134f2107015cf991393ee4f956c1",
+      "tests/fixtures/sdk/effects-v1/type-negative.ts": "a4be63103f0eadc1d00bb1e2f98026e2d0c11fd51635c9b40747d890628bbf99",
+      "tests/fixtures/sdk/extension-options-entry-v1/consumer-options.mjs": "6a44f3236fb8943292e99241b00ea37810608efbf32471491c43441ddad6442a",
+      "tests/fixtures/sdk/extension-options-entry-v1/fixture-admission-v1.json": "c587ff5a3aa0ddf6aaf97db55366342ca8fa5f74a9432473a99d8fd588ec898f",
+      "tests/fixtures/sdk/extension-options-entry-v1/independent-expectation-v1.json": "937dd1aef5bfc2358f41a72f13857d339459552351504c91a35641ebdce52a09",
+      "tests/fixtures/sdk/extension-options-entry-v1/positive.ts": "a7354203fc1770e9f4237af18901a9a461cee1e3e74dee3c11ee92e7e52471dd",
+      "tests/fixtures/sdk/extension-options-entry-v1/private-negative.ts": "9ce8c0b0a6caaaae45ea00e12c6a8641fe79d8f147a3c02914d885bf7ba06378",
+      "tests/fixtures/sdk/extension-options-entry-v1/type-negative.ts": "33ddf0b893f4a12d3bddedb4f0f7be32824e1e1267d090fc109c70ba59bce8c2",
+      "tests/fixtures/sdk/extension-options-v1/expectations.json": "bf9a658e50fbec848f53254070ec53309ea3a5817a7e3d1796de284f03dacd79",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/consumer-resolution.mjs": "d64d49bd618d43b27cc5133f2ce5d5151332b10f3ce0dfadce30d7e198f35928",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/current-root-surface-options-v1.json": "9b58ec046d2c4d49f3783e3063d5bbc4b675122f292252c55801979670362a55",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/fixture-admission-v1.json": "70fb8b0e429dda229d5d4fa5dabaa449b82600a2fdb40d421e2b8c41c0d737ba",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/independent-expectation-v1.json": "cac2ff3d3e5fb508aaef9f268b01b3a81429214776fef6d4ecd31996e56992eb",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/positive.ts": "419a51f790c45ff8d67f31367787c7637ecf55ccf91c58a99bf26ba9084ee8a2",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/private-negative.ts": "1d5755f05da81f71253c0d6bf5bcc93d0d1bebe7fdd1f94dbd7c6804ba0b3106",
+      "tests/fixtures/sdk/extension-resolution-entry-v1/type-negative.ts": "8383ace860a8e09486d6fe51613148df767329e376506e37c0586fed3160ecc5",
+      "tests/fixtures/sdk/extension-resolution-v1/expectations.json": "6fc16e1be02f6800662b75b55be65e9259698b5c4f994d27566c5cdf52b7589b",
+      "tests/fixtures/sdk/local-history-entry-v1/consumer-history.mjs": "0a464694d99095583a9678c7f05f90f157f785919f5cc8393fcc80813fe11972",
+      "tests/fixtures/sdk/local-history-entry-v1/fixture-admission-v1.json": "339fe2d4e1628f38f677f3b890d67dcc64224ab3b54e6cf137bd1f92579eb456",
+      "tests/fixtures/sdk/local-history-entry-v1/independent-expectation-v1.json": "2dd9b4778669d721a697f880c0f04263f24463b65de8455714136ca88a7cb095",
+      "tests/fixtures/sdk/local-history-entry-v1/positive.ts": "281e8301f90096600cad7075ecbad62e346226b24ab2758638d967b04ce573dc",
+      "tests/fixtures/sdk/local-history-entry-v1/private-negative.ts": "bb4ff9e86dd86452812f911df6237910fc2591a4656a998dda5e7fd879b6affa",
+      "tests/fixtures/sdk/local-history-entry-v1/type-negative.ts": "b835e75c6ff274e312acc96c3241cec6c76e2440a8b2201a7cdda6542363ceb4",
+      "tests/fixtures/sdk/local-history-v1/independent-expectation-v1.json": "482cbce7632e8a2da4e5c0e0a874dbe6ac085a484e1f38f11d33ef74c1be13e9",
+      "tests/fixtures/sdk/selection-v1/consumer-selection.mjs": "1c9b629d07a0dd37ba76091eb1a314be7ffca072573236db88108ad08170e9fb",
+      "tests/fixtures/sdk/selection-v1/expected-observation-v1.json": "48524050af091c2d409b28ffb2798dc3c09ff49aaf3fcade716202338e449808",
+      "tests/fixtures/sdk/selection-v1/fixture-admission-v1.json": "222b47dc8ee9598fc3006ddfada8c7c51d42923935ab39adbbc5294fe0a20a2f",
+      "tests/fixtures/sdk/selection-v1/positive.ts": "761f1200b4a9c6738d4b015a6687d52e3bc3f033863e296a1d3bef9a0abc60db",
+      "tests/fixtures/sdk/selection-v1/private-negative.ts": "62644b8e294fca14921472b63867f9efe0a2741a0eea18b4281ee26875c4a19a",
+      "tests/fixtures/sdk/selection-v1/type-negative.ts": "cfaa2db893f4b1c42aed1d7404b3ab58e5d8a09d9f3608b284780489f47c14a5",
+      "tests/workspace/bun-bootstrap.test.ts": "777589332668669671c24d68645d38a28abccb2bfa201744091b03713fbac082"
+    },
+    "headlessProcedurePins": {
+      "packages/sdk/package.json": {
+        "sha256": "581c3307ed26b7f6bc8ef21b66f1bbf86f391b8316768b6f48b049adfd0eb7d5",
+        "sizeBytes": 1013
+      },
+      "packages/sdk/scripts/check-built-entry.ts": {
+        "sha256": "370701dd28a906a459ec410a7e4b47e6b8d2ef8363166e6b523365766e40370e",
+        "sizeBytes": 6677
+      },
+      "packages/sdk/src/index.ts": {
+        "sha256": "f620deabcb083319f4ecd4f4d54272c77a0748ed2777fe095b381c297e16666a",
+        "sizeBytes": 4675
+      },
+      "packages/sdk/test/built-entry.test.ts": {
+        "sha256": "47841d58faacd1b8cb14ad23602aa7026110033b44bc2f5291d8846cafb9b752",
+        "sizeBytes": 5022
+      },
+      "packages/sdk/test/headless-entry/probe-import.mjs": {
+        "sha256": "f4b47021791af052a96385610d04ed21eb321875e5dba64aae248a8a905dba56",
+        "sizeBytes": 6438
+      },
+      "packages/sdk/test/headless-entry/run_headless_entry.py": {
+        "sha256": "a24b4f1f70c207db7ea0319e91adbbb7c24fa47d45646b55fc59e4000fcd33a5",
+        "sizeBytes": 26567
+      },
+      "packages/sdk/test/headless-entry/test_runner.py": {
+        "sha256": "8867694028aa19e039563bb18b916243c3b6f33b6a0a757a787ade1d739f7a2c",
+        "sizeBytes": 3988
+      },
+      "packages/sdk/test/headless-import-probe.test.ts": {
+        "sha256": "7b3189ed36cdc10002879e998439e2fe7735b7b9c7f88ee8f108e4061286b655",
+        "sizeBytes": 3429
+      }
+    },
+    "uniquePinCount": 84,
+    "all83Plus8CurrentAcceptedExact": true,
+    "note": "83 package +8 headless actual measured procedure references (84 unique paths) exact in actual current accepted tree. Prior real package/consumer result measured at original private source, not fresh runtime attributed to merged revision."
+  },
+  "currentStageBOriginalBank": {
+    "path": "tests/fixtures/sdk/binding-capabilities-entry-v1/independent-expectation-v1.json",
+    "bytes": 45346,
+    "sha256": "876ac31f7901413d85630c61de0a55c64cc8de0a516abcf2c1fa85308d5c9223",
+    "allOriginalExpectedRowsUnchanged": true
+  },
+  "prior317StageA": {
+    "revision": "266d7fdc8f1058069bb41c6e4991aab85a520418",
+    "tree": "e9c413ff83f4ec392615ef86018b8464b4556915",
+    "historicalPins": [
+      {
+        "mode": "100644",
+        "blob": "764cab1c0fcbba2dc6ea7d364e7585567dbb1cc6",
+        "path": "packages/sdk/src/binding-capabilities.ts"
+      },
+      {
+        "mode": "100644",
+        "blob": "455808cb1f17ca6ae7158ecc7ff8684cda2f5298",
+        "path": "packages/sdk/src/history.ts"
+      },
+      {
+        "mode": "100644",
+        "blob": "74c39c8ebc5afa51bf5fadf7263f57739ac22f00",
+        "path": "packages/sdk/src/session.ts"
+      },
+      {
+        "mode": "100644",
+        "blob": "c8c1cfeb164a6c9783d28619f571f8707e0d1fd1",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-current-owner-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "540188a8471a76ab72fa61314103796a6547fccc",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-dispose-reentry-supplement-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "9d2478d3e1c6d0a3c9701c1bd86143e282338b44",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-entry-disposal-reentry-supplement-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "a6847aa55c5a7d525803d4ec9e954a8868d3a173",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-expectation-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "cd413dbef5392a7acadcc4eaf0c856f3d41cccb9",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-identity-drift-supplement-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "00762f87321831d540b82ae63135ef1fd89dc48c",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/independent-sticky-restore-supplement-v1.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "0916c6d46ba0eaa9ddcb46c8e04bfeef76631eed",
+        "path": "tests/fixtures/sdk/binding-capabilities-v1/tsconfig.source.json"
+      },
+      {
+        "mode": "100644",
+        "blob": "51754dc6490f9dd5d189c311fde00b69a21180c5",
+        "path": "packages/sdk/test/binding-capabilities-owner-drift.test.ts"
+      },
+      {
+        "mode": "100644",
+        "blob": "225a04ee5ceb962fe90a89a57ebb5dc450ae9f44",
+        "path": "packages/sdk/test/binding-capabilities-owner.test.ts"
+      },
+      {
+        "mode": "100644",
+        "blob": "23b4b713c5a08fa18e52997a9460d32b381a3110",
+        "path": "packages/sdk/test/binding-capabilities.test.ts"
+      }
+    ],
+    "all13ActualHistoricalPinsExact": true,
+    "exactSourceRestackRequired": true,
+    "privateOriginalResultsNotReattributed": true
+  },
+  "anticipation": {
+    "additionValues": 5,
+    "additionTypes": 14,
+    "additionDeclaration": "dist/binding-capabilities.d.ts",
+    "publicValues": 35,
+    "publicTypes": 146,
+    "regularRoles": 14,
+    "installerMetadataAdditionalFiles": 1,
+    "requiredSeparatePriorConsumerEntrySupplements": true,
+    "requiredFourthDisposableMissingDeclarationControl": true,
+    "onlyPriorBankTotalsAndPhysicalRoleListMayBeUpdatedByExplicitSeparateCurrentSurfaceSupplement": true
+  },
+  "exclusions": [
+    "No actual package build/consumer result from QA source admission. No independent implementation or shared mutation.",
+    "No changes to old historical original bank or Stage A exact source/actual eligibility. Current scope must retain identity/owner/legacy corrections and exact semantic prior installed controls.",
+    "No root lock, dependency, package publication, engine/browser/native/WASM claims."
+  ]
+}
