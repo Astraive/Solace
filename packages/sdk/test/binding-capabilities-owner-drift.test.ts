@@ -231,7 +231,7 @@ describe("trusted observable owner check cannot enter after disposal reentry",()
         evictedThrough:null,typingActive:false,undoTop:null,redoTop:null}};}};
     const raw:Port={identity:structuredClone(context),
       capture(){receivers.push(this===port);ledger.capture++;return {context,value:structuredClone(f.view) as ProjectionSnapshot};},
-      invoke(r){receivers.push(this===port);ledger.invoke++;expect(r).toEqual({context,command:entryReentry.fixture.batch});
+      invoke(r){receivers.push(this===port);ledger.invoke++;expect(r as unknown).toEqual({context,command:entryReentry.fixture.batch});
         return {kind:"no-change",context,baseRevision:context.revision,changes:{rootListChanged:false,affectedIds:[],records:[],selection:{kind:"unrequested"}}};},
       subscribe(){receivers.push(this===port);ledger.subscribe++;return ()=>{ledger.detach++;};},
       release(){receivers.push(this===port);ledger.release++;},
