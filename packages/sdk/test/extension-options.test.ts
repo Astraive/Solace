@@ -4,7 +4,8 @@ import { createHash } from "node:crypto";
 import { SDK_SESSION_CONTRACT, attachChanges,
   type BindingFactory, type BindingContext, type BindingCommandReply, type BindingOperation,
   type BindingDelivery, type ScopedSessionBinding, type CommandBatch, type ProjectionSnapshot,
-  type CompactDeliveryV1, type ExtensionBindingCapabilities, type ExtensionPlanEntry } from "../src/index.js";
+  type CompactDeliveryV1, type ExtensionBindingCapabilities, type ExtensionPlanEntry, type ExtensionPlan,
+  type SessionLifecycleState, type SessionOpenRequest } from "../src/index.js";
 import { SDK_EXTENSION_OPTIONS_VERSION, ExtensionOptionsError, resolveExtensionOptions, openConfiguredSession,
   type ExtensionOptionDescriptor, type ExtensionOptionOverride, type ExtensionOptionsSnapshot,
   type ExtensionOptionsRefusal, type ExtensionOptionsUpdate, type ConfiguredExtensionPlan } from "../src/extension-options.js";
@@ -15,17 +16,38 @@ type RawDescriptor={extensionId:string;revision:number;options:Row[];[key:string
 type Plan=ConfiguredExtensionPlan<null,ProjectionSnapshot,CompactDeliveryV1>;
 type Fixtures={entries:ExtensionPlanEntry[];capabilities:ExtensionBindingCapabilities;descriptors:ExtensionOptionDescriptor[];
   Aoverrides:ExtensionOptionOverride[];Boverrides:ExtensionOptionOverride[];A0:ExtensionOptionsSnapshot;A1:ExtensionOptionsSnapshot;B0:ExtensionOptionsSnapshot;
-  context:BindingContext;view:ProjectionSnapshot;ledgerZero:Ledger;ledgerReady:Ledger;ledgerDone:Ledger;registrationOrder:unknown};
+  context:BindingContext;view:ProjectionSnapshot;ledgerZero:Ledger;ledgerReady:Ledger;ledgerDone:Ledger;registrationOrder:ExtensionPlan["order"]};
 type Negative=readonly [string,Row,ExtensionOptionsRefusal];
 type PatchCase=readonly [string,string,ExtensionOptionOverride[]|string,ExtensionOptionsUpdate];
+type ConfigState="active"|"disposed";
+type LocalA={AState:ConfigState;ASnapshot:ExtensionOptionsSnapshot|null;BState:ConfigState;B0SameIdentity:boolean;
+  sessionAState:SessionLifecycleState;sessionBState:SessionLifecycleState;ledgerA:Ledger;ledgerB:Ledger};
+type SessionA={sessionAState:SessionLifecycleState;ledgerA:Ledger;BState:ConfigState;sessionBState:SessionLifecycleState;ledgerB:Ledger};
+type BothClosed={BState:ConfigState;BSnapshot:ExtensionOptionsSnapshot|null;sessionBState:SessionLifecycleState;ledgerA:Ledger;ledgerB:Ledger};
+type CleanupRows=readonly [
+  {id:"config-A-dispose-twice";expected:LocalA},
+  {id:"disposed-A-reconfigure";expected:ExtensionOptionsRefusal},
+  {id:"actual-session-A-dispose-twice";expected:SessionA},
+  {id:"config-B-then-session-dispose-twice";expected:BothClosed}
+];
+type ForgedControl={throws:"invalid-plan";noRequestGetterRead:boolean;ledger:Ledger};
+type ControlCase=
+  | {id:"forged-plain-plan";expected:ForgedControl}
+  | {id:"structural-clone-plan";expected:ForgedControl}
+  | {id:"reentrant-patch-trap";expectedInner:ExtensionOptionsRefusal}
+  | {id:"session-disposes-during-patch";expected:ExtensionOptionsRefusal}
+  | {id:"session-disposed-config-read";expected:{state:"disposed";snapshot:null;localDoesNotReleaseAgain:boolean}}
+  | {id:"exact32-options";expected:string}
+  | {id:"aggregate257";expected:ExtensionOptionsRefusal}
+  | {id:"patch257";expected:ExtensionOptionsRefusal};
 type Oracle={schema:string;status:string;fixtures:Fixtures;resolvePositive:readonly {id:string;initial:ExtensionOptionsSnapshot}[];
-  resolveCommon:{kind:"resolved";contract:string;immutable:boolean;ledger:Ledger;inputUnchanged:boolean};
+  resolveCommon:{kind:"resolved";contract:typeof SDK_EXTENSION_OPTIONS_VERSION;immutable:boolean;ledger:Ledger;inputUnchanged:boolean};
   negativeCases:{rows:Negative[];common:{ledger:Ledger;getterCalls:number;noPlan:boolean;noPriorConfigMutation:boolean}};
   actualLifecycle:{bothFactoriesPlansRegistriesSessionsDistinct:boolean;bothLexicalActualContext:BindingContext;bothView:ProjectionSnapshot;
-  request:{kind:"open";documentId:string;input:null};initialOpenState:string;afterAttachState:string;bothLedger:Ledger;
+  request:{kind:"open";documentId:string;input:null};initialOpenState:SessionLifecycleState;afterAttachState:SessionLifecycleState;bothLedger:Ledger;
   patchRows:{rows:PatchCase[];common:{B0ReferenceUnchanged:boolean;afterFirstSuccessA:ExtensionOptionsSnapshot;priorA0ValuesFrozen:boolean;
   failedAndNoChangeKeepsCurrentAIdentity:boolean;bothActualContextAndViewIdentitySame:boolean;bothActualLedger:Ledger;docRevision:string;getterCalls:number}};
-  cleanup:{id:string;expected:unknown}[]};controlCases:{id:string;expected?:unknown;expectedInner?:ExtensionOptionsRefusal}[]};
+  cleanup:CleanupRows};controlCases:ControlCase[]};
 const raw=readFileSync(new URL("../../../tests/fixtures/sdk/extension-options-v1/expectations.json",import.meta.url));
 const bank=JSON.parse(raw.toString("utf8")) as Oracle;
 const f=bank.fixtures;
@@ -34,7 +56,8 @@ const clone=structuredClone;
 const required=<T>(value:T|null|undefined):T=>{if(value==null)throw Error("missing fixture role");return value;};
 const deepFrozen=(v:unknown):boolean=>!v||typeof v!=="object"||(Object.isFrozen(v)&&Object.values(v).every(deepFrozen));
 const observed=(name:string,value:unknown)=>console.log("SDK014_ACTUAL "+JSON.stringify({name,value}));
-const control=(id:string)=>required(bank.controlCases.find(c=>c.id===id));
+const control=<K extends ControlCase["id"]>(id:K):Extract<ControlCase,{id:K}>=>
+  required(bank.controlCases.find(c=>c.id===id)) as Extract<ControlCase,{id:K}>;
 const owner=(ext:string,key:string,value:unknown):ExtensionOptionOverride=>({extensionId:ext,key,value} as ExtensionOptionOverride);
 const base="example.option-base";
 
@@ -194,7 +217,7 @@ test("forged and cloned plans fail before request getters",
   async()=>{
     const h=host(),real=accepted(h);let planGetter=0,requestGetter=0;
     const forged=Object.freeze({get contract(){planGetter++;throw Error("must not touch forged plan");}});
-    const rawRequest={kind:"open",input:null,get documentId(){requestGetter++;throw Error("must not touch request");}};
+    const rawRequest:SessionOpenRequest<null>={kind:"open",input:null,get documentId():string{requestGetter++;throw Error("must not touch request");}};
     const observations=[];
     for(const [id,plan] of [["forged-plain-plan",forged],["structural-clone-plan",clone(real)]] as const){
       let caught:unknown;try{await openConfiguredSession(plan as unknown as Plan,rawRequest);}catch(e){caught=e;}
