@@ -15,5 +15,10 @@ export function CommandMenuItem({ item }: { item: MenuCommandDescriptor }) {
     data-solace-menu-id={item.id} data-solace-menu-disabled=""
     onPointerDown={event=>event.preventDefault()} onClick={event=>event.preventDefault()}>{contents}</div>;
   return <SdkMenuItem value={item.id} label={item.label} className="solace-menu-item"
+    onSelect={(event, details) => {
+      // The vendor checks defaultPrevented before running the root action
+      // and closing. A synthetic/agent press is not a dismissal either.
+      if (!event.isTrusted || details.source==="agent" || details.source==="programmatic") event.preventDefault();
+    }}
     data-solace-menu-id={item.id}>{contents}</SdkMenuItem>;
 }
