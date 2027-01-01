@@ -1,0 +1,1238 @@
+{
+  "schema": "solace.qa025-independent-regression-stage-a.v1",
+  "issue": 159,
+  "status": "Not run",
+  "basis": {
+    "revision": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+    "tree": "8a3f29f07c5cb65f07fc50f9df07dd31d86dd1b9",
+    "pins": {
+      "crates/solace-core/src/model.rs": {
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "bytes": 33173,
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/public_errors.rs": {
+        "bytes": 27401,
+        "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "bytes": 31016,
+        "sha256": "57751266b46fa75ee36aeb454e167945efdf45e21fb9dfccd9ac06a243dd6848"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/tests/trace_replay.rs": {
+        "bytes": 41481,
+        "sha256": "6b53ddd11f2b53b065ca2348b9a2405f87ad2d676d511f3a54c06bfa2b68cf74"
+      },
+      "crates/solace-core/tests/trace_replay_fixtures/manifest-v1.json": {
+        "bytes": 3115,
+        "sha256": "f54e84fe264c86280eb8667935f68bc393ac020e3dd25e83abd824f1890769c5"
+      },
+      "crates/solace-core/tests/projected_history.rs": {
+        "bytes": 23748,
+        "sha256": "829ccfadbe74c9dfb1d24aceee71116b21d7cb96401bc8eeae71b27f47166617"
+      },
+      "crates/solace-codec/tests/round_trip.rs": {
+        "bytes": 1559,
+        "sha256": "f6329c5f759fe4a42024f88efdbe449334e57d0f7fb7f357cd894da9b4198be7"
+      },
+      "crates/solace-codec/tests/decode.rs": {
+        "bytes": 14132,
+        "sha256": "4c95e2d96ff8c4b20ed5b08094f8308f5883f8c9c0ecd02014754c89901501ce"
+      },
+      "crates/solace-codec/tests/encode.rs": {
+        "bytes": 11892,
+        "sha256": "318923d4e8f102447d465381061734e2532050334a7247a53f04b24872d34cb5"
+      },
+      "docs/architecture/contracts/portable-format.md": {
+        "bytes": 20417,
+        "sha256": "30436c46233b162e5c8d470c920c2a9718e0cc26459ec5623b38adde373b6e1d"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      }
+    }
+  },
+  "scope": "Native synthetic test-only stage A, eight fixed seeds, independent literal model expectations. No actual runtime, production property coverage, target matrix, browser, ABI or core modification.",
+  "generator": {
+    "algorithm": "xorshift32 unsigned state, x ^= x << 13; x ^= x >>> 17; x ^= x << 5, unsigned after each operation; exactly four draws per seed",
+    "seeds": [
+      1,
+      2654435769,
+      608135816,
+      3735928559,
+      2,
+      4,
+      16909060,
+      1831565813
+    ],
+    "predeclarationCorrection": "Before any bank or runtime, initial draft seed list selected only variant1 and3. Root approved replace 305419896 with 2 and 2779096485 with 4 to exercise all four literal Unicode inputs.",
+    "drawMapping": {
+      "first": "mod 4 literal choice",
+      "second": "mod 2 root order (0 G1,G2,H1; 1 H1,G2,G1)",
+      "third": "mod 2 suffix (0 !;1 ?)",
+      "fourth": "mod 2 P3 text (0 side;1 note)"
+    },
+    "variants": [
+      {
+        "text": "AéZ",
+        "length": [
+          4,
+          3,
+          3
+        ],
+        "invalidByte": 2
+      },
+      {
+        "text": "AéZ",
+        "length": [
+          5,
+          4,
+          3
+        ],
+        "invalidByte": 3
+      },
+      {
+        "text": "A🙂Z",
+        "length": [
+          6,
+          4,
+          3
+        ],
+        "invalidByte": 2
+      },
+      {
+        "text": "A👩‍💻Z",
+        "length": [
+          13,
+          7,
+          3
+        ],
+        "invalidByte": 2
+      }
+    ],
+    "coordinateOrder": [
+      "utf8 byte",
+      "UTF16 code unit",
+      "extended grapheme"
+    ]
+  },
+  "cases": [
+    {
+      "seed": 1,
+      "draws": [
+        270369,
+        67634689,
+        2647435461,
+        307599695
+      ],
+      "variant": 1,
+      "rootChildIds": [
+        "H1",
+        "G2",
+        "G1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "AéZ",
+      "p1Length": [
+        5,
+        4,
+        3
+      ],
+      "p1InvalidByte": 3,
+      "suffix": "?",
+      "p3": "note",
+      "editedP1Text": "AéZ?",
+      "editedP1Length": [
+        6,
+        5,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 5,
+          "toByte": 5,
+          "text": "?"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 3,
+          "toByte": 3,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          5,
+          4,
+          3
+        ],
+        "mapped": [
+          6,
+          5,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "AéZ",
+        "expected": "AéZ?",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 2654435769,
+      "draws": [
+        1359758873,
+        3761132862,
+        2075758394,
+        25405621
+      ],
+      "variant": 1,
+      "rootChildIds": [
+        "G1",
+        "G2",
+        "H1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "AéZ",
+      "p1Length": [
+        5,
+        4,
+        3
+      ],
+      "p1InvalidByte": 3,
+      "suffix": "!",
+      "p3": "note",
+      "editedP1Text": "AéZ!",
+      "editedP1Length": [
+        6,
+        5,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 5,
+          "toByte": 5,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 3,
+          "toByte": 3,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          5,
+          4,
+          3
+        ],
+        "mapped": [
+          6,
+          5,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "AéZ",
+        "expected": "AéZ!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 608135816,
+      "draws": [
+        3836725727,
+        2937111989,
+        1130492582,
+        3683945404
+      ],
+      "variant": 3,
+      "rootChildIds": [
+        "H1",
+        "G2",
+        "G1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "A👩‍💻Z",
+      "p1Length": [
+        13,
+        7,
+        3
+      ],
+      "p1InvalidByte": 2,
+      "suffix": "!",
+      "p3": "side",
+      "editedP1Text": "A👩‍💻Z!",
+      "editedP1Length": [
+        14,
+        8,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 13,
+          "toByte": 13,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 2,
+          "toByte": 2,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          13,
+          7,
+          3
+        ],
+        "mapped": [
+          14,
+          8,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "A👩‍💻Z",
+        "expected": "A👩‍💻Z!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 3735928559,
+      "draws": [
+        1199382711,
+        2384302402,
+        3129746520,
+        4276113467
+      ],
+      "variant": 3,
+      "rootChildIds": [
+        "G1",
+        "G2",
+        "H1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "A👩‍💻Z",
+      "p1Length": [
+        13,
+        7,
+        3
+      ],
+      "p1InvalidByte": 2,
+      "suffix": "!",
+      "p3": "note",
+      "editedP1Text": "A👩‍💻Z!",
+      "editedP1Length": [
+        14,
+        8,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 13,
+          "toByte": 13,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 2,
+          "toByte": 2,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          13,
+          7,
+          3
+        ],
+        "mapped": [
+          14,
+          8,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "A👩‍💻Z",
+        "expected": "A👩‍💻Z!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "draws": [
+        540738,
+        134253570,
+        697882754,
+        1670953222
+      ],
+      "variant": 2,
+      "rootChildIds": [
+        "G1",
+        "G2",
+        "H1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "A🙂Z",
+      "p1Length": [
+        6,
+        4,
+        3
+      ],
+      "p1InvalidByte": 2,
+      "suffix": "!",
+      "p3": "side",
+      "editedP1Text": "A🙂Z!",
+      "editedP1Length": [
+        7,
+        5,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 6,
+          "toByte": 6,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 2,
+          "toByte": 2,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          6,
+          4,
+          3
+        ],
+        "mapped": [
+          7,
+          5,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "A🙂Z",
+        "expected": "A🙂Z!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "draws": [
+        1081476,
+        268507140,
+        1395765508,
+        3341906444
+      ],
+      "variant": 0,
+      "rootChildIds": [
+        "G1",
+        "G2",
+        "H1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "AéZ",
+      "p1Length": [
+        4,
+        3,
+        3
+      ],
+      "p1InvalidByte": 2,
+      "suffix": "!",
+      "p3": "side",
+      "editedP1Text": "AéZ!",
+      "editedP1Length": [
+        5,
+        4,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 4,
+          "toByte": 4,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 2,
+          "toByte": 2,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          4,
+          3,
+          3
+        ],
+        "mapped": [
+          5,
+          4,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "AéZ",
+        "expected": "AéZ!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 16909060,
+      "draws": [
+        1832310037,
+        1158804799,
+        225653860,
+        336573179
+      ],
+      "variant": 1,
+      "rootChildIds": [
+        "H1",
+        "G2",
+        "G1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "AéZ",
+      "p1Length": [
+        5,
+        4,
+        3
+      ],
+      "p1InvalidByte": 3,
+      "suffix": "!",
+      "p3": "note",
+      "editedP1Text": "AéZ!",
+      "editedP1Length": [
+        6,
+        5,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 5,
+          "toByte": 5,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 3,
+          "toByte": 3,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          5,
+          4,
+          3
+        ],
+        "mapped": [
+          6,
+          5,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "AéZ",
+        "expected": "AéZ!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    },
+    {
+      "seed": 1831565813,
+      "draws": [
+        1085196063,
+        2447379481,
+        2618286376,
+        1701901981
+      ],
+      "variant": 3,
+      "rootChildIds": [
+        "H1",
+        "G2",
+        "G1"
+      ],
+      "originalInputRowOrder": [
+        "P2",
+        "H1",
+        "G1",
+        "P1",
+        "G2"
+      ],
+      "p1Text": "A👩‍💻Z",
+      "p1Length": [
+        13,
+        7,
+        3
+      ],
+      "p1InvalidByte": 2,
+      "suffix": "!",
+      "p3": "note",
+      "editedP1Text": "A👩‍💻Z!",
+      "editedP1Length": [
+        14,
+        8,
+        4
+      ],
+      "exactAppendMarkOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 13,
+          "toByte": 13,
+          "text": "!"
+        },
+        {
+          "kind": "ApplyMark",
+          "id": "P1",
+          "fromByte": 0,
+          "toByte": 1,
+          "mark": "bold"
+        }
+      ],
+      "exactRejectedLateScalarOperations": [
+        {
+          "kind": "ReplaceText",
+          "id": "P2",
+          "fromByte": 0,
+          "toByte": 1,
+          "text": "K"
+        },
+        {
+          "kind": "ReplaceText",
+          "id": "P1",
+          "fromByte": 2,
+          "toByte": 2,
+          "text": "X"
+        }
+      ],
+      "selection": {
+        "id": "P1",
+        "kind": "caret",
+        "affinity": "after",
+        "original": [
+          13,
+          7,
+          3
+        ],
+        "mapped": [
+          14,
+          8,
+          4
+        ]
+      },
+      "shrinkCopiedDivergence": {
+        "stage": "append-mark",
+        "field": "P1.text",
+        "copiedObserved": "A👩‍💻Z",
+        "expected": "A👩‍💻Z!",
+        "freshReplayRevision": 1,
+        "freshUndoGroups": 1,
+        "freshIds": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      }
+    }
+  ],
+  "checkpoints": {
+    "rootChildIds": "case.rootChildIds remains invariant; use literal case substitutions only",
+    "models": {
+      "base": {
+        "children": {
+          "G1": [
+            "P1"
+          ],
+          "G2": [
+            "P2"
+          ]
+        },
+        "text": {
+          "P1": "case.p1Text",
+          "P2": "keep",
+          "H1": "Title"
+        },
+        "headingLevels": {
+          "H1": 2
+        },
+        "marks": {
+          "P1": [],
+          "P2": [],
+          "H1": []
+        },
+        "retiredIds": [],
+        "ids": [
+          "G1",
+          "G2",
+          "H1",
+          "P1",
+          "P2"
+        ]
+      },
+      "inserted": {
+        "children": {
+          "G1": [
+            "P1",
+            "G3"
+          ],
+          "G2": [
+            "P2"
+          ],
+          "G3": [
+            "P3"
+          ]
+        },
+        "text": {
+          "P1": "case.p1Text",
+          "P2": "keep",
+          "H1": "Title",
+          "P3": "case.p3"
+        },
+        "headingLevels": {
+          "H1": 2
+        },
+        "marks": {
+          "P1": [],
+          "P2": [],
+          "H1": [],
+          "P3": []
+        },
+        "retiredIds": [],
+        "ids": [
+          "G1",
+          "G2",
+          "G3",
+          "H1",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "moved": {
+        "children": {
+          "G1": [
+            "P1"
+          ],
+          "G2": [
+            "P2",
+            "G3"
+          ],
+          "G3": [
+            "P3"
+          ]
+        },
+        "text": {
+          "P1": "case.p1Text",
+          "P2": "keep",
+          "H1": "Title",
+          "P3": "case.p3"
+        },
+        "headingLevels": {
+          "H1": 2
+        },
+        "marks": {
+          "P1": [],
+          "P2": [],
+          "H1": [],
+          "P3": []
+        },
+        "retiredIds": [],
+        "ids": [
+          "G1",
+          "G2",
+          "G3",
+          "H1",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      },
+      "edited": {
+        "children": {
+          "G1": [
+            "P1"
+          ],
+          "G2": [
+            "P2",
+            "G3"
+          ],
+          "G3": [
+            "P3"
+          ]
+        },
+        "text": {
+          "P1": "case.editedP1Text",
+          "P2": "keep",
+          "H1": "Title",
+          "P3": "case.p3"
+        },
+        "headingLevels": {
+          "H1": 2
+        },
+        "marks": {
+          "P1": [
+            {
+              "startByte": 0,
+              "endByte": 1,
+              "marks": [
+                "bold"
+              ]
+            }
+          ],
+          "P2": [],
+          "H1": [],
+          "P3": []
+        },
+        "retiredIds": [],
+        "ids": [
+          "G1",
+          "G2",
+          "G3",
+          "H1",
+          "P1",
+          "P2",
+          "P3"
+        ]
+      }
+    },
+    "stages": [
+      {
+        "id": "initial",
+        "revision": 0,
+        "undo": 0,
+        "redo": 0,
+        "model": "base"
+      },
+      {
+        "id": "insert-group-and-paragraph",
+        "revision": 1,
+        "undo": 1,
+        "redo": 0,
+        "model": "inserted",
+        "operations": [
+          {
+            "kind": "InsertBlock",
+            "id": "G3",
+            "parent": "G1",
+            "index": 1,
+            "type": "group"
+          },
+          {
+            "kind": "InsertBlock",
+            "id": "P3",
+            "parent": "G3",
+            "index": 0,
+            "type": "paragraph",
+            "text": "case.p3"
+          }
+        ]
+      },
+      {
+        "id": "move-group",
+        "revision": 2,
+        "undo": 2,
+        "redo": 0,
+        "model": "moved",
+        "operation": {
+          "kind": "MoveBlock",
+          "id": "G3",
+          "fromParent": "G1",
+          "fromIndex": 1,
+          "toParent": "G2",
+          "toIndex": 1
+        }
+      },
+      {
+        "id": "append-mark",
+        "revision": 3,
+        "undo": 3,
+        "redo": 0,
+        "model": "edited",
+        "operations": "case.exactAppendMarkOperations",
+        "requestedAndMappedSelection": "case.selection"
+      },
+      {
+        "id": "reject-late-invalid-scalar",
+        "revision": 3,
+        "undo": 3,
+        "redo": 0,
+        "model": "edited",
+        "operations": "case.exactRejectedLateScalarOperations",
+        "refusal": {
+          "class": "invalid-range",
+          "reason": "not-scalar-boundary",
+          "operationIndex": 1
+        },
+        "sameSnapshotHistoryHandoff": true
+      },
+      {
+        "id": "reject-late-duplicate-id",
+        "revision": 3,
+        "undo": 3,
+        "redo": 0,
+        "model": "edited",
+        "operations": [
+          {
+            "kind": "ReplaceText",
+            "id": "P2",
+            "fromByte": 0,
+            "toByte": 1,
+            "text": "K"
+          },
+          {
+            "kind": "InsertBlock",
+            "id": "P2",
+            "parent": "G1",
+            "index": 1,
+            "type": "paragraph",
+            "text": "duplicate"
+          }
+        ],
+        "refusal": {
+          "class": "invalid-target",
+          "reason": "duplicate-block-id",
+          "operationIndex": 1
+        },
+        "sameSnapshotHistoryHandoff": true
+      },
+      {
+        "id": "reject-stale-original-context",
+        "revision": 3,
+        "undo": 3,
+        "redo": 0,
+        "model": "edited",
+        "refusal": {
+          "class": "stale-revision",
+          "reason": "base-revision-mismatch",
+          "operationIndex": null
+        },
+        "sameSnapshotHistoryHandoff": true
+      },
+      {
+        "id": "undo-append-mark",
+        "revision": 4,
+        "undo": 2,
+        "redo": 1,
+        "model": "moved"
+      },
+      {
+        "id": "redo-append-mark",
+        "revision": 5,
+        "undo": 3,
+        "redo": 0,
+        "model": "edited"
+      },
+      {
+        "id": "fresh-import-canonical",
+        "revision": 0,
+        "undo": 0,
+        "redo": 0,
+        "model": "edited",
+        "capture": "fresh owner/lineage; history not serialized"
+      }
+    ]
+  },
+  "controls": {
+    "canonicalReimport": "Exact native canonical encode, fresh import/re-encode semantic and bytes equality. Alternate input row order and pretty JSON accepted only via real parser under actual source policy; no row order-sensitive source-byte equality claim.",
+    "unsupportedVersion": {
+      "input": "formatVersion 2 replacing 1",
+      "expected": "refused, no new admitted session"
+    },
+    "unknownShape": {
+      "input": "Add undeclared top-level field to otherwise valid portable input",
+      "expected": "refused, no new admitted session"
+    },
+    "shrink": "Inject deliberate lost append only into copied observation and preserve first divergence at append-mark/P1.text. On fresh real reduced replay remove only groups for independent G3/P3 insert and move, retain original target and same literal byte endpoint and mark; expected base model with edited P1 text and [0,1) bold, r1 one undo; never mutate actual receipt or silently rebase."
+  }
+}
