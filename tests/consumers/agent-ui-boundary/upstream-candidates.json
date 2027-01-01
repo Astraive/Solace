@@ -1,0 +1,105 @@
+{
+  "schema": "solace.agent001.upstream-version-decision.v1",
+  "observedDate": "2027-01-01",
+  "scope": "Exact public registry metadata and versioned official source reads; only the already accepted UI SDK beta archives are installed/byte-qualified. AI SDK UI and json-render remain optional metadata-only candidates.",
+  "acceptedWeb": {
+    "source": "https://github.com/vercel-labs/ui/tree/15e4f4b19f7c0f1efaa51ce092f0d967758267c9",
+    "sourceRef": "15e4f4b19f7c0f1efaa51ce092f0d967758267c9",
+    "packages": {
+      "@ui-sdk/core": {
+        "version": "0.1.0-beta.26",
+        "metadataBytes": 11004,
+        "metadataSha256": "1a3c69956ef920c7dbb842eea93f4c3097311f4b8c452eee7eb0ace86bc456d3",
+        "archiveBytes": 1598873,
+        "archiveSha256": "0ef20e2a8924a8a5d9cef29cc27cb31da8950f92f2472d8a595cf1e12e2f206a",
+        "integrity": "sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==",
+        "officialManifestBlob": "f869a3cf78d1b35a308b8d671e43e610d02b04ab",
+        "agentSourceBlob": "d1d12bc0e1a8a59080eaa5ec68f23387e65198c5",
+        "agentJsSha256": "a367a9c6553f531f0a44ee1f708e7ffc289c1420d6bd36583d169cee2d952a3b",
+        "agentTypesSha256": "18bca4e62eda1192e3a73af83c0e88ea8d469934f6b5d7b4564df5292d2715d6"
+      },
+      "@ui-sdk/react": {
+        "version": "0.1.0-beta.26",
+        "metadataBytes": 8192,
+        "metadataSha256": "1c493fde91367637687ea3542e340f39ab043baa73e7c709658d4da137b73efa",
+        "archiveBytes": 887243,
+        "archiveSha256": "853b024a1dea8dd32153d68644888826d0c4466a22bd779c6246bc4256f2c457",
+        "integrity": "sha512-Msmdanp+He6IDc8A45BkzHRaLkXZ9yi3v4PTxl6/+0WJYcLjhPiTUlFEcYUmUFK0ixP6/TBp07ImihhbWYwuTg==",
+        "officialManifestBlob": "e8fc6d3ac7192347ad2ce25d3e17219ed1c3b7db",
+        "agentSourceBlob": "a7bd1bf437aed89d01da6240b7c0bd4ddea3c2f3",
+        "agentJsSha256": "8e5fe2962178223e048758d45cd0542df825efd1cb25abe61ba8595fb1465a5c",
+        "agentTypesSha256": "25d19849cb10aa26811fbbe2c32066557d2bdf522b32adb6af38a5653f1d13be"
+      }
+    },
+    "react": "19.3.1",
+    "reactDom": "19.3.1",
+    "agentEntryDisposition": "Explicit opt-in host candidate only; no agent initialization or entry in ordinary UI. Source and installed export identity verified; not a new actual generic agent qualification."
+  },
+  "assistantCandidate": {
+    "sourceRef": "15adfeefb4f1faddf02d8df586efdc4d5a8e8e38",
+    "source": "https://github.com/vercel/ai/tree/15adfeefb4f1faddf02d8df586efdc4d5a8e8e38",
+    "packages": {
+      "ai": {
+        "version": "7.1.23",
+        "metadataBytes": 4058,
+        "metadataSha256": "341c195b57eaf0c2899b953904b5076b8f1261bd418406947ee76abc20e45e52",
+        "integrity": "sha512-WsnUSENm/HLc2PLd95smyVEkYKgYbVmtdvTbtKNpfgVXMNpNFE9WQc/cFZ+CnHVa53Tb70IvsQLmc6hrhFB3Pw==",
+        "officialManifestBlob": "728b83944a0e0e8a3c9ab4dc6f9fab1932a6b4f4",
+        "uiSourceBlob": "44c6640601bbc1ca90ccc87daf7a817fe5ad949a",
+        "candidatePublicEntry": "./ui",
+        "node": ">=22",
+        "zodPeer": "^3.25.76 || ^4.1.8",
+        "dependencies": {"@ai-sdk/gateway":"4.0.183","@ai-sdk/provider":"4.0.43","@ai-sdk/provider-utils":"5.0.99"}
+      },
+      "@ai-sdk/react": {
+        "version": "4.0.219",
+        "metadataBytes": 3242,
+        "metadataSha256": "2c832ce6f19266c6edf68609304a979deb9916666c565b652551066ad9b4441c",
+        "integrity": "sha512-ZBC1ZgLNWCuEBN91PtsBbbJixVN1mf175D1cXnyB2TS+y+h6ZQ9Fq1YLg3b/Hg4qZl6Cbp7SdXT0ceM/BH0Mow==",
+        "officialManifestBlob": "33cd6b7dbaa19b5e9f80b939df5fab823c4fbc3a",
+        "useChatSourceBlob": "31085bd47a3d8933dcfc0766cd34a6b940327cd0",
+        "candidatePublicEntry": ".",
+        "reactPeer": "^18 || ~19.0.1 || ~19.1.2 || ^19.2.1",
+        "node": ">=22",
+        "dependencies":{"ai":"7.1.23","swr":"^2.4.1","throttleit":"2.1.0","@ai-sdk/mcp":"2.0.122","@ai-sdk/provider":"4.0.43","@ai-sdk/provider-utils":"5.0.99"}
+      }
+    },
+    "disposition": "Hold/Not run; exact metadata compatible with accepted React and proposed validator. No dependency acquisition, install, runtime, provider or transport qualification."
+  },
+  "declarativeCandidate": {
+    "sourceRef": "35cd3fc05c471f9e1afdc343571fd506dbf1d77c",
+    "source": "https://github.com/vercel-labs/json-render/tree/35cd3fc05c471f9e1afdc343571fd506dbf1d77c",
+    "packages": {
+      "@json-render/core": {
+        "version": "0.24.0",
+        "metadataBytes": 2713,
+        "metadataSha256": "cf0dd923fe88593f8658c676e570ed8e6414db42bd646263fe68468b426ee955",
+        "integrity": "sha512-RoKG8fNTXJ2ovwT1tvb3f6xyjDrzqZo9LTelZZoYnssuMA50oxTlWyBgjWJNy4TP+C/iFNNaI/Qcv/JPS7Te1w==",
+        "officialManifestBlob": "334e94c7d6f6475bead448104fd3a986cb8809ef",
+        "rootSourceBlob": "4f7fc8cf1a327618b2e0c87c08aff4c948ca0159",
+        "candidatePublicEntry": ".",
+        "zodPeer": "^4.0.0",
+        "dependencies": {"zod":"^4.3.6"}
+      },
+      "@json-render/react": {
+        "version": "0.24.0",
+        "metadataBytes": 2899,
+        "metadataSha256": "c3a5041526e629ce9e125afd7d0ab88037a3140135c1bd673100d7378b0356dd",
+        "integrity": "sha512-xDz/yA3Uyw1d+dZXRWpXOT84+xBt7qF6DiNZtFVGk5sCXiPElfgaq1ixv260G1/kD3duGupctr4hs+tLpOA1RQ==",
+        "officialManifestBlob": "2f9ec654b6b796877980630035f1ea2790df33a2",
+        "rootSourceBlob": "2e40c4435be557c1e9d4dfb909eaad59b0c7693e",
+        "candidatePublicEntries": [".","./schema"],
+        "reactPeer": "^18.0.0 || ^19.0.0",
+        "dependencies": {"@json-render/core":"0.24.0"}
+      },
+      "zod":{
+        "version":"4.6.7",
+        "metadataBytes":4362,
+        "metadataSha256":"d6eac84f6c13cbef91acd6ee6b4c1ccbaef774a2f5e7147a0166880ca30ccbbb",
+        "integrity":"sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
+      }
+    },
+    "disposition": "Hold/Not run; exact metadata compatibility only, no dependency acquisition, installation, executable example or generative rendering claim."
+  },
+  "nativeDisposition": "Separate json-render react-native 0.24.0 metadata observed, not adopted or qualified; no UI SDK web-to-native inference. Native/runtime and device targets Not run."
+}
