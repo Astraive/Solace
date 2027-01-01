@@ -1,0 +1,87 @@
+import { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { createAgent, type AgentAction } from "@ui-sdk/react/agent";
+import { ThemeProvider, type ResolvedTheme } from "../../src/ThemeProvider";
+import { Menu, type MenuGroupDescriptor } from "../../src/Menu";
+
+const mixed=[
+  {id:"review",label:"Review",items:[{id:"read-note",label:"Read note"},{id:"pin-note",label:"Pin note",disabled:true}]},
+  {id:"edit",label:"Edit",items:[{id:"rename-note",label:"Rename note"},{id:"archive-note",label:"Archive note"}]},
+] as const satisfies readonly MenuGroupDescriptor[];
+const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
+  {id:"read-draft",label:"Read draft",disabled:true},{id:"archive-draft",label:"Archive draft",disabled:true}
+]}] as const satisfies readonly MenuGroupDescriptor[];
+const actions:string[]=[];
+let outsideActions=0;
+const actorEvents:{owner:string;target:string;type:string;trusted:boolean;key?:string;pointerType?:string;detail?:number}[]=[];
+const decisions:{step:AgentAction;allowed:boolean}[]=[];
+let allowed:{ref:string;component:string;label:string;action:string}|null=null;
+const agent=createAgent({allow(step){
+  const ok=allowed!==null&&step.ref===allowed.ref&&step.component===allowed.component&&step.label===allowed.label&&
+    step.action===allowed.action&&!step.confirm&&
+    (step.action==="setOpen"?step.args.length===1&&step.args[0]===true:step.action==="press"&&step.args.length===0);
+  decisions.push({step,allowed:ok});return ok;
+}});
+function Fixture(){
+  const [theme,setTheme]=useState<ResolvedTheme>("light");
+  const [anchor,setAnchor]=useState(true);
+  useEffect(()=>{
+    window.menuFixture={
+      setTheme,hideInvoker:()=>setAnchor(false),restoreInvoker:()=>setAnchor(true),
+      ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions]}),
+      async agentAttempt(action){
+        const name=action==="setOpen"?"Document actions":"Rename note";
+        const prior=agent.snapshot();
+        const rows=prior.filter(r=>r.label===name&&!r.offPage&&r.actions.includes(action));
+        if(rows.length!==1||!rows[0])throw Error("fixture:agent-menu-identity:"+action);
+        const row=rows[0];allowed={ref:row.ref,component:row.component,label:name,action};
+        try{const request={ref:row.ref,action,args:action==="setOpen"?[true]:[]};
+          const result=await agent.act({steps:[request]});
+          return {prior,request,result,after:agent.snapshot()};}finally{allowed=null;}
+      }
+    };
+  },[]);
+  return <ThemeProvider preference={theme}>
+    <main className="fixture-scope">
+      <h1>Original command menu fixture</h1>
+      <button id="before" type="button" onClick={()=>outsideActions++}>Before menus</button>
+      <section id="document-actions">
+        <Menu label="Document actions" groups={mixed} anchorAvailable={anchor} onAction={id=>actions.push(id)}/>
+      </section>
+      <section id="unavailable-actions">
+        <ThemeProvider preference="dark"><Menu label="Unavailable actions" groups={allDisabled} onAction={id=>actions.push(id)}/></ThemeProvider>
+      </section>
+      <button id="after" type="button" onClick={()=>outsideActions++}>After menus</button>
+      <p id="authored" style={{color:"#2B6E91"}}>Original sample note</p>
+      <span id="system" style={{color:"HighlightText",backgroundColor:"Highlight",outline:"2px solid Highlight"}} aria-hidden="true">System selected</span>
+    </main>
+  </ThemeProvider>;
+}
+for(const type of ["focusin","keydown","pointermove","pointerdown","click"] as const){
+  document.addEventListener(type,e=>{
+    const target=e.target;if(!(target instanceof Element))return;
+    const owner=target.closest("section");
+    const targetId=target.closest("[data-solace-menu-id]")?.getAttribute("data-solace-menu-id")||
+      (target.closest(".solace-menu-trigger")?"trigger": target.closest(".solace-menu-content")?"content":target.id);
+    if(!owner&&target.id!=="before"&&target.id!=="after")return;
+    if(actorEvents.length>=1000)throw Error("fixture:actor-overflow");
+    const row:{owner:string;target:string;type:string;trusted:boolean;key?:string;pointerType?:string;detail?:number}={
+      owner:owner?.id??"outside",target:targetId,type:e.type,trusted:e.isTrusted};
+    if(e instanceof KeyboardEvent)row.key=e.key;
+    if(e instanceof PointerEvent)row.pointerType=e.pointerType;
+    if(e instanceof MouseEvent)row.detail=e.detail;
+    actorEvents.push(row);
+  },true);
+}
+declare global {
+  interface Window{
+    menuFixture:{
+      setTheme:(theme:ResolvedTheme)=>void;
+      hideInvoker:()=>void;
+      restoreInvoker:()=>void;
+      ledger:()=>unknown;
+      agentAttempt:(action:"setOpen"|"press")=>Promise<unknown>;
+    };
+  }
+}
+createRoot(document.getElementById("app")!).render(<Fixture/>);
