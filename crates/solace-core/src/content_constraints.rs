@@ -1,0 +1,486 @@
+//! Private, disconnected CORE-032 Stage A content-constraint candidate.
+//! Only tests/content_constraints.rs includes this file: no live model/schema,
+//! codec, session, wire or plugin authority. The caller explicitly selects a
+//! compiled candidate role for an already admitted ordinary snapshot. No
+//! inferred role, injected fallback, allocated block ID or model mutation.
+
+use solace_core::model::{BlockId, BlockType, DocumentSnapshot};
+use std::collections::BTreeMap;
+
+const MAX_ROLES: usize = 32;
+const MAX_SLOTS: usize = 8;
+const MAX_REFERENCES: usize = 128;
+const MAX_DEPTH: usize = 16;
+const MAX_EXPANDED: usize = 4096;
+const MAX_SLOT: usize = 32;
+const MAX_NAME_BYTES: usize = 64;
+
+/// Decoded finite declaration. No predicates, callback or schema/registry
+/// registration. Named fallbacks identify an explicit required content
+/// alternative; they are not insertion instructions or block templates.
+pub struct Definition {
+    pub root: String,
+    pub roles: Vec<Role>,
+}
+
+pub struct Role {
+    pub name: String,
+    pub kind: BlockType,
+    /// Leaf payload is already required by the known typed model. This
+    /// optional condition checks exact nonempty bytes, never trims or infers.
+    pub nonempty_text: bool,
+    pub slots: Vec<Slot>,
+}
+
+#[derive(Clone)]
+pub struct Slot {
+    pub allowed: Vec<String>,
+    pub min: usize,
+    pub max: usize,
+    pub fallback: Vec<String>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Phase {
+    Compile,
+    Validate,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Reason {
+    RoleLimitExceeded,
+    SlotLimitExceeded,
+    ReferenceLimitExceeded,
+    InvalidRoleName,
+    DuplicateRole,
+    UnknownRole,
+    UnknownRef,
+    InvalidRoleShape,
+    InvalidCardinality,
+    OverlappingKind,
+    MissingFallback,
+    AmbiguousFallback,
+    InvalidFallback,
+    Cycle,
+    DepthLimitExceeded,
+    ExpansionLimitExceeded,
+    RootCount,
+    RootKindMismatch,
+    TitleTextRequired,
+    MissingRequiredSlot,
+    CardinalityExceeded,
+    UnexpectedChild,
+    SnapshotLimitExceeded,
+    InconsistentOrdinarySnapshot,
+}
+
+/// Only bounded ordinals from validated declarations/snapshots; no caller
+/// string, raw ID, text or unchecked diagnostic allocation. Compilation
+/// ordinals are zero-based lexical role order and declared slot order.
+/// Validation uses actual semantic preorder and logical child position.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Diagnostic {
+    pub phase: Phase,
+    pub reason: Reason,
+    pub role: Option<usize>,
+    pub slot: Option<usize>,
+    pub preorder: Option<usize>,
+    pub next_child: Option<usize>,
+}
+
+fn compile_error(reason: Reason, role: Option<usize>, slot: Option<usize>) -> Diagnostic {
+    Diagnostic {
+        phase: Phase::Compile,
+        reason,
+        role,
+        slot,
+        preorder: None,
+        next_child: None,
+    }
+}
+
+fn validate_error(
+    reason: Reason,
+    role: Option<usize>,
+    slot: Option<usize>,
+    preorder: Option<usize>,
+    next_child: Option<usize>,
+) -> Diagnostic {
+    Diagnostic {
+        phase: Phase::Validate,
+        reason,
+        role,
+        slot,
+        preorder,
+        next_child,
+    }
+}
+
+fn valid_name(name: &str) -> bool {
+    let bytes = name.as_bytes();
+    !bytes.is_empty()
+        && bytes.len() <= MAX_NAME_BYTES
+        && bytes
+            .iter()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.'))
+}
+
+fn kind_index(kind: BlockType) -> usize {
+    match kind {
+        BlockType::Group => 0,
+        BlockType::Paragraph => 1,
+        BlockType::Heading => 2,
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+struct CompiledSlot {
+    min: usize,
+    max: usize,
+    /// Select at most one named role for each actual known block kind.
+    allowed: [Option<usize>; 3],
+    fallback: Option<usize>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+struct CompiledRole {
+    name: String,
+    kind: BlockType,
+    nonempty_text: bool,
+    slots: Vec<CompiledSlot>,
+}
+
+/// Immutable deterministic candidate. No outward mutable slot references.
+/// Role lookup uses exact case-sensitive lexical names (no normalization).
+pub struct CompiledConstraints {
+    root: usize,
+    roles: Vec<CompiledRole>,
+    depth: usize,
+    expanded_max: usize,
+}
+
+impl CompiledConstraints {
+    pub fn compile(definition: &Definition) -> Result<Self, Diagnostic> {
+        // Bound all raw list counts before semantic validation, sorting,
+        // name copies or graph construction. Caller-owned decoded Vecs already
+        // exist; the candidate compiler does not allocate from unbounded size.
+        if definition.roles.is_empty() || definition.roles.len() > MAX_ROLES {
+            return Err(compile_error(Reason::RoleLimitExceeded, None, None));
+        }
+        if definition
+            .roles
+            .iter()
+            .any(|role| role.slots.len() > MAX_SLOTS)
+        {
+            return Err(compile_error(Reason::SlotLimitExceeded, None, None));
+        }
+        let mut references = 0usize;
+        for role in &definition.roles {
+            for slot in &role.slots {
+                references = references
+                    .checked_add(slot.allowed.len())
+                    .filter(|n| *n <= MAX_REFERENCES)
+                    .ok_or_else(|| compile_error(Reason::ReferenceLimitExceeded, None, None))?;
+            }
+        }
+        // Check bounded admitted role names before sorting them. Reference/
+        // fallback names are similarly checked before lookup, not copied.
+        if definition.roles.iter().any(|role| !valid_name(&role.name)) {
+            return Err(compile_error(Reason::InvalidRoleName, None, None));
+        }
+        let mut declared: Vec<_> = definition.roles.iter().collect();
+        declared.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+        if declared
+            .windows(2)
+            .any(|roles| roles[0].name == roles[1].name)
+        {
+            return Err(compile_error(Reason::DuplicateRole, None, None));
+        }
+        let resolve = |name: &str| {
+            if !valid_name(name) {
+                return None;
+            }
+            declared
+                .binary_search_by(|r| r.name.as_str().cmp(name))
+                .ok()
+        };
+        let root = resolve(&definition.root)
+            .ok_or_else(|| compile_error(Reason::UnknownRole, None, None))?;
+        let mut roles = Vec::with_capacity(declared.len());
+        for (ri, rule) in declared.iter().enumerate() {
+            let at_role = |reason| compile_error(reason, Some(ri), None);
+            match rule.kind {
+                BlockType::Group if rule.nonempty_text => {
+                    return Err(at_role(Reason::InvalidRoleShape));
+                }
+                BlockType::Paragraph | BlockType::Heading if !rule.slots.is_empty() => {
+                    return Err(at_role(Reason::InvalidRoleShape));
+                }
+                _ => {}
+            }
+            let mut sibling_kinds = [false; 3];
+            let mut slots = Vec::with_capacity(rule.slots.len());
+            for (si, slot) in rule.slots.iter().enumerate() {
+                let at_slot = |reason| compile_error(reason, Some(ri), Some(si));
+                if slot.max == 0
+                    || slot.min > slot.max
+                    || slot.max > MAX_SLOT
+                    || slot.allowed.is_empty()
+                {
+                    return Err(at_slot(Reason::InvalidCardinality));
+                }
+                let mut allowed = [None; 3];
+                for target in &slot.allowed {
+                    let role = resolve(target).ok_or_else(|| at_slot(Reason::UnknownRef))?;
+                    let index = kind_index(declared[role].kind);
+                    // Across all sibling slots and within the alternatives of
+                    // one slot there is only one possible match by kind.
+                    if sibling_kinds[index] {
+                        return Err(at_slot(Reason::OverlappingKind));
+                    }
+                    sibling_kinds[index] = true;
+                    allowed[index] = Some(role);
+                }
+                let fallback = if slot.min == 0 {
+                    if !slot.fallback.is_empty() {
+                        return Err(at_slot(Reason::InvalidFallback));
+                    }
+                    None
+                } else {
+                    // Count before even looking at fallback names; no
+                    // iteration or allocation over an oversized fallback list.
+                    match slot.fallback.as_slice() {
+                        [] => return Err(at_slot(Reason::MissingFallback)),
+                        [name] => {
+                            let role =
+                                resolve(name).ok_or_else(|| at_slot(Reason::InvalidFallback))?;
+                            if !allowed.contains(&Some(role)) {
+                                return Err(at_slot(Reason::InvalidFallback));
+                            }
+                            Some(role)
+                        }
+                        _ => return Err(at_slot(Reason::AmbiguousFallback)),
+                    }
+                };
+                slots.push(CompiledSlot {
+                    min: slot.min,
+                    max: slot.max,
+                    allowed,
+                    fallback,
+                });
+            }
+            roles.push(CompiledRole {
+                name: rule.name.clone(),
+                kind: rule.kind,
+                nonempty_text: rule.nonempty_text,
+                slots,
+            });
+        }
+        // Determine a bounded deterministic child-before-parent order for ALL
+        // declarations, even unreachable/optional roles. No recursive expansion,
+        // no backtracking. Fail if no unresolved role has all dependencies
+        // already complete (cycle); report a bounded unresolved role ordinal,
+        // not a purported exact cycle edge.
+        let mut order = Vec::with_capacity(roles.len());
+        let mut done = vec![false; roles.len()];
+        while order.len() < roles.len() {
+            let next = (0..roles.len()).find(|&ri| {
+                !done[ri]
+                    && roles[ri]
+                        .slots
+                        .iter()
+                        .flat_map(|slot| slot.allowed.iter().flatten())
+                        .all(|&child| done[child])
+            });
+            let Some(ri) = next else {
+                return Err(compile_error(
+                    Reason::Cycle,
+                    done.iter().position(|v| !v),
+                    None,
+                ));
+            };
+            done[ri] = true;
+            order.push(ri);
+        }
+        let mut depths = vec![0usize; roles.len()];
+        let mut expanded = vec![0usize; roles.len()];
+        for ri in order {
+            let mut depth = 1usize;
+            let mut nodes = 1usize;
+            for (si, slot) in roles[ri].slots.iter().enumerate() {
+                // Every slot has at least one allowed child. Multiple
+                // alternatives contribute the largest possible expansion
+                // rather than an exponential enumeration of candidate paths.
+                let child_depth = slot
+                    .allowed
+                    .iter()
+                    .flatten()
+                    .map(|&c| depths[c])
+                    .max()
+                    .unwrap();
+                let child_nodes = slot
+                    .allowed
+                    .iter()
+                    .flatten()
+                    .map(|&c| expanded[c])
+                    .max()
+                    .unwrap();
+                let depth_here = child_depth
+                    .checked_add(1)
+                    .filter(|d| *d <= MAX_DEPTH)
+                    .ok_or_else(|| compile_error(Reason::DepthLimitExceeded, Some(ri), Some(si)))?;
+                depth = depth.max(depth_here);
+                nodes = child_nodes
+                    .checked_mul(slot.max)
+                    .and_then(|n| nodes.checked_add(n))
+                    .filter(|n| *n <= MAX_EXPANDED)
+                    .ok_or_else(|| {
+                        compile_error(Reason::ExpansionLimitExceeded, Some(ri), Some(si))
+                    })?;
+            }
+            depths[ri] = depth;
+            expanded[ri] = nodes;
+        }
+        Ok(Self {
+            root,
+            roles,
+            depth: depths[root],
+            expanded_max: expanded[root],
+        })
+    }
+
+    pub fn ordinal(&self, name: &str) -> Option<usize> {
+        if !valid_name(name) {
+            return None;
+        }
+        self.roles
+            .binary_search_by(|r| r.name.as_str().cmp(name))
+            .ok()
+    }
+
+    pub fn depth(&self) -> usize {
+        self.depth
+    }
+    pub fn expanded_max(&self) -> usize {
+        self.expanded_max
+    }
+
+    /// Read the one admitted explicit fallback role for a required slot.
+    /// No constructor, generated ID, data insertion or mutation.
+    pub fn fallback(&self, role: usize, slot: usize) -> Option<usize> {
+        self.roles.get(role)?.slots.get(slot)?.fallback
+    }
+
+    pub fn validate(&self, snapshot: &DocumentSnapshot) -> Result<(), Diagnostic> {
+        // The typed ordinary snapshot is already structurally admitted.
+        // Candidate limits remain independent and default-off. Bound work
+        // and ordinal allocation before any traversal of the snapshot.
+        if snapshot.root_child_ids().len() != 1 {
+            return Err(validate_error(Reason::RootCount, None, None, None, None));
+        }
+        if snapshot.blocks().len() > MAX_EXPANDED {
+            return Err(validate_error(
+                Reason::SnapshotLimitExceeded,
+                None,
+                None,
+                None,
+                None,
+            ));
+        }
+        let preorder: BTreeMap<&str, usize> = snapshot
+            .blocks()
+            .iter()
+            .enumerate()
+            .map(|(i, block)| (block.id().as_str(), i))
+            .collect();
+        let root_id = &snapshot.root_child_ids()[0];
+        let root = snapshot.lookup(root_id).map_err(|_| {
+            validate_error(Reason::InconsistentOrdinarySnapshot, None, None, None, None)
+        })?;
+        if root.block_type() != self.roles[self.root].kind {
+            return Err(validate_error(
+                Reason::RootKindMismatch,
+                Some(self.root),
+                None,
+                Some(0),
+                None,
+            ));
+        }
+        // Actual input root identifies the explicitly selected entry role.
+        // Validate parent local sequence first, then children in its original
+        // order using an explicit bounded work stack. No mutation or global
+        // model graph reconstruction; no arbitrary caller-supplied ID copy.
+        let mut pending: Vec<(&BlockId, usize)> = vec![(root_id, self.root)];
+        let mut visited = 0usize;
+        while let Some((id, ri)) = pending.pop() {
+            visited += 1;
+            let block = snapshot.lookup(id).map_err(|_| {
+                validate_error(
+                    Reason::InconsistentOrdinarySnapshot,
+                    Some(ri),
+                    None,
+                    None,
+                    None,
+                )
+            })?;
+            let node = *preorder.get(id.as_str()).ok_or_else(|| {
+                validate_error(
+                    Reason::InconsistentOrdinarySnapshot,
+                    Some(ri),
+                    None,
+                    None,
+                    None,
+                )
+            })?;
+            let at_node =
+                |reason, slot, next| validate_error(reason, Some(ri), slot, Some(node), next);
+            let role = &self.roles[ri];
+            if block.block_type() != role.kind {
+                return Err(at_node(Reason::InconsistentOrdinarySnapshot, None, None));
+            }
+            if role.nonempty_text && block.text().is_none_or(str::is_empty) {
+                return Err(at_node(Reason::TitleTextRequired, None, None));
+            }
+            let children = block.child_ids();
+            let mut assigned = Vec::new();
+            let mut cursor = 0usize;
+            for (si, slot) in role.slots.iter().enumerate() {
+                let mut count = 0usize;
+                while let Some(child_id) = children.get(cursor) {
+                    let child = snapshot.lookup(child_id).map_err(|_| {
+                        at_node(Reason::InconsistentOrdinarySnapshot, Some(si), Some(cursor))
+                    })?;
+                    let Some(child_role) = slot.allowed[kind_index(child.block_type())] else {
+                        break;
+                    };
+                    if count == slot.max {
+                        return Err(at_node(Reason::CardinalityExceeded, Some(si), Some(cursor)));
+                    }
+                    assigned.push((child_id, child_role));
+                    count += 1;
+                    cursor += 1;
+                }
+                if count < slot.min {
+                    // No guessing defaults or setting missing nodes. A child
+                    // of the wrong or later role at this position cannot
+                    // satisfy the still-mandatory current slot.
+                    return Err(at_node(Reason::MissingRequiredSlot, Some(si), Some(cursor)));
+                }
+            }
+            if cursor != children.len() {
+                return Err(at_node(Reason::UnexpectedChild, None, Some(cursor)));
+            }
+            pending.extend(assigned.into_iter().rev());
+        }
+        if visited != snapshot.blocks().len() {
+            return Err(validate_error(
+                Reason::InconsistentOrdinarySnapshot,
+                None,
+                None,
+                None,
+                None,
+            ));
+        }
+        Ok(())
+    }
+}
