@@ -100,6 +100,8 @@ def run_browser(browser, assets, bank, output, pin):
         observed={k:raw[k] for k in ("localTheme","siblingTheme","ledger","focus","disabledDraft","tooltipOpen","tooltipText","authoredColor")}
         observed["namedButtons"]=[n["name"] for n in ax["buttons"]]
         actual=observed if transform is None else observed|transform(raw,ax,events)
+        rows.append({"id":id,"actual":actual,"actorEvents":events,"raw":{k:v for k,v in raw.items() if k!="actors"},"accessibility":ax})
+        (output/"browser-stages.json").write_text(json.dumps(rows,indent=2)+"\n")
         for k,want in expected[id].items():
             require(actual.get(k)==want,"stage:"+id+":"+k+":"+json.dumps(actual.get(k)))
         require(raw["authoredText"]==bank["fixture"]["authored"]["text"]
@@ -108,7 +110,6 @@ def run_browser(browser, assets, bank, output, pin):
         require(all(v==0 for v in raw["watches"]["count"].values()) and all(v==1 for v in raw["watches"]["calibration"].values()),"no-agent-watchpoints")
         themes=bank["fixture"]["theme"]["expectedTokens"]
         require(raw["localTokens"]==themes[raw["localTheme"]] and raw["siblingTokens"]==themes[raw["siblingTheme"]],"actual-theme-tokens")
-        rows.append({"id":id,"actual":actual,"actorEvents":events,"raw":{k:v for k,v in raw.items() if k!="actors"},"accessibility":ax})
         return raw
     def trusted(events, type_, target=None, key=None):
         return any(e["type"]==type_ and e["trusted"] and (target is None or e["target"]==target) and (key is None or e.get("key")==key) for e in events)
@@ -167,5 +168,8 @@ def run_browser(browser, assets, bank, output, pin):
         return {"stages":rows,"requestPaths":[u[len(origin):] for u in requests],"served":served,
                 "pageErrors":errors,"console":console,"blockedExternal":blocked,
                 "screenshots":{p.name:pin(p.read_bytes()) for p in output.glob("*.png")}}
+    except Exception:
+        (output/"browser-partial.json").write_text(json.dumps({"stages":rows,"requests":[r[len(origin):] if r.startswith(origin) else "external" for r in requests],"served":served,"errors":errors,"console":console,"blockedCount":len(blocked)},indent=2)+"\n")
+        raise
     finally:
         context.close();server.shutdown();server.server_close();thread.join(timeout=5)
