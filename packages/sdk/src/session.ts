@@ -520,15 +520,21 @@ export function readBindingCapabilities(session:unknown):BindingCapabilityRead{
 // An observed owner mismatch is sticky for this runtime. Only the genuine
 // existing owner's explicit recovery/cleanup can resolve uncertainty; public
 // lexical replacement is not a new verified owner. Legacy is unchanged.
-function requireRuntimeOwnerScope<C,R,V,E>(runtime:Runtime<C,R,V,E>):void{
-  if(runtime.admittedCalls&&(runtime.ownerUncertain||!currentNegotiatedScope(runtime.port,runtime.context))){
+function requireRuntimeOwnerScope<C,R,V,E>(runtime:Runtime<C,R,V,E>,requireReady=false):void{
+  if(!runtime.admittedCalls)return;
+  if(runtime.ownerUncertain||!currentNegotiatedScope(runtime.port,runtime.context)){
     runtime.ownerUncertain=true;
     fence(runtime);
     fail("scope-mismatch");
   }
+  // The explicit descriptor observation can reenter the trusted lifecycle.
+  // Preserve the already-existing no-entry-after-disposal/readiness gates.
+  if(closed(runtime))fail("disposed");
+  if(requireReady&&runtime.state!=="ready")fail("not-ready");
 }
 function capturePort<C,R,V,E>(runtime:Runtime<C,R,V,E>):MaybePromise<BindingSnapshot<V>>{
   requireRuntimeOwnerScope(runtime);
+  if(runtime.admittedCalls&&runtime.captureInterrupted)fail("baseline-refused");
   return runtime.admittedCalls?Reflect.apply(runtime.admittedCalls.capture,runtime.port,[]):runtime.port.capture();
 }
 function invokePort<C,R,V,E>(runtime:Runtime<C,R,V,E>,operation:BindingOperation<C>):MaybePromise<R>{
@@ -604,7 +610,7 @@ export function runSessionOperation<C, R, V, E>(
   if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "operation", async () => {
     if (r.state !== "ready" || !r.baseline) fail("not-ready");
-    requireRuntimeOwnerScope(r);
+    requireRuntimeOwnerScope(r,true);
     return await invokePort(r,Object.freeze({ context: r.baseline, command }));
   });
 }
@@ -691,7 +697,7 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
     beforeEntry();
     if (closed(r)) fail("disposed");
     if (r.state !== "ready") fail("not-ready");
-    requireRuntimeOwnerScope(r);
+    requireRuntimeOwnerScope(r,true);
     let result: ReturnType<typeof evaluate>;
     try {
       r.activeKind = "operation";
@@ -754,7 +760,7 @@ export function runCheckedHistoryOperation<C, R, V, E, Result>(
     input.beforeEntry();
     if (closed(r)) fail("disposed");
     if (r.state !== "ready" || r.baseline !== admitted) fail("not-ready");
-    requireRuntimeOwnerScope(r);
+    requireRuntimeOwnerScope(r,true);
     let result: ReturnType<typeof evaluate>;
     try {
       r.activeKind = "operation";
