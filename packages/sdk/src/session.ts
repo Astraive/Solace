@@ -83,6 +83,7 @@ type Runtime<Command, Reply, View, Event> = {
   port: ScopedSessionBinding<Command, Reply, View, Event>;
   admittedCalls: PortCalls<Command,Reply,View,Event>|null;
   capabilityDeclaration: BindingCapabilityDeclaration|null;
+  ownerUncertain: boolean;
   localHistory: ((request: LocalHistoryRequest) => BindingLocalHistoryReply | Promise<BindingLocalHistoryReply>) | null;
   context: BindingContext;
   baseline: BindingContext | null;
@@ -263,8 +264,9 @@ function flush<C, R, V, E>(runtime: Runtime<C, R, V, E>): void {
     }
   }
 }
-function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void> {
+function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>, unpublishedUncertainty=false): Promise<void> {
   if (runtime.cleanup) return runtime.cleanup;
+  if(runtime.admittedCalls&&(unpublishedUncertainty||!currentNegotiatedScope(runtime.port,runtime.context)))runtime.ownerUncertain=true;
   runtime.state = "disposing";
   runtime.subscribers.clear();
   runtime.pending.length = 0;
@@ -288,18 +290,23 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void>
       catch { /* The original operation still owns its result. */ }
     }
     let releaseFailed = false;
+    // Actual detach/active work can expose drift before release. Never
+    // regain uncertain ownership from subsequently restored lexical data.
+    if(runtime.admittedCalls&&!currentNegotiatedScope(runtime.port,runtime.context))runtime.ownerUncertain=true;
     try {
-      if(runtime.admittedCalls)await Reflect.apply(runtime.admittedCalls.release,runtime.port,[]);
-      else await runtime.port.release();
+      if(runtime.admittedCalls){
+        if(!runtime.ownerUncertain)await Reflect.apply(runtime.admittedCalls.release,runtime.port,[]);
+      }else await runtime.port.release();
     }
     catch { releaseFailed = true; }
-    // A failed release has unknown ownership outcome. Keep its lineage
-    // reserved within this factory; independent factory recovery is needed.
-    // No second close or guessed allocation under that lineage.
-    if (!releaseFailed) runtime.unregister?.();
+    // Failed or deliberately withheld release leaves the original lineage
+    // reserved within this factory. No second close or guessed allocation.
+    if (!releaseFailed&&!runtime.ownerUncertain) runtime.unregister?.();
     runtime.unregister = null;
     runtime.state = "disposed";
-    if (detachFailed || releaseFailed) reject(new SessionLifecycleError("cleanup-failed"));
+    // An unpublished owner-uncertainty refusal is returned by its caller;
+    // an ordinary disposal cannot report success without a known release.
+    if (detachFailed || releaseFailed || (runtime.ownerUncertain&&!unpublishedUncertainty)) reject(new SessionLifecycleError("cleanup-failed"));
     else resolve();
   })();
   return runtime.cleanup;
@@ -318,6 +325,16 @@ function exactFactoryOpen(factory:unknown,plan:DeclaredBindingPlan,phase:Binding
 function ownData(target:object,key:string):unknown {
   const d=Object.getOwnPropertyDescriptor(target,key);
   return d&&"value" in d?d.value:undefined;
+}
+// Own lexical scope is observed explicitly at negotiated call boundaries.
+// Revision may advance within that owner and is still checked by the
+// existing authority result/capture path, not inferred here.
+function currentNegotiatedScope(port:object,context:BindingContext):boolean{
+  try{
+    const identity=ownData(port,"identity");
+    return !!identity&&typeof identity==="object"&&ownData(identity,"documentId")===context.documentId
+      &&ownData(identity,"lineageId")===context.lineageId;
+  }catch{return false;}
 }
 function negotiatedContext(port:object):BindingContext {
   try{
@@ -347,7 +364,8 @@ function checkedNegotiatedHistory(port:object,plan:DeclaredBindingPlan):LocalHis
 }
 // Recheck after the explicit caller callbacks. Compare only the admitted
 // structural capabilities, not imagined provider behavior or later methods.
-function requireCurrentNegotiatedPort<C,R,V,E>(port:ScopedSessionBinding<C,R,V,E>,calls:PortCalls<C,R,V,E>,history:LocalHistoryAdmission|null):void{
+function requireCurrentNegotiatedPort<C,R,V,E>(port:ScopedSessionBinding<C,R,V,E>,context:BindingContext,calls:PortCalls<C,R,V,E>,history:LocalHistoryAdmission|null):void{
+  if(!currentNegotiatedScope(port,context))capabilityFail("before-publication",{code:"returned-ownership-uncertain"});
   let valid=false;
   try{
     const current=declaredLocalHistory(port);
@@ -399,6 +417,7 @@ async function openOwnedSession<Input,C,R,V,E>(
   let history:LocalHistoryAdmission|null=null;
   let unregister:(()=>void)|null=null;
   let admittedCalls:PortCalls<C,R,V,E>|null=null;
+  let claimedContext:BindingContext|null=null;
   // For negotiated owners, no guessed release until a distinct valid
   // lineage has actually been observed. Legacy semantics remain unchanged.
   let mayRelease=!negotiated;
@@ -412,6 +431,7 @@ async function openOwnedSession<Input,C,R,V,E>(
     }
     lineages.add(context.lineageId);
     unregister=()=>{lineages.delete(context.lineageId);};
+    claimedContext=context;
     mayRelease=true;
     if(context.documentId!==requested.documentId)fail("scope-mismatch");
     if(negotiated){
@@ -426,10 +446,13 @@ async function openOwnedSession<Input,C,R,V,E>(
     if(cancelled())fail("cancelled");
     if(negotiated&&admittedCalls){
       exactFactoryOpen(factory,negotiated.plan,"before-publication");
-      requireCurrentNegotiatedPort(port,admittedCalls,history);
+      requireCurrentNegotiatedPort(port,context,admittedCalls,history);
     }
   }catch(error){
     if(mayRelease){
+      if(negotiated&&(!claimedContext||!currentNegotiatedScope(port,claimedContext)
+          ||(error instanceof BindingCapabilityError&&error.code==="returned-ownership-uncertain")))
+        capabilityFail("before-publication",{code:"returned-ownership-uncertain"});
       try{
         if(capturedRelease)await Reflect.apply(capturedRelease,port,[]);
         else await port.release();
@@ -439,7 +462,7 @@ async function openOwnedSession<Input,C,R,V,E>(
     throw error;
   }
   const runtime:Runtime<C,R,V,E>={
-    port,admittedCalls,capabilityDeclaration:negotiated?Object.freeze({...negotiated.plan}):null,
+    port,admittedCalls,capabilityDeclaration:negotiated?Object.freeze({...negotiated.plan}):null,ownerUncertain:false,
     localHistory:history?.call??null,context,baseline:null,state:"open-needs-snapshot",active:null,
     activeKind:null,captureInterrupted:false,cleanup:null,detach:null,unregister,
     subscribers:new Set(),pending:[],projection:null,projectedPending:[],projectedPendingCharge:0,projectionGapPending:false,delivering:false,
@@ -452,9 +475,15 @@ async function openOwnedSession<Input,C,R,V,E>(
     if(cancelled())fail("cancelled");
     if(negotiated&&admittedCalls){
       exactFactoryOpen(factory,negotiated.plan,"before-publication");
-      requireCurrentNegotiatedPort(port,admittedCalls,history);
+      requireCurrentNegotiatedPort(port,context,admittedCalls,history);
     }
   }catch(error){
+    if(negotiated&&(!currentNegotiatedScope(port,context)
+        ||(error instanceof BindingCapabilityError&&error.code==="returned-ownership-uncertain"))){
+      runtime.ownerUncertain=true;
+      await disposeRuntime(runtime,true);
+      capabilityFail("before-publication",{code:"returned-ownership-uncertain"});
+    }
     await disposeRuntime(runtime);
     throw error;
   }
@@ -488,7 +517,18 @@ export function readBindingCapabilities(session:unknown):BindingCapabilityRead{
     observed:Object.freeze({mandatoryPortMethods:"callable-on-open",localHistory:runtime.localHistory?"available":"unavailable"}),
     sessionState:runtime.state});
 }
+// An observed owner mismatch is sticky for this runtime. Only the genuine
+// existing owner's explicit recovery/cleanup can resolve uncertainty; public
+// lexical replacement is not a new verified owner. Legacy is unchanged.
+function requireRuntimeOwnerScope<C,R,V,E>(runtime:Runtime<C,R,V,E>):void{
+  if(runtime.admittedCalls&&(runtime.ownerUncertain||!currentNegotiatedScope(runtime.port,runtime.context))){
+    runtime.ownerUncertain=true;
+    fence(runtime);
+    fail("scope-mismatch");
+  }
+}
 function capturePort<C,R,V,E>(runtime:Runtime<C,R,V,E>):MaybePromise<BindingSnapshot<V>>{
+  requireRuntimeOwnerScope(runtime);
   return runtime.admittedCalls?Reflect.apply(runtime.admittedCalls.capture,runtime.port,[]):runtime.port.capture();
 }
 function invokePort<C,R,V,E>(runtime:Runtime<C,R,V,E>,operation:BindingOperation<C>):MaybePromise<R>{
@@ -564,6 +604,7 @@ export function runSessionOperation<C, R, V, E>(
   if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "operation", async () => {
     if (r.state !== "ready" || !r.baseline) fail("not-ready");
+    requireRuntimeOwnerScope(r);
     return await invokePort(r,Object.freeze({ context: r.baseline, command }));
   });
 }
@@ -650,6 +691,7 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
     beforeEntry();
     if (closed(r)) fail("disposed");
     if (r.state !== "ready") fail("not-ready");
+    requireRuntimeOwnerScope(r);
     let result: ReturnType<typeof evaluate>;
     try {
       r.activeKind = "operation";
@@ -712,6 +754,7 @@ export function runCheckedHistoryOperation<C, R, V, E, Result>(
     input.beforeEntry();
     if (closed(r)) fail("disposed");
     if (r.state !== "ready" || r.baseline !== admitted) fail("not-ready");
+    requireRuntimeOwnerScope(r);
     let result: ReturnType<typeof evaluate>;
     try {
       r.activeKind = "operation";
