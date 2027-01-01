@@ -586,9 +586,7 @@ fn default_codec_preview_opaque_and_explicit_writer_boundaries() {
         "portable-format-v1",
     );
     let src = fixture("initialCanonical").source;
-    let error = decode_snapshot(src)
-        .err()
-        .expect("default must refuse fixed candidate");
+    let error = decode_snapshot(src).expect_err("default must refuse fixed candidate");
     assert_decode(error, unsupported);
     println!("CORE032D_CASE default-candidate-decode-refused actual={error:?}");
     let preview = preview_import(src);
