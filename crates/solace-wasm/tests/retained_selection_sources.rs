@@ -594,6 +594,33 @@ fn actual_identity_context_and_source_refusals_never_retarget() {
     assert_eq!(ac.document_id, bc.document_id);
     assert_eq!(ac.document_id, xc.document_id);
     assert!(!ac.same_lineage(&bc) && !ac.same_lineage(&xc));
+    usage(&r, 0, 0, "invalid-source-before");
+    let a_empty = observable(&r, &a);
+    let b_empty = observable(&r, &b);
+    for (request, label) in [
+        (SelectionRequest::Unrequested, "unrequested-selection"),
+        (
+            caret(&ac, "P1", Utf8Byte, 3, After),
+            "scalar-interior-selection",
+        ),
+        (
+            caret(&ac, "P9", Utf8Byte, 0, After),
+            "missing-selection-block",
+        ),
+        (
+            caret(&bc, "P1", Utf8Byte, 4, After),
+            "foreign-request-lineage",
+        ),
+    ] {
+        refusal(
+            r.retain_selection(&a, &ac, request),
+            RefError::InvalidSource,
+            label,
+        );
+    }
+    assert_eq!(observable(&r, &a), a_empty);
+    assert_eq!(observable(&r, &b), b_empty);
+    usage(&r, 0, 0, "invalid-source-after");
     let ak = retain_p1(&mut r, &a);
     let xk = retain_p1(&mut other, &alien);
     let a_before = observable(&r, &a);
@@ -684,27 +711,6 @@ fn actual_identity_context_and_source_refusals_never_retarget() {
         RefError::InvalidReference,
         "other-registry-reference-release",
     );
-    for (request, label) in [
-        (SelectionRequest::Unrequested, "unrequested-selection"),
-        (
-            caret(&ac, "P1", Utf8Byte, 3, After),
-            "scalar-interior-selection",
-        ),
-        (
-            caret(&ac, "P9", Utf8Byte, 0, After),
-            "missing-selection-block",
-        ),
-        (
-            caret(&bc, "P1", Utf8Byte, 4, After),
-            "foreign-request-lineage",
-        ),
-    ] {
-        refusal(
-            r.retain_selection(&a, &ac, request),
-            RefError::InvalidSource,
-            label,
-        );
-    }
     assert_eq!(observable(&r, &a), a_before);
     assert_eq!(observable(&r, &b), b_before);
     assert_eq!(observable(&other, &alien), x_before);
