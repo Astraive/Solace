@@ -1,0 +1,752 @@
+{
+  "schema": "solace.sdk030-stage-a-private-owner-qualification.v1",
+  "status": "Pass",
+  "fullIssueStatus": "Hold package admission Not run",
+  "basis": {
+    "revision": "2daa3951b26371431be1cb8fa6cff878cb618a2a",
+    "tree": "a4a345ef2c965ae1a1beda69192d88359ca81490"
+  },
+  "firstActualOwner": {
+    "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+    "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+  },
+  "correctedActualProductSource": {
+    "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+    "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+  },
+  "finalTypeOnlyTestSource": {
+    "revision": "266d7fdc8f1058069bb41c6e4991aab85a520418",
+    "tree": "e9c413ff83f4ec392615ef86018b8464b4556915"
+  },
+  "chain": [
+    {
+      "revision": "18c9117649db2ae72df507aaa92579c3416bfaba",
+      "tree": "30bee510bb6923baf8a337bf9893c1c0bacab924",
+      "parent": "2daa3951b26371431be1cb8fa6cff878cb618a2a",
+      "message": "test(sdk): restore verified declared-only capability bank [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "d953619cf5ae764673865cf42245ac17bff86e65",
+      "tree": "da6ed13501c30696e78988fc6393564995a93dbf",
+      "parent": "18c9117649db2ae72df507aaa92579c3416bfaba",
+      "message": "test(sdk): require genuine negotiated owner before publication [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+      "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc",
+      "parent": "d953619cf5ae764673865cf42245ac17bff86e65",
+      "message": "feat(sdk): admit negotiated capability owners before publication [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "23c089ffd7ee00c27cb3ec1d82b4dec901644dbd",
+      "tree": "be9e07f53544092695d7fb07ab297e53028088d7",
+      "parent": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+      "message": "test(sdk): reproduce negotiated lexical owner drift at real entries [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "3f59f86933b6b9208a4250ae93e99d64e45dc562",
+      "tree": "49a19e52a0723dd912484d7f8c2b54726bf88c14",
+      "parent": "23c089ffd7ee00c27cb3ec1d82b4dec901644dbd",
+      "message": "fix(sdk): fence observed negotiated owner scope drift without guessed release [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "0703260402e8a3f59620aa5e57687eac2fd776f2",
+      "tree": "d1400e3ba6c7ca2401a6794eeae82feaa136d9d7",
+      "parent": "3f59f86933b6b9208a4250ae93e99d64e45dc562",
+      "message": "test(sdk): require cached cleanup before observed scope descriptor reentry [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "235295f7a5c73aa7446e8b7d8faf1509bc5b3fba",
+      "tree": "04e193f3f984e57c9f05b8b12e3b83192dafd318",
+      "parent": "0703260402e8a3f59620aa5e57687eac2fd776f2",
+      "message": "fix(sdk): claim cleanup before negotiated descriptor observation [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "be48335add5a48d63edde69295e92fac67dc2ad0",
+      "tree": "a274c90145df6e26c32a675927dd7bea2fd28b77",
+      "parent": "235295f7a5c73aa7446e8b7d8faf1509bc5b3fba",
+      "message": "test(sdk): reproduce disposal reentry during negotiated authority check [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+      "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332",
+      "parent": "be48335add5a48d63edde69295e92fac67dc2ad0",
+      "message": "fix(sdk): recheck existing lifecycle after observed owner scope [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    },
+    {
+      "revision": "266d7fdc8f1058069bb41c6e4991aab85a520418",
+      "tree": "e9c413ff83f4ec392615ef86018b8464b4556915",
+      "parent": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+      "message": "test(sdk): type exact observed entry recording equality [SDK-030]",
+      "author": "NeerajCodz",
+      "committer": "NeerajCodz"
+    }
+  ],
+  "finalSourcePins": {
+    "packages/sdk/src/binding-capabilities.ts": {
+      "bytes": 14403,
+      "sha256": "e76a7cf24b1f3537aa4a458c632bbcf5f3aa797b866062b9541027a70deba0fb"
+    },
+    "packages/sdk/src/history.ts": {
+      "bytes": 14225,
+      "sha256": "f747a3e019eb4612ed835f0c6cf2c16a06d2ce90c0995be69082bb34a5ca3f2a"
+    },
+    "packages/sdk/src/session.ts": {
+      "bytes": 38509,
+      "sha256": "6c4c1e86b8910d1f7a472a9078ce27659ac27f237dd7df6d0dfcbe7b4441176a"
+    },
+    "packages/sdk/test/binding-capabilities-owner-drift.test.ts": {
+      "bytes": 22183,
+      "sha256": "06e8e6598668618efcd88e8b6bb282167ef8d55ae64aad09f5f09ef68c99d4c0"
+    },
+    "packages/sdk/test/binding-capabilities-owner.test.ts": {
+      "bytes": 20271,
+      "sha256": "129e55abdfc7a23ef9ea6200d67d2f275660f343ef3ce640b52d6196ea79d143"
+    },
+    "packages/sdk/test/binding-capabilities.test.ts": {
+      "bytes": 13715,
+      "sha256": "5a29acfadbc67960bc133026f61c42a442cd05bb21fd27909b3f33e54e0bc683"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-current-owner-v1.json": {
+      "bytes": 36579,
+      "sha256": "b72a9d6ab219d1ff8e095d1fdd5f198e23edb3e6414fd8b52c075ab0ce4327dd"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-dispose-reentry-supplement-v1.json": {
+      "bytes": 2613,
+      "sha256": "27368e70cfd766194c3ef4d42ec50b8905e223330435a04e867a41c6e0bb7fd3"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-entry-disposal-reentry-supplement-v1.json": {
+      "bytes": 5385,
+      "sha256": "258b3e4d9295bc73a949a161549bfa7d8dbd40a45bf45a06c59a2d661bcfc6c3"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-expectation-v1.json": {
+      "bytes": 44823,
+      "sha256": "f3238e88bee9015d13c5c3ccb1d79d99e766a0a1dbfadd6c4f97e13858860a90"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-identity-drift-supplement-v1.json": {
+      "bytes": 44848,
+      "sha256": "8da1af89241fbcee1c8256254aab19be71ec15aedbebf79b57cea9d046d4284f"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/independent-sticky-restore-supplement-v1.json": {
+      "bytes": 11201,
+      "sha256": "22e9baaae28844f2e5a4d82dcbf5f8cd8b7ebaffcfcd47d859ddb9383e14bfa2"
+    },
+    "tests/fixtures/sdk/binding-capabilities-v1/tsconfig.source.json": {
+      "bytes": 120,
+      "sha256": "fb8ecb24e718cc879a75e8b7c2cc20ba282bb6a3fa6826b09395d3b60478e954"
+    }
+  },
+  "acceptedCurrentBankPins": {
+    "packages/sdk/src/session.ts": {
+      "bytes": 27603,
+      "sha256": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0"
+    },
+    "packages/sdk/src/history.ts": {
+      "bytes": 14189,
+      "sha256": "a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24"
+    },
+    "packages/sdk/src/commands.ts": {
+      "bytes": 30834,
+      "sha256": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46"
+    },
+    "packages/sdk/src/index.ts": {
+      "bytes": 4001,
+      "sha256": "3c273492268cd22f1d4fa0ec81a4c46ae8577a4fefb0bbda272cce841a32f635"
+    },
+    "packages/sdk/src/changes.ts": {
+      "bytes": 22039,
+      "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+    },
+    "packages/sdk/package.json": {
+      "bytes": 982,
+      "sha256": "c309d1ba27616ac92610e6355ec5829715e84008800c3702289b23fb1ad706fa"
+    },
+    "packages/sdk/test/session.test.ts": {
+      "bytes": 17012,
+      "sha256": "8f2e79e7166954dcdcbac00249452ce0ceff8dd07382009763d77b60c4796d7b"
+    },
+    "packages/sdk/test/local-history.test.ts": {
+      "bytes": 26016,
+      "sha256": "2a354dc8ab6359fc6b8a3c79935bac6b9690d07b6b50b063057e1ebe88bf0427"
+    },
+    "packages/sdk/src/extensions.ts": {
+      "bytes": 27779,
+      "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+    },
+    "packages/sdk/src/extension-resolution.ts": {
+      "bytes": 11730,
+      "sha256": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c"
+    },
+    "packages/sdk/tsconfig.json": {
+      "bytes": 476,
+      "sha256": "dc20871d55cffd0835a6d7361509e7fb95416ff1418f77fa59ecfc6c03d432f3"
+    },
+    "packages/sdk/scripts/check-headless.ts": {
+      "bytes": 19398,
+      "sha256": "e85bd99e73fc826ad0bfbc7209c0026e3cff0eae729298aeb6d79f6b75e619c6"
+    },
+    "packages/sdk/test/headless.test.ts": {
+      "bytes": 15713,
+      "sha256": "f5befd6994b068217684d1f594a6d0ee02dac2b96bb872dd9fcb775d8371c5eb"
+    },
+    "packages/sdk/test/verify-packed.py": {
+      "bytes": 49476,
+      "sha256": "f4858d2789bb0ad1f1b955adf9b98d371b79ed36294ef1be5cf1370320e0eeb8"
+    },
+    "crates/solace-core/src/public_errors.rs": {
+      "bytes": 27401,
+      "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+    },
+    "crates/solace-core/src/block_schema.rs": {
+      "bytes": 27908,
+      "sha256": "ce127cf862ded7cd1f9a4f4bb14b549c474ac4cb9eaac9d91fa4bee018bd0e70"
+    },
+    "crates/solace-core/src/model.rs": {
+      "bytes": 12743,
+      "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+    },
+    "crates/solace-wasm/browser/exchange-contract.json": {
+      "bytes": 1827,
+      "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+    },
+    "crates/solace-wasm/browser/history-contract.json": {
+      "bytes": 1939,
+      "sha256": "0a98f48150e0ae3acc5a18e1d8baecea6aa177c6c2e80bd3d9a1087d282e8e3a"
+    },
+    "docs/architecture/native-target-matrix.md": {
+      "bytes": 8445,
+      "sha256": "a6ce6cb9a2abaf39133dddf3de4dc787064a704e520a3fe01030d74115bbbaa3"
+    },
+    "docs/architecture/mobile-target-matrix.md": {
+      "bytes": 10047,
+      "sha256": "66087c8f443fa80b04c54ca2abc22e3e5a9196c49200fb8caa3304f4090294a9"
+    },
+    "docs/quality/target-matrix.md": {
+      "bytes": 15051,
+      "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+    },
+    "Cargo.lock": {
+      "bytes": 4996,
+      "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "bun.lock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "packages/sdk/test/headless-entry/run_headless_entry.py": {
+      "bytes": 24584,
+      "sha256": "8d3cebce75840909e6fea42a7911cf90e7658c7f2f1cbc4b840585f6dc2db246"
+    },
+    "tests/workspace/bun-bootstrap.test.ts": {
+      "bytes": 9632,
+      "sha256": "1a62b8147d5eba6f0b02457c70e4c2e03d5c2f9e1d92e74ffdecbb39b33dec05"
+    }
+  },
+  "bankPins": {
+    "independent-expectation-v1.json": {
+      "bytes": 44823,
+      "sha256": "f3238e88bee9015d13c5c3ccb1d79d99e766a0a1dbfadd6c4f97e13858860a90"
+    },
+    "independent-dispose-reentry-supplement-v1.json": {
+      "bytes": 2613,
+      "sha256": "27368e70cfd766194c3ef4d42ec50b8905e223330435a04e867a41c6e0bb7fd3"
+    },
+    "independent-sticky-restore-supplement-v1.json": {
+      "bytes": 11201,
+      "sha256": "22e9baaae28844f2e5a4d82dcbf5f8cd8b7ebaffcfcd47d859ddb9383e14bfa2"
+    },
+    "independent-identity-drift-supplement-v1.json": {
+      "bytes": 44848,
+      "sha256": "8da1af89241fbcee1c8256254aab19be71ec15aedbebf79b57cea9d046d4284f"
+    },
+    "independent-current-owner-v1.json": {
+      "bytes": 36579,
+      "sha256": "b72a9d6ab219d1ff8e095d1fdd5f198e23edb3e6414fd8b52c075ab0ce4327dd"
+    },
+    "independent-entry-disposal-reentry-supplement-v1.json": {
+      "bytes": 5385,
+      "sha256": "258b3e4d9295bc73a949a161549bfa7d8dbd40a45bf45a06c59a2d661bcfc6c3"
+    }
+  },
+  "strictCompiler": {
+    "sourceActual": 105,
+    "finalActualFocusedTypes": 266,
+    "priorActualTypeErrorRetained": true,
+    "Bun": {
+      "version": "1.5.0",
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "verifiedTypeInventory": [
+      {
+        "name": "@types/bun",
+        "version": "1.5.0",
+        "regularFiles": 4,
+        "inventoryBytes": 3646,
+        "inventorySha256": "cd03339b2cf0112f280d0ee3a020c907344cd9ea7595ef5331f0e2dcae46cd96",
+        "manifest": {
+          "bytes": 1596,
+          "sha256": "bd207e0c69f8e470b4ca971834d1db4b11d09c354094f0123bdef664e4d14e25"
+        }
+      },
+      {
+        "name": "bun-types",
+        "version": "1.5.0",
+        "regularFiles": 1443,
+        "inventoryBytes": 6423507,
+        "inventorySha256": "c1908ac60d6598bd63633057fdd2657bc77fb9da3958800ad90015809b35ffdd",
+        "manifest": {
+          "bytes": 958,
+          "sha256": "0c1ec43c2e227cbc9aa670c066872d567be7b82b18e06a4b9367d70ac292c2b2"
+        }
+      },
+      {
+        "name": "@types/node",
+        "version": "26.6.12",
+        "regularFiles": 92,
+        "inventoryBytes": 2586929,
+        "inventorySha256": "556466f1bac60b0e1674ce6d9de9c5a4a80c5c2d6ac8efb69b23c4c2494ee8fe",
+        "manifest": {
+          "bytes": 4058,
+          "sha256": "9eab4919b1cf31cd5ba383ae33b74583fde83e05a93a5a7a0536391047bb158a"
+        }
+      },
+      {
+        "name": "undici-types",
+        "version": "8.9.0",
+        "regularFiles": 48,
+        "inventoryBytes": 120779,
+        "inventorySha256": "d6e82d5dda264ddae64d6f01559d460cdb5cab567726d269fe4ceb726f6ecc8b",
+        "manifest": {
+          "bytes": 1192,
+          "sha256": "7f3c1a0498b1b7f74402f76d2958bf5a35fc89403036188dc5f8ede1b4e0638b"
+        }
+      }
+    ],
+    "configProjection": {
+      "extends": "unchanged accepted packages/sdk/tsconfig.json",
+      "include": [
+        "packages/sdk/test/binding-capabilities.test.ts",
+        "packages/sdk/test/binding-capabilities-owner.test.ts",
+        "packages/sdk/test/binding-capabilities-owner-drift.test.ts"
+      ],
+      "types": [
+        "bun"
+      ],
+      "allowImportingTsExtensions": true,
+      "typeRoots": "existing independently verified frozen type roots; original external config paths omitted"
+    }
+  },
+  "actualMarkerIdentities": {
+    "owner-green-aa27388.log": {
+      "bytes": 25538,
+      "sha256": "b7bc196aceb2c83b0e2f80aff425abeab63721e777ca9d6a111526223a7a8b7f"
+    },
+    "declared-aa27388.log": {
+      "bytes": 19682,
+      "sha256": "f8725008e7ee925c88d882ac8ad4b560c3804e626948450d02d8d439e5ce4e9b"
+    },
+    "identity-drift-red.log": {
+      "bytes": 42051,
+      "sha256": "49fc7220d3042b1318bae69773d474bd5bed9a4063b5a9348af325aa1a83f20a"
+    },
+    "reentry-red.log": {
+      "bytes": 506,
+      "sha256": "0b8ce0e539fe7493665db804285d02290a4f0fe5fc01edbac2740b02051be601"
+    },
+    "entry-reentry-red.log": {
+      "bytes": 1703,
+      "sha256": "415e75ae751e10636520154027041a88e6e3d90efda2cd4cdbc81736a0818506"
+    },
+    "identity-drift-green-1dfd4e7.log": {
+      "bytes": 44499,
+      "sha256": "cefa4d8c3438e3cb8a5411c3a2cfcb967a7d4253a556f0519474ec4b39634bcc"
+    },
+    "owner-green-1dfd4e7.log": {
+      "bytes": 25538,
+      "sha256": "b7bc196aceb2c83b0e2f80aff425abeab63721e777ca9d6a111526223a7a8b7f"
+    },
+    "declared-1dfd4e7.log": {
+      "bytes": 19682,
+      "sha256": "f8725008e7ee925c88d882ac8ad4b560c3804e626948450d02d8d439e5ce4e9b"
+    },
+    "identity-drift-green-266d7fd.log": {
+      "bytes": 44499,
+      "sha256": "cefa4d8c3438e3cb8a5411c3a2cfcb967a7d4253a556f0519474ec4b39634bcc"
+    }
+  },
+  "actualByteEqualPairs": [
+    [
+      "owner-green-aa27388.log",
+      "owner-green-1dfd4e7.log"
+    ],
+    [
+      "declared-aa27388.log",
+      "declared-1dfd4e7.log"
+    ],
+    [
+      "identity-drift-green-1dfd4e7.log",
+      "identity-drift-green-266d7fd.log"
+    ]
+  ],
+  "verificationLogOriginalPins": [
+    {
+      "name": "owner-red.log",
+      "source": {
+        "revision": "d953619cf5ae764673865cf42245ac17bff86e65",
+        "tree": "da6ed13501c30696e78988fc6393564995a93dbf"
+      },
+      "observedExitCode": 1,
+      "status": "Fail",
+      "scope": "Actual named negotiated entry missing: expected function, received undefined; one failed test.",
+      "raw": {
+        "bytes": 909,
+        "sha256": "a034b87440b8d173404a67402c86f1b25b44300742ba22a84c2bc3c14c284cd9"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-strict-aa27388.log",
+      "source": {
+        "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+        "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "105 strict source files.",
+      "raw": {
+        "bytes": 42,
+        "sha256": "250893cc7c2b6f14f2df0817e02f43dcc585b0f345d1a4775f637c5195107f83"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "owner-test-strict-aa27388.log",
+      "source": {
+        "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+        "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "265 strict focused test files.",
+      "raw": {
+        "bytes": 43,
+        "sha256": "e1f9a032ea26879ce65f07fb74e7e56f6dd0e08923e3cdfc5f2823d9935fb8b9"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "owner-green-aa27388.log",
+      "source": {
+        "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+        "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "42 tests / 2855 expectations, 40 actual independent owner rows.",
+      "raw": {
+        "bytes": 29889,
+        "sha256": "217bca9ad7be1daf809d87a8fa629171332b8faca3eb625ed4443f9d95e77984"
+      },
+      "markerCount": 1,
+      "markerBodiesJoinedByLF": {
+        "bytes": 25538,
+        "sha256": "b7bc196aceb2c83b0e2f80aff425abeab63721e777ca9d6a111526223a7a8b7f"
+      }
+    },
+    {
+      "name": "declared-aa27388.log",
+      "source": {
+        "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+        "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "75 tests / 2615 expectations, old 74-row declaration/legacy bank.",
+      "raw": {
+        "bytes": 26471,
+        "sha256": "9e196a2031af4eff7869566b80027dd64d6f9459f02f12c047380d5695b14848"
+      },
+      "markerCount": 1,
+      "markerBodiesJoinedByLF": {
+        "bytes": 19682,
+        "sha256": "f8725008e7ee925c88d882ac8ad4b560c3804e626948450d02d8d439e5ce4e9b"
+      }
+    },
+    {
+      "name": "existing-sdk-aa27388.log",
+      "source": {
+        "revision": "aa2738817e0dae45993ede4c842fd0c0931f8a0a",
+        "tree": "5fb6022d7689bc407d2de7b15a65ef66e8f8afbc"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "119 tests / 1678 expectations, 12 existing SDK files.",
+      "raw": {
+        "bytes": 52249,
+        "sha256": "db8507e3ddd792ea9b9b0719de84172713afe80c8c80705b2ff4e110389f06e3"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "identity-drift-red.log",
+      "source": {
+        "revision": "23c089ffd7ee00c27cb3ec1d82b4dec901644dbd",
+        "tree": "be9e07f53544092695d7fb07ab297e53028088d7"
+      },
+      "observedExitCode": 1,
+      "status": "Fail",
+      "scope": "18 actual rows; 16 failed / 2 passed. Wrong publication, observed lexical identity at actual synthetic release, actual capture/invoke/history calls, and restored false ownership.",
+      "raw": {
+        "bytes": 62225,
+        "sha256": "3150d3a77df095cfdc2b71a535a1959cbf64b58ca2b741638a88b209262291da"
+      },
+      "markerCount": 18,
+      "markerBodiesJoinedByLF": {
+        "bytes": 42051,
+        "sha256": "49fc7220d3042b1318bae69773d474bd5bed9a4063b5a9348af325aa1a83f20a"
+      }
+    },
+    {
+      "name": "reentry-red.log",
+      "source": {
+        "revision": "0703260402e8a3f59620aa5e57687eac2fd776f2",
+        "tree": "d1400e3ba6c7ca2401a6794eeae82feaa136d9d7"
+      },
+      "observedExitCode": 1,
+      "status": "Fail",
+      "scope": "1 failed actual descriptor reentry; two actual recording releases and different cleanup Promise.",
+      "raw": {
+        "bytes": 1828,
+        "sha256": "3042b5fe3afae9e535d78cbb51634c7f92fe29c57b51a35210cb33b57126a62c"
+      },
+      "markerCount": 1,
+      "markerBodiesJoinedByLF": {
+        "bytes": 506,
+        "sha256": "0b8ce0e539fe7493665db804285d02290a4f0fe5fc01edbac2740b02051be601"
+      }
+    },
+    {
+      "name": "entry-reentry-red.log",
+      "source": {
+        "revision": "be48335add5a48d63edde69295e92fac67dc2ad0",
+        "tree": "a274c90145df6e26c32a675927dd7bea2fd28b77"
+      },
+      "observedExitCode": 1,
+      "status": "Fail",
+      "scope": "3 failed actual trusted entry-disposal reentry cases: actual capture, invoke, history callback each called after disposal begins.",
+      "raw": {
+        "bytes": 5995,
+        "sha256": "1bb8b4b2ed75952be96fefe261caf8059b577a67deea2bb2ea51d3aeb2717678"
+      },
+      "markerCount": 3,
+      "markerBodiesJoinedByLF": {
+        "bytes": 1703,
+        "sha256": "415e75ae751e10636520154027041a88e6e3d90efda2cd4cdbc81736a0818506"
+      }
+    },
+    {
+      "name": "source-strict-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "105 strict source files.",
+      "raw": {
+        "bytes": 42,
+        "sha256": "5a1b09f6c5a763f19af45f2a72864f1e5a265a468ae271234e4b4302d3024f96"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "owner-test-strict-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 1,
+      "status": "Fail",
+      "scope": "One actual TS2769 comparator type error in 266 files, distinct from passing runtime.",
+      "raw": {
+        "bytes": 1415,
+        "sha256": "59ec5dd8fbbb5d40179cf5a6020c5a5d2466d8da262e91c866401443ee27f70f"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "identity-drift-green-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "22 tests / 4523 expectations and all 22 supplemental actual observations.",
+      "raw": {
+        "bytes": 47884,
+        "sha256": "21a206f97bc617048caa55ef9c8df6fcd78e4285afb9e7ac0501009d3b5dd8ce"
+      },
+      "markerCount": 22,
+      "markerBodiesJoinedByLF": {
+        "bytes": 44499,
+        "sha256": "cefa4d8c3438e3cb8a5411c3a2cfcb967a7d4253a556f0519474ec4b39634bcc"
+      }
+    },
+    {
+      "name": "owner-green-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "42 tests / 2855 expectations and exact prior 40 actual rows.",
+      "raw": {
+        "bytes": 29890,
+        "sha256": "9096c138b2e8aa8bdf475d7bef1ec766fe3083648fdbe0d4a6d2ac9957e66279"
+      },
+      "markerCount": 1,
+      "markerBodiesJoinedByLF": {
+        "bytes": 25538,
+        "sha256": "b7bc196aceb2c83b0e2f80aff425abeab63721e777ca9d6a111526223a7a8b7f"
+      }
+    },
+    {
+      "name": "declared-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "75 tests / 2615 expectations, exact prior 74 actual rows.",
+      "raw": {
+        "bytes": 26471,
+        "sha256": "346eea27768587afc429536a7ef359248ab3cfd621d66808ad233689571624d5"
+      },
+      "markerCount": 1,
+      "markerBodiesJoinedByLF": {
+        "bytes": 19682,
+        "sha256": "f8725008e7ee925c88d882ac8ad4b560c3804e626948450d02d8d439e5ce4e9b"
+      }
+    },
+    {
+      "name": "existing-sdk-1dfd4e7.log",
+      "source": {
+        "revision": "1dfd4e722a14b91f20e712c9e35fe6cbfa654029",
+        "tree": "03b3a1ccbc3d3962dd8e283879a4af54aa252332"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "119 tests / 1678 expectations, 12 existing SDK files.",
+      "raw": {
+        "bytes": 52248,
+        "sha256": "d1eb546771ccd0394447fc7ffbc2176f65cbd4f4a66c835f403ae43927948168"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "owner-test-strict-266d7fd.log",
+      "source": {
+        "revision": "266d7fdc8f1058069bb41c6e4991aab85a520418",
+        "tree": "e9c413ff83f4ec392615ef86018b8464b4556915"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "266 strict focused test files after one erased comparator cast.",
+      "raw": {
+        "bytes": 43,
+        "sha256": "a523205097612feab297ed897c1b79f2a878d82b20a63de576336c2b23205750"
+      },
+      "markerCount": 0,
+      "markerBodiesJoinedByLF": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "identity-drift-green-266d7fd.log",
+      "source": {
+        "revision": "266d7fdc8f1058069bb41c6e4991aab85a520418",
+        "tree": "e9c413ff83f4ec392615ef86018b8464b4556915"
+      },
+      "observedExitCode": 0,
+      "status": "Pass",
+      "scope": "22 tests / 4523 expectations; all 22 actual supplemental marker bodies byte-equal prior corrected source.",
+      "raw": {
+        "bytes": 47882,
+        "sha256": "9e6a73dbe36a39be0994ce472606237d5b6b47508fe95f61a8c1f222a0f4fb4c"
+      },
+      "markerCount": 22,
+      "markerBodiesJoinedByLF": {
+        "bytes": 44499,
+        "sha256": "cefa4d8c3438e3cb8a5411c3a2cfcb967a7d4253a556f0519474ec4b39634bcc"
+      }
+    }
+  ],
+  "qualificationScope": [
+    "private same existing owner recording proof",
+    "actual finite observed own doc/lineage scope and sticky uncertainty",
+    "explicit no hidden mutation and no guessed release",
+    "no current installed package or public entry",
+    "no native/WASM/browser or provider semantic attestation",
+    "no broad Proxy security assurance"
+  ],
+  "packet": {
+    "verification-logs.json.gz": {
+      "bytes": 40421,
+      "sha256": "1c26d9c9e176f024322aae41741ae8174ea198566a6cf79172c70385a5db049a"
+    },
+    "README.md": {
+      "bytes": 2876,
+      "sha256": "d1fd8235c26314aa30e605cf6fa09b93afa469047ff0d700dbb38ec69f7c122e"
+    }
+  }
+}
