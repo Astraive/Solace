@@ -11,7 +11,7 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts", "dist/commands.d.ts", "dist/changes.d.ts", "dist/extensions.d.ts", "dist/selection.d.ts", "dist/effects.d.ts", "dist/document-io.d.ts", "dist/history.d.ts", "dist/extension-resolution.d.ts"],
+  "files": ["dist/index.js", "dist/index.d.ts", "dist/session.d.ts", "dist/commands.d.ts", "dist/changes.d.ts", "dist/extensions.d.ts", "dist/selection.d.ts", "dist/effects.d.ts", "dist/document-io.d.ts", "dist/history.d.ts", "dist/extension-resolution.d.ts", "dist/extension-options.d.ts"],
   "scripts": {
     "check:boundary": "bun scripts/check-headless.ts",
     "check": "bun run check:boundary && bun check --no-script -p tsconfig.json",
