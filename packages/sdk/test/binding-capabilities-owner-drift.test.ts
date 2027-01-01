@@ -183,3 +183,38 @@ test(bank.positiveNoChangeCapturedInvoke.id,async()=>{
   await s.dispose();await s.dispose();const completed={...actual,afterDoubleDispose:{query:readBindingCapabilities(s),ledger:{...A.ledger}},calls:A.calls};
   report(spec.id,completed);subset(completed,spec.expected);
 });
+
+import reentry from "../../../tests/fixtures/sdk/binding-capabilities-v1/independent-dispose-reentry-supplement-v1.json";
+test(reentry.fixture.id,async()=>{
+  const ledger=zero(),receivers:boolean[]=[];
+  let session:Session|null=null,nested:Promise<void>|undefined,armed=false,firstTrapReentryCount=0,actualIdentityDescriptorReadsAfterArm=0;
+  let port:Port;
+  const raw:Port={identity:structuredClone(f.ctxA),
+    capture(){receivers.push(this===port);ledger.capture++;return {context:f.ctxA,value:structuredClone(f.view) as ProjectionSnapshot};},
+    invoke(){ledger.invoke++;throw Error("not authorized");},
+    subscribe(){receivers.push(this===port);ledger.subscribe++;return ()=>{ledger.detach++;};},
+    release(){receivers.push(this===port);ledger.release++;},
+  };
+  port=new Proxy(raw,{getOwnPropertyDescriptor(target,key){
+    if(armed&&key==="identity"){
+      actualIdentityDescriptorReadsAfterArm++;
+      if(firstTrapReentryCount===0){firstTrapReentryCount++;nested=session!.dispose();}
+    }
+    return Reflect.getOwnPropertyDescriptor(target,key);
+  }});
+  const factory:Factory={contract:SDK_SESSION_CONTRACT,profile:f.basicOffer.profile,open(request){
+    expect(this).toBe(factory);expect(request).toEqual(req(f.ctxA));ledger.open++;return port;}};
+  const plan=negotiateBindingCapabilities(factory,structuredClone(f.basicOffer),structuredClone(f.basicRequirements));
+  if(plan.kind!=="negotiated")throw Error("fixture preflight refused");
+  session=await openNegotiatedSession(factory,req(f.ctxA),plan.plan);await attachChanges(session);
+  const actualReadyBefore={state:session.state,ledger:{...ledger}};
+  subset(actualReadyBefore,reentry.fixture.actualReadyBefore);
+  armed=true;const outer=session.dispose();const recordedNested=nested;const later=session.dispose();
+  const settled=await Promise.allSettled(recordedNested?[outer,recordedNested,later]:[outer,later]);
+  const actual={firstTrapReentryCount,sameActualCleanupPromise:outer===recordedNested,allLaterDisposeCallsSamePromise:outer===later,
+    actualIdentityDescriptorReadsAfterArm,actualOriginalReceiver:receivers.every(Boolean),
+    afterDoubleAwait:{state:session.state,query:readBindingCapabilities(session),ledger:{...ledger},cleanupResolved:settled.every(x=>x.status==="fulfilled")},
+    noAdditionalAuthorityOrGetterCalls:ledger.open===1&&ledger.capture===1&&ledger.invoke===0&&ledger.historyControl===0,
+    noRecursiveCleanup:ledger.detach===1&&ledger.release===1};
+  report(reentry.fixture.id,actual);subset(actual,reentry.fixture.expected);
+});
