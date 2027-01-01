@@ -588,6 +588,13 @@ impl NativeCalloutSchema {
             bound: BoundSchema::native_callout()?,
         })
     }
+    /// The exact reserved native identity; no bound schema or policy escape.
+    pub fn schema_identity(&self) -> &SchemaIdentity {
+        self.bound.identity()
+    }
+    pub fn validation_profile(&self) -> &'static str {
+        self.bound.validation_profile()
+    }
     pub fn admit_session(
         &self,
         document_id: DocumentId,

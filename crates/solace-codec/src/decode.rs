@@ -17,12 +17,46 @@ use solace_core::{
         PropertyValue, SchemaBlockInput, SchemaBoundSnapshot, SchemaDefinition, SchemaError,
         SchemaIdentity, SchemaRegistry,
     },
+    content_constraints::{
+        ConstrainedTransactionSession, Diagnostic as ConstraintDiagnostic, NativeCalloutSchema,
+        NativeConstraintAdmissionError,
+    },
     model::{Block, BlockId, DocumentId, DocumentSnapshot, ModelError},
     public_errors::{PublicLimit, PublicReason},
     rich_text::{Mark, MarkSpan, RichText, RichTextError},
 };
 use std::{collections::BTreeMap, fmt, sync::Arc};
 type Result<T> = std::result::Result<T, DecodeError>;
+
+/// Separate opt-in native fixed-schema decode error. Ordinary codec and
+/// bridge error enums remain unchanged; a content diagnostic is the same
+/// bounded native diagnostic returned by the actual retained compiler.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeCalloutDecodeError {
+    Decode(DecodeError),
+    Constraint(ConstraintDiagnostic),
+    UnsupportedOptional,
+}
+impl From<DecodeError> for NativeCalloutDecodeError {
+    fn from(error: DecodeError) -> Self {
+        Self::Decode(error)
+    }
+}
+
+/// Completely admitted explicit native fixed-schema owner. This is not the
+/// default EditableDocument, nor a means to extract a raw bound Arc.
+pub struct NativeCalloutDocument<'a> {
+    source: &'a [u8],
+    session: ConstrainedTransactionSession,
+}
+impl<'a> NativeCalloutDocument<'a> {
+    pub fn source_bytes(&self) -> &'a [u8] {
+        self.source
+    }
+    pub fn into_session(self) -> ConstrainedTransactionSession {
+        self.session
+    }
+}
 
 pub enum DecodedEnvelope<'a> {
     Editable(EditableDocument<'a>),
@@ -801,8 +835,104 @@ pub fn decode_snapshot(source: &[u8]) -> Result<DecodedEnvelope<'_>> {
 }
 pub(crate) fn decode_snapshot_observed<'a>(
     source: &'a [u8],
-    mut observer: Option<&mut Observer<'a>>,
+    observer: Option<&mut Observer<'a>>,
 ) -> Result<DecodedEnvelope<'a>> {
+    let ParsedSnapshot {
+        schema,
+        id,
+        roots,
+        inputs,
+        optional,
+        opaque,
+    } = parse_snapshot_inputs(source, observer, None)?;
+    let ParsedSchema::Review(schema) = schema else {
+        return Err(DecodeError::Internal(DecodeFault::InconsistentAdmission));
+    };
+    let snapshot = admit_snapshot(schema, id, roots, inputs)?;
+    if optional.is_empty() {
+        if !opaque.is_empty() {
+            return Err(DecodeError::Internal(DecodeFault::InconsistentAdmission));
+        }
+        Ok(DecodedEnvelope::Editable(EditableDocument {
+            source,
+            snapshot,
+        }))
+    } else {
+        Ok(DecodedEnvelope::InspectionOnly(InspectedDocument {
+            source,
+            snapshot,
+            optional,
+            opaque,
+        }))
+    }
+}
+
+/// Explicit native fixed-schema opt-in only. Perform the same full bounded
+/// field/value/optional bag parse first; this owner cannot preserve opaque
+/// optional meaning, so any valid optional declaration is refused. Only the
+/// actual injected fixed factory can mint the typed native session.
+pub fn decode_native_callout_snapshot<'a>(
+    source: &'a [u8],
+    factory: &NativeCalloutSchema,
+) -> std::result::Result<NativeCalloutDocument<'a>, NativeCalloutDecodeError> {
+    let ParsedSnapshot {
+        schema,
+        id,
+        roots,
+        inputs,
+        optional,
+        opaque,
+    } = parse_snapshot_inputs(source, None, Some(factory))?;
+    let ParsedSchema::NativeCallout(factory) = schema else {
+        return Err(DecodeError::Internal(DecodeFault::InconsistentAdmission).into());
+    };
+    if !optional.is_empty() || !opaque.is_empty() {
+        return Err(NativeCalloutDecodeError::UnsupportedOptional);
+    }
+    let session = factory
+        .admit_session(id, Revision::initial(), roots, inputs)
+        .map_err(|error| match error {
+            NativeConstraintAdmissionError::Ordinary(error) => {
+                NativeCalloutDecodeError::Decode(document_admission_error(error))
+            }
+            NativeConstraintAdmissionError::Constraint(diagnostic) => {
+                NativeCalloutDecodeError::Constraint(diagnostic)
+            }
+        })?;
+    Ok(NativeCalloutDocument { source, session })
+}
+
+// Finite internal parser route only. Default review admission continues to
+// use the exact existing binder and observer behavior. The native route
+// checks the injected fixed schema header, never falls back to review.
+enum ParsedSchema<'s> {
+    Review(BoundSchema),
+    NativeCallout(&'s NativeCalloutSchema),
+}
+struct ParsedSnapshot<'s> {
+    schema: ParsedSchema<'s>,
+    id: DocumentId,
+    roots: Vec<BlockId>,
+    inputs: Vec<SchemaBlockInput>,
+    optional: Vec<String>,
+    opaque: Vec<OpaqueEntry>,
+}
+fn check_native_callout_header(schema: Span<'_>, expected: &NativeCalloutSchema) -> Result<()> {
+    let [id, version] = fields_observed(schema, ["id", "version"], &mut None, Position::default())?;
+    let id = identity(required(id)?)?;
+    if id != expected.schema_identity().id() {
+        return Err(DecodeError::portable(PortableReason::UnsupportedSchema));
+    }
+    if required(version)?.integer()? != i64::from(expected.schema_identity().version()) {
+        return Err(DecodeError::portable(PortableReason::UnsupportedSchema));
+    }
+    Ok(())
+}
+fn parse_snapshot_inputs<'a, 's>(
+    source: &'a [u8],
+    mut observer: Option<&mut Observer<'a>>,
+    native: Option<&'s NativeCalloutSchema>,
+) -> Result<ParsedSnapshot<'s>> {
     let [
         format,
         version,
@@ -876,7 +1006,13 @@ pub(crate) fn decode_snapshot_observed<'a>(
         Subject::SegmentationProfile,
         &mut observer,
     )?;
-    let schema = bind_observed(required(schema)?, &mut observer)?;
+    let schema = match native {
+        Some(factory) => {
+            check_native_callout_header(required(schema)?, factory)?;
+            ParsedSchema::NativeCallout(factory)
+        }
+        None => ParsedSchema::Review(bind_observed(required(schema)?, &mut observer)?),
+    };
     let id = DocumentId::new(&identity(required(id)?)?).map_err(model_error)?;
     let mut feature_count = 0;
     let required_tokens = features_observed(
@@ -940,22 +1076,20 @@ pub(crate) fn decode_snapshot_observed<'a>(
         )?);
         Ok(())
     })?;
-    let snapshot = admit_snapshot(schema, id, roots, inputs)?;
-    if optional.is_empty() {
-        if !opaque.is_empty() {
-            return Err(DecodeError::Internal(DecodeFault::InconsistentAdmission));
-        }
-        Ok(DecodedEnvelope::Editable(EditableDocument {
-            source,
-            snapshot,
-        }))
-    } else {
-        Ok(DecodedEnvelope::InspectionOnly(InspectedDocument {
-            source,
-            snapshot,
-            optional,
-            opaque,
-        }))
+    Ok(ParsedSnapshot {
+        schema,
+        id,
+        roots,
+        inputs,
+        optional,
+        opaque,
+    })
+}
+
+fn document_admission_error(error: DocumentAdmissionError) -> DecodeError {
+    match error {
+        DocumentAdmissionError::Schema(error) => schema_error(error),
+        DocumentAdmissionError::Model(error) => model_error(error),
     }
 }
 
@@ -969,10 +1103,7 @@ fn admit_snapshot(
 ) -> Result<Arc<SchemaBoundSnapshot>> {
     Ok(schema
         .admit_document(id, Revision::initial(), roots, inputs)
-        .map_err(|error| match error {
-            DocumentAdmissionError::Schema(error) => schema_error(error),
-            DocumentAdmissionError::Model(error) => model_error(error),
-        })?
+        .map_err(document_admission_error)?
         .snapshot())
 }
 
