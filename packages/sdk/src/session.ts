@@ -1,6 +1,10 @@
 import type { LocalHistoryCapability, LocalHistoryRequest, BindingLocalHistoryReply } from "./history.js";
 
-export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;
+import { SDK_SESSION_CONTRACT, SDK_LOCAL_HISTORY_VERSION, BindingCapabilityError, matchedFactoryOpen,
+  type DeclaredBindingPlan, type BindingCapabilityDeclaration, type BindingCapabilityPhase,
+  type BindingCapabilityOpenDiagnostic } from "./binding-capabilities.js";
+
+export { SDK_SESSION_CONTRACT };
 export type SdkSessionContract = typeof SDK_SESSION_CONTRACT;
 
 // Exact identities stay strings; the lifecycle does not interpret revision
@@ -72,8 +76,13 @@ type ProjectionHooks<View> = {
   stop(): void;
 };
 type Subscription<Event> = { listener: (event: BindingDelivery<Event>) => void };
+type PortCalls<C,R,V,E> = Pick<ScopedSessionBinding<C,R,V,E>,"capture"|"invoke"|"subscribe"|"release">;
+type LocalHistoryAdmission = Readonly<{receiver:object;method:LocalHistoryCapability["control"];
+  call:(request:LocalHistoryRequest)=>MaybePromise<BindingLocalHistoryReply>}>;
 type Runtime<Command, Reply, View, Event> = {
   port: ScopedSessionBinding<Command, Reply, View, Event>;
+  admittedCalls: PortCalls<Command,Reply,View,Event>|null;
+  capabilityDeclaration: BindingCapabilityDeclaration|null;
   localHistory: ((request: LocalHistoryRequest) => BindingLocalHistoryReply | Promise<BindingLocalHistoryReply>) | null;
   context: BindingContext;
   baseline: BindingContext | null;
@@ -131,7 +140,7 @@ function sameScope(a: BindingContext, b: BindingContext): boolean {
 }
 // The genuine returned port selects the optional capability once. Plain
 // lexical context values never identify or select another live owner.
-function declaredLocalHistory(port: object): Runtime<unknown, unknown, unknown, unknown>["localHistory"] {
+function declaredLocalHistory(port: object): LocalHistoryAdmission|null {
   try {
     const declared = Object.getOwnPropertyDescriptor(port, "localHistory");
     if (!declared) {
@@ -147,11 +156,11 @@ function declaredLocalHistory(port: object): Runtime<unknown, unknown, unknown, 
     if (keys.length !== 2 || !keys.includes("version") || !keys.includes("control")) fail("invalid-binding");
     const version = Object.getOwnPropertyDescriptor(receiver, "version");
     const control = Object.getOwnPropertyDescriptor(receiver, "control");
-    if (!version || !("value" in version) || version.value !== "sdk-local-history-v1"
+    if (!version || !("value" in version) || version.value !== SDK_LOCAL_HISTORY_VERSION
       || !control || !("value" in control) || typeof control.value !== "function") fail("invalid-binding");
     const method = control.value as LocalHistoryCapability["control"];
     // Capture the actual receiver and method, not a later property lookup.
-    return request => Reflect.apply(method, receiver, [request]);
+    return Object.freeze({receiver,method,call:(request:LocalHistoryRequest)=>Reflect.apply(method,receiver,[request])});
   } catch { return fail("invalid-binding"); }
 }
 function runtimeFor<C, R, V, E>(session: EditingSession<C, R, V, E>): Runtime<C, R, V, E> {
@@ -279,7 +288,10 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void>
       catch { /* The original operation still owns its result. */ }
     }
     let releaseFailed = false;
-    try { await runtime.port.release(); }
+    try {
+      if(runtime.admittedCalls)await Reflect.apply(runtime.admittedCalls.release,runtime.port,[]);
+      else await runtime.port.release();
+    }
     catch { releaseFailed = true; }
     // A failed release has unknown ownership outcome. Keep its lineage
     // reserved within this factory; independent factory recovery is needed.
@@ -293,79 +305,194 @@ function disposeRuntime<C, R, V, E>(runtime: Runtime<C, R, V, E>): Promise<void>
   return runtime.cleanup;
 }
 
-export async function openSession<Input, C, R, V, E>(
-  factory: BindingFactory<Input, C, R, V, E>,
-  request: SessionOpenRequest<Input>,
-  cancelled: () => boolean = () => false,
-): Promise<EditingSession<C, R, V, E>> {
-  if (!factory || factory.contract !== SDK_SESSION_CONTRACT || !validIdentity(factory.profile))
-    fail("unsupported-contract");
-  if (!request || !validIdentity(request.documentId)
-      || (request.kind !== "create" && request.kind !== "open")) fail("invalid-open");
-  if (cancelled()) fail("cancelled");
-  const requested = Object.freeze({ kind: request.kind, documentId: request.documentId, input: request.input });
-  const profile = factory.profile;
-  // A factory that rejects before handing over a port owns its failed-open
-  // cleanup. The SDK cannot guess a handle or close an unidentified resource.
-  const port = await factory.open(requested);
-  if (!port || typeof port !== "object" || typeof port.release !== "function") fail("invalid-binding");
-  if (claimedPorts.has(port)) fail("binding-in-use");
+type NegotiatedOpen=Readonly<{plan:DeclaredBindingPlan}>;
+function capabilityFail(phase:BindingCapabilityPhase,diagnostic:BindingCapabilityOpenDiagnostic):never {
+  throw new BindingCapabilityError(phase,diagnostic);
+}
+function exactFactoryOpen(factory:unknown,plan:DeclaredBindingPlan,phase:BindingCapabilityPhase){
+  const result=matchedFactoryOpen(plan,factory);
+  if(result.kind==="matched")return result.open;
+  const code=result.diagnostic.code;
+  return capabilityFail(phase,{code:code==="foreign-factory"||code==="factory-drift"?code:"invalid-plan"});
+}
+function ownData(target:object,key:string):unknown {
+  const d=Object.getOwnPropertyDescriptor(target,key);
+  return d&&"value" in d?d.value:undefined;
+}
+function negotiatedContext(port:object):BindingContext {
+  try{
+    const identity=ownData(port,"identity");
+    if(identity&&typeof identity==="object"){
+      const documentId=ownData(identity,"documentId"),lineageId=ownData(identity,"lineageId"),revision=ownData(identity,"revision");
+      if(validIdentity(documentId)&&validIdentity(lineageId)&&validIdentity(revision))
+        return Object.freeze({documentId,lineageId,revision});
+    }
+  }catch{/* Unknown owner; the original factory owns diagnosis. */}
+  return capabilityFail("before-publication",{code:"returned-ownership-uncertain"});
+}
+function ownPortMethod<C,R,V,E,K extends keyof PortCalls<C,R,V,E>>(port:ScopedSessionBinding<C,R,V,E>,key:K):PortCalls<C,R,V,E>[K]{
+  let method:unknown;
+  try{method=ownData(port,key);}catch{/* A returned accessor/unknown shape is not a callable data field. */}
+  if(typeof method!=="function")return capabilityFail("before-publication",{code:"missing-returned-method",method:key});
+  return method as PortCalls<C,R,V,E>[K];
+}
+function checkedNegotiatedHistory(port:object,plan:DeclaredBindingPlan):LocalHistoryAdmission|null {
+  let selected:LocalHistoryAdmission|null;
+  try{selected=declaredLocalHistory(port);}catch{
+    return capabilityFail("before-publication",{code:"returned-optional-invalid",optional:"localHistory"});
+  }
+  const declared=plan.optional.localHistory.state,actual=selected?"available":"unavailable";
+  if(declared!==actual)return capabilityFail("before-publication",{code:"returned-optional-mismatch",optional:"localHistory",declared,actual});
+  return selected;
+}
+// Recheck after the explicit caller callbacks. Compare only the admitted
+// structural capabilities, not imagined provider behavior or later methods.
+function requireCurrentNegotiatedPort<C,R,V,E>(port:ScopedSessionBinding<C,R,V,E>,calls:PortCalls<C,R,V,E>,history:LocalHistoryAdmission|null):void{
+  let valid=false;
+  try{
+    const current=declaredLocalHistory(port);
+    valid=ownData(port,"capture")===calls.capture&&ownData(port,"invoke")===calls.invoke
+      &&ownData(port,"subscribe")===calls.subscribe&&ownData(port,"release")===calls.release
+      &&(history===null?current===null:current!==null&&current.receiver===history.receiver&&current.method===history.method);
+  }catch{/* Missing or changed callable. */}
+  if(!valid)capabilityFail("before-publication",{code:"returned-port-drift"});
+}
+// Both entries share exactly the same claimed ports, live lineages and
+// facade publication. The opt-in entry never wraps or changes the factory.
+export function openSession<Input,C,R,V,E>(
+  factory:BindingFactory<Input,C,R,V,E>,request:SessionOpenRequest<Input>,cancelled:()=>boolean=()=>false,
+):Promise<EditingSession<C,R,V,E>>{
+  return openOwnedSession(factory,request,cancelled,null);
+}
+export function openNegotiatedSession<Input,C,R,V,E>(
+  factory:BindingFactory<Input,C,R,V,E>,request:SessionOpenRequest<Input>,plan:DeclaredBindingPlan,cancelled:()=>boolean=()=>false,
+):Promise<EditingSession<C,R,V,E>>{
+  return openOwnedSession(factory,request,cancelled,{plan});
+}
+async function openOwnedSession<Input,C,R,V,E>(
+  factory:BindingFactory<Input,C,R,V,E>,request:SessionOpenRequest<Input>,cancelled:()=>boolean,negotiated:NegotiatedOpen|null,
+):Promise<EditingSession<C,R,V,E>>{
+  if(negotiated){
+    exactFactoryOpen(factory,negotiated.plan,"before-allocation");
+    if(cancelled())fail("cancelled");
+    exactFactoryOpen(factory,negotiated.plan,"before-allocation");
+  }else if(!factory||factory.contract!==SDK_SESSION_CONTRACT||!validIdentity(factory.profile))fail("unsupported-contract");
+  if(!request||!validIdentity(request.documentId)||(request.kind!=="create"&&request.kind!=="open"))fail("invalid-open");
+  if(!negotiated&&cancelled())fail("cancelled");
+  const requested=Object.freeze({kind:request.kind,documentId:request.documentId,input:request.input});
+  const profile=negotiated?negotiated.plan.profile:factory.profile;
+  // A factory that rejects before handing over a port owns failed-open
+  // cleanup. Revalidate after caller-owned request reads, then use the
+  // captured original callable with the exact original owner receiver.
+  const port=negotiated
+    ? await Reflect.apply(exactFactoryOpen(factory,negotiated.plan,"before-allocation"),factory,[requested]) as ScopedSessionBinding<C,R,V,E>
+    : await factory.open(requested);
+  if(!port||typeof port!=="object"){
+    if(negotiated)capabilityFail("before-publication",{code:"returned-ownership-uncertain"});
+    fail("invalid-binding");
+  }
+  if(!negotiated&&typeof port.release!=="function")fail("invalid-binding");
+  if(claimedPorts.has(port))fail("binding-in-use");
+  const capturedRelease=negotiated?ownPortMethod(port,"release"):null;
   claimedPorts.add(port);
-  let context: BindingContext;
-  let localHistory: Runtime<C, R, V, E>["localHistory"] = null;
-  let unregister: (() => void) | null = null;
-  let mayRelease = true;
-  try {
-    context = checkedContext(port.identity);
-    let lineages = liveLineages.get(factory);
-    if (!lineages) { lineages = new Set(); liveLineages.set(factory, lineages); }
-    if (lineages.has(context.lineageId)) {
-      // A different port object with an already-live lineage is ambiguous:
-      // closing it might close the first session. Factory owns recovery.
-      mayRelease = false;
+  let context:BindingContext;
+  let history:LocalHistoryAdmission|null=null;
+  let unregister:(()=>void)|null=null;
+  let admittedCalls:PortCalls<C,R,V,E>|null=null;
+  // For negotiated owners, no guessed release until a distinct valid
+  // lineage has actually been observed. Legacy semantics remain unchanged.
+  let mayRelease=!negotiated;
+  try{
+    context=negotiated?negotiatedContext(port):checkedContext(port.identity);
+    let lineages=liveLineages.get(factory);
+    if(!lineages){lineages=new Set();liveLineages.set(factory,lineages);}
+    if(lineages.has(context.lineageId)){
+      mayRelease=false;
       fail("binding-in-use");
     }
     lineages.add(context.lineageId);
-    unregister = () => { lineages.delete(context.lineageId); };
-    if (context.documentId !== requested.documentId) fail("scope-mismatch");
-    if (typeof port.capture !== "function" || typeof port.invoke !== "function"
-        || typeof port.subscribe !== "function") fail("invalid-binding");
-    localHistory = declaredLocalHistory(port);
-    if (cancelled()) fail("cancelled");
-  } catch (error) {
-    if (mayRelease) {
-      try { await port.release(); }
-      catch { fail("cleanup-failed"); }
+    unregister=()=>{lineages.delete(context.lineageId);};
+    mayRelease=true;
+    if(context.documentId!==requested.documentId)fail("scope-mismatch");
+    if(negotiated){
+      exactFactoryOpen(factory,negotiated.plan,"before-publication");
+      admittedCalls=Object.freeze({capture:ownPortMethod(port,"capture"),invoke:ownPortMethod(port,"invoke"),
+        subscribe:ownPortMethod(port,"subscribe"),release:capturedRelease!});
+      history=checkedNegotiatedHistory(port,negotiated.plan);
+    }else{
+      if(typeof port.capture!=="function"||typeof port.invoke!=="function"||typeof port.subscribe!=="function")fail("invalid-binding");
+      history=declaredLocalHistory(port);
+    }
+    if(cancelled())fail("cancelled");
+    if(negotiated&&admittedCalls){
+      exactFactoryOpen(factory,negotiated.plan,"before-publication");
+      requireCurrentNegotiatedPort(port,admittedCalls,history);
+    }
+  }catch(error){
+    if(mayRelease){
+      try{
+        if(capturedRelease)await Reflect.apply(capturedRelease,port,[]);
+        else await port.release();
+      }catch{fail("cleanup-failed");}
       unregister?.();
     }
     throw error;
   }
-  const runtime: Runtime<C, R, V, E> = {
-    port, localHistory, context, baseline: null, state: "open-needs-snapshot", active: null,
-    activeKind: null, captureInterrupted: false, cleanup: null, detach: null, unregister,
-    subscribers: new Set(), pending: [], projection: null, projectedPending: [], projectedPendingCharge: 0, projectionGapPending: false, delivering: false,
+  const runtime:Runtime<C,R,V,E>={
+    port,admittedCalls,capabilityDeclaration:negotiated?Object.freeze({...negotiated.plan}):null,
+    localHistory:history?.call??null,context,baseline:null,state:"open-needs-snapshot",active:null,
+    activeKind:null,captureInterrupted:false,cleanup:null,detach:null,unregister,
+    subscribers:new Set(),pending:[],projection:null,projectedPending:[],projectedPendingCharge:0,projectionGapPending:false,delivering:false,
   };
-  try {
-    const detach = port.subscribe(event => receive(runtime, event));
-    if (typeof detach !== "function") fail("invalid-binding");
-    runtime.detach = detach;
-    if (cancelled()) fail("cancelled");
-  } catch (error) {
+  try{
+    const delivery=(event:BindingDelivery<E>)=>receive(runtime,event);
+    const detach=admittedCalls?Reflect.apply(admittedCalls.subscribe,port,[delivery]):port.subscribe(delivery);
+    if(typeof detach!=="function")fail("invalid-binding");
+    runtime.detach=detach;
+    if(cancelled())fail("cancelled");
+    if(negotiated&&admittedCalls){
+      exactFactoryOpen(factory,negotiated.plan,"before-publication");
+      requireCurrentNegotiatedPort(port,admittedCalls,history);
+    }
+  }catch(error){
     await disposeRuntime(runtime);
     throw error;
   }
-  const session: EditingSession<C, R, V, E> = Object.freeze({
-    openContext: context,
-    profile,
-    get lastAdmittedContext() { return runtime.baseline; },
-    get state() { return runtime.state; },
-    dispose: () => disposeRuntime(runtime),
+  const session:EditingSession<C,R,V,E>=Object.freeze({
+    openContext:context,profile,
+    get lastAdmittedContext(){return runtime.baseline;},
+    get state(){return runtime.state;},
+    dispose:()=>disposeRuntime(runtime),
   });
-  runtimes.set(session, runtime);
-  let owner = factoryOwners.get(factory);
-  if (!owner) { owner = Object.freeze({}); factoryOwners.set(factory, owner); }
-  sessionOwners.set(session, owner);
+  runtimes.set(session,runtime);
+  let owner=factoryOwners.get(factory);
+  if(!owner){owner=Object.freeze({});factoryOwners.set(factory,owner);}
+  sessionOwners.set(session,owner);
   return session;
+}
+
+export type BindingCapabilityRead=Readonly<{kind:"refused";reason:"foreign-session"|"disposed"}>
+  |Readonly<{kind:"unnegotiated";sessionState:SessionLifecycleState}>
+  |Readonly<{kind:"negotiated";declaration:BindingCapabilityDeclaration;
+    observed:Readonly<{mandatoryPortMethods:"callable-on-open";localHistory:"available"|"unavailable"}>;
+    sessionState:SessionLifecycleState}>;
+/** Read structurally admitted data only. No callback, port, factory or plan
+ * token escapes. The actual checked operation still owns every mutation.
+ */
+export function readBindingCapabilities(session:unknown):BindingCapabilityRead{
+  const runtime=session&&typeof session==="object"?runtimes.get(session) as Runtime<unknown,unknown,unknown,unknown>|undefined:undefined;
+  if(!runtime)return Object.freeze({kind:"refused",reason:"foreign-session"});
+  if(closed(runtime))return Object.freeze({kind:"refused",reason:"disposed"});
+  if(!runtime.capabilityDeclaration)return Object.freeze({kind:"unnegotiated",sessionState:runtime.state});
+  return Object.freeze({kind:"negotiated",declaration:runtime.capabilityDeclaration,
+    observed:Object.freeze({mandatoryPortMethods:"callable-on-open",localHistory:runtime.localHistory?"available":"unavailable"}),
+    sessionState:runtime.state});
+}
+function capturePort<C,R,V,E>(runtime:Runtime<C,R,V,E>):MaybePromise<BindingSnapshot<V>>{
+  return runtime.admittedCalls?Reflect.apply(runtime.admittedCalls.capture,runtime.port,[]):runtime.port.capture();
+}
+function invokePort<C,R,V,E>(runtime:Runtime<C,R,V,E>,operation:BindingOperation<C>):MaybePromise<R>{
+  return runtime.admittedCalls?Reflect.apply(runtime.admittedCalls.invoke,runtime.port,[operation]):runtime.port.invoke(operation);
 }
 
 function start<C, R, V, E, T>(runtime: Runtime<C, R, V, E>,
@@ -416,7 +543,7 @@ export function captureSessionBaseline<C, R, V, E>(session: EditingSession<C, R,
   const r = runtimeFor(session);
   if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "capture", async () => {
-    const captured = await r.port.capture();
+    const captured = await capturePort(r);
     if (closed(r)) fail("disposed");
     if (r.captureInterrupted) fail("baseline-refused");
     const context = checkedContext(captured.context);
@@ -437,7 +564,7 @@ export function runSessionOperation<C, R, V, E>(
   if (r.projection) return Promise.reject(new SessionLifecycleError("not-ready"));
   return start(r, "operation", async () => {
     if (r.state !== "ready" || !r.baseline) fail("not-ready");
-    return await r.port.invoke(Object.freeze({ context: r.baseline, command }));
+    return await invokePort(r,Object.freeze({ context: r.baseline, command }));
   });
 }
 
@@ -485,7 +612,7 @@ export function captureProjectedBaseline<C, R, V, E>(session: EditingSession<C, 
   const r = runtimeFor(session);
   return start(r, "capture", async () => {
     let captured: BindingSnapshot<V>;
-    try { captured = await r.port.capture(); }
+    try { captured = await capturePort(r); }
     catch { return fail("baseline-refused"); }
     if (closed(r)) fail("disposed");
     if (r.captureInterrupted) fail("baseline-refused");
@@ -526,7 +653,7 @@ export function runCheckedSessionOperation<C, R, V, E, Result>(
     let result: ReturnType<typeof evaluate>;
     try {
       r.activeKind = "operation";
-      const reply = await r.port.invoke(Object.freeze({ context: r.baseline, command }));
+      const reply = await invokePort(r,Object.freeze({ context: r.baseline, command }));
       result = evaluate(reply);
     } catch {
       fence(r);

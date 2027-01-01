@@ -1,11 +1,9 @@
 /**
- * SDK-030 private opt-in declared-only preflight prototype.
- * This cannot attest a provider's behavior or grant document authority.
- * No sessions, ports, transport/native bindings, package exports, or
- * existing SDK lifecycle behavior are created or changed here.
+ * SDK-030 finite declared preflight. A plan is not provider attestation
+ * or editing authority. This module does not allocate or probe a port.
  */
-import {SDK_SESSION_CONTRACT} from "./session.js";
-import {SDK_LOCAL_HISTORY_VERSION} from "./history.js";
+export const SDK_SESSION_CONTRACT = "sdk-session-v1" as const;
+export const SDK_LOCAL_HISTORY_VERSION = "sdk-local-history-v1" as const;
 
 const METHOD_NAMES=["open","capture","invoke","subscribe","release"] as const;
 const TRANSPORT_NAMES=["commandBytes","compactDeltaBytes","snapshotBytes","portableTransferBytes","identityUtf8Bytes"] as const;
@@ -51,8 +49,7 @@ export type BindingCapabilityRequirements=Readonly<{
 declare const genuinePlan:unique symbol;
 /** Detached immutable declaration, not a runtime capability query. Exact
  * current factory match requires the private plan identity below. */
-export type DeclaredBindingPlan=Readonly<{
-  readonly [genuinePlan]:never;
+export type BindingCapabilityDeclaration=Readonly<{
   declaredOnly:true;
   contract:typeof SDK_SESSION_CONTRACT;
   handshake:typeof HANDSHAKE;
@@ -63,6 +60,7 @@ export type DeclaredBindingPlan=Readonly<{
   transportLimits:BindingTransportLimits;
   optional:Readonly<{localHistory:DeclaredLocalHistory}>;
 }>;
+export type DeclaredBindingPlan=BindingCapabilityDeclaration&Readonly<{readonly [genuinePlan]:never}>;
 type SimpleCode="invalid-offer"|"invalid-requirements"|"incompatible-handshake"|"incompatible-session-contract"|
   "invalid-factory"|"profile-mismatch"|"incompatible-schema"|"incompatible-portable"|"invalid-plan"|"foreign-factory"|"factory-drift";
 export type BindingCapabilityDiagnostic=Readonly<{code:SimpleCode}>|
@@ -72,7 +70,22 @@ export type BindingCapabilityDiagnostic=Readonly<{code:SimpleCode}>|
 type Refusal=Readonly<{kind:"refused";diagnostic:BindingCapabilityDiagnostic}>;
 export type BindingNegotiation=Refusal|Readonly<{kind:"negotiated";plan:DeclaredBindingPlan}>;
 export type BindingFactoryMatch=Refusal|Readonly<{kind:"matched"}>;
-type FactoryFields=Readonly<{contract:string;profile:string;open:object}>;
+export type BindingCapabilityPhase="before-allocation"|"before-publication";
+export type BindingCapabilityOpenDiagnostic=
+  | Readonly<{code:"invalid-plan"|"foreign-factory"|"factory-drift"|"returned-port-drift"|"returned-ownership-uncertain"}>
+  | Readonly<{code:"missing-returned-method";method:Exclude<DeclaredBindingMethod,"open">}>
+  | Readonly<{code:"returned-optional-invalid";optional:"localHistory"}>
+  | Readonly<{code:"returned-optional-mismatch";optional:"localHistory";declared:"available"|"unavailable";actual:"available"|"unavailable"}>;
+export class BindingCapabilityError extends Error {
+  readonly code:BindingCapabilityOpenDiagnostic["code"];
+  readonly diagnostic:BindingCapabilityOpenDiagnostic;
+  constructor(readonly phase:BindingCapabilityPhase,diagnostic:BindingCapabilityOpenDiagnostic){
+    super(diagnostic.code);this.name="BindingCapabilityError";this.code=diagnostic.code;
+    this.diagnostic=Object.freeze({...diagnostic});
+  }
+}
+type CapturedOpen=(this:unknown,...args:unknown[])=>unknown;
+type FactoryFields=Readonly<{contract:string;profile:string;open:CapturedOpen}>;
 type Captured=Readonly<{factory:object;fields:FactoryFields}>;
 const plans=new WeakMap<object,Captured>();
 class Invalid extends Error {constructor(readonly diagnostic:BindingCapabilityDiagnostic){super(diagnostic.code);}}
@@ -115,7 +128,7 @@ function factoryFields(value:unknown):FactoryFields{
   const name=profile(descriptor(x,"profile","invalid-factory"),"invalid-factory");
   const open=descriptor(x,"open","invalid-factory");
   if(typeof contract!=="string"||typeof open!=="function")return simple("invalid-factory");
-  return Object.freeze({contract,profile:name,open});
+  return Object.freeze({contract,profile:name,open:open as CapturedOpen});
 }
 function methods(value:unknown):void {
   const x=plain(value,"invalid-offer"),keys=Reflect.ownKeys(x);
@@ -213,4 +226,15 @@ export function matchNegotiatedFactory(plan:unknown,factory:unknown):BindingFact
     if(fields.contract!==old.contract||fields.profile!==old.profile||fields.open!==old.open)return refusal({code:"factory-drift"});
     return Object.freeze({kind:"matched"});
   }catch{return refusal({code:"factory-drift"});}
+}
+
+/** Private owning lifecycle helper. The exact originally captured callable
+ * is selected only after a fresh structural owner match. Never a new factory.
+ */
+export function matchedFactoryOpen(plan:unknown,factory:unknown):Refusal|Readonly<{kind:"matched";open:CapturedOpen}> {
+  const matched=matchNegotiatedFactory(plan,factory);
+  if(matched.kind==="refused")return matched;
+  const entry=plans.get(plan as object);
+  if(!entry)return refusal({code:"invalid-plan"});
+  return Object.freeze({kind:"matched",open:entry.fields.open});
 }
