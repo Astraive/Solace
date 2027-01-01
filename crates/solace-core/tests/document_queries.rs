@@ -199,19 +199,18 @@ fn triple(b: Boundary) -> [u32; 3] {
     [b.utf8_byte(), b.utf16_code_unit(), b.grapheme_ordinal()]
 }
 
+type MarkInput<'a> = (&'a str, TextOffset, TextOffset, usize, Option<Mark>);
+type MarkExpectation<'a> = (&'a [ExpectedRun], usize, Terminal);
+
 fn mark_case(
     q: &Queries<'_>,
     label: &str,
-    target: &str,
-    from: TextOffset,
-    to: TextOffset,
-    byte_cap: usize,
-    mark: Option<Mark>,
+    input: MarkInput<'_>,
     limits: Limits,
-    expected: &[ExpectedRun],
-    visits: usize,
-    end: Terminal,
+    expectation: MarkExpectation<'_>,
 ) {
+    let (target, from, to, byte_cap, mark) = input;
+    let (expected, visits, end) = expectation;
     let mut cursor = q
         .marks(&id(target), from, to, byte_cap, mark, limits)
         .unwrap();
@@ -317,16 +316,16 @@ fn direct_block(
     );
 }
 
+type NeighborExpectation<'a> = (Option<&'a str>, Option<&'a str>, usize, Terminal);
+
 fn neighbor_case(
     q: &Queries<'_>,
     label: &str,
     target: &str,
     max_work: usize,
-    previous: Option<&str>,
-    next: Option<&str>,
-    visits: usize,
-    terminal: Terminal,
+    expectation: NeighborExpectation<'_>,
 ) {
+    let (previous, next, visits, terminal) = expectation;
     let actual = q.neighbors(&id(target), max_work).unwrap();
     same_context(actual.context, q.context());
     assert_eq!(actual.previous.map(BlockId::as_str), previous, "{label}");
@@ -1090,376 +1089,386 @@ fn literal_bank_read_only_current_and_historical_snapshot_queries() {
     mark_case(
         &old_queries,
         "full-marks",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf16CodeUnit, 11),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf16CodeUnit, 11),
+            20,
+            None,
+        ),
         limits(512, 10000),
-        &[
-            ExpectedRun {
-                start: 4,
-                end: 15,
-                marks: &[Mark::Bold],
-                start_triple: [4, 3, 2],
-                end_triple: [15, 8, 3],
-            },
-            ExpectedRun {
-                start: 15,
-                end: 19,
-                marks: &[Mark::Bold, Mark::Emphasis],
-                start_triple: [15, 8, 3],
-                end_triple: [19, 10, 5],
-            },
-        ],
-        2,
-        Terminal::Complete,
+        (
+            &[
+                ExpectedRun {
+                    start: 4,
+                    end: 15,
+                    marks: &[Mark::Bold],
+                    start_triple: [4, 3, 2],
+                    end_triple: [15, 8, 3],
+                },
+                ExpectedRun {
+                    start: 15,
+                    end: 19,
+                    marks: &[Mark::Bold, Mark::Emphasis],
+                    start_triple: [15, 8, 3],
+                    end_triple: [19, 10, 5],
+                },
+            ],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "cross-tag-range",
-        "P1",
-        TextOffset::new(OffsetUnit::GraphemeOrdinal, 2),
-        TextOffset::new(OffsetUnit::Utf16CodeUnit, 9),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::GraphemeOrdinal, 2),
+            TextOffset::new(OffsetUnit::Utf16CodeUnit, 9),
+            20,
+            None,
+        ),
         limits(512, 10000),
-        &[
-            ExpectedRun {
-                start: 4,
-                end: 15,
-                marks: &[Mark::Bold],
-                start_triple: [4, 3, 2],
-                end_triple: [15, 8, 3],
-            },
-            ExpectedRun {
-                start: 15,
-                end: 19,
-                marks: &[Mark::Bold, Mark::Emphasis],
-                start_triple: [15, 8, 3],
-                end_triple: [19, 10, 5],
-            },
-        ],
-        2,
-        Terminal::Complete,
+        (
+            &[
+                ExpectedRun {
+                    start: 4,
+                    end: 15,
+                    marks: &[Mark::Bold],
+                    start_triple: [4, 3, 2],
+                    end_triple: [15, 8, 3],
+                },
+                ExpectedRun {
+                    start: 15,
+                    end: 19,
+                    marks: &[Mark::Bold, Mark::Emphasis],
+                    start_triple: [15, 8, 3],
+                    end_triple: [19, 10, 5],
+                },
+            ],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "narrow-not-clipped",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 17),
-        TextOffset::new(OffsetUnit::GraphemeOrdinal, 5),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 17),
+            TextOffset::new(OffsetUnit::GraphemeOrdinal, 5),
+            20,
+            None,
+        ),
         limits(512, 10000),
-        &[ExpectedRun {
-            start: 15,
-            end: 19,
-            marks: &[Mark::Bold, Mark::Emphasis],
-            start_triple: [15, 8, 3],
-            end_triple: [19, 10, 5],
-        }],
-        2,
-        Terminal::Complete,
+        (
+            &[ExpectedRun {
+                start: 15,
+                end: 19,
+                marks: &[Mark::Bold, Mark::Emphasis],
+                start_triple: [15, 8, 3],
+                end_triple: [19, 10, 5],
+            }],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "first-not-clipped",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 4),
-        TextOffset::new(OffsetUnit::GraphemeOrdinal, 3),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 4),
+            TextOffset::new(OffsetUnit::GraphemeOrdinal, 3),
+            20,
+            None,
+        ),
         limits(512, 10000),
-        &[ExpectedRun {
-            start: 4,
-            end: 15,
-            marks: &[Mark::Bold],
-            start_triple: [4, 3, 2],
-            end_triple: [15, 8, 3],
-        }],
-        2,
-        Terminal::Complete,
+        (
+            &[ExpectedRun {
+                start: 4,
+                end: 15,
+                marks: &[Mark::Bold],
+                start_triple: [4, 3, 2],
+                end_triple: [15, 8, 3],
+            }],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "filter-emphasis",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        Some(Mark::Emphasis),
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            Some(Mark::Emphasis),
+        ),
         limits(512, 10000),
-        &[ExpectedRun {
-            start: 15,
-            end: 19,
-            marks: &[Mark::Bold, Mark::Emphasis],
-            start_triple: [15, 8, 3],
-            end_triple: [19, 10, 5],
-        }],
-        2,
-        Terminal::Complete,
+        (
+            &[ExpectedRun {
+                start: 15,
+                end: 19,
+                marks: &[Mark::Bold, Mark::Emphasis],
+                start_triple: [15, 8, 3],
+                end_triple: [19, 10, 5],
+            }],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "filter-bold",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        Some(Mark::Bold),
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            Some(Mark::Bold),
+        ),
         limits(512, 10000),
-        &[
-            ExpectedRun {
-                start: 4,
-                end: 15,
-                marks: &[Mark::Bold],
-                start_triple: [4, 3, 2],
-                end_triple: [15, 8, 3],
-            },
-            ExpectedRun {
-                start: 15,
-                end: 19,
-                marks: &[Mark::Bold, Mark::Emphasis],
-                start_triple: [15, 8, 3],
-                end_triple: [19, 10, 5],
-            },
-        ],
-        2,
-        Terminal::Complete,
+        (
+            &[
+                ExpectedRun {
+                    start: 4,
+                    end: 15,
+                    marks: &[Mark::Bold],
+                    start_triple: [4, 3, 2],
+                    end_triple: [15, 8, 3],
+                },
+                ExpectedRun {
+                    start: 15,
+                    end: 19,
+                    marks: &[Mark::Bold, Mark::Emphasis],
+                    start_triple: [15, 8, 3],
+                    end_triple: [19, 10, 5],
+                },
+            ],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &old_queries,
         "suffix-no-match",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 19),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 19),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            None,
+        ),
         limits(512, 10000),
-        &[],
-        2,
-        Terminal::Complete,
+        (&[], 2, Terminal::Complete),
     );
     mark_case(
         &old_queries,
         "valid-empty",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 15),
-        TextOffset::new(OffsetUnit::Utf16CodeUnit, 8),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 15),
+            TextOffset::new(OffsetUnit::Utf16CodeUnit, 8),
+            20,
+            None,
+        ),
         limits(0, 0),
-        &[],
-        0,
-        Terminal::Complete,
+        (&[], 0, Terminal::Complete),
     );
     mark_case(
         &old_queries,
         "mark-result1",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            None,
+        ),
         limits(1, 2),
-        &[ExpectedRun {
-            start: 4,
-            end: 15,
-            marks: &[Mark::Bold],
-            start_triple: [4, 3, 2],
-            end_triple: [15, 8, 3],
-        }],
-        1,
-        Terminal::ResultLimit,
+        (
+            &[ExpectedRun {
+                start: 4,
+                end: 15,
+                marks: &[Mark::Bold],
+                start_triple: [4, 3, 2],
+                end_triple: [15, 8, 3],
+            }],
+            1,
+            Terminal::ResultLimit,
+        ),
     );
     mark_case(
         &old_queries,
         "mark-work1",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            None,
+        ),
         limits(2, 1),
-        &[ExpectedRun {
-            start: 4,
-            end: 15,
-            marks: &[Mark::Bold],
-            start_triple: [4, 3, 2],
-            end_triple: [15, 8, 3],
-        }],
-        1,
-        Terminal::WorkBudget,
+        (
+            &[ExpectedRun {
+                start: 4,
+                end: 15,
+                marks: &[Mark::Bold],
+                start_triple: [4, 3, 2],
+                end_triple: [15, 8, 3],
+            }],
+            1,
+            Terminal::WorkBudget,
+        ),
     );
     mark_case(
         &old_queries,
         "mark-filter-work1",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        Some(Mark::Emphasis),
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            Some(Mark::Emphasis),
+        ),
         limits(2, 1),
-        &[],
-        1,
-        Terminal::WorkBudget,
+        (&[], 1, Terminal::WorkBudget),
     );
     mark_case(
         &old_queries,
         "mark-exact-end",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf8Byte, 20),
-        20,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf8Byte, 20),
+            20,
+            None,
+        ),
         limits(2, 2),
-        &[
-            ExpectedRun {
-                start: 4,
-                end: 15,
-                marks: &[Mark::Bold],
-                start_triple: [4, 3, 2],
-                end_triple: [15, 8, 3],
-            },
-            ExpectedRun {
-                start: 15,
-                end: 19,
-                marks: &[Mark::Bold, Mark::Emphasis],
-                start_triple: [15, 8, 3],
-                end_triple: [19, 10, 5],
-            },
-        ],
-        2,
-        Terminal::Complete,
+        (
+            &[
+                ExpectedRun {
+                    start: 4,
+                    end: 15,
+                    marks: &[Mark::Bold],
+                    start_triple: [4, 3, 2],
+                    end_triple: [15, 8, 3],
+                },
+                ExpectedRun {
+                    start: 15,
+                    end: 19,
+                    marks: &[Mark::Bold, Mark::Emphasis],
+                    start_triple: [15, 8, 3],
+                    end_triple: [19, 10, 5],
+                },
+            ],
+            2,
+            Terminal::Complete,
+        ),
     );
     mark_case(
         &fresh_queries,
         "fresh-retained-mark",
-        "P1",
-        TextOffset::new(OffsetUnit::Utf8Byte, 0),
-        TextOffset::new(OffsetUnit::Utf16CodeUnit, 12),
-        21,
-        None,
+        (
+            "P1",
+            TextOffset::new(OffsetUnit::Utf8Byte, 0),
+            TextOffset::new(OffsetUnit::Utf16CodeUnit, 12),
+            21,
+            None,
+        ),
         limits(512, 10000),
-        &[
-            ExpectedRun {
-                start: 4,
-                end: 15,
-                marks: &[Mark::Bold],
-                start_triple: [4, 3, 2],
-                end_triple: [15, 8, 3],
-            },
-            ExpectedRun {
-                start: 15,
-                end: 19,
-                marks: &[Mark::Bold, Mark::Emphasis],
-                start_triple: [15, 8, 3],
-                end_triple: [19, 10, 5],
-            },
-        ],
-        2,
-        Terminal::Complete,
+        (
+            &[
+                ExpectedRun {
+                    start: 4,
+                    end: 15,
+                    marks: &[Mark::Bold],
+                    start_triple: [4, 3, 2],
+                    end_triple: [15, 8, 3],
+                },
+                ExpectedRun {
+                    start: 15,
+                    end: 19,
+                    marks: &[Mark::Bold, Mark::Emphasis],
+                    start_triple: [15, 8, 3],
+                    end_triple: [19, 10, 5],
+                },
+            ],
+            2,
+            Terminal::Complete,
+        ),
     );
     neighbor_case(
         &old_queries,
         "root-middle",
         "H1",
         2,
-        Some("G1"),
-        Some("G2"),
-        2,
-        Terminal::Complete,
+        (Some("G1"), Some("G2"), 2, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "root-first",
         "G1",
         1,
-        None,
-        Some("H1"),
-        1,
-        Terminal::Complete,
+        (None, Some("H1"), 1, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "root-last",
         "G2",
         3,
-        Some("H1"),
-        None,
-        3,
-        Terminal::Complete,
+        (Some("H1"), None, 3, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "g3-middle",
         "G3",
         2,
-        Some("P1"),
-        Some("P2"),
-        2,
-        Terminal::Complete,
+        (Some("P1"), Some("P2"), 2, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "p2-last",
         "P2",
         3,
-        Some("G3"),
-        None,
-        3,
-        Terminal::Complete,
+        (Some("G3"), None, 3, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "single-h2",
         "H2",
         1,
-        None,
-        None,
-        1,
-        Terminal::Complete,
+        (None, None, 1, Terminal::Complete),
     );
     neighbor_case(
         &old_queries,
         "exhausted",
         "P2",
         2,
-        None,
-        None,
-        2,
-        Terminal::WorkBudget,
+        (None, None, 2, Terminal::WorkBudget),
     );
     neighbor_case(
         &old_queries,
         "zero",
         "G1",
         0,
-        None,
-        None,
-        0,
-        Terminal::WorkBudget,
+        (None, None, 0, Terminal::WorkBudget),
     );
     neighbor_case(
         &fresh_queries,
         "fresh-p2",
         "P2",
         2,
-        Some("P3"),
-        None,
-        2,
-        Terminal::Complete,
+        (Some("P3"), None, 2, Terminal::Complete),
     );
     neighbor_case(
         &fresh_queries,
         "fresh-g3",
         "G3",
         2,
-        Some("P1"),
-        None,
-        2,
-        Terminal::Complete,
+        (Some("P1"), None, 2, Terminal::Complete),
     );
     let mut mismatch = old.context().clone();
     mismatch.schema_identity = SchemaIdentity::new("qa.other-schema", 1).unwrap();
