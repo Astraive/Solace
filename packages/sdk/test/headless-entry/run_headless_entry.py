@@ -318,6 +318,24 @@ def main() -> None:
         result['missingResolverDeclaration']={'removed':resolver_missing,'checkerExit':1,'checkerDiagnostic':resolver_direct,
             'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./extension-resolution.js','stillAbsent':True,
             'otherRolesAndTagUnchanged':True,'rebuildAttempted':False}
+        # An independent third disposable copy loses only the newly admitted
+        # extension options declaration. Keep the original extensions and resolver contrasts intact.
+        options_damaged=out/'consumer-missing-options-declaration';shutil.copytree(consumer,options_damaged)
+        options_missing='dist/extension-options.d.ts';require(options_missing in roles,'options-negative-required-declaration')
+        options_bad=options_damaged/'node_modules/solace-sdk';(options_bad/options_missing).unlink()
+        require(not (options_bad/options_missing).exists()
+                and all(read_regular(options_bad,key)==data for key,data in artifacts.items() if key!=options_missing)
+                and read_regular(options_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'options-negative-copy-identity')
+        options_direct=run('missing-options-declaration-check',bun,[str(checker),str(options_bad)],options_damaged,1).decode().strip()
+        require(options_direct=='built-entry:missing-declaration:'+options_missing,'options-negative-declaration-observation')
+        options_diagnostic=run('missing-options-declaration-types',bun,['check','--no-script','-p','public.json'],options_damaged,1).decode()
+        require('TS2307' in options_diagnostic and './extension-options.js' in options_diagnostic,'options-negative-type-observation')
+        require(not (options_bad/options_missing).exists()
+                and all(read_regular(options_bad,key)==data for key,data in artifacts.items() if key!=options_missing)
+                and read_regular(options_bad,'.bun-tag',4096)==read_regular(installed,'.bun-tag',4096),'options-negative-no-rebuild')
+        result['missingOptionsDeclaration']={'removed':options_missing,'checkerExit':1,'checkerDiagnostic':options_direct,
+            'strictTypeExit':1,'strictTypeDiagnostic':'TS2307: ./extension-options.js','stillAbsent':True,
+            'otherRolesAndTagUnchanged':True,'rebuildAttempted':False}
         result['copiedInstallAfter']=check_installed(consumer,artifacts,instances['frozen'],integrity)
         result['originalInstallAfter']={mode:check_installed(original/('consumer-'+mode),artifacts,instances[mode],integrity) for mode in instances}
         require(result['copiedInstallAfter']==copied and result['originalInstallAfter']==original_before
