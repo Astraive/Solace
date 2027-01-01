@@ -1,5 +1,5 @@
 import { Menu as SdkMenu, MenuTrigger, MenuContent, MenuGroup, MenuGroupLabel, MenuSeparator } from "@ui-sdk/react/menu";
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { CommandMenuItem, type MenuCommandDescriptor } from "./MenuItem";
 export type { MenuCommandDescriptor } from "./MenuItem";
 
@@ -14,6 +14,8 @@ export type MenuProps = Readonly<{
 }>;
 type Owner = Readonly<{ trigger: HTMLButtonElement; host: HTMLDivElement; theme: Element }>;
 type Restore = Readonly<{ owner: Owner; panel: HTMLElement | null }>;
+type KeyWitness = Readonly<{ owner:Owner; row:Element; id:string; event:KeyboardEvent }>;
+type SelectionWitness = Readonly<{ owner:Owner; id:string; event:Event; source:string }>;
 const themeSelector = "[data-solace-theme]";
 function text(value: unknown): value is string {
   return typeof value==="string" && !!value.trim() && value.length<=128;
@@ -61,10 +63,11 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
   const trigger=useRef<HTMLButtonElement>(null), localHost=useRef<HTMLDivElement>(null), panel=useRef<HTMLDivElement>(null);
   const opened=useRef<Owner|null>(null), generation=useRef<Owner|null>(null);
   const activated=useRef<Owner|null>(null), pending=useRef<Restore|null>(null);
+  const keyboard=useRef<KeyWitness|null>(null), selection=useRef<SelectionWitness|null>(null);
   const [state,setState]=useState<Readonly<{open:boolean;owner:Owner|null}>>({open:false,owner:null});
   function revoke(owner:Owner) {
     if(opened.current!==owner)return;
-    opened.current=null;pending.current=null;setState({open:false,owner});
+    opened.current=null;pending.current=null;keyboard.current=null;selection.current=null;setState({open:false,owner});
   }
   useLayoutEffect(()=>{
     const owner=opened.current;
@@ -81,7 +84,37 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
     for(const e of seen)attrs.observe(e,{attributes:true,attributeFilter:["hidden","inert","disabled","aria-hidden","data-solace-theme","class","style"]});
     return()=>{tree.disconnect();attrs.disconnect();};
   },[state.open,state.owner,anchorAvailable]);
-  useLayoutEffect(()=>()=>{opened.current=null;generation.current=null;activated.current=null;pending.current=null;},[]);
+  useLayoutEffect(()=>()=>{opened.current=null;generation.current=null;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;},[]);
+  function captureKey(event:ReactKeyboardEvent<HTMLDivElement>) {
+    keyboard.current=null;
+    const native=event.nativeEvent,owner=opened.current,target=native.target;
+    if(!owner||activated.current===owner||!native.isTrusted||native.repeat||native.isComposing||
+        (native.key!=="Enter"&&native.key!==" ")||native.altKey||native.ctrlKey||native.metaKey||native.shiftKey||
+        !(target instanceof Element)||!panel.current?.contains(target)||!stillOwned(owner,trigger.current,localHost.current))return;
+    const row=target.closest("[data-solace-menu-id][data-highlighted]"), key=row?.getAttribute("data-solace-menu-id");
+    if(!row||!key||!items.has(key)||items.get(key)?.disabled||row!==owner.trigger.ownerDocument.activeElement)return;
+    const witness={owner,row,id:key,event:native};keyboard.current=witness;
+    // The pinned vendor synchronously invokes withSource(keyboard, () =>
+    // activeItem.click()). Only that one immediate same-row selection may
+    // carry this real native key witness; bare or later synthetic clicks cannot.
+    queueMicrotask(()=>{if(keyboard.current===witness)keyboard.current=null;});
+  }
+  function admitSelection(id:string,event:Event,source:string) {
+    const owner=opened.current,target=event.target,row=target instanceof Element?target.closest("[data-solace-menu-id]"):null;
+    if(!owner||activated.current===owner||selection.current||!row||row.getAttribute("data-solace-menu-id")!==id||
+        !panel.current?.contains(row)||!items.has(id)||items.get(id)?.disabled||source==="agent"||source==="programmatic"||
+        !stillOwned(owner,trigger.current,localHost.current))return false;
+    if(!event.isTrusted){
+      const witness=keyboard.current;keyboard.current=null;
+      if(!witness||!witness.event.isTrusted||source!=="keyboard"||event.type!=="click"||
+          !(event instanceof MouseEvent)||event.detail!==0||witness.owner!==owner||witness.id!==id||witness.row!==row||
+          !row.hasAttribute("data-highlighted")||row!==owner.trigger.ownerDocument.activeElement)return false;
+    }else keyboard.current=null;
+    const admitted={owner,id,event,source};
+    selection.current=admitted;
+    queueMicrotask(()=>{if(selection.current===admitted)selection.current=null;});
+    return true;
+  }
   function restore() {
     const request=pending.current;pending.current=null;
     if(!request)return;
@@ -97,10 +130,10 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
   return <div className="solace-menu-owner">
     <SdkMenu open={state.open&&anchorAvailable} modal={false} presentation="popover" loop={true} itemShortcuts={false}
       onAction={(value,details)=>{
-        const owner=opened.current, item=items.get(value), event=details.event, target=event?.target;
-        if(!owner||activated.current===owner||!item||item.disabled||!event?.isTrusted||
-            details.source==="agent"||details.source==="programmatic"||!(target instanceof Element)||
-            !panel.current?.contains(target)||target.closest("[data-solace-menu-id]")?.getAttribute("data-solace-menu-id")!==value||
+        const owner=opened.current, item=items.get(value), event=details.event, admitted=selection.current;
+        selection.current=null;
+        if(!owner||activated.current===owner||!item||item.disabled||!event||!admitted||
+            admitted.owner!==owner||admitted.id!==value||admitted.event!==event||admitted.source!==details.source||
             !stillOwned(owner,trigger.current,localHost.current))return;
         activated.current=owner;
         onAction(value);
@@ -113,10 +146,10 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
           }
           const owner={trigger:button,host,theme};
           if(!stillOwned(owner,button,host)){details.cancel();return;}
-          opened.current=owner;generation.current=owner;activated.current=null;pending.current=null;setState({open:true,owner});
+          opened.current=owner;generation.current=owner;activated.current=null;pending.current=null;keyboard.current=null;selection.current=null;setState({open:true,owner});
         }else{
           const owner=opened.current;if(!owner)return;
-          opened.current=null;
+          opened.current=null;keyboard.current=null;selection.current=null;
           const active=owner.trigger.ownerDocument.activeElement, prior=panel.current;
           pending.current=(details.reason==="escape-key"||(details.reason==="item-press"&&activated.current===owner))
             &&(!active||active===owner.trigger.ownerDocument.body||prior?.contains(active))?{owner,panel:prior}:null;
@@ -127,11 +160,11 @@ export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProp
       {anchorAvailable&&<MenuTrigger type="button" ref={trigger} className="solace-menu-trigger">{label}</MenuTrigger>}
       <div ref={localHost} className="solace-menu-local-host"/>
       {state.owner&&<MenuContent ref={panel} container={state.owner.host} finalFocus="none"
-        side="bottom" align="start" sideOffset={8} collisionPadding={8} className="solace-menu-content">
+        side="bottom" align="start" sideOffset={8} collisionPadding={8} className="solace-menu-content" onKeyDownCapture={captureKey}>
         {groups.map((group,index)=><Fragment key={group.id}>
           {index>0&&<MenuSeparator className="solace-menu-separator"/>}
           <MenuGroup className="solace-menu-group"><MenuGroupLabel className="solace-menu-group-label">{group.label}</MenuGroupLabel>
-            {group.items.map(item=><CommandMenuItem key={item.id} item={item}/>)}
+            {group.items.map(item=><CommandMenuItem key={item.id} item={item} admit={admitSelection}/>)}
           </MenuGroup>
         </Fragment>)}
       </MenuContent>}

@@ -15,7 +15,8 @@ test("closed source emits one independent named native trigger, no selected acti
   expect(calls).toBe(0);
 });
 test("native disabled item is visible to accessibility but not focusable or registered",()=>{
-  const html=renderToString(<CommandMenuItem item={groups[0].items[1]}/>);
+  let attempts=0;const html=renderToString(<CommandMenuItem item={groups[0].items[1]} admit={()=>{attempts++;return false;}}/>);
+  expect(attempts).toBe(0);
   expect(html).toContain('role="menuitem"');
   expect(html).toContain('aria-disabled="true"');
   expect(html).toContain("Pin note");
