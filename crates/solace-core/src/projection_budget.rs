@@ -6,7 +6,10 @@ use crate::{
     block_schema::{CORE_VALIDATION_PROFILE, SchemaBoundSnapshot},
     block_store::LookupError,
     model::{Block, BlockId, BlockProperties, BlockType},
-    selection_mapping::{SelectionRequest, SelectionTransactionOutcome},
+    selection_mapping::{
+        SelectionProjection, SelectionReadView, SelectionRequest, SelectionTransactionOutcome,
+        revision_maps::RevisionMapError,
+    },
     snapshot::RevisionedSnapshot,
     transactions::{
         DriverError, HistoryTransitionIntake, PendingOutboundTransitions, TransactionBatch,
@@ -234,6 +237,23 @@ impl ProjectedTransactionSession {
     }
     pub fn revisioned_snapshot(&self) -> RevisionedSnapshot {
         self.session.revisioned_snapshot()
+    }
+    /// Explicit immutable read view minted by this actual projected owner.
+    /// The caller owns the retained historical view and may hold its original
+    /// full model allocation; this wrapper owns no new map storage or quota.
+    /// Holding a view does not pin evicted transitions in the inner journal.
+    pub fn selection_read_view(&self) -> SelectionReadView {
+        self.session.selection_read_view()
+    }
+    /// Delegate the native read-only retained map to the same owned checked
+    /// transaction authority. No inner-session escape, arbitrary snapshot,
+    /// projection mutation, new retention policy, edit or wire capability.
+    pub fn map_selection_from(
+        &self,
+        source: &SelectionReadView,
+        request: SelectionRequest,
+    ) -> Result<SelectionProjection, RevisionMapError> {
+        self.session.map_selection_from(source, request)
     }
     pub fn history_summary(&self) -> HistorySummary {
         self.session.history_summary()
