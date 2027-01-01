@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "qa025-native-stage-a",
+      "revision": 1,
+      "class": "synthetic-property-trace",
+      "issue": "QA-025",
+      "criterion": "deterministic-native-property-replay",
+      "purpose": "native-generated-property-qualification",
+      "targets": ["bun"],
+      "inputs": [
+        {
+          "label": "corpus",
+          "path": "tests/editor/qualification/property-corpus.json",
+          "byteLength": 26544,
+          "sha256": "3f8513ebfdc3319ad8a697bf5ff321071815717444e8863b456fb0e016f6097e"
+        }
+      ],
+      "provenance": {
+        "kind": "original-synthetic",
+        "source": "Independently authored original finite eight-seed expected cases, reviewed core and codec contract, no external document, captured engine output or production content.",
+        "creator": "Solace QA-025 authorized independent contributor",
+        "originRef": "https://github.com/Astraive/Solace/issues/159",
+        "permissionRef": "Authorized Solace original synthetic test-only contribution, native stage A only; no external rights or product release claim.",
+        "permittedPurpose": "native-generated-property-qualification",
+        "permittedTargets": ["bun"],
+        "redistributionPermitted": true,
+        "generation": {"method": "authored-literal", "encoding": "utf-8", "lineEndings": "LF"},
+        "retention": "preserve-historical-revisions"
+      },
+      "expectation": {
+        "checkpoint": "Actual native accepted/refused checked transaction, identity, order, canonical codec and public history observations against independent finite expectations.",
+        "contrast": "A copied lost append retains the original seed and first differing field; reduce independent command groups only by fresh reproducible replay.",
+        "limitation": "Finite synthetic native stage A; no arbitrary fuzzing, browser, binding, UI, performance or public release."
+      }
+    }
+  ]
+}
