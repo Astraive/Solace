@@ -1,0 +1,483 @@
+{
+  "actual": {
+    "adjacentRegression": {
+      "command": "cargo test --locked --offline -p solace-core --test selection_mapping --test selection_oracle --test text_offsets --test change_sets --test undo --test redo --test projected_history --test snapshot_history_recovery_independent -- --test-threads=1",
+      "exit": 0,
+      "failed": 0,
+      "passed": 52,
+      "targets": {
+        "change_sets": 9,
+        "projected_history": 4,
+        "redo": 7,
+        "selection_mapping": 7,
+        "selection_oracle": 2,
+        "snapshot_history_recovery_independent": 1,
+        "text_offsets": 10,
+        "undo": 12
+      }
+    },
+    "browserEngineBindingSDK": "Not run",
+    "expiry": {
+      "barrier": null,
+      "byteCharge": 18100,
+      "contiguousR1to101FinalCaretUtf8Utf16Grapheme": [
+        102,
+        102,
+        102
+      ],
+      "countOfRealCommits": 101,
+      "evictedThrough": 1,
+      "expiredR0": "HistoryUnavailable",
+      "firstRetainedBase": 1,
+      "lastRetainedRevision": 101,
+      "retainedEntries": 100
+    },
+    "format": {
+      "command": "cargo fmt --all -- --check",
+      "exit": 0
+    },
+    "namedNative": {
+      "command": "cargo test --locked --offline -p solace-core --test revision_maps -- --nocapture --test-threads=1",
+      "exit": 0,
+      "failed": 0,
+      "passed": 9
+    },
+    "primarySupported": "Both independent cross-block ranges retain P2 anchor and P1 focus, opposite focus affinities map through insertion and exact literal combining-to-precomposed replacement, stable P2 move changes backward to forward without role change. Primary direct role/caret losses, separate ancestor loss, same-view no-change/refusal, exact native Unicode EGC adjustment and intermediate collapse, typed source-context/offset refusals, real split/join/undo/redo specialized rejection.",
+    "sourceState": "Each map test asserted current snapshot Arc, context, history/undo-redo summaries, exact retained history and outbound Arc identities/charges/barriers/gap, selected retirement flags unchanged. preserved=true is a witness emitted after those assertions, not a memory or performance measurement.",
+    "strict": {
+      "command": "cargo clippy --locked --offline -p solace-core --test revision_maps -- -D warnings",
+      "exit": 0
+    },
+    "testFirstRed": {
+      "diagnostics": [
+        "E0432 missing revision_maps",
+        "E0599 missing map_selection_from",
+        "E0308 downstream missing-type inference diagnostic"
+      ],
+      "exit": 101,
+      "preservedDistinct": true
+    }
+  },
+  "actualLogPins": {
+    "adjacentRegression": {
+      "actualExit": 0,
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 6924,
+        "sha256": "73a28e04de2fc0f20fa771e90984db529d179dcb4539e4cc96e927a4625a579d"
+      },
+      "rawRetention": "original retained privately; complete raw text not included",
+      "sourceRevision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2"
+    },
+    "format": {
+      "actualExit": 0,
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rawRetention": "original retained privately; complete raw text not included",
+      "sourceRevision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2"
+    },
+    "namedNativeGreen": {
+      "actualExit": 0,
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 15404,
+        "sha256": "6a1e070b7525291a3b6c3542856e53fd44256e34e6e4a023e8cad759bc5965ac"
+      },
+      "rawRetention": "original retained privately; complete raw text not included",
+      "sourceRevision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2"
+    },
+    "strict": {
+      "actualExit": 0,
+      "exitOriginal": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "original": {
+        "bytes": 238,
+        "sha256": "922ab86856f9935f2276dbf1c474a0c3e44b762a4a61846077d359111ff64638"
+      },
+      "rawRetention": "original retained privately; complete raw text not included",
+      "sourceRevision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2"
+    },
+    "testFirstRed": {
+      "actualExit": 101,
+      "exitOriginal": {
+        "bytes": 4,
+        "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+      },
+      "original": {
+        "bytes": 1596,
+        "sha256": "4e0a342b0227655d21ee9b1c52fa3b576af7afd79b7bfa2f24360c8e01fd0cf3"
+      },
+      "rawRetention": "original retained privately; complete raw text not included",
+      "sourceRevision": "39a303edc565c20e21d52b4692149e0e86d2f413"
+    }
+  },
+  "basis": {
+    "acceptedRevision": "d213deff6be8ba18d954bf64a037ca980a3f586e",
+    "acceptedTree": "27310796639030724482bb25c0e364bfe20c48a3",
+    "pins": {
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "crates/solace-core/Cargo.toml": {
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "crates/solace-core/src/block_insertion.rs": {
+        "bytes": 35435,
+        "sha256": "5c0e7b370eadb1cd3c5a757e4d6723ea176a36e841b1069858be59d4399a85c4"
+      },
+      "crates/solace-core/src/block_moves.rs": {
+        "bytes": 2410,
+        "sha256": "fd88f1724445ed81b508e9b1717809930e0e325905f322133cbece9ac34b1467"
+      },
+      "crates/solace-core/src/block_store.rs": {
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "crates/solace-core/src/change_sets.rs": {
+        "bytes": 26335,
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "bytes": 3040,
+        "sha256": "fdca5ae93f539b32b5dbb868e799161116f3a8392b1b1eb4b32d1665d0e1070a"
+      },
+      "crates/solace-core/src/model.rs": {
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "bytes": 31016,
+        "sha256": "57751266b46fa75ee36aeb454e167945efdf45e21fb9dfccd9ac06a243dd6848"
+      },
+      "crates/solace-core/src/snapshot.rs": {
+        "bytes": 1911,
+        "sha256": "4616b1cc780d78208611732eccefb2fff44cbf4a4bbf479c7ca259a1dbe7face"
+      },
+      "crates/solace-core/src/text_edits.rs": {
+        "bytes": 9660,
+        "sha256": "8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "bytes": 33173,
+        "sha256": "9c4995fef8d5b9fd33822898371325014d94b24cf572898def99cb42699cf9c0"
+      },
+      "crates/solace-core/src/undo.rs": {
+        "bytes": 40221,
+        "sha256": "fde0f0bbd80a757ee5a47fefde28c816831f5c6cc24de52a3e77461818aa3ab0"
+      },
+      "crates/solace-core/tests/selection_mapping.rs": {
+        "bytes": 13352,
+        "sha256": "bc73081112300161d73b7f9ca240a2348ea24e6901012e840824f817f969f39e"
+      },
+      "crates/solace-core/tests/transaction_handoff_retention.rs": {
+        "bytes": 8356,
+        "sha256": "d39fdb3a68350ade10567e19ff50ee9b154c77b9c6ba13d8f90b5fdee2502848"
+      },
+      "docs/architecture/contracts/history-contract.md": {
+        "bytes": 15740,
+        "sha256": "5ea116ae41a0e93fb74cf8316b0ca2f1352577c77aa25a40eefadafdb1596bc0"
+      },
+      "docs/architecture/contracts/selection-offsets.md": {
+        "bytes": 13676,
+        "sha256": "532d7f432e17ccb675c2b211d955d90d589b6248508fe962546c2f1583c10a17"
+      }
+    }
+  },
+  "independentOriginalBank": {
+    "pin": {
+      "bytes": 22399,
+      "sha256": "82b9e09ea404164cc069b987d4bd5be82468cbad5b62531031f4ffd2922c7034"
+    },
+    "status": "Original independent expected only / Not run, owner native test contains audited literal cases derived before source; JSON not a runtime input.",
+    "supplement": {
+      "pin": {
+        "bytes": 3820,
+        "sha256": "10dd67b697bd897d8bee2f6f103301733fe40750a59285c9beac223c8e0a4a34"
+      },
+      "status": "Independent additional focus-After range cases; same genuine original trace; existing primary unchanged."
+    }
+  },
+  "issue": 150,
+  "lockedCache": {
+    "lockAndArchivePins": {
+      "archives": [
+        {
+          "bytes": 16321,
+          "name": "block-buffer",
+          "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+          "version": "0.12.3"
+        },
+        {
+          "bytes": 99233,
+          "name": "bumpalo",
+          "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+          "version": "3.20.4"
+        },
+        {
+          "bytes": 9578,
+          "name": "cfg-if",
+          "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "version": "1.0.5"
+        },
+        {
+          "bytes": 26299,
+          "name": "cpufeatures",
+          "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+          "version": "0.3.2"
+        },
+        {
+          "bytes": 15449,
+          "name": "crypto-common",
+          "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+          "version": "0.2.2"
+        },
+        {
+          "bytes": 28955,
+          "name": "digest",
+          "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+          "version": "0.11.3"
+        },
+        {
+          "bytes": 37092,
+          "name": "hybrid-array",
+          "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+          "version": "0.4.16"
+        },
+        {
+          "bytes": 866801,
+          "name": "libc",
+          "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+          "version": "0.2.192"
+        },
+        {
+          "bytes": 60603,
+          "name": "proc-macro2",
+          "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+          "version": "1.0.113"
+        },
+        {
+          "bytes": 31622,
+          "name": "quote",
+          "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+          "version": "1.0.47"
+        },
+        {
+          "bytes": 21013,
+          "name": "rustversion",
+          "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+          "version": "1.0.23"
+        },
+        {
+          "bytes": 33999,
+          "name": "sha2",
+          "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+          "version": "0.11.3"
+        },
+        {
+          "bytes": 314569,
+          "name": "syn",
+          "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+          "version": "3.0.12"
+        },
+        {
+          "bytes": 105479,
+          "name": "typenum",
+          "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "version": "1.20.1"
+        },
+        {
+          "bytes": 48807,
+          "name": "unicode-ident",
+          "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+          "version": "1.0.27"
+        },
+        {
+          "bytes": 112325,
+          "name": "unicode-segmentation",
+          "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+          "version": "1.13.3"
+        },
+        {
+          "bytes": 85905,
+          "name": "wasm-bindgen",
+          "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 9627,
+          "name": "wasm-bindgen-macro",
+          "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 130896,
+          "name": "wasm-bindgen-macro-support",
+          "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+          "version": "0.2.131"
+        },
+        {
+          "bytes": 13715,
+          "name": "wasm-bindgen-shared",
+          "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+          "version": "0.2.131"
+        }
+      ],
+      "cargoLock": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+    },
+    "noNewDependencies": true,
+    "verifiedPhysical20BeforeAndAfter": true
+  },
+  "measured": {
+    "base": "d213deff6be8ba18d954bf64a037ca980a3f586e",
+    "basisUnchangedExceptThreeLineSelectionModuleLink": true,
+    "cleanSourceBeforeAndAfter": true,
+    "revision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2",
+    "slices": [
+      {
+        "message": "test(core): specify bounded retained revision maps [CORE-041]",
+        "parent": "d213deff6be8ba18d954bf64a037ca980a3f586e",
+        "paths": {
+          "crates/solace-core/tests/revision_maps.rs": {
+            "blob": "32b83bb90bbd41f1f82f5b16496d56f90edb8c3e",
+            "bytes": 25510,
+            "mode": "100644",
+            "sha256": "c350b58428c8cd7434299f0dd123069633bf87739075c11694c8bc5d9e4e7e2b"
+          }
+        },
+        "revision": "39a303edc565c20e21d52b4692149e0e86d2f413",
+        "tree": "efbb4943268b29fe853426c4d558449a43caf9ea"
+      },
+      {
+        "message": "feat(core): map held anchors through retained ordinary revisions [CORE-041]",
+        "parent": "39a303edc565c20e21d52b4692149e0e86d2f413",
+        "paths": {
+          "crates/solace-core/src/revision_maps.rs": {
+            "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+            "bytes": 13982,
+            "mode": "100644",
+            "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+          },
+          "crates/solace-core/src/selection_mapping.rs": {
+            "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+            "bytes": 31069,
+            "mode": "100644",
+            "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+          }
+        },
+        "revision": "28fec0b53565720d84cb5c40349d5ff1c009a7b2",
+        "tree": "5c1f1e1c2dc02eabe386dab1f1707ea2c9df9af7"
+      }
+    ],
+    "threePaths": {
+      "crates/solace-core/src/revision_maps.rs": {
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "mode": "100644",
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "mode": "100644",
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "crates/solace-core/tests/revision_maps.rs": {
+        "blob": "32b83bb90bbd41f1f82f5b16496d56f90edb8c3e",
+        "bytes": 25510,
+        "mode": "100644",
+        "sha256": "c350b58428c8cd7434299f0dd123069633bf87739075c11694c8bc5d9e4e7e2b"
+      }
+    },
+    "tree": "5c1f1e1c2dc02eabe386dab1f1707ea2c9df9af7"
+  },
+  "nativeTools": {
+    "binaryPins": {
+      "cargo": {
+        "bytes": 36719680,
+        "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+      },
+      "cargo-clippy": {
+        "bytes": 1212216,
+        "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+      },
+      "clippy-driver": {
+        "bytes": 15857152,
+        "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+      },
+      "rustc": {
+        "bytes": 646312,
+        "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+      },
+      "rustfmt": {
+        "bytes": 5405816,
+        "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+      }
+    },
+    "cargoVersion": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
+    "rustcVersion": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "rustfmtVersion": "rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)"
+  },
+  "reviews": {
+    "actual": "Independent Release actual readback PASS before metadata-only seal as confirmed by root. Additional final immutable independent review required before publication.",
+    "preRuntime": "QA and Release independently reviewed exact RED test/design before the root-authorized same source write. Release independent exact prospective source PASS fulfilled the root gate before sole named native GREEN; QA separately reviewed the same immutable source as PASS, with that message received after actual GREEN began."
+  },
+  "safeActualMarkers": {
+    "bytes": 14247,
+    "categories": {
+      "expiry": 1,
+      "map": 41,
+      "model": 13,
+      "nochangeAndRefusal": 1,
+      "transition": 14
+    },
+    "lineCount": 70,
+    "selectionRule": "Exact original line bytes from literal CORE041_ACTUAL through original LF, after native direct results and assertions. Model/text/transition/endpoint/reason/expiry values are actual typed observations; preserved=true is an assertion witness. No complete raw output or private path-bearing compile lines included.",
+    "sha256": "5862ca201ff1b3ed6d0596deef49fc030f034a58eb101113b5ead9134e258b95",
+    "text": "CORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL transition 1->2 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL map case=r1-r2-boundary-before source=1 current=2 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 3 }) preserved=true\nCORE041_ACTUAL map case=r1-r2-boundary-after source=1 current=2 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\")] text=[(\"P1\", \"a\\u{301}X\")]\nCORE041_ACTUAL map case=egc-merge-before source=0 current=1 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 0, utf16_code_unit: 0, grapheme_ordinal: 0 }, affinity: Before, adjusted: true, last_mechanical_byte: 1 }) preserved=true\nCORE041_ACTUAL map case=egc-merge-after source=0 current=1 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 1 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }) preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"G1\"), BlockId(\"P3\")] rootChanged=true\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\"), BlockId(\"P2\")] text=[(\"P1\", \"Ae\\u{301}🙂Z\"), (\"P2\", \"sun\")]\nCORE041_ACTUAL map case=ancestor-loss source=0 current=1 error=EndpointLost { revision: Revision(1), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedAncestor }] } preserved=true\nCORE041_ACTUAL nochange-and-refusal revision=0 handoff=0 outbound=0 snapshotSame=true\nCORE041_ACTUAL map case=nochange-reject-original source=0 current=0 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\"), BlockId(\"P2\")] rootChanged=true\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\"), BlockId(\"P2\")] text=[(\"P1\", \"A\"), (\"P2\", \"B\")]\nCORE041_ACTUAL map case=specialized-split source=0 current=1 error=UnsupportedTransition { base: Revision(0), revision: Revision(1) } preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\"), BlockId(\"P2\")] rootChanged=true\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\")] text=[(\"P1\", \"AB\")]\nCORE041_ACTUAL map case=specialized-join source=0 current=1 error=UnsupportedTransition { base: Revision(0), revision: Revision(1) } preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=2 roots=[BlockId(\"P1\")] text=[(\"P1\", \"A\")]\nCORE041_ACTUAL map case=undo-unsupported source=1 current=2 error=UnsupportedTransition { base: Revision(1), revision: Revision(2) } preserved=true\nCORE041_ACTUAL model revision=3 roots=[BlockId(\"P1\")] text=[(\"P1\", \"A!\")]\nCORE041_ACTUAL map case=redo-unsupported source=2 current=3 error=UnsupportedTransition { base: Revision(2), revision: Revision(3) } preserved=true\nCORE041_ACTUAL map case=foreign-source-held-view source=0 current=0 error=WrongScope preserved=true\nCORE041_ACTUAL map case=source-request-wrong-schema source=0 current=0 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"schema-mismatch\", reason: \"unsupported-schema\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL map case=source-request-wrong-profile source=0 current=0 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"schema-mismatch\", reason: \"unsupported-validation-profile\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL map case=source-request-wrong-lineage source=0 current=0 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"invalid-target\", reason: \"wrong-document\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL map case=source-request-unrequested source=0 current=0 error=Unrequested preserved=true\nCORE041_ACTUAL map case=source-mid-utf8-scalar source=0 current=0 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"invalid-range\", reason: \"not-scalar-boundary\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL map case=source-scalar-not-grapheme source=0 current=0 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"invalid-range\", reason: \"not-grapheme-boundary\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL map case=source-request-stale source=0 current=1 error=InvalidSource(Rejected(ValidationDiagnostic { class: \"stale-revision\", reason: \"base-revision-mismatch\", operation_index: None, limit: None })) preserved=true\nCORE041_ACTUAL model revision=0 roots=[BlockId(\"P1\"), BlockId(\"P2\"), BlockId(\"G1\")] text=[(\"P1\", \"Ae\\u{301}🙂Z\"), (\"P2\", \"sun\"), (\"P3\", \"nested\")]\nCORE041_ACTUAL map case=r0-r0-before source=0 current=0 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r0-after source=0 current=0 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r0-range-before source=0 current=0 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) preserved=true\nCORE041_ACTUAL map case=r0-r0-range-after source=0 current=0 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\"), BlockId(\"P2\"), BlockId(\"G1\")] text=[(\"P1\", \"Ae\\u{301}!🙂Z\"), (\"P2\", \"sun\"), (\"P3\", \"nested\")]\nCORE041_ACTUAL map case=r0-r1-before source=0 current=1 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r1-after source=0 current=1 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }) preserved=true\nCORE041_ACTUAL map case=r0-r1-range-before source=0 current=1 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) preserved=true\nCORE041_ACTUAL map case=r0-r1-range-after source=0 current=1 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 5, utf16_code_unit: 4, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 5 }, direction: Backward }) preserved=true\nCORE041_ACTUAL transition 1->2 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=2 roots=[BlockId(\"P1\"), BlockId(\"P2\"), BlockId(\"G1\")] text=[(\"P1\", \"Aé!🙂Z\"), (\"P2\", \"sun\"), (\"P3\", \"nested\")]\nCORE041_ACTUAL map case=r0-r2-before source=0 current=2 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 3 }) preserved=true\nCORE041_ACTUAL map case=r0-r2-after source=0 current=2 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r2-range-before source=0 current=2 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 3 }, direction: Backward }) preserved=true\nCORE041_ACTUAL map case=r0-r2-range-after source=0 current=2 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, direction: Backward }) preserved=true\nCORE041_ACTUAL transition 2->3 affected=[BlockId(\"P2\")] rootChanged=true\nCORE041_ACTUAL model revision=3 roots=[BlockId(\"P2\"), BlockId(\"P1\"), BlockId(\"G1\")] text=[(\"P1\", \"Aé!🙂Z\"), (\"P2\", \"sun\"), (\"P3\", \"nested\")]\nCORE041_ACTUAL map case=r0-r3-before source=0 current=3 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 3 }) preserved=true\nCORE041_ACTUAL map case=r0-r3-after source=0 current=3 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r3-range-before source=0 current=3 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 3 }, direction: Forward }) preserved=true\nCORE041_ACTUAL map case=r0-r3-range-after source=0 current=3 result=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 3, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 3 }, focus: MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, direction: Forward }) preserved=true\nCORE041_ACTUAL transition 3->4 affected=[BlockId(\"P2\")] rootChanged=true\nCORE041_ACTUAL model revision=4 roots=[BlockId(\"P1\"), BlockId(\"G1\")] text=[(\"P1\", \"Aé!🙂Z\"), (\"P3\", \"nested\")]\nCORE041_ACTUAL map case=r0-r4-direct-anchor-loss source=0 current=4 error=EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] } preserved=true\nCORE041_ACTUAL map case=r0-r4-direct-anchor-loss-focus-after source=0 current=4 error=EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Anchor, reason: DeletedBlock }] } preserved=true\nCORE041_ACTUAL map case=r0-r4-surviving-P1-caret source=0 current=4 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 3 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }) preserved=true\nCORE041_ACTUAL map case=r0-r4-deleted-P2-caret source=0 current=4 error=EndpointLost { revision: Revision(4), affected: [UnresolvedEndpoint { role: Caret, reason: DeletedBlock }] } preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=1 roots=[BlockId(\"P1\"), BlockId(\"P2\"), BlockId(\"G1\")] text=[(\"P1\", \"A🙂Z\")]\nCORE041_ACTUAL map case=range-ambiguous-collapse source=0 current=1 error=AmbiguousCollapse { revision: Revision(1) } preserved=true\nCORE041_ACTUAL transition 0->1 affected=[BlockId(\"P1\")] rootChanged=false\nCORE041_ACTUAL model revision=101 roots=[BlockId(\"P1\")] text=[(\"P1\", \"x!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\")]\nCORE041_ACTUAL expiry entries=100 first=1 last=101 evicted=Some(Revision(1)) barrier=None charge=18100\nCORE041_ACTUAL map case=expired-r0 source=0 current=101 error=HistoryUnavailable { source: Revision(0), current: Revision(101) } preserved=true\nCORE041_ACTUAL map case=oldest-contiguous-r1 source=1 current=101 result=MappedCaret(MappedEndpoint { block_id: BlockId(\"P1\"), boundary: Boundary { utf8_byte: 102, utf16_code_unit: 102, grapheme_ordinal: 102 }, affinity: After, adjusted: false, last_mechanical_byte: 102 }) preserved=true\n"
+  },
+  "schema": "solace.core041-native-retained-revision-map-qualification.v1",
+  "scope": {
+    "notClaimed": [
+      "SDK, codec/wire, WASM/browser/native device, renderer geometry, durable/collaborative history or external service",
+      "automatic edit rebase, undo/redo map, split/join map, nearest fallback or unsupported target",
+      "no new persistent map journal or full-model staging copy in map source; no allocation/latency/performance benchmark; caller-held historical snapshot already owns its source view"
+    ],
+    "refused": "Wrong scope/invalid source/unrequested, absent retained chain, split/join and specialized history replay lacking supported map, lost direct/ancestor endpoint with original role(s) and first committed revision, ambiguous intermediate committed range collapse, inconsistent discovered history. No guessed nearest, no surviving pointer promotion.",
+    "retention": "Existing HistoryTransitionIntake capacity 100 metadata entries / 8,388,608 logical metadata bytes. Count expiry actually witnessed (101 commits, 100 retained). Byte-budget barrier is inherited source policy; separate oversize/byte-eviction runtime control Not run. Caller-held historical capture does not pin transitions.",
+    "supported": "Actual caller-held authority-minted SelectionReadView + explicit checked source caret or non-ambiguous range; same exact schema/profile/document/opaque lineage, actual retained consecutive ordinary effects, caller-provided historical view, at most two endpoint-local reconstructed text strings, same current native scalar/EGC mapper and exact final actual text/boundary validation. Same-revision genuine source resolution preserves source roles; no mutation or stale transaction admission."
+  },
+  "status": "Pass for reviewed explicit native read-only supported ordinary retained-history map; no broader target or automatic history replay/rebase qualification.",
+  "ticket": "CORE-041"
+}

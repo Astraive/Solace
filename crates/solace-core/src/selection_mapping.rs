@@ -16,6 +16,9 @@ use crate::{
 };
 use std::{cmp::Ordering, sync::Arc};
 
+#[path = "revision_maps.rs"]
+pub mod revision_maps;
+
 /// Caller-supplied endpoint against one explicit actual context. Typed
 /// logical offsets are validated by CORE-011; this value is not admitted.
 pub struct AnchorRequest {
