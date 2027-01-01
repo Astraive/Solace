@@ -298,9 +298,9 @@
     ]
   },
   "guide": {
-    "bytes": 6878,
+    "bytes": 7178,
     "path": "README.md",
-    "sha256": "dfb0f11f68dc7657550d38eabc93ed6ffbaf0f44d74e5b35082645945b90e910"
+    "sha256": "03400937c88dd327a74aca23116407ff6ce32ddac4a10be16aa4a95cd9e1ed6e"
   },
   "historicalLostCurrentAttempt": {
     "actualStatus": "Fail",
@@ -835,6 +835,23 @@
     },
     "revision": "74c6c1afbc2c18acaf532c2dd6de8a7dd619acf2",
     "tree": "deb94e203b0f28ccfde1085bbc3bfc69cfb4b416"
+  },
+  "postMeasurementHygiene": {
+    "astWithoutLocations": {
+      "bytes": 97426,
+      "sha256": "85a677a6f2d19e1b8d10a1dd45bb8c3f6c47fab7eac3a814cdc77976a08ea54a"
+    },
+    "finalFile": {
+      "bytes": 23136,
+      "sha256": "2c877340f7b501a9ce7420ab3e7b0bf6847fd840c6c4309ffcb2547ce3f90809"
+    },
+    "measuredOriginal": {
+      "bytes": 23137,
+      "sha256": "40c324484e03174b536901a85da6a4b426e52193ded86fb0f33140fa70501d1c"
+    },
+    "path": "tests/consumers/ui-only/menu_browser.py",
+    "removedBytes": "One terminal LF only; all preceding bytes and identical parsed Python AST retained.",
+    "scope": "Final diff whitespace hygiene only; original 74c6c1a actual receipt remains measured source. No runtime rerun or new measurement attribution."
   },
   "preformal": {
     "actualWorkspace": {

@@ -15,7 +15,11 @@ accepted basis `53f9e71844c07583fb8cddf4338d4c07bfdd5bf7`. See
 fixture, tool, archive and process identities. The current preformal workspace
 checks ran on `664b8a275af6a7decc69f2118c2cca2088710a30`; the sole
 subsequent change before measurement was a diagnostic comment about the
-historic unserved-script failure.
+historic unserved-script failure. After measurement, one extra terminal LF was
+removed from the copied menu browser procedure for repository whitespace
+hygiene; its prior source pin, final exact pin and identical parsed Python
+AST are recorded separately. The current actual receipt remains attributed
+to the measured revision above.
 
 The exact original source-only menu proof and distinct genuine failures remain
 in the [provisional packet](../../../../../packages/ui/tests/menu-navigation/evidence/provisional-9edca27/qualification-v1.json).

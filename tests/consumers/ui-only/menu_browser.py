@@ -252,4 +252,3 @@ def browser_run(browser,assets,bank,supplements,out,receipt):
                        served=served,pageErrors=errors,console=console,screenshots={p.name:pin(file(p)) for p in sorted(out.glob("*.png"))})
         for c in contexts:c.close()
         server.shutdown();server.server_close();worker.join(timeout=5)
-
