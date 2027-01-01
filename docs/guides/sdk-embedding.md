@@ -531,3 +531,71 @@ using the reviewed retained local artifacts. The earlier accepted
 [SDK-011 evidence](../../examples/headless-editor/evidence/current-history-v2/README.md)
 is a different actual run and is not a substitute for this guide's own
 reader acceptance.
+
+### Fresh independent reader evidence (2027-01-01)
+
+The pending reader step above has now been independently executed, **Pass**,
+from a fresh clean copy of the guide at
+`6f13cc81b2f3227bf4ce479d759ab405fc16d33c`, tree
+`d520df5b406e46eab94c50196fbd3291f912506b`. The measured guide was
+30,338 bytes, SHA-256
+`362f92691191e374da1ee61debe10df057ed275a6072aa6669f70c115561c3ad`.
+The independent expected-only reader bank was 20,918 bytes, SHA-256
+`c8bb9a3a3deb551145f78fdafd6c12346d12080dcf41885b419f634e1e22757f`,
+with 14 accepted source pins. This later appendix does not change the
+measured guide instructions.
+
+The reader copied the shell blocks of sections 2 (original-input
+route), 3 and 5 verbatim into one 3,320-byte script,
+SHA-256 `4a569a3fed7c4c23e3eb878f8c524314b312d7c3145b34748955ae3f0b321031`,
+and executed them once. The script exited 0 and its actual combined
+output included the runner's terminal Pass and
+`Pass: B was exported and imported at a new lineage; local live count 0.`
+No optional cold-build block was executed. The detached clean runtime
+checkout was the actual hosted `1b4f2e17e45f000f7224211051a131d3d56ed628`,
+tree `200615be10088b14d1c47a4c17c65687e2b02569`; all original reviewed
+SDK/WASM inputs were from the distinct accepted producer
+`f05cff26d74585ec1bc57f9607399b33cc2e315a`, as specified above.
+Both clean checkouts, both root locks, the original admitted artifacts,
+and the actual standalone installed package roles and local frozen lock
+were preserved. The reader performed the actual scoped local pack/frozen
+consumer and browser check, not a second build of the admitted SDK/ABI6
+producers or a re-attribution of the older runtime.
+
+| Fresh independent reader evidence retained with the local qualification | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Actual complete runner `receipt.json` | 49778 | `577c61ca57769725640da49532f8c8103d0b3a3d3268a7fc340d5dacd46275b2` |
+| Actual `actual-observation.json` | 64680 | `01b34dd1ffab54792921a0693fe32d014619aa648f03fba048d03d0458aba3bb` |
+| Reader combined original output | 321 | `cf51e6d2eb74fd02d4f4aade0f7cff0bb4350bfc4364a93de70103c32abc5d73` |
+| Reader qualification (role/receipt pin metadata) | 20815 | `6444a9c6795fee5a7c5ef290133208906e1186a3fa29b9bc9ceaaf5f55c50012` |
+
+The full local qualification independently rehashed the 17 runtime
+procedure inputs, actual 11 step log identities and exact exits
+(including the expected type refusal), both exact package archives
+(11 and 8 regular roles), both external installed inventories
+(12 and 9 including Bun installer metadata), eight original producer
+roles, 20 locked archive inputs and all 22 actual output files.
+The reader used the stated Bun/Node/Chromium/Playwright versions and
+actual browser sandbox. Browser traffic was 13 allowlisted loopback
+requests, with zero console or page errors; context and browser closed.
+
+The independently reproduced trace matched all 31 expected stages,
+actual 12 history responses, five exact snapshots, both B920 outputs and
+the declared ledger. The current actual observation and all 22 output
+files were byte-identical to the earlier independent literal comparison;
+the actual receipt is new and identifies the detached hosted reader
+revision and this run's step logs. Stale command and fake ordinary undo
+were refused before entry, actual late duplicate operation index 1
+rejected at revision 1 with unaltered B1, real undo and redo advanced the
+authority to 2 and 3 with held prior projections until explicit capture
+and adoption, and the fresh import returned a distinct revision-0
+lineage with empty history. Final live count was zero.
+
+This result satisfies the scoped standalone local guide reproduction and
+its same-run rejection/recovery control. The original pre-provisioned
+physical artifacts and raw reader files are retained locally with the
+above identities; they are not published packages, vendored binaries or
+registry artifacts. The separate prior unsupported-format v2 example
+remains a reference, not a newly executed reader test. Host-owned
+durable save, sync, access policy and real Node engine support remain
+outside this measured scope.
