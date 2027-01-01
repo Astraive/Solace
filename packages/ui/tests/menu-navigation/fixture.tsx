@@ -23,7 +23,7 @@ let allowed:{ref:string;component:string;label:string;action:string}|null=null;
 const agent=createAgent({allow(step){
   const ok=allowed!==null&&step.ref===allowed.ref&&step.component===allowed.component&&step.label===allowed.label&&
     step.action===allowed.action&&!step.confirm&&
-    (step.action==="setOpen"?step.args.length===1&&step.args[0]===true:step.action==="press"&&step.args.length===0);
+    (step.action==="setOpen"?step.args.length===1&&step.args[0]===true:step.action==="press"&&step.args.length===1&&step.args[0]==="Read note");
   decisions.push({step,allowed:ok});return ok;
 }});
 function Fixture(){
@@ -55,12 +55,15 @@ function Fixture(){
       },
       ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions],nestedAttempts:[...nestedAttempts],staleAttempts:[...staleAttempts]}),
       async agentAttempt(action){
-        const name=action==="setOpen"?"Document actions":"Read note";
+        // Exact installed beta.26 agent exposes the owning menu component,
+        // with a press argument for its item label, not a standalone item ref.
+        const name="Document actions";
         const prior=agent.snapshot();
-        const rows=prior.filter(r=>r.label===name&&!r.offPage&&r.actions.includes(action));
+        const rows=prior.filter(r=>r.component==="menu"&&r.label===name&&!r.offPage&&r.actions.includes(action)
+          &&r.open===(action==="press"));
         if(rows.length!==1||!rows[0])throw Error("fixture:agent-menu-identity:"+action);
         const row=rows[0];allowed={ref:row.ref,component:row.component,label:name,action};
-        try{const request={ref:row.ref,action,args:action==="setOpen"?[true]:[]};
+        try{const request={ref:row.ref,action,args:action==="setOpen"?[true]:["Read note"]};
           const result=await agent.act({steps:[request]});
           return {prior,request,result,after:agent.snapshot()};}finally{allowed=null;}
       }
