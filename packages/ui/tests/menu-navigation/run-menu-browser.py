@@ -197,7 +197,9 @@ def browser_run(browser,assets,bank,out,receipt):
             elif tag=="initial-closed":page.locator("#before-menu").focus()
             elif tag=="pointer-highlight":item(page,"rename-note").hover()
             elif tag=="disabled-hover":item(page,"pin-note").hover()
-            elif tag=="disabled-click":item(page,"pin-note").click()
+            elif tag=="disabled-click":
+                b=item(page,"pin-note").bounding_box();require(b,"disabled-pointer-bounds")
+                page.mouse.click(b["x"]+b["width"]/2,b["y"]+b["height"]/2)
             elif tag in ("pointer-reopen","outside-open","agent-opened-for-press"):trigger(page).click()
             elif tag=="pointer-archive-highlight":item(page,"archive-note").hover()
             elif tag=="pointer-choice":item(page,"archive-note").click()

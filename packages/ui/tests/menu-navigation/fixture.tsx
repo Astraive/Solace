@@ -6,7 +6,7 @@ import { Menu, type MenuGroupDescriptor } from "../../src/Menu";
 
 const mixed=[
   {id:"review",label:"Review",items:[{id:"read-note",label:"Read note"},{id:"pin-note",label:"Pin note",disabled:true}]},
-  {id:"edit",label:"Edit",items:[{id:"rename-note",label:"Read note"},{id:"archive-note",label:"Archive note"}]},
+  {id:"edit",label:"Edit",items:[{id:"rename-note",label:"Rename note"},{id:"archive-note",label:"Archive note"}]},
 ] as const satisfies readonly MenuGroupDescriptor[];
 const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
   {id:"read-draft",label:"Read draft",disabled:true},{id:"archive-draft",label:"Archive draft",disabled:true}
