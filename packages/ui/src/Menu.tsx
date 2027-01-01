@@ -1,0 +1,140 @@
+import { Menu as SdkMenu, MenuTrigger, MenuContent, MenuGroup, MenuGroupLabel, MenuSeparator } from "@ui-sdk/react/menu";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import { CommandMenuItem, type MenuCommandDescriptor } from "./MenuItem";
+export type { MenuCommandDescriptor } from "./MenuItem";
+
+export type MenuGroupDescriptor = Readonly<{ id: string; label: string; items: readonly MenuCommandDescriptor[] }>;
+export type MenuProps = Readonly<{
+  label: string;
+  groups: readonly MenuGroupDescriptor[];
+  /** A removed trigger revokes this local open occurrence. */
+  anchorAvailable?: boolean;
+  /** Consumer-owned local action proposal, never an editor command. */
+  onAction: (id: string) => void;
+}>;
+type Owner = Readonly<{ trigger: HTMLButtonElement; host: HTMLDivElement; theme: Element }>;
+type Restore = Readonly<{ owner: Owner; panel: HTMLElement | null }>;
+const themeSelector = "[data-solace-theme]";
+function text(value: unknown): value is string {
+  return typeof value==="string" && !!value.trim() && value.length<=128;
+}
+function id(value: unknown): value is string {
+  return typeof value==="string" && /^[A-Za-z][A-Za-z0-9_-]{0,127}$/.test(value);
+}
+function validate(props: MenuProps): Map<string,MenuCommandDescriptor> {
+  if (!text(props.label) || typeof props.onAction!=="function" ||
+      (props.anchorAvailable!==undefined && typeof props.anchorAvailable!=="boolean") ||
+      !Array.isArray(props.groups) || props.groups.length<1 || props.groups.length>16) {
+    throw new TypeError("Solace menu requires a named finite action collection");
+  }
+  const groups=new Set<string>(),items=new Map<string,MenuCommandDescriptor>();
+  for (const group of props.groups) {
+    if (!group || !id(group.id) || groups.has(group.id) || !text(group.label) ||
+        !Array.isArray(group.items) || group.items.length<1) throw new TypeError("Solace menu requires distinct named groups");
+    groups.add(group.id);
+    for (const item of group.items) {
+      if (!item || !id(item.id) || items.has(item.id) || !text(item.label) ||
+          (item.disabled!==undefined && typeof item.disabled!=="boolean") || items.size>=64) {
+        throw new TypeError("Solace menu requires distinct named actions");
+      }
+      items.set(item.id,item);
+    }
+  }
+  return items;
+}
+function validTrigger(button: HTMLButtonElement) {
+  return button.isConnected && !button.disabled && button.ownerDocument.defaultView?.getComputedStyle(button).visibility==="visible"
+    && button.getClientRects().length>0 && !button.closest('[hidden],[inert],[aria-hidden="true"]');
+}
+function stillOwned(owner: Owner, trigger: HTMLButtonElement|null, host: HTMLDivElement|null) {
+  const theme=owner.theme.getAttribute("data-solace-theme");
+  return trigger===owner.trigger && host===owner.host && (theme==="light"||theme==="dark") &&
+    validTrigger(owner.trigger) && owner.host.isConnected && owner.host.ownerDocument===owner.trigger.ownerDocument
+    && owner.trigger.closest(themeSelector)===owner.theme && owner.host.closest(themeSelector)===owner.theme
+    && !owner.host.closest('[hidden],[inert],[aria-hidden="true"]');
+}
+
+/** One finite local non-modal command menu. No document, agent, shortcut,
+ * arbitrary controller/anchor or nested interactive content is exposed. */
+export function Menu({ label, groups, onAction, anchorAvailable=true }: MenuProps) {
+  const items=validate({label,groups,onAction,anchorAvailable});
+  const trigger=useRef<HTMLButtonElement>(null), localHost=useRef<HTMLDivElement>(null), panel=useRef<HTMLDivElement>(null);
+  const opened=useRef<Owner|null>(null), generation=useRef<Owner|null>(null);
+  const activated=useRef<Owner|null>(null), pending=useRef<Restore|null>(null);
+  const [state,setState]=useState<Readonly<{open:boolean;owner:Owner|null}>>({open:false,owner:null});
+  function revoke(owner:Owner) {
+    if(opened.current!==owner)return;
+    opened.current=null;pending.current=null;setState({open:false,owner});
+  }
+  useLayoutEffect(()=>{
+    const owner=opened.current;
+    if (!owner) return;
+    if(!anchorAvailable || !stillOwned(owner,trigger.current,localHost.current)){revoke(owner);return;}
+    const doc=owner.trigger.ownerDocument, Observer=doc.defaultView?.MutationObserver;
+    if(!Observer)return;
+    const check=()=>{if(!stillOwned(owner,trigger.current,localHost.current))revoke(owner);};
+    const tree=new Observer(check);tree.observe(doc.documentElement,{childList:true,subtree:true});
+    const attrs=new Observer(check), seen=new Set<Element>();
+    for(const e of [owner.trigger,owner.host]){
+      for(let x:Element|null=e;x;x=x.parentElement)seen.add(x);
+    }
+    for(const e of seen)attrs.observe(e,{attributes:true,attributeFilter:["hidden","inert","disabled","aria-hidden","data-solace-theme","class","style"]});
+    return()=>{tree.disconnect();attrs.disconnect();};
+  },[state.open,state.owner,anchorAvailable]);
+  useLayoutEffect(()=>()=>{opened.current=null;generation.current=null;activated.current=null;pending.current=null;},[]);
+  function restore() {
+    const request=pending.current;pending.current=null;
+    if(!request)return;
+    queueMicrotask(()=>{
+      const {owner,panel:prior}=request;
+      if(opened.current||generation.current!==owner||!stillOwned(owner,trigger.current,localHost.current))return;
+      const active=owner.trigger.ownerDocument.activeElement;
+      if(active===owner.trigger)return;
+      if(active&&active!==owner.trigger.ownerDocument.body&&!prior?.contains(active))return;
+      owner.trigger.focus({preventScroll:true});
+    });
+  }
+  return <div className="solace-menu-owner">
+    <SdkMenu open={state.open&&anchorAvailable} modal={false} presentation="popover" loop={true} itemShortcuts={false}
+      onAction={(value,details)=>{
+        const owner=opened.current, item=items.get(value), event=details.event, target=event?.target;
+        if(!owner||activated.current===owner||!item||item.disabled||!event?.isTrusted||
+            details.source==="agent"||details.source==="programmatic"||!(target instanceof Element)||
+            !panel.current?.contains(target)||target.closest("[data-solace-menu-id]")?.getAttribute("data-solace-menu-id")!==value||
+            !stillOwned(owner,trigger.current,localHost.current))return;
+        activated.current=owner;
+        onAction(value);
+      }}
+      onOpenChange={(next,details)=>{
+        if(next){
+          const button=trigger.current,host=localHost.current,theme=button?.closest(themeSelector);
+          if(opened.current||!anchorAvailable||!button||!host||!theme||details.reason!=="trigger-press"||!details.event?.isTrusted){
+            details.cancel();return;
+          }
+          const owner={trigger:button,host,theme};
+          if(!stillOwned(owner,button,host)){details.cancel();return;}
+          opened.current=owner;generation.current=owner;activated.current=null;pending.current=null;setState({open:true,owner});
+        }else{
+          const owner=opened.current;if(!owner)return;
+          opened.current=null;
+          const active=owner.trigger.ownerDocument.activeElement, prior=panel.current;
+          pending.current=(details.reason==="escape-key"||(details.reason==="item-press"&&activated.current===owner))
+            &&(!active||active===owner.trigger.ownerDocument.body||prior?.contains(active))?{owner,panel:prior}:null;
+          setState({open:false,owner});
+        }
+      }}
+      onOpenChangeComplete={next=>{if(!next&&!opened.current){restore();setState(s=>s.open||!s.owner?s:{open:false,owner:null});}}}>
+      {anchorAvailable&&<MenuTrigger type="button" ref={trigger} className="solace-menu-trigger">{label}</MenuTrigger>}
+      <div ref={localHost} className="solace-menu-local-host"/>
+      {state.owner&&<MenuContent ref={panel} container={state.owner.host} finalFocus="none"
+        side="bottom" align="start" sideOffset={8} collisionPadding={8} className="solace-menu-content">
+        {groups.map((group,index)=><Fragment key={group.id}>
+          {index>0&&<MenuSeparator className="solace-menu-separator"/>}
+          <MenuGroup className="solace-menu-group"><MenuGroupLabel className="solace-menu-group-label">{group.label}</MenuGroupLabel>
+            {group.items.map(item=><CommandMenuItem key={item.id} item={item}/>)}
+          </MenuGroup>
+        </Fragment>)}
+      </MenuContent>}
+    </SdkMenu>
+  </div>;
+}
