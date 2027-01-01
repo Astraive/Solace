@@ -59,7 +59,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("artifact-root","approved-record","browser-executable","receipt-dir"):
         p.add_argument("--"+name,type=Path,required=True)
-    p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
+    p.add_argument("--scope",choices=V.SCOPES[:5],default=V.SCOPES[0])
     a=p.parse_args();plan=V.plan_for_scope(a.scope);handles=a.scope==V.SCOPES[1];dispatch=a.scope==V.SCOPES[2];patches=a.scope==V.SCOPES[3];exchange=a.scope==V.SCOPES[4];cases=EXCHANGE_CASES if exchange else PATCH_CASES if patches else DISPATCH_CASES if dispatch else HANDLE_CASES if handles else CASES;out=a.receipt_dir.resolve()
     if out.exists() or out==a.artifact_root.resolve() or a.artifact_root.resolve() in out.parents:raise SystemExit("fresh receipt-dir outside artifact root required")
     out.mkdir(parents=False)

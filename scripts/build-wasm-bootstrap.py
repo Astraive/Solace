@@ -131,6 +131,15 @@ def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->
                 (ROOT/"crates/solace-wasm/browser/exchange.d.mts").read_bytes(),PLAN,pair,before["sourceRevision"])
             (dist/"solace-bootstrap.mjs").write_bytes(wrapper)
             (dist/"solace-bootstrap.d.mts").write_bytes(declaration)
+        elif scope==V.HISTORY_SCOPE:
+            # Sole explicit ordinary history opt-in; legacy artifact
+            # templates are unchanged and never select this feature.
+            spec=importlib.util.spec_from_file_location("history_wrapper",ROOT/"scripts/derive-wasm-history-wrapper.py")
+            derive=importlib.util.module_from_spec(spec);spec.loader.exec_module(derive)
+            wrapper,declaration=derive.derive((ROOT/"crates/solace-wasm/browser/bootstrap.mjs").read_bytes(),
+                (ROOT/"crates/solace-wasm/browser/exchange.d.mts").read_bytes(),PLAN,pair,before["sourceRevision"])
+            (dist/"solace-bootstrap.mjs").write_bytes(wrapper)
+            (dist/"solace-bootstrap.d.mts").write_bytes(declaration)
         elif parity_fixture:
             # Separate, test-only loader, never a product bridge wrapper.
             loader_dir=ROOT/"tests/browser/wasm"

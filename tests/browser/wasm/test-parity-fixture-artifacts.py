@@ -32,10 +32,13 @@ def manifest(plan, payloads):
 
 class SealedProfile(unittest.TestCase):
     def test_fixture_opt_in_cannot_select_product(self):
-        self.assertEqual(len(V.SCOPES), 5)
+        self.assertEqual(len(V.SCOPES), 6)
+        for scope in V.SCOPES[:5]:
+            self.assertNotIn("--features", V.plan_for_scope(scope)["cargoFlags"])
+        history = V.plan_for_scope(V.SCOPES[5])
+        self.assertEqual(history["cargoFlags"], V.PLAN["cargoFlags"] + ["--features", "ordinary-history-replay"])
         for scope in V.SCOPES:
-            plan = V.plan_for_scope(scope)
-            self.assertNotIn("--features", plan["cargoFlags"])
+            self.assertNotIn("parity-verification", V.plan_for_scope(scope)["cargoFlags"])
         with self.assertRaisesRegex(V.Refusal, "unsupported-bootstrap-family"):
             V.plan_for_scope(SCOPE)
         plan = V.parity_fixture_plan()
