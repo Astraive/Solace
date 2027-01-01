@@ -1,0 +1,1397 @@
+{
+  "schema": "solace.sdk013-independent-installed-extension-resolution-v1",
+  "issue": 300,
+  "status": "Not run",
+  "basis": {
+    "acceptedRevision": "8158091a47c361f1b6075fa613fba701b8d19c59",
+    "acceptedTree": "7461e361dd79645ff61e5b11b53dffe20637361b",
+    "acceptedPins": {
+      "packages/sdk/src/extensions.ts": {
+        "bytes": 27779,
+        "sha256": "5e4baf872d2fee539d6834eba255339cb7dbdbb400ddf8d0a46d20957b34b188"
+      },
+      "packages/sdk/src/session.ts": {
+        "bytes": 27603,
+        "sha256": "2fee15bb754d03738cc47afa29d2178207800fb28e787a13708a54c8ee51a7e0"
+      },
+      "packages/sdk/src/commands.ts": {
+        "bytes": 30834,
+        "sha256": "731860fca7417d353ebce478d16765f41b72ef03b574b7c729b0f03407909e46"
+      },
+      "packages/sdk/src/changes.ts": {
+        "bytes": 22039,
+        "sha256": "1cdf78b801f52f158d8d0bf97bb583cb289bc57a5249043f66c9ae822bf9166f"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 3716,
+        "sha256": "a7976b7330c05e6c11b95698f8262514620299046c86dd8cbcc982fade16d455"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 948,
+        "sha256": "5f5866d8b17499581fe1d439e99f9f12cf959654620a16085867f0d57c22c47f"
+      },
+      "packages/sdk/tsconfig.json": {
+        "bytes": 445,
+        "sha256": "cd724d70b90797aa62406e2cc3f0a75a89dd50c955bf1abbbaeb2e4c9318e1f6"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 18078,
+        "sha256": "b48387bcff63ffeeb59de7e571e4ea3580385d9fe4de34d2b96c608bd868ae78"
+      },
+      "packages/sdk/test/headless.test.ts": {
+        "bytes": 14154,
+        "sha256": "b3564ff7ce12e221c375698dd182403d91eac6a26f3da3180e41484845ae9ae9"
+      },
+      "packages/sdk/src/history.ts": {
+        "bytes": 14189,
+        "sha256": "a6484ced7933d0fd648893005800bbdffd65a00daf961b551965be1a5faa0b24"
+      },
+      "packages/sdk/test/verify-packed.py": {
+        "bytes": 44935,
+        "sha256": "33d301fae85d1543b7ee1f0b5434a523d832adbd81c67276eaac70a7ba65b2d8"
+      },
+      "packages/sdk/test/extensions.test.ts": {
+        "bytes": 16343,
+        "sha256": "efb06e2ef4035337d802da442489bcc4388ccd4efaa9b30b4d298b971ccf4f82"
+      },
+      "packages/sdk/test/extension-stream.test.ts": {
+        "bytes": 6311,
+        "sha256": "b4edfd7d61d424aea937523f699d23f9940265919254c811a988d3b9bea4c148"
+      },
+      "tests/workspace/bun-bootstrap.test.ts": {
+        "bytes": 9601,
+        "sha256": "644fa1c80aea0c07f0c2679fb4fe3684f0b52df12098c3761e310d34f168ecc7"
+      },
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      }
+    },
+    "joinedRevision": "5479b37bf348a69417a95d2e94b81d48afab868b",
+    "joinedTree": "79760f79136759082669ea25c7b3d176455597be",
+    "joinedPins": {
+      "packages/sdk/src/extension-resolution.ts": {
+        "bytes": 11730,
+        "sha256": "1d1c2de67058e4e9e08ecb3d848ed1b5b3e8b838553e434b9994d6c3d2b7a22c"
+      },
+      "packages/sdk/test/extension-resolution.test.ts": {
+        "bytes": 20301,
+        "sha256": "f1f18c8f0155011d0a42dd544664a42bc172ae12770f869a5d5239d29c8ec550"
+      },
+      "tests/fixtures/sdk/extension-resolution-v1/expectations.json": {
+        "bytes": 16666,
+        "sha256": "6fc16e1be02f6800662b75b55be65e9259698b5c4f994d27566c5cdf52b7589b"
+      },
+      "packages/sdk/src/index.ts": {
+        "bytes": 4001,
+        "sha256": "3c273492268cd22f1d4fa0ec81a4c46ae8577a4fefb0bbda272cce841a32f635"
+      },
+      "packages/sdk/package.json": {
+        "bytes": 982,
+        "sha256": "c309d1ba27616ac92610e6355ec5829715e84008800c3702289b23fb1ad706fa"
+      },
+      "packages/sdk/tsconfig.json": {
+        "bytes": 476,
+        "sha256": "dc20871d55cffd0835a6d7361509e7fb95416ff1418f77fa59ecfc6c03d432f3"
+      },
+      "packages/sdk/scripts/check-headless.ts": {
+        "bytes": 19398,
+        "sha256": "e85bd99e73fc826ad0bfbc7209c0026e3cff0eae729298aeb6d79f6b75e619c6"
+      },
+      "packages/sdk/test/headless.test.ts": {
+        "bytes": 15713,
+        "sha256": "f5befd6994b068217684d1f594a6d0ee02dac2b96bb872dd9fcb775d8371c5eb"
+      },
+      "tests/workspace/bun-bootstrap.test.ts": {
+        "bytes": 9632,
+        "sha256": "1a62b8147d5eba6f0b02457c70e4c2e03d5c2f9e1d92e74ffdecbb39b33dec05"
+      }
+    }
+  },
+  "originalSourceBank": {
+    "bytes": 16666,
+    "sha256": "6fc16e1be02f6800662b75b55be65e9259698b5c4f994d27566c5cdf52b7589b",
+    "scope": "Unmodified original six shuffled source cases and11 negatives, original isolated full inventory Fail intentionally retained. This distinct installed-only bank uses fresh synthetic literals; no old runtime reattribution."
+  },
+  "scope": "Expected-only isolated installed SDK package from later exact root owner admission. Public-root resolver finite synchronous dependency planner using genuine current registerExtensions; actual recording binding only, not Rust/WASM/real extension custom semantics, package install by resolver or public npm registry.",
+  "manifestCommon": {
+    "api": {
+      "major": 1,
+      "minimumMinor": 0,
+      "maximumMinor": 0
+    },
+    "origin": {
+      "kind": "custom",
+      "maintainer": "installed synthetic fixture",
+      "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "compatibility": {
+      "bindingProfile": "recording-extension-v1",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc"
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json"
+      },
+      "requiredFeatures": [],
+      "optionalFeatures": []
+    },
+    "blocks": [],
+    "commands": [],
+    "renderers": [],
+    "codecs": []
+  },
+  "positive": {
+    "entries": [
+      {
+        "id": "example.pack-b",
+        "revision": 3,
+        "priority": 30,
+        "peers": [
+          {
+            "id": "example.pack-opt",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 1
+          },
+          {
+            "id": "example.pack-base",
+            "kind": "required",
+            "minRevision": 1,
+            "maxRevision": 3
+          }
+        ]
+      },
+      {
+        "id": "example.pack-end",
+        "revision": 1,
+        "priority": 100,
+        "peers": [
+          {
+            "id": "example.pack-b",
+            "kind": "required",
+            "minRevision": 3,
+            "maxRevision": 3
+          },
+          {
+            "id": "example.pack-a",
+            "kind": "required",
+            "minRevision": 4,
+            "maxRevision": 4
+          }
+        ]
+      },
+      {
+        "id": "example.pack-base",
+        "revision": 2,
+        "priority": -5,
+        "peers": []
+      },
+      {
+        "id": "example.pack-a",
+        "revision": 4,
+        "priority": 30,
+        "peers": [
+          {
+            "id": "example.pack-base",
+            "kind": "required",
+            "minRevision": 2,
+            "maxRevision": 2
+          }
+        ]
+      },
+      {
+        "id": "example.pack-opt",
+        "revision": 1,
+        "priority": 5,
+        "peers": [
+          {
+            "id": "example.pack-absent",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 2
+          }
+        ]
+      }
+    ],
+    "expectedOrder": [
+      "example.pack-opt",
+      "example.pack-base",
+      "example.pack-a",
+      "example.pack-b",
+      "example.pack-end"
+    ],
+    "expectedOrderRows": [
+      {
+        "id": "example.pack-opt",
+        "revision": 1,
+        "priority": 5,
+        "peers": [
+          {
+            "id": "example.pack-absent",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 2,
+            "status": "absent",
+            "selectedRevision": null
+          }
+        ]
+      },
+      {
+        "id": "example.pack-base",
+        "revision": 2,
+        "priority": -5,
+        "peers": []
+      },
+      {
+        "id": "example.pack-a",
+        "revision": 4,
+        "priority": 30,
+        "peers": [
+          {
+            "id": "example.pack-base",
+            "kind": "required",
+            "minRevision": 2,
+            "maxRevision": 2,
+            "status": "present",
+            "selectedRevision": 2
+          }
+        ]
+      },
+      {
+        "id": "example.pack-b",
+        "revision": 3,
+        "priority": 30,
+        "peers": [
+          {
+            "id": "example.pack-base",
+            "kind": "required",
+            "minRevision": 1,
+            "maxRevision": 3,
+            "status": "present",
+            "selectedRevision": 2
+          },
+          {
+            "id": "example.pack-opt",
+            "kind": "optional",
+            "minRevision": 1,
+            "maxRevision": 1,
+            "status": "present",
+            "selectedRevision": 1
+          }
+        ]
+      },
+      {
+        "id": "example.pack-end",
+        "revision": 1,
+        "priority": 100,
+        "peers": [
+          {
+            "id": "example.pack-a",
+            "kind": "required",
+            "minRevision": 4,
+            "maxRevision": 4,
+            "status": "present",
+            "selectedRevision": 4
+          },
+          {
+            "id": "example.pack-b",
+            "kind": "required",
+            "minRevision": 3,
+            "maxRevision": 3,
+            "status": "present",
+            "selectedRevision": 3
+          }
+        ]
+      }
+    ]
+  },
+  "negatives": [
+    {
+      "id": "duplicate-id",
+      "entries": [
+        {
+          "id": "example.duplicate",
+          "revision": 2,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.duplicate",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        }
+      ],
+      "diagnostic": {
+        "code": "duplicate-extension-id",
+        "participants": [
+          "example.duplicate"
+        ],
+        "revisions": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "duplicate-peer",
+      "entries": [
+        {
+          "id": "example.base",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.target",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.base",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1
+            },
+            {
+              "id": "example.base",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        }
+      ],
+      "diagnostic": {
+        "code": "duplicate-peer-id",
+        "participants": [
+          "example.base",
+          "example.target"
+        ],
+        "owner": "example.target",
+        "peer": "example.base"
+      }
+    },
+    {
+      "id": "required-missing",
+      "entries": [
+        {
+          "id": "example.need",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.missing",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 2
+            }
+          ]
+        }
+      ],
+      "diagnostic": {
+        "code": "missing-required-peer",
+        "participants": [
+          "example.missing",
+          "example.need"
+        ],
+        "owner": "example.need",
+        "peer": "example.missing",
+        "required": {
+          "minRevision": 1,
+          "maxRevision": 2
+        },
+        "selectedRevision": null
+      }
+    },
+    {
+      "id": "required-incompatible",
+      "entries": [
+        {
+          "id": "example.base",
+          "revision": 2,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.need",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.base",
+              "kind": "required",
+              "minRevision": 3,
+              "maxRevision": 4
+            }
+          ]
+        }
+      ],
+      "diagnostic": {
+        "code": "incompatible-peer-revision",
+        "participants": [
+          "example.base",
+          "example.need"
+        ],
+        "owner": "example.need",
+        "peer": "example.base",
+        "required": {
+          "minRevision": 3,
+          "maxRevision": 4
+        },
+        "selectedRevision": 2
+      }
+    },
+    {
+      "id": "optional-present-incompatible",
+      "entries": [
+        {
+          "id": "example.base",
+          "revision": 2,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.opt",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.base",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        }
+      ],
+      "diagnostic": {
+        "code": "incompatible-peer-revision",
+        "participants": [
+          "example.base",
+          "example.opt"
+        ],
+        "owner": "example.opt",
+        "peer": "example.base",
+        "required": {
+          "minRevision": 1,
+          "maxRevision": 1
+        },
+        "selectedRevision": 2
+      }
+    },
+    {
+      "id": "actual-scc-not-downstream",
+      "entries": [
+        {
+          "id": "example.cycle-a",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.cycle-b",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.cycle-b",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.cycle-a",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.downstream",
+          "revision": 1,
+          "priority": 100,
+          "peers": [
+            {
+              "id": "example.cycle-a",
+              "kind": "required",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.self",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.self",
+              "kind": "optional",
+              "minRevision": 1,
+              "maxRevision": 1
+            }
+          ]
+        },
+        {
+          "id": "example.free",
+          "revision": 1,
+          "priority": 500,
+          "peers": []
+        }
+      ],
+      "diagnostic": {
+        "code": "cycle",
+        "participants": [
+          "example.cycle-a",
+          "example.cycle-b",
+          "example.self"
+        ],
+        "cycles": [
+          [
+            "example.cycle-a",
+            "example.cycle-b"
+          ],
+          [
+            "example.self"
+          ]
+        ]
+      },
+      "excluded": [
+        "example.downstream",
+        "example.free"
+      ]
+    },
+    {
+      "id": "zero-revision",
+      "entries": [
+        {
+          "id": "example.zero",
+          "revision": 0,
+          "priority": 0,
+          "peers": []
+        }
+      ],
+      "diagnostic": {
+        "code": "invalid-plan",
+        "participants": []
+      }
+    },
+    {
+      "id": "reverse-range",
+      "entries": [
+        {
+          "id": "example.need",
+          "revision": 1,
+          "priority": 0,
+          "peers": [
+            {
+              "id": "example.base",
+              "kind": "required",
+              "minRevision": 2,
+              "maxRevision": 1
+            }
+          ]
+        }
+      ],
+      "diagnostic": {
+        "code": "invalid-plan",
+        "participants": []
+      }
+    },
+    {
+      "id": "namespace-conflict",
+      "entries": [
+        {
+          "id": "example.parent",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.parent.child",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        }
+      ],
+      "diagnostic": {
+        "code": "registration-refused",
+        "participants": [
+          "example.parent",
+          "example.parent.child"
+        ],
+        "registrationReason": "overlapping-extension-namespace"
+      }
+    },
+    {
+      "id": "known-mapping-conflict",
+      "entries": [
+        {
+          "id": "example.first",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        },
+        {
+          "id": "example.second",
+          "revision": 1,
+          "priority": 0,
+          "peers": []
+        }
+      ],
+      "manifestOverrides": {
+        "example.first": {
+          "blocks": [
+            {
+              "id": "example.first.paragraph",
+              "blockType": "paragraph"
+            }
+          ]
+        },
+        "example.second": {
+          "blocks": [
+            {
+              "id": "example.second.paragraph",
+              "blockType": "paragraph"
+            }
+          ]
+        }
+      },
+      "diagnostic": {
+        "code": "registration-refused",
+        "participants": [
+          "example.first",
+          "example.second"
+        ],
+        "registrationReason": "duplicate-block-mapping"
+      }
+    }
+  ],
+  "priorRecording": {
+    "manifest": {
+      "api": {
+        "major": 1,
+        "minimumMinor": 0,
+        "maximumMinor": 0
+      },
+      "origin": {
+        "kind": "custom",
+        "maintainer": "installed synthetic fixture",
+        "sourceSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "compatibility": {
+        "bindingProfile": "recording-extension-v1",
+        "schema": {
+          "id": "solace.review-core",
+          "version": 1,
+          "validationProfile": "core-validation-v1",
+          "segmentationProfile": "uax29-17.0.0-default-egc"
+        },
+        "portable": {
+          "format": "solace.document",
+          "formatVersion": 1,
+          "encoding": "utf8-json"
+        },
+        "requiredFeatures": [],
+        "optionalFeatures": []
+      },
+      "blocks": [],
+      "commands": [
+        {
+          "id": "example.prior-packed.append",
+          "operations": [
+            "replace-text"
+          ],
+          "propose": "Trusted fixture implementation separately checked, returns literal proposal, not string execution"
+        }
+      ],
+      "renderers": [],
+      "codecs": [],
+      "id": "example.prior-packed",
+      "revision": 1
+    },
+    "context": {
+      "documentId": "doc-packed-resolution-prior",
+      "lineageId": "lineage-packed-resolution-1",
+      "revision": "r0"
+    },
+    "initialProjection": {
+      "rootChildIds": [
+        "P"
+      ],
+      "blocks": [
+        {
+          "id": "P",
+          "type": "paragraph",
+          "headingLevel": 0,
+          "text": "ink",
+          "markRuns": [],
+          "properties": [],
+          "childIds": []
+        }
+      ]
+    },
+    "intent": "append",
+    "proposedCommand": {
+      "context": {
+        "documentId": "doc-packed-resolution-prior",
+        "lineageId": "lineage-packed-resolution-1",
+        "revision": "r0"
+      },
+      "operations": [
+        {
+          "kind": "replace-text",
+          "id": "P",
+          "startByte": 3,
+          "endByte": 3,
+          "text": "!"
+        }
+      ],
+      "selection": {
+        "kind": "unrequested"
+      },
+      "history": {
+        "kind": "command"
+      }
+    },
+    "recordedBindingReply": {
+      "kind": "changed",
+      "context": {
+        "documentId": "doc-packed-resolution-prior",
+        "lineageId": "lineage-packed-resolution-1",
+        "revision": "r1"
+      },
+      "baseRevision": "r0",
+      "changes": {
+        "affectedIds": [
+          "P"
+        ],
+        "rootListChanged": false,
+        "records": [
+          {
+            "kind": "TextSplice",
+            "id": "P",
+            "startByte": 3,
+            "endByte": 3,
+            "insertedText": "!",
+            "markAdjustments": []
+          }
+        ],
+        "selection": {
+          "kind": "unrequested"
+        }
+      }
+    },
+    "rule": "Open prior via genuine public registerExtensions/openRegisteredSession and attachChanges before negative graph planning; graph resolver never receives prior session, diagnostics must be whole-plan refused and no mutation/callback/open/invocation. Repeat reversed input for each finite diagnostic, explicit separate accepted owner command afterwards; dispose once actual. Positive graph uses separate host zero opens/proposals/presentations before any explicit chosen session open."
+  },
+  "expectedObservation": {
+    "positive": {
+      "inputOrders": [
+        [
+          "example.pack-b",
+          "example.pack-end",
+          "example.pack-base",
+          "example.pack-a",
+          "example.pack-opt"
+        ],
+        [
+          "example.pack-opt",
+          "example.pack-a",
+          "example.pack-base",
+          "example.pack-end",
+          "example.pack-b"
+        ]
+      ],
+      "plan": {
+        "order": [
+          {
+            "id": "example.pack-opt",
+            "revision": 1,
+            "priority": 5,
+            "peers": [
+              {
+                "id": "example.pack-absent",
+                "kind": "optional",
+                "minRevision": 1,
+                "maxRevision": 2,
+                "status": "absent",
+                "selectedRevision": null
+              }
+            ]
+          },
+          {
+            "id": "example.pack-base",
+            "revision": 2,
+            "priority": -5,
+            "peers": []
+          },
+          {
+            "id": "example.pack-a",
+            "revision": 4,
+            "priority": 30,
+            "peers": [
+              {
+                "id": "example.pack-base",
+                "kind": "required",
+                "minRevision": 2,
+                "maxRevision": 2,
+                "status": "present",
+                "selectedRevision": 2
+              }
+            ]
+          },
+          {
+            "id": "example.pack-b",
+            "revision": 3,
+            "priority": 30,
+            "peers": [
+              {
+                "id": "example.pack-base",
+                "kind": "required",
+                "minRevision": 1,
+                "maxRevision": 3,
+                "status": "present",
+                "selectedRevision": 2
+              },
+              {
+                "id": "example.pack-opt",
+                "kind": "optional",
+                "minRevision": 1,
+                "maxRevision": 1,
+                "status": "present",
+                "selectedRevision": 1
+              }
+            ]
+          },
+          {
+            "id": "example.pack-end",
+            "revision": 1,
+            "priority": 100,
+            "peers": [
+              {
+                "id": "example.pack-a",
+                "kind": "required",
+                "minRevision": 4,
+                "maxRevision": 4,
+                "status": "present",
+                "selectedRevision": 4
+              },
+              {
+                "id": "example.pack-b",
+                "kind": "required",
+                "minRevision": 3,
+                "maxRevision": 3,
+                "status": "present",
+                "selectedRevision": 3
+              }
+            ]
+          }
+        ]
+      },
+      "registryOrder": [
+        {
+          "id": "example.pack-opt",
+          "revision": 1
+        },
+        {
+          "id": "example.pack-base",
+          "revision": 2
+        },
+        {
+          "id": "example.pack-a",
+          "revision": 4
+        },
+        {
+          "id": "example.pack-b",
+          "revision": 3
+        },
+        {
+          "id": "example.pack-end",
+          "revision": 1
+        }
+      ],
+      "frozenPlanAndNestedRows": true,
+      "inputUnchanged": true,
+      "planningLedger": {
+        "opens": 0,
+        "proposals": 0,
+        "presentations": 0,
+        "ports": []
+      }
+    },
+    "prior": {
+      "context": {
+        "documentId": "doc-packed-resolution-prior",
+        "lineageId": "lineage-packed-resolution-1",
+        "revision": "r0"
+      },
+      "view": {
+        "rootChildIds": [
+          "P"
+        ],
+        "blocks": [
+          {
+            "id": "P",
+            "type": "paragraph",
+            "headingLevel": 0,
+            "text": "ink",
+            "markRuns": [],
+            "properties": [],
+            "childIds": []
+          }
+        ]
+      },
+      "registry": [
+        {
+          "id": "example.prior-packed",
+          "revision": 1
+        }
+      ],
+      "ledgerBefore": {
+        "opens": 1,
+        "proposals": 0,
+        "presentations": 0,
+        "ports": [
+          {
+            "revision": "r0",
+            "captures": 1,
+            "subscribes": 1,
+            "detaches": 0,
+            "releases": 0,
+            "invocations": 0,
+            "commands": []
+          }
+        ]
+      },
+      "refusals": [
+        {
+          "id": "duplicate-id",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "duplicate-extension-id",
+            "participants": [
+              "example.duplicate"
+            ],
+            "revisions": [
+              1,
+              2
+            ]
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "duplicate-peer",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "duplicate-peer-id",
+            "participants": [
+              "example.base",
+              "example.target"
+            ],
+            "owner": "example.target",
+            "peer": "example.base"
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "required-missing",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "missing-required-peer",
+            "participants": [
+              "example.missing",
+              "example.need"
+            ],
+            "owner": "example.need",
+            "peer": "example.missing",
+            "required": {
+              "minRevision": 1,
+              "maxRevision": 2
+            },
+            "selectedRevision": null
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "required-incompatible",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "incompatible-peer-revision",
+            "participants": [
+              "example.base",
+              "example.need"
+            ],
+            "owner": "example.need",
+            "peer": "example.base",
+            "required": {
+              "minRevision": 3,
+              "maxRevision": 4
+            },
+            "selectedRevision": 2
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "optional-present-incompatible",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "incompatible-peer-revision",
+            "participants": [
+              "example.base",
+              "example.opt"
+            ],
+            "owner": "example.opt",
+            "peer": "example.base",
+            "required": {
+              "minRevision": 1,
+              "maxRevision": 1
+            },
+            "selectedRevision": 2
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "actual-scc-not-downstream",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "cycle",
+            "participants": [
+              "example.cycle-a",
+              "example.cycle-b",
+              "example.self"
+            ],
+            "cycles": [
+              [
+                "example.cycle-a",
+                "example.cycle-b"
+              ],
+              [
+                "example.self"
+              ]
+            ]
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "zero-revision",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "invalid-plan",
+            "participants": []
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "reverse-range",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "invalid-plan",
+            "participants": []
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "namespace-conflict",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "registration-refused",
+            "participants": [
+              "example.parent",
+              "example.parent.child"
+            ],
+            "registrationReason": "overlapping-extension-namespace"
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        },
+        {
+          "id": "known-mapping-conflict",
+          "kind": "refused",
+          "diagnostic": {
+            "code": "registration-refused",
+            "participants": [
+              "example.first",
+              "example.second"
+            ],
+            "registrationReason": "duplicate-block-mapping"
+          },
+          "reversedSame": true,
+          "noRegistryOrPlan": true,
+          "priorContextSame": true,
+          "priorViewSame": true,
+          "priorRegistrySame": true,
+          "priorLedgerSame": true
+        }
+      ],
+      "separateAuthorizedCommand": {
+        "request": {
+          "context": {
+            "documentId": "doc-packed-resolution-prior",
+            "lineageId": "lineage-packed-resolution-1",
+            "revision": "r0"
+          },
+          "command": {
+            "context": {
+              "documentId": "doc-packed-resolution-prior",
+              "lineageId": "lineage-packed-resolution-1",
+              "revision": "r0"
+            },
+            "operations": [
+              {
+                "kind": "replace-text",
+                "id": "P",
+                "startByte": 3,
+                "endByte": 3,
+                "text": "!"
+              }
+            ],
+            "selection": {
+              "kind": "unrequested"
+            },
+            "history": {
+              "kind": "command"
+            }
+          }
+        },
+        "outcomeKind": "changed",
+        "actualRecordingReply": {
+          "kind": "changed",
+          "context": {
+            "documentId": "doc-packed-resolution-prior",
+            "lineageId": "lineage-packed-resolution-1",
+            "revision": "r1"
+          },
+          "baseRevision": "r0",
+          "changes": {
+            "affectedIds": [
+              "P"
+            ],
+            "rootListChanged": false,
+            "records": [
+              {
+                "kind": "TextSplice",
+                "id": "P",
+                "startByte": 3,
+                "endByte": 3,
+                "insertedText": "!",
+                "markAdjustments": []
+              }
+            ],
+            "selection": {
+              "kind": "unrequested"
+            }
+          }
+        },
+        "afterContext": {
+          "documentId": "doc-packed-resolution-prior",
+          "lineageId": "lineage-packed-resolution-1",
+          "revision": "r1"
+        },
+        "afterView": {
+          "rootChildIds": [
+            "P"
+          ],
+          "blocks": [
+            {
+              "id": "P",
+              "type": "paragraph",
+              "headingLevel": 0,
+              "text": "ink!",
+              "markRuns": [],
+              "properties": [],
+              "childIds": []
+            }
+          ]
+        },
+        "ledger": {
+          "opens": 1,
+          "proposals": 1,
+          "presentations": 0,
+          "ports": [
+            {
+              "revision": "r1",
+              "captures": 1,
+              "subscribes": 1,
+              "detaches": 0,
+              "releases": 0,
+              "invocations": 1,
+              "commands": [
+                {
+                  "context": {
+                    "documentId": "doc-packed-resolution-prior",
+                    "lineageId": "lineage-packed-resolution-1",
+                    "revision": "r0"
+                  },
+                  "command": {
+                    "context": {
+                      "documentId": "doc-packed-resolution-prior",
+                      "lineageId": "lineage-packed-resolution-1",
+                      "revision": "r0"
+                    },
+                    "operations": [
+                      {
+                        "kind": "replace-text",
+                        "id": "P",
+                        "startByte": 3,
+                        "endByte": 3,
+                        "text": "!"
+                      }
+                    ],
+                    "selection": {
+                      "kind": "unrequested"
+                    },
+                    "history": {
+                      "kind": "command"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "afterDisposeLedger": {
+        "opens": 1,
+        "proposals": 1,
+        "presentations": 0,
+        "ports": [
+          {
+            "revision": "r1",
+            "captures": 1,
+            "subscribes": 1,
+            "detaches": 1,
+            "releases": 1,
+            "invocations": 1,
+            "commands": [
+              {
+                "context": {
+                  "documentId": "doc-packed-resolution-prior",
+                  "lineageId": "lineage-packed-resolution-1",
+                  "revision": "r0"
+                },
+                "command": {
+                  "context": {
+                    "documentId": "doc-packed-resolution-prior",
+                    "lineageId": "lineage-packed-resolution-1",
+                    "revision": "r0"
+                  },
+                  "operations": [
+                    {
+                      "kind": "replace-text",
+                      "id": "P",
+                      "startByte": 3,
+                      "endByte": 3,
+                      "text": "!"
+                    }
+                  ],
+                  "selection": {
+                    "kind": "unrequested"
+                  },
+                  "history": {
+                    "kind": "command"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "entry": {
+      "namedResolverValue": "resolveExtensionPlan",
+      "privateSubpathRefused": true,
+      "exactPublicRuntimeValues": 26,
+      "exactPublicTypes": 116,
+      "packageRoles": 12
+    }
+  },
+  "typeBoundary": {
+    "positiveTypes": [
+      "ExtensionPeer",
+      "ExtensionPlanEntry",
+      "ResolvedExtensionPeer",
+      "ResolvedExtension",
+      "ExtensionPlan",
+      "ExtensionPlanDiagnostic",
+      "ExtensionPlanRefusal",
+      "ExtensionPlanResult"
+    ],
+    "negativeExamples": [
+      "ExtensionPeer.kind cannot be 'peer'",
+      "ExtensionPlanRefusal cannot contain registry/plan as public success",
+      "Unexported private helper or private subpath not installed public surface"
+    ],
+    "scope": "Actual compiler diagnostic IDs may vary; predeclare wrong peer typing/refused private exact semantic boundary, retain actual exact diagnostics."
+  },
+  "exclusions": [
+    "No npm package discovery or auto-install",
+    "No real Rust/WASM/renderer domain extension execution",
+    "No semver beyond positive integer manifest revisions",
+    "No sandbox authority, cross-process registry or S6 full target acceptance"
+  ]
+}
