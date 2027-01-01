@@ -1,5 +1,6 @@
 """Bounded real sandbox Chromium interaction against exact local emitted assets."""
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -49,6 +50,15 @@ OBSERVE = """() => {
 def require(ok, code):
     if not ok:raise BoundaryRefusal(code)
 
+
+def normalized_hex(value):
+    # The actual minified stylesheet can represent opaque RGB in either
+    # CSS shorthand or full hexadecimal; retain the raw CSSOM spelling.
+    if not isinstance(value,str) or not re.fullmatch(r"#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?",value):
+        raise BoundaryRefusal("unexpected-css-hex")
+    digits=value[1:].lower()
+    if len(digits)==3:digits="".join(ch*2 for ch in digits)
+    return "#"+digits
 
 def observe_ax(page, context):
     session=context.new_cdp_session(page)
@@ -100,7 +110,8 @@ def run_browser(browser, assets, bank, output, pin):
         observed={k:raw[k] for k in ("localTheme","siblingTheme","ledger","focus","disabledDraft","tooltipOpen","tooltipText","authoredColor")}
         observed["namedButtons"]=[n["name"] for n in ax["buttons"]]
         actual=observed if transform is None else observed|transform(raw,ax,events)
-        rows.append({"id":id,"actual":actual,"actorEvents":events,"raw":{k:v for k,v in raw.items() if k!="actors"},"accessibility":ax})
+        normalized={name:{k:normalized_hex(v) for k,v in raw[name].items()} for name in ("localTokens","siblingTokens")}
+        rows.append({"id":id,"actual":actual,"actorEvents":events,"raw":{k:v for k,v in raw.items() if k!="actors"},"normalizedTokens":normalized,"accessibility":ax})
         (output/"browser-stages.json").write_text(json.dumps(rows,indent=2)+"\n")
         for k,want in expected[id].items():
             require(actual.get(k)==want,"stage:"+id+":"+k+":"+json.dumps(actual.get(k)))
@@ -109,7 +120,7 @@ def run_browser(browser, assets, bank, output, pin):
                 and raw["documentTheme"]==[None,None],"unrelated-authored-or-theme")
         require(all(v==0 for v in raw["watches"]["count"].values()) and all(v==1 for v in raw["watches"]["calibration"].values()),"no-agent-watchpoints")
         themes=bank["fixture"]["theme"]["expectedTokens"]
-        require(raw["localTokens"]==themes[raw["localTheme"]] and raw["siblingTokens"]==themes[raw["siblingTheme"]],"actual-theme-tokens")
+        require(normalized["localTokens"]==themes[raw["localTheme"]] and normalized["siblingTokens"]==themes[raw["siblingTheme"]],"actual-theme-tokens")
         return raw
     def trusted(events, type_, target=None, key=None):
         return any(e["type"]==type_ and e["trusted"] and (target is None or e["target"]==target) and (key is None or e.get("key")==key) for e in events)

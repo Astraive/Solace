@@ -24,3 +24,14 @@ class BoundaryTest(unittest.TestCase):
             (p/"package.json").write_text(json.dumps({"name":"@ui-sdk/react","version":"0.1.0-beta.25"}))
             with self.assertRaisesRegex(BoundaryRefusal,"version-mismatch"):
                 admit_versions(root,{"@ui-sdk/react":"0.1.0-beta.26"})
+
+class CssRepresentationTest(unittest.TestCase):
+    def test_exact_hex_representation(self):
+        from browser import normalized_hex
+        self.assertEqual(normalized_hex("#fff"),"#ffffff")
+        self.assertEqual(normalized_hex("#111"),"#111111")
+        self.assertEqual(normalized_hex("#AbC"),"#aabbcc")
+        self.assertEqual(normalized_hex("#171717"),"#171717")
+        for invalid in ("#abcd","rgba(255,255,255,1)","white","#12345678",""):
+            with self.assertRaisesRegex(BoundaryRefusal,"unexpected-css-hex"):
+                normalized_hex(invalid)
