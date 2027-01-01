@@ -64,7 +64,8 @@ def main():
         raise SystemExit("fresh-receipt-dir-required")
     out.mkdir()
     receipt={"schema":"solace.wasm-history-browser-run-receipt.v1","scope":SCOPE,
-             "actualStatus":"Not run","productStatus":"Not run","browserClosed":False,"contextClosed":False}
+             "actualStatus":"Not run","productStatus":"Not run","browserClosed":False,"contextClosed":False,
+             "cases":[{"case":name,"status":"Not run","contextClosed":False} for name in ("nested-history","active-typing")]}
     def finish(code):
         (out/"browser-run-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
         return code
@@ -137,13 +138,13 @@ def main():
                     args=browser.new_browser_cdp_session().send("Browser.getBrowserCommandLine")["arguments"]
                     assert browser.version=="156.0.8078.159" and not any("--no-sandbox" in x or "--disable-setuid-sandbox" in x for x in args)
                     receipt.update({"browserVersion":browser.version,"playwrightVersion":"1.62.0","sandboxActualArgsVerified":True})
-                    receipt["cases"]=[]
                     for case,entry,payload in (
                       ("nested-history","runHistory",{"approved":approved,"bank":bank,"inputs":inputs,"pins":pins}),
                       ("active-typing","runActiveTyping",{"approved":approved,"typing":typing,"inputs":inputs}),
                     ):
-                        current={"case":case,"status":"Fail","contextClosed":False};receipt["cases"].append(current)
+                        current=next(x for x in receipt["cases"] if x["case"]==case)
                         ctx=browser.new_context()
+                        current["status"]="Fail"
                         try:
                             def route(r):
                                 if r.request.url.startswith((origin+"/","blob:"+origin+"/")):r.continue_()
@@ -164,18 +165,25 @@ def main():
                             assert not any(x["type"]=="error" for x in console)
                             current["status"]="Pass"
                         finally:ctx.close();current["contextClosed"]=True
-                    receipt["contextClosed"]=all(x["contextClosed"] for x in receipt["cases"])
+                    receipt["contextClosed"]=all(x["contextClosed"] for x in receipt["cases"] if x["status"]!="Not run")
                 finally:browser.close();receipt["browserClosed"]=True
         finally:
             server.shutdown();server.server_close();thread.join(5)
             receipt.update({"localTraffic":traffic,"pageErrors":errors,"console":console,"blockedNonlocalCount":len(blocked),"allRequestsLocal":not blocked and all(x.startswith((origin+"/","blob:"+origin+"/")) for x in requests)})
-        after=source();assert after==before;receipt["sourceAfter"]=after
+        after=source();assert after==before;receipt["sourceAfter"]=after;receipt["sourcePreserved"]=True
         assert V.verify(root,a.approved_record.resolve(),plan)==verified
         receipt["artifactPreserved"]=True
         receipt["actualStatus"]="Pass";receipt["productStatus"]="Pass scoped ordinary history state/replay/explicit resnapshot only"
         return finish(0)
     except Exception as error:
         receipt["failureClass"]=type(error).__name__
+        receipt["contextClosed"]=all(x["contextClosed"] for x in receipt["cases"] if x["status"]!="Not run") and any(x["status"]!="Not run" for x in receipt["cases"])
+        if "sourceBefore" in receipt:
+            try:
+                after=source();receipt["sourceAfter"]=after;receipt["sourcePreserved"]=after==receipt["sourceBefore"]
+                receipt["artifactPreserved"]=V.verify(root,a.approved_record.resolve(),plan)==verified
+            except Exception:
+                receipt["artifactPreserved"]=False
         if isinstance(error,V.Refusal):receipt["failureCode"]=error.code
         matches=re.findall(r"fixture-[a-zA-Z0-9-]+",str(error))
         if matches:receipt["fixtureLabel"]=matches[0]
