@@ -19,9 +19,10 @@ PLAN=V.plan_for_scope(V.HISTORY_SCOPE)
 
 class HistoryArtifact(unittest.TestCase):
     def test_exact_scope_and_legacy_profiles(self):
-        self.assertEqual(len(V.SCOPES),6)
-        self.assertEqual(V.SCOPES[:5],("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1","wasm007-explicit-exchange-v1"))
-        for i,scope in enumerate(V.SCOPES[:5],1):
+        self.assertEqual(len(V.SCOPES),5)
+        self.assertEqual(V.ALL_SCOPES,V.SCOPES+(V.HISTORY_SCOPE,))
+        self.assertEqual(V.SCOPES,("wasm003-bootstrap-v1","wasm004-handles-v1","wasm005-revisioned-dispatch-v1","wasm006-compact-patches-v1","wasm007-explicit-exchange-v1"))
+        for i,scope in enumerate(V.SCOPES,1):
             plan=V.plan_for_scope(scope)
             self.assertEqual(plan["staticManifest"]["abiRevision"],i)
             self.assertEqual(plan["cargoFlags"],V.PLAN["cargoFlags"])
@@ -59,7 +60,7 @@ class HistoryArtifact(unittest.TestCase):
         for w,d in [(WRAPPER+b"\n",TYPES),(WRAPPER,TYPES+b"\n")]:
             with self.assertRaisesRegex(RuntimeError,"history-wrapper-source-identity"):
                 D.derive(w,d,PLAN,"a"*64,"b"*40)
-        for p in [V.plan_for_scope(s) for s in V.SCOPES[:5]]+[V.parity_fixture_plan(),V.boundary_cost_fixture_plan()]:
+        for p in [V.plan_for_scope(s) for s in V.SCOPES]+[V.parity_fixture_plan(),V.boundary_cost_fixture_plan()]:
             with self.assertRaisesRegex(RuntimeError,"history-wrapper-scope"):
                 D.derive(WRAPPER,TYPES,p,"a"*64,"b"*40)
         with self.assertRaisesRegex(RuntimeError,"history-wrapper-pair"):

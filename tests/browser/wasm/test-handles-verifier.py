@@ -22,7 +22,7 @@ def refused(case,reason):
     except v.Refusal as e:
         assert e.code==reason,e.code;return
     raise AssertionError("wrong scope accepted")
-plans=[v.plan_for_scope(scope) for scope in v.SCOPES]
+plans=[v.plan_for_scope(scope) for scope in v.ALL_SCOPES]
 assert len(plans)==6
 manifests=[manifest(plan) for plan in plans]
 assert len({v.approved_schema(plan) for plan in plans})==len(plans)

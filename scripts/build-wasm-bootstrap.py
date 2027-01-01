@@ -71,7 +71,7 @@ def main(*, parity_fixture: bool = False, boundary_cost_fixture: bool = False)->
     for n in ("receipt-dir","toolchain-dir","wasm-bindgen-bin","bun-bin","cargo-cache-dir"):
         p.add_argument("--"+n,type=Path,required=True)
     if not parity_fixture and not boundary_cost_fixture:
-        p.add_argument("--scope",choices=V.SCOPES,default=V.SCOPES[0])
+        p.add_argument("--scope",choices=V.ALL_SCOPES,default=V.SCOPES[0])
     a=p.parse_args()
     PLAN=V.boundary_cost_fixture_plan() if boundary_cost_fixture else V.parity_fixture_plan() if parity_fixture else V.plan_for_scope(a.scope)
     scope=PLAN["staticManifest"]["scope"]
