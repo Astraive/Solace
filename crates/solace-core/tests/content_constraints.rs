@@ -1480,3 +1480,616 @@ fn ordinary_routes_remain_default_off_without_constraint_authority() {
         session.history_summary().undo_groups
     );
 }
+
+// CORE-032 Stage C original independent bank 29,402 bytes SHA256
+// 6ed901f1fa164612e83ed3435f2e351e0bab44dfe1afc4c68eafb84189b8d109.
+// Separate fixed schema authority, same known native model/profile. Prior
+// Stage A and local Stage B tests above remain intact and distinct.
+use solace_core::content_constraints::{NativeCalloutSchema, NativeConstraintAdmissionError};
+
+fn sc_identity() -> SchemaIdentity {
+    SchemaIdentity::new("solace.native-callout", 1).unwrap()
+}
+fn sc_document() -> DocumentId {
+    DocumentId::new("original-callout-stage-c").unwrap()
+}
+fn sc_rows(with_title: bool, final_shape: bool) -> Vec<SchemaBlockInput> {
+    let mut rows = vec![sb_group("C", if with_title { &["T", "B"] } else { &["B"] })];
+    if with_title {
+        rows.push(sb_text("T", "Title", Some(2)));
+    }
+    if final_shape {
+        rows.extend([
+            sb_group("B", &["P", "Q", "N"]),
+            sb_text("P", "body!", None),
+            sb_text("Q", "nest", None),
+            sb_group("N", &["R"]),
+            sb_text("R", "next", None),
+        ]);
+    } else {
+        rows.extend([
+            sb_group("B", &["P", "N"]),
+            sb_text("P", "body", None),
+            sb_group("N", &["Q"]),
+            sb_text("Q", "nest", None),
+        ]);
+    }
+    rows
+}
+fn sc_admit_native(
+    schema: &NativeCalloutSchema,
+    rows: Vec<SchemaBlockInput>,
+    revision: u64,
+) -> Result<ConstrainedTransactionSession, NativeConstraintAdmissionError> {
+    schema.admit_session(sc_document(), sb_revision(revision), vec![id("C")], rows)
+}
+fn sc_admit_ordinary(rows: Vec<SchemaBlockInput>, revision: u64) -> Arc<SchemaBoundSnapshot> {
+    SchemaRegistry::new(vec![SchemaDefinition::review_core()])
+        .unwrap()
+        .bind(
+            &SchemaIdentity::new("solace.review-core", 1).unwrap(),
+            CORE_VALIDATION_PROFILE,
+        )
+        .unwrap()
+        .admit_document(sc_document(), sb_revision(revision), vec![id("C")], rows)
+        .unwrap()
+        .snapshot()
+}
+fn sc_model(s: &DocumentSnapshot, revision: u64, expected: &[SbRow]) {
+    assert_eq!(s.document_id(), &sc_document());
+    assert_eq!(s.revision(), sb_revision(revision));
+    assert_eq!(s.root_child_ids(), &[id("C")]);
+    assert_eq!(s.blocks().len(), expected.len());
+    for (b, &(name, kind, text, level, children)) in s.blocks().iter().zip(expected) {
+        assert_eq!(b.id(), &id(name));
+        assert_eq!(b.block_type(), kind);
+        assert_eq!(b.text(), text);
+        let props = level
+            .map(|level| BlockProperties::Heading {
+                level: HeadingLevel::new(level).unwrap(),
+            })
+            .unwrap_or(BlockProperties::Empty);
+        assert_eq!(b.properties(), props);
+        assert_eq!(sb_id_names(b.child_ids()), children);
+        assert!(b.rich_text().is_none_or(|r| r.runs().is_empty()));
+    }
+}
+fn sc_view(view: &ConstrainedSnapshotView, revision: u64, expected: &[SbRow]) {
+    assert_eq!(view.schema_identity(), &sc_identity());
+    assert_eq!(view.validation_profile(), CORE_VALIDATION_PROFILE);
+    sc_model(view.model(), revision, expected);
+}
+fn sc_state(
+    s: &ConstrainedTransactionSession,
+    initial: &TransactionContext,
+    revision: u64,
+    final_shape: bool,
+) {
+    sc_view(
+        &s.view(),
+        revision,
+        if final_shape { SB_FINAL } else { SB_INITIAL },
+    );
+    let c = s.context();
+    assert!(c.same_lineage(initial));
+    assert_eq!(c.document_id, sc_document());
+    assert_eq!(c.schema_identity, sc_identity());
+    assert_eq!(c.validation_profile, CORE_VALIDATION_PROFILE);
+    assert_eq!(c.base_revision, sb_revision(revision));
+    let h = s.history_summary();
+    assert_eq!(
+        (h.undo_groups, h.redo_groups),
+        match revision {
+            0 => (0, 0),
+            2 => (0, 1),
+            _ => (1, 0),
+        }
+    );
+    assert_eq!(
+        (h.barrier, h.evicted_through, h.typing_active),
+        (None, None, false)
+    );
+    let top = if revision == 2 {
+        s.redo_top()
+    } else {
+        s.undo_top()
+    };
+    if revision == 0 {
+        assert!(top.is_none() && s.redo_top().is_none());
+        assert_eq!(h.logical_bytes, 0);
+    } else {
+        let actual = top.unwrap();
+        assert_eq!(
+            (
+                actual.first_revision,
+                actual.last_revision,
+                actual.transactions
+            ),
+            (sb_revision(1), sb_revision(1), 1)
+        );
+        assert_eq!(h.logical_bytes, actual.logical_bytes);
+        assert!(actual.logical_bytes > 0);
+        assert!(if revision == 2 {
+            s.undo_top().is_none()
+        } else {
+            s.redo_top().is_none()
+        });
+    }
+    assert_eq!(s.history_handoffs().entries().len(), revision as usize);
+    assert_eq!(s.outbound_handoffs().entries().len(), revision as usize);
+    assert!(s.history_handoffs().barrier().is_none());
+    assert!(s.history_handoffs().evicted_through().is_none());
+    assert!(s.outbound_handoffs().gap().is_none());
+    assert_eq!(s.is_retired_id(&id("R")), revision == 2);
+    for name in SB_IDS.into_iter().chain(["S7"]).filter(|n| *n != "R") {
+        assert!(!s.is_retired_id(&id(name)));
+    }
+    println!(
+        "CORE032C_STATE schema={} version={} profile={} revision={} undo={} redo={} history={} outbound={} retireR={}",
+        c.schema_identity.id(),
+        c.schema_identity.version(),
+        c.validation_profile,
+        u64::from_le_bytes(c.base_revision.bridge_v1_bytes()),
+        h.undo_groups,
+        h.redo_groups,
+        s.history_handoffs().entries().len(),
+        s.outbound_handoffs().entries().len(),
+        s.is_retired_id(&id("R"))
+    );
+}
+fn sc_direct_refused(
+    schema: &NativeCalloutSchema,
+    label: &str,
+    rows: Vec<SchemaBlockInput>,
+    expected: NativeConstraintAdmissionError,
+) {
+    let actual = sc_admit_native(schema, rows, 0).err().unwrap();
+    assert_eq!(actual, expected, "{label}");
+    println!("CORE032C_DIRECT {label} actual={actual:?}");
+}
+fn sc_constraint_refused(
+    s: &mut ConstrainedTransactionSession,
+    label: &str,
+    ops: Vec<Operation>,
+    expected: Diagnostic,
+) {
+    let held = SbHeld::capture(s);
+    let actual = s.apply(sb_batch(s.context(), ops)).err().unwrap();
+    assert_eq!(
+        actual,
+        ConstraintSessionError::Constraint(expected),
+        "{label}"
+    );
+    held.assert_unchanged(s);
+    assert_eq!(s.view().schema_identity(), &sc_identity());
+    println!("CORE032C_CASE {label} actual={actual:?} unchanged=true");
+}
+fn sc_core_refused(
+    s: &mut ConstrainedTransactionSession,
+    label: &str,
+    c: TransactionContext,
+    expected: (&str, &str, Option<usize>),
+    ops: Vec<Operation>,
+) {
+    let held = SbHeld::capture(s);
+    let actual = s.apply(sb_batch(c, ops)).err().unwrap();
+    let ConstraintSessionError::Core(TransactionError::Rejected(diag)) = actual else {
+        panic!("{label}: {actual:?}")
+    };
+    assert_eq!(
+        (diag.class(), diag.reason(), diag.operation_index()),
+        expected
+    );
+    assert_eq!(diag.profile(), CORE_VALIDATION_PROFILE);
+    held.assert_unchanged(s);
+    assert_eq!(s.view().schema_identity(), &sc_identity());
+    println!(
+        "CORE032C_CASE {label} actual=Core({},{},{:?}) unchanged=true",
+        diag.class(),
+        diag.reason(),
+        diag.operation_index()
+    );
+}
+#[test]
+fn fixed_native_schema_direct_admission_and_reserved_registry_controls() {
+    let schema = NativeCalloutSchema::new().unwrap();
+    let missing = sb_diagnostic((
+        Reason::MissingRequiredSlot,
+        Some(1),
+        Some(0),
+        Some(0),
+        Some(0),
+    ));
+    sc_direct_refused(
+        &schema,
+        "native-fixed-missing-title",
+        sc_rows(false, false),
+        NativeConstraintAdmissionError::Constraint(missing),
+    );
+    let mut empty = sc_rows(true, false);
+    empty[1] = sb_text("T", "", Some(2));
+    sc_direct_refused(
+        &schema,
+        "native-fixed-empty-title",
+        empty,
+        NativeConstraintAdmissionError::Constraint(sb_diagnostic((
+            Reason::TitleTextRequired,
+            Some(4),
+            None,
+            Some(1),
+            None,
+        ))),
+    );
+    let mut swapped = sc_rows(true, false);
+    swapped[0] = sb_group("C", &["B", "T"]);
+    sc_direct_refused(
+        &schema,
+        "native-fixed-swapped-title-body",
+        swapped,
+        NativeConstraintAdmissionError::Constraint(missing),
+    );
+    let mut cap = sc_rows(true, false);
+    cap[2] = sb_group(
+        "B",
+        &["P", "S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "N"],
+    );
+    for n in ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"] {
+        cap.push(sb_text(n, "extra", None));
+    }
+    sc_direct_refused(
+        &schema,
+        "native-fixed-body-overcap",
+        cap,
+        NativeConstraintAdmissionError::Constraint(sb_diagnostic((
+            Reason::CardinalityExceeded,
+            Some(0),
+            Some(0),
+            Some(2),
+            Some(8),
+        ))),
+    );
+    let mut unknown = sc_rows(true, false);
+    unknown[3].block_type = "unadmitted-type".into();
+    sc_direct_refused(
+        &schema,
+        "native-fixed-ordinary-unknown-block-type",
+        unknown,
+        NativeConstraintAdmissionError::Ordinary(DocumentAdmissionError::Schema(
+            SchemaError::UnknownBlockType,
+        )),
+    );
+    let mut spoof = SchemaDefinition::review_core();
+    spoof.identity = sc_identity();
+    assert_eq!(
+        SchemaRegistry::new(vec![spoof]).err(),
+        Some(SchemaError::InvalidSchemaRule)
+    );
+    println!("CORE032C_DIRECT generic-registry-reserved-identity-spoof actual=InvalidSchemaRule");
+    let review = SchemaRegistry::new(vec![SchemaDefinition::review_core()]).unwrap();
+    assert_eq!(
+        review.bind(&sc_identity(), CORE_VALIDATION_PROFILE).err(),
+        Some(SchemaError::UnsupportedSchema)
+    );
+    println!(
+        "CORE032C_DIRECT review-only-registry-fixed-native-bind-refused actual=UnsupportedSchema"
+    );
+    let ordinary = sc_admit_ordinary(sc_rows(false, false), 0);
+    assert_eq!(
+        ordinary.schema_identity(),
+        &SchemaIdentity::new("solace.review-core", 1).unwrap()
+    );
+    assert_eq!(ordinary.validation_profile(), CORE_VALIDATION_PROFILE);
+    sc_model(ordinary.model(), 0, SB_MISSING_TITLE);
+    assert!(ordinary.model().lookup(&id("T")).is_err());
+    println!(
+        "CORE032C_DIRECT ordinary-admission-still-default-off actual_schema={} missing_title=true",
+        ordinary.schema_identity().id()
+    );
+}
+#[test]
+fn fixed_native_bound_policy_retained_across_real_candidate_and_replay_mint() {
+    let schema = NativeCalloutSchema::new().unwrap();
+    let mut s = sc_admit_native(&schema, sc_rows(true, false), 0).unwrap();
+    let c0 = s.context();
+    sc_state(&s, &c0, 0, false);
+    let r0 = s.view();
+    drop(schema);
+    println!(
+        "CORE032C_DIRECT native-fixed-admit-valid actual_schema={} version={} profile={} revision=0 owner_dropped=true",
+        r0.schema_identity().id(),
+        r0.schema_identity().version(),
+        r0.validation_profile()
+    );
+
+    let primary = s
+        .apply_with_selection(
+            sb_batch(
+                c0.clone(),
+                vec![
+                    sb_move("T", "C", 1),
+                    sb_move("T", "C", 0),
+                    sb_append("P", 4, "!"),
+                    sb_insert("R", "N", 1, "next"),
+                    sb_move("Q", "B", 1),
+                ],
+            ),
+            sb_caret(&c0, 4),
+        )
+        .unwrap();
+    let c1 = s.context();
+    sb_assert_caret(primary.selection(), &c1, 5);
+    let TransactionOutcome::Changed(actual) = primary.transaction() else {
+        panic!("expected real changed")
+    };
+    sb_transition(&s, actual, 0);
+    sb_same_context(actual.context(), &c0);
+    let effects: Vec<_> = actual
+        .effects()
+        .iter()
+        .map(|e| {
+            let (kind, row) = match &e.effect {
+                OperationEffect::Move { id, .. } => ("Move", id),
+                OperationEffect::TextSplice { id, .. } => ("TextSplice", id),
+                OperationEffect::Insert { id, .. } => ("Insert", id),
+                _ => panic!("unexpected effect"),
+            };
+            (e.operation_index, kind, row.as_str())
+        })
+        .collect();
+    assert_eq!(
+        effects,
+        [
+            (0, "Move", "T"),
+            (1, "Move", "T"),
+            (2, "TextSplice", "P"),
+            (3, "Insert", "R"),
+            (4, "Move", "Q")
+        ]
+    );
+    let compact = actual.change_set().unwrap();
+    assert_eq!(
+        sb_id_names(compact.affected_block_ids()),
+        ["T", "C", "P", "R", "N", "Q", "B"]
+    );
+    assert!(!compact.root_list_changed());
+    assert_eq!(compact.records().count(), 5);
+    sc_state(&s, &c0, 1, true);
+    sc_view(&r0, 0, SB_INITIAL);
+    let r1 = s.view();
+    let group = s.undo_top().unwrap();
+    println!("CORE032C_CASE valid-final-command actual=Changed effects={effects:?} caret=5");
+    let held = SbHeld::capture(&s);
+    let nochange = s
+        .apply(sb_batch(
+            c1.clone(),
+            vec![sb_move("T", "C", 1), sb_move("T", "C", 0)],
+        ))
+        .unwrap();
+    match nochange {
+        TransactionOutcome::NoChange { context, revision } => {
+            sb_same_context(&context, &c1);
+            assert_eq!(revision, sb_revision(1));
+        }
+        TransactionOutcome::Changed(_) => panic!("net-zero emitted"),
+    }
+    held.assert_unchanged(&s);
+    println!("CORE032C_CASE net-zero-structural actual=NoChange unchanged=true");
+    let missing = sb_diagnostic((
+        Reason::MissingRequiredSlot,
+        Some(1),
+        Some(0),
+        Some(0),
+        Some(0),
+    ));
+    sc_constraint_refused(
+        &mut s,
+        "valid-edit-then-final-delete-title",
+        vec![sb_append("P", 5, "?"), sb_delete("T")],
+        missing,
+    );
+    sc_constraint_refused(
+        &mut s,
+        "empty-required-title",
+        vec![sb_replace("T", 0, 5, "")],
+        sb_diagnostic((Reason::TitleTextRequired, Some(4), None, Some(1), None)),
+    );
+    sc_constraint_refused(
+        &mut s,
+        "swap-required-title-body",
+        vec![sb_move("T", "C", 1)],
+        missing,
+    );
+    sc_constraint_refused(
+        &mut s,
+        "paragraph-after-nested",
+        vec![sb_move("P", "B", 2)],
+        sb_diagnostic((Reason::UnexpectedChild, Some(0), None, Some(2), Some(2))),
+    );
+    let extra = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"];
+    sc_constraint_refused(
+        &mut s,
+        "ninth-body-paragraph",
+        extra
+            .iter()
+            .enumerate()
+            .map(|(i, n)| sb_insert(n, "B", i + 2, "extra"))
+            .collect(),
+        sb_diagnostic((
+            Reason::CardinalityExceeded,
+            Some(0),
+            Some(0),
+            Some(2),
+            Some(8),
+        )),
+    );
+    for n in extra {
+        assert!(s.view().model().lookup(&id(n)).is_err());
+        assert!(!s.is_retired_id(&id(n)));
+    }
+    sc_core_refused(
+        &mut s,
+        "late-core-offset-outside",
+        c1.clone(),
+        ("invalid-range", "offset-outside-text", Some(1)),
+        vec![sb_append("P", 5, "?"), sb_append("P", 999, "x")],
+    );
+    sc_core_refused(
+        &mut s,
+        "stale-original-context",
+        c0.clone(),
+        ("stale-revision", "base-revision-mismatch", None),
+        vec![sb_append("P", 5, "?")],
+    );
+    let foreign_schema = NativeCalloutSchema::new().unwrap();
+    let foreign = sc_admit_native(&foreign_schema, sc_rows(true, true), 1).unwrap();
+    let cf = foreign.context();
+    assert!(!cf.same_lineage(&c1));
+    assert_eq!(
+        (
+            cf.document_id.clone(),
+            cf.schema_identity.clone(),
+            cf.validation_profile.clone(),
+            cf.base_revision
+        ),
+        (
+            c1.document_id.clone(),
+            c1.schema_identity.clone(),
+            c1.validation_profile.clone(),
+            c1.base_revision
+        )
+    );
+    sc_core_refused(
+        &mut s,
+        "foreign-same-lexical-owner",
+        cf.clone(),
+        ("invalid-target", "wrong-document", None),
+        vec![sb_append("P", 5, "?")],
+    );
+    let ordinary = TransactionSession::new(sc_admit_ordinary(sc_rows(true, true), 1));
+    let review = ordinary.context();
+    assert_eq!(
+        (
+            review.document_id.clone(),
+            review.base_revision,
+            review.validation_profile.clone()
+        ),
+        (
+            c1.document_id.clone(),
+            c1.base_revision,
+            c1.validation_profile.clone()
+        )
+    );
+    assert_ne!(review.schema_identity, c1.schema_identity);
+    sc_core_refused(
+        &mut s,
+        "native-owner-rejects-review-context",
+        review,
+        ("schema-mismatch", "unsupported-schema", None),
+        vec![sb_append("P", 5, "?")],
+    );
+    // Separate explicit cross-scope attempts, each gets real native refusal.
+    sc_core_refused(
+        &mut s,
+        "native-owner-rejects-foreign-same-schema",
+        cf,
+        ("invalid-target", "wrong-document", None),
+        vec![sb_append("P", 5, "?")],
+    );
+    sc_core_refused(
+        &mut s,
+        "native-owner-rejects-stale-context",
+        c0.clone(),
+        ("stale-revision", "base-revision-mismatch", None),
+        vec![sb_append("P", 5, "?")],
+    );
+    held.assert_unchanged(&s);
+    sc_view(&r0, 0, SB_INITIAL);
+    sc_view(&r1, 1, SB_FINAL);
+    let before = SbHeld::capture(&s);
+    let UndoOutcome::Restored(undo) = s.undo(c1).unwrap() else {
+        panic!("expected real undo")
+    };
+    sb_assert_caret(undo.selection(), &s.context(), 4);
+    let TransactionOutcome::Changed(u) = undo.transaction() else {
+        panic!("missing undo replay")
+    };
+    sb_transition(&s, u, 1);
+    assert_eq!(u.context().schema_identity, sc_identity());
+    assert!(u.effects().is_empty());
+    assert_eq!(
+        u.change_set().err(),
+        Some(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    );
+    let j = u.history_replay().unwrap();
+    assert_eq!(
+        (
+            j.direction(),
+            j.transaction_count(),
+            j.record_count(),
+            j.root_touched()
+        ),
+        (HistoryDirection::Undo, 1, 5, false)
+    );
+    assert_eq!(
+        sb_id_names(j.affected_ids()),
+        ["Q", "N", "B", "R", "P", "T", "C"]
+    );
+    sc_state(&s, &c0, 2, false);
+    assert_eq!(s.redo_top(), Some(group));
+    assert!(Arc::ptr_eq(
+        &before.history_rows[0],
+        &s.history_handoffs().entries()[0]
+    ));
+    assert!(Arc::ptr_eq(
+        &before.outbound_rows[0],
+        &s.outbound_handoffs().entries()[0]
+    ));
+    let r2 = s.view();
+    println!(
+        "CORE032C_CASE real-undo replay={:?} count={} affected={:?} caret=4",
+        j.direction(),
+        j.record_count(),
+        sb_id_names(j.affected_ids())
+    );
+    let UndoOutcome::Restored(redo) = s.redo(s.context()).unwrap() else {
+        panic!("expected real redo")
+    };
+    sb_assert_caret(redo.selection(), &s.context(), 5);
+    let TransactionOutcome::Changed(d) = redo.transaction() else {
+        panic!("missing redo replay")
+    };
+    sb_transition(&s, d, 2);
+    assert_eq!(d.context().schema_identity, sc_identity());
+    assert!(d.effects().is_empty());
+    assert_eq!(
+        d.change_set().err(),
+        Some(ChangeSetUnavailable::SpecializedMappingRequiresResnapshot)
+    );
+    let j = d.history_replay().unwrap();
+    assert_eq!(
+        (
+            j.direction(),
+            j.transaction_count(),
+            j.record_count(),
+            j.root_touched()
+        ),
+        (HistoryDirection::Redo, 1, 5, false)
+    );
+    assert_eq!(
+        sb_id_names(j.affected_ids()),
+        ["T", "C", "P", "N", "R", "Q", "B"]
+    );
+    sc_state(&s, &c0, 3, true);
+    assert_eq!(s.undo_top(), Some(group));
+    assert!(Arc::ptr_eq(u, &s.history_handoffs().entries()[1]));
+    assert!(Arc::ptr_eq(u, &s.outbound_handoffs().entries()[1]));
+    sc_view(&r0, 0, SB_INITIAL);
+    sc_view(&r1, 1, SB_FINAL);
+    sc_view(&r2, 2, SB_INITIAL);
+    println!(
+        "CORE032C_CASE real-redo replay={:?} count={} affected={:?} caret=5",
+        j.direction(),
+        j.record_count(),
+        sb_id_names(j.affected_ids())
+    );
+}
