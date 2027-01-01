@@ -451,7 +451,7 @@
   },
   "reviews": {
     "actual": "Independent Release actual readback PASS before metadata-only seal as confirmed by root. Additional final immutable independent review required before publication.",
-    "preRuntime": "QA and Release independently reviewed exact RED test/design before the root-authorized same source write; Release (and QA separately) independently reviewed exact prospective source before sole named native GREEN."
+    "preRuntime": "QA and Release independently reviewed exact RED test/design before the root-authorized same source write. Release independent exact prospective source PASS fulfilled the root gate before sole named native GREEN; QA separately reviewed the same immutable source as PASS, with that message received after actual GREEN began."
   },
   "safeActualMarkers": {
     "bytes": 14247,
