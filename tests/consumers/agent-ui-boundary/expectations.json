@@ -1,0 +1,736 @@
+{
+  "schema": "solace.agent001.independent-no-agent-ui-boundary-expectations.v1",
+  "issue": 413,
+  "ticket": "AGENT-001",
+  "status": "Expected-only independent current preflight; runtime Not run.",
+  "acceptedBasis": {
+    "revision": "2582f659b07e613611c82dc50c8eb3bdd21c17a2",
+    "tree": "7e16ac101168effa2562fb237230a633acb5da29",
+    "reason": "Fresh actual current after separately accepted WASM-only support; all 87 prior measured UI source pins exactly unchanged. Future UI package/owner drift requires separate explicit current admission and reproof.",
+    "pins": {
+      "docs/architecture/sdk-and-adapters.md": {
+        "bytes": 8867,
+        "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/architecture/workspace-and-sync.md": {
+        "bytes": 3355,
+        "sha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d"
+      },
+      "docs/architecture/decisions/workspace-boundaries.md": {
+        "bytes": 12459,
+        "sha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "docs/architecture/mobile-host-contract.md": {
+        "bytes": 19948,
+        "sha256": "d45a6ed9f991881d95ad8613119c1acde77bc4109c18e974b4ac82f730a2ad1a"
+      },
+      "docs/integrations/ai-mcp-scope.md": {
+        "bytes": 30754,
+        "sha256": "69b84d7fc5eb47ab0bea3fa37dbcbb070832b404abbb79effc805f7690aba249"
+      },
+      "docs/architecture/mcp-sdk-boundary.md": {
+        "bytes": 30412,
+        "sha256": "6f79069cb02a8ff6044a4c21e76ee9401f4bbe584c4a29753032378268383bdb"
+      },
+      "docs/quality/target-matrix.md": {
+        "bytes": 15051,
+        "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1747,
+        "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+      },
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "tests/consumers/ui-only/evidence/tooltip-current/consumer-receipt.json.gz": {
+        "bytes": 37308,
+        "sha256": "daf0e9d906d48a1198d513134cb09fb736ee47902ba36e285fad5947c690249e"
+      },
+      "tests/consumers/ui-only/evidence/tooltip-current/qualification-v1.json": {
+        "bytes": 25567,
+        "sha256": "cf7c7fdd07cbb61a529abbce2a96191c42b76d15b733c3114567999c9f165e8e"
+      }
+    }
+  },
+  "historicalActualTooltipPackage": {
+    "source": {
+      "revision": "54e47fbe8eb10aaea24ba927febd3ead5ed3c890",
+      "tree": "e05979eeebd08fe5d2a2230dbd4a8752b89fdc6d",
+      "pins": {
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "docs/architecture/monorepo-layout.md": {
+          "bytes": 5481,
+          "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+        },
+        "docs/design/monochrome-token-contract.md": {
+          "bytes": 7980,
+          "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+        },
+        "docs/standards/design-system.md": {
+          "bytes": 3839,
+          "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+        },
+        "package.json": {
+          "bytes": 471,
+          "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1747,
+          "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+        },
+        "packages/ui/src/Button.tsx": {
+          "bytes": 3210,
+          "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+        },
+        "packages/ui/src/Checkbox.tsx": {
+          "bytes": 897,
+          "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+        },
+        "packages/ui/src/Dialog.tsx": {
+          "bytes": 7139,
+          "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+        },
+        "packages/ui/src/IconButton.tsx": {
+          "bytes": 390,
+          "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+        },
+        "packages/ui/src/NotificationRegion.tsx": {
+          "bytes": 3016,
+          "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+        },
+        "packages/ui/src/Popover.tsx": {
+          "bytes": 9090,
+          "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+        },
+        "packages/ui/src/StatusMessage.tsx": {
+          "bytes": 1573,
+          "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+        },
+        "packages/ui/src/ThemeProvider.tsx": {
+          "bytes": 1766,
+          "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+        },
+        "packages/ui/src/ToggleButton.tsx": {
+          "bytes": 833,
+          "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+        },
+        "packages/ui/src/Toolbar.tsx": {
+          "bytes": 11200,
+          "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+        },
+        "packages/ui/src/buttons.css": {
+          "bytes": 2955,
+          "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+        },
+        "packages/ui/src/buttons.tsx": {
+          "bytes": 144,
+          "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+        },
+        "packages/ui/src/dialog.css": {
+          "bytes": 2123,
+          "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+        },
+        "packages/ui/src/notification-state.ts": {
+          "bytes": 4574,
+          "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+        },
+        "packages/ui/src/popover.css": {
+          "bytes": 2501,
+          "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+        },
+        "packages/ui/src/selection-control.tsx": {
+          "bytes": 774,
+          "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+        },
+        "packages/ui/src/selection-controls.css": {
+          "bytes": 1887,
+          "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+        },
+        "packages/ui/src/selection-controls.tsx": {
+          "bytes": 289,
+          "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+        },
+        "packages/ui/src/status.css": {
+          "bytes": 2575,
+          "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+        },
+        "packages/ui/src/status.tsx": {
+          "bytes": 470,
+          "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+        },
+        "packages/ui/src/theme.css": {
+          "bytes": 948,
+          "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+        },
+        "packages/ui/src/token-data.ts": {
+          "bytes": 1783,
+          "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+        },
+        "packages/ui/src/tokens.ts": {
+          "bytes": 2927,
+          "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+        },
+        "packages/ui/src/toolbar.css": {
+          "bytes": 2742,
+          "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+        },
+        "packages/ui/tsconfig.json": {
+          "bytes": 292,
+          "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+        },
+        "packages/ui/tsconfig.test.json": {
+          "bytes": 131,
+          "sha256": "1d340f752656a9a55edba68d890cf16f8680fba75aa81dcd5ae6b74da49163fd"
+        },
+        "packages/ui/tsconfig.web-test.json": {
+          "bytes": 1005,
+          "sha256": "df3b2b647e56dccac7a77e9aaa2fabc8f81643417a9a2d9991f1475cba7bfda5"
+        },
+        "packages/ui/tsconfig.web.json": {
+          "bytes": 422,
+          "sha256": "3a913da68e9478b15210eedc96754699260f00e1940a431fcc371d4f33e157ff"
+        },
+        "packages/ui/src/Tooltip.tsx": {
+          "bytes": 2635,
+          "sha256": "84a5b764317693334989748c14c5f0216bb2f81852ce00ee8abcb07a80b5f721"
+        },
+        "packages/ui/src/tooltip.css": {
+          "bytes": 1817,
+          "sha256": "1e9a82326147e9061bdda43b90c87cb617a0506ed598a4819ecb28c05e6ca25c"
+        },
+        "packages/ui/tests/tooltip-focus/README.md": {
+          "bytes": 3106,
+          "sha256": "dd5c179bf7d167d0b48b00b07170cd915ef3def6e901c84f8c321eb18834b0c3"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/actual-logs.json": {
+          "bytes": 3946,
+          "sha256": "b4310fa51f3250b44c86e709e8cdc54c909211697926ed71846879856107ca2c"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-bottom.png": {
+          "bytes": 13385,
+          "sha256": "e2cfd90c44095f7853916939970e716aef5535d226ffbc3741f86751cc391552"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-left.png": {
+          "bytes": 10486,
+          "sha256": "bff80b5480a5a369b02034fe8c1924de46ec7fb06a1447bd927273deb272f896"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-right.png": {
+          "bytes": 10774,
+          "sha256": "1db975e5fa4750e47043937d2bba6d87a277d6fa5dc53a82a9063fe0d3595ca0"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-top.png": {
+          "bytes": 11577,
+          "sha256": "5f1c0a6813abb8f6d8c6f21eec047680ad2dd4535030746b1f330dc70c359c80"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/forced-reduced.png": {
+          "bytes": 14822,
+          "sha256": "29a571cc1d79cddb7af6bdb89626998d232a14ec62e40edd08322e96d498b39f"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/metafile.json.gz": {
+          "bytes": 4023,
+          "sha256": "1e80846171fb505c00383d81cceec360d307785ab17622c576f411b25f22bade"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/pointer-review-reveal.png": {
+          "bytes": 15549,
+          "sha256": "70f0f705029a159337f3b94ce92ebdae8cb1f787cded8057cd1274999a6f5844"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/qualification-v1.json": {
+          "bytes": 17551,
+          "sha256": "a9d064d6cb356a95f201c12fea36c2c522b55e9c31deca6f93b002e40e6da423"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/receipt.json.gz": {
+          "bytes": 11293,
+          "sha256": "87457c0ba7f747f8f38f798a98428ed8117510047514967021771b08e00a805c"
+        },
+        "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/tab-save-open.png": {
+          "bytes": 15292,
+          "sha256": "f47a7b527837d2b7de47a78b6f212528048609609da8ec00b268760020a94dda"
+        },
+        "packages/ui/tests/tooltip-focus/fixture.html": {
+          "bytes": 1359,
+          "sha256": "7698c4cc5ce6c66ed1c3d9d4847d2b7a626b0a919104d206b13a8ebb075311a5"
+        },
+        "packages/ui/tests/tooltip-focus/fixture.tsx": {
+          "bytes": 3936,
+          "sha256": "fa6e9883350a199aaf6ccd4d58affd5f395e25411295598c4e87f17ffa5d9a71"
+        },
+        "packages/ui/tests/tooltip-focus/independent-expectation-v1.json": {
+          "bytes": 16025,
+          "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+        },
+        "packages/ui/tests/tooltip-focus/run-tooltip-browser.py": {
+          "bytes": 21086,
+          "sha256": "5322429e4d96b65515d55395bd47480dca67e4711e6c09edeb2af2e79090dd6d"
+        },
+        "packages/ui/tests/tooltip-focus/tsconfig.json": {
+          "bytes": 197,
+          "sha256": "ef65803565378c14ba908f2c144a42c229f71d1a2b88b87b9ab8231f68902f29"
+        },
+        "packages/ui/tests/tooltip.test.tsx": {
+          "bytes": 1894,
+          "sha256": "700093a21bd1bffa0aa2bf85f6ae3da5096794372d12701cce253d262ea6aadc"
+        },
+        "packages/ui/scripts/package_stage.py": {
+          "bytes": 16397,
+          "sha256": "246224f9619097af2134e00d1d01b3598398f349cef2174cf1110d17041da876"
+        },
+        "packages/ui/scripts/pack_roles.py": {
+          "bytes": 2877,
+          "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+        },
+        "packages/ui/scripts/workspace_guard.py": {
+          "bytes": 7799,
+          "sha256": "16f39844e6345c29477d221f7803923aa971b6d2dde048d40f375b1641c403e8"
+        },
+        "packages/ui/scripts/package_build.py": {
+          "bytes": 19513,
+          "sha256": "83f5bdba02ee6fbf273599e02d1271a584d1873305570d88f4658f404a2c2dda"
+        },
+        "packages/ui/scripts/build-workspace.py": {
+          "bytes": 3396,
+          "sha256": "1d968db09cd6f1b4a5bc57539442e1a1c143918b6184bd49eba0881b225231bb"
+        },
+        "packages/ui/scripts/package-admission.json": {
+          "bytes": 10210,
+          "sha256": "e0425248a7f47dc6aae63e8e1e07d562f9311a0dc901e2e039e28d8904bc7231"
+        },
+        "packages/ui/scripts/package-admission-tooltip-v2.json": {
+          "bytes": 16415,
+          "sha256": "f115a4b363383aba1899ab41c278326281e741e17ab500bc3800c9d0cb2d7ff2"
+        },
+        "tests/consumers/ui-only/README.md": {
+          "bytes": 14469,
+          "sha256": "b555a98d34d94864e3d075b3218f738d0f1841c38574f6aa0dc590a22c9b6db4"
+        },
+        "tests/consumers/ui-only/browser_host.py": {
+          "bytes": 13750,
+          "sha256": "838d6fe16ab78441f0333852babbc10aa47ac76de5403ebf2eddab3f36f33c9c"
+        },
+        "tests/consumers/ui-only/engine-leak.mjs": {
+          "bytes": 158,
+          "sha256": "267d7ab45209d707fa0d00082dcc6b3b594ab911fb919b90cd3015e9766ac77c"
+        },
+        "tests/consumers/ui-only/expectations-v1.json": {
+          "bytes": 25192,
+          "sha256": "bdaecc32910d0bb29b91ada91d3034de7fda1c85172ba6ea0b3982af9046f14a"
+        },
+        "tests/consumers/ui-only/host.html": {
+          "bytes": 758,
+          "sha256": "e62963526fe1cdeb07fd16737377cbbf8309f9f39cbc7c571e0d79803614e2f1"
+        },
+        "tests/consumers/ui-only/host.tsx": {
+          "bytes": 2074,
+          "sha256": "2cac3ab1845a44c79730461cebf5b5f14377e45e2c223f5bd4deab998ddf5aeb"
+        },
+        "tests/consumers/ui-only/joined-expectation-v2.json": {
+          "bytes": 24319,
+          "sha256": "9c9c2eaffb0602ba3973bb7db068ea205f251d253f3a3ed898c073073400c606"
+        },
+        "tests/consumers/ui-only/run_consumer.py": {
+          "bytes": 19769,
+          "sha256": "6a7345c16b1f231076004680e6fc0510785f44c609b138d43c6f18bc18b04061"
+        },
+        "tests/consumers/ui-only/runtime-public.mjs": {
+          "bytes": 923,
+          "sha256": "84a20ea75b7b4a4d9c1788f3f0113606fe7b882439f053c7617d34dc90416395"
+        },
+        "tests/consumers/ui-only/runtime-refusals.mjs": {
+          "bytes": 450,
+          "sha256": "54d07df740ebdff191c80f172aa6dffd87018f293ea19bb93259a388f22efafe"
+        },
+        "tests/consumers/ui-only/stray-css.mjs": {
+          "bytes": 112,
+          "sha256": "33e69829cd3a0a3166c1a989bccdae77eb3d830f210e3b47dbd5ed027f0638ff"
+        },
+        "tests/consumers/ui-only/test-kit-leak.mjs": {
+          "bytes": 187,
+          "sha256": "eff4ff1dc6e0139e8347b96c5e7804a3e51702ba71123ae4935f3137aef9f26e"
+        },
+        "tests/consumers/ui-only/test_joined_package.py": {
+          "bytes": 2409,
+          "sha256": "43309ce61b007c52f85056554077d84bdc5383bfab6919e513a51dc4c68fa8c2"
+        },
+        "tests/consumers/ui-only/test_lock_projection.py": {
+          "bytes": 2999,
+          "sha256": "dc085291f783acf5658c86a87f34a7c84573e53f0d69a485efe687915a2ba1ae"
+        },
+        "tests/consumers/ui-only/test_pack_roles.py": {
+          "bytes": 2011,
+          "sha256": "bd38c1adebddc799422d0bbfae4675eb48f2c70b94229fe5f84c2dc695784d6c"
+        },
+        "tests/consumers/ui-only/test_package_stage.py": {
+          "bytes": 8367,
+          "sha256": "bbff3ce5fd5ca563744e85067365ffa1224ba0c873ff6999b0f43ded4045b91d"
+        },
+        "tests/consumers/ui-only/test_tooltip_policy.py": {
+          "bytes": 5392,
+          "sha256": "573226a02b16d9e0a86a5117dae1671e619f23c4a4c633569c77eba75f017fb6"
+        },
+        "tests/consumers/ui-only/test_workspace_guard.py": {
+          "bytes": 6925,
+          "sha256": "eed870be88f54b1887d8b05834ce53437bb8f468460695510576bf1a765bc277"
+        },
+        "tests/consumers/ui-only/token-types.ts": {
+          "bytes": 355,
+          "sha256": "674a3221badffc69e582002b0f3545dc32d463668ee90dee305912f740bfcbb9"
+        },
+        "tests/consumers/ui-only/tokens.mjs": {
+          "bytes": 660,
+          "sha256": "a2532cac1f48d7c599aab7d10e5031d5c41acd22faafa75d04e7d67153075049"
+        },
+        "tests/consumers/ui-only/tooltip-host.html": {
+          "bytes": 1364,
+          "sha256": "421200c6a5b3f23dcb3614dd3366a611404fde4e85e92b92cc5b8ff297a12891"
+        },
+        "tests/consumers/ui-only/tooltip-host.tsx": {
+          "bytes": 4449,
+          "sha256": "d4a13b5c9eb62c98c0782d7cf4bd4ac61d16951546b678cfd92446da9af34514"
+        },
+        "tests/consumers/ui-only/tooltip-serial-expectation-v1.json": {
+          "bytes": 20331,
+          "sha256": "62ad3f6c97702a691ba88f4a9ded3094720279f9b6d29a7a802908a98615bf11"
+        },
+        "tests/consumers/ui-only/tooltip_browser.py": {
+          "bytes": 16601,
+          "sha256": "e80a757a1b1325847e9b495908304f4169699a93bccaf0b1e4a380ce5463a9f4"
+        },
+        "tests/consumers/ui-only/types-negative.tsx": {
+          "bytes": 878,
+          "sha256": "2612169f3f2d1d9ed2593e4bad4376b35439f3c72db4852f0fb1ced5f827f000"
+        },
+        "tests/consumers/ui-only/types-positive.tsx": {
+          "bytes": 2785,
+          "sha256": "19cf9692e7ff3a0758f81543b98589353183f1351077fcbb90203c0d6ba79b6b"
+        }
+      }
+    },
+    "rawReceipt": {
+      "bytes": 618389,
+      "sha256": "75e789f3ac2b42f6601703f41b1018cd765141d425dd19d4458184abb03fbd91"
+    },
+    "storedReceipt": {
+      "bytes": 37308,
+      "sha256": "daf0e9d906d48a1198d513134cb09fb736ee47902ba36e285fad5947c690249e"
+    },
+    "archive": {
+      "bytes": 18780,
+      "sha256": "9641aac554214244829f680801ce3d47d6f4e0f20e8d77aca8285dd779fab8d9"
+    },
+    "regularRoles": 45,
+    "entries": [
+      "./tokens",
+      "./theme",
+      "./buttons",
+      "./selection-controls",
+      "./status",
+      "./dialog",
+      "./popover",
+      "./toolbar",
+      "./tooltip",
+      "./theme.css",
+      "./buttons.css",
+      "./selection-controls.css",
+      "./status.css",
+      "./dialog.css",
+      "./popover.css",
+      "./toolbar.css",
+      "./tooltip.css"
+    ],
+    "graphs": {
+      "tokens": {
+        "inputs": 2,
+        "agentInputNames": [],
+        "emittedImports": []
+      },
+      "host": {
+        "inputs": 40,
+        "agentInputNames": [],
+        "emittedImports": []
+      },
+      "tooltip-host": {
+        "inputs": 85,
+        "agentInputNames": [
+          "node_modules/@ui-sdk/core/dist/page/agent/agent.js",
+          "node_modules/@ui-sdk/core/dist/page/agent/guard.js",
+          "node_modules/@ui-sdk/react/dist/agent.js"
+        ],
+        "emittedImports": []
+      }
+    },
+    "scope": "Prior actual #226 named packed UI package and selected token/Button/Tooltip browser scope only. All 87 relevant source pins checked current exact; this is not a new run. Prior Button graph has no agent-named input; prior Tooltip fixture deliberately includes vendor agent bridge and must not be recast as no-agent."
+  },
+  "candidateVersions": {
+    "acceptedWeb": {
+      "packages": {
+        "@ui-sdk/react": "0.1.0-beta.26",
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "target": "Version-pinned web React UI only; real current installed fresh expected required."
+    },
+    "separateMetadataOnly": {
+      "ai": "7.1.23",
+      "@ai-sdk/react": "4.0.219",
+      "@json-render/core": "0.24.0",
+      "@json-render/react": "0.24.0",
+      "zod": "4.6.7"
+    },
+    "separateMetadataScope": "Exact candidate metadata records need verified official provenance and compatibility review; no installed package or runtime/provider claim, no root dependency change, no version range assumption. Future AI/UI presentation, json-render catalog/validation and actual command authorization remain separate decisions."
+  },
+  "fixture": {
+    "owner": "standalone-no-agent-original-local-ui",
+    "lightLocalId": "local-light",
+    "darkSiblingId": "local-dark",
+    "draft": {
+      "id": "local-draft",
+      "label": "Local draft"
+    },
+    "disabled": {
+      "id": "disabled-draft",
+      "label": "Disabled draft",
+      "nativeDisabled": true
+    },
+    "tooltip": {
+      "id": "review-note",
+      "label": "Review note",
+      "hint": "Read local note",
+      "side": "top",
+      "showDelayMs": 350,
+      "closeDelayMs": 80
+    },
+    "authored": {
+      "text": "Original authored sample",
+      "color": "#2B6E91",
+      "computedColor": "rgb(43, 110, 145)"
+    },
+    "theme": {
+      "initial": "light",
+      "sibling": "dark",
+      "later": "dark",
+      "expectedTokens": {
+        "light": {
+          "canvas": "#ffffff",
+          "text": "#171717",
+          "surface": "#f5f5f5"
+        },
+        "dark": {
+          "canvas": "#111111",
+          "text": "#f5f5f5",
+          "surface": "#1d1d1d"
+        }
+      }
+    },
+    "domain": "Only original finite local host action ledger draft/review; no editor/document command, model, external provider, token, network, credentials, host agent initialization or authority. Native visible controls only.",
+    "inputActor": "Trusted actual native browser Enter/Space/Tab/Escape and pointer coordinates, not script event activation; fixture explicit local theme switch only."
+  },
+  "expectedStages": [
+    {
+      "id": "initial",
+      "expected": {
+        "localTheme": "light",
+        "siblingTheme": "dark",
+        "ledger": [],
+        "namedButtons": [
+          "Local draft",
+          "Disabled draft",
+          "Review note"
+        ],
+        "disabledDraft": true,
+        "tooltipOpen": false,
+        "authoredColor": "rgb(43, 110, 145)"
+      }
+    },
+    {
+      "id": "native-enter",
+      "expected": {
+        "focus": "local-draft",
+        "input": "Enter",
+        "trusted": true,
+        "ledger": [
+          "draft"
+        ],
+        "tooltipOpen": false
+      }
+    },
+    {
+      "id": "native-space",
+      "expected": {
+        "focus": "local-draft",
+        "input": "Space",
+        "trusted": true,
+        "ledger": [
+          "draft",
+          "draft"
+        ],
+        "tooltipOpen": false
+      }
+    },
+    {
+      "id": "skip-disabled-focus-hint",
+      "expected": {
+        "input": "Tab",
+        "trusted": true,
+        "focus": "review-note",
+        "disabledNotFocused": true,
+        "tooltipOpen": true,
+        "tooltipText": "Read local note",
+        "anchorName": "Review note",
+        "anchorDescription": "Read local note",
+        "ledger": [
+          "draft",
+          "draft"
+        ]
+      }
+    },
+    {
+      "id": "escape-dismiss",
+      "expected": {
+        "input": "Escape",
+        "trusted": true,
+        "focus": "review-note",
+        "tooltipOpen": false,
+        "anchorName": "Review note",
+        "ledger": [
+          "draft",
+          "draft"
+        ]
+      }
+    },
+    {
+      "id": "review-anchor-click",
+      "expected": {
+        "input": "pointer",
+        "trusted": true,
+        "target": "review-note",
+        "ledger": [
+          "draft",
+          "draft",
+          "review"
+        ],
+        "tooltipOpen": false
+      }
+    },
+    {
+      "id": "draft-pointer",
+      "expected": {
+        "input": "pointer",
+        "trusted": true,
+        "target": "local-draft",
+        "ledger": [
+          "draft",
+          "draft",
+          "review",
+          "draft"
+        ]
+      }
+    },
+    {
+      "id": "disabled-pointer-refusal",
+      "expected": {
+        "input": "pointer coordinates",
+        "trusted": true,
+        "target": "disabled-draft",
+        "nativeDisabled": true,
+        "ledger": [
+          "draft",
+          "draft",
+          "review",
+          "draft"
+        ],
+        "noDisabledActivation": true
+      }
+    },
+    {
+      "id": "hover-passive",
+      "expected": {
+        "input": "pointer hover then outside",
+        "tooltipVisibleDuringHover": true,
+        "tooltipText": "Read local note",
+        "tooltipOpenAtEnd": false,
+        "ledger": [
+          "draft",
+          "draft",
+          "review",
+          "draft"
+        ],
+        "noFocusTheft": true
+      }
+    },
+    {
+      "id": "theme-switch",
+      "expected": {
+        "localTheme": "dark",
+        "siblingTheme": "dark",
+        "authoredColor": "rgb(43, 110, 145)",
+        "ledger": [
+          "draft",
+          "draft",
+          "review",
+          "draft"
+        ],
+        "sameControlNames": true
+      }
+    }
+  ],
+  "requiredObservations": {
+    "nativeActions": "Observe exact actual native trusted click/key target and ordered ledger; SDK may provide synthetic internal machinery only if separately documented and authorized. Preserve actual actor raw; no fabricated trust. Disabled pointer attempt records actual no callback, not guaranteed focus retention.",
+    "accessibility": "Actual browser AX role button/accessible name and disabled state; tooltip supplemental description/name stable and noninteractive hint, actual visibility/Escape/focus. No physical AT speech.",
+    "localNetwork": "Only exact declared local fixture resources. All actual request routes and served bytes, no external traffic, no page errors, capture actual console separately.",
+    "theme": "Actual independent light/dark scoped computed colors and original authored sentinel unchanged before/after switch; do not claim global restyling or native.",
+    "scope": "All 9 public JS and 8 CSS roles resolve/load exact in independent packed consumer; only named ThemeProvider, Button and Tooltip plus explicit opt-in CSS used in selected host. Reproducible local package/source/lock/frozen roles. Record actual graphs and declared external imports; no eager root or hidden raw/vendor entry."
+  },
+  "prospectiveRefusals": [
+    {
+      "id": "version-metadata-drift",
+      "fixture": "Disposable exact installed admitted vendor version metadata copy altered to mismatching value (choose planned explicit unsupported 0.1.0-beta.25 against .26)",
+      "expected": "Actual validator refuses before rendering or domain call. Preserve original exact installed bytes; no alternate install; do not claim real package downgrade runtime."
+    },
+    {
+      "id": "forbidden-agent-entry",
+      "fixture": "Explicit deliberately emitted import of optional @ui-sdk/react/agent in negative fixture; inspect actual source/emitted import graph according to finite selected audit",
+      "expected": "Forbidden direct agent entry rejected prelaunch. No agent client/host initialization or action; actual emitted graph refusal, not fake static string claim."
+    },
+    {
+      "id": "forbidden-ai-import",
+      "fixture": "Explicit separately isolated `ai` or `@ai-sdk/react` import, absent actual installed package and/or explicit build-external edge",
+      "expected": "Actual unresolved module or explicit forbidden emitted graph refusal before browser. No optional provider installation or model invocation."
+    },
+    {
+      "id": "forbidden-json-render-import",
+      "fixture": "Explicit isolated `@json-render/core` or `@json-render/react` import, absent actual installed package and/or explicit emitted external",
+      "expected": "Actual unresolved or forbidden graph refusal, not interpreted as UI. No optional dependency or generated rendering invocation."
+    },
+    {
+      "id": "native-target",
+      "fixture": "React Native/iOS/Android import, web SDK presence not native implementation evidence",
+      "expected": "Hold/Not run, no implied mobile packages or native runtime support."
+    }
+  ],
+  "strictScope": {
+    "separation": "Human-only browser host uses genuine existing Vercel UI primitives with no host createAgent, external agent, assistant model or AI/json-render catalogue. Retain and distinguish underlying transitive vendor graph; no claim entire installed SDK omits optional agent code. Preserve direct optional entry refusal; if actual graph violates declared selected policy Hold rather than silently relax.",
+    "noAIPersistence": "Headless SDK/Rust/codec/portable model/native do not import or require UI or AI/agent service; separate exact authorization for any future host checked commands.",
+    "exclusions": [
+      "No product/support claims, provider/account, credentials, real AI, agent command or generic runtime integration.",
+      "No release gate extension, dependency install or manifest/lock edit for optional AI/json-render versions.",
+      "Actual external package scope is local frozen UI artifact only; old #226 fixture agent behavior not this new target."
+    ]
+  }
+}

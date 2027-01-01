@@ -1,0 +1,766 @@
+{
+  "acceptedProducer": {
+    "pins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "docs/architecture/monorepo-layout.md": {
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1747,
+        "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+      },
+      "packages/ui/scripts/build-workspace.py": {
+        "bytes": 3396,
+        "sha256": "1d968db09cd6f1b4a5bc57539442e1a1c143918b6184bd49eba0881b225231bb"
+      },
+      "packages/ui/scripts/pack_roles.py": {
+        "bytes": 2877,
+        "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+      },
+      "packages/ui/scripts/package-admission-tooltip-v2.json": {
+        "bytes": 16415,
+        "sha256": "f115a4b363383aba1899ab41c278326281e741e17ab500bc3800c9d0cb2d7ff2"
+      },
+      "packages/ui/scripts/package-admission.json": {
+        "bytes": 10210,
+        "sha256": "e0425248a7f47dc6aae63e8e1e07d562f9311a0dc901e2e039e28d8904bc7231"
+      },
+      "packages/ui/scripts/package_build.py": {
+        "bytes": 19513,
+        "sha256": "83f5bdba02ee6fbf273599e02d1271a584d1873305570d88f4658f404a2c2dda"
+      },
+      "packages/ui/scripts/package_stage.py": {
+        "bytes": 16397,
+        "sha256": "246224f9619097af2134e00d1d01b3598398f349cef2174cf1110d17041da876"
+      },
+      "packages/ui/scripts/workspace_guard.py": {
+        "bytes": 7799,
+        "sha256": "16f39844e6345c29477d221f7803923aa971b6d2dde048d40f375b1641c403e8"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/Checkbox.tsx": {
+        "bytes": 897,
+        "sha256": "3611a141e323a9c45df40d106fe405bcf5b75062a2828aa36077dcd681a8175e"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 7139,
+        "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+      },
+      "packages/ui/src/IconButton.tsx": {
+        "bytes": 390,
+        "sha256": "2581731a44216fd15f9bddd942627eb8be60154ab756c1c5ec5ba744636698b3"
+      },
+      "packages/ui/src/NotificationRegion.tsx": {
+        "bytes": 3016,
+        "sha256": "b92703f9e6fa4efa5d8551a1e4e036605025ab86807c3a7e1ab8a8f1e2b94ee4"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/StatusMessage.tsx": {
+        "bytes": 1573,
+        "sha256": "516b124ac3e46764f0599ae8cd3a01041da0d70dae2b220556763a1727377f8e"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/ToggleButton.tsx": {
+        "bytes": 833,
+        "sha256": "332f1eafea85c6dcde26b026d0ccfa127e19222b0320576e07ce850a6bea9015"
+      },
+      "packages/ui/src/Toolbar.tsx": {
+        "bytes": 11200,
+        "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+      },
+      "packages/ui/src/Tooltip.tsx": {
+        "bytes": 2635,
+        "sha256": "84a5b764317693334989748c14c5f0216bb2f81852ce00ee8abcb07a80b5f721"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/src/notification-state.ts": {
+        "bytes": 4574,
+        "sha256": "71aaa0da716d48723e44bc95bc9afc8436088803a2a6ab5711e46791538795c0"
+      },
+      "packages/ui/src/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "packages/ui/src/selection-control.tsx": {
+        "bytes": 774,
+        "sha256": "38550ab645c506aa353dc36f02602443b0a79646c86aa005f60d3cfbedc1c6e1"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "packages/ui/src/status.tsx": {
+        "bytes": 470,
+        "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/src/toolbar.css": {
+        "bytes": 2742,
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      },
+      "packages/ui/src/tooltip.css": {
+        "bytes": 1817,
+        "sha256": "1e9a82326147e9061bdda43b90c87cb617a0506ed598a4819ecb28c05e6ca25c"
+      },
+      "packages/ui/tests/tooltip-focus/README.md": {
+        "bytes": 3106,
+        "sha256": "dd5c179bf7d167d0b48b00b07170cd915ef3def6e901c84f8c321eb18834b0c3"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/actual-logs.json": {
+        "bytes": 3946,
+        "sha256": "b4310fa51f3250b44c86e709e8cdc54c909211697926ed71846879856107ca2c"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-bottom.png": {
+        "bytes": 13385,
+        "sha256": "e2cfd90c44095f7853916939970e716aef5535d226ffbc3741f86751cc391552"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-left.png": {
+        "bytes": 10486,
+        "sha256": "bff80b5480a5a369b02034fe8c1924de46ec7fb06a1447bd927273deb272f896"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-right.png": {
+        "bytes": 10774,
+        "sha256": "1db975e5fa4750e47043937d2bba6d87a277d6fa5dc53a82a9063fe0d3595ca0"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-top.png": {
+        "bytes": 11577,
+        "sha256": "5f1c0a6813abb8f6d8c6f21eec047680ad2dd4535030746b1f330dc70c359c80"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/forced-reduced.png": {
+        "bytes": 14822,
+        "sha256": "29a571cc1d79cddb7af6bdb89626998d232a14ec62e40edd08322e96d498b39f"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/metafile.json.gz": {
+        "bytes": 4023,
+        "sha256": "1e80846171fb505c00383d81cceec360d307785ab17622c576f411b25f22bade"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/pointer-review-reveal.png": {
+        "bytes": 15549,
+        "sha256": "70f0f705029a159337f3b94ce92ebdae8cb1f787cded8057cd1274999a6f5844"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/qualification-v1.json": {
+        "bytes": 17551,
+        "sha256": "a9d064d6cb356a95f201c12fea36c2c522b55e9c31deca6f93b002e40e6da423"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/receipt.json.gz": {
+        "bytes": 11293,
+        "sha256": "87457c0ba7f747f8f38f798a98428ed8117510047514967021771b08e00a805c"
+      },
+      "packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/tab-save-open.png": {
+        "bytes": 15292,
+        "sha256": "f47a7b527837d2b7de47a78b6f212528048609609da8ec00b268760020a94dda"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.html": {
+        "bytes": 1359,
+        "sha256": "7698c4cc5ce6c66ed1c3d9d4847d2b7a626b0a919104d206b13a8ebb075311a5"
+      },
+      "packages/ui/tests/tooltip-focus/fixture.tsx": {
+        "bytes": 3936,
+        "sha256": "fa6e9883350a199aaf6ccd4d58affd5f395e25411295598c4e87f17ffa5d9a71"
+      },
+      "packages/ui/tests/tooltip-focus/independent-expectation-v1.json": {
+        "bytes": 16025,
+        "sha256": "7a6225a5e9097f345a2816cfcef3c08480f0630f9a497a21c86b7565c32ef399"
+      },
+      "packages/ui/tests/tooltip-focus/run-tooltip-browser.py": {
+        "bytes": 21086,
+        "sha256": "5322429e4d96b65515d55395bd47480dca67e4711e6c09edeb2af2e79090dd6d"
+      },
+      "packages/ui/tests/tooltip-focus/tsconfig.json": {
+        "bytes": 197,
+        "sha256": "ef65803565378c14ba908f2c144a42c229f71d1a2b88b87b9ab8231f68902f29"
+      },
+      "packages/ui/tests/tooltip.test.tsx": {
+        "bytes": 1894,
+        "sha256": "700093a21bd1bffa0aa2bf85f6ae3da5096794372d12701cce253d262ea6aadc"
+      },
+      "packages/ui/tsconfig.json": {
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      "packages/ui/tsconfig.test.json": {
+        "bytes": 131,
+        "sha256": "1d340f752656a9a55edba68d890cf16f8680fba75aa81dcd5ae6b74da49163fd"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 1005,
+        "sha256": "df3b2b647e56dccac7a77e9aaa2fabc8f81643417a9a2d9991f1475cba7bfda5"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 422,
+        "sha256": "3a913da68e9478b15210eedc96754699260f00e1940a431fcc371d4f33e157ff"
+      }
+    },
+    "revision": "2582f659b07e613611c82dc50c8eb3bdd21c17a2",
+    "tree": "7e16ac101168effa2562fb237230a633acb5da29"
+  },
+  "actualArchive": {
+    "bytes": 18780,
+    "sha256": "9641aac554214244829f680801ce3d47d6f4e0f20e8d77aca8285dd779fab8d9"
+  },
+  "actualGraph": {
+    "actualEmittedImports": [],
+    "audit": {
+      "moduleCount": 79,
+      "optionalEntriesPresent": false,
+      "outputs": [
+        "./host.css",
+        "./host.js"
+      ],
+      "packages": [
+        "@ui-sdk/core",
+        "@ui-sdk/react",
+        "react",
+        "react-dom",
+        "scheduler",
+        "solace-ui"
+      ],
+      "sharedObserveHelpers": []
+    },
+    "metafile": {
+      "bytes": 62243,
+      "sha256": "b6d5bd4c5da3adb259efce27168311be9a4a0a3861e7ea7bb66d2a2e2823f8a4"
+    },
+    "outputs": {
+      "host.css": {
+        "bytes": 4694,
+        "sha256": "773fa0d4e9b5f83003bceba16861af2f32f87167a45c6a7ca4a94b89ddda599c"
+      },
+      "host.js": {
+        "bytes": 336813,
+        "sha256": "5d57800bda763513d27074a6b7ff037923064b9aa71003d009e1f1220bc4064e"
+      }
+    }
+  },
+  "actualInstalledEntryCounts": {
+    "css": 8,
+    "js": 9
+  },
+  "actualLocalRequestRoles": [
+    {
+      "bytes": 641,
+      "mime": "text/html; charset=utf-8",
+      "path": "/host.html",
+      "sha256": "f64539f79a2433668099d378e6ffc7cd1603066473c89f9c315ba9a0afb28392"
+    },
+    {
+      "bytes": 4694,
+      "mime": "text/css; charset=utf-8",
+      "path": "/host.css",
+      "sha256": "773fa0d4e9b5f83003bceba16861af2f32f87167a45c6a7ca4a94b89ddda599c"
+    },
+    {
+      "bytes": 336813,
+      "mime": "text/javascript; charset=utf-8",
+      "path": "/host.js",
+      "sha256": "5d57800bda763513d27074a6b7ff037923064b9aa71003d009e1f1220bc4064e"
+    }
+  ],
+  "actualStatus": "Pass",
+  "archiveRegularRoles": 45,
+  "candidateMetadata": {
+    "bytes": 6176,
+    "sha256": "ec37f70bdba02813559001428e3349b2344b2212a73d95c8ffb1711c054ea1ae"
+  },
+  "companionFiles": {
+    "actual-logs.json.gz": {
+      "bytes": 6469,
+      "sha256": "fefbc06bc1b3bedda321004ff7caeb633c44154a6d1b97db9801b170d89201e3"
+    },
+    "actual-metafiles.json.gz": {
+      "bytes": 5942,
+      "sha256": "50a89c9614a7067c91a218e11e48f6ef6b67ab0a099546f16e9a07a09b2187f6"
+    },
+    "corrected-browser-receipt.json.gz": {
+      "bytes": 9328,
+      "sha256": "5d1c6cb7a95bf60a64e1bc4909b45ec08218b349c2a51dc7fffe25550ddea04b"
+    },
+    "first-fail-browser-partial.json.gz": {
+      "bytes": 1001,
+      "sha256": "9517a1b8e85a5672f8b9208b285e7f8eec44e6dbd6fdff1d9afe260103d02072"
+    },
+    "first-fail-receipt.json.gz": {
+      "bytes": 18701,
+      "sha256": "e291218ff8ab24c85643a728178ad2ddca0707c46bc51e61bbc5b1481596e527"
+    },
+    "focus-hint.png": {
+      "bytes": 17291,
+      "sha256": "0cdd39c0c6e3b622b12b125f20ed8ca1b594b183dd7b3ec7f4ff6703540d17fa"
+    },
+    "initial.png": {
+      "bytes": 16789,
+      "sha256": "583e1465e85dbcc6bfc00dd558c2c1515c6a5988c9da311e89750a27231aa337"
+    },
+    "source-boundary.json": {
+      "bytes": 20822,
+      "sha256": "569ea08f9a5f580304f7e6698b75e94c856b6506e7e20d89b33b9c3829eddebb"
+    },
+    "theme-dark.png": {
+      "bytes": 16804,
+      "sha256": "b25c2d9ec0510dd1c9542751d99b863f02838ed6bbf779d3839927dd91dfa1cd"
+    }
+  },
+  "correctedActual": {
+    "finalLedger": [
+      "draft",
+      "draft",
+      "review",
+      "draft"
+    ],
+    "rawReceipt": {
+      "bytes": 59853,
+      "sha256": "654f2460dc0f3a6aa58d97b62d5e7aa1b1a383a1e82f099924cf202f9ceb1709"
+    },
+    "scope": "Only corrected browser observation reuses same verified prior producer, frozen install and exact emitted resources. Strict 3/6 RGB hex representation normalization retains raw CSSOM.",
+    "stageCount": 10
+  },
+  "correctedBrowserProcedure": {
+    "pins": {
+      "browser.py": {
+        "bytes": 12458,
+        "sha256": "d3dc85604181d269674780556c39a120ceb59b8903002cad884fa4c1199b8d37"
+      },
+      "expectations.json": {
+        "bytes": 29861,
+        "sha256": "36da5e365bf83f682124b305c1a4c2c6177ea7c2f1f871669fded43e9af9fcfb"
+      },
+      "host.html": {
+        "bytes": 641,
+        "sha256": "f64539f79a2433668099d378e6ffc7cd1603066473c89f9c315ba9a0afb28392"
+      },
+      "host.tsx": {
+        "bytes": 2494,
+        "sha256": "d8bdea597bac6680f05cde44fc3948227cdf7d88c75fcd71fb6b0bc436c070ff"
+      },
+      "policy.py": {
+        "bytes": 3801,
+        "sha256": "f971c039a2c360482c5cc4f0d923d83d4df70ec8ea557cbad3c4f0e0bb7a664a"
+      },
+      "replay_browser.py": {
+        "bytes": 8919,
+        "sha256": "237e218d2fba2cbc6eb3e26ea48a799163ca7504c2d214936a71c97ffb4742b0"
+      },
+      "test_policy.py": {
+        "bytes": 2509,
+        "sha256": "c0197c0da47ba39756f07abc26f5b7381842383b169923f0fd92fd33a442b2eb"
+      }
+    },
+    "revision": "9f49fc420a72ddf08c04a32b000c8540396d75a1",
+    "tree": "611d76bf797eb9d5ca283acf4e15785ac3b6c64f"
+  },
+  "currentMainReadback": {
+    "all61OwnerProducerPinsUnchanged": true,
+    "revision": "24fbca79ca15e1c5a5cf20c7e81b2ab162687786",
+    "scope": "Latest at this read only; no reattribution, later UI package drift requires owner decision.",
+    "tree": "919fc27a7fc58392ab8a19f3f20a29eed5a1f8b0",
+    "uiPackageRootLockDiff": []
+  },
+  "independentBank": {
+    "bytes": 29861,
+    "sha256": "36da5e365bf83f682124b305c1a4c2c6177ea7c2f1f871669fded43e9af9fcfb"
+  },
+  "initialActual": {
+    "rawPartial": {
+      "bytes": 3180,
+      "sha256": "06f7ce77ed1a53a091f79938fd241d8169d329be7e75acdc9d089657a7f7cb93"
+    },
+    "rawReceipt": {
+      "bytes": 102096,
+      "sha256": "323db6873a1aed0cb8d32b40e93c15d3309bb5dd38d8b9e4852e1f259c9819cc"
+    },
+    "reason": "actual-theme-tokens",
+    "scope": "Genuine actual initial browser CSSOM #fff/#111 instead of canonical #ffffff/#111111 equivalence; no product/style or expected fixture change.",
+    "status": "Fail"
+  },
+  "initialAndCorrectionSourcePaths": {
+    "docs/architecture/agent-ui-boundaries.md": {
+      "bytes": 11261,
+      "sha256": "8de140cc63d0291bf4e657a067f0588b5a7330e5b0a189e63ec0e7bca6d040d6"
+    },
+    "docs/guides/agent-ui-boundaries.md": {
+      "bytes": 2335,
+      "sha256": "4d96718a1a52db23b02270ee33eb318b50b21a290759fd1da2f1dddaab909659"
+    },
+    "tests/consumers/agent-ui-boundary/agent-leak.ts": {
+      "bytes": 102,
+      "sha256": "24e3dd919b0610459fcafc4cfa0022a7207128af579db994e3cf053c60f671d4"
+    },
+    "tests/consumers/agent-ui-boundary/ai-leak.ts": {
+      "bytes": 179,
+      "sha256": "fd3ce21d00dec721e3c128d82ab78d4daa3adb5b25199156a36651b499ddf510"
+    },
+    "tests/consumers/agent-ui-boundary/browser.py": {
+      "bytes": 12458,
+      "sha256": "d3dc85604181d269674780556c39a120ceb59b8903002cad884fa4c1199b8d37"
+    },
+    "tests/consumers/agent-ui-boundary/expectations.json": {
+      "bytes": 29861,
+      "sha256": "36da5e365bf83f682124b305c1a4c2c6177ea7c2f1f871669fded43e9af9fcfb"
+    },
+    "tests/consumers/agent-ui-boundary/host.html": {
+      "bytes": 641,
+      "sha256": "f64539f79a2433668099d378e6ffc7cd1603066473c89f9c315ba9a0afb28392"
+    },
+    "tests/consumers/agent-ui-boundary/host.tsx": {
+      "bytes": 2494,
+      "sha256": "d8bdea597bac6680f05cde44fc3948227cdf7d88c75fcd71fb6b0bc436c070ff"
+    },
+    "tests/consumers/agent-ui-boundary/json-render-leak.ts": {
+      "bytes": 190,
+      "sha256": "5cc413d03dbc4f40b734453f057c66fc45d9bb14324c546ed4ae3b654d6e72a2"
+    },
+    "tests/consumers/agent-ui-boundary/optional-absent.mjs": {
+      "bytes": 462,
+      "sha256": "4a4561bc3a40aad01892a978661684bfc1d24253e655bded75812c3d13f2383f"
+    },
+    "tests/consumers/agent-ui-boundary/policy.py": {
+      "bytes": 3801,
+      "sha256": "f971c039a2c360482c5cc4f0d923d83d4df70ec8ea557cbad3c4f0e0bb7a664a"
+    },
+    "tests/consumers/agent-ui-boundary/replay_browser.py": {
+      "bytes": 8919,
+      "sha256": "237e218d2fba2cbc6eb3e26ea48a799163ca7504c2d214936a71c97ffb4742b0"
+    },
+    "tests/consumers/agent-ui-boundary/run_no_agent.py": {
+      "bytes": 13090,
+      "sha256": "0d7c157806caf4f975a8a501e2cb64a10732354e89c0188601e38ffb466afd52"
+    },
+    "tests/consumers/agent-ui-boundary/test_policy.py": {
+      "bytes": 2509,
+      "sha256": "c0197c0da47ba39756f07abc26f5b7381842383b169923f0fd92fd33a442b2eb"
+    },
+    "tests/consumers/agent-ui-boundary/upstream-candidates.json": {
+      "bytes": 6176,
+      "sha256": "ec37f70bdba02813559001428e3349b2344b2212a73d95c8ffb1711c054ea1ae"
+    }
+  },
+  "logs": {
+    "metadataCount": 13,
+    "omittedCount": 3,
+    "originalCount": 82,
+    "retainedRawCount": 79
+  },
+  "measuredInitialConsumer": {
+    "acceptedBasis": {
+      "pins": {
+        "Cargo.lock": {
+          "bytes": 4996,
+          "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+        },
+        "bun.lock": {
+          "bytes": 3477,
+          "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+        },
+        "docs/architecture/decisions/workspace-boundaries.md": {
+          "bytes": 12459,
+          "sha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8"
+        },
+        "docs/architecture/mcp-sdk-boundary.md": {
+          "bytes": 30412,
+          "sha256": "6f79069cb02a8ff6044a4c21e76ee9401f4bbe584c4a29753032378268383bdb"
+        },
+        "docs/architecture/mobile-host-contract.md": {
+          "bytes": 19948,
+          "sha256": "d45a6ed9f991881d95ad8613119c1acde77bc4109c18e974b4ac82f730a2ad1a"
+        },
+        "docs/architecture/monorepo-layout.md": {
+          "bytes": 5481,
+          "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+        },
+        "docs/architecture/sdk-and-adapters.md": {
+          "bytes": 8867,
+          "sha256": "beb921578bfa1b62509b3da6f1b709411f24d972db5c56376279da5d5268f023"
+        },
+        "docs/architecture/workspace-and-sync.md": {
+          "bytes": 3355,
+          "sha256": "d785370c788d0606e804211f56c641147349aa1fc2e0e21d571a1070222af69d"
+        },
+        "docs/integrations/ai-mcp-scope.md": {
+          "bytes": 30754,
+          "sha256": "69b84d7fc5eb47ab0bea3fa37dbcbb070832b404abbb79effc805f7690aba249"
+        },
+        "docs/quality/target-matrix.md": {
+          "bytes": 15051,
+          "sha256": "30dbde6e39948ad06051631a32376998bdbc23c78f449f8ac0afb91faf4bcbbe"
+        },
+        "docs/standards/design-system.md": {
+          "bytes": 3839,
+          "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+        },
+        "packages/ui/package.json": {
+          "bytes": 1747,
+          "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+        },
+        "tests/consumers/ui-only/evidence/tooltip-current/consumer-receipt.json.gz": {
+          "bytes": 37308,
+          "sha256": "daf0e9d906d48a1198d513134cb09fb736ee47902ba36e285fad5947c690249e"
+        },
+        "tests/consumers/ui-only/evidence/tooltip-current/qualification-v1.json": {
+          "bytes": 25567,
+          "sha256": "cf7c7fdd07cbb61a529abbce2a96191c42b76d15b733c3114567999c9f165e8e"
+        }
+      },
+      "reason": "Fresh actual current after separately accepted WASM-only support; all 87 prior measured UI source pins exactly unchanged. Future UI package/owner drift requires separate explicit current admission and reproof.",
+      "revision": "2582f659b07e613611c82dc50c8eb3bdd21c17a2",
+      "tree": "7e16ac101168effa2562fb237230a633acb5da29"
+    },
+    "procedurePins": {
+      "agent-leak.ts": {
+        "bytes": 102,
+        "sha256": "24e3dd919b0610459fcafc4cfa0022a7207128af579db994e3cf053c60f671d4"
+      },
+      "ai-leak.ts": {
+        "bytes": 179,
+        "sha256": "fd3ce21d00dec721e3c128d82ab78d4daa3adb5b25199156a36651b499ddf510"
+      },
+      "browser.py": {
+        "bytes": 11849,
+        "sha256": "25e1f9c81c379b7a4fdeaad583d919ca0b68d60c4604752482636b4659f2cdd3"
+      },
+      "expectations.json": {
+        "bytes": 29861,
+        "sha256": "36da5e365bf83f682124b305c1a4c2c6177ea7c2f1f871669fded43e9af9fcfb"
+      },
+      "host.html": {
+        "bytes": 641,
+        "sha256": "f64539f79a2433668099d378e6ffc7cd1603066473c89f9c315ba9a0afb28392"
+      },
+      "host.tsx": {
+        "bytes": 2494,
+        "sha256": "d8bdea597bac6680f05cde44fc3948227cdf7d88c75fcd71fb6b0bc436c070ff"
+      },
+      "json-render-leak.ts": {
+        "bytes": 190,
+        "sha256": "5cc413d03dbc4f40b734453f057c66fc45d9bb14324c546ed4ae3b654d6e72a2"
+      },
+      "optional-absent.mjs": {
+        "bytes": 462,
+        "sha256": "4a4561bc3a40aad01892a978661684bfc1d24253e655bded75812c3d13f2383f"
+      },
+      "policy.py": {
+        "bytes": 3801,
+        "sha256": "f971c039a2c360482c5cc4f0d923d83d4df70ec8ea557cbad3c4f0e0bb7a664a"
+      },
+      "run_no_agent.py": {
+        "bytes": 13090,
+        "sha256": "0d7c157806caf4f975a8a501e2cb64a10732354e89c0188601e38ffb466afd52"
+      },
+      "test_policy.py": {
+        "bytes": 1935,
+        "sha256": "348650a1384fba69cde0c53d8577735c5ba5fb580bd2780edab757a88ed43bdf"
+      },
+      "upstream-candidates.json": {
+        "bytes": 6176,
+        "sha256": "ec37f70bdba02813559001428e3349b2344b2212a73d95c8ffb1711c054ea1ae"
+      }
+    },
+    "revision": "bdede19a79e04944b5e0236d1599f92ce3a41fe1",
+    "tree": "704de59fc5e630536bb95b50c8c1b35d559ce2f2"
+  },
+  "nonClaims": [
+    "No new dependency adoption, root lock, workspace, manifest or package change, public registry or actual optional provider/chat/generative UI/native support.",
+    "No actual editor operation, model/agent or physical assistive technology claim. Six named watchpoints are finite controls, not comprehensive OS/browser sandbox or security assurance.",
+    "Prior historical tooltip consumer explicitly initialized a scoped synthetic agent and observed wrapper refusal; distinct from this ordinary no-agent graph.",
+    "No later package source attribution: current selected producer actual bytes 17/45 at accepted 2582f659; later menu/field/package additions require current admission review."
+  ],
+  "prelaunchRefusals": {
+    "graph": {
+      "agent": {
+        "actualEmittedImports": [
+          {
+            "kind": "import-statement",
+            "path": "@ui-sdk/react/agent"
+          }
+        ],
+        "browserExecuted": false,
+        "hostCalls": 0,
+        "metafile": {
+          "bytes": 525,
+          "sha256": "eb3e0b07f4b4a69b62bebe801a6d3c7b88cfd1d8a0bbcac5d3e1c7468b000a3e"
+        },
+        "outputs": {
+          "agent-leak.js": {
+            "bytes": 76,
+            "sha256": "447077455221ee6a74d4b136e3312ab9cd967a9c11ccf5565ddc5be42cd00d4f"
+          }
+        },
+        "refusal": "forbidden-runtime-import"
+      },
+      "ai": {
+        "actualEmittedImports": [
+          {
+            "kind": "import-statement",
+            "path": "@ai-sdk/react"
+          },
+          {
+            "kind": "import-statement",
+            "path": "ai/ui"
+          }
+        ],
+        "browserExecuted": false,
+        "hostCalls": 0,
+        "metafile": {
+          "bytes": 649,
+          "sha256": "c9a7ba8232211568101c2b74e47852d7b275d7f99073624390d566027d36c081"
+        },
+        "outputs": {
+          "ai-leak.js": {
+            "bytes": 133,
+            "sha256": "0b4a0b9b91c810c1f6fdabcb6c13e890487bb9d03342a87c3640c6b6f063f124"
+          }
+        },
+        "refusal": "forbidden-runtime-import"
+      },
+      "json-render": {
+        "actualEmittedImports": [
+          {
+            "kind": "import-statement",
+            "path": "@json-render/core"
+          },
+          {
+            "kind": "import-statement",
+            "path": "@json-render/react"
+          }
+        ],
+        "browserExecuted": false,
+        "hostCalls": 0,
+        "metafile": {
+          "bytes": 696,
+          "sha256": "a8030a3929f5ab7a087c669619e09c3ff0ba773427867200bbbfc1b7520f3166"
+        },
+        "outputs": {
+          "json-render-leak.js": {
+            "bytes": 138,
+            "sha256": "cc8fbd0d7ab964eb1089223b09e02ef2e98213d298463829f17d217105369ef3"
+          }
+        },
+        "refusal": "forbidden-runtime-import"
+      }
+    },
+    "optionalAbsent": [
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "specifier": "ai"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "specifier": "@ai-sdk/react"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "specifier": "@json-render/core"
+      },
+      {
+        "code": "ERR_MODULE_NOT_FOUND",
+        "specifier": "@json-render/react"
+      }
+    ],
+    "version": {
+      "after": {
+        "bytes": 8702,
+        "sha256": "16c94bb2c06cff705c25d3eabc1e4e018b88de52279858f76e7ef4be53e48182"
+      },
+      "before": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "browserExecuted": false,
+      "hostCalls": 0,
+      "refusal": "version-mismatch:@ui-sdk/react",
+      "scope": "Synthetic copied metadata only, not actual downgraded runtime"
+    }
+  },
+  "schema": "solace.agent001.scoped-qualification.v1",
+  "scope": "Private exact accepted 17-subpath ordinary web UI package, actual selected no-agent local human controls and bounded prelaunch negative graph/version checks. Optional AI SDK UI/json-render metadata-only candidates; native/provider/editor runtime Not run.",
+  "screenshots": {
+    "focus-hint.png": {
+      "bytes": 17291,
+      "sha256": "0cdd39c0c6e3b622b12b125f20ed8ca1b594b183dd7b3ec7f4ff6703540d17fa"
+    },
+    "initial.png": {
+      "bytes": 16789,
+      "sha256": "583e1465e85dbcc6bfc00dd558c2c1515c6a5988c9da311e89750a27231aa337"
+    },
+    "theme-dark.png": {
+      "bytes": 16804,
+      "sha256": "b25c2d9ec0510dd1c9542751d99b863f02838ed6bbf779d3839927dd91dfa1cd"
+    }
+  },
+  "sourceBoundary": {
+    "bytes": 20822,
+    "sha256": "569ea08f9a5f580304f7e6698b75e94c856b6506e7e20d89b33b9c3829eddebb"
+  },
+  "watches": {
+    "calibration": {
+      "EventSource": 1,
+      "WebSocket": 1,
+      "XMLHttpRequest": 1,
+      "fetch": 1,
+      "modelContextRead": 1,
+      "sendBeacon": 1
+    },
+    "count": {
+      "EventSource": 0,
+      "WebSocket": 0,
+      "XMLHttpRequest": 0,
+      "fetch": 0,
+      "modelContextRead": 0,
+      "sendBeacon": 0
+    }
+  }
+}
