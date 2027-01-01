@@ -3,7 +3,7 @@
 //! contract, a durable document, or an opaque-extension editing route.
 use crate::{
     dispatch::{BULK_BYTES, DispatchError, execute_dispatch, projection_budget_for},
-    handles::{DispatchHandleError, HandleError},
+    handles::{DispatchHandleError, HandleError, RetainedSelectionError},
 };
 use solace_codec::{
     decode::{DecodedEnvelope, decode_snapshot},
@@ -15,7 +15,10 @@ use solace_core::{
     model::{Block, BlockId, BlockProperties, BlockType},
     projection_budget::ProjectedTransactionSession,
     rich_text::Mark,
-    selection_mapping::SelectionTransactionOutcome,
+    selection_mapping::{
+        MappedEndpoint, SelectionMapping, SelectionProjection, SelectionReadView, SelectionRequest,
+        SelectionTransactionOutcome,
+    },
     snapshot::RevisionedSnapshot,
     transactions::{TransactionContext, TransactionSession},
 };
@@ -136,6 +139,55 @@ impl BootstrapDocument {
             OwnedSession::Read(_) => Err(DispatchHandleError::Handle(HandleError::InvalidHandle)),
         }
     }
+    /// Admit a genuine projected source view and original checked named
+    /// selection on one borrow of the existing owner. Check the actual
+    /// cached logical extent before retaining any view. No independent
+    /// mapping, coordinate or snapshot authority is created.
+    pub(crate) fn retain_projected_selection(
+        &self,
+        remaining: u64,
+        request: SelectionRequest,
+    ) -> Result<(SelectionReadView, SelectionProjection, u64), RetainedSelectionError> {
+        let OwnedSession::Projected(session) = &self.session else {
+            return Err(RetainedSelectionError::InvalidOwner);
+        };
+        let charge = session.projection_bytes();
+        if charge > remaining {
+            return Err(RetainedSelectionError::LogicalLimit);
+        }
+        let source = session.selection_read_view();
+        let selection = source
+            .resolve(request)
+            .map_err(|_| RetainedSelectionError::InvalidSource)?;
+        let exact = |endpoint: &MappedEndpoint| {
+            !endpoint.adjusted() && endpoint.last_mechanical_byte() == endpoint.byte_offset()
+        };
+        let admitted = match selection.mapping() {
+            SelectionMapping::MappedCaret(endpoint) => exact(endpoint),
+            SelectionMapping::MappedRange(range) => exact(range.anchor()) && exact(range.focus()),
+            SelectionMapping::Unrequested | SelectionMapping::Unresolved(_) => false,
+        };
+        if !admitted {
+            return Err(RetainedSelectionError::InvalidSource);
+        }
+        Ok((source, selection, charge))
+    }
+
+    /// Borrow only the same projected authority and delegate to the
+    /// accepted native read-only retained-history map.
+    pub(crate) fn map_projected_retained_selection(
+        &self,
+        source: &SelectionReadView,
+        request: SelectionRequest,
+    ) -> Result<SelectionProjection, RetainedSelectionError> {
+        let OwnedSession::Projected(session) = &self.session else {
+            return Err(RetainedSelectionError::InvalidOwner);
+        };
+        session
+            .map_selection_from(source, request)
+            .map_err(RetainedSelectionError::NativeMap)
+    }
+
     #[cfg(feature = "parity-verification")]
     pub(crate) fn verification_projected(&self) -> Option<&ProjectedTransactionSession> {
         match &self.session {
