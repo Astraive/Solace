@@ -12,6 +12,8 @@ crate-type = ["cdylib", "rlib"]
 parity-verification = ["solace-core/parity-verification"]
 # Isolated matched measurement artifact; absent from every product profile.
 boundary-cost-verification = []
+# Explicit off-default ordinary history profile only.
+ordinary-history-replay = []
 
 [dependencies]
 solace-core = { path = "../solace-core" }

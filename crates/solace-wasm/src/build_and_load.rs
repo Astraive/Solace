@@ -192,6 +192,22 @@ impl BootstrapDocument {
         }
     }
 
+    #[cfg(feature = "ordinary-history-replay")]
+    pub(crate) fn history_control(
+        &mut self,
+        context: TransactionContext,
+        stamp: u64,
+        bytes: &[u8],
+    ) -> Result<crate::bridge_history::HistoryReceipt, DispatchHandleError> {
+        match &mut self.session {
+            OwnedSession::Read(_) => Err(DispatchHandleError::Handle(HandleError::InvalidHandle)),
+            OwnedSession::Projected(session) => {
+                crate::bridge_history::execute(session, context, stamp, bytes)
+                    .map_err(DispatchHandleError::Dispatch)
+            }
+        }
+    }
+
     pub fn document_id(&self) -> String {
         let view = self.revisioned_snapshot();
         view.context().document_id.as_str().to_owned()

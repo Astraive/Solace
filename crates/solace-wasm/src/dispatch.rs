@@ -682,3 +682,55 @@ pub(crate) fn write_control(
     }
     Some(())
 }
+
+// Separate bounded SHQ1 admission. The established SDP1 decoder is unchanged.
+#[cfg(feature = "ordinary-history-replay")]
+pub(crate) fn decode_history_request(
+    bytes: &[u8],
+    mut context: TransactionContext,
+    stamp: u64,
+    session: &ProjectedTransactionSession,
+) -> Result<(TransactionContext, crate::bridge_history::HistoryAction), DispatchError> {
+    use crate::bridge_history::HistoryAction;
+    if bytes.len() > CONTROL_BYTES {
+        return Err(WireDiagnostic::quota(
+            BRIDGE_PROFILE,
+            "bridge-history-control-bytes",
+            CONTROL_BYTES as u64,
+        )
+        .into());
+    }
+    let mut r = Reader::new(bytes);
+    if r.take(4)? != b"SHQ1" || r.u16()? != 1 {
+        return Err(unsupported("unsupported-bridge-contract").into());
+    }
+    if r.u16()? != 0 || r.size()? != bytes.len() {
+        return Err(shape().into());
+    }
+    let actual_stamp = r.u64()?;
+    context.document_id = DocumentId::new(r.identity()?).map_err(|_| shape())?;
+    let schema_name = r.identity()?;
+    context.schema_identity = SchemaIdentity::new(schema_name, r.u32()?).map_err(|_| shape())?;
+    context.validation_profile = r.identity()?.into();
+    if r.identity()? != SEGMENTATION {
+        return Err(unsupported("unsupported-bridge-contract").into());
+    }
+    context.base_revision = Revision::from_bridge_v1_bytes(r.array()?);
+    let action = match r.byte()? {
+        0 => HistoryAction::Read,
+        1 => HistoryAction::Undo,
+        2 => HistoryAction::Redo,
+        3 => HistoryAction::Boundary,
+        _ => return Err(shape().into()),
+    };
+    r.end()?;
+    if actual_stamp != stamp {
+        return Err(
+            WireDiagnostic::known("invalid-target", "wrong-document", BRIDGE_PROFILE).into(),
+        );
+    }
+    session
+        .validate_context(&context)
+        .map_err(|error| DispatchError::Core(PublicError::from(error)))?;
+    Ok((context, action))
+}

@@ -567,6 +567,150 @@ pub fn encode_compact(outcome: &SelectionTransactionOutcome, stamp: u64) -> Writ
     encode_with_maximum(outcome, stamp, DELTA_BYTES)
 }
 
+// Separate history control response: reuse only proven context/selection
+// writer fields, never change the ordinary SCP1 response or its parser.
+#[cfg(feature = "ordinary-history-replay")]
+pub(crate) fn encode_history(
+    receipt: &crate::bridge_history::HistoryReceipt,
+    stamp: u64,
+    control: Vec<u8>,
+    maximum: usize,
+) -> WriteResult<Vec<u8>> {
+    use crate::{bridge_history::HistoryResult, dispatch::CONTROL_BYTES};
+    use solace_core::undo::{
+        HistoryBarrierReason, HistoryDirection, HistoryGroupInfo, MAX_UNDO_BYTES, MAX_UNDO_GROUPS,
+    };
+    let invalid = CompactEncodeError::InconsistentOutcome;
+    if !control.is_empty() || control.capacity() < CONTROL_BYTES || maximum > CONTROL_BYTES {
+        return Err(invalid);
+    }
+    let mut w = Writer {
+        len: 0,
+        maximum,
+        bytes: Some(control),
+    };
+    let (tag, source, next, restored) = match &receipt.result {
+        HistoryResult::Read(source) => (0, source, source.base_revision, None),
+        HistoryResult::Boundary(source) => (5, source, source.base_revision, None),
+        HistoryResult::Empty {
+            context: source,
+            direction,
+            barrier,
+        } => {
+            if *barrier != receipt.summary.barrier {
+                return Err(invalid);
+            }
+            let tag = match direction {
+                HistoryDirection::Undo => 3,
+                HistoryDirection::Redo => 4,
+            };
+            (tag, source, source.base_revision, None)
+        }
+        HistoryResult::Restored { outcome, direction } => {
+            let TransactionOutcome::Changed(t) = outcome.transaction() else {
+                return Err(invalid);
+            };
+            let effect = t.history_replay().ok_or(invalid)?;
+            let projected = outcome.selection();
+            if effect.direction() != *direction
+                || !t.effects().is_empty()
+                || t.change_set().is_ok()
+                || !same_scope(t.context(), projected.context())
+                || t.base_revision().checked_next() != Some(t.revision())
+                || projected.context().base_revision != t.revision()
+                || effect.transaction_count() == 0
+                || effect.record_count() == 0
+            {
+                return Err(invalid);
+            }
+            let tag = match direction {
+                HistoryDirection::Undo => 1,
+                HistoryDirection::Redo => 2,
+            };
+            (
+                tag,
+                t.context(),
+                t.revision(),
+                Some((effect, projected.mapping())),
+            )
+        }
+    };
+    let summary = receipt.summary;
+    if summary
+        .undo_groups
+        .checked_add(summary.redo_groups)
+        .is_none_or(|n| n > MAX_UNDO_GROUPS)
+        || summary.logical_bytes > MAX_UNDO_BYTES
+        || receipt.undo_top.is_some() != (summary.undo_groups > 0)
+        || receipt.redo_top.is_some() != (summary.redo_groups > 0)
+    {
+        return Err(invalid);
+    }
+    w.put(b"SHR1")?;
+    w.byte(1)?;
+    w.byte(tag)?;
+    w.u16(0)?;
+    context(&mut w, stamp, source, next)?;
+    w.u16(u16::try_from(summary.undo_groups).map_err(|_| invalid)?)?;
+    w.u16(u16::try_from(summary.redo_groups).map_err(|_| invalid)?)?;
+    w.size(summary.logical_bytes)?;
+    match summary.barrier {
+        None => w.byte(0)?,
+        Some(barrier) => {
+            w.byte(match barrier.reason {
+                HistoryBarrierReason::OverBudget => 1,
+                HistoryBarrierReason::ExternalChange => 2,
+            })?;
+            w.put(&barrier.revision.bridge_v1_bytes())?;
+        }
+    }
+    match summary.evicted_through {
+        None => w.byte(0)?,
+        Some(revision) => {
+            w.byte(1)?;
+            w.put(&revision.bridge_v1_bytes())?;
+        }
+    }
+    w.byte(u8::from(summary.typing_active))?;
+    let top = |w: &mut Writer, top: Option<HistoryGroupInfo>| -> WriteResult<()> {
+        match top {
+            None => w.byte(0),
+            Some(group) => {
+                if group.transactions == 0
+                    || group.logical_bytes == 0
+                    || group.logical_bytes > summary.logical_bytes
+                    || u64::from_le_bytes(group.first_revision.bridge_v1_bytes())
+                        > u64::from_le_bytes(group.last_revision.bridge_v1_bytes())
+                    || u64::from_le_bytes(group.last_revision.bridge_v1_bytes())
+                        > u64::from_le_bytes(next.bridge_v1_bytes())
+                {
+                    return Err(invalid);
+                }
+                w.byte(1)?;
+                w.put(&group.first_revision.bridge_v1_bytes())?;
+                w.put(&group.last_revision.bridge_v1_bytes())?;
+                w.size(group.transactions)?;
+                w.size(group.logical_bytes)
+            }
+        }
+    };
+    top(&mut w, receipt.undo_top)?;
+    top(&mut w, receipt.redo_top)?;
+    if let Some((effect, mapping)) = restored {
+        w.size(effect.transaction_count())?;
+        w.size(effect.record_count())?;
+        w.byte(u8::from(effect.root_touched()))?;
+        selection(&mut w, mapping)?;
+    }
+    // The capacity was reserved before authority entry. The bounded
+    // writer checked every append; actual written length, not capacity,
+    // is the exact completed extent. No resize or scratch allocation.
+    let extent = u16::try_from(w.len).map_err(|_| invalid)?;
+    w.bytes.as_mut().ok_or(invalid)?[6..8].copy_from_slice(&extent.to_le_bytes());
+    w.maximum = w.len;
+    w.finish()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
