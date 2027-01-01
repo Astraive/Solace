@@ -180,3 +180,111 @@ window.runHistory=async({approved,bank,inputs,pins})=>{
     if(!teardownAttempted){teardownAttempted=true;b.teardown();}
   }
 };
+
+// Explicit ordinary typed caret intent. Encode from the independently
+// authored exact semantic case, not from native generated output.
+function typingCommand(bank,step){
+  const pieces=[],raw=x=>pieces.push(...x),u8=n=>pieces.push(n);
+  const integer=(n,width,signed=false)=>{const b=new Uint8Array(width),v=new DataView(b.buffer);if(width===2)v.setUint16(0,n,true);else if(width===4)v.setUint32(0,n,true);else if(signed)v.setBigInt64(0,BigInt(n),true);else v.setBigUint64(0,BigInt(n),true);raw(b);};
+  const id=x=>{const b=new TextEncoder().encode(x);integer(b.byteLength,2);raw(b);};
+  const c=bank.context,op=step.operation;
+  raw(new TextEncoder().encode("SDP1"));integer(1,2);integer(0,2);integer(0,4);
+  integer(c.stamp,8);id(c.docId);id(c.schemaId);integer(c.schemaVersion,4);id(c.validationProfile);id(c.segmentationProfile);integer(step.baseRevision,8);
+  u8(1);integer(step.historyIntent.run,8);u8(1);id(op.target);u8(0);integer(step.sourceCaret,8,true);u8(1);integer(1,2);
+  u8(4);const lengthAt=pieces.length;integer(0,4);const start=pieces.length;
+  id(op.target);integer(op.startByte,8,true);integer(op.endByte,8,true);const value=new TextEncoder().encode(op.text);integer(value.byteLength,4);raw(value);
+  const out=new Uint8Array(pieces),v=new DataView(out.buffer);v.setUint32(8,out.byteLength,true);v.setUint32(lengthAt,out.byteLength-start,true);return out;
+}
+function decodedSummary(s){
+  const top=x=>x===null?null:[Number(x.firstRevision),Number(x.lastRevision),x.transactions,x.logicalBytes];
+  return {...s,undoTop:top(s.undoTop),redoTop:top(s.redoTop)};
+}
+window.runActiveTyping=async({approved,typing,inputs})=>{
+  const base=new URL("/dist/",location.origin).href,mod=await load(approved,base);
+  const options={artifactBaseUrl:base,approvedRecord:approved,requestedFamilies:approved.manifest.actualFamilies.slice()};
+  const init=await mod.initializeHistory(options);check(init.kind==="ready","typing-init");
+  const b=init.binding,A=bytes(inputs.A),original=JSON.parse(decode.decode(A));
+  let h=null,other=null,otherHandle=null,teardownAttempted=false;
+  const history=[],snapshots=[],ordinary=[],controls={};
+  try{
+    h=opened(b.openKnownPortable(A),"typing-open");
+    let held=ok(b.readContext(h),"typing-r0");
+    let staged={rootChildIds:original.rootChildIds,blocks:structuredClone(original.blocks)};
+    const capture=async(revision,adopt)=>{
+      const expected=typing.snapshots[revision],snap=await receive(b,b.beginSnapshot(h),expected.sps1,"typing-sps-"+revision);
+      eq(snap.witness,expected.sps1,"typing-sps-full-"+revision);
+      const expectedModel=structuredClone(original);expectedModel.blocks.find(x=>x.blockId==="P1").text=expected.text;
+      sameModel(model(snap.raw),expectedModel,revision);
+      const exp=await receive(b,b.beginExport(h,target),expected.portable,"typing-export-"+revision);
+      eq(JSON.parse(decode.decode(exp.raw)),expectedModel,"typing-export-model-"+revision);
+      if(adopt){held=ok(b.adoptSnapshot(h,snap.end.completion),"typing-adopt-"+revision);staged={rootChildIds:expectedModel.rootChildIds,blocks:expectedModel.blocks};}
+      snapshots.push({revision,snapshot:snap.witness,portable:exp.witness,adopted:adopt});
+    };
+    const observe=async(i,repeat=false)=>{
+      const row=typing.rows[i];
+      const r=row.tag===0?b.readHistoryState(h,held):row.tag===5?b.endTypingRun(h,held):b.replayHistory(h,held,row.tag===1?"undo":"redo");
+      const raw=await witness(ok(b.readHistoryBytes(r),"typing-"+row.id));
+      eq(raw,row.response,"typing-"+row.id+"-bytes");eq(decodedSummary(r.summary),row.summary,"typing-"+row.id+"-summary");
+      eq([r.context.baseRevision,r.context.revision],[String(row.baseRevision),String(row.revision)],"typing-"+row.id+"-context");
+      if(row.restored){
+        check(r.kind==="restored"&&r.projection==="snapshot-required","typing-restored");
+        const x=row.restored;eq(r.replay,{transactionCount:x.transactionCount,recordCount:x.recordCount,rootTouched:x.rootTouched},"typing-replay");
+        eq(r.selection,{kind:"mapped-caret",endpoint:{blockId:"P1",utf8Byte:x.caret,utf16CodeUnit:x.utf16CodeUnit,graphemeOrdinal:x.graphemeOrdinal,affinity:x.affinity,adjusted:x.adjusted,lastMechanicalByte:x.lastMechanicalByte}},"typing-restored-caret");
+      }
+      history.push({id:row.id,repeat,result:{...r,context:contextOnly(r.context)},raw});return r;
+    };
+    const edit=async(binding,handle,context,step,view)=>{
+      const command=typingCommand(typing,step),r=binding.dispatch(handle,context.lineage,command);
+      check(r.kind==="accepted"&&r.projection==="compact","typing-ordinary");
+      const decoded=ok(binding.readPatch(r),"typing-patch");
+      const record=decoded.records[0],op=step.operation;
+      check(decoded.records.length===1&&record.kind==="TextSplice","typing-single-splice");
+      eq([record.id,record.startByte,record.endByte,record.insertedText,record.markAdjustments],
+        [op.target,op.startByte,op.endByte,op.text,[]],"typing-splice");
+      const row=view.blocks.find(x=>x.blockId===op.target);
+      // Literal ASCII fixture only; staged before carrying true compact.
+      row.text=row.text.slice(0,op.startByte)+op.text+row.text.slice(op.endByte);
+      eq(row.text,typing.snapshots[step.expectedNewRevision].text,"typing-local-staged");
+      const caret=decoded.selection.endpoint;
+      eq([caret.blockId,caret.utf8Byte,caret.utf16CodeUnit,caret.graphemeOrdinal,caret.affinity],
+        ["P1",step.mappedCaret,step.mappedCaret,step.mappedCaret,"after"],"typing-caret");
+      eq(binding.checkPatchContinuity(context,r),{kind:"contiguous-to-stage"},"typing-contiguous");
+      const next=ok(binding.carryPatchContext(context,r),"typing-carry");
+      return {next,witness:{command:await witness(command),patch:await witness(ok(binding.readPatchBytes(r),"typing-patch-bytes")),context:contextOnly(next),stagedBeforeCarry:true,implicitCapture:false}};
+    };
+    await capture(0,true);
+    let a=await edit(b,h,held,typing.commandSequence[0],staged);held=a.next;ordinary.push(a.witness);
+    await observe(0);await capture(1,false);
+    const staleHeld=held;
+    a=await edit(b,h,held,typing.commandSequence[1],staged);held=a.next;ordinary.push(a.witness);
+    await observe(1);await capture(2,false);
+    const stale=b.endTypingRun(h,staleHeld);
+    check(stale.kind==="refused"&&stale.diagnostic.reason==="base-revision-mismatch","typing-stale-boundary");controls.stale=stale;
+    const separate=await mod.initializeHistory(options);check(separate.kind==="ready","typing-other-init");
+    other=separate.binding;otherHandle=opened(other.openKnownPortable(A),"typing-other-open");
+    let foreign=ok(other.readContext(otherHandle),"typing-other-r0");
+    const foreignView={rootChildIds:original.rootChildIds,blocks:structuredClone(original.blocks)};
+    for(const step of typing.commandSequence.slice(0,2))foreign=(await edit(other,otherHandle,foreign,step,foreignView)).next;
+    eq(contextOnly(foreign),contextOnly(held),"typing-foreign-lexical");
+    controls.foreignBoundary=refused(b.endTypingRun(h,foreign),"invalid-history-context","typing-foreign-boundary");
+    closed(other.close(otherHandle),"typing-other-close");otherHandle=null;closed(other.teardown(),"typing-other-teardown");other=null;
+    const boundary=await observe(2);await observe(2,true);await observe(3);
+    check(boundary.kind==="typing-run-ended"&&boundary.context.revision==="2","typing-active-boundary");
+    a=await edit(b,h,held,typing.commandSequence[2],staged);held=a.next;ordinary.push(a.witness);
+    await observe(4);await capture(3,false);
+    for(let i=5;i<=8;i++){
+      const restored=await observe(i);
+      const current=ok(b.readContext(h),"typing-current-after-replay");
+      refused(b.replayHistory(h,current,"undo"),"history-snapshot-required","typing-unadopted");
+      await capture(Number(restored.context.revision),true);
+    }
+    await observe(9);
+    closed(b.close(h),"typing-close");h=null;eq(ok(b.liveDocumentCount(),"typing-live0"),0,"typing-live0");
+    teardownAttempted=true;closed(b.teardown(),"typing-teardown");
+    return {history,snapshots,ordinary,controls,liveAfterClose:0,closed:true,ordinaryImplicitCapture:false};
+  }finally{
+    if(other){if(otherHandle)other.close(otherHandle);other.teardown();}
+    if(h)b.close(h);
+    if(!teardownAttempted){teardownAttempted=true;b.teardown();}
+  }
+};

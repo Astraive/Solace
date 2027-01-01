@@ -1,0 +1,588 @@
+{
+  "boundaryOrdering": "Native end-run at r2 after first two commands and before third same-run command. It is a genuine no-document-commit group boundary; stale r1 and foreign same-lexical context refusals before boundary preserve typing active. After boundary repeated valid is idempotent; counters no additional handoff. All three ordinary commands each one genuine text splice; no undo via inverse command. Explicit full captures after restores/adopt maintain genuine owner fence; no fabricated compact replay.",
+  "commandSequence": [
+    {
+      "affinity": "after",
+      "baseRevision": 0,
+      "expectedNewRevision": 1,
+      "historyIntent": {
+        "kind": "typing",
+        "run": 7
+      },
+      "mappedCaret": 6,
+      "operation": {
+        "endByte": 5,
+        "kind": "replace-text",
+        "startByte": 5,
+        "target": "P1",
+        "text": "!"
+      },
+      "sourceCaret": 5
+    },
+    {
+      "affinity": "after",
+      "baseRevision": 1,
+      "expectedNewRevision": 2,
+      "historyIntent": {
+        "kind": "typing",
+        "run": 7
+      },
+      "mappedCaret": 7,
+      "operation": {
+        "endByte": 6,
+        "kind": "replace-text",
+        "startByte": 6,
+        "target": "P1",
+        "text": "?"
+      },
+      "sourceCaret": 6
+    },
+    {
+      "affinity": "after",
+      "baseRevision": 2,
+      "expectedNewRevision": 3,
+      "historyIntent": {
+        "kind": "typing",
+        "run": 7
+      },
+      "mappedCaret": 8,
+      "operation": {
+        "endByte": 7,
+        "kind": "replace-text",
+        "startByte": 7,
+        "target": "P1",
+        "text": "+"
+      },
+      "sourceCaret": 7
+    }
+  ],
+  "context": {
+    "docId": "doc-native-mixed",
+    "schemaId": "solace.review-core",
+    "schemaVersion": 1,
+    "segmentationProfile": "uax29-17.0.0-default-egc",
+    "stamp": 1,
+    "validationProfile": "core-validation-v1"
+  },
+  "logicalChargeProof": {
+    "firstGroupBeforeExtend": 233,
+    "firstGroupExtended": 397,
+    "groupChargeInvariant": "Group original labels and exact charge conserved across real undo/redo and grouping boundary; only typingActive changes on explicit boundary.",
+    "groupHeaderRunAndTwoCaretSelections": 73,
+    "rowRecordBeforeAfterUnmarkedText": "5+6+(22+n)+(22+n+1), doubled for directions",
+    "secondGroup": 241,
+    "totalTwoRetainedGroups": 638,
+    "transactionBytes": [
+      160,
+      164,
+      168
+    ]
+  },
+  "originalA": {
+    "bytes": 750,
+    "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+  },
+  "rows": [
+    {
+      "baseRevision": 1,
+      "id": "read-after-typing-1",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763010000000000000000",
+        "sha256": "0f716e95cc085530b9efd76363a846bc5d4fa16d8cd4ed46011e8c4c83cc1a50"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d6567630100000000000000010000000000000001000000e9000000000001010100000000000000010000000000000001000000e900000000",
+        "sha256": "2e2776efacd8f47542ae1cb06b63b2fded45e1b4979f78f93d5eceb28c3f521f"
+      },
+      "restored": null,
+      "revision": 1,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 233,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": true,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          1,
+          1,
+          233
+        ]
+      },
+      "tag": 0
+    },
+    {
+      "baseRevision": 2,
+      "id": "read-after-typing-2",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763020000000000000000",
+        "sha256": "87cb2a982be7a8d51b7147d3d28f7daeac1f074819bc00c5a5099e91e2daf5f2"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676302000000000000000200000000000000010000008d0100000000010101000000000000000200000000000000020000008d01000000",
+        "sha256": "cbb848785dafe02633e88cdbe9c710c48d2b4726a0ec0851e47ae9c63d9a6da4"
+      },
+      "restored": null,
+      "revision": 2,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 397,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": true,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          2,
+          2,
+          397
+        ]
+      },
+      "tag": 0
+    },
+    {
+      "baseRevision": 2,
+      "id": "end-active-run",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763020000000000000003",
+        "sha256": "063e1eeac74c76aef603ce1a32bcbf240733cad5a330ee2ea3baba16bbe022bf"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101059d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676302000000000000000200000000000000010000008d0100000000000101000000000000000200000000000000020000008d01000000",
+        "sha256": "3c2a1490d7f95aa7285eca6092fe54ea7f2aa968323f831c35e66ac182a7c05d"
+      },
+      "restored": null,
+      "revision": 2,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 397,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": false,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          2,
+          2,
+          397
+        ]
+      },
+      "tag": 5
+    },
+    {
+      "baseRevision": 2,
+      "id": "read-after-boundary",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763020000000000000000",
+        "sha256": "87cb2a982be7a8d51b7147d3d28f7daeac1f074819bc00c5a5099e91e2daf5f2"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676302000000000000000200000000000000010000008d0100000000000101000000000000000200000000000000020000008d01000000",
+        "sha256": "e15b53533c6f25b797ccd132a024db3a672cb08f239739d8612ea846de29d3a6"
+      },
+      "restored": null,
+      "revision": 2,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 397,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": false,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          2,
+          2,
+          397
+        ]
+      },
+      "tag": 0
+    },
+    {
+      "baseRevision": 3,
+      "id": "read-after-typing-3",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763030000000000000000",
+        "sha256": "16aaa0c033132ec72ca2e62b9a5823a67d65418b5f0b0acc4fbd684dedaf19f7"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676303000000000000000300000000000000020000007e020000000001010300000000000000030000000000000001000000f100000000",
+        "sha256": "2da3b9cd56d0f39ea19942dd3082a1535af972dc350b235c0afbb866fe8581f4"
+      },
+      "restored": null,
+      "revision": 3,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": true,
+        "undoGroups": 2,
+        "undoTop": [
+          3,
+          3,
+          1,
+          241
+        ]
+      },
+      "tag": 0
+    },
+    {
+      "baseRevision": 3,
+      "id": "undo-third",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763030000000000000001",
+        "sha256": "251678fe0d128dee3c216a593aa053c8c79eafad457d0f6fe60fad3dad17dabf"
+      },
+      "response": {
+        "bytes": 213,
+        "hex": "534852310101d50001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676303000000000000000400000000000000010001007e0200000000000101000000000000000200000000000000020000008d010000010300000000000000030000000000000001000000f10000000100000001000000000102005031070000000700000007000000010007000000",
+        "sha256": "828d044838b4e78ebd72d84579f95b0d1b139ac18b191a9e4b317b9d237bd9b4"
+      },
+      "restored": {
+        "adjusted": false,
+        "affectedOriginalNativeOnly": [
+          "P1"
+        ],
+        "affinity": "after",
+        "caret": 7,
+        "graphemeOrdinal": 7,
+        "lastMechanicalByte": 7,
+        "recordCount": 1,
+        "rootTouched": false,
+        "transactionCount": 1,
+        "utf16CodeUnit": 7
+      },
+      "revision": 4,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 1,
+        "redoTop": [
+          3,
+          3,
+          1,
+          241
+        ],
+        "typingActive": false,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          2,
+          2,
+          397
+        ]
+      },
+      "tag": 1
+    },
+    {
+      "baseRevision": 4,
+      "id": "undo-grouped-first-two",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763040000000000000001",
+        "sha256": "776d87face04771af0695fe50163513806d1998b425dd7c036d3a377aa933be9"
+      },
+      "response": {
+        "bytes": 189,
+        "hex": "534852310101bd0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676304000000000000000500000000000000000002007e020000000000000101000000000000000200000000000000020000008d0100000200000002000000000102005031050000000500000005000000010005000000",
+        "sha256": "01da5ec09490f1a9490c95d62d8557903bd81dfbfe283e9f98e758f53c0c0e65"
+      },
+      "restored": {
+        "adjusted": false,
+        "affectedOriginalNativeOnly": [
+          "P1"
+        ],
+        "affinity": "after",
+        "caret": 5,
+        "graphemeOrdinal": 5,
+        "lastMechanicalByte": 5,
+        "recordCount": 2,
+        "rootTouched": false,
+        "transactionCount": 2,
+        "utf16CodeUnit": 5
+      },
+      "revision": 5,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 2,
+        "redoTop": [
+          1,
+          2,
+          2,
+          397
+        ],
+        "typingActive": false,
+        "undoGroups": 0,
+        "undoTop": null
+      },
+      "tag": 1
+    },
+    {
+      "baseRevision": 5,
+      "id": "redo-grouped-first-two",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763050000000000000002",
+        "sha256": "f5e2c189cb95450b70c5e3cd27c9f33b395dd73aef57aede229450ebe630ce92"
+      },
+      "response": {
+        "bytes": 213,
+        "hex": "534852310102d50001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676305000000000000000600000000000000010001007e0200000000000101000000000000000200000000000000020000008d010000010300000000000000030000000000000001000000f10000000200000002000000000102005031070000000700000007000000010007000000",
+        "sha256": "dbfa8a1a22de1fb40cdf434142b9f773c0117465ccee4ddaf5e45e75f9f5f588"
+      },
+      "restored": {
+        "adjusted": false,
+        "affectedOriginalNativeOnly": [
+          "P1"
+        ],
+        "affinity": "after",
+        "caret": 7,
+        "graphemeOrdinal": 7,
+        "lastMechanicalByte": 7,
+        "recordCount": 2,
+        "rootTouched": false,
+        "transactionCount": 2,
+        "utf16CodeUnit": 7
+      },
+      "revision": 6,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 1,
+        "redoTop": [
+          3,
+          3,
+          1,
+          241
+        ],
+        "typingActive": false,
+        "undoGroups": 1,
+        "undoTop": [
+          1,
+          2,
+          2,
+          397
+        ]
+      },
+      "tag": 2
+    },
+    {
+      "baseRevision": 6,
+      "id": "redo-third",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763060000000000000002",
+        "sha256": "74367fc5f6b2bd2f1e643071eddb05d8c098e466c3fc67e642a1d3c2ddc90f89"
+      },
+      "response": {
+        "bytes": 189,
+        "hex": "534852310102bd0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676306000000000000000700000000000000020000007e020000000000010300000000000000030000000000000001000000f1000000000100000001000000000102005031080000000800000008000000010008000000",
+        "sha256": "20f26497362eeb04effb07c30363d91b2e32d47a1ef291b07712a90253f41d9d"
+      },
+      "restored": {
+        "adjusted": false,
+        "affectedOriginalNativeOnly": [
+          "P1"
+        ],
+        "affinity": "after",
+        "caret": 8,
+        "graphemeOrdinal": 8,
+        "lastMechanicalByte": 8,
+        "recordCount": 1,
+        "rootTouched": false,
+        "transactionCount": 1,
+        "utf16CodeUnit": 8
+      },
+      "revision": 7,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": false,
+        "undoGroups": 2,
+        "undoTop": [
+          3,
+          3,
+          1,
+          241
+        ]
+      },
+      "tag": 2
+    },
+    {
+      "baseRevision": 7,
+      "id": "read-final",
+      "request": {
+        "bytes": 117,
+        "hex": "53485131010000007500000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d656763070000000000000000",
+        "sha256": "739e053c48b2efab63d425f61c1ae022f065db3ff37417400eb6ff2653a2f24b"
+      },
+      "response": {
+        "bytes": 157,
+        "hex": "5348523101009d0001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676307000000000000000700000000000000020000007e020000000000010300000000000000030000000000000001000000f100000000",
+        "sha256": "f9c75453ebb21460f25ca7b79a61a043bdc95ba1713dfb2833f8e4425d223989"
+      },
+      "restored": null,
+      "revision": 7,
+      "status": "Not run",
+      "summary": {
+        "barrier": null,
+        "evictedThrough": null,
+        "logicalBytes": 638,
+        "redoGroups": 0,
+        "redoTop": null,
+        "typingActive": false,
+        "undoGroups": 2,
+        "undoTop": [
+          3,
+          3,
+          1,
+          241
+        ]
+      },
+      "tag": 0
+    }
+  ],
+  "schema": "solace.private-abi6-independent-active-typing-v1",
+  "scope": "Independent exact expected active typing supplement on a fresh separate real ordinary ABI6 binding (stamp1, same lexical original A source; not the prior nested test or an old artifact). Exact current production source and actual native/browser receipts required; no runtime by QA. Core v1 logical charge accounting retained, not memory/wire measurement. If owner deliberately uses unrequested selection, these grouping expectations do not hold because accepted typing grouping requires actual adjacent mapped caret.",
+  "snapshots": [
+    {
+      "portable": {
+        "bytes": 750,
+        "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+      },
+      "revision": 0,
+      "sps1": {
+        "bytes": 248,
+        "hex": "5350533101000000f800000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676300000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000005000000616c706861000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "d6938dfe2e2b14d52f243443bc00a6a18ca70c06a1a489efc4e781ea6f0b3e74"
+      },
+      "text": "alpha"
+    },
+    {
+      "portable": {
+        "bytes": 751,
+        "sha256": "04ba24385bc240f5e4f8a1881fda5e1e6d2591e6a17159dbbd883deac788e95c"
+      },
+      "revision": 1,
+      "sps1": {
+        "bytes": 249,
+        "hex": "5350533101000000f900000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676301000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000006000000616c70686121000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "2800281079d1d326f37f40fd7891a1f3d30759ce1486a58c5dd9511c48f37680"
+      },
+      "text": "alpha!"
+    },
+    {
+      "portable": {
+        "bytes": 752,
+        "sha256": "e18a118608fe1a113740225d2b06059fec711e7d5cc0e2c9d6e7b60eb652cdf4"
+      },
+      "revision": 2,
+      "sps1": {
+        "bytes": 250,
+        "hex": "5350533101000000fa00000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676302000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000007000000616c706861213f000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "3134876597ba75b2d1b5a6ae3ff157b4a7fbdd70e8f425f9bc930aabe541ade3"
+      },
+      "text": "alpha!?"
+    },
+    {
+      "portable": {
+        "bytes": 753,
+        "sha256": "f42f7cf5842af97ed6f8770f2f163052a19de8c74a09e8c6fe3786da8a955a69"
+      },
+      "revision": 3,
+      "sps1": {
+        "bytes": 251,
+        "hex": "5350533101000000fb00000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676303000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000008000000616c706861213f2b000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "af3a50816f4d1b31ad09a9148dc9ad527e7076e28ee9524a0e573ee0d46367ac"
+      },
+      "text": "alpha!?+"
+    },
+    {
+      "portable": {
+        "bytes": 752,
+        "sha256": "e18a118608fe1a113740225d2b06059fec711e7d5cc0e2c9d6e7b60eb652cdf4"
+      },
+      "revision": 4,
+      "sps1": {
+        "bytes": 250,
+        "hex": "5350533101000000fa00000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676304000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000007000000616c706861213f000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "9f21bedf89fd362b33205e32f77d750d25696532ea4a296007594c8b1b24ace4"
+      },
+      "text": "alpha!?"
+    },
+    {
+      "portable": {
+        "bytes": 750,
+        "sha256": "36448700a5a6996a1be5fbdb12e5234848593dd581bf94a8575b9b4bcea9a81b"
+      },
+      "revision": 5,
+      "sps1": {
+        "bytes": 248,
+        "hex": "5350533101000000f800000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676305000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000005000000616c706861000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "1ef459684e1984e043d72b3c299d17b2581e2c584c3cbb1f4c999ab35078b2ab"
+      },
+      "text": "alpha"
+    },
+    {
+      "portable": {
+        "bytes": 752,
+        "sha256": "e18a118608fe1a113740225d2b06059fec711e7d5cc0e2c9d6e7b60eb652cdf4"
+      },
+      "revision": 6,
+      "sps1": {
+        "bytes": 250,
+        "hex": "5350533101000000fa00000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676306000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000007000000616c706861213f000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "d9e35f9cc69d7d36c6d411f2ac490e37c487fbe42517aa4caa008c9720b8c5e7"
+      },
+      "text": "alpha!?"
+    },
+    {
+      "portable": {
+        "bytes": 753,
+        "sha256": "f42f7cf5842af97ed6f8770f2f163052a19de8c74a09e8c6fe3786da8a955a69"
+      },
+      "revision": 7,
+      "sps1": {
+        "bytes": 251,
+        "hex": "5350533101000000fb00000001000000000000001000646f632d6e61746976652d6d697865641200736f6c6163652e7265766965772d636f7265010000001200636f72652d76616c69646174696f6e2d7631180075617832392d31372e302e302d64656661756c742d65676307000000000000000300000002004731020047320200483105000000020047310000010000000200503100000000000000000200503101000000000008000000616c706861213f2b000000000200473200000100000002005032000000000000000002005032010000000000040000006b6565700000000002004831020200000000050000004e6f74657300000000",
+        "sha256": "da252a97e0c7f292e22d39b3bbffee7e582fbc412958b13370d6bd603513753a"
+      },
+      "text": "alpha!?+"
+    }
+  ],
+  "status": "Not run"
+}
