@@ -18,6 +18,7 @@ const exactDocumentIOSource = readFileSync(join(sdkRoot, "src/document-io.ts"), 
 const exactHistorySource = readFileSync(join(sdkRoot, "src/history.ts"), "utf8");
 const exactExtensionSource = readFileSync(join(sdkRoot, "src/extensions.ts"), "utf8");
 const exactResolverSource = readFileSync(join(sdkRoot, "src/extension-resolution.ts"), "utf8");
+const exactOptionsSource = readFileSync(join(sdkRoot, "src/extension-options.ts"), "utf8");
 const exactCommandsSource = readFileSync(join(sdkRoot, "src/commands.ts"), "utf8");
 
 function fixture(): string {
@@ -33,6 +34,7 @@ function fixture(): string {
   writeFileSync(join(root, "src/changes.ts"), exactChangesSource);
   writeFileSync(join(root, "src/extensions.ts"), exactExtensionSource);
   writeFileSync(join(root, "src/extension-resolution.ts"), exactResolverSource);
+  writeFileSync(join(root, "src/extension-options.ts"), exactOptionsSource);
   writeFileSync(join(root, "src/selection.ts"), exactSelectionSource);
   writeFileSync(join(root, "src/effects.ts"), exactEffectsSource);
   writeFileSync(join(root, "src/document-io.ts"), exactDocumentIOSource);
@@ -281,5 +283,35 @@ test("extension resolution admits only its exact root value and owned dependency
   expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
   rmSync(path);
   symlinkSync(join(sdkRoot,"src/extension-resolution.ts"),path);
+  expect(()=>verifyHeadless(root)).toThrow("headless:sources");
+});
+
+test("extension options admits only its exact public values and owned dependency edges", () => {
+  for (const key of ["SDK_EXTENSION_OPTIONS_VERSION", "ExtensionOptionsError", "resolveExtensionOptions", "openConfiguredSession"])
+    expect(Object.keys(publicIdentity)).toContain(key);
+  for (const key of ["owners", "captureDefinitions", "catchRefusal", "applyOverrides"])
+    expect(Object.keys(publicIdentity)).not.toContain(key);
+  const root=fixture(),path=join(root,"src/extension-options.ts");
+  expect(verifyHeadless(root)).toBeUndefined();
+  for (const [extra,diagnostic] of [
+    ['import { createElement } from "react";',"headless:source-import"],
+    ['import type { ReactNode } from "react";',"headless:source-shape"],
+    ['void import("react");',"headless:source-import"],
+    ['const ambient = globalThis.document;',"headless:source-shape"],
+    ['export const privateState = true;',"headless:source-shape"],
+  ]){
+    writeFileSync(path,exactOptionsSource+"\n"+extra);
+    expect(()=>verifyHeadless(root)).toThrow(diagnostic!);
+  }
+  for (const edge of ["./extension-resolution.js","./extensions.js"]){
+    writeFileSync(path,exactOptionsSource.replace(edge,"../editor/index.js"));
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-import");
+  }
+  for (const edge of ["./session.js","./commands.js"]){
+    writeFileSync(path,exactOptionsSource.replace(edge,"../editor/index.js"));
+    expect(()=>verifyHeadless(root)).toThrow("headless:source-shape");
+  }
+  rmSync(path);
+  symlinkSync(join(sdkRoot,"src/extension-options.ts"),path);
   expect(()=>verifyHeadless(root)).toThrow("headless:sources");
 });
