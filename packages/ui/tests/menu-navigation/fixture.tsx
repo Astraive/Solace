@@ -6,7 +6,7 @@ import { Menu, type MenuGroupDescriptor } from "../../src/Menu";
 
 const mixed=[
   {id:"review",label:"Review",items:[{id:"read-note",label:"Read note"},{id:"pin-note",label:"Pin note",disabled:true}]},
-  {id:"edit",label:"Edit",items:[{id:"rename-note",label:"Rename note"},{id:"archive-note",label:"Archive note"}]},
+  {id:"edit",label:"Edit",items:[{id:"rename-note",label:"Read note"},{id:"archive-note",label:"Archive note"}]},
 ] as const satisfies readonly MenuGroupDescriptor[];
 const allDisabled=[{id:"unavailable",label:"Unavailable",items:[
   {id:"read-draft",label:"Read draft",disabled:true},{id:"archive-draft",label:"Archive draft",disabled:true}
@@ -30,7 +30,7 @@ function Fixture(){
       setTheme,hideInvoker:()=>setAnchor(false),restoreInvoker:()=>setAnchor(true),
       ledger:()=>({actions:[...actions],outsideActions,actorEvents:[...actorEvents],decisions:[...decisions]}),
       async agentAttempt(action){
-        const name=action==="setOpen"?"Document actions":"Rename note";
+        const name=action==="setOpen"?"Document actions":"Read note";
         const prior=agent.snapshot();
         const rows=prior.filter(r=>r.label===name&&!r.offPage&&r.actions.includes(action));
         if(rows.length!==1||!rows[0])throw Error("fixture:agent-menu-identity:"+action);
@@ -44,14 +44,15 @@ function Fixture(){
   return <ThemeProvider preference={theme}>
     <main className="fixture-scope">
       <h1>Original command menu fixture</h1>
-      <button id="before" type="button" onClick={()=>outsideActions++}>Before menus</button>
+      <button id="before-menu" type="button" onClick={()=>outsideActions++}>Before menu</button>
       <section id="document-actions">
         <Menu label="Document actions" groups={mixed} anchorAvailable={anchor} onAction={id=>actions.push(id)}/>
       </section>
       <section id="unavailable-actions">
         <ThemeProvider preference="dark"><Menu label="Unavailable actions" groups={allDisabled} onAction={id=>actions.push(id)}/></ThemeProvider>
       </section>
-      <button id="after" type="button" onClick={()=>outsideActions++}>After menus</button>
+      <button id="outside-focus" type="button" onClick={()=>outsideActions++}>Outside focus</button>
+      <button id="after-menu" type="button" onClick={()=>outsideActions++}>After menu</button>
       <p id="authored" style={{color:"#2B6E91"}}>Original sample note</p>
       <span id="system" style={{color:"HighlightText",backgroundColor:"Highlight",outline:"2px solid Highlight"}} aria-hidden="true">System selected</span>
     </main>
@@ -63,7 +64,7 @@ for(const type of ["focusin","keydown","pointermove","pointerdown","click"] as c
     const owner=target.closest("section");
     const targetId=target.closest("[data-solace-menu-id]")?.getAttribute("data-solace-menu-id")||
       (target.closest(".solace-menu-trigger")?"trigger": target.closest(".solace-menu-content")?"content":target.id);
-    if(!owner&&target.id!=="before"&&target.id!=="after")return;
+    if(!owner&&!["before-menu","outside-focus","after-menu"].includes(target.id))return;
     if(actorEvents.length>=1000)throw Error("fixture:actor-overflow");
     const row:{owner:string;target:string;type:string;trusted:boolean;key?:string;pointerType?:string;detail?:number}={
       owner:owner?.id??"outside",target:targetId,type:e.type,trusted:e.isTrusted};
