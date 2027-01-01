@@ -1,0 +1,247 @@
+{
+  "artifacts": [
+    {
+      "kind": "wasm-module",
+      "path": "dist/generated/solace_wasm_bg.wasm",
+      "sha256": "f76cae78dbe170a4a9331855c3d435a236d54fb2b7355b0f87e3ea3cd89b8842",
+      "sizeBytes": 728976
+    },
+    {
+      "kind": "generated-glue",
+      "path": "dist/generated/solace_wasm.js",
+      "sha256": "64fdd20986b52b3e0200cdad99af215f0675c0d953651a5aef30fe99776bccc6",
+      "sizeBytes": 44342
+    },
+    {
+      "kind": "generated-js-types",
+      "path": "dist/generated/solace_wasm.d.ts",
+      "sha256": "14e7d23df42f39f7690e70e151eea04d74ab012a70b1d7135b557c4154cd5e7f",
+      "sizeBytes": 12893
+    },
+    {
+      "kind": "generated-wasm-types",
+      "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+      "sha256": "f4bbeca86dd1b64f7ac9e8eab15cd3a5a03f708e76a1a64065a80321fd3d63a3",
+      "sizeBytes": 7596
+    },
+    {
+      "kind": "js-wrapper",
+      "path": "dist/solace-bootstrap.mjs",
+      "sha256": "c494ebefcd700bfabc0d1141273b8f7a2a8498ce155365953acf536a72c48037",
+      "sizeBytes": 83528
+    },
+    {
+      "kind": "js-wrapper-types",
+      "path": "dist/solace-bootstrap.d.mts",
+      "sha256": "85d02315b870e9029058a7944cf6c24a4f543e0992a2cd391b0eaff5fb15ea26",
+      "sizeBytes": 13357
+    },
+    {
+      "kind": "artifact-manifest",
+      "path": "dist/artifact-manifest.json",
+      "sha256": "32044d3f987e4abd4c5d9cd717ec173f27621b0eff08dad22dbcda2129f07679",
+      "sizeBytes": 5305
+    },
+    {
+      "kind": "raw-rust-wasm",
+      "path": "producer/raw-solace-wasm.wasm",
+      "sha256": "66b417067b827a700937b5577bd0fc2dfc3b7085fd8dba0db08157db81222627",
+      "sizeBytes": 781260
+    }
+  ],
+  "browserRuntimeStatus": "Not run",
+  "buildPairId": "e090c08cb41489ef2e0fa4ad1ea35004a682c2de6924d13b580ed8d8536a5528",
+  "buildTools": {
+    "bun": "1.5.0",
+    "cargo": "1.101.0",
+    "rustc": "1.101.0",
+    "wasmBindgenCli": "0.2.131"
+  },
+  "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+  "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+  "expectedRecordSha256": "dcf2253632fce6526efbc6d726eb29e2f1219e955e85918aa1f7697670d16d92",
+  "independentByteCheck": {
+    "artifacts": [
+      {
+        "kind": "wasm-module",
+        "sha256": "f76cae78dbe170a4a9331855c3d435a236d54fb2b7355b0f87e3ea3cd89b8842",
+        "sizeBytes": 728976
+      },
+      {
+        "kind": "generated-glue",
+        "sha256": "64fdd20986b52b3e0200cdad99af215f0675c0d953651a5aef30fe99776bccc6",
+        "sizeBytes": 44342
+      },
+      {
+        "kind": "generated-js-types",
+        "sha256": "14e7d23df42f39f7690e70e151eea04d74ab012a70b1d7135b557c4154cd5e7f",
+        "sizeBytes": 12893
+      },
+      {
+        "kind": "generated-wasm-types",
+        "sha256": "f4bbeca86dd1b64f7ac9e8eab15cd3a5a03f708e76a1a64065a80321fd3d63a3",
+        "sizeBytes": 7596
+      },
+      {
+        "kind": "js-wrapper",
+        "sha256": "c494ebefcd700bfabc0d1141273b8f7a2a8498ce155365953acf536a72c48037",
+        "sizeBytes": 83528
+      },
+      {
+        "kind": "js-wrapper-types",
+        "sha256": "85d02315b870e9029058a7944cf6c24a4f543e0992a2cd391b0eaff5fb15ea26",
+        "sizeBytes": 13357
+      }
+    ],
+    "browserRuntimeStatus": "Not run",
+    "buildPairId": "e090c08cb41489ef2e0fa4ad1ea35004a682c2de6924d13b580ed8d8536a5528",
+    "manifestSha256": "32044d3f987e4abd4c5d9cd717ec173f27621b0eff08dad22dbcda2129f07679",
+    "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+    "sourceRevision": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+    "status": "Pass"
+  },
+  "lockedArchives": [
+    {
+      "name": "block-buffer",
+      "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+      "sizeBytes": 16321,
+      "version": "0.12.3"
+    },
+    {
+      "name": "bumpalo",
+      "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+      "sizeBytes": 99233,
+      "version": "3.20.4"
+    },
+    {
+      "name": "cfg-if",
+      "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+      "sizeBytes": 9578,
+      "version": "1.0.5"
+    },
+    {
+      "name": "cpufeatures",
+      "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+      "sizeBytes": 26299,
+      "version": "0.3.2"
+    },
+    {
+      "name": "crypto-common",
+      "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+      "sizeBytes": 15449,
+      "version": "0.2.2"
+    },
+    {
+      "name": "digest",
+      "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+      "sizeBytes": 28955,
+      "version": "0.11.3"
+    },
+    {
+      "name": "hybrid-array",
+      "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+      "sizeBytes": 37092,
+      "version": "0.4.16"
+    },
+    {
+      "name": "libc",
+      "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+      "sizeBytes": 866801,
+      "version": "0.2.192"
+    },
+    {
+      "name": "proc-macro2",
+      "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+      "sizeBytes": 60603,
+      "version": "1.0.113"
+    },
+    {
+      "name": "quote",
+      "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+      "sizeBytes": 31622,
+      "version": "1.0.47"
+    },
+    {
+      "name": "rustversion",
+      "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+      "sizeBytes": 21013,
+      "version": "1.0.23"
+    },
+    {
+      "name": "sha2",
+      "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+      "sizeBytes": 33999,
+      "version": "0.11.3"
+    },
+    {
+      "name": "syn",
+      "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+      "sizeBytes": 314569,
+      "version": "3.0.12"
+    },
+    {
+      "name": "typenum",
+      "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+      "sizeBytes": 105479,
+      "version": "1.20.1"
+    },
+    {
+      "name": "unicode-ident",
+      "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+      "sizeBytes": 48807,
+      "version": "1.0.27"
+    },
+    {
+      "name": "unicode-segmentation",
+      "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+      "sizeBytes": 112325,
+      "version": "1.13.3"
+    },
+    {
+      "name": "wasm-bindgen",
+      "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+      "sizeBytes": 85905,
+      "version": "0.2.131"
+    },
+    {
+      "name": "wasm-bindgen-macro",
+      "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+      "sizeBytes": 9627,
+      "version": "0.2.131"
+    },
+    {
+      "name": "wasm-bindgen-macro-support",
+      "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+      "sizeBytes": 130896,
+      "version": "0.2.131"
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+      "sizeBytes": 13715,
+      "version": "0.2.131"
+    }
+  ],
+  "manifestSha256": "32044d3f987e4abd4c5d9cd717ec173f27621b0eff08dad22dbcda2129f07679",
+  "mode": "browser-artifact-build",
+  "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+  "schema": "solace.browser-build-receipt.v1",
+  "scope": "actual clean emitted WASM015 ordinary explicit local history replay artifacts; browser runtime Not run",
+  "sourceRevision": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+  "sourceTree": "8a3f29f07c5cb65f07fc50f9df07dd31d86dd1b9",
+  "status": "Pass",
+  "steps": [
+    {
+      "exitCode": 0,
+      "log": "cargo-build.log",
+      "logSha256": "92ad402117156bd34f0ad991eeddce1e2bbfcce0c668a5f0882bf2dc1dbc014b"
+    },
+    {
+      "exitCode": 0,
+      "log": "wasm-bindgen.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "targetStdFileCount": 54,
+  "targetTriple": "wasm32-unknown-unknown"
+}
