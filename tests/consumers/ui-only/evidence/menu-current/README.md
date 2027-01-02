@@ -106,7 +106,7 @@ set -eu
 ```
 
 Original current raw receipts and compiler/log containers are lossless gzip
-where indicated. The five log originals containing local absolute paths
+where indicated. The four log originals containing local absolute paths
 retain exact raw extents and hashes, not raw strings. The actual missing
 browser control retains the original digest and safe receipt projection
 omitting only its local-path failure text; optimized Python has its exact
