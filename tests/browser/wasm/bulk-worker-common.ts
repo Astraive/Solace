@@ -203,5 +203,5 @@ export async function directJob(bank: Contract, size: Size, source: ArrayBuffer)
   try {
     return await finishJob(binding, await upload(binding, source, row(bank, size), phases), row(bank, size),
       expectedJob(bank, size), startup, phases, start);
-  } finally { binding.teardown(); }
+  } catch (error) { binding.teardown(); throw error; }
 }

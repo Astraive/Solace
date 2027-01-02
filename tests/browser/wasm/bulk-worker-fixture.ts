@@ -144,7 +144,7 @@ async function control(bank: Bank, id: string) {
   try {
     const uploaded = await upload(b, source, p, phases);
     owner = accept(b, uploaded.pending, phases);
-    const h = owner.handle, actual = owner.actual;
+    const h = owner.handle, actual = owner.actual, initialLive = live(b).value;
     eq(context(actual), primaryExpected(bank, 1000).initialContext, "control-origin-context");
     const originRead = (): BulkOrigin | null => {
       const read = b.readContext(h); return read.kind === "ok" ?
@@ -158,13 +158,13 @@ async function control(bank: Bank, id: string) {
     check(issue.kind === "started", "actual-gate-start");
     const ticket = issue.ticket;
     c = new Client(); const ready = await c.ready();
-    if (id === "cancel-real-worker-held-preview" || id === "terminate-real-worker-held-preview") {
+    if (id === "native-worker-preview-cancel" || id === "terminate-real-worker-held-preview") {
       const sent = sendJob(c, source, 1000, "hold-preview", ticket);
       const preview = await c.next("preview-ready");
       eq(preview.preview, primaryExpected(bank, 1000).preview, "actual-control-preview");
       eq(preview.live, {kind: "ok", value:0}, "actual-control-preview-live");
       let workflow: unknown, gateResult;
-      if (id === "cancel-real-worker-held-preview") {
+      if (id === "native-worker-preview-cancel") {
         gateResult = gate.cancel(ticket); c.send({ kind: "cancel" });
         workflow = await c.next("canceled");
         eq(gateResult, {kind: "refused", reason: "canceled", admittedResult: false}, "cancel-gate");
@@ -216,7 +216,7 @@ async function control(bank: Bank, id: string) {
       eq(before.witness.assembled, after.witness.assembled, "origin-portable-unchanged");
       const final = retire(b, h, phases); owner = null;
       return { id, startup, ready, held, initial: {context: current.context, snapshot: initialSnapshot.witness, portable: initialPortable.witness,
-          live: owner === null ? 1 : live(b).value, adopted: context(adopted.value) },
+          live: initialLive, adopted: context(adopted.value) },
         transition: {kind: result.kind, projection: result.projection, context: context(result.context), response: await pin(rawPatch),
           responseHex: patchHex, caret, blockId, text, editedContext: editedOrigin.context, portable: before.witness, snapshot: editedSnapshot.witness},
         worker: workerSummary(received, ready, sent), gate: refused, finalOriginContext: finalRead.context,
