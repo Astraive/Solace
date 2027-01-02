@@ -3,6 +3,7 @@
 //! 3148736ecf0b249e4ea00f189fa2bd555a0111462e3625faa151887217680d42.
 //! Native explicit bound ownership only, not document format or wire support.
 //! This initial test deliberately references the as-yet absent native API.
+#![cfg(feature = "native-extension-metadata")]
 use solace_core::{
     Revision,
     block_deletion::DeletionTarget,

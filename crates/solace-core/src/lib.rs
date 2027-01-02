@@ -15,6 +15,8 @@ pub mod block_store;
 pub mod change_sets;
 pub mod content_constraints;
 pub mod document_queries;
+#[cfg(feature = "native-extension-metadata")]
+pub mod extension_metadata;
 pub mod guarded_session;
 pub mod mark_edits;
 pub mod model;
