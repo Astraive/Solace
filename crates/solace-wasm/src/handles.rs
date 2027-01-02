@@ -20,6 +20,10 @@ use solace_core::{
 };
 use std::rc::{Rc, Weak};
 
+#[path = "bridge_retained_selection.rs"]
+mod retained_selection_wire;
+pub use retained_selection_wire::RetainedSelectionWireError;
+
 pub const LIVE_HANDLE_LIMIT: usize = 16;
 const RETAINED_SELECTION_LIMIT: usize = 4;
 const RETAINED_SELECTION_LOGICAL_BYTES: u64 = 1_048_576;
