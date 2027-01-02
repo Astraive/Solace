@@ -100,7 +100,7 @@ function exact(
 }
 
 function nameSyntax(value:string): boolean {
-  return /^[a-z][a-z0-9-]{0,23}\.[a-z][a-z0-9-]{0,23}$/.test(value);
+  return /^[a-z][a-z0-9-]{0,23}\.[a-z][a-z0-9-]{0,23}(?![\s\S])/.test(value);
 }
 function reservedName(value:string): boolean {
   return value.startsWith("solace.");
@@ -129,7 +129,7 @@ function colorReference(input:unknown,family:ThemeFamily): ThemeColorReference {
   return {kind:"color-ref",role:row.role};
 }
 function color(input:unknown,family:ThemeFamily): GrayscaleThemeColor {
-  if (typeof input !== "string" || !/^#[0-9a-f]{6}$/.test(input)
+  if (typeof input !== "string" || input.length !== 7 || !/^#[0-9a-f]{6}$/.test(input)
     || input.slice(1,3) !== input.slice(3,5) || input.slice(1,3) !== input.slice(5,7)) {
     refuse("invalid-value",family);
   }

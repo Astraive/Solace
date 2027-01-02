@@ -2594,3 +2594,90 @@ for(const row of negatives) {
 }
 assert(positives.length===10 && negatives.length===86,"exact independent bank case count");
 console.log("THEMES002_TERMINAL",JSON.stringify({positive:positives.length,negative:negatives.length}));
+
+// Independently sealed prospective exact end-of-input controls; original bank untouched.
+const lexicalSupplement = [
+  {
+    "id": "terminal-lf-identity",
+    "updates": [
+      {
+        "op": "set",
+        "path": [
+          "id"
+        ],
+        "value": "lab.preview\n"
+      }
+    ],
+    "inputValueUtf8Hex": "6c61622e707265766965770a",
+    "expected": {
+      "ok": false,
+      "reason": "invalid-identity"
+    }
+  },
+  {
+    "id": "terminal-lf-custom-role",
+    "updates": [
+      {
+        "op": "set",
+        "path": [
+          "tokens",
+          "colors",
+          "lab.extra\n"
+        ],
+        "value": "#777777"
+      }
+    ],
+    "inputRoleUtf8Hex": "6c61622e65787472610a",
+    "expected": {
+      "ok": false,
+      "reason": "unknown-role",
+      "family": "colors"
+    }
+  },
+  {
+    "id": "terminal-lf-gray-color",
+    "updates": [
+      {
+        "op": "set",
+        "path": [
+          "tokens",
+          "colors",
+          "canvas"
+        ],
+        "value": "#777777\n"
+      }
+    ],
+    "inputValueUtf8Hex": "233737373737370a",
+    "expected": {
+      "ok": false,
+      "reason": "invalid-value",
+      "family": "colors"
+    }
+  }
+] as const;
+
+for (const row of lexicalSupplement) {
+  accessorCalls=0;
+  const u=row.updates[0];
+  const literal="inputValueUtf8Hex" in row ? u.value : u.path[u.path.length-1];
+  assert(typeof literal==="string","exact supplemental literal");
+  const bytes=Array.from(literal,character=>{
+    const n=character.charCodeAt(0); assert(n<=0x7f,"ASCII fixture");
+    return n.toString(16).padStart(2,"0");
+  }).join("");
+  assert(bytes===("inputValueUtf8Hex" in row?row.inputValueUtf8Hex:row.inputRoleUtf8Hex),"exact terminal LF fixture bytes");
+  const input=apply(themeFixture,row.updates);
+  const result=validateThemeData(input);
+  assertRefusal(result,row.expected);
+  let thrown=false;
+  try { uncheckedDefine(input); } catch(error) {
+    assert(error instanceof ThemeValidationError,row.id+" wrong authoring rejection class");
+    const detail=error.family===undefined?{ok:false,reason:error.reason}:{ok:false,reason:error.reason,family:error.family};
+    assertRefusal(detail,row.expected);
+    thrown=true;
+  }
+  assert(thrown && accessorCalls===0,row.id+" authoring refusal or getter mismatch");
+  console.log("THEMES002_SUPPLEMENT_NEGATIVE",row.id,bytes,JSON.stringify(result));
+}
+assert(lexicalSupplement.length===3,"exact separate lexical supplement");
+console.log("THEMES002_SUPPLEMENT_TERMINAL",JSON.stringify({negative:lexicalSupplement.length}));
