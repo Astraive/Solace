@@ -1,0 +1,461 @@
+{
+  "actual": {
+    "browser": {
+      "actualReadyBindings": 2,
+      "actualRefusals": 6,
+      "actualSandbox": {
+        "playwright": "1.62.0",
+        "sandboxActualArgsVerified": true,
+        "sha256": "fc1b1029f02f013697f519fe9b525dd97bda3114cceecabc955191223f30cd11",
+        "version": "156.0.8078.159"
+      },
+      "artifactsPreserved": true,
+      "browserClosed": true,
+      "cases": [
+        {
+          "contextClosed": true,
+          "diagnostic": null,
+          "documentOpenCalls": 1,
+          "id": "abi5-ordinary-optional-history",
+          "observedActualBlobScripts": 2,
+          "observedKind": "ready",
+          "observedLocalHttpRoutes": 7,
+          "phase": null,
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": null,
+          "documentOpenCalls": 1,
+          "id": "abi6-history-required",
+          "observedActualBlobScripts": 2,
+          "observedKind": "ready",
+          "observedLocalHttpRoutes": 7,
+          "phase": null,
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "manifest-scope-or-version"
+          },
+          "documentOpenCalls": 0,
+          "id": "fresh-unsupported-manifest-version",
+          "observedActualBlobScripts": 0,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 3,
+          "phase": "preflight",
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "unsupported-required-family"
+          },
+          "documentOpenCalls": 0,
+          "id": "fresh-unsupported-family",
+          "observedActualBlobScripts": 0,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 3,
+          "phase": "preflight",
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "unsupported-optional-capability"
+          },
+          "documentOpenCalls": 0,
+          "id": "fresh-required-history-on-abi5",
+          "observedActualBlobScripts": 0,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 3,
+          "phase": "preflight",
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "artifact-mismatch"
+          },
+          "documentOpenCalls": 0,
+          "id": "physical-wrapper-mismatch",
+          "observedActualBlobScripts": 0,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 4,
+          "phase": "wrapper-load",
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "artifact-mismatch"
+          },
+          "documentOpenCalls": 0,
+          "id": "physical-module-mismatch",
+          "observedActualBlobScripts": 1,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 7,
+          "phase": "verified-initialization",
+          "serverClosed": true,
+          "status": "Pass"
+        },
+        {
+          "contextClosed": true,
+          "diagnostic": {
+            "code": "module-metadata-mismatch"
+          },
+          "documentOpenCalls": 0,
+          "id": "canonical-mixed-glue-module",
+          "observedActualBlobScripts": 2,
+          "observedKind": "refused",
+          "observedLocalHttpRoutes": 7,
+          "phase": "verified-initialization",
+          "serverClosed": true,
+          "status": "Pass"
+        }
+      ],
+      "exitCode": 0,
+      "localHttpRoutes": 41,
+      "noPageConsoleOrNonlocalErrors": true,
+      "parsedLocalBlobScripts": 7,
+      "rawReceipt": {
+        "bytes": 58443,
+        "sha256": "683869c040284d35b0dc645604a076b541e61bb46c4f31f2181317f282b6971b"
+      },
+      "sourcePreserved": true,
+      "status": "Pass",
+      "totalCases": 8
+    },
+    "producers": [
+      {
+        "abi": 5,
+        "actualSteps": [
+          {
+            "bytes": 892,
+            "exitCode": 0,
+            "log": "cargo-build.log",
+            "sha256": "a99335c2c54dddc507fd0dd9b4e48ecaa9972f94ef0fa9440b1679fcbf8bbf06"
+          },
+          {
+            "bytes": 0,
+            "exitCode": 0,
+            "log": "wasm-bindgen.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "approvedRecord": {
+          "bytes": 5282,
+          "sha256": "626fb2235def1c245d844e520fc298d4810c0376724cd4b0c69d8335e781301c"
+        },
+        "buildPairId": "ad52676b81bb52ebd269150f0ebf683f9912984a639485ab5b9d2b421b5719d3",
+        "manifest": {
+          "bytes": 5110,
+          "sha256": "f58c899e7f834fa9517d40a5ab364274aff1b339ab43f801fd3a232af7c0a66c"
+        },
+        "physicalLockedArchiveCount": 20,
+        "physicalRoles": 8,
+        "producerReceipt": {
+          "bytes": 8973,
+          "sha256": "d8787a005e499a43345ca0b6bc8afafe528a14fd2649fda0e61da59757b96953"
+        },
+        "scope": "wasm007-explicit-exchange-v1",
+        "source": {
+          "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+          "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+          "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+          "sourceRevision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+          "sourceTree": "7001917748183cea1249ef3c783ad33e607e0b58"
+        }
+      },
+      {
+        "abi": 6,
+        "actualSteps": [
+          {
+            "bytes": 892,
+            "exitCode": 0,
+            "log": "cargo-build.log",
+            "sha256": "539ca2827f773b64f4ec80687250570fdb2b45195f7f106a9dea8136c3326522"
+          },
+          {
+            "bytes": 0,
+            "exitCode": 0,
+            "log": "wasm-bindgen.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "approvedRecord": {
+          "bytes": 5476,
+          "sha256": "83891bad7a926a5cad840186359070716d9a7cadb18a3baa604858653c28c177"
+        },
+        "buildPairId": "80f2b2a8c3fb1a25633274e094c59c4d463b42983e40a29fd6c5bcae6c9d7dcf",
+        "manifest": {
+          "bytes": 5305,
+          "sha256": "cfced7efb14ac55c54e90e05b48d92e68e924949c14a4434adb5d9894626f3c4"
+        },
+        "physicalLockedArchiveCount": 20,
+        "physicalRoles": 8,
+        "producerReceipt": {
+          "bytes": 9033,
+          "sha256": "266bb4bc7694decf2df71b28b33b0c05c857d25588ff8bf23c7823e2f1b425b0"
+        },
+        "scope": "wasm015-history-replay-v1",
+        "source": {
+          "bunLockSha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934",
+          "cargoLockSha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6",
+          "rustToolchainConfigSha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15",
+          "sourceRevision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+          "sourceTree": "7001917748183cea1249ef3c783ad33e607e0b58"
+        }
+      }
+    ],
+    "pure": {
+      "assertions": 115,
+      "exitCode": 0,
+      "failed": 0,
+      "logPin": {
+        "bytes": 1093,
+        "sha256": "f0004f923ace8024a91550c20a674aaecf69671c769d8efd0b27c5f6a1022b12"
+      },
+      "passed": 19,
+      "status": "Pass"
+    },
+    "sameFrozenInstall": {
+      "cache": {
+        "entries": 2822,
+        "observedInputTreeSha256": "fdedc9736b80cc6931e459410cb6958aedf5ed8c695a443df8ec60f1e07bdc08",
+        "scope": "exact copied local cache identity; not independent registry-package qualification"
+      },
+      "equal": true,
+      "rootLockAndManifestBeforeAfter": {
+        "bytes": 394,
+        "sha256": "7698fc7a6e417c921d60f199822ba5c3e7104f85ebbcdc41878cb0947b10391d"
+      }
+    },
+    "strict": {
+      "checkedFiles": 3,
+      "exitCode": 0,
+      "logPin": {
+        "bytes": 40,
+        "sha256": "f58052fbbdc0f5e484abef19e11b54ca5e54bda56d862ecd268ad5826ad4dfc9"
+      },
+      "status": "Pass"
+    }
+  },
+  "assertionBoundaries": [
+    "Common required families are explicit admitted metadata of two actual verified existing profiles; not every method executed.",
+    "Actual selected known-only schema/text/canonical portable open and read/export/close; no edit/replay/ownership transfer, generic provider or security attestation.",
+    "ABI5 no history symbol probe; explicit ABI6 one actual empty history-state read; no durable history/typing or native memory claim.",
+    "Refusal has no binding and actual zero document-open calls; no fabricated native live count.",
+    "Physical other wrapper/modules and separately synthetic recomputed mixed manifest are intentional controls, not accepted producer artifacts.",
+    "Only path-safe exact evidence metadata, no generated binaries/vendor archives or path-bearing raw logs."
+  ],
+  "companionPins": {
+    "README.md": {
+      "bytes": 6903,
+      "sha256": "90b8fab7bea007f3341f6055cc510c97af5161210344c3b441af0bc8fcf55cbc"
+    },
+    "abi5-approved-v1.json": {
+      "bytes": 5282,
+      "sha256": "626fb2235def1c245d844e520fc298d4810c0376724cd4b0c69d8335e781301c"
+    },
+    "abi5-artifact-manifest-v1.json": {
+      "bytes": 5110,
+      "sha256": "f58c899e7f834fa9517d40a5ab364274aff1b339ab43f801fd3a232af7c0a66c"
+    },
+    "abi5-physical-admission-v1.json": {
+      "bytes": 7971,
+      "sha256": "febd480100f95a7ab9888aca7e9dff91fb5124fda14b82dde06fcc3cf6db7f1c"
+    },
+    "abi6-approved-v1.json": {
+      "bytes": 5476,
+      "sha256": "83891bad7a926a5cad840186359070716d9a7cadb18a3baa604858653c28c177"
+    },
+    "abi6-artifact-manifest-v1.json": {
+      "bytes": 5305,
+      "sha256": "cfced7efb14ac55c54e90e05b48d92e68e924949c14a4434adb5d9894626f3c4"
+    },
+    "abi6-physical-admission-v1.json": {
+      "bytes": 7968,
+      "sha256": "8083920c2e59300b2519fef40c434c442c98898649c04384324e5621395b5d8a"
+    },
+    "browser-run-receipt-v1.json": {
+      "bytes": 58443,
+      "sha256": "683869c040284d35b0dc645604a076b541e61bb46c4f31f2181317f282b6971b"
+    },
+    "verification-logs-v1.json": {
+      "bytes": 16890,
+      "sha256": "3d0218ee34d1f71defae1ec69a9004568f4445ae229a101de484c7a6a02c960f"
+    }
+  },
+  "independentBanks": {
+    "currentAdmission": {
+      "bytes": 49587,
+      "sha256": "71c51db605515ba854d0755634daebe847d58058b0d4e127d5ec7192b2434dc7"
+    },
+    "literalInput": {
+      "bytes": 399,
+      "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+    },
+    "original": {
+      "bytes": 48892,
+      "sha256": "4cbf1ea07b8898cd3bef1e92f5858909ff8d6f77b31df94d6359345996681528"
+    },
+    "scope": "Expected only banks unchanged before measurements; original 28 basis pins, current complete 192 source roles."
+  },
+  "issue": 318,
+  "priorActualDistinct": {
+    "exactCorrection": {
+      "current": {
+        "bytes": 4579,
+        "sha256": "77d77c22b5960ffa7df2ac15c256fe0ae613d441687a7a86614b769676eaf451"
+      },
+      "path": "tests/browser/wasm/wasm-capabilities.test.ts",
+      "prior": {
+        "bytes": 4568,
+        "sha256": "1ad2b53c0e2510948e98075f48c9517a1bd4d21e61ba12d796357ec17b03681a"
+      },
+      "scope": "Only erased test assertion insertion as unknown before as typeof fetch; no runtime logic, source helper or fixture change."
+    },
+    "initialProspectivePureAndStrict": {
+      "frozen": {
+        "exitCode": 0,
+        "logPin": {
+          "bytes": 84,
+          "sha256": "74df75b236f4855f026584c635c12ee450562a022dc37db8517789a7fa636abf"
+        },
+        "packages": 12,
+        "status": "Pass"
+      },
+      "producerBrowserStatus": "Not run",
+      "pure": {
+        "assertions": 115,
+        "exitCode": 0,
+        "failed": 0,
+        "logPin": {
+          "bytes": 1093,
+          "sha256": "bed22f0dc44dd3faaa9ec40c77672f9e71c1ae4a30b482d40f464e1260e415ea"
+        },
+        "passed": 19,
+        "status": "Pass"
+      },
+      "revision": "be1c82893be062a06e9287aaff68c219ccea4287",
+      "strict": {
+        "diagnostic": "TS2352: test-only fetch watchpoint cast lacks Bun fetch.preconnect member",
+        "exitCode": 1,
+        "logPin": {
+          "bytes": 412,
+          "sha256": "60ff5baa4d16e96102da2a91025d5548a88a529bdc9c46edb8df1615efcf5423"
+        },
+        "status": "Actual Fail"
+      },
+      "tree": "3a601a88dee8538990456c1223a0cfbfec7efbc3"
+    },
+    "interruptedOriginalTestOnly": {
+      "revision": "057d8f81dc80f74b6a23ed4124c81d1b0c22f105",
+      "status": "Not run; prior execution approval review could not complete, workspace reset. Exact same tree reconstructed from original source/banks.",
+      "tree": "3b8a50df5e782a981cedf36c6883fe8528579cc8"
+    },
+    "recoveredMissingModuleRed": {
+      "exitCode": 1,
+      "logId": "historical-recovered-red",
+      "logPin": {
+        "bytes": 447,
+        "sha256": "607bde338e705ad3a80f11cdff99d8876b7bcecff9f115946ca278bffc0d3281"
+      },
+      "revision": "5dd45825233bcdc404814d83ab35fc50362d4974",
+      "status": "Actual Fail: missing exact new wasm-capabilities.mjs, 0 pass/1 fail/1 error; no browser or native runtime.",
+      "tree": "3b8a50df5e782a981cedf36c6883fe8528579cc8"
+    }
+  },
+  "schema": "solace.wasm015-capability-qualification.v1",
+  "source": {
+    "acceptedIndependentProducer": {
+      "orderedParents": [
+        "7f83dfacba1aa3c2e5ae501741987337816979d0",
+        "c924dd5d04045557942c5c44839601af91ede983"
+      ],
+      "revision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+      "tree": "7001917748183cea1249ef3c783ad33e607e0b58"
+    },
+    "laterAcceptedScopeReadback": {
+      "all28CurrentBasisPinsUnchanged": true,
+      "allModeBlobAndBodyUnchanged": true,
+      "incomingCount": 85,
+      "orderedParents": [
+        "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+        "a67b6ac39218ec7ab0109cfeda04ed8180e1897d"
+      ],
+      "productSelectedCount": 192,
+      "revision": "4387fd455eb32dedd494766de38b1a48c2929c2f",
+      "scope": "UI/evidence-only incoming; no reattribution of measured producer.",
+      "selectedModeBlobTable": {
+        "bytes": 19328,
+        "sha256": "06b8fb878cfbc47bc2ca0ee74ab5877d4d1a4152658b1500adee2697590c0d07"
+      },
+      "tree": "de33fff0f4978b8dccd8496b78f341ff7975a257"
+    },
+    "measuredConsumer": {
+      "paths": [
+        {
+          "blob": "b6e93a766136f4bae09aab40c370947bc81ca006",
+          "bytes": 4656,
+          "mode": "100644",
+          "path": "crates/solace-wasm/browser/wasm-capabilities.d.mts",
+          "sha256": "3686a86fb0c05cf8a28c78a246cbd1d9dbb91b393ea8c28201386c0381b76c06"
+        },
+        {
+          "blob": "aa545ce13ac88523a62a93af1b409584b2b11781",
+          "bytes": 14959,
+          "mode": "100644",
+          "path": "crates/solace-wasm/browser/wasm-capabilities.mjs",
+          "sha256": "656cba7853f468aee23ca280fa6048b9ad664e5ba91a067498823570cfb35872"
+        },
+        {
+          "blob": "fda2bee83134be099363ba5c6cb671ddd4d5f0b8",
+          "bytes": 30364,
+          "mode": "100644",
+          "path": "tests/browser/wasm/run-wasm-capabilities-browser.py",
+          "sha256": "8a9e765e8c49f5adaf246d87ebea000f4b5e178da38d85461e6c3fbb7cd4c2ba"
+        },
+        {
+          "blob": "4f01af0a230c0142107a36e7d6a46906f0ba067f",
+          "bytes": 5314,
+          "mode": "100644",
+          "path": "tests/browser/wasm/wasm-capabilities-fixture.mjs",
+          "sha256": "44bf6f778c6ab07bfb9f55f20579716960a2cfe26625fed6040f8ae167673c66"
+        },
+        {
+          "blob": "63a6732e5acf33f9c587f145078aa939e4b5cd8d",
+          "bytes": 4579,
+          "mode": "100644",
+          "path": "tests/browser/wasm/wasm-capabilities.test.ts",
+          "sha256": "77d77c22b5960ffa7df2ac15c256fe0ae613d441687a7a86614b769676eaf451"
+        },
+        {
+          "blob": "d293e82469c59f9ab613f8f46a19cf22d5fc14eb",
+          "bytes": 49587,
+          "mode": "100644",
+          "path": "tests/fixtures/wasm/capabilities-v1/current-source-admission-v1.json",
+          "sha256": "71c51db605515ba854d0755634daebe847d58058b0d4e127d5ec7192b2434dc7"
+        },
+        {
+          "blob": "45cc7a342ded97085adc0f6ca0f072627ede68bb",
+          "bytes": 48892,
+          "mode": "100644",
+          "path": "tests/fixtures/wasm/capabilities-v1/independent-expectation-v1.json",
+          "sha256": "4cbf1ea07b8898cd3bef1e92f5858909ff8d6f77b31df94d6359345996681528"
+        }
+      ],
+      "revision": "59198da8815d990c331dfb2d3b61539a88b7e844",
+      "tree": "28c03ff86f9306f3831e823eb68fa3b924a44de2"
+    }
+  },
+  "status": "Pass scoped explicit existing ABI5/ABI6 browser capability negotiation; no package, release, custom schema or general provider claim."
+}
