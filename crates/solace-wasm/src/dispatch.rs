@@ -1,6 +1,7 @@
 //! Actual narrow SDP1 command translation into one projected core
 //! transaction. Complete bounded input is admitted before staging.
 //! No renderer, persistent state, compact response or snapshot encoder.
+use crate::handles::{RetainedSelectionError, RetainedSelectionWireError};
 use solace_core::{
     Revision,
     block_deletion::DeletionTarget,
@@ -501,6 +502,89 @@ fn anchor(reader: &mut Reader<'_>, context: &TransactionContext) -> ReadResult<A
         affinity,
     ))
 }
+// Separate bounded native retained-selection read requests. The old SDP1
+// command decoder and its validation order remain unchanged. The registry
+// supplies the genuine current owner context and stamp before this body is
+// inspected; serialized identities only corroborate them.
+fn retained_wire_shape(_: WireDiagnostic) -> RetainedSelectionWireError {
+    RetainedSelectionWireError::MalformedRequest
+}
+
+fn retained_wire_reader<'a>(
+    bytes: &'a [u8],
+    current: &TransactionContext,
+    stamp: u64,
+) -> Result<Reader<'a>, RetainedSelectionWireError> {
+    use RetainedSelectionWireError as Error;
+    if bytes.len() > CONTROL_BYTES {
+        return Err(Error::ExtentLimit);
+    }
+    let mut reader = Reader::new(bytes);
+    if reader.take(4).map_err(retained_wire_shape)? != b"SRQ1" {
+        return Err(Error::UnsupportedContract);
+    }
+    if reader.u16().map_err(retained_wire_shape)? != 1 {
+        return Err(Error::UnsupportedVersion);
+    }
+    if reader.u16().map_err(retained_wire_shape)? != 0
+        || reader.size().map_err(retained_wire_shape)? != bytes.len()
+    {
+        return Err(Error::MalformedRequest);
+    }
+    let declared_stamp = reader.u64().map_err(retained_wire_shape)?;
+    let document = reader.identity().map_err(retained_wire_shape)?;
+    let schema = reader.identity().map_err(retained_wire_shape)?;
+    let schema_version = reader.u32().map_err(retained_wire_shape)?;
+    let profile = reader.identity().map_err(retained_wire_shape)?;
+    let segmentation = reader.identity().map_err(retained_wire_shape)?;
+    let revision = Revision::from_bridge_v1_bytes(reader.array().map_err(retained_wire_shape)?);
+    if declared_stamp != stamp
+        || document != current.document_id.as_str()
+        || schema != current.schema_identity.id()
+        || schema_version != current.schema_identity.version()
+        || profile != current.validation_profile.as_str()
+        || segmentation != SEGMENTATION
+        || revision != current.base_revision
+    {
+        return Err(Error::Registry(RetainedSelectionError::StaleCurrent));
+    }
+    Ok(reader)
+}
+
+pub(crate) fn decode_retained_registration(
+    bytes: &[u8],
+    current: &TransactionContext,
+    stamp: u64,
+) -> Result<SelectionRequest, RetainedSelectionWireError> {
+    use RetainedSelectionWireError as Error;
+    let mut reader = retained_wire_reader(bytes, current, stamp)?;
+    if reader.byte().map_err(retained_wire_shape)? != 0 {
+        return Err(Error::UnsupportedAction);
+    }
+    let request = match reader.byte().map_err(retained_wire_shape)? {
+        1 => SelectionRequest::Caret(anchor(&mut reader, current).map_err(retained_wire_shape)?),
+        2 => SelectionRequest::Range {
+            anchor: anchor(&mut reader, current).map_err(retained_wire_shape)?,
+            focus: anchor(&mut reader, current).map_err(retained_wire_shape)?,
+        },
+        _ => return Err(Error::MalformedRequest),
+    };
+    reader.end().map_err(retained_wire_shape)?;
+    Ok(request)
+}
+
+pub(crate) fn decode_retained_map(
+    bytes: &[u8],
+    current: &TransactionContext,
+    stamp: u64,
+) -> Result<(), RetainedSelectionWireError> {
+    let mut reader = retained_wire_reader(bytes, current, stamp)?;
+    if reader.byte().map_err(retained_wire_shape)? != 1 {
+        return Err(RetainedSelectionWireError::UnsupportedAction);
+    }
+    reader.end().map_err(retained_wire_shape)
+}
+
 struct Decoded {
     batch: TransactionBatch,
     selection: SelectionRequest,

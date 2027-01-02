@@ -9,8 +9,8 @@ use solace_core::{
     model::{Block, BlockProperties, BlockType},
     rich_text::Mark,
     selection_mapping::{
-        EndpointRole, MappedEndpoint, SelectionMapping, SelectionTransactionOutcome,
-        UnresolvedReason,
+        EndpointRole, MappedEndpoint, SelectionMapping, SelectionProjection,
+        SelectionTransactionOutcome, UnresolvedReason,
     },
     text_offsets::{Affinity, LogicalDirection},
     transactions::{TransactionContext, TransactionOutcome},
@@ -565,6 +565,51 @@ pub(crate) fn encode_with_maximum(
 /// A postcommit failure is handled by the owner, never by rerunning edits.
 pub fn encode_compact(outcome: &SelectionTransactionOutcome, stamp: u64) -> WriteResult<Vec<u8>> {
     encode_with_maximum(outcome, stamp, DELTA_BYTES)
+}
+
+// A distinct read-only native retained map response. Neither an actual
+// transaction result nor an invented NoChange response is manufactured.
+// Reuse the exact existing context/endpoint writer without changing SCP1
+// or SHR1. The two revision fields are the same actual current revision.
+fn write_retained_selection_response(
+    w: &mut Writer,
+    projected: &SelectionProjection,
+    current: &TransactionContext,
+    stamp: u64,
+) -> WriteResult<()> {
+    if !same_scope(projected.context(), current)
+        || projected.context().base_revision != current.base_revision
+        || !matches!(
+            projected.mapping(),
+            SelectionMapping::MappedCaret(_) | SelectionMapping::MappedRange(_)
+        )
+    {
+        return Err(CompactEncodeError::InconsistentOutcome);
+    }
+    w.put(b"SRR1")?;
+    w.u16(1)?;
+    w.u16(0)?;
+    let length = w.placeholder()?;
+    context(
+        w,
+        stamp,
+        projected.context(),
+        projected.context().base_revision,
+    )?;
+    selection(w, projected.mapping())?;
+    w.patch_size(length, w.len)
+}
+
+pub(crate) fn encode_retained_selection_response(
+    projected: &SelectionProjection,
+    current: &TransactionContext,
+    stamp: u64,
+) -> WriteResult<Vec<u8>> {
+    let mut measure = Writer::measure(crate::dispatch::CONTROL_BYTES);
+    write_retained_selection_response(&mut measure, projected, current, stamp)?;
+    let mut writer = Writer::output(measure.len)?;
+    write_retained_selection_response(&mut writer, projected, current, stamp)?;
+    writer.finish()
 }
 
 // Separate history control response: reuse only proven context/selection
