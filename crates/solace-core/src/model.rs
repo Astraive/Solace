@@ -132,6 +132,8 @@ enum BlockData {
 pub struct Block {
     id: BlockId,
     data: BlockData,
+    #[cfg(feature = "native-extension-metadata")]
+    extension_metadata: Vec<crate::extension_metadata::ExtensionBooleanValue>,
 }
 
 // Test-only exact clone observation includes every actual Block clone in the
@@ -143,6 +145,8 @@ impl Clone for Block {
         Self {
             id: self.id.clone(),
             data: self.data.clone(),
+            #[cfg(feature = "native-extension-metadata")]
+            extension_metadata: self.extension_metadata.clone(),
         }
     }
 }
@@ -152,6 +156,8 @@ impl Block {
         Self {
             id,
             data: BlockData::Group { child_ids },
+            #[cfg(feature = "native-extension-metadata")]
+            extension_metadata: Vec::new(),
         }
     }
 
@@ -164,6 +170,8 @@ impl Block {
         Self {
             id,
             data: BlockData::Paragraph { text },
+            #[cfg(feature = "native-extension-metadata")]
+            extension_metadata: Vec::new(),
         }
     }
 
@@ -176,6 +184,30 @@ impl Block {
         Self {
             id,
             data: BlockData::Heading { level, text },
+            #[cfg(feature = "native-extension-metadata")]
+            extension_metadata: Vec::new(),
+        }
+    }
+
+    /// Borrow the admitted native typed Boolean metadata (empty for ordinary
+    /// known rows). No sidecar, mutation, host permission or wire implication.
+    #[cfg(feature = "native-extension-metadata")]
+    pub fn extension_metadata(&self) -> &[crate::extension_metadata::ExtensionBooleanValue] {
+        &self.extension_metadata
+    }
+
+    /// Only exact admitted native bound rules can construct this complete
+    /// canonical paragraph metadata before native owner admission/patch.
+    #[cfg(feature = "native-extension-metadata")]
+    pub(crate) fn paragraph_with_extension_metadata(
+        id: BlockId,
+        text: RichText,
+        extension_metadata: Vec<crate::extension_metadata::ExtensionBooleanValue>,
+    ) -> Self {
+        Self {
+            id,
+            data: BlockData::Paragraph { text },
+            extension_metadata,
         }
     }
 
@@ -259,6 +291,8 @@ impl Block {
         Ok(Self {
             id: self.id.clone(),
             data,
+            #[cfg(feature = "native-extension-metadata")]
+            extension_metadata: self.extension_metadata.clone(),
         })
     }
 }

@@ -5,6 +5,8 @@
 //! allowed opaque transport material separately. Generic rule validation does
 //! not add new live model shapes or execute extension code.
 
+#[cfg(feature = "native-extension-metadata")]
+use crate::extension_metadata::{ExtensionBooleanValue, reserved_identity};
 use crate::{
     Revision,
     content_constraints::{
@@ -233,6 +235,10 @@ impl SchemaRegistry {
             if definition.identity.id() == NATIVE_CALLOUT_SCHEMA_ID {
                 return Err(SchemaError::InvalidSchemaRule);
             }
+            #[cfg(feature = "native-extension-metadata")]
+            if reserved_identity(definition.identity.id()) {
+                return Err(SchemaError::InvalidSchemaRule);
+            }
             canonicalize_definition(&mut definition)?;
             if definition.identity.is_review() && definition != SchemaDefinition::review_core() {
                 return Err(SchemaError::InvalidSchemaRule);
@@ -260,6 +266,8 @@ impl SchemaRegistry {
             .map(|definition| BoundSchema {
                 definition,
                 native_content: None,
+                #[cfg(feature = "native-extension-metadata")]
+                metadata_defaults: None,
             })
             .ok_or(SchemaError::UnsupportedSchema)
     }
@@ -354,6 +362,10 @@ pub struct BoundSchema {
     // Only the explicit fixed native factory can populate this. All
     // ordinary registry bindings remain None and perform no content traversal.
     native_content: Option<Arc<CompiledConstraints>>,
+    // Only the explicit finite native metadata compiler supplies this exact
+    // immutable table. It is retained with the same bound admission rules.
+    #[cfg(feature = "native-extension-metadata")]
+    metadata_defaults: Option<Arc<[ExtensionBooleanValue]>>,
 }
 
 /// Borrowed original values, not a normalized or separately persisted model.
@@ -381,9 +393,45 @@ impl BoundSchema {
         Ok(Self {
             definition: Arc::new(definition),
             native_content: Some(Arc::new(constraints)),
+            #[cfg(feature = "native-extension-metadata")]
+            metadata_defaults: None,
         })
     }
+    #[cfg(feature = "native-extension-metadata")]
+    pub(crate) fn native_extension_metadata(
+        identity: SchemaIdentity,
+        defaults: Vec<ExtensionBooleanValue>,
+    ) -> Self {
+        // The private compiler has already validated finite canonical
+        // names, versions, identity and defaults. All these complete fields
+        // are required, so ordinary patch omission preserves old values.
+        let mut definition = SchemaDefinition::review_core();
+        definition.identity = identity;
+        let paragraph = definition
+            .blocks
+            .iter_mut()
+            .find(|block| block.block_type == "paragraph")
+            .expect("known paragraph rule");
+        paragraph.properties = defaults
+            .iter()
+            .map(|entry| FieldRule {
+                name: entry.key().into(),
+                required: true,
+                rule: PropertyRule::Boolean,
+            })
+            .collect();
+        Self {
+            definition: Arc::new(definition),
+            native_content: None,
+            metadata_defaults: Some(defaults.into()),
+        }
+    }
+
     fn supports_known_model(&self) -> bool {
+        #[cfg(feature = "native-extension-metadata")]
+        if self.metadata_defaults.is_some() {
+            return reserved_identity(self.identity().id()) && self.native_content.is_none();
+        }
         (self.identity().is_review() && self.native_content.is_none())
             || (self.identity().is_native_callout() && self.native_content.is_some())
     }
@@ -534,6 +582,120 @@ impl BoundSchema {
         }))
     }
 
+    /// Build the explicit finite native schema snapshot, with only its bound
+    /// default policy. The same existing known model admission checks exact
+    /// structure, full property/text costs, identities and canonical rows.
+    #[cfg(feature = "native-extension-metadata")]
+    pub(crate) fn admit_native_extension_metadata(
+        &self,
+        document_id: DocumentId,
+        revision: Revision,
+        roots: Vec<BlockId>,
+        blocks: Vec<SchemaBlockInput>,
+    ) -> Result<Arc<SchemaBoundSnapshot>, DocumentAdmissionError> {
+        if self.metadata_defaults.is_none() || !self.supports_known_model() {
+            return Err(SchemaError::UnsupportedSchema.into());
+        }
+        let model = self.decode_known_model(document_id, revision, roots, blocks)?;
+        Ok(Arc::new(SchemaBoundSnapshot {
+            schema: self.clone(),
+            model,
+        }))
+    }
+
+    /// Explicit native insertion candidate; no defaulting during a patch.
+    #[cfg(feature = "native-extension-metadata")]
+    pub(crate) fn native_extension_paragraph(
+        &self,
+        id: BlockId,
+        text: RichText,
+        properties: PropertyRecord,
+    ) -> Result<Block, DocumentAdmissionError> {
+        if self.metadata_defaults.is_none() || !self.supports_known_model() {
+            return Err(SchemaError::UnsupportedSchema.into());
+        }
+        let mut input = SchemaBlockInput {
+            id,
+            block_type: "paragraph".into(),
+            properties,
+            child_ids: vec![],
+            text: Some(text),
+        };
+        self.materialize_metadata_defaults(std::slice::from_mut(&mut input))?;
+        self.construct_known_block(input)
+    }
+
+    #[cfg(feature = "native-extension-metadata")]
+    fn materialize_metadata_defaults(
+        &self,
+        blocks: &mut [SchemaBlockInput],
+    ) -> Result<(), SchemaError> {
+        let Some(defaults) = &self.metadata_defaults else {
+            return Ok(());
+        };
+        let mut property_bytes = 0;
+        for block in blocks {
+            // First check bounded original decoded shape, including duplicates.
+            // Only an actually omitted approved paragraph key receives its
+            // bounded Boolean default; explicit false and wrong types do not.
+            account_block_property_entries(
+                block
+                    .properties
+                    .iter()
+                    .map(|(key, value)| (key.as_str(), value)),
+            )?;
+            if block.block_type == "paragraph" {
+                for entry in defaults.iter() {
+                    if !block.properties.iter().any(|(key, _)| key == entry.key()) {
+                        block
+                            .properties
+                            .push((entry.key().into(), PropertyValue::Boolean(entry.value())));
+                    }
+                }
+            }
+            let bytes = self
+                .validate_properties(&block.block_type, &block.properties)?
+                .accounted_bytes();
+            // Stop at the existing actual document quota, before building
+            // a complete table or any live model from further input rows.
+            add_charge(
+                &mut property_bytes,
+                bytes,
+                PropertyLimit::DocumentPropertyBytes,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// One known typed constructor for initial admission and property
+    /// replacement. Required metadata must already be fully materialized:
+    /// no defaulting or schema rebind at this seam.
+    pub(crate) fn construct_known_block(
+        &self,
+        input: SchemaBlockInput,
+    ) -> Result<Block, DocumentAdmissionError> {
+        #[cfg(feature = "native-extension-metadata")]
+        if self.metadata_defaults.is_some() && input.block_type == "paragraph" {
+            self.validate_properties(&input.block_type, &input.properties)?;
+            if !input.child_ids.is_empty() {
+                return Err(SchemaError::InvalidFieldShape.into());
+            }
+            let text = input.text.ok_or(SchemaError::InvalidFieldShape)?;
+            let mut metadata = Vec::with_capacity(input.properties.len());
+            for (key, value) in input.properties {
+                let PropertyValue::Boolean(value) = value else {
+                    return Err(SchemaError::InvalidProperty.into());
+                };
+                metadata.push(ExtensionBooleanValue::new(key, value));
+            }
+            metadata.sort_by(|left, right| left.key().cmp(right.key()));
+            return Ok(Block::paragraph_with_extension_metadata(
+                input.id, text, metadata,
+            ));
+        }
+        construct_block(input)
+    }
+
     // Same existing typed known-model admission and accounting for ordinary
     // and explicitly supported native schema. Not a schema-bound snapshot
     // mint; the selected caller completes its exact policy first.
@@ -561,6 +723,12 @@ impl BoundSchema {
                 .filter(|count| *count <= MAX_BLOCK_COUNT)
                 .ok_or(DocumentAdmissionError::Model(ModelError::InvalidParent))?;
         }
+        #[cfg(feature = "native-extension-metadata")]
+        let blocks = {
+            let mut blocks = blocks;
+            self.materialize_metadata_defaults(&mut blocks)?;
+            blocks
+        };
         let decoded_property_bytes = self.validate_document_property_total(
             blocks
                 .iter()
@@ -568,7 +736,7 @@ impl BoundSchema {
         )?;
         let model_blocks = blocks
             .into_iter()
-            .map(construct_block)
+            .map(|input| self.construct_known_block(input))
             .collect::<Result<Vec<_>, _>>()?;
         // construct_block already checked each exact typed semantic payload.
         // Reuse the same bound-rule projection for actual model accounting;
@@ -788,7 +956,17 @@ pub(crate) fn known_block_properties(
 ) -> Result<(&'static str, PropertyRecord), SchemaError> {
     match (block.block_type(), block.properties()) {
         (BlockType::Group, BlockProperties::Empty) => Ok(("group", vec![])),
-        (BlockType::Paragraph, BlockProperties::Empty) => Ok(("paragraph", vec![])),
+        (BlockType::Paragraph, BlockProperties::Empty) => {
+            #[cfg(feature = "native-extension-metadata")]
+            let properties = block
+                .extension_metadata()
+                .iter()
+                .map(|entry| (entry.key().into(), PropertyValue::Boolean(entry.value())))
+                .collect();
+            #[cfg(not(feature = "native-extension-metadata"))]
+            let properties = vec![];
+            Ok(("paragraph", properties))
+        }
         (BlockType::Heading, BlockProperties::Heading { level }) => Ok((
             "heading",
             vec![(

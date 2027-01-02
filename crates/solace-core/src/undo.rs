@@ -151,6 +151,18 @@ impl Charge {
         if matches!(b.properties(), BlockProperties::Heading { .. }) {
             self.add(1)?;
         }
+        #[cfg(feature = "native-extension-metadata")]
+        if !b.extension_metadata().is_empty() {
+            // Nonempty native table: marker, count, exact key length/body
+            // and Boolean tag/value. Both replay directions are charged by
+            // the existing reversible-row accounting; ordinary rows keep
+            // their exact prior charge even with this feature compiled in.
+            self.add(1 + 4)?;
+            for entry in b.extension_metadata() {
+                self.string(entry.key())?;
+                self.add(1)?;
+            }
+        }
         self.ids(b.child_ids())?;
         self.add(1)?; // optional rich text
         if let Some(r) = b.rich_text() {
@@ -828,6 +840,10 @@ impl UndoHistory {
     }
 }
 fn same_block(a: &Block, b: &Block) -> bool {
+    #[cfg(feature = "native-extension-metadata")]
+    if a.extension_metadata() != b.extension_metadata() {
+        return false;
+    }
     a.id() == b.id()
         && a.block_type() == b.block_type()
         && a.properties() == b.properties()

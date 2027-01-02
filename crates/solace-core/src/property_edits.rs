@@ -7,7 +7,7 @@
 use crate::{
     block_schema::{
         BoundSchema, DocumentAdmissionError, PropertyValue, SchemaBlockInput, SchemaBoundSnapshot,
-        SchemaError, account_block_property_entries, construct_block, known_block_properties,
+        SchemaError, account_block_property_entries, known_block_properties,
     },
     block_store::LookupError,
     model::{Block, BlockId, ModelError},
@@ -246,7 +246,7 @@ pub(crate) fn checked_property_candidate(
     let replacement = if changed_keys.is_empty() {
         None
     } else {
-        let candidate = construct_block(SchemaBlockInput {
+        let candidate = schema.construct_known_block(SchemaBlockInput {
             id: original.id().clone(),
             block_type: block_type.into(),
             properties,

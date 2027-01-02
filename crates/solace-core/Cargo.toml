@@ -7,6 +7,8 @@ publish = false
 [features]
 # Off-by-default sealed synthetic verification only; not a product capability.
 parity-verification = []
+# Explicit native-only known Boolean metadata; not a portable capability.
+native-extension-metadata = []
 
 [dependencies]
 # CORE-002 pins Unicode 17.0.0; 1.14.0 has Unicode 18 data.
