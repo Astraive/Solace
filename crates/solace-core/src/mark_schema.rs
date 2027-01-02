@@ -478,29 +478,30 @@ fn normalize(
     let mut runs: Vec<AttributedRun> = Vec::new();
     let mut references = 0usize;
     for (pos, changes) in events {
-        if let Some(previous) = last_pos {
-            if previous < pos && !active.is_empty() {
-                let keys: Vec<_> = active.keys().cloned().collect();
-                compatible(schema, phase, &keys)?;
-                if let Some(last) = runs
-                    .last_mut()
-                    .filter(|last| last.end_byte == previous && last.marks == keys)
-                {
-                    last.end_byte = pos;
-                } else {
-                    if runs.len() == MAX_CANONICAL_RUNS {
-                        return Err(failure(phase, CanonicalRunLimit));
-                    }
-                    references = references
-                        .checked_add(keys.len())
-                        .filter(|n| *n <= MAX_REFERENCES)
-                        .ok_or_else(|| failure(phase, ReferenceLimit))?;
-                    runs.push(AttributedRun {
-                        start_byte: previous,
-                        end_byte: pos,
-                        marks: keys,
-                    });
+        if let Some(previous) = last_pos
+            && previous < pos
+            && !active.is_empty()
+        {
+            let keys: Vec<_> = active.keys().cloned().collect();
+            compatible(schema, phase, &keys)?;
+            if let Some(last) = runs
+                .last_mut()
+                .filter(|last| last.end_byte == previous && last.marks == keys)
+            {
+                last.end_byte = pos;
+            } else {
+                if runs.len() == MAX_CANONICAL_RUNS {
+                    return Err(failure(phase, CanonicalRunLimit));
                 }
+                references = references
+                    .checked_add(keys.len())
+                    .filter(|n| *n <= MAX_REFERENCES)
+                    .ok_or_else(|| failure(phase, ReferenceLimit))?;
+                runs.push(AttributedRun {
+                    start_byte: previous,
+                    end_byte: pos,
+                    marks: keys,
+                });
             }
         }
         // End before start at this exact coordinate: adjacent conflicting
