@@ -162,8 +162,32 @@ def corpus(root, admission, bank):
     require(len(declared) == 12 and receipt["actualMaterializedFiles"] == declared, "historical-corpus-inventory")
     require(set(x.name for x in root.iterdir()) == set(declared) | {"pure-corpus-receipt.json"}, "historical-corpus-unexpected")
     historical = bank["historicalCorpus"]
-    require(receipt["source"]["revision"] == historical["manifestIntroducedCommit"] and
-            receipt["source"]["tree"] == historical["manifestTree"], "historical-recipe-source")
+    introduced = historical["manifestIntroducedCommit"]
+    accepted = historical["historicalAcceptedRevision"]
+    require(receipt["source"]["revision"] == introduced and receipt["source"]["tree"] == historical["manifestTree"] and
+            git("rev-parse", introduced + "^{tree}").decode().strip() == historical["manifestTree"] and
+            git("rev-parse", accepted + "^{tree}").decode().strip() == historical["historicalAcceptedTree"] and
+            git("merge-base", accepted, introduced).decode().strip() == accepted and
+            git("merge-base", introduced, BASE).decode().strip() == introduced, "historical-recipe-source")
+    def historical_pin(revision, expected):
+        name = expected["path"]
+        rows = parse_rows(tree_rows(revision, (name,)))
+        require(rows == {name:(expected["mode"],expected["blob"])}, "historical-git-mode-blob")
+        data = git("show", revision + ":" + name)
+        require(sha1_blob(data) == expected["blob"] and info(data) == {k:expected[k] for k in ("bytes","sha256")}, "historical-git-body-pin")
+        return data
+    manifest_raw = historical_pin(introduced, historical["manifestPin"])
+    recipe_raw = historical_pin(introduced, historical["recipePin"])
+    require(info(manifest_raw) == receipt["source"]["manifest"] and
+            info(recipe_raw) == {k:receipt["source"]["recipe"][k] for k in ("bytes","sha256")}, "historical-receipt-provenance")
+    require(len(historical["historicalSourcePins"]) == 9, "historical-source-pin-count")
+    verified = {}
+    for expected in historical["historicalSourcePins"]:
+        raw = historical_pin(accepted, expected)
+        require(raw == historical_pin(introduced, expected) and
+                info(raw) == receipt["source"]["pins"][expected["path"]], "historical-source-pin")
+        verified[expected["path"]] = {k:expected[k] for k in ("mode","blob","bytes","sha256")}
+    require(set(verified) == set(receipt["source"]["pins"]), "historical-source-pin-inventory")
     bodies = {}
     for name, p in declared.items():
         row = next(x for x in historical["fixtures"] if x["size"] == p["size"])
@@ -178,7 +202,8 @@ def corpus(root, admission, bank):
             require(data.hex() == expected["hex"], "historical-corpus-hex")
         bodies[name] = data
     return bodies, {"receipt": info(raw), "actualRoles": declared,
-                    "historicalSource": receipt["source"], "selectedSizes": [1000, 10000]}
+                    "historicalSource": receipt["source"], "verifiedOriginalGitPins": verified,
+                    "manifestGitPin": historical["manifestPin"], "recipeGitPin": historical["recipePin"], "selectedSizes": [1000, 10000]}
 
 
 def producer(root, expected_receipt_sha, expected_approved_sha):
@@ -308,7 +333,7 @@ def main():
         rec["bank"] = info(bank_raw); rec["currentAdmission"] = info(admission_raw)
         rec["tools"] = {"bunBinarySha256": BUN_SHA, "browserBinarySha256": BROWSER_SHA, "playwright":"1.62.0"}
         steps = rec["steps"]
-        steps.append(run_step([str(bn),"test",str(HERE/"bulk-worker.test.ts")],out,"pure-gate"))
+        steps.append(run_step([str(bn),"--no-install","test",str(HERE/"bulk-worker.test.ts")],out,"pure-gate"))
         require(steps[-1]["exit"] == 0, "pure-gate-fail")
         for name in ("fixture","thread"):
             js = out / f"{name}.js"; meta = out / f"{name}.json"
@@ -316,12 +341,20 @@ def main():
                                    "--outfile="+str(js),"--metafile="+str(meta)],out,name+"-build"))
             require(steps[-1]["exit"] == 0, "test-harness-build")
             graph = json.loads(meta.read_bytes())
-            inputs = {Path(v).name for v in graph["inputs"]}
-            allowed = {"bulk-worker-"+name+".ts","bulk-worker-common.ts","bulk-worker-gate.ts"}
+            allowed = {"tests/browser/wasm/"+v for v in ("bulk-worker-"+name+".ts","bulk-worker-common.ts","bulk-worker-gate.ts")}
+            inputs = set()
+            for reported in graph["inputs"]:
+                # Only exact repo-relative and exact absolute spelling of a
+                # known path; never basename, alias or traversal matching.
+                matches = [rel for rel in allowed if reported in (rel, "./"+rel, str(ROOT/rel))]
+                require(len(matches) == 1 and matches[0] not in inputs, "harness-graph-input-path")
+                path = regular(ROOT, matches[0])
+                require(info(path.read_bytes()) == {k:before["procedurePins"][matches[0]][k] for k in ("bytes","sha256")}, "harness-graph-input-pin")
+                inputs.add(matches[0])
             require(inputs == allowed and len(graph["outputs"]) == 1 and all(not x["imports"] for x in graph["outputs"].values()),
                     "harness-graph-scope")
             rec.setdefault("harnessBuild",{})[name] = {"js":info(js.read_bytes()),"metafile":info(meta.read_bytes()),
-                                                     "inputBasenames":sorted(inputs)}
+                                                     "inputPaths":sorted(inputs)}
         html = b'<!doctype html><meta charset=utf-8><title>Solace isolated bulk research</title><script type=module src="/host.js"></script>'
         routes = {"/":(html,"text/html"),"/csp":(html,"text/html"),
                   "/host.js":((out/"fixture.js").read_bytes(),"text/javascript"),
