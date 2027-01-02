@@ -1081,6 +1081,12 @@ fn refusal(
     let s = schema();
     let mut o = native(&s, label == "join-metadata-bearing");
     let initial = o.snapshot();
+    let foreign_owner = match label {
+        "distinct-genuine-same-lexical-lineage" => Some(native(&s, false)),
+        "genuine-different-native-schema" => Some(native(&schema_with_reviewed(true), false)),
+        _ => None,
+    };
+    let foreign_held = foreign_owner.as_ref().map(Held::capture);
     let c = match label {
         "stale-owner-context" => {
             let old = o.context();
@@ -1089,12 +1095,12 @@ fn refusal(
             old
         }
         "distinct-genuine-same-lexical-lineage" => {
-            let foreign = native(&s, false).context();
+            let foreign = foreign_owner.as_ref().unwrap().context();
             assert!(!foreign.same_lineage(&o.context()));
             foreign
         }
         "genuine-different-native-schema" => {
-            let foreign = native(&schema_with_reviewed(true), false).context();
+            let foreign = foreign_owner.as_ref().unwrap().context();
             assert_ne!(foreign.schema_identity, o.context().schema_identity);
             foreign
         }
@@ -1126,6 +1132,9 @@ fn refusal(
         "{label}"
     );
     held.unchanged(&o);
+    if let (Some(owner), Some(before)) = (&foreign_owner, &foreign_held) {
+        before.unchanged(owner);
+    }
     if label == "join-metadata-bearing" {
         assert_model(
             &initial,
