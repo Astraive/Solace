@@ -1,0 +1,1779 @@
+{
+  "actualFirstReportingDefect": {
+    "actualCorrectExternal": {
+      "bytes": 12138,
+      "sha256": "9ad1abfc24c6964781d4618cb8026a89ab25a7e42c6a709cc06b28f36c93c169"
+    },
+    "actualIncorrectValue": {
+      "bytes": 60347,
+      "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+    },
+    "cause": "Local raw variable reused for last independently verified historic source pin. External original pure receipt had actually passed exact extent and hash check; raw prior reporting value unmodified in safe projection.",
+    "correction": "Single runner-only receipt_raw rename; worker, native, fixtures, bank, producer, model and timing procedure unchanged. New corrected static and distinct formal actual.",
+    "mislabelledField": "corpus.receipt",
+    "separateHistoricalParityGitPin": {
+      "blob": "792ec519b235c1c532ff2e3f323601f63a1290e8",
+      "bytes": 60347,
+      "mode": "100644",
+      "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+    }
+  },
+  "companionPins": {
+    "README.md": {
+      "bytes": 5805,
+      "sha256": "2c6878165cae879cc871b5fe9942aa56712c91aa5e3ced9341e384c3b8dc2830"
+    },
+    "browser-receipts-v1.json.gz": {
+      "bytes": 102336,
+      "sha256": "a13a60b2d4845c113db7f74ef10ddc51ddbcf14d4ace39be730aec8c3301533c"
+    },
+    "compiler-metafiles-v1.json.gz": {
+      "bytes": 850,
+      "sha256": "0cb178b9df1926130fd6b26db5d1a490401d6e7377b37e543a5c6b9a2cadbdb7"
+    },
+    "current-source-admission-v1.json": {
+      "bytes": 17146,
+      "sha256": "ca180956a2459de83756835dcb75c948ae34f6efbee089bb3112272fc063764a"
+    },
+    "formal-logs-v1.json.gz": {
+      "bytes": 46463,
+      "sha256": "a55b9e22ebc382fabe784262bc39f9a3c5045524e1aff0d763657dcc64fde56b"
+    },
+    "historical-pure-corpus-receipt-v1.json": {
+      "bytes": 12138,
+      "sha256": "9ad1abfc24c6964781d4618cb8026a89ab25a7e42c6a709cc06b28f36c93c169"
+    }
+  },
+  "compressedOriginalContent": {
+    "browserProjections": {
+      "raw": {
+        "bytes": 942716,
+        "sha256": "4bb9e95e789dcfe036529619de098621e67d7c5d3c7ead29fcdbaf72688ae173"
+      },
+      "stored": {
+        "bytes": 102336,
+        "sha256": "a13a60b2d4845c113db7f74ef10ddc51ddbcf14d4ace39be730aec8c3301533c"
+      }
+    },
+    "compilerMetafiles": {
+      "raw": {
+        "bytes": 7796,
+        "sha256": "3d76f1ad6a68ee215cd6a82103fc11dce42601fc1302a013448192d4264e6784"
+      },
+      "stored": {
+        "bytes": 850,
+        "sha256": "0cb178b9df1926130fd6b26db5d1a490401d6e7377b37e543a5c6b9a2cadbdb7"
+      }
+    },
+    "safeLogs": {
+      "raw": {
+        "bytes": 180954,
+        "sha256": "42651ca7c6ce2c754e9942a398582dceec742c875d5b0d65eb201e4f63de86cb"
+      },
+      "stored": {
+        "bytes": 46463,
+        "sha256": "a55b9e22ebc382fabe784262bc39f9a3c5045524e1aff0d763657dcc64fde56b"
+      }
+    }
+  },
+  "corpusCorrected": {
+    "actualRoles": {
+      "edit-rich-1000.bin": {
+        "bytes": 177,
+        "role": "command",
+        "sha256": "c1f9fdae298ca48bf2475ac5af14ab6273537578afdd15d8e9c47376e9c558d6",
+        "size": 1000
+      },
+      "edit-rich-10000.bin": {
+        "bytes": 178,
+        "role": "command",
+        "sha256": "ea020bb15bc11a4f2a300e1426ec0a337378c21cf4eb6a285eb729b4c4639245",
+        "size": 10000
+      },
+      "portable-edited-rich-1000.json": {
+        "bytes": 207299,
+        "role": "editedPortable",
+        "sha256": "01c1e10ad6a18df4afdfd8f62f234c62e8f3615a5b1df3d00f7285c9f71629ec",
+        "size": 1000
+      },
+      "portable-edited-rich-10000.json": {
+        "bytes": 1502200,
+        "role": "editedPortable",
+        "sha256": "aff6c0114cb223ec84171b90688dbca786b3e299cfe45b32d32c8be06c70a5a7",
+        "size": 10000
+      },
+      "portable-rich-1000.json": {
+        "bytes": 207298,
+        "role": "initialPortable",
+        "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373",
+        "size": 1000
+      },
+      "portable-rich-10000.json": {
+        "bytes": 1502199,
+        "role": "initialPortable",
+        "sha256": "e4d7b99e42370e321da5c469dbb1f2033aea9c28653bb35bb33dd72b36120809",
+        "size": 10000
+      },
+      "response-rich-1000.bin": {
+        "bytes": 205,
+        "role": "response",
+        "sha256": "404f861f2268c159c522e5b3f298ac74befe4d4d3c011caef14daf749d5a9618",
+        "size": 1000
+      },
+      "response-rich-10000.bin": {
+        "bytes": 206,
+        "role": "response",
+        "sha256": "d622f5c5312e77a94a1d79ccf6b83b19000d304fc176832776209f1e8e1388b4",
+        "size": 10000
+      },
+      "snapshot-edited-rich-1000.bin": {
+        "bytes": 124146,
+        "role": "editedSnapshot",
+        "sha256": "2b8047ea448ebee699355ef9056220966cbbf04bff2e93129656214547c1fa4c",
+        "size": 1000
+      },
+      "snapshot-edited-rich-10000.bin": {
+        "bytes": 660862,
+        "role": "editedSnapshot",
+        "sha256": "7e613c78f8a1f257f0301852cb837cc21b11cf72ab8a32546508a20877880bfe",
+        "size": 10000
+      },
+      "snapshot-initial-rich-1000.bin": {
+        "bytes": 124145,
+        "role": "initialSnapshot",
+        "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928",
+        "size": 1000
+      },
+      "snapshot-initial-rich-10000.bin": {
+        "bytes": 660861,
+        "role": "initialSnapshot",
+        "sha256": "b80f1c64254026efac63e1a74430359b24881a0ef6920ec3aef976489b32b76a",
+        "size": 10000
+      }
+    },
+    "historicalSource": {
+      "cleanBeforeAfter": true,
+      "manifest": {
+        "bytes": 17629,
+        "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+      },
+      "pins": {
+        "benchmarks/codec/fixture-pins-v1.json": {
+          "bytes": 4656,
+          "sha256": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337"
+        },
+        "benchmarks/fixtures/s0-workload-reference-v1.json": {
+          "bytes": 3303,
+          "sha256": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408"
+        },
+        "benchmarks/fixtures/workload-seeds.json": {
+          "bytes": 36380,
+          "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+        },
+        "crates/solace-wasm/src/bridge_exchange.rs": {
+          "bytes": 11530,
+          "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+        },
+        "crates/solace-wasm/src/bridge_patches.rs": {
+          "bytes": 20285,
+          "sha256": "cfedb74ffbcf0e01b1a5e9fc798d147e0e79ae0bf56f44a349328200ab8e8005"
+        },
+        "crates/solace-wasm/src/dispatch.rs": {
+          "bytes": 23408,
+          "sha256": "70ed59ba6507e041cbd32e9a14f8ef8524a31eace589cf4191c8299085a82bf2"
+        },
+        "scripts/generate-s0-benchmark-inputs.py": {
+          "bytes": 6112,
+          "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+        },
+        "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json": {
+          "bytes": 60347,
+          "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+        },
+        "tests/fixtures/wasm/parity-v1/input_recipe.py": {
+          "bytes": 4061,
+          "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+        }
+      },
+      "recipe": {
+        "bytes": 11604,
+        "path": "benchmarks/wasm/reference-fixtures.py",
+        "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+      },
+      "revision": "8cc2974edf323984957a155ae6da9c9335a6e47e",
+      "tree": "a16a6e33a9fdcdcb2f2a4d1caa0890d7fa77f125"
+    },
+    "manifestGitPin": {
+      "blob": "afc077d2152583ad6b4509383134ce135eb51849",
+      "bytes": 17629,
+      "mode": "100644",
+      "path": "benchmarks/wasm/fixture-pins-v1.json",
+      "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+    },
+    "receipt": {
+      "bytes": 12138,
+      "sha256": "9ad1abfc24c6964781d4618cb8026a89ab25a7e42c6a709cc06b28f36c93c169"
+    },
+    "recipeGitPin": {
+      "blob": "14c05af52f8ac05a5ebbb5230945fcac7905ca0b",
+      "bytes": 11604,
+      "mode": "100644",
+      "path": "benchmarks/wasm/reference-fixtures.py",
+      "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+    },
+    "selectedSizes": [
+      1000,
+      10000
+    ],
+    "verifiedOriginalGitPins": {
+      "benchmarks/codec/fixture-pins-v1.json": {
+        "blob": "9a0769ffd9de4d7cc439bad0ccb47c3c2f8a6f4d",
+        "bytes": 4656,
+        "mode": "100644",
+        "sha256": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337"
+      },
+      "benchmarks/fixtures/s0-workload-reference-v1.json": {
+        "blob": "ca90a0a127512f2227bebbeeb356471529143fbe",
+        "bytes": 3303,
+        "mode": "100644",
+        "sha256": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408"
+      },
+      "benchmarks/fixtures/workload-seeds.json": {
+        "blob": "9ea95817ff938ced8aaf3aeb1d9c51134c66d10a",
+        "bytes": 36380,
+        "mode": "100644",
+        "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+      },
+      "crates/solace-wasm/src/bridge_exchange.rs": {
+        "blob": "a0cedc2414085d52dadd5e9f30ece927bcce9313",
+        "bytes": 11530,
+        "mode": "100644",
+        "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+      },
+      "crates/solace-wasm/src/bridge_patches.rs": {
+        "blob": "8439b23e30a5b2e35fc9f651d95435e8afe63a38",
+        "bytes": 20285,
+        "mode": "100644",
+        "sha256": "cfedb74ffbcf0e01b1a5e9fc798d147e0e79ae0bf56f44a349328200ab8e8005"
+      },
+      "crates/solace-wasm/src/dispatch.rs": {
+        "blob": "3f7af7b72a766b015d3a0d0038363c512613c4aa",
+        "bytes": 23408,
+        "mode": "100644",
+        "sha256": "70ed59ba6507e041cbd32e9a14f8ef8524a31eace589cf4191c8299085a82bf2"
+      },
+      "scripts/generate-s0-benchmark-inputs.py": {
+        "blob": "e2196e0e162c2cba9913b694fc672f6ebd9dc591",
+        "bytes": 6112,
+        "mode": "100644",
+        "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+      },
+      "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json": {
+        "blob": "792ec519b235c1c532ff2e3f323601f63a1290e8",
+        "bytes": 60347,
+        "mode": "100644",
+        "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+      },
+      "tests/fixtures/wasm/parity-v1/input_recipe.py": {
+        "blob": "eafe091089fee42e56b976540615dc20dbf4dfec",
+        "bytes": 4061,
+        "mode": "100644",
+        "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+      }
+    }
+  },
+  "currentActual": {
+    "actualEchoRoundTripsMs": [
+      {
+        "received": {
+          "bytes": 207298,
+          "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373"
+        },
+        "role": "portable",
+        "roundTripMs": 7.675000000046566,
+        "size": 1000
+      },
+      {
+        "received": {
+          "bytes": 124145,
+          "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928"
+        },
+        "role": "SPS1",
+        "roundTripMs": 7.544999999925494,
+        "size": 1000
+      },
+      {
+        "received": {
+          "bytes": 1502199,
+          "sha256": "e4d7b99e42370e321da5c469dbb1f2033aea9c28653bb35bb33dd72b36120809"
+        },
+        "role": "portable",
+        "roundTripMs": 9.790000000037253,
+        "size": 10000
+      },
+      {
+        "received": {
+          "bytes": 660861,
+          "sha256": "b80f1c64254026efac63e1a74430359b24881a0ef6920ec3aef976489b32b76a"
+        },
+        "role": "SPS1",
+        "roundTripMs": 8.425000000046566,
+        "size": 10000
+      }
+    ],
+    "actualHarnessBuild": {
+      "fixture": {
+        "inputPaths": [
+          "tests/browser/wasm/bulk-worker-common.ts",
+          "tests/browser/wasm/bulk-worker-fixture.ts",
+          "tests/browser/wasm/bulk-worker-gate.ts"
+        ],
+        "js": {
+          "bytes": 32894,
+          "sha256": "b525c995705826f61416d3dc581d5daedae3a398a879cbcc95c298d8319666ac"
+        },
+        "metafile": {
+          "bytes": 1395,
+          "sha256": "20d61b16ab4d93116b6281a79edecc03348763bd99d64eded4665c30b31392f4"
+        }
+      },
+      "thread": {
+        "inputPaths": [
+          "tests/browser/wasm/bulk-worker-common.ts",
+          "tests/browser/wasm/bulk-worker-gate.ts",
+          "tests/browser/wasm/bulk-worker-thread.ts"
+        ],
+        "js": {
+          "bytes": 15993,
+          "sha256": "d5ecc681a3e3825121e26808dcdf8d4292c083ff225b174766f9a6bb3c8fe127"
+        },
+        "metafile": {
+          "bytes": 1389,
+          "sha256": "e1adb9374ef31e88aa5dd1a4097fcfb3e880329ee2a7ec5a99436f3133a5c2df"
+        }
+      }
+    },
+    "actualSteps": [
+      {
+        "exit": 0,
+        "label": "pure-gate",
+        "stderr": {
+          "bytes": 668,
+          "sha256": "56db5bafc4e5e2b32daf57d1b0ebf90d01b1cfcdc44d91c13ec78fbc665fee52"
+        },
+        "stdout": {
+          "bytes": 28,
+          "sha256": "cc348f5fff553d66d4ceafe2d972f58cce24f4897fae237a0dfa53e63400824a"
+        }
+      },
+      {
+        "exit": 0,
+        "label": "fixture-build",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 65,
+          "sha256": "57a9316fcb50f07553aaa8e2a7d5a83da42ef0750064e857602be79dc1ff62fb"
+        }
+      },
+      {
+        "exit": 0,
+        "label": "thread-build",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 64,
+          "sha256": "d062a394bb8696cb8fe025f9587f6d8fb4f3899aa1da8d7e18698718a0b9e4c1"
+        }
+      }
+    ],
+    "browser": {
+      "sandboxActualArgsVerified": true,
+      "version": "156.0.8078.159"
+    },
+    "controls": [
+      {
+        "actualStatus": "Pass",
+        "id": "actual-stale-origin-worker-result",
+        "observedGate": {
+          "admittedResult": false,
+          "kind": "refused",
+          "reason": "stale-origin"
+        }
+      },
+      {
+        "actualStatus": "Pass",
+        "id": "native-worker-preview-cancel",
+        "observedGate": {
+          "admittedResult": false,
+          "kind": "refused",
+          "reason": "canceled"
+        }
+      },
+      {
+        "actualStatus": "Pass",
+        "id": "terminate-real-worker-held-preview",
+        "observedGate": {
+          "admittedResult": false,
+          "kind": "refused",
+          "reason": "terminated"
+        }
+      },
+      {
+        "actualStatus": "Pass",
+        "id": "fixture-only-copied-real-output-tamper",
+        "observedGate": {
+          "admittedResult": false,
+          "kind": "refused",
+          "reason": "result-mismatch"
+        }
+      },
+      {
+        "actualStatus": "Pass",
+        "id": "actual-CSP-worker-policy-unavailable",
+        "observedGate": {
+          "kind": "refused",
+          "reason": "unsupported-worker"
+        }
+      }
+    ],
+    "currentTimingRowsMs": [
+      {
+        "initializeExchangeMs": 37.21999999997206,
+        "mode": "direct",
+        "pair": 1,
+        "processingPhasesMs": {
+          "acceptMs": 4.064999999944121,
+          "beginImportMs": 0.5600000000558794,
+          "closeMs": 0.39000000013038516,
+          "exportBeginMs": 1.75,
+          "exportCompleteMs": 0.1650000000372529,
+          "exportReadMs": 1.9499999999534339,
+          "previewMs": 23.5250000001397,
+          "snapshotBeginMs": 0.5249999999068677,
+          "snapshotCompleteMs": 0.07500000018626451,
+          "snapshotReadMs": 0.3649999999906868,
+          "teardownMs": 0.23499999986961484,
+          "uploadNativeMs": 2.1150000002235174,
+          "verifyInputMs": 1.0600000000558794,
+          "verifyOutputMs": 1.6699999999254942
+        },
+        "processingTotalMs": 43.825000000186265,
+        "size": 1000,
+        "startupTotalMs": 62.449999999953434,
+        "wrapperFetchVerifyMs": 4.3549999999813735,
+        "wrapperImportMs": 5.535000000149012
+      },
+      {
+        "initializeExchangeMs": 39.37000000011176,
+        "inputTransferSendMs": 0.05000000004656613,
+        "mode": "worker",
+        "pair": 1,
+        "processingPhasesMs": {
+          "acceptMs": 3.779999999795109,
+          "beginImportMs": 0.6050000002142042,
+          "closeMs": 0.6099999998696148,
+          "exportBeginMs": 1.6550000000279397,
+          "exportCompleteMs": 0.18999999994412065,
+          "exportReadMs": 1.375,
+          "previewMs": 19.459999999962747,
+          "snapshotBeginMs": 0.43500000005587935,
+          "snapshotCompleteMs": 0.030000000027939677,
+          "snapshotReadMs": 0.4699999999720603,
+          "teardownMs": 0.1650000000372529,
+          "uploadNativeMs": 1.9699999999720603,
+          "verifyInputMs": 0.9150000002700835,
+          "verifyOutputMs": 1.529999999795109
+        },
+        "processingTotalMs": 37.97999999998137,
+        "size": 1000,
+        "startupTotalMs": 62.10499999998137,
+        "workerConstructorToReadyMs": 80.48999999999069,
+        "workerHostRoundTripMs": 40.60000000009313,
+        "workerOutputSendMs": 0.11499999999068677,
+        "wrapperFetchVerifyMs": 6.1399999998975545,
+        "wrapperImportMs": 5.599999999860302
+      },
+      {
+        "initializeExchangeMs": 33.674999999813735,
+        "inputTransferSendMs": 0.05500000016763806,
+        "mode": "worker",
+        "pair": 2,
+        "processingPhasesMs": {
+          "acceptMs": 4.080000000074506,
+          "beginImportMs": 0.6300000001210719,
+          "closeMs": 0.36999999987892807,
+          "exportBeginMs": 1.7349999998696148,
+          "exportCompleteMs": 0.1699999999254942,
+          "exportReadMs": 1.9399999999441206,
+          "previewMs": 17.729999999981374,
+          "snapshotBeginMs": 0.4699999999720603,
+          "snapshotCompleteMs": 0.030000000027939677,
+          "snapshotReadMs": 0.3850000000093132,
+          "teardownMs": 0.18999999994412065,
+          "uploadNativeMs": 1.8950000000186265,
+          "verifyInputMs": 0.8900000001303852,
+          "verifyOutputMs": 1.694999999832362
+        },
+        "processingTotalMs": 37.47999999998137,
+        "size": 1000,
+        "startupTotalMs": 54.61499999999069,
+        "workerConstructorToReadyMs": 77.44999999995343,
+        "workerHostRoundTripMs": 39.81000000005588,
+        "workerOutputSendMs": 0.13999999989755452,
+        "wrapperFetchVerifyMs": 5.429999999934807,
+        "wrapperImportMs": 4.65500000002794
+      },
+      {
+        "initializeExchangeMs": 22.09499999997206,
+        "mode": "direct",
+        "pair": 2,
+        "processingPhasesMs": {
+          "acceptMs": 3.7800000000279397,
+          "beginImportMs": 0.6299999998882413,
+          "closeMs": 0.3850000000093132,
+          "exportBeginMs": 2.3850000000093132,
+          "exportCompleteMs": 0.31499999994412065,
+          "exportReadMs": 0.5449999999254942,
+          "previewMs": 17.494999999878928,
+          "snapshotBeginMs": 0.3799999998882413,
+          "snapshotCompleteMs": 0.03499999991618097,
+          "snapshotReadMs": 0.4100000001490116,
+          "teardownMs": 0.2600000000093132,
+          "uploadNativeMs": 0.42500000004656613,
+          "verifyInputMs": 0.6500000001396984,
+          "verifyOutputMs": 1.8949999997857958
+        },
+        "processingTotalMs": 35.24499999987893,
+        "size": 1000,
+        "startupTotalMs": 40.37000000011176,
+        "wrapperFetchVerifyMs": 4.465000000083819,
+        "wrapperImportMs": 3.875
+      },
+      {
+        "initializeExchangeMs": 26.824999999953434,
+        "mode": "direct",
+        "pair": 3,
+        "processingPhasesMs": {
+          "acceptMs": 3.965000000083819,
+          "beginImportMs": 0.44499999983236194,
+          "closeMs": 0.31499999994412065,
+          "exportBeginMs": 1.4550000000745058,
+          "exportCompleteMs": 0.17500000004656613,
+          "exportReadMs": 0.23999999999068677,
+          "previewMs": 12.919999999925494,
+          "snapshotBeginMs": 0.375,
+          "snapshotCompleteMs": 0.025000000139698386,
+          "snapshotReadMs": 0.07499999995343387,
+          "teardownMs": 0.13500000000931323,
+          "uploadNativeMs": 0.35000000009313226,
+          "verifyInputMs": 0.36999999987892807,
+          "verifyOutputMs": 0.8599999996367842
+        },
+        "processingTotalMs": 23.834999999962747,
+        "size": 1000,
+        "startupTotalMs": 42.68500000005588,
+        "wrapperFetchVerifyMs": 3.4350000000558794,
+        "wrapperImportMs": 3.3850000000093132
+      },
+      {
+        "initializeExchangeMs": 21.419999999925494,
+        "inputTransferSendMs": 0.060000000055879354,
+        "mode": "worker",
+        "pair": 3,
+        "processingPhasesMs": {
+          "acceptMs": 4.680000000167638,
+          "beginImportMs": 0.4299999999348074,
+          "closeMs": 0.35999999986961484,
+          "exportBeginMs": 1.5300000000279397,
+          "exportCompleteMs": 0.17499999981373549,
+          "exportReadMs": 0.3099999998230487,
+          "previewMs": 13.574999999953434,
+          "snapshotBeginMs": 0.5,
+          "snapshotCompleteMs": 0.029999999795109034,
+          "snapshotReadMs": 0.05000000004656613,
+          "teardownMs": 0.18999999994412065,
+          "uploadNativeMs": 0.4899999999906868,
+          "verifyInputMs": 0.4050000002607703,
+          "verifyOutputMs": 0.7499999997671694
+        },
+        "processingTotalMs": 25.579999999841675,
+        "size": 1000,
+        "startupTotalMs": 38.31499999994412,
+        "workerConstructorToReadyMs": 57.015000000130385,
+        "workerHostRoundTripMs": 29.480000000214204,
+        "workerOutputSendMs": 0.09999999986030161,
+        "wrapperFetchVerifyMs": 4.190000000176951,
+        "wrapperImportMs": 3.1350000000093132
+      },
+      {
+        "initializeExchangeMs": 21.2750000001397,
+        "inputTransferSendMs": 0.05499999993480742,
+        "mode": "worker",
+        "pair": 4,
+        "processingPhasesMs": {
+          "acceptMs": 5.369999999878928,
+          "beginImportMs": 0.6850000000558794,
+          "closeMs": 0.30000000004656613,
+          "exportBeginMs": 1.8449999999720603,
+          "exportCompleteMs": 0.12000000011175871,
+          "exportReadMs": 0.28499999991618097,
+          "previewMs": 18.675000000046566,
+          "snapshotBeginMs": 0.35499999998137355,
+          "snapshotCompleteMs": 0.02000000001862645,
+          "snapshotReadMs": 0.0400000000372529,
+          "teardownMs": 0.21500000008381903,
+          "uploadNativeMs": 0.47999999998137355,
+          "verifyInputMs": 0.40999999991618097,
+          "verifyOutputMs": 0.7149999998509884
+        },
+        "processingTotalMs": 31.419999999925494,
+        "size": 1000,
+        "startupTotalMs": 36.55499999993481,
+        "workerConstructorToReadyMs": 49.22500000009313,
+        "workerHostRoundTripMs": 37.514999999897555,
+        "workerOutputSendMs": 0.0800000000745058,
+        "wrapperFetchVerifyMs": 3.300000000046566,
+        "wrapperImportMs": 2.965000000083819
+      },
+      {
+        "initializeExchangeMs": 31.03000000002794,
+        "mode": "direct",
+        "pair": 4,
+        "processingPhasesMs": {
+          "acceptMs": 3.8549999999813735,
+          "beginImportMs": 0.6449999997857958,
+          "closeMs": 0.35000000009313226,
+          "exportBeginMs": 1.75,
+          "exportCompleteMs": 0.1650000000372529,
+          "exportReadMs": 1.5599999998230487,
+          "previewMs": 15.21999999997206,
+          "snapshotBeginMs": 0.4400000001769513,
+          "snapshotCompleteMs": 0.024999999906867743,
+          "snapshotReadMs": 0.3300000000745058,
+          "teardownMs": 0.27000000001862645,
+          "uploadNativeMs": 1.9100000001490116,
+          "verifyInputMs": 0.8600000001024455,
+          "verifyOutputMs": 1.4750000000931323
+        },
+        "processingTotalMs": 33.4749999998603,
+        "size": 1000,
+        "startupTotalMs": 49.19500000006519,
+        "wrapperFetchVerifyMs": 3.409999999916181,
+        "wrapperImportMs": 4.310000000055879
+      },
+      {
+        "initializeExchangeMs": 24.460000000195578,
+        "mode": "direct",
+        "pair": 5,
+        "processingPhasesMs": {
+          "acceptMs": 5.600000000093132,
+          "beginImportMs": 0.4699999999720603,
+          "closeMs": 0.30000000004656613,
+          "exportBeginMs": 2.0200000000186265,
+          "exportCompleteMs": 0.17500000004656613,
+          "exportReadMs": 1.8100000000558794,
+          "previewMs": 18.3499999998603,
+          "snapshotBeginMs": 0.4899999999906868,
+          "snapshotCompleteMs": 0.030000000027939677,
+          "snapshotReadMs": 0.3349999999627471,
+          "teardownMs": 0.17999999993480742,
+          "uploadNativeMs": 0.6499999999068677,
+          "verifyInputMs": 0.5449999999254942,
+          "verifyOutputMs": 1.459999999962747
+        },
+        "processingTotalMs": 36.31000000005588,
+        "size": 1000,
+        "startupTotalMs": 41.57000000006519,
+        "wrapperFetchVerifyMs": 3.415000000037253,
+        "wrapperImportMs": 3.8149999999441206
+      },
+      {
+        "initializeExchangeMs": 29.59499999997206,
+        "inputTransferSendMs": 0.05000000004656613,
+        "mode": "worker",
+        "pair": 5,
+        "processingPhasesMs": {
+          "acceptMs": 4.359999999869615,
+          "beginImportMs": 0.5849999999627471,
+          "closeMs": 0.2900000000372529,
+          "exportBeginMs": 1.6149999999906868,
+          "exportCompleteMs": 0.14500000001862645,
+          "exportReadMs": 1.534999999916181,
+          "previewMs": 16.550000000046566,
+          "snapshotBeginMs": 0.4699999999720603,
+          "snapshotCompleteMs": 0.030000000027939677,
+          "snapshotReadMs": 0.3499999998603016,
+          "teardownMs": 0.19500000006519258,
+          "uploadNativeMs": 2.205000000074506,
+          "verifyInputMs": 0.8599999998696148,
+          "verifyOutputMs": 1.4850000001024455
+        },
+        "processingTotalMs": 36.15999999991618,
+        "size": 1000,
+        "startupTotalMs": 46.43999999994412,
+        "workerConstructorToReadyMs": 69.13999999989755,
+        "workerHostRoundTripMs": 38.169999999925494,
+        "workerOutputSendMs": 0.10500000021420419,
+        "wrapperFetchVerifyMs": 3.699999999953434,
+        "wrapperImportMs": 4.305000000167638
+      },
+      {
+        "initializeExchangeMs": 29.34000000008382,
+        "inputTransferSendMs": 0.049999999813735485,
+        "mode": "worker",
+        "pair": 6,
+        "processingPhasesMs": {
+          "acceptMs": 3.955000000074506,
+          "beginImportMs": 0.6499999999068677,
+          "closeMs": 0.3649999999906868,
+          "exportBeginMs": 1.8950000000186265,
+          "exportCompleteMs": 0.1699999999254942,
+          "exportReadMs": 0.4899999999906868,
+          "previewMs": 27.520000000018626,
+          "snapshotBeginMs": 0.4100000001490116,
+          "snapshotCompleteMs": 0.05499999993480742,
+          "snapshotReadMs": 0.10499999998137355,
+          "teardownMs": 0.2450000001117587,
+          "uploadNativeMs": 12.465000000083819,
+          "verifyInputMs": 0.3899999998975545,
+          "verifyOutputMs": 1.2699999997857958
+        },
+        "processingTotalMs": 56.394999999785796,
+        "size": 1000,
+        "startupTotalMs": 45.83499999996275,
+        "workerConstructorToReadyMs": 58.22500000009313,
+        "workerHostRoundTripMs": 60.42999999993481,
+        "workerOutputSendMs": 0.2949999999254942,
+        "wrapperFetchVerifyMs": 3.2749999999068677,
+        "wrapperImportMs": 2.8649999999906868
+      },
+      {
+        "initializeExchangeMs": 33.31000000005588,
+        "mode": "direct",
+        "pair": 6,
+        "processingPhasesMs": {
+          "acceptMs": 4.890000000130385,
+          "beginImportMs": 0.5800000000745058,
+          "closeMs": 0.5649999999441206,
+          "exportBeginMs": 1.534999999916181,
+          "exportCompleteMs": 0.20499999984167516,
+          "exportReadMs": 0.2300000002142042,
+          "previewMs": 15.425000000046566,
+          "snapshotBeginMs": 0.43999999994412065,
+          "snapshotCompleteMs": 0.024999999906867743,
+          "snapshotReadMs": 0.044999999925494194,
+          "teardownMs": 0.13500000000931323,
+          "uploadNativeMs": 0.5249999999068677,
+          "verifyInputMs": 0.35999999986961484,
+          "verifyOutputMs": 0.5799999996088445
+        },
+        "processingTotalMs": 27.43500000005588,
+        "size": 1000,
+        "startupTotalMs": 54.15500000002794,
+        "wrapperFetchVerifyMs": 6.9799999999813735,
+        "wrapperImportMs": 3.6950000000651926
+      },
+      {
+        "initializeExchangeMs": 26.009999999776483,
+        "mode": "direct",
+        "pair": 1,
+        "processingPhasesMs": {
+          "acceptMs": 21.78500000014901,
+          "beginImportMs": 0.6149999999906868,
+          "closeMs": 1.3899999998975545,
+          "exportBeginMs": 4.995000000111759,
+          "exportCompleteMs": 0.30000000004656613,
+          "exportReadMs": 6.484999999869615,
+          "previewMs": 43.43499999982305,
+          "snapshotBeginMs": 1.5549999999348074,
+          "snapshotCompleteMs": 0.0400000000372529,
+          "snapshotReadMs": 0.1500000001396984,
+          "teardownMs": 0.14500000001862645,
+          "uploadNativeMs": 11.995000000111759,
+          "verifyInputMs": 9.614999999990687,
+          "verifyOutputMs": 12.369999999646097
+        },
+        "processingTotalMs": 126.63000000012107,
+        "size": 10000,
+        "startupTotalMs": 44.27000000001863,
+        "wrapperFetchVerifyMs": 4.370000000111759,
+        "wrapperImportMs": 3.415000000037253
+      },
+      {
+        "initializeExchangeMs": 27.6500000001397,
+        "inputTransferSendMs": 0.05000000004656613,
+        "mode": "worker",
+        "pair": 1,
+        "processingPhasesMs": {
+          "acceptMs": 20.925000000046566,
+          "beginImportMs": 0.4450000000651926,
+          "closeMs": 1.4649999998509884,
+          "exportBeginMs": 4.659999999916181,
+          "exportCompleteMs": 0.2949999999254942,
+          "exportReadMs": 6.159999999916181,
+          "previewMs": 45.94500000006519,
+          "snapshotBeginMs": 1.584999999962747,
+          "snapshotCompleteMs": 0.060000000055879354,
+          "snapshotReadMs": 0.2600000000093132,
+          "teardownMs": 0.18000000016763806,
+          "uploadNativeMs": 12.264999999897555,
+          "verifyInputMs": 9.239999999990687,
+          "verifyOutputMs": 13.834999999962747
+        },
+        "processingTotalMs": 129.75,
+        "size": 10000,
+        "startupTotalMs": 44.14999999990687,
+        "workerConstructorToReadyMs": 57.63500000000931,
+        "workerHostRoundTripMs": 131.64000000013039,
+        "workerOutputSendMs": 0.10499999998137355,
+        "wrapperFetchVerifyMs": 4.130000000121072,
+        "wrapperImportMs": 2.890000000130385
+      },
+      {
+        "initializeExchangeMs": 26.100000000093132,
+        "inputTransferSendMs": 0.06499999994412065,
+        "mode": "worker",
+        "pair": 2,
+        "processingPhasesMs": {
+          "acceptMs": 22.109999999869615,
+          "beginImportMs": 0.5,
+          "closeMs": 1.2249999998603016,
+          "exportBeginMs": 3.7600000000093132,
+          "exportCompleteMs": 0.14500000001862645,
+          "exportReadMs": 0.6750000000465661,
+          "previewMs": 40.97999999998137,
+          "snapshotBeginMs": 1.0799999998416752,
+          "snapshotCompleteMs": 0.030000000027939677,
+          "snapshotReadMs": 0.125,
+          "teardownMs": 0.1500000001396984,
+          "uploadNativeMs": 1.3200000000651926,
+          "verifyInputMs": 2.9050000000279397,
+          "verifyOutputMs": 3.340000000083819
+        },
+        "processingTotalMs": 81.05000000004657,
+        "size": 10000,
+        "startupTotalMs": 44.8499999998603,
+        "workerConstructorToReadyMs": 57.33499999996275,
+        "workerHostRoundTripMs": 84.45999999996275,
+        "workerOutputSendMs": 0.09499999997206032,
+        "wrapperFetchVerifyMs": 5.5200000000186265,
+        "wrapperImportMs": 3.8049999999348074
+      },
+      {
+        "initializeExchangeMs": 23.015000000130385,
+        "mode": "direct",
+        "pair": 2,
+        "processingPhasesMs": {
+          "acceptMs": 22.459999999962747,
+          "beginImportMs": 0.5150000001303852,
+          "closeMs": 1.840000000083819,
+          "exportBeginMs": 4.6100000001024455,
+          "exportCompleteMs": 0.19500000006519258,
+          "exportReadMs": 5.699999999953434,
+          "previewMs": 46.21999999997206,
+          "snapshotBeginMs": 1.3149999999441206,
+          "snapshotCompleteMs": 0.044999999925494194,
+          "snapshotReadMs": 0.14000000013038516,
+          "teardownMs": 0.15999999991618097,
+          "uploadNativeMs": 10.989999999990687,
+          "verifyInputMs": 3.8950000000186265,
+          "verifyOutputMs": 6.7000000001862645
+        },
+        "processingTotalMs": 114.63500000000931,
+        "size": 10000,
+        "startupTotalMs": 40.610000000102445,
+        "wrapperFetchVerifyMs": 3.455000000074506,
+        "wrapperImportMs": 3.765000000130385
+      },
+      {
+        "initializeExchangeMs": 24.28499999991618,
+        "mode": "direct",
+        "pair": 3,
+        "processingPhasesMs": {
+          "acceptMs": 20.744999999878928,
+          "beginImportMs": 0.5,
+          "closeMs": 1.5049999998882413,
+          "exportBeginMs": 3.1149999999906868,
+          "exportCompleteMs": 0.15999999991618097,
+          "exportReadMs": 0.8000000002793968,
+          "previewMs": 41.74499999987893,
+          "snapshotBeginMs": 1.3000000000465661,
+          "snapshotCompleteMs": 0.03999999980442226,
+          "snapshotReadMs": 0.13500000000931323,
+          "teardownMs": 0.1650000000372529,
+          "uploadNativeMs": 1.9050000000279397,
+          "verifyInputMs": 2.859999999869615,
+          "verifyOutputMs": 4.750000000232831
+        },
+        "processingTotalMs": 82.63500000000931,
+        "size": 10000,
+        "startupTotalMs": 41.89500000001863,
+        "wrapperFetchVerifyMs": 4.034999999916181,
+        "wrapperImportMs": 4.3950000000186265
+      },
+      {
+        "initializeExchangeMs": 20.520000000018626,
+        "inputTransferSendMs": 0.11499999999068677,
+        "mode": "worker",
+        "pair": 3,
+        "processingPhasesMs": {
+          "acceptMs": 23.00499999988824,
+          "beginImportMs": 0.43999999994412065,
+          "closeMs": 1.4399999999441206,
+          "exportBeginMs": 4.3899999998975545,
+          "exportCompleteMs": 0.1849999998230487,
+          "exportReadMs": 5.560000000055879,
+          "previewMs": 45.72500000009313,
+          "snapshotBeginMs": 1.6049999999813735,
+          "snapshotCompleteMs": 0.05000000004656613,
+          "snapshotReadMs": 0.1299999998882413,
+          "teardownMs": 0.18500000005587935,
+          "uploadNativeMs": 11.600000000325963,
+          "verifyInputMs": 4.53000000002794,
+          "verifyOutputMs": 12.619999999878928
+        },
+        "processingTotalMs": 122.65500000002794,
+        "size": 10000,
+        "startupTotalMs": 38.60499999998137,
+        "workerConstructorToReadyMs": 60.9000000001397,
+        "workerHostRoundTripMs": 123.38000000012107,
+        "workerOutputSendMs": 0.10499999998137355,
+        "wrapperFetchVerifyMs": 5.065000000176951,
+        "wrapperImportMs": 2.9699999999720603
+      },
+      {
+        "initializeExchangeMs": 26.81499999994412,
+        "inputTransferSendMs": 0.07499999995343387,
+        "mode": "worker",
+        "pair": 4,
+        "processingPhasesMs": {
+          "acceptMs": 24.044999999925494,
+          "beginImportMs": 0.6650000000372529,
+          "closeMs": 1.5500000000465661,
+          "exportBeginMs": 4.875,
+          "exportCompleteMs": 0.2149999998509884,
+          "exportReadMs": 6.195000000298023,
+          "previewMs": 65.27000000001863,
+          "snapshotBeginMs": 1.5449999999254942,
+          "snapshotCompleteMs": 0.05000000004656613,
+          "snapshotReadMs": 0.125,
+          "teardownMs": 0.40999999991618097,
+          "uploadNativeMs": 2.1049999999813735,
+          "verifyInputMs": 2.7499999997671694,
+          "verifyOutputMs": 12.694999999832362
+        },
+        "processingTotalMs": 133.4450000000652,
+        "size": 10000,
+        "startupTotalMs": 43.955000000074506,
+        "workerConstructorToReadyMs": 56.875,
+        "workerHostRoundTripMs": 140.1799999999348,
+        "workerOutputSendMs": 0.5649999999441206,
+        "wrapperFetchVerifyMs": 4.7649999998975545,
+        "wrapperImportMs": 2.9899999999906868
+      },
+      {
+        "initializeExchangeMs": 31.459999999962747,
+        "mode": "direct",
+        "pair": 4,
+        "processingPhasesMs": {
+          "acceptMs": 22.375,
+          "beginImportMs": 0.6050000002142042,
+          "closeMs": 2.199999999953434,
+          "exportBeginMs": 4.3950000000186265,
+          "exportCompleteMs": 0.19999999995343387,
+          "exportReadMs": 6.029999999795109,
+          "previewMs": 44.21500000008382,
+          "snapshotBeginMs": 1.5150000001303852,
+          "snapshotCompleteMs": 0.05499999993480742,
+          "snapshotReadMs": 0.15500000002793968,
+          "teardownMs": 0.18999999994412065,
+          "uploadNativeMs": 11.635000000009313,
+          "verifyInputMs": 9.56499999971129,
+          "verifyOutputMs": 12.319999999832362
+        },
+        "processingTotalMs": 127.53499999991618,
+        "size": 10000,
+        "startupTotalMs": 52.75499999988824,
+        "wrapperFetchVerifyMs": 3.2649999998975545,
+        "wrapperImportMs": 3.4350000000558794
+      },
+      {
+        "initializeExchangeMs": 20.625,
+        "mode": "direct",
+        "pair": 5,
+        "processingPhasesMs": {
+          "acceptMs": 20.669999999925494,
+          "beginImportMs": 0.4450000000651926,
+          "closeMs": 1.4050000000279397,
+          "exportBeginMs": 3.625,
+          "exportCompleteMs": 0.15500000002793968,
+          "exportReadMs": 0.8950000000186265,
+          "previewMs": 39.515000000130385,
+          "snapshotBeginMs": 1.1850000000558794,
+          "snapshotCompleteMs": 0.0400000000372529,
+          "snapshotReadMs": 0.1299999998882413,
+          "teardownMs": 0.1600000001490116,
+          "uploadNativeMs": 1.659999999916181,
+          "verifyInputMs": 2.7700000000186265,
+          "verifyOutputMs": 3.515000000130385
+        },
+        "processingTotalMs": 79.07499999995343,
+        "size": 10000,
+        "startupTotalMs": 36.09000000008382,
+        "wrapperFetchVerifyMs": 3.330000000074506,
+        "wrapperImportMs": 3.805000000167638
+      },
+      {
+        "initializeExchangeMs": 18.760000000009313,
+        "inputTransferSendMs": 0.17500000004656613,
+        "mode": "worker",
+        "pair": 5,
+        "processingPhasesMs": {
+          "acceptMs": 22.889999999897555,
+          "beginImportMs": 0.49499999987892807,
+          "closeMs": 1.3249999999534339,
+          "exportBeginMs": 3.5100000000093132,
+          "exportCompleteMs": 0.15500000002793968,
+          "exportReadMs": 0.7249999998603016,
+          "previewMs": 39.375,
+          "snapshotBeginMs": 1.1399999998975545,
+          "snapshotCompleteMs": 0.0400000000372529,
+          "snapshotReadMs": 0.125,
+          "teardownMs": 0.15500000002793968,
+          "uploadNativeMs": 1.4750000000931323,
+          "verifyInputMs": 2.8899999998975545,
+          "verifyOutputMs": 3.4500000001862645
+        },
+        "processingTotalMs": 80.68500000005588,
+        "size": 10000,
+        "startupTotalMs": 32.99499999987893,
+        "workerConstructorToReadyMs": 43.76000000000931,
+        "workerHostRoundTripMs": 84.18500000005588,
+        "workerOutputSendMs": 0.09499999997206032,
+        "wrapperFetchVerifyMs": 2.7450000001117587,
+        "wrapperImportMs": 2.3600000001024455
+      },
+      {
+        "initializeExchangeMs": 18.040000000037253,
+        "inputTransferSendMs": 0.060000000055879354,
+        "mode": "worker",
+        "pair": 6,
+        "processingPhasesMs": {
+          "acceptMs": 20.739999999990687,
+          "beginImportMs": 0.4299999999348074,
+          "closeMs": 1.3150000001769513,
+          "exportBeginMs": 3.794999999925494,
+          "exportCompleteMs": 0.14500000001862645,
+          "exportReadMs": 0.8300000000745058,
+          "previewMs": 38.25,
+          "snapshotBeginMs": 1.3100000000558794,
+          "snapshotCompleteMs": 0.03500000014901161,
+          "snapshotReadMs": 0.21500000008381903,
+          "teardownMs": 0.14999999990686774,
+          "uploadNativeMs": 1.2149999998509884,
+          "verifyInputMs": 2.8200000000651926,
+          "verifyOutputMs": 3.7299999999813735
+        },
+        "processingTotalMs": 78.03499999991618,
+        "size": 10000,
+        "startupTotalMs": 33.12000000011176,
+        "workerConstructorToReadyMs": 47.2249999998603,
+        "workerHostRoundTripMs": 78.70999999996275,
+        "workerOutputSendMs": 0.0800000000745058,
+        "wrapperFetchVerifyMs": 3.4399999999441206,
+        "wrapperImportMs": 2.7199999999720603
+      },
+      {
+        "initializeExchangeMs": 19.1500000001397,
+        "mode": "direct",
+        "pair": 6,
+        "processingPhasesMs": {
+          "acceptMs": 21.18500000005588,
+          "beginImportMs": 0.4950000001117587,
+          "closeMs": 1.3449999999720603,
+          "exportBeginMs": 3.715000000083819,
+          "exportCompleteMs": 0.17500000004656613,
+          "exportReadMs": 2.9050000000279397,
+          "previewMs": 38.76000000000931,
+          "snapshotBeginMs": 1.215000000083819,
+          "snapshotCompleteMs": 0.03999999980442226,
+          "snapshotReadMs": 0.13000000012107193,
+          "teardownMs": 0.15500000002793968,
+          "uploadNativeMs": 3.6550000000279397,
+          "verifyInputMs": 2.7999999998137355,
+          "verifyOutputMs": 12.239999999757856
+        },
+        "processingTotalMs": 98.71999999997206,
+        "size": 10000,
+        "startupTotalMs": 36.41500000003725,
+        "wrapperFetchVerifyMs": 3.6550000000279397,
+        "wrapperImportMs": 3.3850000000093132
+      }
+    ],
+    "descriptiveRangesMs": {
+      "1000/direct": {
+        "processingTotalMs": {
+          "max": 43.825000000186265,
+          "min": 23.834999999962747
+        },
+        "startupTotalMs": {
+          "max": 62.449999999953434,
+          "min": 40.37000000011176
+        }
+      },
+      "1000/worker": {
+        "processingTotalMs": {
+          "max": 56.394999999785796,
+          "min": 25.579999999841675
+        },
+        "startupTotalMs": {
+          "max": 62.10499999998137,
+          "min": 36.55499999993481
+        },
+        "workerHostRoundTripMs": {
+          "max": 60.42999999993481,
+          "min": 29.480000000214204
+        }
+      },
+      "10000/direct": {
+        "processingTotalMs": {
+          "max": 127.53499999991618,
+          "min": 79.07499999995343
+        },
+        "startupTotalMs": {
+          "max": 52.75499999988824,
+          "min": 36.09000000008382
+        }
+      },
+      "10000/worker": {
+        "processingTotalMs": {
+          "max": 133.4450000000652,
+          "min": 78.03499999991618
+        },
+        "startupTotalMs": {
+          "max": 44.8499999998603,
+          "min": 32.99499999987893
+        },
+        "workerHostRoundTripMs": {
+          "max": 140.1799999999348,
+          "min": 78.70999999996275
+        }
+      }
+    },
+    "direct": 12,
+    "echo": 4,
+    "network": {
+      "actualCspEvent": "asynchronous Worker error event",
+      "consoleCount": 1,
+      "dedicatedWorkerEvents": 20,
+      "intendedCspConsole": [
+        {
+          "text": "Creating a worker from '[loopback]/worker.js' violates the following Content Security Policy directive: \"worker-src 'none'\". The action has been blocked.",
+          "type": "error"
+        }
+      ],
+      "localHttpRouteCount": 334,
+      "localRequestCount": 334,
+      "pageErrorCount": 0
+    },
+    "primary": 24,
+    "primaryModelAndTransfer": "All 24 nested per-job actual byte and native context/preview/lifecycle witnesses match independent literal bank; 12 dedicated real owned input+output detachment, no handle crossing; 4 real no-engine echo; five actual control gates exact.",
+    "timingScope": "Descriptive actual per-job startup, named local processing phases and host round trip; transfer-only round trip separate, no subtraction/speed/SLO claim. Shared cloud; no cross-run comparison, causal inference, speedup or SLO.",
+    "worker": 12
+  },
+  "independent": {
+    "currentActualReview": "Independent QA and Integration exact corrected actual source/physical roles/semantic witnesses/receipt review PASS; original first semantics review distinguished from metadata defect.",
+    "currentSourceAdmission": {
+      "bytes": 17146,
+      "sha256": "ca180956a2459de83756835dcb75c948ae34f6efbee089bb3112272fc063764a"
+    },
+    "historicalPureCorpusReceipt": {
+      "bytes": 12138,
+      "sha256": "9ad1abfc24c6964781d4618cb8026a89ab25a7e42c6a709cc06b28f36c93c169"
+    },
+    "originalBank": {
+      "bytes": 43270,
+      "sha256": "e760c61aa1c7284e1d0bec8c96e53d7f70c1d45045ecdff015a0f58f95a87240"
+    }
+  },
+  "issue": 322,
+  "measured": {
+    "corrected": {
+      "beforeAfterExact": true,
+      "productPinCount": 191,
+      "productTable": {
+        "bytes": 19236,
+        "rows": 191,
+        "sha256": "4fa23c0b68a72dd64e5167186afd1eef86f7c5dd8be509b11530b51b643485d3"
+      },
+      "revision": "b01e213019ef95535269291f994749d8ec0a1683",
+      "sourcePins": {
+        "docs/architecture/decisions/wasm-bulk-worker.md": {
+          "blob": "e8d8ac1a7d142720bb21a27f0526cada915397c3",
+          "bytes": 6161,
+          "mode": "100644",
+          "sha256": "9644aceba70aac5db5c5b81387cbfc6d785c55ce809f5014d0cf7872f921116c"
+        },
+        "tests/browser/wasm/bulk-worker-common.ts": {
+          "blob": "99615ad69fa207015d6f25e7f8b13fad64271cc4",
+          "bytes": 13919,
+          "mode": "100644",
+          "sha256": "c5a35c389e4bd7049a298fbdcb73ac82317af2b0649d2d8a5128e01f1a04d0d6"
+        },
+        "tests/browser/wasm/bulk-worker-fixture-contract.json": {
+          "blob": "831ab10578adfac9704853afd40fa079de4c7116",
+          "bytes": 43270,
+          "mode": "100644",
+          "sha256": "e760c61aa1c7284e1d0bec8c96e53d7f70c1d45045ecdff015a0f58f95a87240"
+        },
+        "tests/browser/wasm/bulk-worker-fixture.ts": {
+          "blob": "cf384af68529128b46b6b3ab62a25e6a11e018c7",
+          "bytes": 16176,
+          "mode": "100644",
+          "sha256": "0d5f521bea256a6106663b37c3856b37742be98e505e8fd164b5fec0dc6f6b95"
+        },
+        "tests/browser/wasm/bulk-worker-gate.ts": {
+          "blob": "4582b91d8d6590377b78b389bbe1b393ffb80faa",
+          "bytes": 7753,
+          "mode": "100644",
+          "sha256": "b59d44d67b30c670375d7253aae2e3325bfc6bbd5d967012b96d61e26f114024"
+        },
+        "tests/browser/wasm/bulk-worker-thread.ts": {
+          "blob": "73358757bbe7cb4d879a8c742e3f6c91e236bfea",
+          "bytes": 5022,
+          "mode": "100644",
+          "sha256": "7920d13f32228b5ad97aa2cd5ae5d94e807183049e4dd849619194ee4f4b94d8"
+        },
+        "tests/browser/wasm/bulk-worker.test.ts": {
+          "blob": "eca02eab9082bf11d7d45eb24b5c4c4d485bbd09",
+          "bytes": 4876,
+          "mode": "100644",
+          "sha256": "a067463b7b7d251debc6ee287d7625a3670d2792c2548e41ec607ced626f190e"
+        },
+        "tests/browser/wasm/run-bulk-worker-browser.py": {
+          "blob": "fe92447054b975c46d650c1439a96e1dfe33816a",
+          "bytes": 28987,
+          "mode": "100644",
+          "sha256": "cc10a8f7358875e7939d085dcb1124917f52c55524a258031e33985682e3e146"
+        }
+      },
+      "tree": "ef851ca76a9a4253f324187b0afae883cc3d5559"
+    },
+    "postMeasurementAdr": {
+      "exactMeasuredPrefixUnchanged": true,
+      "laterMetadata": {
+        "bytes": 7648,
+        "sha256": "96439020d561a35dbaa1bdc11302d8f4e72dafffd3e1ab3ef72b8edbbf09f8eb"
+      },
+      "measuredOriginal": {
+        "bytes": 6161,
+        "sha256": "9644aceba70aac5db5c5b81387cbfc6d785c55ce809f5014d0cf7872f921116c"
+      },
+      "path": "docs/architecture/decisions/wasm-bulk-worker.md"
+    },
+    "prior": {
+      "beforeAfterExact": true,
+      "productTable": {
+        "bytes": 19236,
+        "rows": 191,
+        "sha256": "4fa23c0b68a72dd64e5167186afd1eef86f7c5dd8be509b11530b51b643485d3"
+      },
+      "revision": "bd07c21e45eee2fc866fbfbce82f59132cdd84cc",
+      "sourcePins": {
+        "docs/architecture/decisions/wasm-bulk-worker.md": {
+          "blob": "e8d8ac1a7d142720bb21a27f0526cada915397c3",
+          "bytes": 6161,
+          "mode": "100644",
+          "sha256": "9644aceba70aac5db5c5b81387cbfc6d785c55ce809f5014d0cf7872f921116c"
+        },
+        "tests/browser/wasm/bulk-worker-common.ts": {
+          "blob": "99615ad69fa207015d6f25e7f8b13fad64271cc4",
+          "bytes": 13919,
+          "mode": "100644",
+          "sha256": "c5a35c389e4bd7049a298fbdcb73ac82317af2b0649d2d8a5128e01f1a04d0d6"
+        },
+        "tests/browser/wasm/bulk-worker-fixture-contract.json": {
+          "blob": "831ab10578adfac9704853afd40fa079de4c7116",
+          "bytes": 43270,
+          "mode": "100644",
+          "sha256": "e760c61aa1c7284e1d0bec8c96e53d7f70c1d45045ecdff015a0f58f95a87240"
+        },
+        "tests/browser/wasm/bulk-worker-fixture.ts": {
+          "blob": "cf384af68529128b46b6b3ab62a25e6a11e018c7",
+          "bytes": 16176,
+          "mode": "100644",
+          "sha256": "0d5f521bea256a6106663b37c3856b37742be98e505e8fd164b5fec0dc6f6b95"
+        },
+        "tests/browser/wasm/bulk-worker-gate.ts": {
+          "blob": "4582b91d8d6590377b78b389bbe1b393ffb80faa",
+          "bytes": 7753,
+          "mode": "100644",
+          "sha256": "b59d44d67b30c670375d7253aae2e3325bfc6bbd5d967012b96d61e26f114024"
+        },
+        "tests/browser/wasm/bulk-worker-thread.ts": {
+          "blob": "73358757bbe7cb4d879a8c742e3f6c91e236bfea",
+          "bytes": 5022,
+          "mode": "100644",
+          "sha256": "7920d13f32228b5ad97aa2cd5ae5d94e807183049e4dd849619194ee4f4b94d8"
+        },
+        "tests/browser/wasm/bulk-worker.test.ts": {
+          "blob": "eca02eab9082bf11d7d45eb24b5c4c4d485bbd09",
+          "bytes": 4876,
+          "mode": "100644",
+          "sha256": "a067463b7b7d251debc6ee287d7625a3670d2792c2548e41ec607ced626f190e"
+        },
+        "tests/browser/wasm/run-bulk-worker-browser.py": {
+          "blob": "9cf50db3949ab70c30362d174c11be7840d9a61d",
+          "bytes": 28963,
+          "mode": "100644",
+          "sha256": "f98c43cf029c68a292265c5c34467725a818ab93d66ff2637efbba42a0cf3b80"
+        }
+      },
+      "tree": "1e6e1c18657824d1eb8a38d07c838dda044b3df4"
+    }
+  },
+  "priorActual": {
+    "actualHarnessBuild": {
+      "fixture": {
+        "inputPaths": [
+          "tests/browser/wasm/bulk-worker-common.ts",
+          "tests/browser/wasm/bulk-worker-fixture.ts",
+          "tests/browser/wasm/bulk-worker-gate.ts"
+        ],
+        "js": {
+          "bytes": 32894,
+          "sha256": "b525c995705826f61416d3dc581d5daedae3a398a879cbcc95c298d8319666ac"
+        },
+        "metafile": {
+          "bytes": 1395,
+          "sha256": "20d61b16ab4d93116b6281a79edecc03348763bd99d64eded4665c30b31392f4"
+        }
+      },
+      "thread": {
+        "inputPaths": [
+          "tests/browser/wasm/bulk-worker-common.ts",
+          "tests/browser/wasm/bulk-worker-gate.ts",
+          "tests/browser/wasm/bulk-worker-thread.ts"
+        ],
+        "js": {
+          "bytes": 15993,
+          "sha256": "d5ecc681a3e3825121e26808dcdf8d4292c083ff225b174766f9a6bb3c8fe127"
+        },
+        "metafile": {
+          "bytes": 1389,
+          "sha256": "e1adb9374ef31e88aa5dd1a4097fcfb3e880329ee2a7ec5a99436f3133a5c2df"
+        }
+      }
+    },
+    "actualSteps": [
+      {
+        "exit": 0,
+        "label": "pure-gate",
+        "stderr": {
+          "bytes": 668,
+          "sha256": "a79919bcb29d9bec3eb166e80fdedb46d5a2d93d34294ba580fffd588726d1a2"
+        },
+        "stdout": {
+          "bytes": 28,
+          "sha256": "cc348f5fff553d66d4ceafe2d972f58cce24f4897fae237a0dfa53e63400824a"
+        }
+      },
+      {
+        "exit": 0,
+        "label": "fixture-build",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 65,
+          "sha256": "e16a4193ed3cc6c1c605fe54b44cb8c99461f16d450af2252e77ba56e344e6e4"
+        }
+      },
+      {
+        "exit": 0,
+        "label": "thread-build",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 64,
+          "sha256": "d062a394bb8696cb8fe025f9587f6d8fb4f3899aa1da8d7e18698718a0b9e4c1"
+        }
+      }
+    ],
+    "actualTimingScope": "Separate actual original observations in safe projection only; no comparison to the corrected execution.",
+    "controls": 5,
+    "echo": 4,
+    "network": {
+      "actualCspEvent": "asynchronous Worker error event",
+      "consoleCount": 1,
+      "dedicatedWorkerEvents": 20,
+      "intendedCspConsole": [
+        {
+          "text": "Creating a worker from '[loopback]/worker.js' violates the following Content Security Policy directive: \"worker-src 'none'\". The action has been blocked.",
+          "type": "error"
+        }
+      ],
+      "localHttpRouteCount": 334,
+      "localRequestCount": 334,
+      "pageErrorCount": 0
+    },
+    "primary": 24
+  },
+  "priorPreflightAndControls": {
+    "correctedPureStrict": {
+      "expectations": 13,
+      "pureActualExit": 0,
+      "pureTests": 7,
+      "revision": "bd07c21e45eee2fc866fbfbce82f59132cdd84cc",
+      "strictActualExit": 0,
+      "strictFiles": 260,
+      "typeOnlyCorrection": true
+    },
+    "correctedStatic": {
+      "pin": {
+        "bytes": 69669,
+        "sha256": "683f2aa1650c9a07b1e9c1cd273cca6fd9912dc45d61d5084940f13fbd0c3cc7"
+      },
+      "revision": "b01e213019ef95535269291f994749d8ec0a1683",
+      "status": "Actual static corrected source/physical corpus and producer admission PASS; no browser."
+    },
+    "firstPureStrict": {
+      "expectations": 13,
+      "pureActualExit": 0,
+      "pureTests": 7,
+      "revision": "6ab757ac86da7dd559450968575289f96e8ab441",
+      "strictActualExit": 1,
+      "strictErrors": 15,
+      "strictFiles": 260
+    },
+    "firstStatic": {
+      "pin": {
+        "bytes": 68927,
+        "sha256": "937855d1682360fc011227d6bd2fee8f6807536336208ba8cf2c634981af1875"
+      },
+      "revision": "6ab757ac86da7dd559450968575289f96e8ab441",
+      "status": "Static actual otherwise passed, same incorrect corpus receipt reporting field; no browser."
+    },
+    "red": {
+      "actualExit": 1,
+      "originalPin": {
+        "bytes": 388,
+        "sha256": "ed4fe34cd4d255bf8f603e0b61a464915c795c5f39c71f3d4d880197960e51ac"
+      },
+      "retention": "pin-only private absolute path; genuine missing module",
+      "revision": "6194653f1d968947c5f92aa48445c42835785641"
+    },
+    "twoPrelaunchControls": [
+      {
+        "actualExit": 4,
+        "browserExecuted": false,
+        "id": "optimized-refusal-bd07c21",
+        "receipt": {
+          "bytes": 220,
+          "sha256": "e7a40248cb64993fd7023e66059290241f8ddcb004c1b4b4e583beceaf2cd12c"
+        },
+        "status": "Not run"
+      },
+      {
+        "actualExit": 4,
+        "browserExecuted": false,
+        "id": "missing-browser-refusal-bd07c21",
+        "receipt": {
+          "bytes": 216,
+          "sha256": "c4e89580c16db5babdcd36e6ed424ab745db7c940687c8cf152f1bef93b28da6"
+        },
+        "status": "Not run"
+      }
+    ]
+  },
+  "producer": {
+    "approved": {
+      "bytes": 5282,
+      "sha256": "626fb2235def1c245d844e520fc298d4810c0376724cd4b0c69d8335e781301c"
+    },
+    "lockedArchives": [
+      {
+        "name": "block-buffer",
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
+        "sizeBytes": 16321,
+        "version": "0.12.3"
+      },
+      {
+        "name": "bumpalo",
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db",
+        "sizeBytes": 99233,
+        "version": "3.20.4"
+      },
+      {
+        "name": "cfg-if",
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+        "sizeBytes": 9578,
+        "version": "1.0.5"
+      },
+      {
+        "name": "cpufeatures",
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f",
+        "sizeBytes": 26299,
+        "version": "0.3.2"
+      },
+      {
+        "name": "crypto-common",
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+        "sizeBytes": 15449,
+        "version": "0.2.2"
+      },
+      {
+        "name": "digest",
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+        "sizeBytes": 28955,
+        "version": "0.11.3"
+      },
+      {
+        "name": "hybrid-array",
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89",
+        "sizeBytes": 37092,
+        "version": "0.4.16"
+      },
+      {
+        "name": "libc",
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "sizeBytes": 866801,
+        "version": "0.2.192"
+      },
+      {
+        "name": "proc-macro2",
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229",
+        "sizeBytes": 60603,
+        "version": "1.0.113"
+      },
+      {
+        "name": "quote",
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+        "sizeBytes": 31622,
+        "version": "1.0.47"
+      },
+      {
+        "name": "rustversion",
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f",
+        "sizeBytes": 21013,
+        "version": "1.0.23"
+      },
+      {
+        "name": "sha2",
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+        "sizeBytes": 33999,
+        "version": "0.11.3"
+      },
+      {
+        "name": "syn",
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5",
+        "sizeBytes": 314569,
+        "version": "3.0.12"
+      },
+      {
+        "name": "typenum",
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "sizeBytes": 105479,
+        "version": "1.20.1"
+      },
+      {
+        "name": "unicode-ident",
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+        "sizeBytes": 48807,
+        "version": "1.0.27"
+      },
+      {
+        "name": "unicode-segmentation",
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8",
+        "sizeBytes": 112325,
+        "version": "1.13.3"
+      },
+      {
+        "name": "wasm-bindgen",
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868",
+        "sizeBytes": 85905,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro",
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8",
+        "sizeBytes": 9627,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-macro-support",
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1",
+        "sizeBytes": 130896,
+        "version": "0.2.131"
+      },
+      {
+        "name": "wasm-bindgen-shared",
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4",
+        "sizeBytes": 13715,
+        "version": "0.2.131"
+      }
+    ],
+    "logs": {
+      "cargo-build.log": {
+        "bytes": 892,
+        "exitCode": 0,
+        "sha256": "a99335c2c54dddc507fd0dd9b4e48ecaa9972f94ef0fa9440b1679fcbf8bbf06"
+      },
+      "wasm-bindgen.log": {
+        "bytes": 0,
+        "exitCode": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "manifest": "f58c899e7f834fa9517d40a5ab364274aff1b339ab43f801fd3a232af7c0a66c",
+    "pair": "ad52676b81bb52ebd269150f0ebf683f9912984a639485ab5b9d2b421b5719d3",
+    "receipt": {
+      "bytes": 8973,
+      "sha256": "d8787a005e499a43345ca0b6bc8afafe528a14fd2649fda0e61da59757b96953"
+    },
+    "roles": [
+      {
+        "kind": "wasm-module",
+        "path": "dist/generated/solace_wasm_bg.wasm",
+        "sha256": "9eb44d9570b38f2bf2a5137bbb33f6fdaa2af7cdb574ba41c469c867fe89ba81",
+        "sizeBytes": 697220
+      },
+      {
+        "kind": "generated-glue",
+        "path": "dist/generated/solace_wasm.js",
+        "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+        "sizeBytes": 42955
+      },
+      {
+        "kind": "generated-js-types",
+        "path": "dist/generated/solace_wasm.d.ts",
+        "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+        "sizeBytes": 12383
+      },
+      {
+        "kind": "generated-wasm-types",
+        "path": "dist/generated/solace_wasm_bg.wasm.d.ts",
+        "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+        "sizeBytes": 7316
+      },
+      {
+        "kind": "js-wrapper",
+        "path": "dist/solace-bootstrap.mjs",
+        "sha256": "45c3a68eb15ca0f98e66b9336da10553676f92f2c798849d0c3b7b2c29c35476",
+        "sizeBytes": 75742
+      },
+      {
+        "kind": "js-wrapper-types",
+        "path": "dist/solace-bootstrap.d.mts",
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+        "sizeBytes": 11058
+      },
+      {
+        "kind": "artifact-manifest",
+        "path": "dist/artifact-manifest.json",
+        "sha256": "f58c899e7f834fa9517d40a5ab364274aff1b339ab43f801fd3a232af7c0a66c",
+        "sizeBytes": 5110
+      },
+      {
+        "kind": "raw-rust-wasm",
+        "path": "producer/raw-solace-wasm.wasm",
+        "sha256": "f9d3d40551782f7552eec6830738c5d31ba9bc10fb6bb1c6a35a32848fdf7f1d",
+        "sizeBytes": 747341
+      }
+    ],
+    "source": {
+      "sourceRevision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+      "sourceTree": "7001917748183cea1249ef3c783ad33e607e0b58"
+    },
+    "verifier": {
+      "artifacts": [
+        {
+          "kind": "wasm-module",
+          "sha256": "9eb44d9570b38f2bf2a5137bbb33f6fdaa2af7cdb574ba41c469c867fe89ba81",
+          "sizeBytes": 697220
+        },
+        {
+          "kind": "generated-glue",
+          "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+          "sizeBytes": 42955
+        },
+        {
+          "kind": "generated-js-types",
+          "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+          "sizeBytes": 12383
+        },
+        {
+          "kind": "generated-wasm-types",
+          "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+          "sizeBytes": 7316
+        },
+        {
+          "kind": "js-wrapper",
+          "sha256": "45c3a68eb15ca0f98e66b9336da10553676f92f2c798849d0c3b7b2c29c35476",
+          "sizeBytes": 75742
+        },
+        {
+          "kind": "js-wrapper-types",
+          "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+          "sizeBytes": 11058
+        }
+      ],
+      "browserRuntimeStatus": "Not run",
+      "buildPairId": "ad52676b81bb52ebd269150f0ebf683f9912984a639485ab5b9d2b421b5719d3",
+      "manifestSha256": "f58c899e7f834fa9517d40a5ab364274aff1b339ab43f801fd3a232af7c0a66c",
+      "scope": "static byte/metadata integrity only; no product build or runtime acceptance",
+      "sourceRevision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+      "status": "Pass"
+    }
+  },
+  "retention": "No world/user data, source local paths, transient loopback origin identifiers, credentials, JS bundles, WASM binaries, vendor caches or tar archives. Synthetic expectation/provenance and actual safe exact logs/projections only. Digest for omitted RED and original pre-projection raw. Actual corrected measurement not silently attributed to later ADR/evidence metadata.",
+  "safeLogCounts": {
+    "actualOriginalFiles": 43,
+    "pathBearingPinOnly": 1,
+    "rawExact": 42
+  },
+  "schema": "solace.wasm017.optional-bulk-worker-qualification.v1",
+  "scope": {
+    "product": "No default SDK/edit/DOM/engine/profile/manifest/lock modification; no product Worker API, transport, persistence, collaboration or authority transfer.",
+    "runtime": "Two distinct actual local finite runs; corrected selected 24 jobs/4 echo/5 controls, no performance superiority, SLO, real device or leak claim."
+  },
+  "status": "Pass corrected exact optional browser research scope. First actual semantics passed but its corpus receipt reporting field was defective; corrected actual separate.",
+  "twoDistinctActualReceipts": {
+    "corrected-b01e213": {
+      "measuredRevision": "b01e213019ef95535269291f994749d8ec0a1683",
+      "measuredTree": "ef851ca76a9a4253f324187b0afae883cc3d5559",
+      "original": {
+        "bytes": 430899,
+        "sha256": "964ded46ef0d021ef3e2de2d242c966a70553064d5b3cc7185db41f3081553bb"
+      },
+      "projection": {
+        "bytes": 430695,
+        "sha256": "26560fb732643bda13c9a2e43de1ba016cbd360373aa44277cc86318484e8e9b"
+      },
+      "replacementCount": 17,
+      "retention": "exact original text except ready.origin values replaced [loopback]"
+    },
+    "first-bd07c21": {
+      "measuredRevision": "bd07c21e45eee2fc866fbfbce82f59132cdd84cc",
+      "measuredTree": "1e6e1c18657824d1eb8a38d07c838dda044b3df4",
+      "original": {
+        "bytes": 430894,
+        "sha256": "412a1c52e29019cedb163b30181d97fba658ed672a4a58ef18253b4246506fee"
+      },
+      "projection": {
+        "bytes": 430690,
+        "sha256": "e2f9d5de2cfbbd3ea42e9235a6323835147f6a9e8bf022e61646acd7690c544f"
+      },
+      "replacementCount": 17,
+      "retention": "exact original text except ready.origin values replaced [loopback]"
+    }
+  }
+}

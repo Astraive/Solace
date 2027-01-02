@@ -104,3 +104,30 @@ a sandbox for arbitrary hostile JS proxies or a security attestation.
 Actual execution and evidence are separate from this proposed source
 and expected-only decision. Until actual fresh qualified direct/worker,
 controls and independent readback, no performance or runtime claim.
+
+
+## Actual qualification outcome
+
+The independently reviewed local optional research scope passed with
+the original historical synthetic inputs and a separately actual
+ordinary ABI5 producer. On exact corrected measured source
+`b01e213019ef95535269291f994749d8ec0a1683`, the pinned sandboxed browser
+executed all 24 predeclared direct/worker jobs, 4 transfer-only echoes,
+and 5 independent actual controls. Both modes produced exact equal
+canonical portable and SPS1 bytes, all actual transferred output
+buffers were owned byte copies, and the native owner/result boundaries,
+cancellation, stale and divergent outputs, and explicit CSP direct
+fallback were observed. The first separate actual full run had a
+reporting-only corpus receipt field defect, independently diagnosed.
+Its original raw hash and uncorrected projected field are retained,
+with the exact narrow correction and freshly measured current receipt
+distinct.
+
+See the [actual local qualification guide](../../../tests/browser/wasm/evidence/bulk-worker-v1/README.md)
+and [qualification receipt](../../../tests/browser/wasm/evidence/bulk-worker-v1/qualification-v1.json).
+All actual per-job timings are descriptive with the stated boundaries;
+no superiority, cross-run timing comparison, SLO or product/default
+support claim. The direct path remains the ordinary editing transport.
+This is a qualified optional bulk-only workload and explicit
+invalidation/termination evaluation, not admission of a production
+Worker API.

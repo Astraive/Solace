@@ -1,0 +1,425 @@
+{
+  "schema": "solace.qa.wasm017.bulk-worker-current-source-admission.v1",
+  "issue": 322,
+  "status": "Current actual accepted-source readback complete; no worker/direct real runtime or producer output yet. Pure historical deterministic corpus regeneration is a separate actual input role result.",
+  "originalExpectation": {
+    "bytes": 43270,
+    "sha256": "e760c61aa1c7284e1d0bec8c96e53d7f70c1d45045ecdff015a0f58f95a87240",
+    "provisionalAcceptedRevision": "7f83dfacba1aa3c2e5ae501741987337816979d0",
+    "provisionalAcceptedTree": "eec594261bd407effec1646d4ae997db01abfe5a",
+    "originalPinCount": 24
+  },
+  "actualCurrent": {
+    "revision": "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+    "tree": "7001917748183cea1249ef3c783ad33e607e0b58",
+    "orderedParents": [
+      "7f83dfacba1aa3c2e5ae501741987337816979d0",
+      "c924dd5d04045557942c5c44839601af91ede983"
+    ],
+    "topicSupport": "PR983 normal #140 closed; preceding normal #311C support7f83dfac remains separate."
+  },
+  "sourceComparison": {
+    "all24OriginalUnaffected": true,
+    "currentPins": [
+      {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      {
+        "path": "Cargo.toml",
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "5cf13f11f07dffadc87511cd1775602f10fa9c29",
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      {
+        "path": "scripts/build-wasm-bootstrap.py",
+        "mode": "100644",
+        "blob": "d02b3ad0faa931c0e346471160d8414891dec913",
+        "bytes": 15176,
+        "sha256": "b166a4372230406c7afa258936c5fa6e86bb660a5c01fe17f3069d00d1eac290"
+      },
+      {
+        "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+        "mode": "100644",
+        "blob": "1c19041a45967c5a66b45b2330caa1d6cd49a15d",
+        "bytes": 12223,
+        "sha256": "f1b4b5d33e9bdda032de9985a83c657b76d84fa2266adc2e0b8a0d37dbbb5cf8"
+      },
+      {
+        "path": "scripts/toolchain-pins-v1.json",
+        "mode": "100644",
+        "blob": "b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      {
+        "path": "crates/solace-wasm/browser/bootstrap.mjs",
+        "mode": "100644",
+        "blob": "4b0162a0dc1fec43cbcd08e71df8aa9ab7ff75b0",
+        "bytes": 75702,
+        "sha256": "06e003d239cf9de4b606bb21d8d2ce0fc97b69b7068745904ccb3df406d9a9fb"
+      },
+      {
+        "path": "crates/solace-wasm/browser/exchange-contract.json",
+        "mode": "100644",
+        "blob": "5add701371d047f81490aefa1a834ec52c0667be",
+        "bytes": 1827,
+        "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+      },
+      {
+        "path": "crates/solace-wasm/browser/exchange.d.mts",
+        "mode": "100644",
+        "blob": "297ffc403ea4dad3db6cab633d9db990e2adda76",
+        "bytes": 11058,
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+      },
+      {
+        "path": "crates/solace-wasm/src/bridge_exchange.rs",
+        "mode": "100644",
+        "blob": "a0cedc2414085d52dadd5e9f30ece927bcce9313",
+        "bytes": 11530,
+        "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+      },
+      {
+        "path": "crates/solace-wasm/src/bridge_patches.rs",
+        "mode": "100644",
+        "blob": "99997957ae003328673fc896684d91ff3a9f33c6",
+        "bytes": 25837,
+        "sha256": "78a43386fa4339e01db9d1f393b7f9c0ba59f6cee91d91b5de37e7075ae6fbb7"
+      },
+      {
+        "path": "crates/solace-wasm/src/dispatch.rs",
+        "mode": "100644",
+        "blob": "8020c9b26ea787ed754ef7a839242fc8d19985db",
+        "bytes": 25330,
+        "sha256": "f7691b10aa69a4df352b1f4e49dcf67bb32d3dfb0deaabb1fd38d9678ceb5f9d"
+      },
+      {
+        "path": "crates/solace-wasm/src/build_and_load.rs",
+        "mode": "100644",
+        "blob": "194ee82a9c7fb955237e27134e89dd04f651eaa8",
+        "bytes": 14430,
+        "sha256": "05ab1a08db4f3185b20385003970a7555ebf88e6fad7ce89963990a83fd32207"
+      },
+      {
+        "path": "crates/solace-wasm/src/handles.rs",
+        "mode": "100644",
+        "blob": "0afda0432f4a69602c910e22b16b5e687d113be5",
+        "bytes": 51217,
+        "sha256": "627b2505cf17dbac0cb062eb4a4df3930aa3e2e7720777beaeee439266c730a4"
+      },
+      {
+        "path": "crates/solace-wasm/src/handles_exports.rs",
+        "mode": "100644",
+        "blob": "733388c06d1e0b0af26db068e3ca5350f8a3c1e1",
+        "bytes": 21787,
+        "sha256": "efd98f5dbaa44b5278bba9224d1a005c6d717957c766a657d70b5ff4e6ef1333"
+      },
+      {
+        "path": "benchmarks/wasm/fixture-pins-v1.json",
+        "mode": "100644",
+        "blob": "afc077d2152583ad6b4509383134ce135eb51849",
+        "bytes": 17629,
+        "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+      },
+      {
+        "path": "benchmarks/wasm/reference-fixtures.py",
+        "mode": "100644",
+        "blob": "14c05af52f8ac05a5ebbb5230945fcac7905ca0b",
+        "bytes": 11604,
+        "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+      },
+      {
+        "path": "benchmarks/wasm/measurement-protocol-v1.md",
+        "mode": "100644",
+        "blob": "c18b041d8265e165072aefbc8b72a4e6486ed9cf",
+        "bytes": 17541,
+        "sha256": "535499089082cfa14913f85197fead682b0b479324ffaa95c943c01a3bba5682"
+      },
+      {
+        "path": "benchmarks/wasm/receipt-contract-v1.md",
+        "mode": "100644",
+        "blob": "f6f40dd32bdd0c5c923c4aa459c71ae3ba893cc8",
+        "bytes": 8891,
+        "sha256": "a121676d5df6cb4233cabcd532b963b473ada8cfe48cb388fc43e5e1fa696ea3"
+      },
+      {
+        "path": "benchmarks/fixtures/workload-seeds.json",
+        "mode": "100644",
+        "blob": "9ea95817ff938ced8aaf3aeb1d9c51134c66d10a",
+        "bytes": 36380,
+        "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/input_recipe.py",
+        "mode": "100644",
+        "blob": "eafe091089fee42e56b976540615dc20dbf4dfec",
+        "bytes": 4061,
+        "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+      },
+      {
+        "path": "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json",
+        "mode": "100644",
+        "blob": "792ec519b235c1c532ff2e3f323601f63a1290e8",
+        "bytes": 60347,
+        "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+      }
+    ],
+    "incomingCore032Paths": [
+      "crates/solace-codec/src/decode.rs",
+      "crates/solace-codec/src/encode.rs",
+      "crates/solace-codec/tests/native_callout_constraints.rs",
+      "crates/solace-core/src/block_insertion.rs",
+      "crates/solace-core/src/block_schema.rs",
+      "crates/solace-core/src/content_constraints.rs",
+      "crates/solace-core/src/lib.rs",
+      "crates/solace-core/src/projection_budget.rs",
+      "crates/solace-core/src/transactions.rs",
+      "crates/solace-core/src/undo.rs",
+      "crates/solace-core/tests/content_constraints.rs",
+      "crates/solace-core/tests/evidence/content-constraints-v1/README.md",
+      "crates/solace-core/tests/evidence/content-constraints-v1/qualification.json"
+    ],
+    "incomingCount": 13,
+    "overlap": [],
+    "physicalRegularModeBodyReadbackVerified": true,
+    "note": "Original 24 are exact actual current bytes, including prior #311C native handles. New accepted #140 core/codec path changes are not assumed behaviorally irrelevant; current explicit ABI5 known review-core proof required."
+  },
+  "sharedProducerScope": {
+    "currentSourceAdmissionPin": {
+      "bytes": 49587,
+      "sha256": "71c51db605515ba854d0755634daebe847d58058b0d4e127d5ec7192b2434dc7",
+      "trackedFuturePath": "tests/fixtures/wasm/capabilities-v1/current-source-admission-v1.json"
+    },
+    "sharedFullInventoryCount": 192,
+    "ordinaryOnlySelectorExcludes": "scripts/derive-wasm-history-wrapper.py",
+    "ordinarySelector": {
+      "roots": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "bun.lock",
+        "package.json",
+        "rust-toolchain.toml",
+        "scripts/build-wasm-bootstrap.py",
+        "scripts/verify-wasm-bootstrap-artifacts.py",
+        "scripts/toolchain-pins-v1.json",
+        "crates/solace-core",
+        "crates/solace-codec",
+        "crates/solace-wasm"
+      ],
+      "gitLeafTable": {
+        "rows": 191,
+        "bytes": 19236,
+        "sha256": "4fa23c0b68a72dd64e5167186afd1eef86f7c5dd8be509b11530b51b643485d3"
+      }
+    },
+    "narrowSourceSelector": {
+      "directories": [
+        "crates/solace-core/Cargo.toml",
+        "crates/solace-core/src",
+        "crates/solace-codec/Cargo.toml",
+        "crates/solace-codec/src",
+        "crates/solace-wasm/Cargo.toml",
+        "crates/solace-wasm/src",
+        "crates/solace-wasm/browser"
+      ],
+      "sameEightExplicitRootAndProducerFiles": true,
+      "gitLeafTable": {
+        "rows": 85,
+        "bytes": 7850,
+        "sha256": "47012b37b1a9494cd08e684f74d12f3d5ae9b4cee174512d5dd4eed17d1f3c04"
+      }
+    },
+    "physicalReadback": "All shared 192 regular mode/body/blob/SHA pins independently verified in same clean product producer checkout; ordinary191 direct subset. Both current #318 ABI5/6 producer stays clean; #322 consumes only actual exact ordinary ABI5 receipt/archive role pins, never ABI6 or alternate historical artifact. Actual pair/hash/roles not assigned until produced.",
+    "abi5": {
+      "scope": "wasm007-explicit-exchange-v1",
+      "abiRevision": 5,
+      "wireKind": "wasm007-bounded-snapshot-exchange-v1",
+      "commonFamilies": 19,
+      "initializer": "initializeExchange",
+      "actualProducerReceipt": null,
+      "actualArtifactPins": null
+    }
+  },
+  "pureHistoricalCorpusRegen": {
+    "actualReceipt": {
+      "bytes": 12138,
+      "sha256": "9ad1abfc24c6964781d4618cb8026a89ab25a7e42c6a709cc06b28f36c93c169"
+    },
+    "actualSource": {
+      "cleanBeforeAfter": true,
+      "manifest": {
+        "bytes": 17629,
+        "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+      },
+      "pins": {
+        "benchmarks/codec/fixture-pins-v1.json": {
+          "bytes": 4656,
+          "sha256": "44af770ab5df8cf3e3db5b530fc990d49bcd80d08da353f9b59586713aa01337"
+        },
+        "benchmarks/fixtures/s0-workload-reference-v1.json": {
+          "bytes": 3303,
+          "sha256": "6d352a3db0d26f56764535bbf9e138831066754c2c5096f43cccf62d90c52408"
+        },
+        "benchmarks/fixtures/workload-seeds.json": {
+          "bytes": 36380,
+          "sha256": "23eb704a60950d8d99f8f052d0e8af4b3b1507dc694d7355608070874de011fd"
+        },
+        "crates/solace-wasm/src/bridge_exchange.rs": {
+          "bytes": 11530,
+          "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+        },
+        "crates/solace-wasm/src/bridge_patches.rs": {
+          "bytes": 20285,
+          "sha256": "cfedb74ffbcf0e01b1a5e9fc798d147e0e79ae0bf56f44a349328200ab8e8005"
+        },
+        "crates/solace-wasm/src/dispatch.rs": {
+          "bytes": 23408,
+          "sha256": "70ed59ba6507e041cbd32e9a14f8ef8524a31eace589cf4191c8299085a82bf2"
+        },
+        "scripts/generate-s0-benchmark-inputs.py": {
+          "bytes": 6112,
+          "sha256": "22f5a690ea169e685cfc02920bcd0901de95fc0ed500a8a796807b397349ad65"
+        },
+        "tests/fixtures/wasm/parity-v1/evidence/qualification-v1.json": {
+          "bytes": 60347,
+          "sha256": "ac382cbc92eaf9c568372562faaf1537ab3da73150e9a2811c56e940da3c0811"
+        },
+        "tests/fixtures/wasm/parity-v1/input_recipe.py": {
+          "bytes": 4061,
+          "sha256": "75ced73148807cae3494c81d678c4c8ba626fd5cfa1bbfff0e58b9791be8d93c"
+        }
+      },
+      "recipe": {
+        "bytes": 11604,
+        "path": "benchmarks/wasm/reference-fixtures.py",
+        "sha256": "7c2ab758016fd492dcf3edfd6629f460d22d55060d877fbc4481406129a4dc1b"
+      },
+      "revision": "8cc2974edf323984957a155ae6da9c9335a6e47e",
+      "tree": "a16a6e33a9fdcdcb2f2a4d1caa0890d7fa77f125"
+    },
+    "originalManifestPin": {
+      "path": "benchmarks/wasm/fixture-pins-v1.json",
+      "mode": "100644",
+      "blob": "afc077d2152583ad6b4509383134ce135eb51849",
+      "bytes": 17629,
+      "sha256": "878c94e8188a00d55c0c09d0446452d04924e0972ab1e812a46bccb9c2592fa3"
+    },
+    "actualRolePins": {
+      "edit-rich-1000.bin": {
+        "bytes": 177,
+        "role": "command",
+        "sha256": "c1f9fdae298ca48bf2475ac5af14ab6273537578afdd15d8e9c47376e9c558d6",
+        "size": 1000
+      },
+      "edit-rich-10000.bin": {
+        "bytes": 178,
+        "role": "command",
+        "sha256": "ea020bb15bc11a4f2a300e1426ec0a337378c21cf4eb6a285eb729b4c4639245",
+        "size": 10000
+      },
+      "portable-edited-rich-1000.json": {
+        "bytes": 207299,
+        "role": "editedPortable",
+        "sha256": "01c1e10ad6a18df4afdfd8f62f234c62e8f3615a5b1df3d00f7285c9f71629ec",
+        "size": 1000
+      },
+      "portable-edited-rich-10000.json": {
+        "bytes": 1502200,
+        "role": "editedPortable",
+        "sha256": "aff6c0114cb223ec84171b90688dbca786b3e299cfe45b32d32c8be06c70a5a7",
+        "size": 10000
+      },
+      "portable-rich-1000.json": {
+        "bytes": 207298,
+        "role": "initialPortable",
+        "sha256": "1c7d576dcc06982f86b56c5610b13cbb586b4b100be7840be9a3014034cec373",
+        "size": 1000
+      },
+      "portable-rich-10000.json": {
+        "bytes": 1502199,
+        "role": "initialPortable",
+        "sha256": "e4d7b99e42370e321da5c469dbb1f2033aea9c28653bb35bb33dd72b36120809",
+        "size": 10000
+      },
+      "response-rich-1000.bin": {
+        "bytes": 205,
+        "role": "response",
+        "sha256": "404f861f2268c159c522e5b3f298ac74befe4d4d3c011caef14daf749d5a9618",
+        "size": 1000
+      },
+      "response-rich-10000.bin": {
+        "bytes": 206,
+        "role": "response",
+        "sha256": "d622f5c5312e77a94a1d79ccf6b83b19000d304fc176832776209f1e8e1388b4",
+        "size": 10000
+      },
+      "snapshot-edited-rich-1000.bin": {
+        "bytes": 124146,
+        "role": "editedSnapshot",
+        "sha256": "2b8047ea448ebee699355ef9056220966cbbf04bff2e93129656214547c1fa4c",
+        "size": 1000
+      },
+      "snapshot-edited-rich-10000.bin": {
+        "bytes": 660862,
+        "role": "editedSnapshot",
+        "sha256": "7e613c78f8a1f257f0301852cb837cc21b11cf72ab8a32546508a20877880bfe",
+        "size": 10000
+      },
+      "snapshot-initial-rich-1000.bin": {
+        "bytes": 124145,
+        "role": "initialSnapshot",
+        "sha256": "4ac44d32cff2865c0382cf4e71ecad14d0ca35608ef816a4c468dc5f5c0a2928",
+        "size": 1000
+      },
+      "snapshot-initial-rich-10000.bin": {
+        "bytes": 660861,
+        "role": "initialSnapshot",
+        "sha256": "b80f1c64254026efac63e1a74430359b24881a0ef6920ec3aef976489b32b76a",
+        "size": 10000
+      }
+    },
+    "actualLiteralRowProjectionEqual": true,
+    "scope": "Deterministic pure corpus recipe, not engine or current runtime. Twelve exact physical roles (two fixture sizes, six files each) independently rehashed against original frozen manifest, all chunks and command/response literal hex match. 50000 excluded."
+  },
+  "consumerScope": {
+    "allowedExactEightPaths": [
+      "docs/architecture/decisions/wasm-bulk-worker.md",
+      "tests/browser/wasm/bulk-worker.test.ts",
+      "tests/browser/wasm/bulk-worker-gate.ts",
+      "tests/browser/wasm/bulk-worker-common.ts",
+      "tests/browser/wasm/bulk-worker-fixture.ts",
+      "tests/browser/wasm/bulk-worker-thread.ts",
+      "tests/browser/wasm/bulk-worker-fixture-contract.json",
+      "tests/browser/wasm/run-bulk-worker-browser.py"
+    ],
+    "unchangedOriginalExpectedSemantics": true,
+    "producerCandidateSeparation": true,
+    "note": "Original expected bank remains exact. This is a separate current readback and pure input evidence. Only authorized eight paths. Do not materialize separate tracked supplement path without exact additional root grant; incorporate current admission evidence in approved contract or separately read-only runner receipt. No runtime until source TDD and exact producer gate."
+  }
+}
