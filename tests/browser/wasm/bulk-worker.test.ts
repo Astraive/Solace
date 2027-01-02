@@ -56,7 +56,8 @@ function setup() {
     replace: (next: BulkOrigin) => { origin = next; },
   };
 }
-const refused = (reason: string) => ({ kind: "refused", reason, admittedResult: false });
+type RefusalReason = Extract<Awaited<ReturnType<BulkWorkerGate["admit"]>>, { kind: "refused" }>["reason"];
+const refused = (reason: RefusalReason) => ({ kind: "refused", reason, admittedResult: false } as const);
 function acceptedWitness() {
   return {
     kind: "accepted",
@@ -64,7 +65,7 @@ function acceptedWitness() {
     context,
     portable: expected.portable,
     snapshot: expected.snapshot,
-  };
+  } as const;
 }
 
 test("an exact finite result yields only its verified read-only pin witness", async () => {

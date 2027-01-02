@@ -91,8 +91,9 @@ export async function initialize() {
   const allStart = performance.now();
   const approved: Approved = decode(await boundedFetch("/approved.json", 524288));
   const items = approved.manifest.artifacts.filter(v => v.kind === "js-wrapper");
-  check(items.length === 1 && items[0].path === "solace-bootstrap.mjs", "wrapper-role");
-  const item = items[0], base = new URL("/dist/", location.origin).href;
+  const item = items[0];
+  check(items.length === 1 && item !== undefined && item.path === "solace-bootstrap.mjs", "wrapper-role");
+  const base = new URL("/dist/", location.origin).href;
   const wrapper = await timed(timings, "wrapperFetchVerifyMs", async () => {
     const bytes = await boundedFetch("/dist/" + item.path, item.sizeBytes);
     await verifyBytes(bytes, {bytes: item.sizeBytes, sha256: item.sha256}, "wrapper-bytes"); return bytes;
