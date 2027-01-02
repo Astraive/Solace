@@ -17,6 +17,7 @@ pub mod content_constraints;
 pub mod document_queries;
 pub mod guarded_session;
 pub mod mark_edits;
+pub mod mark_schema;
 pub mod model;
 pub mod projection_budget;
 pub mod property_edits;
