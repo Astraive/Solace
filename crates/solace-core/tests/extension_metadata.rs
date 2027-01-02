@@ -453,13 +453,15 @@ fn native_registry_exact_finite_identity_and_refusals() {
     );
 }
 
+type ParagraphWitness<'a> = (&'a str, u8, &'a [(&'a str, bool)]);
+
 fn assert_model(
     snapshot: &SchemaBoundSnapshot,
     revision: u64,
     roots: &[&str],
     preorder: &[&str],
     group_children: &[&str],
-    p: Option<(&str, u8, &[(&str, bool)])>,
+    p: Option<ParagraphWitness<'_>>,
     r: bool,
 ) {
     assert_eq!(snapshot.revision(), rev(revision));
