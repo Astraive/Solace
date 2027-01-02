@@ -1,0 +1,1429 @@
+{
+  "schema": "solace.qa.sdk031.wasm-capabilities-independent-expectation.v1",
+  "issue": 318,
+  "status": "Expected only; not run. Frozen before any candidate source or test write. The current root holds actual work until the accepted native/codec lane lands; a later current accepted-source admission is distinct.",
+  "basis": {
+    "revision": "88223a98d2d27ac945380513af357116a0c0d21e",
+    "tree": "825809d41c66443fc74fea9d956dfb9e6c850636",
+    "normalOrderedParents": [
+      "7b53d6cb775a97fd68afdad424e032cf15511a5b",
+      "69c0ae4f7b0c2d248931f0ed508cfef618411fb0"
+    ],
+    "pins": [
+      {
+        "path": "Cargo.toml",
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "5cf13f11f07dffadc87511cd1775602f10fa9c29",
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      {
+        "path": "scripts/toolchain-pins-v1.json",
+        "mode": "100644",
+        "blob": "b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      {
+        "path": "scripts/build-wasm-bootstrap.py",
+        "mode": "100644",
+        "blob": "d02b3ad0faa931c0e346471160d8414891dec913",
+        "bytes": 15176,
+        "sha256": "b166a4372230406c7afa258936c5fa6e86bb660a5c01fe17f3069d00d1eac290"
+      },
+      {
+        "path": "scripts/derive-wasm-history-wrapper.py",
+        "mode": "100644",
+        "blob": "f99978b53eb10da1856d8cbb0f30199f9f81c84e",
+        "bytes": 16368,
+        "sha256": "22307c1539e4baf3d6c1ba83dfe9403496afcc0e4b23a9b5351619bc4bdf384e"
+      },
+      {
+        "path": "scripts/verify-wasm-bootstrap-artifacts.py",
+        "mode": "100644",
+        "blob": "1c19041a45967c5a66b45b2330caa1d6cd49a15d",
+        "bytes": 12223,
+        "sha256": "f1b4b5d33e9bdda032de9985a83c657b76d84fa2266adc2e0b8a0d37dbbb5cf8"
+      },
+      {
+        "path": "crates/solace-wasm/Cargo.toml",
+        "mode": "100644",
+        "blob": "5c1deecfdfebf7d5ff337bbb37448ad321da1342",
+        "bytes": 723,
+        "sha256": "83fec9866ae5c131c02b99c653b67ef418ccface0e48986d4ae5f257570e68af"
+      },
+      {
+        "path": "crates/solace-wasm/browser/bootstrap.mjs",
+        "mode": "100644",
+        "blob": "4b0162a0dc1fec43cbcd08e71df8aa9ab7ff75b0",
+        "bytes": 75702,
+        "sha256": "06e003d239cf9de4b606bb21d8d2ce0fc97b69b7068745904ccb3df406d9a9fb"
+      },
+      {
+        "path": "crates/solace-wasm/browser/bootstrap.d.mts",
+        "mode": "100644",
+        "blob": "86299e9280e840bdc9e6fa253e67bd7e6430ef66",
+        "bytes": 2917,
+        "sha256": "808e698ba830bf2bfb9525d57c01a5be6fa4770b6ae72b84656057ce1269b2f1"
+      },
+      {
+        "path": "crates/solace-wasm/browser/exchange-contract.json",
+        "mode": "100644",
+        "blob": "5add701371d047f81490aefa1a834ec52c0667be",
+        "bytes": 1827,
+        "sha256": "2a97a9a5fe5af052de723c2bc16cae3d429bdf7ed795ba09053289b4d05e1e72"
+      },
+      {
+        "path": "crates/solace-wasm/browser/exchange.d.mts",
+        "mode": "100644",
+        "blob": "297ffc403ea4dad3db6cab633d9db990e2adda76",
+        "bytes": 11058,
+        "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2"
+      },
+      {
+        "path": "crates/solace-wasm/browser/history-contract.json",
+        "mode": "100644",
+        "blob": "1bb313deff4959f2e5744cb099dbacc5765f46f3",
+        "bytes": 1939,
+        "sha256": "0a98f48150e0ae3acc5a18e1d8baecea6aa177c6c2e80bd3d9a1087d282e8e3a"
+      },
+      {
+        "path": "crates/solace-wasm/src/handles.rs",
+        "mode": "100644",
+        "blob": "0957a0a9519ad94823bd012c1e4bfbf3ac8b160e",
+        "bytes": 42986,
+        "sha256": "84e5cf996f4194c89f037f3a1e27d7a7f384d30565eb45eb616883f67a9b5ecf"
+      },
+      {
+        "path": "crates/solace-wasm/src/build_and_load.rs",
+        "mode": "100644",
+        "blob": "b96833f660f3ea3a056ece1230580f9cdd454312",
+        "bytes": 12116,
+        "sha256": "279739785f0782b9adfcb53f1054d139766f562a8c3507044e3012604fd14355"
+      },
+      {
+        "path": "crates/solace-wasm/src/dispatch.rs",
+        "mode": "100644",
+        "blob": "8020c9b26ea787ed754ef7a839242fc8d19985db",
+        "bytes": 25330,
+        "sha256": "f7691b10aa69a4df352b1f4e49dcf67bb32d3dfb0deaabb1fd38d9678ceb5f9d"
+      },
+      {
+        "path": "crates/solace-wasm/src/bridge_history.rs",
+        "mode": "100644",
+        "blob": "9fa9948dfb8129bdf8971f82e93ceee4a78d5d74",
+        "bytes": 4870,
+        "sha256": "45da085549e064f8f2affbf9a8cdfe515b706f8f3ed5e6e16cabfb72afb4e603"
+      },
+      {
+        "path": "crates/solace-wasm/src/bridge_exchange.rs",
+        "mode": "100644",
+        "blob": "a0cedc2414085d52dadd5e9f30ece927bcce9313",
+        "bytes": 11530,
+        "sha256": "4f6c8d18a2f65e5b5efce2166f894641958f61328456efab537fccc22ed64e11"
+      },
+      {
+        "path": "crates/solace-wasm/src/handles_exports.rs",
+        "mode": "100644",
+        "blob": "733388c06d1e0b0af26db068e3ca5350f8a3c1e1",
+        "bytes": 21787,
+        "sha256": "efd98f5dbaa44b5278bba9224d1a005c6d717957c766a657d70b5ff4e6ef1333"
+      },
+      {
+        "path": "crates/solace-wasm/src/lib.rs",
+        "mode": "100644",
+        "blob": "9b9cc10ca0244f752570ae035c8de7131b922845",
+        "bytes": 651,
+        "sha256": "06853c73b74a5b6790b4674d29481b7fe77191a97f7e983dff9dcc78fcd0a37a"
+      },
+      {
+        "path": "tests/fixtures/wasm/handles-v1/A-ink.json",
+        "mode": "100644",
+        "blob": "c6cc11d8fe7c16f3aa43416428e37665a0a82eee",
+        "bytes": 399,
+        "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+      },
+      {
+        "path": "examples/portable-exchange/evidence/approved-build-candidate.json",
+        "mode": "100644",
+        "blob": "b0093f000528da9403a344f4deef17d978394dca",
+        "bytes": 5282,
+        "sha256": "bd874c169baec25dd062620f09385b6df0110810f7cb8db3418d13d47f94b5df"
+      },
+      {
+        "path": "examples/portable-exchange/evidence/artifact-manifest.json",
+        "mode": "100644",
+        "blob": "2e6679486fa7998be306a8753a342cf017098f3e",
+        "bytes": 5110,
+        "sha256": "f82ba5f0b90a18cb1200a91dca2310b81694330f6b7ef025be9e1b1b62036d0a"
+      },
+      {
+        "path": "examples/headless-editor/evidence/current-history-v2/accepted-abi6-approved.json",
+        "mode": "100644",
+        "blob": "b255238dce1b52c4ce3c3cb9828c1645734b1424",
+        "bytes": 5476,
+        "sha256": "dcf2253632fce6526efbc6d726eb29e2f1219e955e85918aa1f7697670d16d92"
+      },
+      {
+        "path": "examples/headless-editor/evidence/current-history-v2/accepted-abi6-artifact-manifest.json",
+        "mode": "100644",
+        "blob": "ca5578305a82c1694d749b3e9b8839e9eb0e6b1f",
+        "bytes": 5305,
+        "sha256": "32044d3f987e4abd4c5d9cd717ec173f27621b0eff08dad22dbcda2129f07679"
+      },
+      {
+        "path": "examples/headless-editor/evidence/current-history-v2/accepted-abi6-producer-projection.json",
+        "mode": "100644",
+        "blob": "036d81a825493faa5c9df92b778645461667a6bb",
+        "bytes": 8122,
+        "sha256": "8828810532887b12c085d75c44c76b90a9690153a5395aedffd4708ccac402d7"
+      }
+    ]
+  },
+  "scope": {
+    "approvedNewPaths": [
+      "crates/solace-wasm/browser/wasm-capabilities.mjs",
+      "crates/solace-wasm/browser/wasm-capabilities.d.mts",
+      "tests/browser/wasm/wasm-capabilities.test.ts",
+      "tests/browser/wasm/wasm-capabilities-fixture.mjs",
+      "tests/browser/wasm/run-wasm-capabilities-browser.py",
+      "tests/fixtures/wasm/capabilities-v1/independent-expectation-v1.json"
+    ],
+    "api": "initializeWasmCapabilities({artifactBaseUrl,approvedRecord,requirements})",
+    "authority": "Opt-in local host helper, no fallback, no new native family, no package/index/bridge or wire change. Declared capabilities are exact verified artifact and admitted native module metadata, not claims of network, generic dispatch, opaque editing, history durability or security isolation.",
+    "fixture": "Existing known-only review-core A-ink, ordinary explicit open/export/readiness. ABI5 and ABI6 are separate artifacts and bindings."
+  },
+  "sourceContract": {
+    "schema": {
+      "id": "solace.review-core",
+      "version": 1,
+      "validationProfile": "core-validation-v1",
+      "segmentationProfile": "uax29-17.0.0-default-egc"
+    },
+    "portable": {
+      "format": "solace.document",
+      "formatVersion": 1,
+      "encoding": "utf8-json"
+    },
+    "commonFamilies": [
+      "open-projected-known-portable-v1",
+      "read-known-handle-state-v1",
+      "read-dispatch-context-v1",
+      "dispatch-compact-v1",
+      "read-compact-result-v1",
+      "check-patch-continuity-v1",
+      "carry-held-context-v1",
+      "close-handle-v1",
+      "teardown-handles-v1",
+      "begin-snapshot-v1",
+      "begin-portable-export-v1",
+      "read-exchange-chunk-v1",
+      "complete-exchange-transfer-v1",
+      "adopt-completed-snapshot-v1",
+      "begin-portable-import-v1",
+      "write-import-chunk-v1",
+      "preview-import-v1",
+      "accept-known-import-v1",
+      "cancel-exchange-transfer-v1"
+    ],
+    "historyFamilies": [
+      "read-history-state-v1",
+      "replay-local-history-v1",
+      "end-typing-run-v1"
+    ],
+    "exactMandatoryFamilyCount": 19,
+    "abi5": {
+      "schema": "solace.wasm-exchange-artifact.v1",
+      "metadataVersion": 1,
+      "scope": "wasm007-explicit-exchange-v1",
+      "bridgeDesign": "wasm-bridge-v1",
+      "abiRevision": 5,
+      "wireKind": "wasm007-bounded-snapshot-exchange-v1",
+      "wireRevision": 1,
+      "actualFamilies": [
+        "open-projected-known-portable-v1",
+        "read-known-handle-state-v1",
+        "read-dispatch-context-v1",
+        "dispatch-compact-v1",
+        "read-compact-result-v1",
+        "check-patch-continuity-v1",
+        "carry-held-context-v1",
+        "close-handle-v1",
+        "teardown-handles-v1",
+        "begin-snapshot-v1",
+        "begin-portable-export-v1",
+        "read-exchange-chunk-v1",
+        "complete-exchange-transfer-v1",
+        "adopt-completed-snapshot-v1",
+        "begin-portable-import-v1",
+        "write-import-chunk-v1",
+        "preview-import-v1",
+        "accept-known-import-v1",
+        "cancel-exchange-transfer-v1"
+      ],
+      "unavailableFullFamilies": [
+        "dispatch"
+      ],
+      "validationProfile": "core-validation-v1",
+      "segmentationProfile": "uax29-17.0.0-default-egc",
+      "portableReader": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json",
+        "editableScope": "known compatible schema with no opaque feature declarations"
+      },
+      "initializationModes": [
+        "explicit-verified-local-resource-bytes"
+      ],
+      "limits": {
+        "metadataBytes": 16384,
+        "artifactEntries": 32,
+        "identityUtf8Bytes": 256,
+        "initializationAggregateBinaryBytes": 134217728,
+        "singleChunkPortableOpenBytes": 1048576,
+        "singleReadBodyBytes": 1048576,
+        "controlBytes": 4096,
+        "typedDiagnosticBytes": 1024,
+        "bridgeLiveHandles": 16,
+        "bridgeCommandBytes": 67108864,
+        "bridgeBulkProjectionBytes": 134217728,
+        "bridgeDeltaBytes": 16777216,
+        "bridgeBulkTransferBytes": 134217728,
+        "bridgeChunkBytes": 1048576,
+        "activeBulkTransfers": 1
+      }
+    },
+    "abi6": {
+      "schema": "solace.wasm-history-artifact.v1",
+      "metadataVersion": 1,
+      "scope": "wasm015-history-replay-v1",
+      "bridgeDesign": "wasm-bridge-v1",
+      "abiRevision": 6,
+      "wireKind": "wasm015-bounded-history-control-v1",
+      "wireRevision": 1,
+      "actualFamilies": [
+        "open-projected-known-portable-v1",
+        "read-known-handle-state-v1",
+        "read-dispatch-context-v1",
+        "dispatch-compact-v1",
+        "read-compact-result-v1",
+        "check-patch-continuity-v1",
+        "carry-held-context-v1",
+        "close-handle-v1",
+        "teardown-handles-v1",
+        "begin-snapshot-v1",
+        "begin-portable-export-v1",
+        "read-exchange-chunk-v1",
+        "complete-exchange-transfer-v1",
+        "adopt-completed-snapshot-v1",
+        "begin-portable-import-v1",
+        "write-import-chunk-v1",
+        "preview-import-v1",
+        "accept-known-import-v1",
+        "cancel-exchange-transfer-v1",
+        "read-history-state-v1",
+        "replay-local-history-v1",
+        "end-typing-run-v1"
+      ],
+      "unavailableFullFamilies": [
+        "dispatch"
+      ],
+      "validationProfile": "core-validation-v1",
+      "segmentationProfile": "uax29-17.0.0-default-egc",
+      "portableReader": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json",
+        "editableScope": "known compatible schema with no opaque feature declarations"
+      },
+      "initializationModes": [
+        "explicit-verified-local-resource-bytes"
+      ],
+      "limits": {
+        "metadataBytes": 16384,
+        "artifactEntries": 32,
+        "identityUtf8Bytes": 256,
+        "initializationAggregateBinaryBytes": 134217728,
+        "singleChunkPortableOpenBytes": 1048576,
+        "singleReadBodyBytes": 1048576,
+        "controlBytes": 4096,
+        "typedDiagnosticBytes": 1024,
+        "bridgeLiveHandles": 16,
+        "bridgeCommandBytes": 67108864,
+        "bridgeBulkProjectionBytes": 134217728,
+        "bridgeDeltaBytes": 16777216,
+        "bridgeBulkTransferBytes": 134217728,
+        "bridgeChunkBytes": 1048576,
+        "activeBulkTransfers": 1,
+        "historyControlBytes": 4096
+      }
+    },
+    "approvedRecordFields": [
+      "manifest",
+      "manifestSha256",
+      "manifestSizeBytes",
+      "schema"
+    ],
+    "manifestArtifactRoles": [
+      {
+        "kind": "wasm-module",
+        "path": "generated/solace_wasm_bg.wasm"
+      },
+      {
+        "kind": "generated-glue",
+        "path": "generated/solace_wasm.js"
+      },
+      {
+        "kind": "generated-js-types",
+        "path": "generated/solace_wasm.d.ts"
+      },
+      {
+        "kind": "generated-wasm-types",
+        "path": "generated/solace_wasm_bg.wasm.d.ts"
+      },
+      {
+        "kind": "js-wrapper",
+        "path": "solace-bootstrap.mjs"
+      },
+      {
+        "kind": "js-wrapper-types",
+        "path": "solace-bootstrap.d.mts"
+      }
+    ],
+    "freshArtifactAdmission": {
+      "required": "Fresh independent physical ABI5/6 producer output pinned exact source revision/tree, canonical approved record/manifest digest/size, buildInputs/buildPairId, all six declared roles and actual eight files; closed local serving only. Expected-only bank must not assign fresh artifact digests before emission. Every loaded wrapper/module/glue pin measured rather than substituted.",
+      "sourceRevision": "Actual newly accepted source at execution, distinct from earlier historical metadata. Current original desk basis is fixed; any incoming source is separately checked.",
+      "expectedWrapperInit": "initializeExchange / initializeHistory corresponding to exact admitted ABI revision and scope, with existing approved record and local artifact base. Native designated metadata checks before registry creation."
+    },
+    "historicalApprovedMetadataOnly": [
+      {
+        "path": "examples/portable-exchange/evidence/approved-build-candidate.json",
+        "approvedSchema": "solace.wasm-exchange-approved-build.v1",
+        "manifestSchema": "solace.wasm-exchange-artifact.v1",
+        "manifestSizeBytes": 5110,
+        "manifestSha256": "f82ba5f0b90a18cb1200a91dca2310b81694330f6b7ef025be9e1b1b62036d0a",
+        "sourceRevision": "e43d980d8a05007ebe9092ec4a4c1a9841c0880d",
+        "sourceTree": "1d190aaaf2e913e652cccf28f121e245867916a2",
+        "buildPairId": "21f413ff805dc7d6632bd43ef1c7c3a34a3f163afed59fb2f4b5c14a4924c8a2",
+        "artifactRows": [
+          {
+            "kind": "wasm-module",
+            "path": "generated/solace_wasm_bg.wasm",
+            "sha256": "c6e2c6e069d5a0d9adc367a16c930b4205d767c3cd6f23c247179be67dc2dd40",
+            "sizeBytes": 682768
+          },
+          {
+            "kind": "generated-glue",
+            "path": "generated/solace_wasm.js",
+            "sha256": "5f1ee6f4f72b1f4b2385c491285e8f985836529e5118027cbee078638b105e84",
+            "sizeBytes": 42955
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "generated/solace_wasm.d.ts",
+            "sha256": "ad92d78f54da5cf047b3fecb7cb30594348a62f73907f4d1d69483312eb5f1f9",
+            "sizeBytes": 12383
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "d285c8bacf3e60d25484b02b984c3e8a8284c2496bac2bb7056737f10a07daf6",
+            "sizeBytes": 7316
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "solace-bootstrap.mjs",
+            "sha256": "f028855ffe803663da82f67e470423550de6c72a9fa8247975df7fcfaff75846",
+            "sizeBytes": 75742
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "solace-bootstrap.d.mts",
+            "sha256": "2a07a98bda9030e2de943fdaef216a66ad01b5f998ecb67e90e6ec38c9003bf2",
+            "sizeBytes": 11058
+          }
+        ]
+      },
+      {
+        "path": "examples/headless-editor/evidence/current-history-v2/accepted-abi6-approved.json",
+        "approvedSchema": "solace.wasm-history-approved-build.v1",
+        "manifestSchema": "solace.wasm-history-artifact.v1",
+        "manifestSizeBytes": 5305,
+        "manifestSha256": "32044d3f987e4abd4c5d9cd717ec173f27621b0eff08dad22dbcda2129f07679",
+        "sourceRevision": "f05cff26d74585ec1bc57f9607399b33cc2e315a",
+        "sourceTree": "8a3f29f07c5cb65f07fc50f9df07dd31d86dd1b9",
+        "buildPairId": "e090c08cb41489ef2e0fa4ad1ea35004a682c2de6924d13b580ed8d8536a5528",
+        "artifactRows": [
+          {
+            "kind": "wasm-module",
+            "path": "generated/solace_wasm_bg.wasm",
+            "sha256": "f76cae78dbe170a4a9331855c3d435a236d54fb2b7355b0f87e3ea3cd89b8842",
+            "sizeBytes": 728976
+          },
+          {
+            "kind": "generated-glue",
+            "path": "generated/solace_wasm.js",
+            "sha256": "64fdd20986b52b3e0200cdad99af215f0675c0d953651a5aef30fe99776bccc6",
+            "sizeBytes": 44342
+          },
+          {
+            "kind": "generated-js-types",
+            "path": "generated/solace_wasm.d.ts",
+            "sha256": "14e7d23df42f39f7690e70e151eea04d74ab012a70b1d7135b557c4154cd5e7f",
+            "sizeBytes": 12893
+          },
+          {
+            "kind": "generated-wasm-types",
+            "path": "generated/solace_wasm_bg.wasm.d.ts",
+            "sha256": "f4bbeca86dd1b64f7ac9e8eab15cd3a5a03f708e76a1a64065a80321fd3d63a3",
+            "sizeBytes": 7596
+          },
+          {
+            "kind": "js-wrapper",
+            "path": "solace-bootstrap.mjs",
+            "sha256": "c494ebefcd700bfabc0d1141273b8f7a2a8498ce155365953acf536a72c48037",
+            "sizeBytes": 83528
+          },
+          {
+            "kind": "js-wrapper-types",
+            "path": "solace-bootstrap.d.mts",
+            "sha256": "85d02315b870e9029058a7944cf6c24a4f543e0992a2cd391b0eaff5fb15ea26",
+            "sizeBytes": 13357
+          }
+        ]
+      }
+    ]
+  },
+  "requirements": {
+    "ordinary": {
+      "contract": "wasm-capabilities-v1",
+      "handshake": {
+        "major": 1,
+        "minor": 0
+      },
+      "bridgeDesign": "wasm-bridge-v1",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc"
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json"
+      },
+      "requiredFamilies": [
+        "open-projected-known-portable-v1",
+        "read-known-handle-state-v1",
+        "read-dispatch-context-v1",
+        "dispatch-compact-v1",
+        "read-compact-result-v1",
+        "check-patch-continuity-v1",
+        "carry-held-context-v1",
+        "close-handle-v1",
+        "teardown-handles-v1",
+        "begin-snapshot-v1",
+        "begin-portable-export-v1",
+        "read-exchange-chunk-v1",
+        "complete-exchange-transfer-v1",
+        "adopt-completed-snapshot-v1",
+        "begin-portable-import-v1",
+        "write-import-chunk-v1",
+        "preview-import-v1",
+        "accept-known-import-v1",
+        "cancel-exchange-transfer-v1"
+      ],
+      "optional": {
+        "localHistory": "optional"
+      }
+    },
+    "historyRequired": {
+      "contract": "wasm-capabilities-v1",
+      "handshake": {
+        "major": 1,
+        "minor": 0
+      },
+      "bridgeDesign": "wasm-bridge-v1",
+      "schema": {
+        "id": "solace.review-core",
+        "version": 1,
+        "validationProfile": "core-validation-v1",
+        "segmentationProfile": "uax29-17.0.0-default-egc"
+      },
+      "portable": {
+        "format": "solace.document",
+        "formatVersion": 1,
+        "encoding": "utf8-json"
+      },
+      "requiredFamilies": [
+        "open-projected-known-portable-v1",
+        "read-known-handle-state-v1",
+        "read-dispatch-context-v1",
+        "dispatch-compact-v1",
+        "read-compact-result-v1",
+        "check-patch-continuity-v1",
+        "carry-held-context-v1",
+        "close-handle-v1",
+        "teardown-handles-v1",
+        "begin-snapshot-v1",
+        "begin-portable-export-v1",
+        "read-exchange-chunk-v1",
+        "complete-exchange-transfer-v1",
+        "adopt-completed-snapshot-v1",
+        "begin-portable-import-v1",
+        "write-import-chunk-v1",
+        "preview-import-v1",
+        "accept-known-import-v1",
+        "cancel-exchange-transfer-v1"
+      ],
+      "optional": {
+        "localHistory": "required"
+      }
+    }
+  },
+  "knownFixture": {
+    "path": "tests/fixtures/wasm/handles-v1/A-ink.json",
+    "bytes": 399,
+    "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937",
+    "gitBlob": "c6cc11d8fe7c16f3aa43416428e37665a0a82eee",
+    "documentId": "doc-w",
+    "rootIds": [
+      "P1"
+    ],
+    "rows": [
+      {
+        "id": "P1",
+        "kind": "paragraph",
+        "text": "ink",
+        "marks": [],
+        "children": []
+      }
+    ],
+    "textCoordinates": {
+      "utf8Bytes": 3,
+      "utf16CodeUnits": 3,
+      "graphemeCount": 3
+    }
+  },
+  "positive": [
+    {
+      "id": "abi5-ordinary-optional-history",
+      "request": "ordinary",
+      "emittedAbi": 5,
+      "expectedReady": {
+        "kind": "ready",
+        "capabilityDeclaration": {
+          "contract": "wasm-capabilities-v1",
+          "handshake": {
+            "major": 1,
+            "minor": 0
+          },
+          "bridgeDesign": "wasm-bridge-v1",
+          "schema": {
+            "id": "solace.review-core",
+            "version": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc"
+          },
+          "portable": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json"
+          },
+          "scope": "wasm007-explicit-exchange-v1",
+          "abiRevision": 5,
+          "wireKind": "wasm007-bounded-snapshot-exchange-v1",
+          "wireRevision": 1,
+          "actualFamilies": [
+            "open-projected-known-portable-v1",
+            "read-known-handle-state-v1",
+            "read-dispatch-context-v1",
+            "dispatch-compact-v1",
+            "read-compact-result-v1",
+            "check-patch-continuity-v1",
+            "carry-held-context-v1",
+            "close-handle-v1",
+            "teardown-handles-v1",
+            "begin-snapshot-v1",
+            "begin-portable-export-v1",
+            "read-exchange-chunk-v1",
+            "complete-exchange-transfer-v1",
+            "adopt-completed-snapshot-v1",
+            "begin-portable-import-v1",
+            "write-import-chunk-v1",
+            "preview-import-v1",
+            "accept-known-import-v1",
+            "cancel-exchange-transfer-v1"
+          ],
+          "limits": {
+            "metadataBytes": 16384,
+            "artifactEntries": 32,
+            "identityUtf8Bytes": 256,
+            "initializationAggregateBinaryBytes": 134217728,
+            "singleChunkPortableOpenBytes": 1048576,
+            "singleReadBodyBytes": 1048576,
+            "controlBytes": 4096,
+            "typedDiagnosticBytes": 1024,
+            "bridgeLiveHandles": 16,
+            "bridgeCommandBytes": 67108864,
+            "bridgeBulkProjectionBytes": 134217728,
+            "bridgeDeltaBytes": 16777216,
+            "bridgeBulkTransferBytes": 134217728,
+            "bridgeChunkBytes": 1048576,
+            "activeBulkTransfers": 1
+          },
+          "optionalLocalHistory": {
+            "state": "unavailable",
+            "reason": "not-emitted"
+          },
+          "unavailableFullFamilies": [
+            "dispatch"
+          ]
+        },
+        "deepFrozenDeclaration": true,
+        "exactPhysicalArtifactPins": true
+      },
+      "expectedActual": {
+        "initialLive": {
+          "kind": "ok",
+          "value": 0
+        },
+        "openKind": "opened",
+        "openLive": {
+          "kind": "ok",
+          "value": 1
+        },
+        "metadata": {
+          "kind": "ok",
+          "value": {
+            "documentId": "doc-w",
+            "initialRevision": true,
+            "rootCount": 1
+          }
+        },
+        "context": {
+          "kind": "ok",
+          "value": {
+            "stamp": "1",
+            "baseRevision": "0",
+            "revision": "0",
+            "documentId": "doc-w",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc"
+          }
+        },
+        "root": {
+          "kind": "ok",
+          "value": "P1"
+        },
+        "type": {
+          "kind": "ok",
+          "value": "paragraph"
+        },
+        "childCount": {
+          "kind": "ok",
+          "value": 0
+        },
+        "text": {
+          "kind": "ok",
+          "value": "ink"
+        },
+        "markCount": {
+          "kind": "ok",
+          "value": 0
+        },
+        "portableExport": {
+          "target": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json"
+          },
+          "begin": {
+            "kind": "started",
+            "total": 399,
+            "context": {
+              "stamp": "1",
+              "baseRevision": "0",
+              "revision": "0",
+              "documentId": "doc-w",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc"
+            }
+          },
+          "chunk": {
+            "kind": "chunk",
+            "index": 0,
+            "total": 399,
+            "end": true,
+            "byteLength": 399,
+            "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+          },
+          "complete": {
+            "kind": "complete",
+            "total": 399,
+            "context": {
+              "stamp": "1",
+              "baseRevision": "0",
+              "revision": "0",
+              "documentId": "doc-w",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc"
+            },
+            "completion": null
+          },
+          "sameBytesAsInput": true
+        },
+        "close": {
+          "kind": "closed"
+        },
+        "closedLive": {
+          "kind": "ok",
+          "value": 0
+        },
+        "teardown": {
+          "kind": "closed"
+        },
+        "finalLive": {
+          "kind": "ok",
+          "value": 0
+        }
+      },
+      "history": {
+        "available": false,
+        "actualHistoryCalls": 0,
+        "note": "No probe of absent native history method; no assertion of native history state."
+      }
+    },
+    {
+      "id": "abi6-history-required",
+      "request": "historyRequired",
+      "emittedAbi": 6,
+      "expectedReady": {
+        "kind": "ready",
+        "capabilityDeclaration": {
+          "contract": "wasm-capabilities-v1",
+          "handshake": {
+            "major": 1,
+            "minor": 0
+          },
+          "bridgeDesign": "wasm-bridge-v1",
+          "schema": {
+            "id": "solace.review-core",
+            "version": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc"
+          },
+          "portable": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json"
+          },
+          "scope": "wasm015-history-replay-v1",
+          "abiRevision": 6,
+          "wireKind": "wasm015-bounded-history-control-v1",
+          "wireRevision": 1,
+          "actualFamilies": [
+            "open-projected-known-portable-v1",
+            "read-known-handle-state-v1",
+            "read-dispatch-context-v1",
+            "dispatch-compact-v1",
+            "read-compact-result-v1",
+            "check-patch-continuity-v1",
+            "carry-held-context-v1",
+            "close-handle-v1",
+            "teardown-handles-v1",
+            "begin-snapshot-v1",
+            "begin-portable-export-v1",
+            "read-exchange-chunk-v1",
+            "complete-exchange-transfer-v1",
+            "adopt-completed-snapshot-v1",
+            "begin-portable-import-v1",
+            "write-import-chunk-v1",
+            "preview-import-v1",
+            "accept-known-import-v1",
+            "cancel-exchange-transfer-v1",
+            "read-history-state-v1",
+            "replay-local-history-v1",
+            "end-typing-run-v1"
+          ],
+          "limits": {
+            "metadataBytes": 16384,
+            "artifactEntries": 32,
+            "identityUtf8Bytes": 256,
+            "initializationAggregateBinaryBytes": 134217728,
+            "singleChunkPortableOpenBytes": 1048576,
+            "singleReadBodyBytes": 1048576,
+            "controlBytes": 4096,
+            "typedDiagnosticBytes": 1024,
+            "bridgeLiveHandles": 16,
+            "bridgeCommandBytes": 67108864,
+            "bridgeBulkProjectionBytes": 134217728,
+            "bridgeDeltaBytes": 16777216,
+            "bridgeBulkTransferBytes": 134217728,
+            "bridgeChunkBytes": 1048576,
+            "activeBulkTransfers": 1,
+            "historyControlBytes": 4096
+          },
+          "optionalLocalHistory": {
+            "state": "available",
+            "families": [
+              "read-history-state-v1",
+              "replay-local-history-v1",
+              "end-typing-run-v1"
+            ],
+            "historyControlBytes": 4096
+          },
+          "unavailableFullFamilies": [
+            "dispatch"
+          ]
+        },
+        "deepFrozenDeclaration": true,
+        "exactPhysicalArtifactPins": true
+      },
+      "expectedActual": {
+        "initialLive": {
+          "kind": "ok",
+          "value": 0
+        },
+        "openKind": "opened",
+        "openLive": {
+          "kind": "ok",
+          "value": 1
+        },
+        "metadata": {
+          "kind": "ok",
+          "value": {
+            "documentId": "doc-w",
+            "initialRevision": true,
+            "rootCount": 1
+          }
+        },
+        "context": {
+          "kind": "ok",
+          "value": {
+            "stamp": "1",
+            "baseRevision": "0",
+            "revision": "0",
+            "documentId": "doc-w",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc"
+          }
+        },
+        "root": {
+          "kind": "ok",
+          "value": "P1"
+        },
+        "type": {
+          "kind": "ok",
+          "value": "paragraph"
+        },
+        "childCount": {
+          "kind": "ok",
+          "value": 0
+        },
+        "text": {
+          "kind": "ok",
+          "value": "ink"
+        },
+        "markCount": {
+          "kind": "ok",
+          "value": 0
+        },
+        "portableExport": {
+          "target": {
+            "format": "solace.document",
+            "formatVersion": 1,
+            "encoding": "utf8-json"
+          },
+          "begin": {
+            "kind": "started",
+            "total": 399,
+            "context": {
+              "stamp": "1",
+              "baseRevision": "0",
+              "revision": "0",
+              "documentId": "doc-w",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc"
+            }
+          },
+          "chunk": {
+            "kind": "chunk",
+            "index": 0,
+            "total": 399,
+            "end": true,
+            "byteLength": 399,
+            "sha256": "22a529776a71a814633a94cc53b9bf53ef3b43dd506e9718e98869049dd82937"
+          },
+          "complete": {
+            "kind": "complete",
+            "total": 399,
+            "context": {
+              "stamp": "1",
+              "baseRevision": "0",
+              "revision": "0",
+              "documentId": "doc-w",
+              "schemaId": "solace.review-core",
+              "schemaVersion": 1,
+              "validationProfile": "core-validation-v1",
+              "segmentationProfile": "uax29-17.0.0-default-egc"
+            },
+            "completion": null
+          },
+          "sameBytesAsInput": true
+        },
+        "close": {
+          "kind": "closed"
+        },
+        "closedLive": {
+          "kind": "ok",
+          "value": 0
+        },
+        "teardown": {
+          "kind": "closed"
+        },
+        "finalLive": {
+          "kind": "ok",
+          "value": 0
+        }
+      },
+      "history": {
+        "available": true,
+        "actualHistoryCalls": 1,
+        "expectedResult": {
+          "kind": "history-state",
+          "context": {
+            "stamp": "1",
+            "baseRevision": "0",
+            "revision": "0",
+            "documentId": "doc-w",
+            "schemaId": "solace.review-core",
+            "schemaVersion": 1,
+            "validationProfile": "core-validation-v1",
+            "segmentationProfile": "uax29-17.0.0-default-egc"
+          },
+          "summary": {
+            "undoGroups": 0,
+            "redoGroups": 0,
+            "logicalBytes": 0,
+            "barrier": null,
+            "evictedThrough": null,
+            "typingActive": false,
+            "undoTop": null,
+            "redoTop": null
+          }
+        },
+        "note": "Actual explicit history state read only; no replay, no typing mutation, no durable history claim. Current context is opaque actual token; canonical serializable fields only."
+      }
+    }
+  ],
+  "preflight": {
+    "baseRecord": "Historical exact ABI5 approved metadata from sourceContract.historicalApprovedMetadataOnly[0]; actual fresh ABI5 and ABI6 records replace this only in separately scoped formal browser case. No old artifact fetched or run.",
+    "cases": [
+      {
+        "id": "wrong-contract",
+        "mutation": {
+          "path": "requirements.contract",
+          "replacement": "wasm-capabilities-v2"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-capability-contract"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-major",
+        "mutation": {
+          "path": "requirements.handshake.major",
+          "replacement": 2
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-capability-contract"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-minor",
+        "mutation": {
+          "path": "requirements.handshake.minor",
+          "replacement": 1
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-capability-contract"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-bridge",
+        "mutation": {
+          "path": "requirements.bridgeDesign",
+          "replacement": "wasm-bridge-v2"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-capability-contract"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-schema-id",
+        "mutation": {
+          "path": "requirements.schema.id",
+          "replacement": "fixture.foreign"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "schema-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-schema-version",
+        "mutation": {
+          "path": "requirements.schema.version",
+          "replacement": 2
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "schema-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-validation",
+        "mutation": {
+          "path": "requirements.schema.validationProfile",
+          "replacement": "core-validation-v2"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "schema-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "wrong-segmentation",
+        "mutation": {
+          "path": "requirements.schema.segmentationProfile",
+          "replacement": "uax29-16.0.0-default-egc"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "schema-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "unsupported-family",
+        "mutation": {
+          "path": "requirements.requiredFamilies[18]",
+          "replacement": "dispatch"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-required-family"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Replace the last common known family with the existing explicitly unavailable full dispatch family; do not classify as merely an omitted known family."
+      },
+      {
+        "id": "required-history-on-abi5",
+        "mutation": {
+          "path": "requirements.optional.localHistory",
+          "replacement": "required"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "unsupported-optional-capability"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Use exact accepted historical ABI5 approved record, not physical historical artifacts."
+      },
+      {
+        "id": "approved-extra-key",
+        "mutation": {
+          "path": "approvedRecord.extra",
+          "replacement": "unexpected"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "expected-record-shape"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "approved-wrong-sha",
+        "mutation": {
+          "path": "approvedRecord.manifestSha256",
+          "replacement": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "expected-record-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Keep canonical valid manifest and expected size unchanged."
+      },
+      {
+        "id": "approved-wrong-size",
+        "mutation": {
+          "path": "approvedRecord.manifestSizeBytes",
+          "replacement": 5111
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "expected-record-mismatch"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Keep canonical valid manifest and exact approved digest unchanged."
+      },
+      {
+        "id": "unsupported-manifest-version",
+        "mutation": {
+          "path": "approvedRecord.manifest.metadataVersion",
+          "replacement": 2
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "manifest-scope-or-version"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Recompute canonical synthetic manifest length and digest, preserving all other metadata, to isolate version failure."
+      },
+      {
+        "id": "unsupported-manifest-scope",
+        "mutation": {
+          "path": "approvedRecord.manifest.scope",
+          "replacement": "wasm001-bootstrap-v1"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "manifest-scope-or-version"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": "Recompute canonical synthetic manifest length/digest; synthetic only, no artifact claim."
+      },
+      {
+        "id": "invalid-asset-base",
+        "mutation": {
+          "path": "artifactBaseUrl",
+          "replacement": "data:text/plain,not-an-artifact-directory"
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "resource-location"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      },
+      {
+        "id": "request-extra-key",
+        "mutation": {
+          "path": "requirements.extra",
+          "replacement": true
+        },
+        "expected": {
+          "kind": "refused",
+          "phase": "preflight",
+          "diagnostic": {
+            "code": "invalid-capability-request"
+          },
+          "resourceFetches": 0,
+          "wrapperImport": false,
+          "bindingPresent": false
+        },
+        "note": ""
+      }
+    ],
+    "classification": "The owner will preserve specific existing loader diagnostics and exact agreed new preflight reason. Negative cases change exactly named field unless canonical digest/length recalculation is stated; no synthetic mutation of accepted source. For malformed shape, no arbitrary getter execution or proxy-security attestation."
+  },
+  "actualBrowserControls": [
+    {
+      "id": "physical-wrapper-mismatch",
+      "basis": "Fresh genuine ABI5 approved record",
+      "change": "Serve actual ABI6 wrapper bytes at the ABI5 js-wrapper URL while approved metadata remains exact ABI5.",
+      "expected": {
+        "kind": "refused",
+        "phase": "wrapper-load",
+        "diagnostic": {
+          "code": "artifact-mismatch"
+        },
+        "wrapperImport": false,
+        "verifiedInitializer": false,
+        "bindingPresent": false,
+        "liveHandlesCreated": 0
+      }
+    },
+    {
+      "id": "physical-module-mismatch",
+      "basis": "Fresh genuine ABI5 approved record plus correct ABI5 wrapper and manifest",
+      "change": "Serve actual ABI6 module bytes at designated ABI5 module URL; all approved rows remain exact ABI5.",
+      "expected": {
+        "kind": "refused",
+        "phase": "verified-initialization",
+        "diagnostic": {
+          "code": "artifact-mismatch"
+        },
+        "wrapperImport": true,
+        "bindingPresent": false,
+        "liveHandlesCreated": 0
+      }
+    },
+    {
+      "id": "canonical-mixed-glue-module",
+      "basis": "Fresh genuine ABI5 wrapper and buildInputs/pair/source retained",
+      "change": "Use fresh actual ABI6 module plus generated glue bytes, substitute only those two role size/SHA rows in ABI5 manifest, recalculate canonical served manifest and matching approved size/SHA. Keep other four artifact rows exact ABI5, exact ABI5 schema/scope/wire/families/buildPairId; module/glue verified physical bytes actually present.",
+      "expected": {
+        "kind": "refused",
+        "phase": "verified-initialization",
+        "diagnostic": {
+          "code": "module-metadata-mismatch"
+        },
+        "wrapperImport": true,
+        "manifestModuleGlueIntegrityAccepted": true,
+        "bindingPresent": false,
+        "liveHandlesCreated": 0
+      },
+      "boundary": "If designated native module metadata check reports another earlier true failure, preserve actual instead of claiming this expected stage reached. Do not monkeypatch native metadata or fabricate the failure."
+    }
+  ],
+  "evidenceRules": [
+    "Actual raw approved/manifest/wrapper/module/glue bytes and source pins precede each real initialization; use actual independent digest from produced bytes, not desk expectations.",
+    "Freeze only detached capability declaration data; don't serialize authority, lineage branding, binding/handle/transfer tokens, or infer exact fresh pair/byte lengths before actual producer.",
+    "The positive actual read/close/export assertions are per binding, not shared global owner. No second fresh build/run just to recheck receipts. Browser local routes/errors recorded independently; don't assume precise concurrent fetch ordering or count inside existing loader.",
+    "Failure has no binding, so liveHandlesCreated zero is a source-order/actual refusal witness, not a fabricated live-count query of a nonexistent binding.",
+    "No history probe for ABI5. ABI6 empty history is actual designated family read; only known review-core fixture. No alternate/default ABI support or arbitrary schema/optional feature admission.",
+    "Preflight and browser execution status Not run in this independent bank. Expected markers may be mapped to actual API field layout before sealing source fixture; no expected data generated from measured observations. Distinct actual admission after native/codec merge is mandatory."
+  ]
+}
