@@ -156,8 +156,8 @@ def source(admission, bank):
 
 
 def corpus(root, admission, bank):
-    raw = external(root / "pure-corpus-receipt.json", CORPUS_PIN)
-    receipt = json.loads(raw)
+    receipt_raw = external(root / "pure-corpus-receipt.json", CORPUS_PIN)
+    receipt = json.loads(receipt_raw)
     declared = admission["pureHistoricalCorpusRegen"]["actualRolePins"]
     require(len(declared) == 12 and receipt["actualMaterializedFiles"] == declared, "historical-corpus-inventory")
     require(set(x.name for x in root.iterdir()) == set(declared) | {"pure-corpus-receipt.json"}, "historical-corpus-unexpected")
@@ -201,7 +201,7 @@ def corpus(root, admission, bank):
         if "hex" in expected:
             require(data.hex() == expected["hex"], "historical-corpus-hex")
         bodies[name] = data
-    return bodies, {"receipt": info(raw), "actualRoles": declared,
+    return bodies, {"receipt": info(receipt_raw), "actualRoles": declared,
                     "historicalSource": receipt["source"], "verifiedOriginalGitPins": verified,
                     "manifestGitPin": historical["manifestPin"], "recipeGitPin": historical["recipePin"], "selectedSizes": [1000, 10000]}
 
