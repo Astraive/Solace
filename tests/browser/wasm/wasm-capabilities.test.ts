@@ -51,7 +51,7 @@ async function observed(input:unknown,code:string){
   // Intentional test-only finite fetch watchpoint. No old artifact is served,
   // no actual browser or native binding is claimed by this test.
   const prior=globalThis.fetch;let attempts=0;
-  globalThis.fetch=(() => {attempts++;throw new Error("unexpected-fetch");}) as typeof fetch;
+  globalThis.fetch=(() => {attempts++;throw new Error("unexpected-fetch");}) as unknown as typeof fetch;
   try{
     const result=await initializeWasmCapabilities(input);
     expect(result.kind).toBe("refused");
