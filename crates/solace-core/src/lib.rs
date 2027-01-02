@@ -34,6 +34,7 @@ pub mod transaction_metadata;
 pub mod transactions;
 mod tree_validation;
 pub mod undo;
+pub mod wrap_lift;
 
 /// An opaque in-memory revision for one document lineage.
 ///

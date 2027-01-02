@@ -1,0 +1,1845 @@
+{
+  "schema": "solace.core037.native-wrap-lift.qualification-v1",
+  "issue": 145,
+  "status": "Pass — scoped optional native wrap/lift qualification; subject to normal reviewed integration.",
+  "scope": {
+    "feature": "Finite one-level native wrap/lift of contiguous immediate sibling ranges under ordinary and retained constrained owners. Exact current owner context is checked before range or planning. A caller supplies a fresh empty typed group for wrap; lift admits full, proper prefix, or proper suffix only. Strict interior partial and virtual root lift are ineligible. Exactly one existing checked apply_with_selection command per action; only full lift deletes the emptied wrapper. Stable selected IDs, accepted marks, attributes, unaffected subtree and checked history remain native-owned.",
+    "criteria": [
+      {
+        "criterion": "Wrapping then lifting eligible nested siblings preserves block IDs, attributes and exact reference tree across undo.",
+        "result": "Pass",
+        "witness": "Actual fixed native constrained model r0 through wrap, lift, undo twice, redo twice r6; exact trees, selected identities/semantic values and reverse selection endpoints asserted; actual shape, replay, selection, effects and state recorded below. One actual command each, wrapper W only removed/retired when actually absent; original held immutable model and queue Arc identity assertion witnesses."
+      },
+      {
+        "criterion": "Invalid wrapper, noncontiguous selection or forbidden ancestor fails atomically and retains old parent order.",
+        "result": "Pass",
+        "witness": "27 real typed refusals plus three operation-cap refusals; specific invalid wrapper kind/nonempty/duplicate/retired ID, exact noncontiguous range, native compiled policy missing/ordered slot and forbidden ancestor, stale/foreign/schema/profile precedence. Actual typed diagnostic values below; exact old model/parent order/history/retirement/queues/charges are equality witnesses."
+      }
+    ],
+    "nonClaims": [
+      "Native ordinary and existing retained fixed constrained schema only; no general custom schema, new model/codec/wire/ABI/SDK/browser/UI/migration claim.",
+      "No arbitrary disconnected tree restructure, no splitting a wrapper to support strict interior partial lift; no generated IDs.",
+      "Large count cases validate operation limit and topology only; no large retained history or latency/SLO promise.",
+      "No fresh runtime reattribution to incoming accepted WASM/test-only roles or hypothetical normal merge."
+    ]
+  },
+  "basis": {
+    "measuredParent": {
+      "commit": "4387fd455eb32dedd494766de38b1a48c2929c2f",
+      "tree": "de33fff0f4978b8dccd8496b78f341ff7975a257",
+      "parents": [
+        "bd23cff5ed2cf3736d3dc037832fedc1deedcbc4",
+        "a67b6ac39218ec7ab0109cfeda04ed8180e1897d"
+      ]
+    },
+    "actualAcceptedCurrentAtReview": {
+      "commit": "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+      "tree": "f97f412f2e393f7dde4b673b4c4ce7addabfe761",
+      "parents": [
+        "15dd28c0ff09cf0f367560caa2b29a58056733a7",
+        "0671127712e5187f894967e1fc1e2a83de4653df"
+      ]
+    },
+    "actualAcceptedCoreInventoryLeafCount": 93,
+    "wholeCoreRecursiveModeBlobInventoryRaw": {
+      "bytes": 9284,
+      "sha256": "10bbaaf973c531c594733509b9005040d1c094579eb4d71a54bd889d3c91020e"
+    },
+    "wholeCoreInventoryExactBetweenBases": true,
+    "all33IndependentExpectedBasisPinsCurrentExact": true,
+    "acceptedIndependentPins": {
+      "Cargo.toml": {
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "Cargo.lock": {
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "rust-toolchain.toml": {
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "scripts/toolchain-pins-v1.json": {
+        "mode": "100644",
+        "blob": "b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      "crates/solace-core/Cargo.toml": {
+        "mode": "100644",
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "mode": "100644",
+        "blob": "41d3e720b4afee6d9f7a11dbad4c920c79798792",
+        "bytes": 3099,
+        "sha256": "b153364927142c72c154c72a755229cbad5dd5795fa60436ec38ebd8b2a8744c"
+      },
+      "crates/solace-core/src/content_constraints.rs": {
+        "mode": "100644",
+        "blob": "5596d15c2edd974f1e2e71d0ee1c19b3dce0e732",
+        "bytes": 27480,
+        "sha256": "229dc61214b68998f72e2d48969177c068ab43b65d74d3f7847574e68760cb31"
+      },
+      "crates/solace-core/src/model.rs": {
+        "mode": "100644",
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/block_schema.rs": {
+        "mode": "100644",
+        "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+        "bytes": 31494,
+        "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+      },
+      "crates/solace-core/src/block_store.rs": {
+        "mode": "100644",
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "crates/solace-core/src/block_moves.rs": {
+        "mode": "100644",
+        "blob": "ce8ec3b225bfb8186c32e71bc9ba795437e5ec11",
+        "bytes": 2410,
+        "sha256": "fd88f1724445ed81b508e9b1717809930e0e325905f322133cbece9ac34b1467"
+      },
+      "crates/solace-core/src/block_insertion.rs": {
+        "mode": "100644",
+        "blob": "f4389d02925864a9d46d704ffb5a96ad99e7acff",
+        "bytes": 36104,
+        "sha256": "118f2485c08e5f7a1c34fd21b6caa3b77ca8697644e5dfafed2a933889149de2"
+      },
+      "crates/solace-core/src/block_deletion.rs": {
+        "mode": "100644",
+        "blob": "7d5ec4ba433233f37f5a707f9c3b5dc0fdae89e1",
+        "bytes": 2907,
+        "sha256": "df7e8486ad8b1d3792a98c0d61648a58e1429eecf6e9c9b94f5fdb3f40a7772e"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "mode": "100644",
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "mode": "100644",
+        "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+        "bytes": 34911,
+        "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+      },
+      "crates/solace-core/src/transaction_input.rs": {
+        "mode": "100644",
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "mode": "100644",
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/undo.rs": {
+        "mode": "100644",
+        "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+        "bytes": 40970,
+        "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+      },
+      "crates/solace-core/src/redo.rs": {
+        "mode": "100644",
+        "blob": "7f33d9f26597c96e3d755674f0670210dbbf50a4",
+        "bytes": 1271,
+        "sha256": "2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "mode": "100644",
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/tree_validation.rs": {
+        "mode": "100644",
+        "blob": "dc537dca6f8cf950af0b64d272920a5eb4499f83",
+        "bytes": 6558,
+        "sha256": "512f7df44187a118c88f857ed1a04c87508a073886495de5e54a11d68ff33333"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "mode": "100644",
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "mode": "100644",
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/tests/content_constraints.rs": {
+        "mode": "100644",
+        "blob": "dc69d0dd975af87da88b0c9fe62fe6538a7d5be7",
+        "bytes": 67179,
+        "sha256": "9d1a0924683d090c71d205e6135f110806e54af5a588b7db6ed14a91276240f1"
+      },
+      "crates/solace-core/tests/block_moves.rs": {
+        "mode": "100644",
+        "blob": "18bbd8946bce4bebbd88c26177a1a813a9cf216d",
+        "bytes": 17165,
+        "sha256": "185be00a6366b83125cdd20e9c557ea0f9c07c1af8e3a0b3d87f14c8b4cebc04"
+      },
+      "crates/solace-core/tests/block_insertion.rs": {
+        "mode": "100644",
+        "blob": "7d6830946fd6784250f5992bd986435131121e10",
+        "bytes": 14149,
+        "sha256": "76ac2cff964eb09c6009afc3b74f45e97549df0297754565c55cbde387c30153"
+      },
+      "crates/solace-core/tests/transactions_structural_independent.rs": {
+        "mode": "100644",
+        "blob": "44ad43eff2323f83ed2a30dd02279ba14aa3e1b9",
+        "bytes": 17723,
+        "sha256": "e7dbd788e309adc27c58b3b6f461ebcef036421ab8b0c0f6fa7a828d793d59e0"
+      },
+      "crates/solace-core/tests/transactions.rs": {
+        "mode": "100644",
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      "crates/solace-core/tests/transactions_independent.rs": {
+        "mode": "100644",
+        "blob": "3682d451902b5af231a0324ab5aa0ad3f1b84136",
+        "bytes": 28825,
+        "sha256": "b822c7bf3bee61d4e9adafd2929279b32c8341e5e4e2339db706bca5b6eda5c1"
+      },
+      "crates/solace-core/tests/selection_mapping.rs": {
+        "mode": "100644",
+        "blob": "e19f8bfa21e97890bf198230eff8f9436e501d1d",
+        "bytes": 13352,
+        "sha256": "bc73081112300161d73b7f9ca240a2348ea24e6901012e840824f817f969f39e"
+      },
+      "crates/solace-core/tests/undo.rs": {
+        "mode": "100644",
+        "blob": "ce24f26ed64a293fa7014bc8b1e8c00832604334",
+        "bytes": 30223,
+        "sha256": "bdf911814180e1450f49df18f1bc2325ed1efb68c8d8e7d6bcc5bcd4bb1803f4"
+      },
+      "crates/solace-core/tests/projected_revision_maps.rs": {
+        "mode": "100644",
+        "blob": "880b71de8f96a55dd7896716886e57621d33a6ba",
+        "bytes": 25040,
+        "sha256": "bba5cc4370ff6075fe02b3a1a235fc7925d96d125e8fd6edd1fca40154e4e44c"
+      }
+    },
+    "incomingChangedPathCount": 38,
+    "incomingAndFeaturePathsDisjoint": true,
+    "measured": {
+      "commit": "d4eb76a975d9697651f0a5a34c2ba109cb99c14b",
+      "tree": "3fb87e1f415acd3bd966eed2b7f05cfc05da52b2",
+      "parents": [
+        "91a8268e9bf243d503a2905d07792a652e9ff58a"
+      ]
+    },
+    "measuredOwnedRoles": {
+      "crates/solace-core/src/content_constraints.rs": {
+        "mode": "100644",
+        "blob": "8834a1c7610b6ec188cf3b82ce5a99c6792adad9",
+        "bytes": 27803,
+        "sha256": "c720bbb6f94157404c1e5efa187481f7fe0a4a8700662020c8694981ff2d95a4"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "mode": "100644",
+        "blob": "1f4175ea2d82d3420d46fabb626ba71edb7b1fee",
+        "bytes": 3118,
+        "sha256": "0a33ece380b3dda13971fea8592830ad4a9a4ad618a14d2c7fda017a544a471b"
+      },
+      "crates/solace-core/src/wrap_lift.rs": {
+        "mode": "100644",
+        "blob": "90619de98c846642daa4ec25e61bf846b7af4204",
+        "bytes": 10071,
+        "sha256": "d972f4b26c31e047c977d9215affbf2e89ce9bcfc26e100b69b3dabef02fe27f"
+      },
+      "crates/solace-core/tests/wrap_lift.rs": {
+        "mode": "100644",
+        "blob": "dc406736a766214a89ad8a7b9a669b4457901a83",
+        "bytes": 44865,
+        "sha256": "a37bdb603ec476e12c2f0050cf6d4d41dfdfff55fb15e9b1d8b90fdbc9c7543f"
+      }
+    },
+    "measuredCore95RolePins": {
+      "crates/solace-core/Cargo.toml": {
+        "mode": "100644",
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "crates/solace-core/benches/engine_cost.rs": {
+        "mode": "100644",
+        "blob": "160bf42d756100b6b653d16e5aeb2aed8760c16b",
+        "bytes": 6621,
+        "sha256": "2c347d6b0d07f0bb1b132b93814a947d47f93d50b9a2ef780808aafe0d169eaf"
+      },
+      "crates/solace-core/benches/engine_cost/fixture.rs": {
+        "mode": "100644",
+        "blob": "cb0d3aaaab4d5b0948026faedf6baa675efcb955",
+        "bytes": 18186,
+        "sha256": "1c6fde1c17eb74aab9049cf13345c30ffdc41807db7acf56f661351b985731af"
+      },
+      "crates/solace-core/benches/long_text_storage.rs": {
+        "mode": "100644",
+        "blob": "c9682172414a0422f87459ef45271d8cea1105c1",
+        "bytes": 1052,
+        "sha256": "fdbf94241e345d498209df3f5928b9b509f8fc182e98a6181beded77d05e9338"
+      },
+      "crates/solace-core/src/block_deletion.rs": {
+        "mode": "100644",
+        "blob": "7d5ec4ba433233f37f5a707f9c3b5dc0fdae89e1",
+        "bytes": 2907,
+        "sha256": "df7e8486ad8b1d3792a98c0d61648a58e1429eecf6e9c9b94f5fdb3f40a7772e"
+      },
+      "crates/solace-core/src/block_insertion.rs": {
+        "mode": "100644",
+        "blob": "f4389d02925864a9d46d704ffb5a96ad99e7acff",
+        "bytes": 36104,
+        "sha256": "118f2485c08e5f7a1c34fd21b6caa3b77ca8697644e5dfafed2a933889149de2"
+      },
+      "crates/solace-core/src/block_join.rs": {
+        "mode": "100644",
+        "blob": "09eeddda6756faf342d5d8e75dc85250c1fe147e",
+        "bytes": 5840,
+        "sha256": "0124ad77282ad178b0880d7f3bc591d1a379f2dc0c62b287d6c8be210edfbaaa"
+      },
+      "crates/solace-core/src/block_moves.rs": {
+        "mode": "100644",
+        "blob": "ce8ec3b225bfb8186c32e71bc9ba795437e5ec11",
+        "bytes": 2410,
+        "sha256": "fd88f1724445ed81b508e9b1717809930e0e325905f322133cbece9ac34b1467"
+      },
+      "crates/solace-core/src/block_schema.rs": {
+        "mode": "100644",
+        "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+        "bytes": 31494,
+        "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+      },
+      "crates/solace-core/src/block_split.rs": {
+        "mode": "100644",
+        "blob": "c3d2e6806c42917fe7d22a743b6e7a368330147a",
+        "bytes": 7231,
+        "sha256": "d3eed5b5f3e36728af4228c1937145a785c241e4ce4d9377e6f38cc57ade102b"
+      },
+      "crates/solace-core/src/block_store.rs": {
+        "mode": "100644",
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "crates/solace-core/src/change_sets.rs": {
+        "mode": "100644",
+        "blob": "29776313dc98525c037bf73b2cbfd1eb0ca72d11",
+        "bytes": 26335,
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      "crates/solace-core/src/change_sets/fixture_trace.rs": {
+        "mode": "100644",
+        "blob": "0ea6cb938f218e802f2f4305ec94cb1c09c52f37",
+        "bytes": 18533,
+        "sha256": "e11245c4e43164430f8950d069eec53513fc33ca7e6baac246f5bb05be5c56ec"
+      },
+      "crates/solace-core/src/content_constraints.rs": {
+        "mode": "100644",
+        "blob": "8834a1c7610b6ec188cf3b82ce5a99c6792adad9",
+        "bytes": 27803,
+        "sha256": "c720bbb6f94157404c1e5efa187481f7fe0a4a8700662020c8694981ff2d95a4"
+      },
+      "crates/solace-core/src/document_queries.rs": {
+        "mode": "100644",
+        "blob": "c2cb32fdf06ab64d14e28b43c6e37a3e1eb95c30",
+        "bytes": 20952,
+        "sha256": "dcb110dd5588dc6c0190c1dd06e1854b15e8ca3a4cae1049a3d4bef19d1a213d"
+      },
+      "crates/solace-core/src/guarded_session.rs": {
+        "mode": "100644",
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      "crates/solace-core/src/lib.rs": {
+        "mode": "100644",
+        "blob": "1f4175ea2d82d3420d46fabb626ba71edb7b1fee",
+        "bytes": 3118,
+        "sha256": "0a33ece380b3dda13971fea8592830ad4a9a4ad618a14d2c7fda017a544a471b"
+      },
+      "crates/solace-core/src/mark_edits.rs": {
+        "mode": "100644",
+        "blob": "7eeca47dec50f09883db7c23bab3e8c63f037713",
+        "bytes": 4401,
+        "sha256": "884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2"
+      },
+      "crates/solace-core/src/model.rs": {
+        "mode": "100644",
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "crates/solace-core/src/projection_budget.rs": {
+        "mode": "100644",
+        "blob": "9b8c2b6dedee11cdcb3c871acbe0a6609a6e7779",
+        "bytes": 23161,
+        "sha256": "6cda7129b0e160e544f5017792eff3c71e77c0bef66252de946ecb0cc113009e"
+      },
+      "crates/solace-core/src/property_edits.rs": {
+        "mode": "100644",
+        "blob": "3827fc20f8afc7a0a0ac0ab349eaf14b4491661b",
+        "bytes": 9923,
+        "sha256": "dfe33cc18ec4b5ddbbcd7aabe86fe093f3cad16125b07b6040eb2a3b35e290b7"
+      },
+      "crates/solace-core/src/public_errors.rs": {
+        "mode": "100644",
+        "blob": "c2b269f3143487f17219e127b301a785c745f003",
+        "bytes": 27401,
+        "sha256": "c9c7e0566d885f80c66b747d146e59e598d6c77dfdf44473524d43372d486437"
+      },
+      "crates/solace-core/src/redo.rs": {
+        "mode": "100644",
+        "blob": "7f33d9f26597c96e3d755674f0670210dbbf50a4",
+        "bytes": 1271,
+        "sha256": "2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6"
+      },
+      "crates/solace-core/src/revision_maps.rs": {
+        "mode": "100644",
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "crates/solace-core/src/rich_text.rs": {
+        "mode": "100644",
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "crates/solace-core/src/selection_mapping.rs": {
+        "mode": "100644",
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "crates/solace-core/src/snapshot.rs": {
+        "mode": "100644",
+        "blob": "3ef1ed468aa88e76b7850d5c00137b3c7b862394",
+        "bytes": 1911,
+        "sha256": "4616b1cc780d78208611732eccefb2fff44cbf4a4bbf479c7ca259a1dbe7face"
+      },
+      "crates/solace-core/src/text_edits.rs": {
+        "mode": "100644",
+        "blob": "517e4dc9d3929c737911ef26f4fb9492028ff6f8",
+        "bytes": 9660,
+        "sha256": "8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953"
+      },
+      "crates/solace-core/src/text_offsets.rs": {
+        "mode": "100644",
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "crates/solace-core/src/transaction_error.rs": {
+        "mode": "100644",
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "crates/solace-core/src/transaction_handoff.rs": {
+        "mode": "100644",
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "crates/solace-core/src/transaction_input.rs": {
+        "mode": "100644",
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      "crates/solace-core/src/transaction_metadata.rs": {
+        "mode": "100644",
+        "blob": "4f442af647473a9f8828754f7e346d035830504f",
+        "bytes": 10257,
+        "sha256": "263e0fb11bad941ef1f341e57c38c842618d837463c7dd32d2ad1523dabf2b5c"
+      },
+      "crates/solace-core/src/transactions.rs": {
+        "mode": "100644",
+        "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+        "bytes": 34911,
+        "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+      },
+      "crates/solace-core/src/transactions/history_stress_fixture.rs": {
+        "mode": "100644",
+        "blob": "61296bd2f4a208bd729714d2f351bd576168b17a",
+        "bytes": 34083,
+        "sha256": "7d897dcab6699e329d3ff4b4e6cd03ffa6a689ef2af85fcf05ae8f8d407c3ddc"
+      },
+      "crates/solace-core/src/tree_validation.rs": {
+        "mode": "100644",
+        "blob": "dc537dca6f8cf950af0b64d272920a5eb4499f83",
+        "bytes": 6558,
+        "sha256": "512f7df44187a118c88f857ed1a04c87508a073886495de5e54a11d68ff33333"
+      },
+      "crates/solace-core/src/undo.rs": {
+        "mode": "100644",
+        "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+        "bytes": 40970,
+        "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+      },
+      "crates/solace-core/src/wrap_lift.rs": {
+        "mode": "100644",
+        "blob": "90619de98c846642daa4ec25e61bf846b7af4204",
+        "bytes": 10071,
+        "sha256": "d972f4b26c31e047c977d9215affbf2e89ce9bcfc26e100b69b3dabef02fe27f"
+      },
+      "crates/solace-core/tests/block_deletion.rs": {
+        "mode": "100644",
+        "blob": "38d0bf72d2a44153fd79caadea7e47d75619da40",
+        "bytes": 19305,
+        "sha256": "e5e9a003823b549f565a74518ee6d265a8cfc52412ce89091e5a83621243e88f"
+      },
+      "crates/solace-core/tests/block_insertion.rs": {
+        "mode": "100644",
+        "blob": "7d6830946fd6784250f5992bd986435131121e10",
+        "bytes": 14149,
+        "sha256": "76ac2cff964eb09c6009afc3b74f45e97549df0297754565c55cbde387c30153"
+      },
+      "crates/solace-core/tests/block_join.rs": {
+        "mode": "100644",
+        "blob": "ca74751b039cb7f646af7fd101797681b0a2c320",
+        "bytes": 23153,
+        "sha256": "dda9ff7e9a30786c8f436e9c66897d2bcfb2a4b6a32c7f136df29c106b1c23de"
+      },
+      "crates/solace-core/tests/block_moves.rs": {
+        "mode": "100644",
+        "blob": "18bbd8946bce4bebbd88c26177a1a813a9cf216d",
+        "bytes": 17165,
+        "sha256": "185be00a6366b83125cdd20e9c557ea0f9c07c1af8e3a0b3d87f14c8b4cebc04"
+      },
+      "crates/solace-core/tests/block_schema.rs": {
+        "mode": "100644",
+        "blob": "ef3e69018910a08fd6b33b586e551364a4e048be",
+        "bytes": 25985,
+        "sha256": "7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b"
+      },
+      "crates/solace-core/tests/block_split.rs": {
+        "mode": "100644",
+        "blob": "1e89d8e899bb1fe3387a16936bdfac038e710b2c",
+        "bytes": 20673,
+        "sha256": "6646da0f96d1da8f0e4aa9c0b6a39a45e4bf390013719adcaf1fac90d98fb536"
+      },
+      "crates/solace-core/tests/block_store.rs": {
+        "mode": "100644",
+        "blob": "38403e895b822ba6f65821815eb71b179e24f77e",
+        "bytes": 10606,
+        "sha256": "06330a4eb423493088154f867046e42baf788bee4430de99314b59fd0347a860"
+      },
+      "crates/solace-core/tests/change_sets.rs": {
+        "mode": "100644",
+        "blob": "f6a907812cca342c446aaea08619a63f4fa59d62",
+        "bytes": 21072,
+        "sha256": "6998678f98dcdebe7c1386b1c90add20c3b7005b72d4f3036ef0335a7c5f2acb"
+      },
+      "crates/solace-core/tests/content_constraints.rs": {
+        "mode": "100644",
+        "blob": "dc69d0dd975af87da88b0c9fe62fe6538a7d5be7",
+        "bytes": 67179,
+        "sha256": "9d1a0924683d090c71d205e6135f110806e54af5a588b7db6ed14a91276240f1"
+      },
+      "crates/solace-core/tests/document_queries.rs": {
+        "mode": "100644",
+        "blob": "be81cc00f00ebade6cec4a635c31cae4876b7cba",
+        "bytes": 49261,
+        "sha256": "8f89a8bce3a5cd7079370331f176646d7e67abadefff4a90adb02c8b2cbad13e"
+      },
+      "crates/solace-core/tests/evidence/content-constraints-v1/README.md": {
+        "mode": "100644",
+        "blob": "78e797685c1dd829e7ed92f6247337bf0a79b8f4",
+        "bytes": 9136,
+        "sha256": "df22fdea4f0115022944c86c708bc9dc3b7878325b4421345d376327c47fb8bb"
+      },
+      "crates/solace-core/tests/evidence/content-constraints-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "625b1f7d93fd2d6fe00dd37a952418a7aa9d3939",
+        "bytes": 103186,
+        "sha256": "4f3469cb9541fddc68135f414c23bda06f00af5500f1c0951f9a0396b2c14f80"
+      },
+      "crates/solace-core/tests/evidence/document-queries-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "2c01c154c0fcf80c8eeb3fcd13c7f96c29ab57dd",
+        "bytes": 37955,
+        "sha256": "c4cb3ce24cb48d8bd626705a3842ae86f0335b5956b166e862cf7f4dab7bd7d7"
+      },
+      "crates/solace-core/tests/evidence/operation-replay-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "233d2109889af4191994823edcc13f3ff5d22124",
+        "bytes": 87735,
+        "sha256": "5b21b1e76c8b67b1c36e210231cb5023bbfc306a9d1cc7c574175dae104a6b21"
+      },
+      "crates/solace-core/tests/evidence/projected-revision-maps-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "ac145d7110c878675b8e52b87d7d1978d5dd9d88",
+        "bytes": 51930,
+        "sha256": "2571a68cd688aa7ec1657264e5192fdda2f09bb7cb90b5e9e12214bb468c863b"
+      },
+      "crates/solace-core/tests/evidence/revision-maps-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "d50c204f37ab736949b6c70826e7732876990f5d",
+        "bytes": 34741,
+        "sha256": "92783802ec38b70074326b7b5fafa9682798eba9a1e7465b0275cd24e17f0375"
+      },
+      "crates/solace-core/tests/evidence/transaction-metadata-v1/independent-bank-v1.json": {
+        "mode": "100644",
+        "blob": "b6655694acc8fd5c260eae5a2f8a2bc17b86fadc",
+        "bytes": 28892,
+        "sha256": "5e1ce5d620f9bf07bdaa373f0c9df015c98726c8faae7c2e7ff387ce9af332ef"
+      },
+      "crates/solace-core/tests/evidence/transaction-metadata-v1/qualification.json": {
+        "mode": "100644",
+        "blob": "c921c454f47c9273706879912fa1a90c87f5dbf0",
+        "bytes": 33716,
+        "sha256": "94c6637c3103bb5d1603dff64982d7cd063548ac02f4e1488eaf88a603429eb1"
+      },
+      "crates/solace-core/tests/guarded_session.rs": {
+        "mode": "100644",
+        "blob": "b41176dcee9b9adceea1c9d523759d05bbdf0ab9",
+        "bytes": 7691,
+        "sha256": "25f5ad26bdd85d7d36fa0a599eef3baf720788f056d5be103024a6da22ec67c9"
+      },
+      "crates/solace-core/tests/malformed_input.rs": {
+        "mode": "100644",
+        "blob": "b04301355e328b2115105f71600a71acc5094423",
+        "bytes": 25795,
+        "sha256": "e3d15b4665d4174e1bf4ccc874250a76983f8794113328c97c3aa15bfe1ad27c"
+      },
+      "crates/solace-core/tests/mark_edits.rs": {
+        "mode": "100644",
+        "blob": "b38cbdc0b7f989705b9781f3fbd794194410816b",
+        "bytes": 13724,
+        "sha256": "dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e"
+      },
+      "crates/solace-core/tests/model.rs": {
+        "mode": "100644",
+        "blob": "16d8be123d61bfd37ec741b27348db7e26bbef7c",
+        "bytes": 10730,
+        "sha256": "32677560c5ebd07d777d6fecd8ab8d694757bafc1c04a9a2636057af1adf7982"
+      },
+      "crates/solace-core/tests/operation_replay.rs": {
+        "mode": "100644",
+        "blob": "44539d860f2afe3ef1d4bb188a988b9d054464b4",
+        "bytes": 36827,
+        "sha256": "7864e29ede952337b4f11e29062c13f989e9e84db5b1af43e89ab226807c78fc"
+      },
+      "crates/solace-core/tests/projected_history.rs": {
+        "mode": "100644",
+        "blob": "b30c6130a22d2ca2d0a5bbefde276fcc124aeb0f",
+        "bytes": 23748,
+        "sha256": "829ccfadbe74c9dfb1d24aceee71116b21d7cb96401bc8eeae71b27f47166617"
+      },
+      "crates/solace-core/tests/projected_revision_maps.rs": {
+        "mode": "100644",
+        "blob": "880b71de8f96a55dd7896716886e57621d33a6ba",
+        "bytes": 25040,
+        "sha256": "bba5cc4370ff6075fe02b3a1a235fc7925d96d125e8fd6edd1fca40154e4e44c"
+      },
+      "crates/solace-core/tests/projection_budget.rs": {
+        "mode": "100644",
+        "blob": "142720cf64e8ecc888540783d19bc971e4c1f112",
+        "bytes": 11965,
+        "sha256": "5f260da26802a2a314ce448cd5f79ef4a181cd972e820b457906e5398b423617"
+      },
+      "crates/solace-core/tests/property_edits.rs": {
+        "mode": "100644",
+        "blob": "6513408a29e4e293c1130b375ce81068c51b2006",
+        "bytes": 13769,
+        "sha256": "97660ba8badec476bdce0d9371749e62e922fbbe5dd18f868f0d9b510afb6843"
+      },
+      "crates/solace-core/tests/public_errors.rs": {
+        "mode": "100644",
+        "blob": "52e17f1b3ff4ffebf7e1ed00ba1501678641ef91",
+        "bytes": 22580,
+        "sha256": "8278243ac717902812cded7ffe03baf568771cb689ccbbdd3124442bc134d520"
+      },
+      "crates/solace-core/tests/redo.rs": {
+        "mode": "100644",
+        "blob": "08d7c32a61a418bfd3feefdcfe0fe7140ec51ae8",
+        "bytes": 41864,
+        "sha256": "21f8aadd31fed62098432c876a6fb4077eaa760696ef7660d9003b8c0542f6ae"
+      },
+      "crates/solace-core/tests/revision_maps.rs": {
+        "mode": "100644",
+        "blob": "32b83bb90bbd41f1f82f5b16496d56f90edb8c3e",
+        "bytes": 25510,
+        "sha256": "c350b58428c8cd7434299f0dd123069633bf87739075c11694c8bc5d9e4e7e2b"
+      },
+      "crates/solace-core/tests/rich_text.rs": {
+        "mode": "100644",
+        "blob": "89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2",
+        "bytes": 9300,
+        "sha256": "78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5"
+      },
+      "crates/solace-core/tests/selection_fixtures/mod.rs": {
+        "mode": "100644",
+        "blob": "7d32f92bcb738e043bdbbc38264a1a7121722461",
+        "bytes": 51634,
+        "sha256": "dfb0ab012cc79b4b1a0124f98a096d23e014ffee15752b235ea313b21d92c799"
+      },
+      "crates/solace-core/tests/selection_mapping.rs": {
+        "mode": "100644",
+        "blob": "e19f8bfa21e97890bf198230eff8f9436e501d1d",
+        "bytes": 13352,
+        "sha256": "bc73081112300161d73b7f9ca240a2348ea24e6901012e840824f817f969f39e"
+      },
+      "crates/solace-core/tests/selection_oracle.rs": {
+        "mode": "100644",
+        "blob": "9d84a90fac6c9532f60119ad431adf64b37e4a04",
+        "bytes": 23118,
+        "sha256": "55709cb39f8f7d4a468003f63027e7ecd60620bda2ac829ce7a8b6cd1fa5aed5"
+      },
+      "crates/solace-core/tests/snapshot.rs": {
+        "mode": "100644",
+        "blob": "87b2f6ef7132e9c186e430d397db2b5065ce0fc9",
+        "bytes": 24992,
+        "sha256": "e14672161a4d8127c96919e83c79f89c3a6c34ea4b4f7144ccf1b14922bf61b5"
+      },
+      "crates/solace-core/tests/snapshot_history_recovery_independent.rs": {
+        "mode": "100644",
+        "blob": "b694a0caacdc81559907d9d170ce6785e8c9da9b",
+        "bytes": 19683,
+        "sha256": "5571feabc7c7ec1a2ee2acecb495c3e0d822899c53cf8ff90fcddc0bb28fcea7"
+      },
+      "crates/solace-core/tests/support/operation_replay_candidate.rs": {
+        "mode": "100644",
+        "blob": "7bfe465b50938560061d0b84446319bc56de87a0",
+        "bytes": 19424,
+        "sha256": "8bad595c2dc29cfd6294fcbe703a0e2f0f51598145438d434582c52bc4bc3175"
+      },
+      "crates/solace-core/tests/text_edits.rs": {
+        "mode": "100644",
+        "blob": "f82f0348b52915d5db05d856927cf0175d0dd1bd",
+        "bytes": 15478,
+        "sha256": "47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed"
+      },
+      "crates/solace-core/tests/text_offsets.rs": {
+        "mode": "100644",
+        "blob": "53c98dac19ccd1203507a65aafc287f90bc930d3",
+        "bytes": 9332,
+        "sha256": "52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25"
+      },
+      "crates/solace-core/tests/text_storage_study.rs": {
+        "mode": "100644",
+        "blob": "f91cd8c6f2ac3d3554333ff57fe10b9fa25d15dd",
+        "bytes": 819,
+        "sha256": "1cdc9fae19b690600e486536261ec65626bfc87f426f1e5c69bcfa4bd35feb33"
+      },
+      "crates/solace-core/tests/text_storage_study_fixtures/candidate.rs": {
+        "mode": "100644",
+        "blob": "60ed419576e842d5db3d35308e2f1f7cee65e5e6",
+        "bytes": 6941,
+        "sha256": "a2fb2a1bf13538bff4d0bb1cede2c5553f8520d21a2e68a0fada63f8cc4782c3"
+      },
+      "crates/solace-core/tests/text_storage_study_fixtures/mod.rs": {
+        "mode": "100644",
+        "blob": "1f14b2abe073999d7e8b33cc04e8279d7da5a78c",
+        "bytes": 16591,
+        "sha256": "4a9f6ea34bdd45f977c8b1b8c031ef8137bf76123ae6910ce50a499a6f106a59"
+      },
+      "crates/solace-core/tests/trace_replay.rs": {
+        "mode": "100644",
+        "blob": "d284471c5d3bbe5909f10594a21a04911b062282",
+        "bytes": 41481,
+        "sha256": "6b53ddd11f2b53b065ca2348b9a2405f87ad2d676d511f3a54c06bfa2b68cf74"
+      },
+      "crates/solace-core/tests/trace_replay_fixtures/README.md": {
+        "mode": "100644",
+        "blob": "3234e4d41f22c472dcb8caebe66c554748e40ea3",
+        "bytes": 4540,
+        "sha256": "b99933e0fab85a2f90e677cbeca8b4a15c13cd74031b9d0aba0a16b98d04224c"
+      },
+      "crates/solace-core/tests/trace_replay_fixtures/inputs.rs": {
+        "mode": "100644",
+        "blob": "17bde68fe2a16936c3d00b63e96d0b7221b7b43a",
+        "bytes": 5824,
+        "sha256": "6dcf6add189d12b79513a2014b537a1107b14b8f416fd7baec61a3ea03c049bf"
+      },
+      "crates/solace-core/tests/trace_replay_fixtures/manifest-v1.json": {
+        "mode": "100644",
+        "blob": "2f5a79bd41764d71347351fa587a8ed2619463db",
+        "bytes": 3115,
+        "sha256": "f54e84fe264c86280eb8667935f68bc393ac020e3dd25e83abd824f1890769c5"
+      },
+      "crates/solace-core/tests/trace_replay_fixtures/mod.rs": {
+        "mode": "100644",
+        "blob": "ba37a1e2d3587bb455489318ab808a52d0bf08b3",
+        "bytes": 9341,
+        "sha256": "fc0ee0dc35a6295608605751862c84530b79a48f89906948a9a3b7393dcc0941"
+      },
+      "crates/solace-core/tests/transaction_handoff_retention.rs": {
+        "mode": "100644",
+        "blob": "b26b36cc5bc53be1e4bb57cfb38a14d980b96fed",
+        "bytes": 8356,
+        "sha256": "d39fdb3a68350ade10567e19ff50ee9b154c77b9c6ba13d8f90b5fdee2502848"
+      },
+      "crates/solace-core/tests/transaction_input.rs": {
+        "mode": "100644",
+        "blob": "5757d5901b3878da4c5355adce60707dd7ddda2f",
+        "bytes": 9558,
+        "sha256": "c3f165322a7579f082ae7cc318860fcace66c169d93f8cbe3558c42f1e9b19ea"
+      },
+      "crates/solace-core/tests/transaction_metadata.rs": {
+        "mode": "100644",
+        "blob": "2c726dac2cb3e239158dfb713fd7941aa6c59100",
+        "bytes": 26919,
+        "sha256": "fa90203ea32e04d4818dacbbe4d4fdb6c18530341d500d0f4b7c20a844078dc7"
+      },
+      "crates/solace-core/tests/transactions.rs": {
+        "mode": "100644",
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      "crates/solace-core/tests/transactions_independent.rs": {
+        "mode": "100644",
+        "blob": "3682d451902b5af231a0324ab5aa0ad3f1b84136",
+        "bytes": 28825,
+        "sha256": "b822c7bf3bee61d4e9adafd2929279b32c8341e5e4e2339db706bca5b6eda5c1"
+      },
+      "crates/solace-core/tests/transactions_structural_independent.rs": {
+        "mode": "100644",
+        "blob": "44ad43eff2323f83ed2a30dd02279ba14aa3e1b9",
+        "bytes": 17723,
+        "sha256": "e7dbd788e309adc27c58b3b6f461ebcef036421ab8b0c0f6fa7a828d793d59e0"
+      },
+      "crates/solace-core/tests/tree_validation.rs": {
+        "mode": "100644",
+        "blob": "cd03c5f91ede080b62665de8fa96e9d0111a480d",
+        "bytes": 6991,
+        "sha256": "dc8741ba659fd49f3bf1c76544f3e41b86d391171d29290dd3797509ea61c563"
+      },
+      "crates/solace-core/tests/undo.rs": {
+        "mode": "100644",
+        "blob": "ce24f26ed64a293fa7014bc8b1e8c00832604334",
+        "bytes": 30223,
+        "sha256": "bdf911814180e1450f49df18f1bc2325ed1efb68c8d8e7d6bcc5bcd4bb1803f4"
+      },
+      "crates/solace-core/tests/undo_group_extension_independent.rs": {
+        "mode": "100644",
+        "blob": "e58a0c02792e56aca5f12915b963d21caf06ef91",
+        "bytes": 6380,
+        "sha256": "5d91fd99eed025d54901d49ddcdb2551196eb6a2324a8ece8b465bc0bd027682"
+      },
+      "crates/solace-core/tests/wrap_lift.rs": {
+        "mode": "100644",
+        "blob": "dc406736a766214a89ad8a7b9a669b4457901a83",
+        "bytes": 44865,
+        "sha256": "a37bdb603ec476e12c2f0050cf6d4d41dfdfff55fb15e9b1d8b90fdbc9c7543f"
+      }
+    },
+    "orderedMeasuredSlices": [
+      {
+        "commit": "b846be191792388f355878b61409ce4eae49c160",
+        "tree": "5801ae258d595037bd9659122fe1854545859f9f",
+        "parents": [
+          "4387fd455eb32dedd494766de38b1a48c2929c2f"
+        ],
+        "message": "test(core): specify native schema-checked sibling wrap and lift [CORE-037]",
+        "changed": {
+          "crates/solace-core/tests/wrap_lift.rs": {
+            "mode": "100644",
+            "blob": "7856245caa493edf13697fe3c8be548e0fe1d3f1",
+            "bytes": 42572,
+            "sha256": "ebc2b75bb83fe9d24284b8b42b14cb1c99f605552152d55c54d920d644036528"
+          }
+        }
+      },
+      {
+        "commit": "3c057f6d6848d7319c0ce03de9e97f4bf5d8554c",
+        "tree": "026b81214530a100d2d5c98f576ea43657ee7859",
+        "parents": [
+          "b846be191792388f355878b61409ce4eae49c160"
+        ],
+        "message": "test(core): retain observed native wrap and lift witness values [CORE-037]",
+        "changed": {
+          "crates/solace-core/tests/wrap_lift.rs": {
+            "mode": "100644",
+            "blob": "7535633b391eb2dc9d8c4b8579d50f050481ef29",
+            "bytes": 44853,
+            "sha256": "62457b1f4976594775a7c5f6acda9d9e00303dcbc04495c451847723a7b9dadb"
+          }
+        }
+      },
+      {
+        "commit": "91a8268e9bf243d503a2905d07792a652e9ff58a",
+        "tree": "1a79b2d7dc271d296fedf92938325bbf65f63369",
+        "parents": [
+          "3c057f6d6848d7319c0ce03de9e97f4bf5d8554c"
+        ],
+        "message": "feat(core): compose checked sibling wrap and lift commands [CORE-037]",
+        "changed": {
+          "crates/solace-core/src/content_constraints.rs": {
+            "mode": "100644",
+            "blob": "8834a1c7610b6ec188cf3b82ce5a99c6792adad9",
+            "bytes": 27803,
+            "sha256": "c720bbb6f94157404c1e5efa187481f7fe0a4a8700662020c8694981ff2d95a4"
+          },
+          "crates/solace-core/src/lib.rs": {
+            "mode": "100644",
+            "blob": "1f4175ea2d82d3420d46fabb626ba71edb7b1fee",
+            "bytes": 3118,
+            "sha256": "0a33ece380b3dda13971fea8592830ad4a9a4ad618a14d2c7fda017a544a471b"
+          },
+          "crates/solace-core/src/wrap_lift.rs": {
+            "mode": "100644",
+            "blob": "90619de98c846642daa4ec25e61bf846b7af4204",
+            "bytes": 10071,
+            "sha256": "d972f4b26c31e047c977d9215affbf2e89ce9bcfc26e100b69b3dabef02fe27f"
+          }
+        }
+      },
+      {
+        "commit": "d4eb76a975d9697651f0a5a34c2ba109cb99c14b",
+        "tree": "3fb87e1f415acd3bd966eed2b7f05cfc05da52b2",
+        "parents": [
+          "91a8268e9bf243d503a2905d07792a652e9ff58a"
+        ],
+        "message": "test(core): group literal wrap lift state expectation [CORE-037]",
+        "changed": {
+          "crates/solace-core/tests/wrap_lift.rs": {
+            "mode": "100644",
+            "blob": "dc406736a766214a89ad8a7b9a669b4457901a83",
+            "bytes": 44865,
+            "sha256": "a37bdb603ec476e12c2f0050cf6d4d41dfdfff55fb15e9b1d8b90fdbc9c7543f"
+          }
+        }
+      }
+    ],
+    "actualWorkingSourceEqualsGit": true,
+    "bothLocks": {
+      "Cargo.lock": {
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      }
+    }
+  },
+  "independentExpectedBank": {
+    "relativePath": "independent-bank-v1.json",
+    "bytes": 40820,
+    "sha256": "573b0217044e7e60ba7d7b0fea440c8c015d15b500b2a4e34474cfeca221deaa",
+    "status": "Original independent expected-only, no runtime; exact unmodified bytes before test-first RED. Includes 6 supplemental positives, 27 typed refusals, 6 count controls, primary 7 steps. Expected literals kept separate from original actual marker output."
+  },
+  "trueHistoricalTestFirstRed": {
+    "source": {
+      "commit": "b846be191792388f355878b61409ce4eae49c160",
+      "tree": "5801ae258d595037bd9659122fe1854545859f9f",
+      "parents": [
+        "4387fd455eb32dedd494766de38b1a48c2929c2f"
+      ]
+    },
+    "status": "Fail as expected: true missing module and missing methods before implementation",
+    "exit": 101,
+    "exitRaw": {
+      "bytes": 4,
+      "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+    },
+    "rawLog": {
+      "bytes": 1987,
+      "sha256": "c823815da71ac6686faf4d1f22861aa809273ab7a4f624df7710c88faafe98d2"
+    },
+    "rawTextRetention": "digest-only: contains absolute executor/build path; selected exact compiler diagnostic lines below",
+    "actualDiagnosticLines": [
+      "error[E0432]: unresolved import `solace_core::wrap_lift`\n",
+      "error[E0599]: no method named `wrap_range` found for mutable reference `&mut ConstrainedTransactionSession` in the current scope\n",
+      "error[E0599]: no method named `wrap_range` found for mutable reference `&mut TransactionSession` in the current scope\n",
+      "error[E0599]: no method named `lift_range` found for mutable reference `&mut ConstrainedTransactionSession` in the current scope\n",
+      "error[E0599]: no method named `lift_range` found for mutable reference `&mut TransactionSession` in the current scope\n"
+    ],
+    "sourceBefore": {
+      "bytes": 222870,
+      "sha256": "da0a73a68172d59821e0901b30e6cee177e55b069562b1ef2d76ec105fc9c902"
+    },
+    "sourceAfter": {
+      "bytes": 222870,
+      "sha256": "da0a73a68172d59821e0901b30e6cee177e55b069562b1ef2d76ec105fc9c902"
+    },
+    "locksBefore": {
+      "bytes": 152,
+      "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+    },
+    "locksAfter": {
+      "bytes": 152,
+      "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+    }
+  },
+  "testOnlyBeforeGreen": {
+    "markerEnrichment": "3c057f6d6848d7319c0ce03de9e97f4bf5d8554c",
+    "tupleGrouping": "d4eb76a975d9697651f0a5a34c2ba109cb99c14b",
+    "note": "Observed-value output enrichment only; exact same fixtures/inputs/assertions. Static prospective test helper argument grouping for strict hygiene, no prior actual Clippy failure. Both independently reviewed."
+  },
+  "tools": {
+    "approvedToolchainReceipt": {
+      "bytes": 4586,
+      "sha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464"
+    },
+    "rustcExact": "rustc 1.101.0 (4fe83d837 2026-12-22)\nbinary: rustc\ncommit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25\ncommit-date: 2026-12-22\nhost: x86_64-unknown-linux-gnu\nrelease: 1.101.0\nLLVM version: 23.1.8",
+    "cargoExact": "cargo 1.101.0 (6b5fa4792 2026-12-16)\nrelease: 1.101.0\ncommit-hash: 6b5fa4792519f6f5da5af5cc67d7f00ae8170532\ncommit-date: 2026-12-16\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]",
+    "sixActuallyPinnedNativeExecutables": {
+      "rustc": {
+        "bytes": 646312,
+        "sha256": "f7e796f38a878f4be6f05a8cea03f77e5eee535c0a0746589d6f93d1a534526b"
+      },
+      "cargo": {
+        "bytes": 36719680,
+        "sha256": "94932ba64f36893d35c9045b92e0e2412dd99f2d088af9398e5e44bbb347278b"
+      },
+      "rustfmt": {
+        "bytes": 5405816,
+        "sha256": "5cc7f3cccc23e824c5e52a6748ed87e3869f62e666435df26bd36cac71389b95"
+      },
+      "cargo-clippy": {
+        "bytes": 1212216,
+        "sha256": "4d0451012dd30ba837a2fc9d310068fea3fb109d936612e4000aca5dc12ce647"
+      },
+      "clippy-driver": {
+        "bytes": 15857152,
+        "sha256": "11d16ffacd8353ef9cbb4b9a756c527760bb438da75bb921117caf776b21aad2"
+      },
+      "rustdoc": {
+        "bytes": 12645816,
+        "sha256": "d58896be01c8a25d27dfa8968cc04100b2f6051b3c70ec28d6b50f13ca59e088"
+      }
+    },
+    "nativeTestExecutable": {
+      "format": "ELF",
+      "bytes": 18716432,
+      "sha256": "b046e350d645ec8b8870d8c02b11b0b699b65b4798f0049bbec12e767abebc81",
+      "retainedAs": "digest-only, no executable bytes in repository"
+    },
+    "actual20PhysicalLockedArchives": [
+      {
+        "archive": "block-buffer-0.12.3.crate",
+        "bytes": 16321,
+        "sha256": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+      },
+      {
+        "archive": "bumpalo-3.20.4.crate",
+        "bytes": 99233,
+        "sha256": "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+      },
+      {
+        "archive": "cfg-if-1.0.5.crate",
+        "bytes": 9578,
+        "sha256": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+      },
+      {
+        "archive": "cpufeatures-0.3.2.crate",
+        "bytes": 26299,
+        "sha256": "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
+      },
+      {
+        "archive": "crypto-common-0.2.2.crate",
+        "bytes": 15449,
+        "sha256": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+      },
+      {
+        "archive": "digest-0.11.3.crate",
+        "bytes": 28955,
+        "sha256": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+      },
+      {
+        "archive": "hybrid-array-0.4.16.crate",
+        "bytes": 37092,
+        "sha256": "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+      },
+      {
+        "archive": "libc-0.2.192.crate",
+        "bytes": 866801,
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+      },
+      {
+        "archive": "proc-macro2-1.0.113.crate",
+        "bytes": 60603,
+        "sha256": "00f528c9ee4b908f08eb962dc889d0131b4f10de6eecd9e83c18fbaee1bef229"
+      },
+      {
+        "archive": "quote-1.0.47.crate",
+        "bytes": 31622,
+        "sha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+      },
+      {
+        "archive": "rustversion-1.0.23.crate",
+        "bytes": 21013,
+        "sha256": "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+      },
+      {
+        "archive": "sha2-0.11.3.crate",
+        "bytes": 33999,
+        "sha256": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+      },
+      {
+        "archive": "syn-3.0.12.crate",
+        "bytes": 314569,
+        "sha256": "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+      },
+      {
+        "archive": "typenum-1.20.1.crate",
+        "bytes": 105479,
+        "sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+      },
+      {
+        "archive": "unicode-ident-1.0.27.crate",
+        "bytes": 48807,
+        "sha256": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+      },
+      {
+        "archive": "unicode-segmentation-1.13.3.crate",
+        "bytes": 112325,
+        "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+      },
+      {
+        "archive": "wasm-bindgen-0.2.131.crate",
+        "bytes": 85905,
+        "sha256": "18e5f814917065b8ddd19846d13f505774b4a5467eecb0bbe8d4b09212855868"
+      },
+      {
+        "archive": "wasm-bindgen-macro-0.2.131.crate",
+        "bytes": 9627,
+        "sha256": "d872aa2e0562d356030319721e531a8ed7d9a5993665fdbec34164f39b91b1a8"
+      },
+      {
+        "archive": "wasm-bindgen-macro-support-0.2.131.crate",
+        "bytes": 130896,
+        "sha256": "7ee02243e690d838d8614750216a99a50c90d06273916bfe0fc863c708b95fe1"
+      },
+      {
+        "archive": "wasm-bindgen-shared-0.2.131.crate",
+        "bytes": 13715,
+        "sha256": "dade1fafdb9d96e4fe7a4797eab844745770c213fed7782d44f9315167bc87b4"
+      }
+    ],
+    "offlineLocked": true,
+    "scope": "Exact pinned local native Rust toolchain and copied physical lock archives, no new dependency or network resolution."
+  },
+  "actual": {
+    "measuredCommit": "d4eb76a975d9697651f0a5a34c2ba109cb99c14b",
+    "commands": {
+      "named": {
+        "argv": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "solace-core",
+          "--test",
+          "wrap_lift",
+          "--",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "exitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "logRaw": {
+          "bytes": 17417,
+          "sha256": "7380b7fa5e5240558b16c1297015752bf28bc1b25aae19391f6b2c4656e6ca80"
+        },
+        "rawTextRetention": "digest-only (absolute executor/build paths present)",
+        "actualResultLines": [
+          "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s\n"
+        ],
+        "passed": 4
+      },
+      "strict": {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--offline",
+          "--locked",
+          "-p",
+          "solace-core",
+          "--lib",
+          "--test",
+          "wrap_lift",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "exitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "logRaw": {
+          "bytes": 232,
+          "sha256": "2a19dfe54212570c7e5484a4056c50b75de849c6bb1a64f3569d02570a6dcf63"
+        },
+        "rawTextRetention": "digest-only (absolute executor/build paths present)"
+      },
+      "fmt": {
+        "argv": [
+          "rustfmt",
+          "--edition",
+          "2024",
+          "--check",
+          "--config",
+          "skip_children=true",
+          "crates/solace-core/src/wrap_lift.rs",
+          "crates/solace-core/src/lib.rs",
+          "crates/solace-core/src/content_constraints.rs",
+          "crates/solace-core/tests/wrap_lift.rs"
+        ],
+        "exit": 0,
+        "exitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "logRaw": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "rawTextRetention": "exact empty successful stdout and stderr combined"
+      },
+      "adjacent": {
+        "argv": [
+          "cargo",
+          "test",
+          "--offline",
+          "--locked",
+          "-p",
+          "solace-core",
+          "--test",
+          "block_moves",
+          "--test",
+          "block_insertion",
+          "--test",
+          "transactions_structural_independent",
+          "--test",
+          "content_constraints",
+          "--test",
+          "selection_mapping",
+          "--test",
+          "undo",
+          "--test",
+          "transaction_input",
+          "--test",
+          "projected_revision_maps"
+        ],
+        "exit": 0,
+        "exitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "logRaw": {
+          "bytes": 7591,
+          "sha256": "89a6f80e929bb0d06b95dc2ff726994bd7cd1f007bffc992e6265769917fa15e"
+        },
+        "rawTextRetention": "digest-only (absolute executor/build paths present)",
+        "actualResultLines": [
+          "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s\n",
+          "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+          "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n",
+          "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+          "test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n",
+          "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+          "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s\n"
+        ],
+        "passed": 61,
+        "actualTargets": [
+          {
+            "target": "block_insertion",
+            "passed": 7
+          },
+          {
+            "target": "block_moves",
+            "passed": 8
+          },
+          {
+            "target": "content_constraints",
+            "passed": 9
+          },
+          {
+            "target": "projected_revision_maps",
+            "passed": 5
+          },
+          {
+            "target": "selection_mapping",
+            "passed": 7
+          },
+          {
+            "target": "transaction_input",
+            "passed": 8
+          },
+          {
+            "target": "transactions_structural_independent",
+            "passed": 5
+          },
+          {
+            "target": "undo",
+            "passed": 12
+          }
+        ]
+      }
+    },
+    "prePost": {
+      "source": {
+        "before": {
+          "bytes": 222959,
+          "sha256": "c13f8345a907a2ed5fbabb29892976809daec82172721a411af5a3e32a1898ed"
+        },
+        "after": {
+          "bytes": 222959,
+          "sha256": "c13f8345a907a2ed5fbabb29892976809daec82172721a411af5a3e32a1898ed"
+        },
+        "byteIdentical": true,
+        "afterNamed": {
+          "bytes": 222959,
+          "sha256": "c13f8345a907a2ed5fbabb29892976809daec82172721a411af5a3e32a1898ed"
+        }
+      },
+      "lock": {
+        "before": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        },
+        "after": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        },
+        "byteIdentical": true,
+        "afterNamed": {
+          "bytes": 152,
+          "sha256": "588c5c446df2bd16130cdbfdad7b59c683637e60a2fb93c5768f84f84cd64ef6"
+        }
+      },
+      "status": {
+        "before": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "byteIdentical": true,
+        "afterNamed": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "cache": {
+        "before": {
+          "bytes": 1926,
+          "sha256": "94e0ed977e9ec0a0076c8b6e529c58c20c6ed2094c5b8abc036a259ba44d85c2"
+        },
+        "after": {
+          "bytes": 1926,
+          "sha256": "94e0ed977e9ec0a0076c8b6e529c58c20c6ed2094c5b8abc036a259ba44d85c2"
+        },
+        "byteIdentical": true
+      }
+    },
+    "rawRetention": "Original logs and source/lock/cache/status streams were actually read and independently rehashed before sealing. Private absolute paths only in digest-pinned original raw logs, not retained in this artifact. Selected safe exact UTF-8 lines and public role digests only. No raw vendor, binary, credentials, or host locators.",
+    "actualNamedMarkers": {
+      "fullRawSelected": {
+        "bytes": 16922,
+        "sha256": "8222876f9aae7c38edd7b9249e97518febe4ae3bdb3028fd1b625d1ec04dcdaa"
+      },
+      "markerSuffixOnly": {
+        "bytes": 16650,
+        "sha256": "c76fef5b131a53940e3b74725e6a0509e1caf577379560df4d30742e1ed48a4d"
+      },
+      "lineCount": 113,
+      "classes": {
+        "observed typed/native value": 73,
+        "successful equality/assertion witness label": 37,
+        "observed positive operation-cap values": 3
+      },
+      "records": [
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "test actual_eligible_partial_and_root_ranges_preserve_original_order ... CORE037 observed ordinary base=Revision(1) next=Revision(2) effects=[Move(\"P2\", \"W\", 0, \"B\", 1)] affected=[\"P2\", \"W\", \"B\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(2) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(2) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"W\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"W\", \"N\"]), (\"W\", [\"P3\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 native-lift-proper-prefix actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(1) next=Revision(2) effects=[Move(\"P3\", \"W\", 1, \"B\", 2)] affected=[\"P3\", \"W\", \"B\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(2) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(2) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"W\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"W\", \"P3\", \"N\"]), (\"W\", [\"P2\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 ordinary-lift-proper-suffix actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(0) root=[\"G\", \"U\", \"V\"] preorder=[\"G\", \"R1\", \"R2\", \"R3\", \"U\", \"V\"] groups=[(\"G\", [\"R1\", \"R2\", \"R3\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(0) next=Revision(1) effects=[Insert(\"W\", \"root\", 1), Move(\"U\", \"root\", 2, \"W\", 0), Move(\"V\", \"root\", 2, \"W\", 1)] affected=[\"W\", \"U\", \"V\"] root=true\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(1) root=[\"G\", \"W\"] preorder=[\"G\", \"R1\", \"R2\", \"R3\", \"W\", \"U\", \"V\"] groups=[(\"G\", [\"R1\", \"R2\", \"R3\"]), (\"W\", [\"U\", \"V\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 ordinary-root-wrap actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(1) next=Revision(2) effects=[Move(\"U\", \"W\", 0, \"root\", 1), Move(\"V\", \"W\", 0, \"root\", 2), Delete(\"root\", 3, [\"W\"])] affected=[\"U\", \"W\", \"V\"] root=true\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(2) root=[\"G\", \"U\", \"V\"] preorder=[\"G\", \"R1\", \"R2\", \"R3\", \"U\", \"V\"] groups=[(\"G\", [\"R1\", \"R2\", \"R3\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 ordinary-root-full-lift actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(0) next=Revision(1) effects=[Move(\"R1\", \"G\", 0, \"root\", 0)] affected=[\"R1\", \"G\"] root=true\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(1) root=[\"R1\", \"G\", \"U\", \"V\"] preorder=[\"R1\", \"G\", \"R2\", \"R3\", \"U\", \"V\"] groups=[(\"G\", [\"R2\", \"R3\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 ordinary-lift-proper-prefix-three actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(0) next=Revision(1) effects=[Move(\"R3\", \"G\", 2, \"root\", 1)] affected=[\"R3\", \"G\"] root=true\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(1) root=[\"G\", \"R3\", \"U\", \"V\"] preorder=[\"G\", \"R1\", \"R2\", \"R3\", \"U\", \"V\"] groups=[(\"G\", [\"R1\", \"R2\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 ordinary-lift-proper-suffix-three actual\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "test actual_native_wrap_lift_and_two_real_undo_redo_groups ... CORE037 observed shape revision=Revision(0) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"P3\", \"N\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(0) W_live=false W_retired=false undo=0 redo=0 history_handoffs=0 outbound=0\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(0) next=Revision(1) effects=[Insert(\"W\", \"B\", 1), Move(\"P2\", \"B\", 2, \"W\", 0), Move(\"P3\", \"B\", 2, \"W\", 1)] affected=[\"W\", \"B\", \"P2\", \"P3\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(1) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(1) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"W\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"W\", \"N\"]), (\"W\", [\"P2\", \"P3\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(1) W_live=true W_retired=false undo=1 redo=0 history_handoffs=1 outbound=1\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed ordinary base=Revision(1) next=Revision(2) effects=[Move(\"P2\", \"W\", 0, \"B\", 1), Move(\"P3\", \"W\", 0, \"B\", 2), Delete(\"B\", 3, [\"W\"])] affected=[\"P2\", \"W\", \"B\", \"P3\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(2) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(2) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"P3\", \"N\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(2) W_live=false W_retired=true undo=2 redo=0 history_handoffs=2 outbound=2\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed replay base=Revision(2) next=Revision(3) direction=Undo records=3 transactions=1 affected=[\"B\", \"W\", \"P3\", \"P2\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(3) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(3) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"W\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"W\", \"N\"]), (\"W\", [\"P2\", \"P3\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(3) W_live=true W_retired=false undo=1 redo=1 history_handoffs=3 outbound=3\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed replay base=Revision(3) next=Revision(4) direction=Undo records=3 transactions=1 affected=[\"P3\", \"B\", \"W\", \"P2\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(4) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(4) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"P3\", \"N\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(4) W_live=false W_retired=true undo=0 redo=2 history_handoffs=4 outbound=4\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed replay base=Revision(4) next=Revision(5) direction=Redo records=3 transactions=1 affected=[\"B\", \"W\", \"P2\", \"P3\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(5) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(5) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"W\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"W\", \"N\"]), (\"W\", [\"P2\", \"P3\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(5) W_live=true W_retired=false undo=1 redo=1 history_handoffs=5 outbound=5\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed replay base=Revision(5) next=Revision(6) direction=Redo records=3 transactions=1 affected=[\"P2\", \"W\", \"B\", \"P3\"] root=false\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed selection revision=Revision(6) mapping=MappedRange(MappedRange { anchor: MappedEndpoint { block_id: BlockId(\"P3\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 2, grapheme_ordinal: 2 }, affinity: After, adjusted: false, last_mechanical_byte: 4 }, focus: MappedEndpoint { block_id: BlockId(\"P2\"), boundary: Boundary { utf8_byte: 4, utf16_code_unit: 3, grapheme_ordinal: 2 }, affinity: Before, adjusted: false, last_mechanical_byte: 4 }, direction: Backward })\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(6) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"P3\", \"N\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed native state revision=Revision(6) W_live=false W_retired=true undo=2 redo=0 history_handoffs=6 outbound=6\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(0) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"P2\", \"P3\", \"N\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed shape revision=Revision(1) root=[\"C\"] preorder=[\"C\", \"T\", \"B\", \"P1\", \"W\", \"P2\", \"P3\", \"N\", \"P4\"] groups=[(\"C\", [\"T\", \"B\"]), (\"B\", [\"P1\", \"W\", \"N\"]), (\"W\", [\"P2\", \"P3\"]), (\"N\", [\"P4\"])]\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 primary actual wrap/lift/undo/undo/redo/redo revisions0..6 stable native identities+marks+selection+history+queues\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "test exact_operation_caps_and_large_real_ordinary_range_controls ... CORE037 observed refusal wrap-1024-selection-refused-before-build diagnostic=OperationLimit\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal wrap-1024-selection-refused-before-build actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed positive operation-cap values",
+          "exactRawLine": "CORE037 wrap-1023-inserts-plus-moves-exact actual operations=1024 first=Some(Insert(\"W\", \"root\", 0)) last=Some(Move(\"Q1022\", \"root\", 1, \"W\", 1022)) root_extent=2 W_extent=1023\n"
+        },
+        {
+          "kind": "observed positive operation-cap values",
+          "exactRawLine": "CORE037 full-lift-1023-moves-plus-delete actual operations=1024 first=Some(Move(\"Q0000\", \"W\", 0, \"root\", 0)) last=Some(Delete(\"root\", 1023, [\"W\"])) root_extent=1024 W_retired=true\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal full-lift-1024-children-refused diagnostic=OperationLimit\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal full-lift-1024-children-refused actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed positive operation-cap values",
+          "exactRawLine": "CORE037 partial-lift-1024-of-1025-prefix-allowed actual operations=1024 first=Some(Move(\"Q0000\", \"W\", 0, \"root\", 0)) last=Some(Move(\"Q1023\", \"W\", 0, \"root\", 1023)) root_extent=1025 W_extent=1\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal oversize-1025-request-refused diagnostic=OperationLimit\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal oversize-1025-request-refused actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "test exact_typed_atomic_refusals_from_independent_literal_bank ... CORE037 observed refusal native-suffix-fails-order diagnostic=Constraint(Diagnostic { phase: Validate, reason: UnexpectedChild, role: Some(0), slot: None, preorder: Some(2), next_child: Some(2) })\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal native-suffix-fails-order actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal native-wrap-entire-body-paragraph-slot diagnostic=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(0), slot: Some(0), preorder: Some(2), next_child: Some(0) })\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal native-wrap-entire-body-paragraph-slot actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal native-wrap-title-required diagnostic=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(0), preorder: Some(0), next_child: Some(0) })\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal native-wrap-title-required actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal native-forbidden-ancestor-lift diagnostic=Constraint(Diagnostic { phase: Validate, reason: MissingRequiredSlot, role: Some(1), slot: Some(1), preorder: Some(0), next_child: Some(1) })\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal native-forbidden-ancestor-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal interior-partial-no-legal-order-preserving-no-split diagnostic=InteriorRange\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal interior-partial-no-legal-order-preserving-no-split actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal root-lift diagnostic=RootCannotLift\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal root-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal empty-wrap diagnostic=EmptyRange\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal empty-wrap actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal empty-lift diagnostic=EmptyRange\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal empty-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal unknown-parent-wrap diagnostic=UnknownParent\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal unknown-parent-wrap actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal unknown-parent-lift diagnostic=UnknownParent\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal unknown-parent-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal text-parent-wrap diagnostic=NonGroupParent\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal text-parent-wrap actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal text-parent-lift diagnostic=NonGroupParent\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal text-parent-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal wrong-start diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal wrong-start actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal noncontiguous diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal noncontiguous actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal reverse-selected-order diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal reverse-selected-order actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal duplicate-selected-id diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal duplicate-selected-id actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal unrelated-foreign-parent-range diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal unrelated-foreign-parent-range actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal start-overflow diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal start-overflow actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal out-of-range-lift diagnostic=RangeMismatch\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal out-of-range-lift actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal invalid-wrapper-kind diagnostic=InvalidWrapper\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal invalid-wrapper-kind actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal invalid-wrapper-nonempty diagnostic=InvalidWrapper\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal invalid-wrapper-nonempty actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal duplicate-wrapper-id diagnostic=Core(Rejected(ValidationDiagnostic { class: \"invalid-target\", reason: \"duplicate-block-id\", operation_index: Some(0), limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal duplicate-wrapper-id actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal retired-wrapper-id diagnostic=Core(Rejected(ValidationDiagnostic { class: \"invalid-target\", reason: \"duplicate-block-id\", operation_index: Some(0), limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal retired-wrapper-id actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal stale-context-first diagnostic=Core(Rejected(ValidationDiagnostic { class: \"stale-revision\", reason: \"base-revision-mismatch\", operation_index: None, limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal stale-context-first actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal foreign-same-lexical-lineage diagnostic=Core(Rejected(ValidationDiagnostic { class: \"invalid-target\", reason: \"wrong-document\", operation_index: None, limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal foreign-same-lexical-lineage actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal schema-mismatch-before-range diagnostic=Core(Rejected(ValidationDiagnostic { class: \"schema-mismatch\", reason: \"unsupported-schema\", operation_index: None, limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal schema-mismatch-before-range actual atomic old owner/order/history/queues preserved\n"
+        },
+        {
+          "kind": "observed typed/native value",
+          "exactRawLine": "CORE037 observed refusal profile-mismatch-before-range diagnostic=Core(Rejected(ValidationDiagnostic { class: \"schema-mismatch\", reason: \"unsupported-validation-profile\", operation_index: None, limit: None }))\n"
+        },
+        {
+          "kind": "successful equality/assertion witness label",
+          "exactRawLine": "CORE037 refusal profile-mismatch-before-range actual atomic old owner/order/history/queues preserved\n"
+        }
+      ],
+      "note": "Exact selected lines retain four test-runner prefixes. Typed value rows print actual native objects/scalars; successful assertion witness labels show the corresponding checked assertions passed, not unprinted raw model/mark/attribute/Arc/queue/history charges. Three positive cap rows print actual values. No expected bank value is relabelled as an unprinted observation."
+    },
+    "review": "Independent literal-bank peer checked all 113 actual lines, 30 actual typed refusals, all 16 actual shape rows, all 8 mapped selection rows, all 7 native state rows, 8 ordinary-effect rows, 4 replay rows and 3 positive count rows. Second independent provenance peer rehashed actual raw logs, physical cache, source and pre/post identities. Named 4/4, adjacent 61/61, strict and format exits 0."
+  }
+}
