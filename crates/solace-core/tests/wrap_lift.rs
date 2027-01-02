@@ -595,16 +595,8 @@ fn replay_effect(
 fn top(x: Option<HistoryGroupInfo>) -> Option<(Revision, Revision, usize)> {
     x.map(|v| (v.first_revision, v.last_revision, v.transactions))
 }
-fn native_state(
-    o: &Owner,
-    n: u64,
-    wrapped: bool,
-    retired: bool,
-    undo: usize,
-    redo: usize,
-    ut: Option<u64>,
-    rt: Option<u64>,
-) {
+fn native_state(o: &Owner, expected: (u64, bool, bool, usize, usize, Option<u64>, Option<u64>)) {
+    let (n, wrapped, retired, undo, redo, ut, rt) = expected;
     let v = o.view();
     assert_native_literal(v.model(), wrapped);
     assert_eq!(v.model().revision(), revision(n));
@@ -652,7 +644,7 @@ fn lift_native(o: &mut Owner) -> SelectionTransactionOutcome {
 fn actual_native_wrap_lift_and_two_real_undo_redo_groups() {
     let mut o = Owner::native();
     let initial = o.view();
-    native_state(&o, 0, false, false, 0, 0, None, None);
+    native_state(&o, (0, false, false, 0, 0, None, None));
     let w = wrap_native(&mut o);
     ordinary_effect(
         &o,
@@ -667,7 +659,7 @@ fn actual_native_wrap_lift_and_two_real_undo_redo_groups() {
         false,
     );
     assert_selection(&w, &o);
-    native_state(&o, 1, true, false, 1, 0, Some(1), None);
+    native_state(&o, (1, true, false, 1, 0, Some(1), None));
     let wrapped = o.view();
     let c = o.context();
     let carry = w.selection().request_for_context(&c).unwrap();
@@ -685,23 +677,23 @@ fn actual_native_wrap_lift_and_two_real_undo_redo_groups() {
         false,
     );
     assert_selection(&l, &o);
-    native_state(&o, 2, false, true, 2, 0, Some(2), None);
+    native_state(&o, (2, false, true, 2, 0, Some(2), None));
     let a = o.undo();
     replay_effect(&o, &a, 2, HistoryDirection::Undo, &["B", "W", "P3", "P2"]);
     assert_selection(&a, &o);
-    native_state(&o, 3, true, false, 1, 1, Some(1), Some(2));
+    native_state(&o, (3, true, false, 1, 1, Some(1), Some(2)));
     let b = o.undo();
     replay_effect(&o, &b, 3, HistoryDirection::Undo, &["P3", "B", "W", "P2"]);
     assert_selection(&b, &o);
-    native_state(&o, 4, false, true, 0, 2, None, Some(1));
+    native_state(&o, (4, false, true, 0, 2, None, Some(1)));
     let c = o.redo();
     replay_effect(&o, &c, 4, HistoryDirection::Redo, &["B", "W", "P2", "P3"]);
     assert_selection(&c, &o);
-    native_state(&o, 5, true, false, 1, 1, Some(1), Some(2));
+    native_state(&o, (5, true, false, 1, 1, Some(1), Some(2)));
     let d = o.redo();
     replay_effect(&o, &d, 5, HistoryDirection::Redo, &["P2", "W", "B", "P3"]);
     assert_selection(&d, &o);
-    native_state(&o, 6, false, true, 2, 0, Some(2), None);
+    native_state(&o, (6, false, true, 2, 0, Some(2), None));
     assert_native_literal(initial.model(), false);
     assert_eq!(initial.model().revision(), revision(0));
     assert_native_literal(wrapped.model(), true);
