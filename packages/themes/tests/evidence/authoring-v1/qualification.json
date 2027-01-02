@@ -1,0 +1,1693 @@
+{
+  "schema": "solace.themes002.source-authoring.qualification-v1",
+  "issue": 81,
+  "status": "Pass — scoped framework-independent trusted-source authoring and neutral already-decoded v1 data validation only.",
+  "scope": {
+    "criteria": [
+      {
+        "criterion": "Typed fixture derives narrow known/custom role identifiers and valid token types from defineTheme.",
+        "result": "Pass",
+        "witness": "Actual const literal call on framework-neutral stock colors (test-only) plus synthetic custom/non-color records, compile-only exact equality witnesses in strict ESNext/types-empty no-DOM config. Actual positive compiler exit0. Exact 42-role canonical data, namespaced keys, same-family alias and explicit color references."
+      },
+      {
+        "criterion": "Negative typecheck fixtures detect wrong role, mismatched value shape or unsupported alias type.",
+        "result": "Pass",
+        "witness": "Ten separately authored unsuppressed negative sites in one dedicated negative typecheck, actual exit1, nine TS2322 and one TS2540 readonly assignment; no unrelated diagnostic. Eleven total compile controls including positive."
+      },
+      {
+        "criterion": "Equivalent source result can be encoded as data and ordinary consumers do not import a visual framework.",
+        "result": "Pass",
+        "witness": "Actual trusted defineTheme literal and runtime untyped-call validation, direct decoded data and parsed canonical JSON object all validated by the same finite source function; full actual canonical outputs from ten positive rows, explicit immutable clone/freeze and input-mutation separation assertions. Exact source import audit only two local pure files, no React/UI/runtime dependency; test-only read of the existing neutral UI stock data is not a production reverse import."
+      }
+    ],
+    "notClaimed": [
+      "No installed/published or registered workspace package, no shared root lock/manifest or legacy UI migration, no stock preset copy in product.",
+      "No preset inheritance/resolution/activation, host preference/permission, arbitrary CSS or data resource execution, browser/mobile/native rendering, performance or broad support claim.",
+      "No raw JSON text decoder, duplicate-key parser, migration, arbitrary hostile JavaScript proxy capability. Already-decoded ordinary JSON data and explicitly trusted build-time source only.",
+      "Aliases and nested color refs remain declared immutable data, not resolved token values. Existing legacy UI validator/stock values unchanged."
+    ]
+  },
+  "acceptedBasis": {
+    "commit": "1d12ce00aef0961841fce2a369f9ed85081b123e",
+    "tree": "dc0f01eebdd641349eb3c97518ef40256b0c8e8b",
+    "parents": [
+      "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+      "e2322cb2980573ad17b3eac432f1d97a51ce70a4"
+    ],
+    "all18OriginalAcceptedSourcePinsExact": [
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "5cf13f11f07dffadc87511cd1775602f10fa9c29",
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      {
+        "path": "scripts/check-bun-workspace.ts",
+        "mode": "100644",
+        "blob": "1fd1b84093bb471dd37b348e03b926be1cde4563",
+        "bytes": 5290,
+        "sha256": "946bb1ef937998dd305eb90d7fe3267dd925fb501b72fe480303081f26fc928d"
+      },
+      {
+        "path": "docs/architecture/theme-package.md",
+        "mode": "100644",
+        "blob": "55ff83dd7ac97a6014e5ad5057d9409ed2bd6ef1",
+        "bytes": 16537,
+        "sha256": "cac8a928d1bb14bfccf0baac784740b8e766aeecd71c89c6abdc000a97caa470"
+      },
+      {
+        "path": "docs/architecture/monorepo-layout.md",
+        "mode": "100644",
+        "blob": "03435f19e9bc18d6a55304c833c04bcca5c1f14a",
+        "bytes": 5481,
+        "sha256": "a8d0361e6b80be4168399404cdd0b187afce03bf9b422b8f08d54d04e29fab85"
+      },
+      {
+        "path": "docs/architecture/decisions/workspace-boundaries.md",
+        "mode": "100644",
+        "blob": "d30dd5bdd9e0ce36bf94a7959193f4d659da2840",
+        "bytes": 12459,
+        "sha256": "e88f24225bf401c11944c4b6641ab94fefe9ba372580d911993b1a68a8fa7ae8"
+      },
+      {
+        "path": "docs/standards/theme-authoring.md",
+        "mode": "100644",
+        "blob": "f8a711ed719b0ec2c9fa90624ef8e1f58b122b92",
+        "bytes": 11715,
+        "sha256": "33cb98f0e4559e80e26ea504c31a9d598e59c5db4a7a291d53a71b175c7f4740"
+      },
+      {
+        "path": "docs/design/monochrome-token-contract.md",
+        "mode": "100644",
+        "blob": "86c28ad48c377388c8128c7bf815f5803379c3e0",
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      },
+      {
+        "path": "docs/design/interaction-state-matrix.md",
+        "mode": "100644",
+        "blob": "095f8bccebd2c2ababce44429678884ad3f8c5b1",
+        "bytes": 13621,
+        "sha256": "a005ec91103f9406a28cbe3cd47b9a51a0a8d290ab3dc7d17b0d3af889339601"
+      },
+      {
+        "path": "packages/ui/package.json",
+        "mode": "100644",
+        "blob": "ed8b3e0c12fe3b458a05701cd2a9a2489897f514",
+        "bytes": 1846,
+        "sha256": "7243fa36978826b7823030b6d1cb09e28e4ce93b23d3c08626265df4eef32d4d"
+      },
+      {
+        "path": "packages/ui/tsconfig.json",
+        "mode": "100644",
+        "blob": "a9a88b20541b4d51086ff73bafd98c4ee230532e",
+        "bytes": 292,
+        "sha256": "a47a026814627efbfddfe7d5bc1c9ab4337468b1ef827dcf45d233b2e7c431c4"
+      },
+      {
+        "path": "packages/ui/src/token-data.ts",
+        "mode": "100644",
+        "blob": "33d105b3bcc4d6d56dc7aa64b63ee0200cb75098",
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      {
+        "path": "packages/ui/src/tokens.ts",
+        "mode": "100644",
+        "blob": "09a86634b05af6dd1478a4cf66dbd48674f64963",
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      {
+        "path": "packages/ui/src/theme.css",
+        "mode": "100644",
+        "blob": "6b54ea713a735a3759411341395e9d9ef72d61da",
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      {
+        "path": "packages/ui/src/ThemeProvider.tsx",
+        "mode": "100644",
+        "blob": "b3c9e1398a73793154f1f6cd55744ef31f514285",
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      {
+        "path": "packages/ui/tests/tokens.test.ts",
+        "mode": "100644",
+        "blob": "3724ab28ab9cbf2efdc8c195d9e79a8b281dba03",
+        "bytes": 6047,
+        "sha256": "9d7ddffde936ba5eadc853de685218b6440a9bc51f79426dd32fc71566d0573d"
+      },
+      {
+        "path": "packages/ui/tests/native-token-entry.test.ts",
+        "mode": "100644",
+        "blob": "34f32421ec6f943a68d76eb91ce6fd887c734ecc",
+        "bytes": 1793,
+        "sha256": "be1214a7599fa9a4e2a7307eb8d2013511368f4e4d11e6106dfee904a80d7fbf"
+      },
+      {
+        "path": "tests/workspace/bun-bootstrap.test.ts",
+        "mode": "100644",
+        "blob": "30eec5c99a5559ca1323a38eca0748ee07cf205c",
+        "bytes": 9691,
+        "sha256": "ae3ebd64eec7d83ec04dafc5c78478d4bf22984e952f72837bc1ccc8d8a983dc"
+      }
+    ],
+    "themePackageAbsentAtBase": true,
+    "testOnlyUIStockInput": {
+      "path": "packages/ui/src/token-data.ts",
+      "mode": "100644",
+      "blob": "33d105b3bcc4d6d56dc7aa64b63ee0200cb75098",
+      "bytes": 1783,
+      "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+    },
+    "actualCurrentAtMetadataReadback": {
+      "commit": "1d12ce00aef0961841fce2a369f9ed85081b123e",
+      "tree": "dc0f01eebdd641349eb3c97518ef40256b0c8e8b",
+      "parents": [
+        "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+        "e2322cb2980573ad17b3eac432f1d97a51ce70a4"
+      ]
+    },
+    "sourceOnlyNoManifestOrLockChanges": true
+  },
+  "measured": {
+    "commit": "9100d0d9a7909c89a4083e3eb1c80956bd98284a",
+    "tree": "ae967718838ab6b5878e9569e341c51254c18dfd",
+    "parents": [
+      "fdb04823418268584af52b05d0c273b1d9c97050"
+    ],
+    "eightExactOwnedGitPhysicalRoles": [
+      {
+        "path": "packages/themes/src/define-theme.ts",
+        "mode": "100644",
+        "blob": "06d1a2b4c88670d36dee85666cd3fee4b755ef72",
+        "bytes": 13708,
+        "sha256": "099806d0ca0dad374aa97778a940a9e1d6877a4f9313a7bf2ffd500ad6a7b3d7"
+      },
+      {
+        "path": "packages/themes/src/theme-types.ts",
+        "mode": "100644",
+        "blob": "bcf967dcd6ec2ff120a631f63a4b8fd6447c864a",
+        "bytes": 6758,
+        "sha256": "78f8a23ef84852aae2f04eca76c3d6470b0335ab9783aac797ee3c37f1349103"
+      },
+      {
+        "path": "packages/themes/tests/theme-authoring.runtime.ts",
+        "mode": "100644",
+        "blob": "a87f10df3d8fd6942bddd7df3d1de43122f6f91c",
+        "bytes": 59517,
+        "sha256": "fd24d7586dbcb6f92cdca8310978efa3ce0466fc21f26d3173e1b010484cd96a"
+      },
+      {
+        "path": "packages/themes/tests/theme-fixture.ts",
+        "mode": "100644",
+        "blob": "5d87ce05300ece1ed2b1abad59b5988b018c6e2f",
+        "bytes": 4780,
+        "sha256": "16513bad1a7f5683edcc1916aa552d1d463395bd76a747449822d6a0786790be"
+      },
+      {
+        "path": "packages/themes/tests/theme-types-negative.ts",
+        "mode": "100644",
+        "blob": "d78698edadcc63bd99281050814733e24ede9a79",
+        "bytes": 1615,
+        "sha256": "95f3cc7df261b8419f4f538c3587aa7e2f8d3425dccc6ad5ed91ea0b4f1e832c"
+      },
+      {
+        "path": "packages/themes/tests/theme-types.test-d.ts",
+        "mode": "100644",
+        "blob": "e6b4e428888cea0474a998d1d430305a0d4c5b38",
+        "bytes": 2892,
+        "sha256": "18c572daefc821123fe78257ffabdd12f75da5df57d5a5586f239e6b46741109"
+      },
+      {
+        "path": "packages/themes/tests/tsconfig.negative.json",
+        "mode": "100644",
+        "blob": "12823a2e0ff81de5948ea150e53ec5c0b20f66ec",
+        "bytes": 405,
+        "sha256": "b8b889b7c612a2322f813bd7396fd38e41398471ac86f4c3787e517c29fe1226"
+      },
+      {
+        "path": "packages/themes/tests/tsconfig.positive.json",
+        "mode": "100644",
+        "blob": "33765dc8ccd3b549755d05366026fd7eb80a078d",
+        "bytes": 437,
+        "sha256": "0dc7ca50a9ebf8541b3f132036ff1983a7cc65228b0f2d44b72c5140d6a85b13"
+      }
+    ],
+    "orderedMeasuredSlices": [
+      {
+        "commit": "ac2f8a02348e079d922c293e8066e30cd0bbfbf3",
+        "tree": "f3d0e1ba2aa5aa92c0e2af6c57a6f462f89d6deb",
+        "parents": [
+          "1d12ce00aef0961841fce2a369f9ed85081b123e"
+        ],
+        "message": "test(themes): specify neutral authoring and data controls [THEMES-002]",
+        "changedGitPins": [
+          {
+            "path": "packages/themes/tests/theme-authoring.runtime.ts",
+            "mode": "100644",
+            "blob": "fdca22f6ff36b546d5d41e831313c8f5948d7ef0",
+            "bytes": 56983,
+            "sha256": "516ecb9f343220a0a098231991e50b65effc4e75ad1440cf9b0f42af6ed8c045"
+          },
+          {
+            "path": "packages/themes/tests/theme-fixture.ts",
+            "mode": "100644",
+            "blob": "5d87ce05300ece1ed2b1abad59b5988b018c6e2f",
+            "bytes": 4780,
+            "sha256": "16513bad1a7f5683edcc1916aa552d1d463395bd76a747449822d6a0786790be"
+          },
+          {
+            "path": "packages/themes/tests/theme-types-negative.ts",
+            "mode": "100644",
+            "blob": "d78698edadcc63bd99281050814733e24ede9a79",
+            "bytes": 1615,
+            "sha256": "95f3cc7df261b8419f4f538c3587aa7e2f8d3425dccc6ad5ed91ea0b4f1e832c"
+          },
+          {
+            "path": "packages/themes/tests/theme-types.test-d.ts",
+            "mode": "100644",
+            "blob": "e6b4e428888cea0474a998d1d430305a0d4c5b38",
+            "bytes": 2892,
+            "sha256": "18c572daefc821123fe78257ffabdd12f75da5df57d5a5586f239e6b46741109"
+          },
+          {
+            "path": "packages/themes/tests/tsconfig.negative.json",
+            "mode": "100644",
+            "blob": "12823a2e0ff81de5948ea150e53ec5c0b20f66ec",
+            "bytes": 405,
+            "sha256": "b8b889b7c612a2322f813bd7396fd38e41398471ac86f4c3787e517c29fe1226"
+          },
+          {
+            "path": "packages/themes/tests/tsconfig.positive.json",
+            "mode": "100644",
+            "blob": "33765dc8ccd3b549755d05366026fd7eb80a078d",
+            "bytes": 437,
+            "sha256": "0dc7ca50a9ebf8541b3f132036ff1983a7cc65228b0f2d44b72c5140d6a85b13"
+          }
+        ]
+      },
+      {
+        "commit": "fdb04823418268584af52b05d0c273b1d9c97050",
+        "tree": "7c89b8bbff851cd7b3efc75e23a22e91dbad4e2e",
+        "parents": [
+          "ac2f8a02348e079d922c293e8066e30cd0bbfbf3"
+        ],
+        "message": "feat(themes): define bounded typed neutral theme authoring [THEMES-002]",
+        "changedGitPins": [
+          {
+            "path": "packages/themes/src/define-theme.ts",
+            "mode": "100644",
+            "blob": "791e1c5f74b3304e6c342b436824abdc0e0dea7c",
+            "bytes": 13677,
+            "sha256": "c20d922077189ef67f73c31b6971e797742bd350608e1f68fd531f82f62d68a2"
+          },
+          {
+            "path": "packages/themes/src/theme-types.ts",
+            "mode": "100644",
+            "blob": "bcf967dcd6ec2ff120a631f63a4b8fd6447c864a",
+            "bytes": 6758,
+            "sha256": "78f8a23ef84852aae2f04eca76c3d6470b0335ab9783aac797ee3c37f1349103"
+          }
+        ]
+      },
+      {
+        "commit": "9100d0d9a7909c89a4083e3eb1c80956bd98284a",
+        "tree": "ae967718838ab6b5878e9569e341c51254c18dfd",
+        "parents": [
+          "fdb04823418268584af52b05d0c273b1d9c97050"
+        ],
+        "message": "test(themes): require exact lexical token input extent [THEMES-002]",
+        "changedGitPins": [
+          {
+            "path": "packages/themes/src/define-theme.ts",
+            "mode": "100644",
+            "blob": "06d1a2b4c88670d36dee85666cd3fee4b755ef72",
+            "bytes": 13708,
+            "sha256": "099806d0ca0dad374aa97778a940a9e1d6877a4f9313a7bf2ffd500ad6a7b3d7"
+          },
+          {
+            "path": "packages/themes/tests/theme-authoring.runtime.ts",
+            "mode": "100644",
+            "blob": "a87f10df3d8fd6942bddd7df3d1de43122f6f91c",
+            "bytes": 59517,
+            "sha256": "fd24d7586dbcb6f92cdca8310978efa3ce0466fc21f26d3173e1b010484cd96a"
+          }
+        ]
+      }
+    ],
+    "lexicalPrecaution": {
+      "priorProspectiveNotRun": {
+        "commit": "fdb04823418268584af52b05d0c273b1d9c97050",
+        "tree": "7c89b8bbff851cd7b3efc75e23a22e91dbad4e2e",
+        "parents": [
+          "ac2f8a02348e079d922c293e8066e30cd0bbfbf3"
+        ]
+      },
+      "sourceChange": "Exact physical end for dotted names and exact 7-character canonical lowercase grayscale. No prior observed regex failure. Original runtime test prefix byte-identical; only appended three independent supplemental controls.",
+      "priorOriginalRuntimeSource": {
+        "bytes": 56983,
+        "sha256": "516ecb9f343220a0a098231991e50b65effc4e75ad1440cf9b0f42af6ed8c045"
+      },
+      "supplementedRuntimeSource": {
+        "bytes": 59517,
+        "sha256": "fd24d7586dbcb6f92cdca8310978efa3ce0466fc21f26d3173e1b010484cd96a"
+      }
+    },
+    "actualProductSourceImportsStaticAudit": {
+      "packages/themes/src/define-theme.ts": [
+        "./theme-types"
+      ],
+      "packages/themes/src/theme-types.ts": []
+    },
+    "bothLocksAndRootManifest": {
+      "Cargo.lock": {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "bun.lock": {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "path": "package.json",
+        "mode": "100644",
+        "blob": "5cf13f11f07dffadc87511cd1775602f10fa9c29",
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      }
+    }
+  },
+  "independentExpectedBanks": {
+    "original": {
+      "path": "independent-bank-v1.json",
+      "bytes": 38272,
+      "sha256": "43a3eacc26a6f718566c0147982338824c0b13b34974330229971575d7094a40",
+      "scope": "Original expected-only 10 positive/86 negative runtime controls and 11 compile controls including one positive."
+    },
+    "lexicalSupplement": {
+      "path": "end-of-input-supplement-v1.json",
+      "bytes": 2303,
+      "sha256": "53c32fca178d1bcec5a768b2c7012d750c97cc4e9c9feb49fc10477dbf9463e9",
+      "scope": "Separate three expected-only terminal-LF controls after prospective source and before any actual GREEN; no prior actual failure or changed original bank."
+    }
+  },
+  "historicalActualMissingSourceRed": {
+    "source": {
+      "commit": "ac2f8a02348e079d922c293e8066e30cd0bbfbf3",
+      "tree": "f3d0e1ba2aa5aa92c0e2af6c57a6f462f89d6deb",
+      "parents": [
+        "1d12ce00aef0961841fce2a369f9ed85081b123e"
+      ]
+    },
+    "status": "Genuine missing proposed modules before implementation, actual exit1; 3 TS2307 plus 4 dependent caught-unknown TS18046 and 9 dependent literal witness TS2344. No negative compiler or runtime attempted on RED.",
+    "actualRun": {
+      "role": "check",
+      "actualExit": 1,
+      "argv": "bun check --no-script -p packages/themes/tests/tsconfig.positive.json",
+      "argvRaw": {
+        "bytes": 70,
+        "sha256": "e2eee1d1c5680d1f0e736c29abcd963c18a0b6fbfd8deccdc08544912e9771a8"
+      },
+      "actualExitRaw": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "rawLog": {
+        "bytes": 2137,
+        "sha256": "fee00470044de1556df708caed476c3c293edda29c3ff3445bbb90134c916f6f"
+      },
+      "exactRawSafeText": "packages/themes/tests/theme-authoring.runtime.ts(2,70): error TS2307: Cannot find module '../src/define-theme' or its corresponding type declarations.\npackages/themes/tests/theme-authoring.runtime.ts(2587,18): error TS18046: 'error' is of type 'unknown'.\npackages/themes/tests/theme-authoring.runtime.ts(2587,62): error TS18046: 'error' is of type 'unknown'.\npackages/themes/tests/theme-authoring.runtime.ts(2587,95): error TS18046: 'error' is of type 'unknown'.\npackages/themes/tests/theme-authoring.runtime.ts(2587,115): error TS18046: 'error' is of type 'unknown'.\npackages/themes/tests/theme-fixture.ts(3,29): error TS2307: Cannot find module '../src/define-theme' or its corresponding type declarations.\npackages/themes/tests/theme-types.test-d.ts(2,34): error TS2307: Cannot find module '../src/theme-types' or its corresponding type declarations.\npackages/themes/tests/theme-types.test-d.ts(15,27): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(16,30): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(17,32): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(18,29): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(19,32): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(20,30): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(21,31): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(22,31): error TS2344: Type 'false' does not satisfy the constraint 'true'.\npackages/themes/tests/theme-types.test-d.ts(23,35): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nFound 16 errors in 3 files, checked 98 files [24.60ms]\n\n   5  packages/themes/tests/theme-authoring.runtime.ts:2\n   1  packages/themes/tests/theme-fixture.ts:3\n  10  packages/themes/tests/theme-types.test-d.ts:2\n"
+    },
+    "sourceLockStatusPrePost": {
+      "source": {
+        "before": {
+          "bytes": 227752,
+          "sha256": "32c340250a0f46f1a08565c60e731391d8312c5beead085173e88065234fc4de"
+        },
+        "after": {
+          "bytes": 227752,
+          "sha256": "32c340250a0f46f1a08565c60e731391d8312c5beead085173e88065234fc4de"
+        },
+        "byteIdentical": true
+      },
+      "locks": {
+        "before": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "after": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "byteIdentical": true
+      },
+      "status": {
+        "before": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "byteIdentical": true
+      }
+    }
+  },
+  "toolPins": {
+    "actualBunNativeExecutable": {
+      "bytes": 159201928,
+      "sha256": "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
+    },
+    "exactVersionLog": {
+      "safeText": "1.5.0\n",
+      "bytes": 6,
+      "sha256": "acb57a7135b2d7d6e665f67f056e21353023b93835f54def1ae523bf76f1bfb3"
+    },
+    "approvedToolchainReceipt": {
+      "bytes": 4586,
+      "sha256": "439989a14c12beba230025a6618325b3b772c4bd0c5abda9e948c19f1d0a7464"
+    },
+    "rawBunPathHashOnly": {
+      "RED": {
+        "bytes": 153,
+        "sha256": "e61fe451bef89677885e75a9f090260357fd64d21c8a3f2a053fe609cf527056"
+      },
+      "current": {
+        "bytes": 153,
+        "sha256": "e61fe451bef89677885e75a9f090260357fd64d21c8a3f2a053fe609cf527056"
+      }
+    },
+    "scope": "Actual pinned Bun local compiler/runtime; no new dependency install, package registration or network resource path."
+  },
+  "actualCurrent": {
+    "measuredCommit": "9100d0d9a7909c89a4083e3eb1c80956bd98284a",
+    "actualRuns": [
+      {
+        "role": "positive",
+        "actualExit": 0,
+        "argv": "bun check --no-script -p packages/themes/tests/tsconfig.positive.json",
+        "argvRaw": {
+          "bytes": 70,
+          "sha256": "e2eee1d1c5680d1f0e736c29abcd963c18a0b6fbfd8deccdc08544912e9771a8"
+        },
+        "actualExitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 42,
+          "sha256": "b442859f3add4532f06395c0d71d97010291c56c15f673b26919bd6166ee0f8a"
+        },
+        "exactRawSafeText": "✓ No type errors in 100 files [31.51ms]\n"
+      },
+      {
+        "role": "negative",
+        "actualExit": 1,
+        "argv": "bun check --no-script -p packages/themes/tests/tsconfig.negative.json",
+        "argvRaw": {
+          "bytes": 70,
+          "sha256": "f2f2693fad12006b040479ffb06ff820c67031177e290379968f06c49d93d104"
+        },
+        "actualExitRaw": {
+          "bytes": 2,
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        "rawLog": {
+          "bytes": 2350,
+          "sha256": "e6e8dec0928df308649da029c05009fbdeabfb765ab8293c8c973b2a3157a082"
+        },
+        "exactRawSafeText": "packages/themes/tests/theme-types-negative.ts(8,44): error TS2322: Type '{ surface: \"#f5f5f5\"; \"surface-raised\": \"#ebebeb\"; text: \"#171717\"; \"text-secondary\": \"#525252\"; border: \"#666666\"; focus: \"#171717\"; hover: \"#e5e5e5\"; pressed: \"#d4d4d4\"; selection: \"#d4d4d4\"; ... 4 more ...; \"lab.quiet\": ...; }' is not assignable to type 'Readonly<Record<\"border\" | \"canvas\" | \"focus\" | \"hover\" | \"pressed\" | \"selection\" | \"selection-mark\" | \"solid-surface\" | \"solid-text\" | \"surface\" | \"surface-raised\" | \"text\" | \"text-secondary\", ThemeToken<...>>> & Readonly<...> & ...'.\n  Property 'canvas' is missing in type '{ surface: \"#f5f5f5\"; \"surface-raised\": \"#ebebeb\"; text: \"#171717\"; \"text-secondary\": \"#525252\"; border: \"#666666\"; focus: \"#171717\"; hover: \"#e5e5e5\"; pressed: \"#d4d4d4\"; selection: \"#d4d4d4\"; ... 4 more ...; \"lab.quiet\": ...; }' but required in type 'Readonly<Record<\"border\" | \"canvas\" | \"focus\" | \"hover\" | \"pressed\" | \"selection\" | \"selection-mark\" | \"solid-surface\" | \"solid-text\" | \"surface\" | \"surface-raised\" | \"text\" | \"text-secondary\", ThemeToken<...>>>'.\npackages/themes/tests/theme-types-negative.ts(10,74): error TS2322: Type 'string' is not assignable to type 'never'.\npackages/themes/tests/theme-types-negative.ts(12,86): error TS2322: Type '\"ms\"' is not assignable to type '\"px\"'.\npackages/themes/tests/theme-types-negative.ts(14,76): error TS2322: Type '{ kind: string; role: string; }' is not assignable to type 'never'.\npackages/themes/tests/theme-types-negative.ts(16,76): error TS2322: Type '{ kind: string; role: string; }' is not assignable to type 'never'.\npackages/themes/tests/theme-types-negative.ts(18,76): error TS2322: Type 'string' is not assignable to type 'ThemeLength | (ThemeAlias<string> & ThemeLength)'.\npackages/themes/tests/theme-types-negative.ts(20,128): error TS2322: Type '{ kind: string; role: string; }' is not assignable to type 'never'.\npackages/themes/tests/theme-types-negative.ts(22,74): error TS2322: Type 'string' is not assignable to type 'never'.\npackages/themes/tests/theme-types-negative.ts(24,74): error TS2322: Type '\"#ff0000\"' is not assignable to type 'ThemeToken<\"colors\"> & GrayscaleThemeColor'.\npackages/themes/tests/theme-types-negative.ts(26,29): error TS2540: Cannot assign to 'canvas' because it is a read-only property.\nFound 10 errors in 1 file, checked 99 files [31.24ms]\n"
+      },
+      {
+        "role": "runtime",
+        "actualExit": 0,
+        "argv": "bun packages/themes/tests/theme-authoring.runtime.ts",
+        "argvRaw": {
+          "bytes": 53,
+          "sha256": "b67a468b28e373d6947b0bfc14e6c7acb99bd545e1e06c297194cac8d50c6a9f"
+        },
+        "actualExitRaw": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "rawLog": {
+          "bytes": 58844,
+          "sha256": "a885134bde3a7cf6795e563bb5efdb26c258ff6b95324658a3ca2d57e249128b"
+        },
+        "exactRawSafeText": "THEMES002_POSITIVE literal-typed-and-decoded {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE reordered-own-data-keys {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE plain-null-prototype {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE canonical-required-role-alias {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":{\"kind\":\"alias\",\"role\":\"text\"},\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE lower-boundaries {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":1},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1},\"size\":{\"unit\":\"px\",\"value\":1},\"weight\":100},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"ease-in\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":0},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":0},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":-256},\"x\":{\"unit\":\"px\",\"value\":-256},\"y\":{\"unit\":\"px\",\"value\":-256}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":0},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE upper-boundaries {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":8192}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":3},\"size\":{\"unit\":\"px\",\"value\":512},\"weight\":900},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":5000},\"easing\":\"ease-in-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":256},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":256},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":256},\"x\":{\"unit\":\"px\",\"value\":256},\"y\":{\"unit\":\"px\",\"value\":256}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":256},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE same-family-alias16 {\"breakpoints\":3,\"colors\":31,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.chain00\":{\"kind\":\"alias\",\"role\":\"lab.chain01\"},\"lab.chain01\":{\"kind\":\"alias\",\"role\":\"lab.chain02\"},\"lab.chain02\":{\"kind\":\"alias\",\"role\":\"lab.chain03\"},\"lab.chain03\":{\"kind\":\"alias\",\"role\":\"lab.chain04\"},\"lab.chain04\":{\"kind\":\"alias\",\"role\":\"lab.chain05\"},\"lab.chain05\":{\"kind\":\"alias\",\"role\":\"lab.chain06\"},\"lab.chain06\":{\"kind\":\"alias\",\"role\":\"lab.chain07\"},\"lab.chain07\":{\"kind\":\"alias\",\"role\":\"lab.chain08\"},\"lab.chain08\":{\"kind\":\"alias\",\"role\":\"lab.chain09\"},\"lab.chain09\":{\"kind\":\"alias\",\"role\":\"lab.chain10\"},\"lab.chain10\":{\"kind\":\"alias\",\"role\":\"lab.chain11\"},\"lab.chain11\":{\"kind\":\"alias\",\"role\":\"lab.chain12\"},\"lab.chain12\":{\"kind\":\"alias\",\"role\":\"lab.chain13\"},\"lab.chain13\":{\"kind\":\"alias\",\"role\":\"lab.chain14\"},\"lab.chain14\":{\"kind\":\"alias\",\"role\":\"lab.chain15\"},\"lab.chain15\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE family64-total91 {\"breakpoints\":3,\"colors\":64,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.extra000\":\"#777777\",\"lab.extra001\":\"#777777\",\"lab.extra002\":\"#777777\",\"lab.extra003\":\"#777777\",\"lab.extra004\":\"#777777\",\"lab.extra005\":\"#777777\",\"lab.extra006\":\"#777777\",\"lab.extra007\":\"#777777\",\"lab.extra008\":\"#777777\",\"lab.extra009\":\"#777777\",\"lab.extra010\":\"#777777\",\"lab.extra011\":\"#777777\",\"lab.extra012\":\"#777777\",\"lab.extra013\":\"#777777\",\"lab.extra014\":\"#777777\",\"lab.extra015\":\"#777777\",\"lab.extra016\":\"#777777\",\"lab.extra017\":\"#777777\",\"lab.extra018\":\"#777777\",\"lab.extra019\":\"#777777\",\"lab.extra020\":\"#777777\",\"lab.extra021\":\"#777777\",\"lab.extra022\":\"#777777\",\"lab.extra023\":\"#777777\",\"lab.extra024\":\"#777777\",\"lab.extra025\":\"#777777\",\"lab.extra026\":\"#777777\",\"lab.extra027\":\"#777777\",\"lab.extra028\":\"#777777\",\"lab.extra029\":\"#777777\",\"lab.extra030\":\"#777777\",\"lab.extra031\":\"#777777\",\"lab.extra032\":\"#777777\",\"lab.extra033\":\"#777777\",\"lab.extra034\":\"#777777\",\"lab.extra035\":\"#777777\",\"lab.extra036\":\"#777777\",\"lab.extra037\":\"#777777\",\"lab.extra038\":\"#777777\",\"lab.extra039\":\"#777777\",\"lab.extra040\":\"#777777\",\"lab.extra041\":\"#777777\",\"lab.extra042\":\"#777777\",\"lab.extra043\":\"#777777\",\"lab.extra044\":\"#777777\",\"lab.extra045\":\"#777777\",\"lab.extra046\":\"#777777\",\"lab.extra047\":\"#777777\",\"lab.extra048\":\"#777777\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE total256-all-family-bounded {\"breakpoints\":3,\"colors\":64,\"fonts\":64,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":50,\"surfaces\":64} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.extra000\":\"#777777\",\"lab.extra001\":\"#777777\",\"lab.extra002\":\"#777777\",\"lab.extra003\":\"#777777\",\"lab.extra004\":\"#777777\",\"lab.extra005\":\"#777777\",\"lab.extra006\":\"#777777\",\"lab.extra007\":\"#777777\",\"lab.extra008\":\"#777777\",\"lab.extra009\":\"#777777\",\"lab.extra010\":\"#777777\",\"lab.extra011\":\"#777777\",\"lab.extra012\":\"#777777\",\"lab.extra013\":\"#777777\",\"lab.extra014\":\"#777777\",\"lab.extra015\":\"#777777\",\"lab.extra016\":\"#777777\",\"lab.extra017\":\"#777777\",\"lab.extra018\":\"#777777\",\"lab.extra019\":\"#777777\",\"lab.extra020\":\"#777777\",\"lab.extra021\":\"#777777\",\"lab.extra022\":\"#777777\",\"lab.extra023\":\"#777777\",\"lab.extra024\":\"#777777\",\"lab.extra025\":\"#777777\",\"lab.extra026\":\"#777777\",\"lab.extra027\":\"#777777\",\"lab.extra028\":\"#777777\",\"lab.extra029\":\"#777777\",\"lab.extra030\":\"#777777\",\"lab.extra031\":\"#777777\",\"lab.extra032\":\"#777777\",\"lab.extra033\":\"#777777\",\"lab.extra034\":\"#777777\",\"lab.extra035\":\"#777777\",\"lab.extra036\":\"#777777\",\"lab.extra037\":\"#777777\",\"lab.extra038\":\"#777777\",\"lab.extra039\":\"#777777\",\"lab.extra040\":\"#777777\",\"lab.extra041\":\"#777777\",\"lab.extra042\":\"#777777\",\"lab.extra043\":\"#777777\",\"lab.extra044\":\"#777777\",\"lab.extra045\":\"#777777\",\"lab.extra046\":\"#777777\",\"lab.extra047\":\"#777777\",\"lab.extra048\":\"#777777\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra000\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra001\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra002\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra003\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra004\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra005\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra006\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra007\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra008\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra009\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra010\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra011\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra012\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra013\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra014\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra015\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra016\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra017\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra018\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra019\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra020\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra021\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra022\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra023\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra024\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra025\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra026\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra027\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra028\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra029\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra030\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra031\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra032\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra033\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra034\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra035\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra036\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra037\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra038\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra039\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra040\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra041\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra042\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra043\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra044\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra045\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra046\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra047\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra048\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra049\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra050\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra051\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra052\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra053\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra054\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra055\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra056\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra057\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra058\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra059\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.extra060\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.extra000\":{\"unit\":\"px\",\"value\":8},\"lab.extra001\":{\"unit\":\"px\",\"value\":8},\"lab.extra002\":{\"unit\":\"px\",\"value\":8},\"lab.extra003\":{\"unit\":\"px\",\"value\":8},\"lab.extra004\":{\"unit\":\"px\",\"value\":8},\"lab.extra005\":{\"unit\":\"px\",\"value\":8},\"lab.extra006\":{\"unit\":\"px\",\"value\":8},\"lab.extra007\":{\"unit\":\"px\",\"value\":8},\"lab.extra008\":{\"unit\":\"px\",\"value\":8},\"lab.extra009\":{\"unit\":\"px\",\"value\":8},\"lab.extra010\":{\"unit\":\"px\",\"value\":8},\"lab.extra011\":{\"unit\":\"px\",\"value\":8},\"lab.extra012\":{\"unit\":\"px\",\"value\":8},\"lab.extra013\":{\"unit\":\"px\",\"value\":8},\"lab.extra014\":{\"unit\":\"px\",\"value\":8},\"lab.extra015\":{\"unit\":\"px\",\"value\":8},\"lab.extra016\":{\"unit\":\"px\",\"value\":8},\"lab.extra017\":{\"unit\":\"px\",\"value\":8},\"lab.extra018\":{\"unit\":\"px\",\"value\":8},\"lab.extra019\":{\"unit\":\"px\",\"value\":8},\"lab.extra020\":{\"unit\":\"px\",\"value\":8},\"lab.extra021\":{\"unit\":\"px\",\"value\":8},\"lab.extra022\":{\"unit\":\"px\",\"value\":8},\"lab.extra023\":{\"unit\":\"px\",\"value\":8},\"lab.extra024\":{\"unit\":\"px\",\"value\":8},\"lab.extra025\":{\"unit\":\"px\",\"value\":8},\"lab.extra026\":{\"unit\":\"px\",\"value\":8},\"lab.extra027\":{\"unit\":\"px\",\"value\":8},\"lab.extra028\":{\"unit\":\"px\",\"value\":8},\"lab.extra029\":{\"unit\":\"px\",\"value\":8},\"lab.extra030\":{\"unit\":\"px\",\"value\":8},\"lab.extra031\":{\"unit\":\"px\",\"value\":8},\"lab.extra032\":{\"unit\":\"px\",\"value\":8},\"lab.extra033\":{\"unit\":\"px\",\"value\":8},\"lab.extra034\":{\"unit\":\"px\",\"value\":8},\"lab.extra035\":{\"unit\":\"px\",\"value\":8},\"lab.extra036\":{\"unit\":\"px\",\"value\":8},\"lab.extra037\":{\"unit\":\"px\",\"value\":8},\"lab.extra038\":{\"unit\":\"px\",\"value\":8},\"lab.extra039\":{\"unit\":\"px\",\"value\":8},\"lab.extra040\":{\"unit\":\"px\",\"value\":8},\"lab.extra041\":{\"unit\":\"px\",\"value\":8},\"lab.extra042\":{\"unit\":\"px\",\"value\":8},\"lab.extra043\":{\"unit\":\"px\",\"value\":8},\"lab.extra044\":{\"unit\":\"px\",\"value\":8},\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra000\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra001\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra002\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra003\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra004\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra005\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra006\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra007\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra008\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra009\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra010\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra011\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra012\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra013\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra014\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra015\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra016\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra017\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra018\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra019\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra020\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra021\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra022\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra023\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra024\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra025\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra026\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra027\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra028\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra029\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra030\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra031\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra032\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra033\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra034\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra035\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra036\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra037\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra038\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra039\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra040\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra041\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra042\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra043\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra044\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra045\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra046\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra047\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra048\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra049\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra050\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra051\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra052\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra053\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra054\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra055\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra056\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra057\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.extra058\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_POSITIVE input-copy-and-immutability {\"breakpoints\":3,\"colors\":15,\"fonts\":3,\"motion\":3,\"radii\":5,\"shadows\":3,\"spacing\":5,\"surfaces\":5} {\"id\":\"lab.preview\",\"tokens\":{\"breakpoints\":{\"compact\":{\"unit\":\"px\",\"value\":480},\"lab.compact\":{\"kind\":\"alias\",\"role\":\"compact\"},\"wide\":{\"unit\":\"px\",\"value\":1024}},\"colors\":{\"border\":\"#666666\",\"canvas\":\"#ffffff\",\"focus\":\"#171717\",\"hover\":\"#e5e5e5\",\"lab.ink\":\"#777777\",\"lab.quiet\":{\"kind\":\"alias\",\"role\":\"lab.ink\"},\"pressed\":\"#d4d4d4\",\"selection\":\"#d4d4d4\",\"selection-mark\":\"#171717\",\"solid-surface\":\"#171717\",\"solid-text\":\"#ffffff\",\"surface\":\"#f5f5f5\",\"surface-raised\":\"#ebebeb\",\"text\":\"#171717\",\"text-secondary\":\"#525252\"},\"fonts\":{\"body\":{\"family\":\"system-sans\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":14},\"weight\":400},\"lab.reading\":{\"family\":\"system-serif\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.6},\"size\":{\"unit\":\"px\",\"value\":16},\"weight\":500},\"mono\":{\"family\":\"system-mono\",\"lineHeight\":{\"unit\":\"ratio\",\"value\":1.5},\"size\":{\"unit\":\"px\",\"value\":13},\"weight\":400}},\"motion\":{\"lab.pause\":{\"duration\":{\"unit\":\"ms\",\"value\":240},\"easing\":\"linear\"},\"none\":{\"duration\":{\"unit\":\"ms\",\"value\":0},\"easing\":\"linear\"},\"standard\":{\"duration\":{\"unit\":\"ms\",\"value\":120},\"easing\":\"ease-out\"}},\"radii\":{\"lab.edge\":{\"kind\":\"alias\",\"role\":\"small\"},\"large\":{\"unit\":\"px\",\"value\":8},\"medium\":{\"unit\":\"px\",\"value\":4},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":2}},\"shadows\":{\"lab.lift\":{\"kind\":\"alias\",\"role\":\"raised\"},\"none\":{\"kind\":\"none\"},\"raised\":{\"blur\":{\"unit\":\"px\",\"value\":4},\"color\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"kind\":\"shadow\",\"spread\":{\"unit\":\"px\",\"value\":0},\"x\":{\"unit\":\"px\",\"value\":0},\"y\":{\"unit\":\"px\",\"value\":2}}},\"spacing\":{\"lab.gap\":{\"kind\":\"alias\",\"role\":\"medium\"},\"large\":{\"unit\":\"px\",\"value\":16},\"medium\":{\"unit\":\"px\",\"value\":8},\"none\":{\"unit\":\"px\",\"value\":0},\"small\":{\"unit\":\"px\",\"value\":4}},\"surfaces\":{\"canvas\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"canvas\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"lab.panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"lab.quiet\"}},\"panel\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"raised\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"surface-raised\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"text\"}},\"solid\":{\"background\":{\"kind\":\"color-ref\",\"role\":\"solid-surface\"},\"border\":{\"kind\":\"color-ref\",\"role\":\"border\"},\"foreground\":{\"kind\":\"color-ref\",\"role\":\"solid-text\"}}}},\"version\":1}\nTHEMES002_NEGATIVE top-null {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-array {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-function {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-exotic {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-custom-prototype {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-accessor {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-symbol {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE top-nonenumerable {\"ok\":false,\"reason\":\"invalid-data\"} getterCalls=0\nTHEMES002_NEGATIVE missing-top-member {\"ok\":false,\"reason\":\"invalid-envelope\"} getterCalls=0\nTHEMES002_NEGATIVE extra-top-member {\"ok\":false,\"reason\":\"invalid-envelope\"} getterCalls=0\nTHEMES002_NEGATIVE version2 {\"ok\":false,\"reason\":\"unsupported-version\"} getterCalls=0\nTHEMES002_NEGATIVE version-string {\"ok\":false,\"reason\":\"unsupported-version\"} getterCalls=0\nTHEMES002_NEGATIVE identity-uppercase {\"ok\":false,\"reason\":\"invalid-identity\"} getterCalls=0\nTHEMES002_NEGATIVE identity-empty {\"ok\":false,\"reason\":\"invalid-identity\"} getterCalls=0\nTHEMES002_NEGATIVE identity-empty-segment {\"ok\":false,\"reason\":\"invalid-identity\"} getterCalls=0\nTHEMES002_NEGATIVE identity-segment25 {\"ok\":false,\"reason\":\"invalid-identity\"} getterCalls=0\nTHEMES002_NEGATIVE missing-family {\"ok\":false,\"reason\":\"invalid-families\"} getterCalls=0\nTHEMES002_NEGATIVE extra-family {\"ok\":false,\"reason\":\"invalid-families\"} getterCalls=0\nTHEMES002_NEGATIVE family-array {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE family-getter {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE family-symbol {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE nested-value-accessor {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE nested-value-exotic {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE nested-value-function {\"ok\":false,\"reason\":\"invalid-data\",\"family\":\"motion\"} getterCalls=0\nTHEMES002_NEGATIVE family-limit65 {\"ok\":false,\"reason\":\"role-limit\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE total-limit257 {\"ok\":false,\"reason\":\"role-limit\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-colors {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-surfaces {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"surfaces\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-fonts {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-spacing {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-radii {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"radii\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-shadows {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-motion {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"motion\"} getterCalls=0\nTHEMES002_NEGATIVE missing-required-breakpoints {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"breakpoints\"} getterCalls=0\nTHEMES002_NEGATIVE unknown-unqualified {\"ok\":false,\"reason\":\"unknown-role\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE reserved-namespace {\"ok\":false,\"reason\":\"reserved-namespace\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE custom-uppercase {\"ok\":false,\"reason\":\"unknown-role\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE custom-empty-segment {\"ok\":false,\"reason\":\"unknown-role\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE custom-segment25 {\"ok\":false,\"reason\":\"unknown-role\",\"family\":\"radii\"} getterCalls=0\nTHEMES002_NEGATIVE chromatic-color {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE uppercase-color {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE alpha-color {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE short-color {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE font-unknown-family {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-extra-key {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-size-unit {\"ok\":false,\"reason\":\"invalid-unit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-size-low {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-size-high {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-weight-non-step {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-weight-low {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-weight-string {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-ratio-unit {\"ok\":false,\"reason\":\"invalid-unit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-ratio-low {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE font-ratio-high {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"fonts\"} getterCalls=0\nTHEMES002_NEGATIVE surface-missing-foreground {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"surfaces\"} getterCalls=0\nTHEMES002_NEGATIVE surface-raw-color {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"surfaces\"} getterCalls=0\nTHEMES002_NEGATIVE surface-wrong-ref-shape {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"surfaces\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-wrong-unit {\"ok\":false,\"reason\":\"invalid-unit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-negative {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-over256 {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-nan {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-infinity {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE spacing-negative-zero {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE radii-wrong-unit {\"ok\":false,\"reason\":\"invalid-unit\",\"family\":\"radii\"} getterCalls=0\nTHEMES002_NEGATIVE radii-over256 {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"radii\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-none-extra {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-kind {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-x-low {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-y-high {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-blur-negative {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-spread-high {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE motion-wrong-unit {\"ok\":false,\"reason\":\"invalid-unit\",\"family\":\"motion\"} getterCalls=0\nTHEMES002_NEGATIVE motion-over5000 {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"motion\"} getterCalls=0\nTHEMES002_NEGATIVE motion-unknown-easing {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"motion\"} getterCalls=0\nTHEMES002_NEGATIVE breakpoint-zero {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"breakpoints\"} getterCalls=0\nTHEMES002_NEGATIVE breakpoint-over8192 {\"ok\":false,\"reason\":\"value-limit\",\"family\":\"breakpoints\"} getterCalls=0\nTHEMES002_NEGATIVE alias-extra-key {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE alias-unknown-target {\"ok\":false,\"reason\":\"unknown-reference\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE alias-cross-family {\"ok\":false,\"reason\":\"unknown-reference\",\"family\":\"spacing\"} getterCalls=0\nTHEMES002_NEGATIVE surface-unknown-color {\"ok\":false,\"reason\":\"unknown-reference\",\"family\":\"surfaces\"} getterCalls=0\nTHEMES002_NEGATIVE shadow-unknown-color {\"ok\":false,\"reason\":\"unknown-reference\",\"family\":\"shadows\"} getterCalls=0\nTHEMES002_NEGATIVE alias-self-cycle {\"ok\":false,\"reason\":\"alias-cycle\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE alias-two-cycle {\"ok\":false,\"reason\":\"alias-cycle\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE alias-depth17 {\"ok\":false,\"reason\":\"alias-depth\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE missing-role-priority {\"ok\":false,\"reason\":\"missing-role\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_NEGATIVE family-order {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"} getterCalls=0\nTHEMES002_TERMINAL {\"positive\":10,\"negative\":86}\nTHEMES002_SUPPLEMENT_NEGATIVE terminal-lf-identity 6c61622e707265766965770a {\"ok\":false,\"reason\":\"invalid-identity\"}\nTHEMES002_SUPPLEMENT_NEGATIVE terminal-lf-custom-role 6c61622e65787472610a {\"ok\":false,\"reason\":\"unknown-role\",\"family\":\"colors\"}\nTHEMES002_SUPPLEMENT_NEGATIVE terminal-lf-gray-color 233737373737370a {\"ok\":false,\"reason\":\"invalid-value\",\"family\":\"colors\"}\nTHEMES002_SUPPLEMENT_TERMINAL {\"negative\":3}\n"
+      }
+    ],
+    "allSourceLockStatusPrePost": {
+      "source": {
+        "before": {
+          "bytes": 227929,
+          "sha256": "00e798d0f6adcaf766c7946b1c67a47df340032c60f373772f53cda1756f6ebe"
+        },
+        "after-positive": {
+          "bytes": 227929,
+          "sha256": "00e798d0f6adcaf766c7946b1c67a47df340032c60f373772f53cda1756f6ebe"
+        },
+        "after-negative": {
+          "bytes": 227929,
+          "sha256": "00e798d0f6adcaf766c7946b1c67a47df340032c60f373772f53cda1756f6ebe"
+        },
+        "after": {
+          "bytes": 227929,
+          "sha256": "00e798d0f6adcaf766c7946b1c67a47df340032c60f373772f53cda1756f6ebe"
+        },
+        "allByteIdentical": true
+      },
+      "locks": {
+        "before": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "after-positive": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "after-negative": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "after": {
+          "bytes": 231,
+          "sha256": "be2733536b8eb8711656ce9398927283ebe8195371131d9e49f952f7dba3f4ae"
+        },
+        "allByteIdentical": true
+      },
+      "status": {
+        "before": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after-positive": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after-negative": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "after": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "allByteIdentical": true
+      }
+    },
+    "compileControls": {
+      "count": 11,
+      "positiveActualExit": 0,
+      "negativeActualExit": 1,
+      "tenExactObservedDiagnosticSites": [
+        {
+          "literalControl": "missing-required-role",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 8,
+          "column": 44,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "unknown-unqualified-role",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 10,
+          "column": 74,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "wrong-unit",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 12,
+          "column": 86,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "alias-unknown",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 14,
+          "column": 76,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "alias-cross-family",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 16,
+          "column": 76,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "raw-string-alias",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 18,
+          "column": 76,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "nested-color-unknown",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 20,
+          "column": 128,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "reserved-namespace",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 22,
+          "column": 74,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "chromatic-literal",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 24,
+          "column": 74,
+          "code": "TS2322"
+        },
+        {
+          "literalControl": "readonly-write",
+          "sourcePath": "packages/themes/tests/theme-types-negative.ts",
+          "line": 26,
+          "column": 29,
+          "code": "TS2540"
+        }
+      ],
+      "negativeCodes": {
+        "TS2322": 9,
+        "TS2540": 1
+      }
+    },
+    "runtimeMarkerRows": {
+      "exactRawLog": {
+        "bytes": 58844,
+        "sha256": "a885134bde3a7cf6795e563bb5efdb26c258ff6b95324658a3ca2d57e249128b"
+      },
+      "count": 101,
+      "positiveCount": 10,
+      "originalNegativeCount": 86,
+      "separateSupplementNegativeCount": 3,
+      "actualCanonicalRows": [
+        {
+          "id": "literal-typed-and-decoded",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2577,
+            "sha256": "90eb51771447c520b18e276778ed8bf0155b66dd63badf8b0327da271b7811ea"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "reordered-own-data-keys",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2577,
+            "sha256": "90eb51771447c520b18e276778ed8bf0155b66dd63badf8b0327da271b7811ea"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "plain-null-prototype",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2577,
+            "sha256": "90eb51771447c520b18e276778ed8bf0155b66dd63badf8b0327da271b7811ea"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "canonical-required-role-alias",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2598,
+            "sha256": "5307f89da688a5da5ccc51762ef24481688b3330b42c998296c295257714edd8"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "lower-boundaries",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2577,
+            "sha256": "e9f8206684c914e410374ff56b8757a50916c27f7789019991bb482447bc4321"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "upper-boundaries",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2591,
+            "sha256": "2ffa8612112fb0a7064bad8d279dd815762b3f739f7038a784592b7a7a8774b4"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "same-family-alias16",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 31,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 58,
+          "actualCanonicalJson": {
+            "bytes": 3405,
+            "sha256": "603c96973ec6c9582d41e7b93d83be03e7af649d86c6747ff7af3fed1d1556da"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "family64-total91",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 64,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 91,
+          "actualCanonicalJson": {
+            "bytes": 3802,
+            "sha256": "659113c1cfb08f08ac9f9dfe925b5d2b4a5390b6d56f4f8644134365546f7b7a"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "total256-all-family-bounded",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 64,
+            "fonts": 64,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 50,
+            "surfaces": 64
+          },
+          "totalRoles": 256,
+          "actualCanonicalJson": {
+            "bytes": 22862,
+            "sha256": "efae3e4517cce4ada91d3caf9c3a96cbaa9fcec0d06e85c984b648ecf0e5b534"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        },
+        {
+          "id": "input-copy-and-immutability",
+          "actualExtents": {
+            "breakpoints": 3,
+            "colors": 15,
+            "fonts": 3,
+            "motion": 3,
+            "radii": 5,
+            "shadows": 3,
+            "spacing": 5,
+            "surfaces": 5
+          },
+          "totalRoles": 42,
+          "actualCanonicalJson": {
+            "bytes": 2577,
+            "sha256": "90eb51771447c520b18e276778ed8bf0155b66dd63badf8b0327da271b7811ea"
+          },
+          "retention": "Full original canonical JSON follows this row in exact raw runtime text."
+        }
+      ],
+      "actualOriginalRefusalRows": [
+        {
+          "id": "top-null",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-array",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-function",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-exotic",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-custom-prototype",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-accessor",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-symbol",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "top-nonenumerable",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-top-member",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-envelope"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "extra-top-member",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-envelope"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "version2",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unsupported-version"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "version-string",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unsupported-version"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "identity-uppercase",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-identity"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "identity-empty",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-identity"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "identity-empty-segment",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-identity"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "identity-segment25",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-identity"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-family",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-families"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "extra-family",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-families"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "family-array",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "family-getter",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "family-symbol",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "nested-value-accessor",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "nested-value-exotic",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "nested-value-function",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-data",
+            "family": "motion"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "family-limit65",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "role-limit",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "total-limit257",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "role-limit"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-colors",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-surfaces",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "surfaces"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-fonts",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-spacing",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-radii",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "radii"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-shadows",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-motion",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "motion"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-required-breakpoints",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "breakpoints"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "unknown-unqualified",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-role",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "reserved-namespace",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "reserved-namespace",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "custom-uppercase",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-role",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "custom-empty-segment",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-role",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "custom-segment25",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-role",
+            "family": "radii"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "chromatic-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "uppercase-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alpha-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "short-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-unknown-family",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-extra-key",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-size-unit",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-unit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-size-low",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-size-high",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-weight-non-step",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-weight-low",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-weight-string",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-ratio-unit",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-unit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-ratio-low",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "font-ratio-high",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "fonts"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "surface-missing-foreground",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "surfaces"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "surface-raw-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "surfaces"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "surface-wrong-ref-shape",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "surfaces"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-wrong-unit",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-unit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-negative",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-over256",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-nan",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-infinity",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "spacing-negative-zero",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "radii-wrong-unit",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-unit",
+            "family": "radii"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "radii-over256",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "radii"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-none-extra",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-kind",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-x-low",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-y-high",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-blur-negative",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-spread-high",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "motion-wrong-unit",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-unit",
+            "family": "motion"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "motion-over5000",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "motion"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "motion-unknown-easing",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "motion"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "breakpoint-zero",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "breakpoints"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "breakpoint-over8192",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "value-limit",
+            "family": "breakpoints"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-extra-key",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-unknown-target",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-reference",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-cross-family",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-reference",
+            "family": "spacing"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "surface-unknown-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-reference",
+            "family": "surfaces"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "shadow-unknown-color",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-reference",
+            "family": "shadows"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-self-cycle",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "alias-cycle",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-two-cycle",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "alias-cycle",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "alias-depth17",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "alias-depth",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "missing-role-priority",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "missing-role",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        },
+        {
+          "id": "family-order",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          },
+          "observedGetterCalls": 0
+        }
+      ],
+      "actualSupplementRefusalRows": [
+        {
+          "id": "terminal-lf-identity",
+          "actualInputUtf8Hex": "6c61622e707265766965770a",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-identity"
+          }
+        },
+        {
+          "id": "terminal-lf-custom-role",
+          "actualInputUtf8Hex": "6c61622e65787472610a",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "unknown-role",
+            "family": "colors"
+          }
+        },
+        {
+          "id": "terminal-lf-gray-color",
+          "actualInputUtf8Hex": "233737373737370a",
+          "actualRefusal": {
+            "ok": false,
+            "reason": "invalid-value",
+            "family": "colors"
+          }
+        }
+      ],
+      "actualTerminalRows": [
+        "THEMES002_TERMINAL {\"positive\":10,\"negative\":86}",
+        "THEMES002_SUPPLEMENT_TERMINAL {\"negative\":3}"
+      ],
+      "retention": "Entire original runtime raw text with all 101 exact lines and ten full observed canonical JSON outputs retained in actualRuns runtime row. Runtime data/typed/decoded parity, immutability and no invocation are exact assertion witnesses; printed canonical data/extents/refusals/getter counts/lexical hex are actual observed values."
+    },
+    "independentReview": "Two independent source/actual reviewers rehashed all 18 basis roles, all actual steps and pre/post source/lock/status, independently rebuilt all ten full canonical results from original literal recipes and checked all 86 + 3 exact refusals and actual compiler sites. No repeated runtime."
+  },
+  "retention": "Only safe UTF-8 repository-relative compiler/runtime raw text retained after targeted review. Private absolute tool-path raw is digest-only. The public relative tests/workspace/bun-bootstrap.test.ts pin is not a private locator. No vendor/binary/cache content, access tokens, private account/path or hidden note locations. All original raw size/SHA pins preserve actual receipt identity."
+}

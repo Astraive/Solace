@@ -386,6 +386,11 @@ impl StructuralStage {
             return Err(SplitError::DeletedBlock);
         }
         let source = self.store.lookup(target).map_err(StoreError::Lookup)?;
+        #[cfg(feature = "native-extension-metadata")]
+        if !source.extension_metadata().is_empty() {
+            // No implicit duplication or reassignment of attachment metadata.
+            return Err(SchemaError::InvalidProperty.into());
+        }
         let original = source.rich_text().ok_or(SplitError::NonTextTarget)?;
         if second_type != source.block_type() {
             return Err(SplitError::IncompatibleSiblingType);
@@ -524,6 +529,14 @@ impl StructuralStage {
         }
         let left_block = self.store.lookup(left).map_err(StoreError::Lookup)?;
         let right_block = self.store.lookup(right).map_err(StoreError::Lookup)?;
+        #[cfg(feature = "native-extension-metadata")]
+        if !left_block.extension_metadata().is_empty()
+            || !right_block.extension_metadata().is_empty()
+        {
+            // There is no admitted merge policy for block metadata, even
+            // when both tables happen to have identical current values.
+            return Err(SchemaError::InvalidProperty.into());
+        }
         let left_text = left_block.rich_text().ok_or(JoinError::NonTextTarget)?;
         let right_text = right_block.rich_text().ok_or(JoinError::NonTextTarget)?;
         if !left_block.child_ids().is_empty() || !right_block.child_ids().is_empty() {
@@ -790,6 +803,10 @@ impl StructuralStage {
         let prior = self.base.blocks();
         Ok(staged.len() == prior.len()
             && staged.into_iter().zip(prior).all(|(a, b)| {
+                #[cfg(feature = "native-extension-metadata")]
+                if a.extension_metadata() != b.extension_metadata() {
+                    return false;
+                }
                 a.id() == b.id()
                     && a.block_type() == b.block_type()
                     && a.properties() == b.properties()
