@@ -1,0 +1,439 @@
+{
+  "counts": {
+    "digestOnlyPathBearingLogs": 3,
+    "exactRawUtf8": 11,
+    "pathBearingLines": 7,
+    "total": 14
+  },
+  "logs": [
+    {
+      "exitCode": 1,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "id": "historical-recovered-red",
+      "original": {
+        "bytes": 447,
+        "sha256": "607bde338e705ad3a80f11cdff99d8876b7bcecff9f115946ca278bffc0d3281"
+      },
+      "originalLinePins": [
+        {
+          "bytes": 28,
+          "line": 1,
+          "sha256": "cc348f5fff553d66d4ceafe2d972f58cce24f4897fae237a0dfa53e63400824a"
+        },
+        {
+          "bytes": 1,
+          "line": 2,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "bytes": 46,
+          "line": 3,
+          "sha256": "1436d5408bd7c3e661aaeffbd5424dfc7c6ac5fcaa95989307ef0cc0df2c8cf3"
+        },
+        {
+          "bytes": 1,
+          "line": 4,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "bytes": 32,
+          "line": 5,
+          "sha256": "05f935cd9f5991f45c59de5ca06e13e7b3b18f235d630a447d25b5b75648639b"
+        },
+        {
+          "bytes": 32,
+          "line": 6,
+          "sha256": "39ee34b89b7964b02c6c3b4b870cc897e446a73389ea9769d12eb6682d915cda"
+        },
+        {
+          "bytes": 213,
+          "line": 7,
+          "sha256": "129580e63c1bcbf6ccdc1aabf8b08c14f4fa975deab756d2b1074fca1c062cb5"
+        },
+        {
+          "bytes": 32,
+          "line": 8,
+          "sha256": "39ee34b89b7964b02c6c3b4b870cc897e446a73389ea9769d12eb6682d915cda"
+        },
+        {
+          "bytes": 1,
+          "line": 9,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "bytes": 1,
+          "line": 10,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "bytes": 8,
+          "line": 11,
+          "sha256": "c2571c8a446a29c5136fe6a65fdb3222fdc41f3d0b6cef5e4adb11654e43b345"
+        },
+        {
+          "bytes": 8,
+          "line": 12,
+          "sha256": "37c1b3e34b991851a201081ddc85d066cac871d893c3023db6a8757504c3933f"
+        },
+        {
+          "bytes": 9,
+          "line": 13,
+          "sha256": "ad1b0ca48724ba07c1a828508e28d4b8e0b2a7498fad4b08e2bf7d8203459287"
+        },
+        {
+          "bytes": 35,
+          "line": 14,
+          "sha256": "5d59611cb51ea231b6ade094f3aa581b6a0aef9f2a9177c8481bbab395d1c7f1"
+        }
+      ],
+      "pathBearingLineNumbers": [
+        7
+      ],
+      "retention": "Original digest only, entirely omitted raw text because it has local path-bearing lines."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeEvidence": "Producer step receipt or successful pinned version command; no separate exit-code file.",
+      "id": "pinned-bun-version",
+      "original": {
+        "bytes": 16,
+        "sha256": "a95f5ea95378df76979a233905caeb524aad902f67bf6dbe504d31ef7b6cdb29"
+      },
+      "rawUtf8": "1.5.0+9749a871a\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "initial-pure",
+      "original": {
+        "bytes": 1093,
+        "sha256": "bed22f0dc44dd3faaa9ec40c77672f9e71c1ae4a30b482d40f464e1260e415ea"
+      },
+      "rawUtf8": "bun test v1.5.0 (9749a871a)\n\ntests/browser/wasm/wasm-capabilities.test.ts:\n(pass) exact original expected-only bank and separate accepted-current admission [0.43ms]\n(pass) preflight: wrong-contract [3.12ms]\n(pass) preflight: wrong-major [0.68ms]\n(pass) preflight: wrong-minor [0.25ms]\n(pass) preflight: wrong-bridge [0.13ms]\n(pass) preflight: wrong-schema-id [0.18ms]\n(pass) preflight: wrong-schema-version [0.27ms]\n(pass) preflight: wrong-validation [0.15ms]\n(pass) preflight: wrong-segmentation [0.14ms]\n(pass) preflight: unsupported-family [0.26ms]\n(pass) preflight: required-history-on-abi5 [0.72ms]\n(pass) preflight: approved-extra-key [0.21ms]\n(pass) preflight: approved-wrong-sha [1.07ms]\n(pass) preflight: approved-wrong-size [0.48ms]\n(pass) preflight: unsupported-manifest-version [1.08ms]\n(pass) preflight: unsupported-manifest-scope [0.34ms]\n(pass) preflight: invalid-asset-base [0.91ms]\n(pass) preflight: request-extra-key [0.31ms]\n(pass) malformed own accessor is not evaluated before admission [0.35ms]\n\n 19 pass\n 0 fail\n 115 expect() calls\nRan 19 tests across 1 file. [40.00ms]\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "initial-frozen-install",
+      "original": {
+        "bytes": 84,
+        "sha256": "74df75b236f4855f026584c635c12ee450562a022dc37db8517789a7fa636abf"
+      },
+      "rawUtf8": "bun install v1.5.0 (9749a871a)\n\n+ @types/bun@1.5.0\n\n12 packages installed [18.00ms]\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 1,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "id": "initial-strict-failure",
+      "original": {
+        "bytes": 412,
+        "sha256": "60ff5baa4d16e96102da2a91025d5548a88a529bdc9c46edb8df1615efcf5423"
+      },
+      "rawUtf8": "tests/browser/wasm/wasm-capabilities.test.ts(54,20): error TS2352: Conversion of type '() => never' to type 'typeof fetch' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Property 'preconnect' is missing in type '() => never' but required in type 'typeof fetch'.\nFound 1 error in 1 file, checked 3 files [76.29ms]\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "corrected-pure",
+      "original": {
+        "bytes": 1093,
+        "sha256": "f0004f923ace8024a91550c20a674aaecf69671c769d8efd0b27c5f6a1022b12"
+      },
+      "rawUtf8": "bun test v1.5.0 (9749a871a)\n\ntests/browser/wasm/wasm-capabilities.test.ts:\n(pass) exact original expected-only bank and separate accepted-current admission [0.23ms]\n(pass) preflight: wrong-contract [1.78ms]\n(pass) preflight: wrong-major [0.40ms]\n(pass) preflight: wrong-minor [0.24ms]\n(pass) preflight: wrong-bridge [0.22ms]\n(pass) preflight: wrong-schema-id [0.23ms]\n(pass) preflight: wrong-schema-version [0.29ms]\n(pass) preflight: wrong-validation [0.18ms]\n(pass) preflight: wrong-segmentation [0.25ms]\n(pass) preflight: unsupported-family [0.36ms]\n(pass) preflight: required-history-on-abi5 [0.86ms]\n(pass) preflight: approved-extra-key [0.32ms]\n(pass) preflight: approved-wrong-sha [1.67ms]\n(pass) preflight: approved-wrong-size [0.75ms]\n(pass) preflight: unsupported-manifest-version [0.72ms]\n(pass) preflight: unsupported-manifest-scope [0.58ms]\n(pass) preflight: invalid-asset-base [0.90ms]\n(pass) preflight: request-extra-key [0.24ms]\n(pass) malformed own accessor is not evaluated before admission [0.24ms]\n\n 19 pass\n 0 fail\n 115 expect() calls\nRan 19 tests across 1 file. [22.00ms]\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "corrected-strict",
+      "original": {
+        "bytes": 40,
+        "sha256": "f58052fbbdc0f5e484abef19e11b54ca5e54bda56d862ecd268ad5826ad4dfc9"
+      },
+      "rawUtf8": "✓ No type errors in 3 files [62.85ms]\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "ordinary-producer-invoke",
+      "original": {
+        "bytes": 240,
+        "sha256": "839ba26425d8bdd48bbde48398f44b9dc196f325b08154004cbe71296eba47e5"
+      },
+      "rawUtf8": "{\"removedAmbientOverrideNames\": [\"GIT_PAGER\"], \"scope\": \"wasm007-explicit-exchange-v1\"}\n{\"status\": \"Pass\", \"sourceRevision\": \"bd23cff5ed2cf3736d3dc037832fedc1deedcbc4\", \"browserRuntimeStatus\": \"Not run\", \"artifactCount\": 8, \"reason\": null}\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeEvidence": "Producer step receipt or successful pinned version command; no separate exit-code file.",
+      "id": "ordinary-producer-cargo",
+      "original": {
+        "bytes": 892,
+        "sha256": "a99335c2c54dddc507fd0dd9b4e48ecaa9972f94ef0fa9440b1679fcbf8bbf06"
+      },
+      "originalLinePins": [
+        {
+          "bytes": 42,
+          "line": 1,
+          "sha256": "cb75bf52984e0963835e253297b1f855789161e06375c81a50eb93c9878a4bcf"
+        },
+        {
+          "bytes": 35,
+          "line": 2,
+          "sha256": "04499fde116d1d7e5baad7158f6cf675dd43356f3ddb22d2c6e7c580c3ff27cb"
+        },
+        {
+          "bytes": 34,
+          "line": 3,
+          "sha256": "f7446d35dc81244426e925320b722b32460464625024e839715c0e7142c27dd2"
+        },
+        {
+          "bytes": 27,
+          "line": 4,
+          "sha256": "26457e6a2ccfa23dfe9881c7426b1b095e6e0b79e7b5f3e6849710673f220800"
+        },
+        {
+          "bytes": 33,
+          "line": 5,
+          "sha256": "10f83a06eb47657bd17192877194c32e95d5926550cd777db611499053f1231b"
+        },
+        {
+          "bytes": 25,
+          "line": 6,
+          "sha256": "3c8452a7439882116113e5414054985fd48f49a4826861d2d42d4be466556e09"
+        },
+        {
+          "bytes": 29,
+          "line": 7,
+          "sha256": "1901c10b062a1fe2a93ecd5d80428a1f7992e7f088bffb4d4a40ecd7458f73e0"
+        },
+        {
+          "bytes": 35,
+          "line": 8,
+          "sha256": "80325cf83b6bc67f72d5400f6da840c8fd5be42776bfb0cc5a38453035c0a2e0"
+        },
+        {
+          "bytes": 42,
+          "line": 9,
+          "sha256": "b76c1b9f3eba2f5ea07d404a3a283f0db8b17a4555087725a74ec0a141c5051d"
+        },
+        {
+          "bytes": 136,
+          "line": 10,
+          "sha256": "1e7b584de55801991cf11ac51246ad9c1655362a9a6f30845227e18cc4e4f99c"
+        },
+        {
+          "bytes": 49,
+          "line": 11,
+          "sha256": "616ecb8a0894ceb8ab77cf2afda2e6103b876c51ce5c8f8aaf8ace2d878a9021"
+        },
+        {
+          "bytes": 41,
+          "line": 12,
+          "sha256": "be377a3e22725bac1af1433f1af079a8c232775a36424d7405bed805957d58dc"
+        },
+        {
+          "bytes": 27,
+          "line": 13,
+          "sha256": "4471d164373f4f9e058a9955b0150b11f0db1b868c934bc999326b0ca654ec7e"
+        },
+        {
+          "bytes": 138,
+          "line": 14,
+          "sha256": "777f7790c0cabb2ec7c5f97b9a9f958e4d644ebabc6e215e3cf3fa33ab9d9763"
+        },
+        {
+          "bytes": 136,
+          "line": 15,
+          "sha256": "cd5c8369500d3f60de39d8ce73d1b61fe6a40bc72785be3e31f1daf3ffaf2f9b"
+        },
+        {
+          "bytes": 63,
+          "line": 16,
+          "sha256": "143d24c1314fca2289fab86b633384baed94969179655f4435000e757452ae80"
+        }
+      ],
+      "pathBearingLineNumbers": [
+        10,
+        14,
+        15
+      ],
+      "retention": "Original digest only, entirely omitted raw text because it has local path-bearing lines."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeEvidence": "Producer step receipt or successful pinned version command; no separate exit-code file.",
+      "id": "ordinary-producer-wasm-bindgen",
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rawUtf8": "",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "history-producer-invoke",
+      "original": {
+        "bytes": 237,
+        "sha256": "d01f96fe6a7167894eac276a0d4211f3fda0f1b0a58053d78ea9ac3019bc0876"
+      },
+      "rawUtf8": "{\"removedAmbientOverrideNames\": [\"GIT_PAGER\"], \"scope\": \"wasm015-history-replay-v1\"}\n{\"status\": \"Pass\", \"sourceRevision\": \"bd23cff5ed2cf3736d3dc037832fedc1deedcbc4\", \"browserRuntimeStatus\": \"Not run\", \"artifactCount\": 8, \"reason\": null}\n",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeEvidence": "Producer step receipt or successful pinned version command; no separate exit-code file.",
+      "id": "history-producer-cargo",
+      "original": {
+        "bytes": 892,
+        "sha256": "539ca2827f773b64f4ec80687250570fdb2b45195f7f106a9dea8136c3326522"
+      },
+      "originalLinePins": [
+        {
+          "bytes": 42,
+          "line": 1,
+          "sha256": "cb75bf52984e0963835e253297b1f855789161e06375c81a50eb93c9878a4bcf"
+        },
+        {
+          "bytes": 34,
+          "line": 2,
+          "sha256": "f7446d35dc81244426e925320b722b32460464625024e839715c0e7142c27dd2"
+        },
+        {
+          "bytes": 35,
+          "line": 3,
+          "sha256": "04499fde116d1d7e5baad7158f6cf675dd43356f3ddb22d2c6e7c580c3ff27cb"
+        },
+        {
+          "bytes": 27,
+          "line": 4,
+          "sha256": "26457e6a2ccfa23dfe9881c7426b1b095e6e0b79e7b5f3e6849710673f220800"
+        },
+        {
+          "bytes": 33,
+          "line": 5,
+          "sha256": "10f83a06eb47657bd17192877194c32e95d5926550cd777db611499053f1231b"
+        },
+        {
+          "bytes": 25,
+          "line": 6,
+          "sha256": "3c8452a7439882116113e5414054985fd48f49a4826861d2d42d4be466556e09"
+        },
+        {
+          "bytes": 29,
+          "line": 7,
+          "sha256": "1901c10b062a1fe2a93ecd5d80428a1f7992e7f088bffb4d4a40ecd7458f73e0"
+        },
+        {
+          "bytes": 35,
+          "line": 8,
+          "sha256": "80325cf83b6bc67f72d5400f6da840c8fd5be42776bfb0cc5a38453035c0a2e0"
+        },
+        {
+          "bytes": 42,
+          "line": 9,
+          "sha256": "b76c1b9f3eba2f5ea07d404a3a283f0db8b17a4555087725a74ec0a141c5051d"
+        },
+        {
+          "bytes": 136,
+          "line": 10,
+          "sha256": "1e7b584de55801991cf11ac51246ad9c1655362a9a6f30845227e18cc4e4f99c"
+        },
+        {
+          "bytes": 49,
+          "line": 11,
+          "sha256": "616ecb8a0894ceb8ab77cf2afda2e6103b876c51ce5c8f8aaf8ace2d878a9021"
+        },
+        {
+          "bytes": 41,
+          "line": 12,
+          "sha256": "be377a3e22725bac1af1433f1af079a8c232775a36424d7405bed805957d58dc"
+        },
+        {
+          "bytes": 27,
+          "line": 13,
+          "sha256": "4471d164373f4f9e058a9955b0150b11f0db1b868c934bc999326b0ca654ec7e"
+        },
+        {
+          "bytes": 138,
+          "line": 14,
+          "sha256": "777f7790c0cabb2ec7c5f97b9a9f958e4d644ebabc6e215e3cf3fa33ab9d9763"
+        },
+        {
+          "bytes": 136,
+          "line": 15,
+          "sha256": "cd5c8369500d3f60de39d8ce73d1b61fe6a40bc72785be3e31f1daf3ffaf2f9b"
+        },
+        {
+          "bytes": 63,
+          "line": 16,
+          "sha256": "1d895e78e3dac07bb300d56ec434f25a131c829e78f4557c10fa0c0427f7047a"
+        }
+      ],
+      "pathBearingLineNumbers": [
+        10,
+        14,
+        15
+      ],
+      "retention": "Original digest only, entirely omitted raw text because it has local path-bearing lines."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeEvidence": "Producer step receipt or successful pinned version command; no separate exit-code file.",
+      "id": "history-producer-wasm-bindgen",
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rawUtf8": "",
+      "retention": "Exact original path-free UTF-8."
+    },
+    {
+      "exitCode": 0,
+      "exitCodeRecord": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "id": "actual-browser-invoke",
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "rawUtf8": "",
+      "retention": "Exact original path-free UTF-8."
+    }
+  ],
+  "schema": "solace.wasm015-safe-verification-logs.v1",
+  "scope": "Exact observed logs; path-bearing originals retained by complete byte digest and exact line pin lengths only, no original local text."
+}
