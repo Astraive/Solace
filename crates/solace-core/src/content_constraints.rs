@@ -666,6 +666,14 @@ impl ConstrainedTransactionSession {
     pub fn context(&self) -> TransactionContext {
         self.session.context()
     }
+    // Exact context preflight for a bounded native command planner. It
+    // exposes no raw session, mutable model or alternate validation path.
+    pub(crate) fn check_context(
+        &self,
+        context: &TransactionContext,
+    ) -> Result<(), TransactionError> {
+        self.session.check_context(context)
+    }
     pub fn view(&self) -> ConstrainedSnapshotView {
         ConstrainedSnapshotView(self.session.snapshot())
     }
