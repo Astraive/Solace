@@ -1,0 +1,77 @@
+{
+  "schema": "solace.qa.themes002.exact-end-of-input-supplement-v1",
+  "issue": 81,
+  "status": "Independent expected-only exact lexical grammar supplement before actual source/runtime. No claim that prior non-multiline regex actually accepted terminal LF; explicit exact end-of-input guard is prospective hardening. Original 10/86 runtime and 11 type controls remain unchanged.",
+  "originalExpectedBank": {
+    "bytes": 38272,
+    "sha256": "43a3eacc26a6f718566c0147982338824c0b13b34974330229971575d7094a40"
+  },
+  "accepted": {
+    "revision": "1d12ce00aef0961841fce2a369f9ed85081b123e",
+    "tree": "dc0f01eebdd641349eb3c97518ef40256b0c8e8b"
+  },
+  "prospectivePriorNotRun": {
+    "revision": "fdb04823418268584af52b05d0c273b1d9c97050",
+    "tree": "7c89b8bbff851cd7b3efc75e23a22e91dbad4e2e"
+  },
+  "cases": [
+    {
+      "id": "terminal-lf-identity",
+      "updates": [
+        {
+          "op": "set",
+          "path": [
+            "id"
+          ],
+          "value": "lab.preview\n"
+        }
+      ],
+      "inputValueUtf8Hex": "6c61622e707265766965770a",
+      "expected": {
+        "ok": false,
+        "reason": "invalid-identity"
+      }
+    },
+    {
+      "id": "terminal-lf-custom-role",
+      "updates": [
+        {
+          "op": "set",
+          "path": [
+            "tokens",
+            "colors",
+            "lab.extra\n"
+          ],
+          "value": "#777777"
+        }
+      ],
+      "inputRoleUtf8Hex": "6c61622e65787472610a",
+      "expected": {
+        "ok": false,
+        "reason": "unknown-role",
+        "family": "colors"
+      }
+    },
+    {
+      "id": "terminal-lf-gray-color",
+      "updates": [
+        {
+          "op": "set",
+          "path": [
+            "tokens",
+            "colors",
+            "canvas"
+          ],
+          "value": "#777777\n"
+        }
+      ],
+      "inputValueUtf8Hex": "233737373737370a",
+      "expected": {
+        "ok": false,
+        "reason": "invalid-value",
+        "family": "colors"
+      }
+    }
+  ],
+  "scope": "Three separate literal runtime equality-witness/actual finite refusal cases using same complete independent original fixture. Explicit no trimmed/normalized acceptance; no new type, namespace, preset, package, data processing or legacy UI claim. No actual result until separate root sole execution."
+}
