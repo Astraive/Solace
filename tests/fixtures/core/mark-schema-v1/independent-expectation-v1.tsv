@@ -1,0 +1,147 @@
+schema	solace.qa.core033.attributed-mark-schema.expected-v1
+status	Expected only: independent native isolated attributed text candidate; no source/runtime, DocumentSnapshot/guarded session/history/codec/SDK/WASM authority or full issue closure.
+accepted	9c577c085b74c82da4dd7c2d282d5034ea81284f	f97f412f2e393f7dde4b673b4c4ce7addabfe761	15dd28c0ff09cf0f367560caa2b29a58056733a7	0671127712e5187f894967e1fc1e2a83de4653df
+scope	Test-first exact new crates/solace-core/tests/mark_schema.rs and tests/fixtures/core/mark-schema-v1/independent-expectation-v1.tsv; no lib/helper implementation before explicit root source grant.
+columns	pin	path	mode	blob	bytes	sha256
+columns	case	id	phase	status	expectedTextUtf8Hex	expectedCanonicalRuns	reason	inputRecipe
+columns	offset	fixtureId	byte	utf16	egc
+grammar	Plain UTF8 TSV LF, no escaping. '-' means no output/no value, phase and status typed strings. All literal text hex lowercase exact. `repeat(61,N)` denotes full N ASCII a byte expansion; `pattern(...)` exact deterministic expansion for large finite run caps, not observed data. Nonempty canonical runs only, omitted gaps. Run string start:end@mark{key=type:value[,key=type:value]}+mark{...}; `;` separates ordered runs; mark IDs and attributes lowercase lexical order, no arbitrary string escaping.
+descriptor	compatible	schemaId=fixture.attributed-marks;version=1;marks:A=fixture.review-priority(required level=Integer min1 max3,optional verified=Boolean,edges start=true end=false,excludes none);B=fixture.source-kind(required kind=Token allowed quoted,derived,edges start=false end=true,excludes none). Input ordering may be shuffled.
+descriptor	exclusive	Same exact descriptor plus A excludes B and B excludes A,
+descriptor	synthetic-limit	fixture.attributed-marks@1; one-segment keys and closed tokens; fixture.mNN zero attributes compatible default edge flags false; exact named synthetic descriptor for high count controls. Token fixture.charge required value Token allows exact letter a repeated236 and237.
+identity-grammar	schema/mark IDs dotted 2+ lower ASCII segments each starts [a-z] and rest [a-z0-9-], no trailing hyphen; no reserved solace.*. Attribute keys and closed tokens one segment same lexical grammar. Exact schema version1. Identity = exact mark ID + sorted typed attrs; absent optional ≠ false.
+limits	max16 marks,8 attrs per mark,16 token values,128 total descriptor attrs; name/token≤256 UTF8. Existing text max1048576 bytes; raw input spans4096, canonical runs4096, references32768, raw logical identity/attribute charge1048576. Raw charge per span mark ID UTF8 bytes + each provided attr ID UTF8 bytes + 1 type tag + bool1/int8/token UTF8 bytes. Repeated raw spans charged separately; no memory/SLO claim.
+input	ASCII-base	textUtf8Hex=616263646566	A[1,4) level2 verifiedtrue; B[3,5) quoted
+input	Unicode	textUtf8Hex=61c2b7c3a9c2b7f09f91a9e2808df09f92bbc2b77a	a·é·👩‍💻·z; A[7,18) level2 verifiedtrue, B[18,20) quoted. 21 bytes,11 UTF16 code units,7 EGC.
+input	emoji-adjacent	textUtf8Hex=f09f91a9f09f92bb	👩💻 separate graphemes, A[0,4),B[4,8); distinct compatible/exclusive descriptor cases or same mark differing typed attrs. Insert ZWJ e2808d at byte4.
+selectionPolicy	Exact pinned actual TextOffsets valid UTF8 scalar+EGC boundaries before mutation; empty/reversed/outside mark range InvalidRange. Immutable value on every refusal. Insertion exact same key strictly inside inherits; start/end flags; replacement nonempty inherits exact keys covering complete removed interval, exact equal no-op; surviving marks reproject to resulting pinned EGCs, merge compatible keys, incompatible rejects entire original.
+pin	Cargo.toml	100644	51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc	143	ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d
+pin	Cargo.lock	100644	c9303205c9abb52d5e9584fd48c69079c42ff023	4996	c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6
+pin	bun.lock	100644	44d00d151a084304870dade364f445453b567c29	3477	cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934
+pin	rust-toolchain.toml	100644	c6abd9d99d350db5547a8b1a88982360904dbe21	87	b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15
+pin	scripts/toolchain-pins-v1.json	100644	b4d1be403c30db2d5ef4a8df233c9741f07ff91e	5002	ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e
+pin	crates/solace-core/Cargo.toml	100644	97921df3b8296bbfb4092207a97cb81124b95487	417	02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29
+pin	crates/solace-core/src/lib.rs	100644	41d3e720b4afee6d9f7a11dbad4c920c79798792	3099	b153364927142c72c154c72a755229cbad5dd5795fa60436ec38ebd8b2a8744c
+pin	crates/solace-core/src/rich_text.rs	100644	043ac5770f0259bf3e4c38faeecca38c2ec351c8	9692	9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d
+pin	crates/solace-core/src/text_offsets.rs	100644	b88271f239c404e543cddea105ae8ae3e5c9be55	12803	ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b
+pin	crates/solace-core/src/mark_edits.rs	100644	7eeca47dec50f09883db7c23bab3e8c63f037713	4401	884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2
+pin	crates/solace-core/src/text_edits.rs	100644	517e4dc9d3929c737911ef26f4fb9492028ff6f8	9660	8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953
+pin	crates/solace-core/src/block_schema.rs	100644	1d0b09023b9dacb72169c6478a1824d9920755c0	31494	7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc
+pin	crates/solace-core/src/model.rs	100644	cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2	12743	8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee
+pin	crates/solace-core/src/block_store.rs	100644	90af7417a0500b9fc9d9ef0fea4e74a7c2d27716	42202	c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89
+pin	crates/solace-core/src/transactions.rs	100644	2b6ae67a70f1c88e0169533ef68b5a2447a40e37	34911	4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18
+pin	crates/solace-core/src/transaction_input.rs	100644	ad84bfae4927214a6aebb437b8f21b22c6b6dcd6	7836	e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0
+pin	crates/solace-core/src/transaction_error.rs	100644	d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9	12562	f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6
+pin	crates/solace-core/src/selection_mapping.rs	100644	0e9e04dc1f7d2a302703010e51e771f1ce3c4f02	31069	6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c
+pin	crates/solace-core/src/undo.rs	100644	ff5a34927d823e0dae8a868847ddefaba292e1f8	40970	40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3
+pin	crates/solace-core/src/redo.rs	100644	7f33d9f26597c96e3d755674f0670210dbbf50a4	1271	2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6
+pin	crates/solace-core/src/change_sets.rs	100644	29776313dc98525c037bf73b2cbfd1eb0ca72d11	26335	73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3
+pin	crates/solace-core/src/transaction_handoff.rs	100644	b782f59c3a8011125de220d069f297ab9eafb20d	13660	edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371
+pin	crates/solace-core/src/content_constraints.rs	100644	5596d15c2edd974f1e2e71d0ee1c19b3dce0e732	27480	229dc61214b68998f72e2d48969177c068ab43b65d74d3f7847574e68760cb31
+pin	crates/solace-core/src/guarded_session.rs	100644	bced960ea1f07bc2d58408b02502145668df7656	9528	2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1
+pin	crates/solace-core/src/revision_maps.rs	100644	b7abdec4c246bcfeebb2fc1afce035e736b6c401	13982	ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11
+pin	crates/solace-core/tests/rich_text.rs	100644	89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2	9300	78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5
+pin	crates/solace-core/tests/text_offsets.rs	100644	53c98dac19ccd1203507a65aafc287f90bc930d3	9332	52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25
+pin	crates/solace-core/tests/mark_edits.rs	100644	b38cbdc0b7f989705b9781f3fbd794194410816b	13724	dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e
+pin	crates/solace-core/tests/text_edits.rs	100644	f82f0348b52915d5db05d856927cf0175d0dd1bd	15478	47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed
+pin	crates/solace-core/tests/transactions.rs	100644	3e1235af2c3fcb34112fb24e74070b45ae33569c	32544	8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6
+pin	crates/solace-core/tests/block_schema.rs	100644	ef3e69018910a08fd6b33b586e551364a4e048be	25985	7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b
+pin	crates/solace-codec/src/decode.rs	100644	8f3598595e6fb61b39612e37e1ecc2c157ac9210	36537	3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7
+pin	crates/solace-codec/src/encode.rs	100644	58af42b9ff0b11ce355d01fdc71668992d5c1366	15788	435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9
+pin	crates/solace-codec/src/opaque_extensions.rs	100644	40bef5add6b42d1d00cc5b374c8cce01ac511fe4	11028	17820948b8e1ddc813d0ba89906554699e330d76bdc6b794bbd562f42429a797
+offset	Unicode	0	0	0
+offset	Unicode	1	1	1
+offset	Unicode	3	2	2
+offset	Unicode	5	3	3
+offset	Unicode	7	4	4
+offset	Unicode	18	9	5
+offset	Unicode	20	10	6
+offset	Unicode	21	11	7
+offset-refusal	Unicode	UTF8 byte2,4,8: NotScalarBoundary; byte11,14: NotGraphemeBoundary; UTF16 unit5: NotScalarBoundary (actual emoji surrogate). Only byte endpoints accepted in attributed span API; separate actual TextOffsets educational comparison.
+case	compile-compatible	Compile	accepted	-	-	-	schema fixture.attributed-marks@1; A and B compatible, shuffled descriptor/attr order
+case	compile-exclusive-symmetric	Compile	accepted	-	-	-	same descriptor; A excludes B, B excludes A
+case	invalid-schema-identity	Compile	refused	-	-	InvalidSchemaIdentity	schema ID Fixture.attributed-marks
+case	reserved-schema-identity	Compile	refused	-	-	InvalidSchemaIdentity	schema ID solace.attributed-marks
+case	schema-version	Compile	refused	-	-	InvalidVersion	schema version2
+case	invalid-mark-id	Compile	refused	-	-	InvalidMarkId	rename A to fixture.Bad
+case	trailing-hyphen-mark-id	Compile	refused	-	-	InvalidMarkId	rename A to fixture.bad-
+case	duplicate-mark-id	Compile	refused	-	-	DuplicateMark	duplicate identical A descriptor
+case	unknown-exclusion	Compile	refused	-	-	UnknownExclusion	A excludes fixture.unregistered
+case	self-exclusion	Compile	refused	-	-	SelfExclusion	A excludes A
+case	asymmetric-exclusion	Compile	refused	-	-	AsymmetricExclusion	A excludes B, B excludes none
+case	invalid-attribute-id	Compile	refused	-	-	InvalidAttributeId	A attribute key Level
+case	duplicate-attribute	Compile	refused	-	-	DuplicateAttribute	A duplicate level attribute descriptor
+case	invalid-integer-definition	Compile	refused	-	-	InvalidAttributeDefinition	A level min3 max1
+case	duplicate-enum-token-definition	Compile	refused	-	-	InvalidAttributeDefinition	B allowed quoted,quoted
+case	empty-enum-definition	Compile	refused	-	-	InvalidAttributeDefinition	B tokens empty
+case	descriptor-max-marks-plus-one	Compile	refused	-	-	DescriptorLimit	17 otherwise valid fixture.m00..m16 markers
+case	descriptor-max-attrs-plus-one	Compile	refused	-	-	DescriptorLimit	one mark with 9 distinct optional Boolean keys k0..k8
+case	descriptor-max-tokens-plus-one	Compile	refused	-	-	DescriptorLimit	Token attr has 17 valid tokens v0..v16
+case	descriptor-maxima	Compile	accepted	-	-	-	16 compatible marks fixture.m00..m15 each 8 attrs k0..k7 (128); k0 Token v0..v15, others optional Bool
+case	admit-ascii-overlap	Admit	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	compatible literal base A[1,4), B[3,5), A level2 verifiedtrue, B quoted
+case	admit-reordered-duplicate-union	Admit	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	B[3,5), A[2,4) attrs verified then level, A[1,3) attrs level then verified, duplicate A[1,4)
+case	admit-disjoint-payload-identities	Admit	accepted	616263646566	0:1@fixture.review-priority{level=integer:2};1:2@fixture.review-priority{level=integer:2,verified=boolean:false};2:4@fixture.review-priority{level=integer:2,verified=boolean:true}	-	A level2 absent verified[0,1), verifiedfalse[1,2), verifiedtrue[2,4), distinct
+case	admit-compatible-token-other	Admit	accepted	616263646566	1:3@fixture.source-kind{kind=token:derived}	-	B derived span[1,3)
+case	admit-exclusive-disjoint	Admit	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:5@fixture.source-kind{kind=token:quoted}	-	symmetric exclusion A[1,3), B[3,5) touching only
+case	admit-same-mark-conflicting-payload	Admit	refused	-	-	MarkPayloadConflict	A level2 verifiedtrue[1,4), A level3 verifiedtrue[2,5)
+case	admit-excluded-overlap	Admit	refused	-	-	ExcludedMarks	symmetric exclusion A[1,4), B[3,5)
+case	admit-negative-byte	Admit	refused	-	-	InvalidRange	A[-1,2) over abcdef
+case	admit-after-text	Admit	refused	-	-	InvalidRange	A[3,7) over abcdef
+case	admit-reversed	Admit	refused	-	-	InvalidRange	A[4,1) over abcdef
+case	admit-empty	Admit	refused	-	-	InvalidRange	A[2,2) over abcdef
+case	apply-unknown-mark	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	UnknownMark	apply fixture.unknown [0,1) to ASCII base
+case	apply-unknown-attribute	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	UnknownAttribute	apply A [0,1) level2 plus unexpected=true to ASCII base
+case	apply-duplicate-attribute-value	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	DuplicateAttributeValue	apply A [0,1) repeated level payload entries to ASCII base
+case	apply-missing-required	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	MissingRequiredAttribute	apply A [0,1) verifiedtrue only to ASCII base
+case	apply-wrong-attribute-type	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	WrongAttributeType	apply A [0,1) level Boolean true to ASCII base
+case	apply-integer-out-of-range	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	AttributeValueOutOfRange	apply A [0,1) level4 to ASCII base
+case	apply-optional-wrong-type	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	WrongAttributeType	apply A [0,1) level2 verified Token quoted to ASCII base
+case	apply-unlisted-token	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	UnknownToken	apply B [0,1) kind original to ASCII base
+case	apply-conflicting-payload	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	MarkPayloadConflict	apply A level3 verifiedtrue [2,3) overlaps A to ASCII base
+case	apply-empty-range	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	apply exact A [2,2) to ASCII base
+case	apply-reversed-range	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	apply exact A [4,2) to ASCII base
+case	apply-outside-range	Apply	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	apply exact A [1,7) to ASCII base
+case	apply-equivalent-extension	Apply	accepted	616263646566	0:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	apply A[0,2) exact key to base; union [0,4)
+case	remove-exact-subrange	Remove	accepted	616263646566	1:2@fixture.review-priority{level=integer:2,verified=boolean:true};3:5@fixture.source-kind{kind=token:quoted}	-	remove exact A [2,4) from base
+case	remove-exact-wrong-payload-noop	Remove	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	remove A level2 verifiedfalse [1,4); exact key absent
+case	remove-exact-absent-noop	Remove	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	remove B derived [1,5); exact key absent
+case	remove-only-one-mark-overlap	Remove	accepted	616263646566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.source-kind{kind=token:quoted}	-	remove exact B quoted [3,4) from base; coalesce A
+case	remove-empty-range	Remove	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	remove exact A [2,2)
+case	remove-reversed-range	Remove	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	remove exact A [4,2)
+case	insert-X-byte-0	Replace	accepted	58616263646566	2:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};5:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [0,0) by X; A start true/end false, B start false/end true
+case	insert-X-byte-1	Replace	accepted	61586263646566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};5:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [1,1) by X; A start true/end false, B start false/end true
+case	insert-X-byte-2	Replace	accepted	61625863646566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};5:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [2,2) by X; A start true/end false, B start false/end true
+case	insert-X-byte-3	Replace	accepted	61626358646566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};5:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [3,3) by X; A start true/end false, B start false/end true
+case	insert-X-byte-4	Replace	accepted	61626364586566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [4,4) by X; A start true/end false, B start false/end true
+case	insert-X-byte-5	Replace	accepted	61626364655866	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:6@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [5,5) by X; A start true/end false, B start false/end true
+case	insert-X-byte-6	Replace	accepted	61626364656658	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	ASCII base replace [6,6) by X; A start true/end false, B start false/end true
+case	replace-partial-B-only-A-cover	Replace	accepted	616258596566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:5@fixture.source-kind{kind=token:quoted}	-	baseline replace [2,4) c,d with XY; whole A only inherits
+case	replace-both-cover	Replace	accepted	616263516566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	baseline replace [3,4) d with Q, both cover
+case	replace-exact-equal-noop	Replace	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	baseline replace [3,4) with same d
+case	replace-empty-noop	Replace	accepted	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	-	validated boundary [3,3) empty replacement
+case	replace-delete-interior	Replace	accepted	61626566	1:2@fixture.review-priority{level=integer:2,verified=boolean:true};2:3@fixture.source-kind{kind=token:quoted}	-	baseline delete [2,4)
+case	replace-reversed	Replace	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	replace [5,3) by X
+case	replace-outside	Replace	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	InvalidRange	replace [2,7) by X
+case	admit-unicode-exact	Admit	accepted	61c2b7c3a9c2b7f09f91a9e2808df09f92bbc2b77a	7:18@fixture.review-priority{level=integer:2,verified=boolean:true};18:20@fixture.source-kind{kind=token:quoted}	-	actual middle dot literal, A emoji [7,18) B dot[18,20)
+case	admit-unicode-scalar-interior	Admit	refused	-	-	OffsetNotScalarBoundary	U apply A[2,3) inside dot
+case	admit-unicode-EGC-interior	Admit	refused	-	-	OffsetNotGraphemeBoundary	U apply A[11,18) scalar boundary after woman inside EGC
+case	apply-unicode-EGC-interior	Apply	refused	61c2b7c3a9c2b7f09f91a9e2808df09f92bbc2b77a	7:18@fixture.review-priority{level=integer:2,verified=boolean:true};18:20@fixture.source-kind{kind=token:quoted}	OffsetNotGraphemeBoundary	U marked base apply A[14,18) laptop inside EGC
+case	replace-unicode-scalar-interior	Replace	refused	61c2b7c3a9c2b7f09f91a9e2808df09f92bbc2b77a	7:18@fixture.review-priority{level=integer:2,verified=boolean:true};18:20@fixture.source-kind{kind=token:quoted}	OffsetNotScalarBoundary	U marked base replace [8,8) X inside woman scalar
+case	replace-unicode-EGC-interior	Replace	refused	61c2b7c3a9c2b7f09f91a9e2808df09f92bbc2b77a	7:18@fixture.review-priority{level=integer:2,verified=boolean:true};18:20@fixture.source-kind{kind=token:quoted}	OffsetNotGraphemeBoundary	U marked base replace [11,11) X
+case	replace-unicode-full-emoji	Replace	accepted	61c2b7c3a9c2b751c2b77a	7:8@fixture.review-priority{level=integer:2,verified=boolean:true};8:10@fixture.source-kind{kind=token:quoted}	-	U marked base replace [7,18) emoji with Q
+case	compatible-EGC-merge	Replace	accepted	f09f91a9e2808df09f92bb	0:11@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted}	-	compatible source 👩💻 A[0,4),B[4,8), insert ZWJ at4; both surviving spans project onto resulting one EGC
+case	exclusive-EGC-merge	Replace	refused	f09f91a9f09f92bb	0:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:8@fixture.source-kind{kind=token:quoted}	ExcludedMarks	symmetric exclusive source 👩💻 A[0,4),B[4,8), insert ZWJ at4
+case	conflicting-payload-EGC-merge	Replace	refused	f09f91a9f09f92bb	0:4@fixture.review-priority{level=integer:2,verified=boolean:true};4:8@fixture.review-priority{level=integer:3,verified=boolean:true}	MarkPayloadConflict	source 👩💻 A lvl2 true[0,4),A lvl3 true[4,8), insert ZWJ at4
+case	span-boundary-max4096	Admit	accepted	616263646566	1:4@fixture.review-priority{level=integer:2,verified=boolean:true}	-	4096 identical A[1,4) raw spans, union one run
+case	span-boundary-over4096	Admit	refused	-	-	SpanLimit	4097 identical A[1,4)
+case	text-boundary-max1MiB	Admit	accepted	repeat(61,1048576)	-	-	ASCII a x1048576, no marks
+case	text-boundary-over1MiB	Admit	refused	-	-	TextLimit	ASCII a x1048577 no marks
+case	canonical-run-boundary-max4096	Admit	accepted	repeat(61,4096)	pattern(total=4096;cell=i:i+1;even=fixture.m00{};odd=fixture.m00{}+fixture.m01{};refs=6144)	-	2 compatible zero attrs m00 whole; m01 on odd single cells; 2049 raw spans; deterministic exact full expansion
+case	canonical-run-boundary-over4096	Admit	refused	-	-	CanonicalRunLimit	ASCII a x4097, m00 whole, m01 odd cells; raw2049, canonical4097 refs6145
+case	reference-boundary-max32768	Admit	accepted	repeat(61,3855)	pattern(total=3855;cell=i:i+1;constant=fixture.m00{}+fixture.m01{}+fixture.m02{}+fixture.m03{}+fixture.m04{}+fixture.m05{}+fixture.m06{}+fixture.m07{};odd-extra=fixture.m08{};cell0-extra=fixture.m09{};refs=32768)	-	10 compatible zero-attr marks m00..m07 whole, m08 odd cells1927 spans, m09 first cell; raw1936, 3855 exact canonical runs
+case	reference-boundary-over32768	Admit	refused	-	-	ReferenceLimit	same prior with M9 also last cell3854..3855; raw1937, refs32769
+case	attribute-logical-charge-exact-1MiB	Admit	accepted	616263	0:1@fixture.charge{value=token:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}	-	descriptor fixture.charge required Token value closed allowed a repeated236 or237; use 4096 identical span[0,1) token236. Per span mark ID14 + attr key5 + tag1 + token236 =256, total1048576 exact; canonical one run.
+case	attribute-logical-charge-one-byte-over	Admit	refused	-	-	AttributeBytesLimit	same schema, text abc, first4095 identical span[0,1) token236, final disjoint span[2,3) token237. Charge4095*256+257=1048577; no payload conflict or canonical budget exceeds.
+case	remove-unknown-mark-checked	Remove	refused	616263646566	1:3@fixture.review-priority{level=integer:2,verified=boolean:true};3:4@fixture.review-priority{level=integer:2,verified=boolean:true}+fixture.source-kind{kind=token:quoted};4:5@fixture.source-kind{kind=token:quoted}	UnknownMark	remove fixture.unknown [1,2) from ASCII base; must validate exact mark ID even absent.
+boundary	No provider/native document history, SDK/ABI, codec, schema migration, durable storage or production support. Constructed descendant value and existing offset primitive only; source original expected bank separate from actual observation, no oracle embedded in implementation.
+boundary	Large expected deterministic expansion: actual runs must equal every expected cell and mark set; text repeats exact byte count; no performance/memory result. For refused edits on prior valid value, expectedText/expectedRuns denote exact original immutable state preserved, for refused first admission '-' no candidate returned.

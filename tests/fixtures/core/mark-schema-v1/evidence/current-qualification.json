@@ -1,0 +1,1018 @@
+{
+  "schema": "solace.core033-stage-a-current-qualification.v1",
+  "issue": 141,
+  "status": "Fresh current native computational candidate PASS; support only, full #141/#302/#319 remain open/unqualified.",
+  "acceptedSource": {
+    "orderedParents": [
+      "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+      "e2322cb2980573ad17b3eac432f1d97a51ce70a4"
+    ],
+    "revision": "1d12ce00aef0961841fce2a369f9ed85081b123e",
+    "tree": "dc0f01eebdd641349eb3c97518ef40256b0c8e8b"
+  },
+  "measuredSource": {
+    "revision": "5083318d5216f8bac6347220e2fb79b8e0788fcd",
+    "tree": "36ece9b196bcfc4f6232572afe01464bb26100fd"
+  },
+  "currentIndependentAdmission": {
+    "path": "tests/fixtures/core/mark-schema-v1/current-source-admission-v1.json",
+    "bytes": 25906,
+    "sha256": "e73c06329da65c6a382ff391bfbfb7e38f8b76742d388a67d23ea3b502765a32",
+    "originalBasisRoles": 34,
+    "unchangedOriginal": 32,
+    "changedOriginal": 2,
+    "newAcceptedRoles": 4,
+    "combinedLib": {
+      "path": "crates/solace-core/src/lib.rs",
+      "mode": "100644",
+      "blob": "7aea2d53ebf834a96a95402d16af86a6102ef9a8",
+      "bytes": 3139,
+      "sha256": "7a5baf3a2c1ba92b798b17b1ca9206dc508d7e62b2401770beb5d25171df36a0"
+    },
+    "status": "Independent accepted source reconciliation forecast only; actual is separately measured here."
+  },
+  "historicalEvidence": [
+    {
+      "path": "tests/fixtures/core/mark-schema-v1/evidence/README.md",
+      "mode": "100644",
+      "blob": "97971fb033a79ed7ead27782c816551ee1168718",
+      "bytes": 2128,
+      "sha256": "31a816a0da9f43d0905041ffb3bcfc696f25e2876984bfb8f93b052d6c98d7ed"
+    },
+    {
+      "path": "tests/fixtures/core/mark-schema-v1/evidence/qualification.json",
+      "mode": "100644",
+      "blob": "368c159141ea16b3bb47dac3c1a2883b329d9117",
+      "bytes": 77960,
+      "sha256": "7edaba265f98c004fcf0cef72b340d0f66d8234ca85f1bd47055c13675ed0a89"
+    },
+    {
+      "path": "tests/fixtures/core/mark-schema-v1/evidence/equality-witnesses-v1.txt",
+      "mode": "100644",
+      "blob": "1ea13ebd8ac8326ce35592fc68cbb9b6f757ca56",
+      "bytes": 5497,
+      "sha256": "1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359"
+    }
+  ],
+  "historicalSources": {
+    "accepted": "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+    "red": "314b1e21106cfd81a0e11f256e8b2d44cedc3c78",
+    "firstNamedGreenStrictFail": "8742f9e6e827627d4176d485f976c5477300c6ee",
+    "correctedActual": "69eb960ab1b140a8049d71f188b2e92be6ee0bf7",
+    "privateEvidence": "69052837177c4484c57da32083adefe89b938516",
+    "qualification": "Distinct earlier execution scope; exact original three evidence paths preserved, no historical relabel."
+  },
+  "actualSourcePrePost": {
+    "before": {
+      "bytes": 9668,
+      "sha256": "652efdaf3814b6ca54586b1f89ae2bf17da2a81288eb543ea67d6597e58eac09"
+    },
+    "after": {
+      "bytes": 9668,
+      "sha256": "652efdaf3814b6ca54586b1f89ae2bf17da2a81288eb543ea67d6597e58eac09"
+    },
+    "identical": true,
+    "rawExactSharedUtf8": "{\"accepted\":{\"orderedParents\":[\"9c577c085b74c82da4dd7c2d282d5034ea81284f\",\"e2322cb2980573ad17b3eac432f1d97a51ce70a4\"],\"revision\":\"1d12ce00aef0961841fce2a369f9ed85081b123e\",\"tree\":\"dc0f01eebdd641349eb3c97518ef40256b0c8e8b\"},\"clean\":true,\"revision\":\"5083318d5216f8bac6347220e2fb79b8e0788fcd\",\"tree\":\"36ece9b196bcfc4f6232572afe01464bb26100fd\",\"verifiedCurrentRoles\":[{\"blob\":\"51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc\",\"bytes\":143,\"mode\":\"100644\",\"path\":\"Cargo.toml\",\"sha256\":\"ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d\"},{\"blob\":\"c9303205c9abb52d5e9584fd48c69079c42ff023\",\"bytes\":4996,\"mode\":\"100644\",\"path\":\"Cargo.lock\",\"sha256\":\"c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6\"},{\"blob\":\"44d00d151a084304870dade364f445453b567c29\",\"bytes\":3477,\"mode\":\"100644\",\"path\":\"bun.lock\",\"sha256\":\"cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934\"},{\"blob\":\"c6abd9d99d350db5547a8b1a88982360904dbe21\",\"bytes\":87,\"mode\":\"100644\",\"path\":\"rust-toolchain.toml\",\"sha256\":\"b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15\"},{\"blob\":\"b4d1be403c30db2d5ef4a8df233c9741f07ff91e\",\"bytes\":5002,\"mode\":\"100644\",\"path\":\"scripts/toolchain-pins-v1.json\",\"sha256\":\"ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e\"},{\"blob\":\"97921df3b8296bbfb4092207a97cb81124b95487\",\"bytes\":417,\"mode\":\"100644\",\"path\":\"crates/solace-core/Cargo.toml\",\"sha256\":\"02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29\"},{\"blob\":\"043ac5770f0259bf3e4c38faeecca38c2ec351c8\",\"bytes\":9692,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/rich_text.rs\",\"sha256\":\"9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d\"},{\"blob\":\"b88271f239c404e543cddea105ae8ae3e5c9be55\",\"bytes\":12803,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/text_offsets.rs\",\"sha256\":\"ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b\"},{\"blob\":\"7eeca47dec50f09883db7c23bab3e8c63f037713\",\"bytes\":4401,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/mark_edits.rs\",\"sha256\":\"884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2\"},{\"blob\":\"517e4dc9d3929c737911ef26f4fb9492028ff6f8\",\"bytes\":9660,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/text_edits.rs\",\"sha256\":\"8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953\"},{\"blob\":\"1d0b09023b9dacb72169c6478a1824d9920755c0\",\"bytes\":31494,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/block_schema.rs\",\"sha256\":\"7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc\"},{\"blob\":\"cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2\",\"bytes\":12743,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/model.rs\",\"sha256\":\"8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee\"},{\"blob\":\"90af7417a0500b9fc9d9ef0fea4e74a7c2d27716\",\"bytes\":42202,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/block_store.rs\",\"sha256\":\"c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89\"},{\"blob\":\"2b6ae67a70f1c88e0169533ef68b5a2447a40e37\",\"bytes\":34911,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/transactions.rs\",\"sha256\":\"4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18\"},{\"blob\":\"ad84bfae4927214a6aebb437b8f21b22c6b6dcd6\",\"bytes\":7836,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/transaction_input.rs\",\"sha256\":\"e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0\"},{\"blob\":\"d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9\",\"bytes\":12562,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/transaction_error.rs\",\"sha256\":\"f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6\"},{\"blob\":\"0e9e04dc1f7d2a302703010e51e771f1ce3c4f02\",\"bytes\":31069,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/selection_mapping.rs\",\"sha256\":\"6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c\"},{\"blob\":\"ff5a34927d823e0dae8a868847ddefaba292e1f8\",\"bytes\":40970,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/undo.rs\",\"sha256\":\"40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3\"},{\"blob\":\"7f33d9f26597c96e3d755674f0670210dbbf50a4\",\"bytes\":1271,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/redo.rs\",\"sha256\":\"2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6\"},{\"blob\":\"29776313dc98525c037bf73b2cbfd1eb0ca72d11\",\"bytes\":26335,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/change_sets.rs\",\"sha256\":\"73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3\"},{\"blob\":\"b782f59c3a8011125de220d069f297ab9eafb20d\",\"bytes\":13660,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/transaction_handoff.rs\",\"sha256\":\"edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371\"},{\"blob\":\"8834a1c7610b6ec188cf3b82ce5a99c6792adad9\",\"bytes\":27803,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/content_constraints.rs\",\"sha256\":\"c720bbb6f94157404c1e5efa187481f7fe0a4a8700662020c8694981ff2d95a4\"},{\"blob\":\"bced960ea1f07bc2d58408b02502145668df7656\",\"bytes\":9528,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/guarded_session.rs\",\"sha256\":\"2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1\"},{\"blob\":\"b7abdec4c246bcfeebb2fc1afce035e736b6c401\",\"bytes\":13982,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/revision_maps.rs\",\"sha256\":\"ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11\"},{\"blob\":\"89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2\",\"bytes\":9300,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/rich_text.rs\",\"sha256\":\"78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5\"},{\"blob\":\"53c98dac19ccd1203507a65aafc287f90bc930d3\",\"bytes\":9332,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/text_offsets.rs\",\"sha256\":\"52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25\"},{\"blob\":\"b38cbdc0b7f989705b9781f3fbd794194410816b\",\"bytes\":13724,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/mark_edits.rs\",\"sha256\":\"dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e\"},{\"blob\":\"f82f0348b52915d5db05d856927cf0175d0dd1bd\",\"bytes\":15478,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/text_edits.rs\",\"sha256\":\"47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed\"},{\"blob\":\"3e1235af2c3fcb34112fb24e74070b45ae33569c\",\"bytes\":32544,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/transactions.rs\",\"sha256\":\"8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6\"},{\"blob\":\"ef3e69018910a08fd6b33b586e551364a4e048be\",\"bytes\":25985,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/block_schema.rs\",\"sha256\":\"7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b\"},{\"blob\":\"8f3598595e6fb61b39612e37e1ecc2c157ac9210\",\"bytes\":36537,\"mode\":\"100644\",\"path\":\"crates/solace-codec/src/decode.rs\",\"sha256\":\"3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7\"},{\"blob\":\"58af42b9ff0b11ce355d01fdc71668992d5c1366\",\"bytes\":15788,\"mode\":\"100644\",\"path\":\"crates/solace-codec/src/encode.rs\",\"sha256\":\"435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9\"},{\"blob\":\"40bef5add6b42d1d00cc5b374c8cce01ac511fe4\",\"bytes\":11028,\"mode\":\"100644\",\"path\":\"crates/solace-codec/src/opaque_extensions.rs\",\"sha256\":\"17820948b8e1ddc813d0ba89906554699e330d76bdc6b794bbd562f42429a797\"},{\"blob\":\"90619de98c846642daa4ec25e61bf846b7af4204\",\"bytes\":10071,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/wrap_lift.rs\",\"sha256\":\"d972f4b26c31e047c977d9215affbf2e89ce9bcfc26e100b69b3dabef02fe27f\"},{\"blob\":\"900d28c00f645f08c5b235b4bafa776c65dfc4f3\",\"bytes\":40820,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/evidence/wrap-lift-v1/independent-bank-v1.json\",\"sha256\":\"573b0217044e7e60ba7d7b0fea440c8c015d15b500b2a4e34474cfeca221deaa\"},{\"blob\":\"b34947e888d164a032066e9fc17f915d61a3d735\",\"bytes\":88272,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/evidence/wrap-lift-v1/qualification.json\",\"sha256\":\"0ee06c75132e43412af73de205a66e7cf43b4b6d4cdfa25656a4c88814fbd7f1\"},{\"blob\":\"dc406736a766214a89ad8a7b9a669b4457901a83\",\"bytes\":44865,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/wrap_lift.rs\",\"sha256\":\"a37bdb603ec476e12c2f0050cf6d4d41dfdfff55fb15e9b1d8b90fdbc9c7543f\"},{\"blob\":\"a578bb058ae66fa32e417b5c811536cef7062912\",\"bytes\":27151,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/mark_schema.rs\",\"sha256\":\"c50bb08db32cc5593546d4ef99df0819d7cf0a73eaf37c9969cda811fadec1ba\"},{\"blob\":\"5b716bbe4bd765eb7308b3a0b26df68e61d0e7df\",\"bytes\":26962,\"mode\":\"100644\",\"path\":\"crates/solace-core/tests/mark_schema.rs\",\"sha256\":\"ed33c12041e31d860ef47b1e318cb4d14e0d4b3539810e8c8eb939034880b9a7\"},{\"blob\":\"a3cbab8df7193b9dc22d886b7ceedba71fc7a70c\",\"bytes\":29335,\"mode\":\"100644\",\"path\":\"tests/fixtures/core/mark-schema-v1/independent-expectation-v1.tsv\",\"sha256\":\"333f3ab863a9765f2829b4fd78791815d948fdc5ece876a07c65925cab17144f\"},{\"blob\":\"97971fb033a79ed7ead27782c816551ee1168718\",\"bytes\":2128,\"mode\":\"100644\",\"path\":\"tests/fixtures/core/mark-schema-v1/evidence/README.md\",\"sha256\":\"31a816a0da9f43d0905041ffb3bcfc696f25e2876984bfb8f93b052d6c98d7ed\"},{\"blob\":\"368c159141ea16b3bb47dac3c1a2883b329d9117\",\"bytes\":77960,\"mode\":\"100644\",\"path\":\"tests/fixtures/core/mark-schema-v1/evidence/qualification.json\",\"sha256\":\"7edaba265f98c004fcf0cef72b340d0f66d8234ca85f1bd47055c13675ed0a89\"},{\"blob\":\"1ea13ebd8ac8326ce35592fc68cbb9b6f757ca56\",\"bytes\":5497,\"mode\":\"100644\",\"path\":\"tests/fixtures/core/mark-schema-v1/evidence/equality-witnesses-v1.txt\",\"sha256\":\"1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359\"},{\"blob\":\"7aea2d53ebf834a96a95402d16af86a6102ef9a8\",\"bytes\":3139,\"mode\":\"100644\",\"path\":\"crates/solace-core/src/lib.rs\",\"sha256\":\"7a5baf3a2c1ba92b798b17b1ca9206dc508d7e62b2401770beb5d25171df36a0\"},{\"blob\":\"2d1275dc2362d8146cd6e9cb38d737bcbc59772e\",\"bytes\":25906,\"mode\":\"100644\",\"path\":\"tests/fixtures/core/mark-schema-v1/current-source-admission-v1.json\",\"sha256\":\"e73c06329da65c6a382ff391bfbfb7e38f8b76742d388a67d23ea3b502765a32\"}]}\n",
+    "verifiedUniqueCurrentRoles": 45
+  },
+  "commands": {
+    "named": "cargo test --locked --offline -p solace-core --test mark_schema -- --nocapture",
+    "strict": "cargo clippy --locked --offline -p solace-core --lib --test mark_schema -- -D warnings",
+    "fmt": "cargo fmt --all -- --check",
+    "adjacent": "cargo test --locked --offline -p solace-core --test rich_text --test mark_edits --test text_offsets --test text_edits --test undo --test wrap_lift"
+  },
+  "actualLogPinsAndSafeProjections": [
+    {
+      "role": "named.log",
+      "original": {
+        "bytes": 6201,
+        "sha256": "3e7d1c9f70280f6a06351ca6875902f53bf0a3c8d063e56fe0c89a149f674d0b"
+      },
+      "lineCount": 96,
+      "actualExit": 0,
+      "actualExitFile": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "omittedLines": [
+        {
+          "line": 2,
+          "bytes": 125,
+          "sha256": "e4f076bc44490e8fdf03b18ab08b40750c18a00f22f44ada89508fe805ec46fa",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 4,
+          "bytes": 198,
+          "sha256": "7d3528c65c4c8c09a3e2bf6fa72dc1574f6a84e2ad2c990f7af0399862f24d44",
+          "reason": "actual absolute execution path omitted; original remains private"
+        }
+      ],
+      "retainedLines": [
+        {
+          "line": 1,
+          "utf8": "   Compiling unicode-segmentation v1.13.3\n"
+        },
+        {
+          "line": 3,
+          "utf8": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.56s\n"
+        },
+        {
+          "line": 5,
+          "utf8": "\n"
+        },
+        {
+          "line": 6,
+          "utf8": "running 2 tests\n"
+        },
+        {
+          "line": 7,
+          "utf8": "CORE033A_CASE admit-after-text Admit refused InvalidRange\n"
+        },
+        {
+          "line": 8,
+          "utf8": "test independent_unicode_boundaries_match_actual_pinned_native_offsets ... ok\n"
+        },
+        {
+          "line": 9,
+          "utf8": "CORE033A_CASE admit-ascii-overlap Admit accepted -\n"
+        },
+        {
+          "line": 10,
+          "utf8": "CORE033A_CASE admit-compatible-token-other Admit accepted -\n"
+        },
+        {
+          "line": 11,
+          "utf8": "CORE033A_CASE admit-disjoint-payload-identities Admit accepted -\n"
+        },
+        {
+          "line": 12,
+          "utf8": "CORE033A_CASE admit-empty Admit refused InvalidRange\n"
+        },
+        {
+          "line": 13,
+          "utf8": "CORE033A_CASE admit-excluded-overlap Admit refused ExcludedMarks\n"
+        },
+        {
+          "line": 14,
+          "utf8": "CORE033A_CASE admit-exclusive-disjoint Admit accepted -\n"
+        },
+        {
+          "line": 15,
+          "utf8": "CORE033A_CASE admit-negative-byte Admit refused InvalidRange\n"
+        },
+        {
+          "line": 16,
+          "utf8": "CORE033A_CASE admit-reordered-duplicate-union Admit accepted -\n"
+        },
+        {
+          "line": 17,
+          "utf8": "CORE033A_CASE admit-reversed Admit refused InvalidRange\n"
+        },
+        {
+          "line": 18,
+          "utf8": "CORE033A_CASE admit-same-mark-conflicting-payload Admit refused MarkPayloadConflict\n"
+        },
+        {
+          "line": 19,
+          "utf8": "CORE033A_CASE admit-unicode-EGC-interior Admit refused OffsetNotGraphemeBoundary\n"
+        },
+        {
+          "line": 20,
+          "utf8": "CORE033A_CASE admit-unicode-exact Admit accepted -\n"
+        },
+        {
+          "line": 21,
+          "utf8": "CORE033A_CASE admit-unicode-scalar-interior Admit refused OffsetNotScalarBoundary\n"
+        },
+        {
+          "line": 22,
+          "utf8": "CORE033A_CASE apply-conflicting-payload Apply refused MarkPayloadConflict\n"
+        },
+        {
+          "line": 23,
+          "utf8": "CORE033A_CASE apply-duplicate-attribute-value Apply refused DuplicateAttributeValue\n"
+        },
+        {
+          "line": 24,
+          "utf8": "CORE033A_CASE apply-empty-range Apply refused InvalidRange\n"
+        },
+        {
+          "line": 25,
+          "utf8": "CORE033A_CASE apply-equivalent-extension Apply accepted -\n"
+        },
+        {
+          "line": 26,
+          "utf8": "CORE033A_CASE apply-integer-out-of-range Apply refused AttributeValueOutOfRange\n"
+        },
+        {
+          "line": 27,
+          "utf8": "CORE033A_CASE apply-missing-required Apply refused MissingRequiredAttribute\n"
+        },
+        {
+          "line": 28,
+          "utf8": "CORE033A_CASE apply-optional-wrong-type Apply refused WrongAttributeType\n"
+        },
+        {
+          "line": 29,
+          "utf8": "CORE033A_CASE apply-outside-range Apply refused InvalidRange\n"
+        },
+        {
+          "line": 30,
+          "utf8": "CORE033A_CASE apply-reversed-range Apply refused InvalidRange\n"
+        },
+        {
+          "line": 31,
+          "utf8": "CORE033A_CASE apply-unicode-EGC-interior Apply refused OffsetNotGraphemeBoundary\n"
+        },
+        {
+          "line": 32,
+          "utf8": "CORE033A_CASE apply-unknown-attribute Apply refused UnknownAttribute\n"
+        },
+        {
+          "line": 33,
+          "utf8": "CORE033A_CASE apply-unknown-mark Apply refused UnknownMark\n"
+        },
+        {
+          "line": 34,
+          "utf8": "CORE033A_CASE apply-unlisted-token Apply refused UnknownToken\n"
+        },
+        {
+          "line": 35,
+          "utf8": "CORE033A_CASE apply-wrong-attribute-type Apply refused WrongAttributeType\n"
+        },
+        {
+          "line": 36,
+          "utf8": "CORE033A_CASE asymmetric-exclusion Compile refused AsymmetricExclusion\n"
+        },
+        {
+          "line": 37,
+          "utf8": "CORE033A_CASE attribute-logical-charge-exact-1MiB Admit accepted -\n"
+        },
+        {
+          "line": 38,
+          "utf8": "CORE033A_CASE attribute-logical-charge-one-byte-over Admit refused AttributeBytesLimit\n"
+        },
+        {
+          "line": 39,
+          "utf8": "CORE033A_CASE canonical-run-boundary-max4096 Admit accepted -\n"
+        },
+        {
+          "line": 40,
+          "utf8": "CORE033A_CASE canonical-run-boundary-over4096 Admit refused CanonicalRunLimit\n"
+        },
+        {
+          "line": 41,
+          "utf8": "CORE033A_CASE compatible-EGC-merge Replace accepted -\n"
+        },
+        {
+          "line": 42,
+          "utf8": "CORE033A_CASE compile-compatible Compile accepted -\n"
+        },
+        {
+          "line": 43,
+          "utf8": "CORE033A_CASE compile-exclusive-symmetric Compile accepted -\n"
+        },
+        {
+          "line": 44,
+          "utf8": "CORE033A_CASE conflicting-payload-EGC-merge Replace refused MarkPayloadConflict\n"
+        },
+        {
+          "line": 45,
+          "utf8": "CORE033A_CASE descriptor-max-attrs-plus-one Compile refused DescriptorLimit\n"
+        },
+        {
+          "line": 46,
+          "utf8": "CORE033A_CASE descriptor-max-marks-plus-one Compile refused DescriptorLimit\n"
+        },
+        {
+          "line": 47,
+          "utf8": "CORE033A_CASE descriptor-max-tokens-plus-one Compile refused DescriptorLimit\n"
+        },
+        {
+          "line": 48,
+          "utf8": "CORE033A_CASE descriptor-maxima Compile accepted -\n"
+        },
+        {
+          "line": 49,
+          "utf8": "CORE033A_CASE duplicate-attribute Compile refused DuplicateAttribute\n"
+        },
+        {
+          "line": 50,
+          "utf8": "CORE033A_CASE duplicate-enum-token-definition Compile refused InvalidAttributeDefinition\n"
+        },
+        {
+          "line": 51,
+          "utf8": "CORE033A_CASE duplicate-mark-id Compile refused DuplicateMark\n"
+        },
+        {
+          "line": 52,
+          "utf8": "CORE033A_CASE empty-enum-definition Compile refused InvalidAttributeDefinition\n"
+        },
+        {
+          "line": 53,
+          "utf8": "CORE033A_CASE exclusive-EGC-merge Replace refused ExcludedMarks\n"
+        },
+        {
+          "line": 54,
+          "utf8": "CORE033A_CASE insert-X-byte-0 Replace accepted -\n"
+        },
+        {
+          "line": 55,
+          "utf8": "CORE033A_CASE insert-X-byte-1 Replace accepted -\n"
+        },
+        {
+          "line": 56,
+          "utf8": "CORE033A_CASE insert-X-byte-2 Replace accepted -\n"
+        },
+        {
+          "line": 57,
+          "utf8": "CORE033A_CASE insert-X-byte-3 Replace accepted -\n"
+        },
+        {
+          "line": 58,
+          "utf8": "CORE033A_CASE insert-X-byte-4 Replace accepted -\n"
+        },
+        {
+          "line": 59,
+          "utf8": "CORE033A_CASE insert-X-byte-5 Replace accepted -\n"
+        },
+        {
+          "line": 60,
+          "utf8": "CORE033A_CASE insert-X-byte-6 Replace accepted -\n"
+        },
+        {
+          "line": 61,
+          "utf8": "CORE033A_CASE invalid-attribute-id Compile refused InvalidAttributeId\n"
+        },
+        {
+          "line": 62,
+          "utf8": "CORE033A_CASE invalid-integer-definition Compile refused InvalidAttributeDefinition\n"
+        },
+        {
+          "line": 63,
+          "utf8": "CORE033A_CASE invalid-mark-id Compile refused InvalidMarkId\n"
+        },
+        {
+          "line": 64,
+          "utf8": "CORE033A_CASE invalid-schema-identity Compile refused InvalidSchemaIdentity\n"
+        },
+        {
+          "line": 65,
+          "utf8": "CORE033A_CASE reference-boundary-max32768 Admit accepted -\n"
+        },
+        {
+          "line": 66,
+          "utf8": "CORE033A_CASE reference-boundary-over32768 Admit refused ReferenceLimit\n"
+        },
+        {
+          "line": 67,
+          "utf8": "CORE033A_CASE remove-empty-range Remove refused InvalidRange\n"
+        },
+        {
+          "line": 68,
+          "utf8": "CORE033A_CASE remove-exact-absent-noop Remove accepted -\n"
+        },
+        {
+          "line": 69,
+          "utf8": "CORE033A_CASE remove-exact-subrange Remove accepted -\n"
+        },
+        {
+          "line": 70,
+          "utf8": "CORE033A_CASE remove-exact-wrong-payload-noop Remove accepted -\n"
+        },
+        {
+          "line": 71,
+          "utf8": "CORE033A_CASE remove-only-one-mark-overlap Remove accepted -\n"
+        },
+        {
+          "line": 72,
+          "utf8": "CORE033A_CASE remove-reversed-range Remove refused InvalidRange\n"
+        },
+        {
+          "line": 73,
+          "utf8": "CORE033A_CASE remove-unknown-mark-checked Remove refused UnknownMark\n"
+        },
+        {
+          "line": 74,
+          "utf8": "CORE033A_CASE replace-both-cover Replace accepted -\n"
+        },
+        {
+          "line": 75,
+          "utf8": "CORE033A_CASE replace-delete-interior Replace accepted -\n"
+        },
+        {
+          "line": 76,
+          "utf8": "CORE033A_CASE replace-empty-noop Replace accepted -\n"
+        },
+        {
+          "line": 77,
+          "utf8": "CORE033A_CASE replace-exact-equal-noop Replace accepted -\n"
+        },
+        {
+          "line": 78,
+          "utf8": "CORE033A_CASE replace-outside Replace refused InvalidRange\n"
+        },
+        {
+          "line": 79,
+          "utf8": "CORE033A_CASE replace-partial-B-only-A-cover Replace accepted -\n"
+        },
+        {
+          "line": 80,
+          "utf8": "CORE033A_CASE replace-reversed Replace refused InvalidRange\n"
+        },
+        {
+          "line": 81,
+          "utf8": "CORE033A_CASE replace-unicode-EGC-interior Replace refused OffsetNotGraphemeBoundary\n"
+        },
+        {
+          "line": 82,
+          "utf8": "CORE033A_CASE replace-unicode-full-emoji Replace accepted -\n"
+        },
+        {
+          "line": 83,
+          "utf8": "CORE033A_CASE replace-unicode-scalar-interior Replace refused OffsetNotScalarBoundary\n"
+        },
+        {
+          "line": 84,
+          "utf8": "CORE033A_CASE reserved-schema-identity Compile refused InvalidSchemaIdentity\n"
+        },
+        {
+          "line": 85,
+          "utf8": "CORE033A_CASE schema-version Compile refused InvalidVersion\n"
+        },
+        {
+          "line": 86,
+          "utf8": "CORE033A_CASE self-exclusion Compile refused SelfExclusion\n"
+        },
+        {
+          "line": 87,
+          "utf8": "CORE033A_CASE span-boundary-max4096 Admit accepted -\n"
+        },
+        {
+          "line": 88,
+          "utf8": "CORE033A_CASE span-boundary-over4096 Admit refused SpanLimit\n"
+        },
+        {
+          "line": 89,
+          "utf8": "CORE033A_CASE text-boundary-max1MiB Admit accepted -\n"
+        },
+        {
+          "line": 90,
+          "utf8": "CORE033A_CASE text-boundary-over1MiB Admit refused TextLimit\n"
+        },
+        {
+          "line": 91,
+          "utf8": "CORE033A_CASE trailing-hyphen-mark-id Compile refused InvalidMarkId\n"
+        },
+        {
+          "line": 92,
+          "utf8": "CORE033A_CASE unknown-exclusion Compile refused UnknownExclusion\n"
+        },
+        {
+          "line": 93,
+          "utf8": "test independent_exact_finite_schema_and_attributed_candidate_cases ... ok\n"
+        },
+        {
+          "line": 94,
+          "utf8": "\n"
+        },
+        {
+          "line": 95,
+          "utf8": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s\n"
+        },
+        {
+          "line": 96,
+          "utf8": "\n"
+        }
+      ]
+    },
+    {
+      "role": "strict.log",
+      "original": {
+        "bytes": 239,
+        "sha256": "60d72943e18cb4a4b965f5ffee432e840a3855f9cf31fa247200e67ce60873a0"
+      },
+      "lineCount": 3,
+      "actualExit": 0,
+      "actualExitFile": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "omittedLines": [
+        {
+          "line": 2,
+          "bytes": 125,
+          "sha256": "fd124e57297ef17a04323596ac0df5d540a6ee678b67c8ba00f9f7b0d7c024a4",
+          "reason": "actual absolute execution path omitted; original remains private"
+        }
+      ],
+      "retainedLines": [
+        {
+          "line": 1,
+          "utf8": "    Checking unicode-segmentation v1.13.3\n"
+        },
+        {
+          "line": 3,
+          "utf8": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.06s\n"
+        }
+      ]
+    },
+    {
+      "role": "fmt.log",
+      "original": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lineCount": 0,
+      "actualExit": 0,
+      "actualExitFile": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "omittedLines": [],
+      "rawUtf8": ""
+    },
+    {
+      "role": "adjacent.log",
+      "original": {
+        "bytes": 6935,
+        "sha256": "1ac51cc426f1bdc2031e6fccfae194803853158630be20a42b137c16eaf8cac3"
+      },
+      "lineCount": 100,
+      "actualExit": 0,
+      "actualExitFile": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "omittedLines": [
+        {
+          "line": 1,
+          "bytes": 125,
+          "sha256": "e4f076bc44490e8fdf03b18ab08b40750c18a00f22f44ada89508fe805ec46fa",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 3,
+          "bytes": 196,
+          "sha256": "f2eea0469091055bd626a2de2e045d41c1fb3bf68ce44e851b70cc594fc791d9",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 18,
+          "bytes": 194,
+          "sha256": "bedf287963276e2d2f475fcf996e8793123893085d33d70df91b9c92c03102d4",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 36,
+          "bytes": 196,
+          "sha256": "4c9cdf803f62d0b0a451030aa0554e81dd43ab998d73b495c49d30c1a8f3a5dd",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 57,
+          "bytes": 200,
+          "sha256": "d33a402fae4b2f834dfd1627b65f17410dcd8273d51f78be6822dce4da26bbcf",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 73,
+          "bytes": 184,
+          "sha256": "d6397ef6f25d52304a2a71a970460b504bef803359a4705be0685891848fdf0c",
+          "reason": "actual absolute execution path omitted; original remains private"
+        },
+        {
+          "line": 91,
+          "bytes": 194,
+          "sha256": "dfa876da20493f3ae1c47f4383926ad4bc7f9c6ea21b663e0ccae8c32560632c",
+          "reason": "actual absolute execution path omitted; original remains private"
+        }
+      ],
+      "retainedLines": [
+        {
+          "line": 2,
+          "utf8": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s\n"
+        },
+        {
+          "line": 4,
+          "utf8": "\n"
+        },
+        {
+          "line": 5,
+          "utf8": "running 9 tests\n"
+        },
+        {
+          "line": 6,
+          "utf8": "test overlapping_bold_and_emphasis_split_and_coalesce_after_add_and_remove ... ok\n"
+        },
+        {
+          "line": 7,
+          "utf8": "test exact_known_discriminator_is_a_narrow_adapter_and_unknown_is_typed ... ok\n"
+        },
+        {
+          "line": 8,
+          "utf8": "test nonempty_forward_range_is_required_even_for_would_be_noop ... ok\n"
+        },
+        {
+          "line": 9,
+          "utf8": "test exact_utf8_grapheme_boundaries_are_used_without_clamping_or_normalizing ... ok\n"
+        },
+        {
+          "line": 10,
+          "utf8": "test staged_rich_text_preserves_schema_bound_heading_and_other_block_in_distinct_candidate ... ok\n"
+        },
+        {
+          "line": 11,
+          "utf8": "test repeat_application_and_removal_are_semantically_idempotent_even_across_runs ... ok\n"
+        },
+        {
+          "line": 12,
+          "utf8": "test unchecked_over_budget_plain_block_cannot_stage_mark_changes ... ok\n"
+        },
+        {
+          "line": 13,
+          "utf8": "test independent_grapheme_mask_oracle_checks_every_overlap_and_both_mark_kinds ... ok\n"
+        },
+        {
+          "line": 14,
+          "utf8": "test actual_maximum_text_quota_is_inclusive_with_exact_terminal_mark_boundary ... ok\n"
+        },
+        {
+          "line": 15,
+          "utf8": "\n"
+        },
+        {
+          "line": 16,
+          "utf8": "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s\n"
+        },
+        {
+          "line": 17,
+          "utf8": "\n"
+        },
+        {
+          "line": 19,
+          "utf8": "\n"
+        },
+        {
+          "line": 20,
+          "utf8": "running 12 tests\n"
+        },
+        {
+          "line": 21,
+          "utf8": "test empty_and_unformatted_text_have_no_mark_runs ... ok\n"
+        },
+        {
+          "line": 22,
+          "utf8": "test equal_mark_sets_are_coalesced_only_when_adjacent ... ok\n"
+        },
+        {
+          "line": 23,
+          "utf8": "test extended_clusters_include_crlf_flags_and_joined_family ... ok\n"
+        },
+        {
+          "line": 24,
+          "utf8": "test duplicate_marks_do_not_multiply_or_change_runs ... ok\n"
+        },
+        {
+          "line": 25,
+          "utf8": "test overlaps_union_nested_and_adjacent_marks_without_losing_semantics ... ok\n"
+        },
+        {
+          "line": 26,
+          "utf8": "test rejects_empty_reversed_outside_and_unrepresentably_large_input_intervals ... ok\n"
+        },
+        {
+          "line": 27,
+          "utf8": "test typed_block_snapshot_stores_marks_for_text_blocks_only ... ok\n"
+        },
+        {
+          "line": 28,
+          "utf8": "test preserves_exact_unicode_and_rejects_scalar_and_grapheme_interior_endpoints ... ok\n"
+        },
+        {
+          "line": 29,
+          "utf8": "test normalizes_core001_formatted_solar_wind_reference ... ok\n"
+        },
+        {
+          "line": 30,
+          "utf8": "test legacy_plain_model_constructor_keeps_document_budget_refusal ... ok\n"
+        },
+        {
+          "line": 31,
+          "utf8": "test ascii_two_span_permutations_match_independent_position_oracle ... ok\n"
+        },
+        {
+          "line": 32,
+          "utf8": "test exact_block_text_byte_limit_is_inclusive_without_normalizing ... ok\n"
+        },
+        {
+          "line": 33,
+          "utf8": "\n"
+        },
+        {
+          "line": 34,
+          "utf8": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s\n"
+        },
+        {
+          "line": 35,
+          "utf8": "\n"
+        },
+        {
+          "line": 37,
+          "utf8": "\n"
+        },
+        {
+          "line": 38,
+          "utf8": "running 15 tests\n"
+        },
+        {
+          "line": 39,
+          "utf8": "test combining_insertion_resegments_only_the_joined_cluster ... ok\n"
+        },
+        {
+          "line": 40,
+          "utf8": "test deletion_coalesces_survivors_and_whole_deletion_is_empty ... ok\n"
+        },
+        {
+          "line": 41,
+          "utf8": "test crlf_join_preserves_different_neighboring_marks_without_bleed ... ok\n"
+        },
+        {
+          "line": 42,
+          "utf8": "test equal_scalar_replacement_and_empty_insertion_preserve_exact_runs ... ok\n"
+        },
+        {
+          "line": 43,
+          "utf8": "test insert_in_strict_interior_only_not_edges_or_mark_boundary ... ok\n"
+        },
+        {
+          "line": 44,
+          "utf8": "test invalid_ranges_distinguish_reversed_outside_scalar_grapheme_and_overflow ... ok\n"
+        },
+        {
+          "line": 45,
+          "utf8": "test zwj_insertion_unions_divergent_survivor_marks_on_joined_cluster_only ... ok\n"
+        },
+        {
+          "line": 46,
+          "utf8": "test mixed_unicode_replace_shrinks_then_extends_exact_overlapping_marks ... ok\n"
+        },
+        {
+          "line": 47,
+          "utf8": "test staged_heading_preserves_identity_properties_and_adjacent_snapshot ... ok\n"
+        },
+        {
+          "line": 48,
+          "utf8": "test group_target_refuses_and_unadmitted_oversize_plain_source_refuses ... ok\n"
+        },
+        {
+          "line": 49,
+          "utf8": "test replacement_inherits_only_continuous_marks_across_unequal_runs ... ok\n"
+        },
+        {
+          "line": 50,
+          "utf8": "test invalid_or_oversize_block_splice_has_no_effect_on_target_marks_or_neighbor ... ok\n"
+        },
+        {
+          "line": 51,
+          "utf8": "test regional_indicator_regrouping_unions_only_actual_resulting_clusters ... ok\n"
+        },
+        {
+          "line": 52,
+          "utf8": "test exhaustive_ascii_mark_projection_matches_independent_per_position_oracle ... ok\n"
+        },
+        {
+          "line": 53,
+          "utf8": "test block_result_limit_is_utf8_exact_inclusive_and_range_checked_first ... ok\n"
+        },
+        {
+          "line": 54,
+          "utf8": "\n"
+        },
+        {
+          "line": 55,
+          "utf8": "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s\n"
+        },
+        {
+          "line": 56,
+          "utf8": "\n"
+        },
+        {
+          "line": 58,
+          "utf8": "\n"
+        },
+        {
+          "line": 59,
+          "utf8": "running 10 tests\n"
+        },
+        {
+          "line": 60,
+          "utf8": "test collapsed_nonvisual_affinity_must_agree_and_invalid_endpoint_never_snaps ... ok\n"
+        },
+        {
+          "line": 61,
+          "utf8": "test core002_mixed_unicode_fixture_roundtrips_every_named_boundary ... ok\n"
+        },
+        {
+          "line": 62,
+          "utf8": "test complex_extended_clusters_are_one_logical_boundary_interval ... ok\n"
+        },
+        {
+          "line": 63,
+          "utf8": "test empty_text_has_only_zero_and_ascii_is_exact ... ok\n"
+        },
+        {
+          "line": 64,
+          "utf8": "test conversion_does_not_mutate_existing_rich_text_or_marks ... ok\n"
+        },
+        {
+          "line": 65,
+          "utf8": "test decomposed_and_precomposed_are_not_normalized_or_interchangeable ... ok\n"
+        },
+        {
+          "line": 66,
+          "utf8": "test invalid_scalar_and_grapheme_offsets_refuse_without_rounding ... ok\n"
+        },
+        {
+          "line": 67,
+          "utf8": "test negative_and_platform_independently_overflowing_values_are_refused ... ok\n"
+        },
+        {
+          "line": 68,
+          "utf8": "test same_block_logical_direction_keeps_original_roles_and_affinities ... ok\n"
+        },
+        {
+          "line": 69,
+          "utf8": "test existing_block_text_bound_is_exact_and_inclusive ... ok\n"
+        },
+        {
+          "line": 70,
+          "utf8": "\n"
+        },
+        {
+          "line": 71,
+          "utf8": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s\n"
+        },
+        {
+          "line": 72,
+          "utf8": "\n"
+        },
+        {
+          "line": 74,
+          "utf8": "\n"
+        },
+        {
+          "line": 75,
+          "utf8": "running 12 tests\n"
+        },
+        {
+          "line": 76,
+          "utf8": "test actual_history_replay_requires_resnapshot_directly_and_through_real_pending_receipt ... ok\n"
+        },
+        {
+          "line": 77,
+          "utf8": "test actual_typing_group_undo_moves_immutable_group_and_restores_original_selection ... ok\n"
+        },
+        {
+          "line": 78,
+          "utf8": "test explicit_typing_intent_cannot_override_adjacency_or_host_boundary_and_external_only_barriers_on_changed ... ok\n"
+        },
+        {
+          "line": 79,
+          "utf8": "test join_seam_undo_restores_original_grapheme_context_without_public_split_guess ... ok\n"
+        },
+        {
+          "line": 80,
+          "utf8": "test actual_mixed_undo_restores_all_rows_marks_properties_original_ids_and_cross_block_selection ... ok\n"
+        },
+        {
+          "line": 81,
+          "utf8": "test ordinary_apply_is_local_history_and_stale_undo_preserves_actual_handoff_and_group ... ok\n"
+        },
+        {
+          "line": 82,
+          "utf8": "test nochange_rejection_and_explicit_composition_boundary_never_create_or_discard_records ... ok\n"
+        },
+        {
+          "line": 83,
+          "utf8": "test count_retention_evicts_whole_groups_without_mutating_accepted_document ... ok\n"
+        },
+        {
+          "line": 84,
+          "utf8": "test oversized_group_is_accepted_document_change_with_barrier_not_partial_history ... ok\n"
+        },
+        {
+          "line": 85,
+          "utf8": "test actual_byte_eviction_and_rejected_over_budget_proposal_leave_real_prior_state ... ok\n"
+        },
+        {
+          "line": 86,
+          "utf8": "test actual_delete_record_exact_directional_logical_byte_cap_minus_exact_plus_one ... ok\n"
+        },
+        {
+          "line": 87,
+          "utf8": "test typing_group_extension_that_cannot_fit_starts_new_whole_group_then_evicts_oldest ... ok\n"
+        },
+        {
+          "line": 88,
+          "utf8": "\n"
+        },
+        {
+          "line": 89,
+          "utf8": "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.26s\n"
+        },
+        {
+          "line": 90,
+          "utf8": "\n"
+        },
+        {
+          "line": 92,
+          "utf8": "\n"
+        },
+        {
+          "line": 93,
+          "utf8": "running 4 tests\n"
+        },
+        {
+          "line": 94,
+          "utf8": "test actual_native_wrap_lift_and_two_real_undo_redo_groups ... ok\n"
+        },
+        {
+          "line": 95,
+          "utf8": "test actual_eligible_partial_and_root_ranges_preserve_original_order ... ok\n"
+        },
+        {
+          "line": 96,
+          "utf8": "test exact_typed_atomic_refusals_from_independent_literal_bank ... ok\n"
+        },
+        {
+          "line": 97,
+          "utf8": "test exact_operation_caps_and_large_real_ordinary_range_controls ... ok\n"
+        },
+        {
+          "line": 98,
+          "utf8": "\n"
+        },
+        {
+          "line": 99,
+          "utf8": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s\n"
+        },
+        {
+          "line": 100,
+          "utf8": "\n"
+        }
+      ]
+    }
+  ],
+  "lockedUnicodeProfile": {
+    "package": "unicode-segmentation",
+    "version": "1.13.3",
+    "profile": "Unicode 17.0.0",
+    "bytes": 112325,
+    "sha256": "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+  },
+  "actualResults": {
+    "namedTests": 2,
+    "fullAssertionEqualityWitnesses": 85,
+    "strictExit": 0,
+    "formatExit": 0,
+    "adjacentTests": 62,
+    "adjacentSuiteCounts": [
+      9,
+      12,
+      15,
+      10,
+      12,
+      4
+    ],
+    "includesAcceptedWrapLiftRegression": true,
+    "sourceAndLocksCleanUnchanged": true
+  },
+  "equalityWitnesses": {
+    "path": "tests/fixtures/core/mark-schema-v1/evidence/current-equality-witnesses-v1.txt",
+    "bytes": 5497,
+    "sha256": "1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359",
+    "count": 85,
+    "equalPriorSubset": true,
+    "currentAndPriorActualLogsDistinct": true,
+    "classification": "Actual stdout equality labels after full independent exact-value/refusal/immutable assertions, not raw observed payload."
+  },
+  "companionPins": [
+    {
+      "path": "tests/fixtures/core/mark-schema-v1/evidence/CURRENT-README.md",
+      "bytes": 1738,
+      "sha256": "091ad3cd11e44f25df81db252780104f87911ca9d7303b86aa308e45822d111b"
+    },
+    {
+      "path": "tests/fixtures/core/mark-schema-v1/evidence/current-equality-witnesses-v1.txt",
+      "bytes": 5497,
+      "sha256": "1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359"
+    }
+  ],
+  "scope": [
+    "Data-only bounded opt-in immutable typed attributed-text candidate, not real DocumentSnapshot/guarded transaction/history/codec adoption.",
+    "Existing default model/portable/SDK/WASM unchanged, no runtime browser or performance claim.",
+    "No full issue acceptance; current qualifies support stage only."
+  ]
+}

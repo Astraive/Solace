@@ -1,0 +1,721 @@
+{
+  "schema": "core033-current-source-admission-v1",
+  "status": "Independent current accepted source/reconciliation forecast only. Historical Stage A 9c577 actual red/green/strict/adjacent and private evidence remain immutable distinct; no current runtime or adoption.",
+  "accepted": {
+    "revision": "1d12ce00aef0961841fce2a369f9ed85081b123e",
+    "tree": "dc0f01eebdd641349eb3c97518ef40256b0c8e8b",
+    "orderedParents": [
+      "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+      "e2322cb2980573ad17b3eac432f1d97a51ce70a4"
+    ]
+  },
+  "historic": {
+    "accepted": "9c577c085b74c82da4dd7c2d282d5034ea81284f",
+    "acceptedTree": "f97f412f2e393f7dde4b673b4c4ce7addabfe761",
+    "originalBank": {
+      "path": "tests/fixtures/core/mark-schema-v1/independent-expectation-v1.tsv",
+      "bytes": 29335,
+      "sha256": "333f3ab863a9765f2829b4fd78791815d948fdc5ece876a07c65925cab17144f",
+      "cases": 85
+    },
+    "red": "314b1e21106cfd81a0e11f256e8b2d44cedc3c78",
+    "initialNamedGreenStrictFail": "8742f9e6e827627d4176d485f976c5477300c6ee",
+    "correctedActual": "69eb960ab1b140a8049d71f188b2e92be6ee0bf7",
+    "correctedTree": "4a7897908592f3fc3d2c504d49a6701b8c399055",
+    "finalPrivate": "69052837177c4484c57da32083adefe89b938516",
+    "finalTree": "e0b0469928b19c6cab3d9c0872bfb3457e08752c",
+    "qualification": {
+      "bytes": 77960,
+      "sha256": "7edaba265f98c004fcf0cef72b340d0f66d8234ca85f1bd47055c13675ed0a89"
+    },
+    "equality": {
+      "bytes": 5497,
+      "sha256": "1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359"
+    },
+    "sameUnmodifiedMeasuredPaths": [
+      {
+        "path": "crates/solace-core/src/mark_schema.rs",
+        "mode": "100644",
+        "blob": "a578bb058ae66fa32e417b5c811536cef7062912",
+        "bytes": 27151,
+        "sha256": "c50bb08db32cc5593546d4ef99df0819d7cf0a73eaf37c9969cda811fadec1ba"
+      },
+      {
+        "path": "crates/solace-core/tests/mark_schema.rs",
+        "mode": "100644",
+        "blob": "5b716bbe4bd765eb7308b3a0b26df68e61d0e7df",
+        "bytes": 26962,
+        "sha256": "ed33c12041e31d860ef47b1e318cb4d14e0d4b3539810e8c8eb939034880b9a7"
+      },
+      {
+        "path": "tests/fixtures/core/mark-schema-v1/independent-expectation-v1.tsv",
+        "mode": "100644",
+        "blob": "a3cbab8df7193b9dc22d886b7ceedba71fc7a70c",
+        "bytes": 29335,
+        "sha256": "333f3ab863a9765f2829b4fd78791815d948fdc5ece876a07c65925cab17144f"
+      }
+    ],
+    "exactHistoricEvidencePaths": [
+      {
+        "path": "tests/fixtures/core/mark-schema-v1/evidence/README.md",
+        "mode": "100644",
+        "blob": "97971fb033a79ed7ead27782c816551ee1168718",
+        "bytes": 2128,
+        "sha256": "31a816a0da9f43d0905041ffb3bcfc696f25e2876984bfb8f93b052d6c98d7ed"
+      },
+      {
+        "path": "tests/fixtures/core/mark-schema-v1/evidence/qualification.json",
+        "mode": "100644",
+        "blob": "368c159141ea16b3bb47dac3c1a2883b329d9117",
+        "bytes": 77960,
+        "sha256": "7edaba265f98c004fcf0cef72b340d0f66d8234ca85f1bd47055c13675ed0a89"
+      },
+      {
+        "path": "tests/fixtures/core/mark-schema-v1/evidence/equality-witnesses-v1.txt",
+        "mode": "100644",
+        "blob": "1ea13ebd8ac8326ce35592fc68cbb9b6f757ca56",
+        "bytes": 5497,
+        "sha256": "1660c8e5e8bf18f414e0dca17496681e343c9be03d75fd44617bc13b2674d359"
+      }
+    ]
+  },
+  "basisRoleComparison": [
+    {
+      "original": {
+        "path": "Cargo.toml",
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "current": {
+        "path": "Cargo.toml",
+        "mode": "100644",
+        "blob": "51d347ad7c5ca24e0ed90a4da68cc14deb1e36dc",
+        "bytes": 143,
+        "sha256": "ab967e4171c6210fd2047e963292946ed910f9edcb5e3839f24263801033c46d"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "current": {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "blob": "c9303205c9abb52d5e9584fd48c69079c42ff023",
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "current": {
+        "path": "bun.lock",
+        "mode": "100644",
+        "blob": "44d00d151a084304870dade364f445453b567c29",
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "current": {
+        "path": "rust-toolchain.toml",
+        "mode": "100644",
+        "blob": "c6abd9d99d350db5547a8b1a88982360904dbe21",
+        "bytes": 87,
+        "sha256": "b545d237cdd9d3fd1dd2dc3bbe514a9bd5e380a46028235a93cfe3694b50db15"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "scripts/toolchain-pins-v1.json",
+        "mode": "100644",
+        "blob": "b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      "current": {
+        "path": "scripts/toolchain-pins-v1.json",
+        "mode": "100644",
+        "blob": "b4d1be403c30db2d5ef4a8df233c9741f07ff91e",
+        "bytes": 5002,
+        "sha256": "ed9b28c165d74c2af4acbe89b134680971bea09a4115bcacce4ace7ff44a3a6e"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/Cargo.toml",
+        "mode": "100644",
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "current": {
+        "path": "crates/solace-core/Cargo.toml",
+        "mode": "100644",
+        "blob": "97921df3b8296bbfb4092207a97cb81124b95487",
+        "bytes": 417,
+        "sha256": "02713ac815acce9395dc12c6c2cc4a1ddb660b2ab554f38ef2934cf9577d6f29"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/lib.rs",
+        "mode": "100644",
+        "blob": "41d3e720b4afee6d9f7a11dbad4c920c79798792",
+        "bytes": 3099,
+        "sha256": "b153364927142c72c154c72a755229cbad5dd5795fa60436ec38ebd8b2a8744c"
+      },
+      "current": {
+        "path": "crates/solace-core/src/lib.rs",
+        "mode": "100644",
+        "blob": "1f4175ea2d82d3420d46fabb626ba71edb7b1fee",
+        "bytes": 3118,
+        "sha256": "0a33ece380b3dda13971fea8592830ad4a9a4ad618a14d2c7fda017a544a471b"
+      },
+      "equal": false
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/rich_text.rs",
+        "mode": "100644",
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "current": {
+        "path": "crates/solace-core/src/rich_text.rs",
+        "mode": "100644",
+        "blob": "043ac5770f0259bf3e4c38faeecca38c2ec351c8",
+        "bytes": 9692,
+        "sha256": "9ef00382229206a21fe88d4b92eea6bd29cf3ee822c24f46d6fcac545579e17d"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/text_offsets.rs",
+        "mode": "100644",
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "current": {
+        "path": "crates/solace-core/src/text_offsets.rs",
+        "mode": "100644",
+        "blob": "b88271f239c404e543cddea105ae8ae3e5c9be55",
+        "bytes": 12803,
+        "sha256": "ded8b2b922944608da139746b0a59d3e50e5c91393cce80820e71ef611533d3b"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/mark_edits.rs",
+        "mode": "100644",
+        "blob": "7eeca47dec50f09883db7c23bab3e8c63f037713",
+        "bytes": 4401,
+        "sha256": "884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2"
+      },
+      "current": {
+        "path": "crates/solace-core/src/mark_edits.rs",
+        "mode": "100644",
+        "blob": "7eeca47dec50f09883db7c23bab3e8c63f037713",
+        "bytes": 4401,
+        "sha256": "884d2e781e78e48a7615eea6eacf0ead93508e731cd4638eeb6539f09d1f2ce2"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/text_edits.rs",
+        "mode": "100644",
+        "blob": "517e4dc9d3929c737911ef26f4fb9492028ff6f8",
+        "bytes": 9660,
+        "sha256": "8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953"
+      },
+      "current": {
+        "path": "crates/solace-core/src/text_edits.rs",
+        "mode": "100644",
+        "blob": "517e4dc9d3929c737911ef26f4fb9492028ff6f8",
+        "bytes": 9660,
+        "sha256": "8f92f1ba7cde2995c29656ed6dc2e93ab4156452ffa28c92ace5c1245f507953"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/block_schema.rs",
+        "mode": "100644",
+        "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+        "bytes": 31494,
+        "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+      },
+      "current": {
+        "path": "crates/solace-core/src/block_schema.rs",
+        "mode": "100644",
+        "blob": "1d0b09023b9dacb72169c6478a1824d9920755c0",
+        "bytes": 31494,
+        "sha256": "7bea2c6ce8f10ba96115a4f0fc61637ba86f3de92688755eae96c31c4d2592cc"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/model.rs",
+        "mode": "100644",
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "current": {
+        "path": "crates/solace-core/src/model.rs",
+        "mode": "100644",
+        "blob": "cd6480c410f03a4c6d46a5ed9c01f4983f8fc0c2",
+        "bytes": 12743,
+        "sha256": "8f277186ec6fe2b4a93d131d6962cc8ec85f78cd3ea97dec95827380f49490ee"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/block_store.rs",
+        "mode": "100644",
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "current": {
+        "path": "crates/solace-core/src/block_store.rs",
+        "mode": "100644",
+        "blob": "90af7417a0500b9fc9d9ef0fea4e74a7c2d27716",
+        "bytes": 42202,
+        "sha256": "c6c35ae4bb99d9023e8cdbc12cb4bec75b2a4932cce4bad19efb57b08c612c89"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/transactions.rs",
+        "mode": "100644",
+        "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+        "bytes": 34911,
+        "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+      },
+      "current": {
+        "path": "crates/solace-core/src/transactions.rs",
+        "mode": "100644",
+        "blob": "2b6ae67a70f1c88e0169533ef68b5a2447a40e37",
+        "bytes": 34911,
+        "sha256": "4bfde8afb1daa523bbeb9f56c853b64d78b2d280b51022cbba209cae0db68f18"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/transaction_input.rs",
+        "mode": "100644",
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      "current": {
+        "path": "crates/solace-core/src/transaction_input.rs",
+        "mode": "100644",
+        "blob": "ad84bfae4927214a6aebb437b8f21b22c6b6dcd6",
+        "bytes": 7836,
+        "sha256": "e5704bddc146934dc393d6b3a2bfc32a91c884eebc0e335e59f397384bd568c0"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/transaction_error.rs",
+        "mode": "100644",
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "current": {
+        "path": "crates/solace-core/src/transaction_error.rs",
+        "mode": "100644",
+        "blob": "d5fec9c84e8288a4c866bd06e23ebdfe590f7ba9",
+        "bytes": 12562,
+        "sha256": "f82c45ccb39acf37dede6795a7935a9cf4150950689c61158c2ccd058bd72ba6"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/selection_mapping.rs",
+        "mode": "100644",
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "current": {
+        "path": "crates/solace-core/src/selection_mapping.rs",
+        "mode": "100644",
+        "blob": "0e9e04dc1f7d2a302703010e51e771f1ce3c4f02",
+        "bytes": 31069,
+        "sha256": "6e505fe0989194f304e04bc183c815b545f889b96d62ab1b0bd67136724b0c3c"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/undo.rs",
+        "mode": "100644",
+        "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+        "bytes": 40970,
+        "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+      },
+      "current": {
+        "path": "crates/solace-core/src/undo.rs",
+        "mode": "100644",
+        "blob": "ff5a34927d823e0dae8a868847ddefaba292e1f8",
+        "bytes": 40970,
+        "sha256": "40064627983b3345ff15b2d89c2e998290398725c8face47b9a335692561d1b3"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/redo.rs",
+        "mode": "100644",
+        "blob": "7f33d9f26597c96e3d755674f0670210dbbf50a4",
+        "bytes": 1271,
+        "sha256": "2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6"
+      },
+      "current": {
+        "path": "crates/solace-core/src/redo.rs",
+        "mode": "100644",
+        "blob": "7f33d9f26597c96e3d755674f0670210dbbf50a4",
+        "bytes": 1271,
+        "sha256": "2744194aa48c40c51886f5bf7b1e82164ab6bfae9e731d9b20b12c6ec530f8b6"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/change_sets.rs",
+        "mode": "100644",
+        "blob": "29776313dc98525c037bf73b2cbfd1eb0ca72d11",
+        "bytes": 26335,
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      "current": {
+        "path": "crates/solace-core/src/change_sets.rs",
+        "mode": "100644",
+        "blob": "29776313dc98525c037bf73b2cbfd1eb0ca72d11",
+        "bytes": 26335,
+        "sha256": "73ca1226696b78bbe6a7766536bc1c8af517d9c2297171c1d973d254b4ca01a3"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/transaction_handoff.rs",
+        "mode": "100644",
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "current": {
+        "path": "crates/solace-core/src/transaction_handoff.rs",
+        "mode": "100644",
+        "blob": "b782f59c3a8011125de220d069f297ab9eafb20d",
+        "bytes": 13660,
+        "sha256": "edeccbb420b9961b7836491f2a2b442fa784dfc9068d6514f725a40a47e04371"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/content_constraints.rs",
+        "mode": "100644",
+        "blob": "5596d15c2edd974f1e2e71d0ee1c19b3dce0e732",
+        "bytes": 27480,
+        "sha256": "229dc61214b68998f72e2d48969177c068ab43b65d74d3f7847574e68760cb31"
+      },
+      "current": {
+        "path": "crates/solace-core/src/content_constraints.rs",
+        "mode": "100644",
+        "blob": "8834a1c7610b6ec188cf3b82ce5a99c6792adad9",
+        "bytes": 27803,
+        "sha256": "c720bbb6f94157404c1e5efa187481f7fe0a4a8700662020c8694981ff2d95a4"
+      },
+      "equal": false
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/guarded_session.rs",
+        "mode": "100644",
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      "current": {
+        "path": "crates/solace-core/src/guarded_session.rs",
+        "mode": "100644",
+        "blob": "bced960ea1f07bc2d58408b02502145668df7656",
+        "bytes": 9528,
+        "sha256": "2e4994d95b9aca7c119ea2582bb0bad74ea9c5398f6473e599b80d429ab189d1"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/src/revision_maps.rs",
+        "mode": "100644",
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "current": {
+        "path": "crates/solace-core/src/revision_maps.rs",
+        "mode": "100644",
+        "blob": "b7abdec4c246bcfeebb2fc1afce035e736b6c401",
+        "bytes": 13982,
+        "sha256": "ad3bd1e64eb10ddab23ba07c4e05659ee5179d9e996e03644619f3703bca7e11"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/rich_text.rs",
+        "mode": "100644",
+        "blob": "89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2",
+        "bytes": 9300,
+        "sha256": "78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/rich_text.rs",
+        "mode": "100644",
+        "blob": "89bd8ea9ea6c28c6a43b024cbcd277aeb9e61af2",
+        "bytes": 9300,
+        "sha256": "78cd9843cf93dfdf421bb393c427e1e4b4ec929e71bb17f3cb2b02f7ec53c1f5"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/text_offsets.rs",
+        "mode": "100644",
+        "blob": "53c98dac19ccd1203507a65aafc287f90bc930d3",
+        "bytes": 9332,
+        "sha256": "52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/text_offsets.rs",
+        "mode": "100644",
+        "blob": "53c98dac19ccd1203507a65aafc287f90bc930d3",
+        "bytes": 9332,
+        "sha256": "52c2bb34afbf6a1cd1b2bb02bbb0f79b33cfd9c085210b5f874a2e821af17f25"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/mark_edits.rs",
+        "mode": "100644",
+        "blob": "b38cbdc0b7f989705b9781f3fbd794194410816b",
+        "bytes": 13724,
+        "sha256": "dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/mark_edits.rs",
+        "mode": "100644",
+        "blob": "b38cbdc0b7f989705b9781f3fbd794194410816b",
+        "bytes": 13724,
+        "sha256": "dd254ad68df763f699b78f75537f23ce675dcf80af4ccfe77c57d011c96d9b2e"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/text_edits.rs",
+        "mode": "100644",
+        "blob": "f82f0348b52915d5db05d856927cf0175d0dd1bd",
+        "bytes": 15478,
+        "sha256": "47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/text_edits.rs",
+        "mode": "100644",
+        "blob": "f82f0348b52915d5db05d856927cf0175d0dd1bd",
+        "bytes": 15478,
+        "sha256": "47be5600dee2312e9c2d5fcda4b6d7dd9c21b8c1691a3dc173aa49abc2999fed"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/transactions.rs",
+        "mode": "100644",
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/transactions.rs",
+        "mode": "100644",
+        "blob": "3e1235af2c3fcb34112fb24e74070b45ae33569c",
+        "bytes": 32544,
+        "sha256": "8d8af0f0e25a354e4b596502fe089685292a89758405c1d54b5eb23962ddcfb6"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-core/tests/block_schema.rs",
+        "mode": "100644",
+        "blob": "ef3e69018910a08fd6b33b586e551364a4e048be",
+        "bytes": 25985,
+        "sha256": "7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b"
+      },
+      "current": {
+        "path": "crates/solace-core/tests/block_schema.rs",
+        "mode": "100644",
+        "blob": "ef3e69018910a08fd6b33b586e551364a4e048be",
+        "bytes": 25985,
+        "sha256": "7693e6ff4965412197a744c8d3d753603dd93d6210248dff8d6002a81cb9024b"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-codec/src/decode.rs",
+        "mode": "100644",
+        "blob": "8f3598595e6fb61b39612e37e1ecc2c157ac9210",
+        "bytes": 36537,
+        "sha256": "3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7"
+      },
+      "current": {
+        "path": "crates/solace-codec/src/decode.rs",
+        "mode": "100644",
+        "blob": "8f3598595e6fb61b39612e37e1ecc2c157ac9210",
+        "bytes": 36537,
+        "sha256": "3c63d5c0edde241eee8ac93744370fbf24b53a1a540ee4cfeb92812a0ad4f1f7"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-codec/src/encode.rs",
+        "mode": "100644",
+        "blob": "58af42b9ff0b11ce355d01fdc71668992d5c1366",
+        "bytes": 15788,
+        "sha256": "435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9"
+      },
+      "current": {
+        "path": "crates/solace-codec/src/encode.rs",
+        "mode": "100644",
+        "blob": "58af42b9ff0b11ce355d01fdc71668992d5c1366",
+        "bytes": 15788,
+        "sha256": "435cc19efd7ae807cb9b1b358909f06e4d077b63c359d1930a0b8b03096bd3d9"
+      },
+      "equal": true
+    },
+    {
+      "original": {
+        "path": "crates/solace-codec/src/opaque_extensions.rs",
+        "mode": "100644",
+        "blob": "40bef5add6b42d1d00cc5b374c8cce01ac511fe4",
+        "bytes": 11028,
+        "sha256": "17820948b8e1ddc813d0ba89906554699e330d76bdc6b794bbd562f42429a797"
+      },
+      "current": {
+        "path": "crates/solace-codec/src/opaque_extensions.rs",
+        "mode": "100644",
+        "blob": "40bef5add6b42d1d00cc5b374c8cce01ac511fe4",
+        "bytes": 11028,
+        "sha256": "17820948b8e1ddc813d0ba89906554699e330d76bdc6b794bbd562f42429a797"
+      },
+      "equal": true
+    }
+  ],
+  "originalRoleCount": 34,
+  "exactOriginalRoleCount": 32,
+  "changedOriginalRoleCount": 2,
+  "exactFourNewAcceptedRoles": [
+    {
+      "path": "crates/solace-core/src/wrap_lift.rs",
+      "mode": "100644",
+      "blob": "90619de98c846642daa4ec25e61bf846b7af4204",
+      "bytes": 10071,
+      "sha256": "d972f4b26c31e047c977d9215affbf2e89ce9bcfc26e100b69b3dabef02fe27f"
+    },
+    {
+      "path": "crates/solace-core/tests/evidence/wrap-lift-v1/independent-bank-v1.json",
+      "mode": "100644",
+      "blob": "900d28c00f645f08c5b235b4bafa776c65dfc4f3",
+      "bytes": 40820,
+      "sha256": "573b0217044e7e60ba7d7b0fea440c8c015d15b500b2a4e34474cfeca221deaa"
+    },
+    {
+      "path": "crates/solace-core/tests/evidence/wrap-lift-v1/qualification.json",
+      "mode": "100644",
+      "blob": "b34947e888d164a032066e9fc17f915d61a3d735",
+      "bytes": 88272,
+      "sha256": "0ee06c75132e43412af73de205a66e7cf43b4b6d4cdfa25656a4c88814fbd7f1"
+    },
+    {
+      "path": "crates/solace-core/tests/wrap_lift.rs",
+      "mode": "100644",
+      "blob": "dc406736a766214a89ad8a7b9a669b4457901a83",
+      "bytes": 44865,
+      "sha256": "a37bdb603ec476e12c2f0050cf6d4d41dfdfff55fb15e9b1d8b90fdbc9c7543f"
+    }
+  ],
+  "exactIncomingSix": [
+    "crates/solace-core/src/content_constraints.rs",
+    "crates/solace-core/src/lib.rs",
+    "crates/solace-core/src/wrap_lift.rs",
+    "crates/solace-core/tests/evidence/wrap-lift-v1/independent-bank-v1.json",
+    "crates/solace-core/tests/evidence/wrap-lift-v1/qualification.json",
+    "crates/solace-core/tests/wrap_lift.rs"
+  ],
+  "combinedLib": {
+    "path": "crates/solace-core/src/lib.rs",
+    "mode": "100644",
+    "blob": "7aea2d53ebf834a96a95402d16af86a6102ef9a8",
+    "bytes": 3139,
+    "sha256": "7a5baf3a2c1ba92b798b17b1ca9206dc508d7e62b2401770beb5d25171df36a0"
+  },
+  "projectedCurrentPureTrees": {
+    "69eb960ab1b140a8049d71f188b2e92be6ee0bf7": {
+      "paths": 4,
+      "tree": "60d86e5c3ddd5ac8dc7e32d8f330d232836e175b"
+    },
+    "69052837177c4484c57da32083adefe89b938516": {
+      "paths": 7,
+      "tree": "f84bb1e1b7e6ce27c32cd20ad56353f20b2d1525"
+    }
+  },
+  "scope": "Only accepted #145 new module/content_constraints context delegate plus exact native mark_schema module insertion. Removing wrap_lift declaration from combined lib yields historical mark implementation; removing mark_schema declaration yields actual accepted #145 lib. Other three original owned source/fixture bytes exact. Pure merge tree forecasts are not current execution identities or acceptance."
+}
