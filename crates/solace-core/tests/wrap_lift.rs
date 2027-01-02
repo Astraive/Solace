@@ -316,6 +316,20 @@ fn assert_shape(
         };
         assert_eq!(parent_name(s.parent_of(b.id()).unwrap()), expected_parent);
     }
+    println!(
+        "CORE037 observed shape revision={:?} root={:?} preorder={:?} groups={:?}",
+        s.revision(),
+        names(s.root_child_ids()),
+        s.blocks()
+            .iter()
+            .map(|b| b.id().as_str())
+            .collect::<Vec<_>>(),
+        s.blocks()
+            .iter()
+            .filter(|b| b.block_type() == BlockType::Group)
+            .map(|b| (b.id().as_str(), names(b.child_ids())))
+            .collect::<Vec<_>>()
+    );
 }
 fn same_values(original: &DocumentSnapshot, current: &DocumentSnapshot) {
     for b in original.blocks() {
@@ -464,6 +478,11 @@ fn assert_selection(v: &SelectionTransactionOutcome, o: &Owner) {
     assert_eq!(r.direction(), LogicalDirection::Backward);
     endpoint(r.anchor(), "P3", 2, Affinity::After);
     endpoint(r.focus(), "P2", 3, Affinity::Before);
+    println!(
+        "CORE037 observed selection revision={:?} mapping={:?}",
+        s.context().base_revision,
+        s.mapping()
+    );
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -534,6 +553,14 @@ fn ordinary_effect(
     assert_eq!(names(delta.affected_block_ids()), affected);
     assert_eq!(delta.root_list_changed(), root);
     queue_tail(o, t);
+    println!(
+        "CORE037 observed ordinary base={:?} next={:?} effects={:?} affected={:?} root={}",
+        t.base_revision(),
+        t.revision(),
+        effects(t),
+        names(delta.affected_block_ids()),
+        delta.root_list_changed()
+    );
 }
 fn replay_effect(
     o: &Owner,
@@ -554,6 +581,16 @@ fn replay_effect(
     assert_eq!(names(h.affected_ids()), affected);
     assert!(!h.root_touched());
     queue_tail(o, t);
+    println!(
+        "CORE037 observed replay base={:?} next={:?} direction={:?} records={} transactions={} affected={:?} root={}",
+        t.base_revision(),
+        t.revision(),
+        h.direction(),
+        h.record_count(),
+        h.transaction_count(),
+        names(h.affected_ids()),
+        h.root_touched()
+    );
 }
 fn top(x: Option<HistoryGroupInfo>) -> Option<(Revision, Revision, usize)> {
     x.map(|v| (v.first_revision, v.last_revision, v.transactions))
@@ -587,6 +624,16 @@ fn native_state(
     assert_eq!(
         (h.entries().len(), u.entries().len()),
         (n as usize, n as usize)
+    );
+    println!(
+        "CORE037 observed native state revision={:?} W_live={} W_retired={} undo={} redo={} history_handoffs={} outbound={}",
+        v.model().revision(),
+        v.model().lookup(&id("W")).is_ok(),
+        o.retired("W"),
+        s.undo_groups,
+        s.redo_groups,
+        h.entries().len(),
+        u.entries().len()
     );
 }
 fn wrap_native(o: &mut Owner) -> SelectionTransactionOutcome {
@@ -925,6 +972,7 @@ fn refused(
         Err(e) => e,
         Ok(_) => panic!("{label}: unexpectedly accepted"),
     };
+    println!("CORE037 observed refusal {label} diagnostic={actual:?}");
     match want {
         Expected::Local(e) => assert_eq!(actual, e, "{label}"),
         Expected::Constraint(d) => assert_eq!(actual, WrapLiftError::Constraint(d), "{label}"),
@@ -1355,7 +1403,14 @@ fn exact_operation_caps_and_large_real_ordinary_range_controls() {
         qids(1023)
     );
     check_cap_selected(cur.model(), 1024);
-    println!("CORE037 wrap-1023-inserts-plus-moves-exact actual1024");
+    println!(
+        "CORE037 wrap-1023-inserts-plus-moves-exact actual operations={} first={:?} last={:?} root_extent={} W_extent={}",
+        e.len(),
+        e.first(),
+        e.last(),
+        cur.model().root_child_ids().len(),
+        cur.model().ordered_children(&parent("W")).unwrap().len()
+    );
     let c = o.context();
     let v = o
         .lift(
@@ -1377,7 +1432,14 @@ fn exact_operation_caps_and_large_real_ordinary_range_controls() {
     assert_eq!(cur.model().root_child_ids(), qids(1024));
     check_cap_selected(cur.model(), 1024);
     assert!(o.retired("W"));
-    println!("CORE037 full-lift-1023-moves-plus-delete actual1024");
+    println!(
+        "CORE037 full-lift-1023-moves-plus-delete actual operations={} first={:?} last={:?} root_extent={} W_retired={}",
+        e.len(),
+        e.first(),
+        e.last(),
+        cur.model().root_child_ids().len(),
+        o.retired("W")
+    );
     let mut o = cap_owner(1024, true);
     let c = o.context();
     refused(
@@ -1420,7 +1482,14 @@ fn exact_operation_caps_and_large_real_ordinary_range_controls() {
     );
     check_cap_selected(view.model(), 1025);
     assert!(!o.retired("W"));
-    println!("CORE037 partial-lift-1024-of-1025-prefix-allowed actual1024");
+    println!(
+        "CORE037 partial-lift-1024-of-1025-prefix-allowed actual operations={} first={:?} last={:?} root_extent={} W_extent={}",
+        e.len(),
+        e.first(),
+        e.last(),
+        view.model().root_child_ids().len(),
+        view.model().ordered_children(&parent("W")).unwrap().len()
+    );
     let mut o = cap_owner(1025, true);
     let c = o.context();
     refused(
