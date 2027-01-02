@@ -601,7 +601,10 @@ const CASES: &[Case] = &[
     },
 ];
 fn sha(raw: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(raw))
+    Sha256::digest(raw)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 fn pin(raw: &[u8], bytes: usize, digest: &str) {
     assert_eq!(raw.len(), bytes);
@@ -787,7 +790,7 @@ fn source_text<'a>(record: &'a SourceRecord, key: &str) -> &'a str {
     else {
         panic!("only genuine checked source text reaches this callback");
     };
-    value
+    value.as_str()
 }
 // Trusted explicit callback only; this independently constructed draft may
 // deliberately violate the actual target schema or the exact reviewed mapping.
