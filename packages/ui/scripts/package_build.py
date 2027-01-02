@@ -13,55 +13,70 @@ from package_stage import (ENTRIES,CSS,VENDOR,PEER,DEV,PACKAGE,VERSION,Refusal,r
                            admit_source_manifest,artifact_manifest,manifest_bytes,audit_producer,
                            project_external_lock,exact_projected_lock_bytes)
 from pack_roles import read,scan,verify_archive
-from workspace_guard import read_manifest, verify_tooltip_manifest_extension, verify_tooltip_config_extension
+from workspace_guard import read_manifest, verify_menu_manifest_extension, verify_tooltip_config_extension
 
 ROOT = Path(__file__).resolve().parents[3]
 OWNER = ROOT / "packages/ui"
-BASE = "4ba526ae10de0c7d721f107d9497a32b1c3edc01"
-TREE = "6e908c62c0244a94baab85868b5566016cbbff12"
+BASE = "53f9e71844c07583fb8cddf4338d4c07bfdd5bf7"
+TREE = "69942ec43ef29706e928257d2a795e96a8604f6b"
 BUN_SHA = "323303f7f3d43ff465f76d452a6a3a4a95c1493f76a4441b3f819f9a4e197f63"
 REGISTRY = {"@types/react","@types/react-dom","@ui-sdk/core","@ui-sdk/react","csstype","react","react-dom","scheduler"}
 MAX_CACHE_FILE = 16*1024*1024
-ACCEPTED_OWNER_FILES = ("package_stage.py","pack_roles.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission.json")
-CHANGED_OWNER_FILES = ("package_stage.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission-tooltip-v2.json")
+ACCEPTED_OWNER_FILES = ("package_stage.py","pack_roles.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission.json","package-admission-tooltip-v2.json")
+CHANGED_OWNER_FILES = ("package_stage.py","workspace_guard.py","package_build.py","build-workspace.py","package-admission-menu-v3.json")
 OWNER_FILES = tuple(dict.fromkeys(ACCEPTED_OWNER_FILES+CHANGED_OWNER_FILES))
 CONFIG_APPEND = {
-    "packages/ui/tsconfig.web.json": ("src/Tooltip.tsx",),
-    "packages/ui/tsconfig.web-test.json": ("src/Tooltip.tsx","tests/tooltip.test.tsx","tests/tooltip-focus/fixture.tsx"),
+    "packages/ui/tsconfig.web.json": ("src/Menu.tsx",),
+    "packages/ui/tsconfig.web-test.json": ("src/Menu.tsx","tests/menu-navigation.test.tsx","tests/menu-navigation/fixture.tsx"),
 }
 NEW_SOURCE_FILES = (
-    'packages/ui/src/Tooltip.tsx',
-    'packages/ui/src/tooltip.css',
-    'packages/ui/tests/tooltip-focus/README.md',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/actual-logs.json',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-bottom.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-left.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-right.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/edge-top.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/forced-reduced.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/metafile.json.gz',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/pointer-review-reveal.png',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/qualification-v1.json',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/receipt.json.gz',
-    'packages/ui/tests/tooltip-focus/evidence/provisional-f366bb8/tab-save-open.png',
-    'packages/ui/tests/tooltip-focus/fixture.html',
-    'packages/ui/tests/tooltip-focus/fixture.tsx',
-    'packages/ui/tests/tooltip-focus/independent-expectation-v1.json',
-    'packages/ui/tests/tooltip-focus/run-tooltip-browser.py',
-    'packages/ui/tests/tooltip-focus/tsconfig.json',
-    'packages/ui/tests/tooltip.test.tsx',
+    'packages/ui/src/Menu.tsx',
+    'packages/ui/src/MenuItem.tsx',
+    'packages/ui/src/menu.css',
+    'packages/ui/tests/menu-navigation.test.tsx',
+    'packages/ui/tests/menu-navigation/README.md',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/1e5ae24-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/1e5ae24-forced-reduced-Fail.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/4473e67-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/4eeaca3-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/58cc2df-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/5f05fa4-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/5f05fa4-forced-reduced-Fail.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/8194d74-actual-browser-fail-projection.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/9edca27-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/actual-compiler-metafiles.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/actual-verification-logs.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/all-disabled-open.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/b3bc865-actual-browser-receipt.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/diagnostic-key-chronology-4473e67.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/diagnostic-key-identity-4473e67.json.gz',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/disabled-click.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/forced-reduced.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/keyboard-open.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/pointer-archive-highlight.png',
+    'packages/ui/tests/menu-navigation/evidence/provisional-9edca27/qualification-v1.json',
+    'packages/ui/tests/menu-navigation/fixture.html',
+    'packages/ui/tests/menu-navigation/fixture.tsx',
+    'packages/ui/tests/menu-navigation/independent-default-prevented-key-supplement-v1.json',
+    'packages/ui/tests/menu-navigation/independent-expectation-v1.json',
+    'packages/ui/tests/menu-navigation/independent-ongoing-native-key-broker-negative-v1.json',
+    'packages/ui/tests/menu-navigation/independent-pointer-owner-opening-supplement-v1.json',
+    'packages/ui/tests/menu-navigation/run-menu-browser.py',
+    'packages/ui/tests/menu-navigation/tsconfig.json',
 )
-NEW_COMPILER_FILES = frozenset({"packages/ui/src/Tooltip.tsx","packages/ui/src/tooltip.css"})
+NEW_COMPILER_FILES = frozenset({"packages/ui/src/Menu.tsx","packages/ui/src/MenuItem.tsx","packages/ui/src/menu.css"})
 
 
 def load_admission():
-    value = json.loads(read(OWNER/"scripts/package-admission-tooltip-v2.json"))
-    require(value["schema"] == "solace.ui013.owner-admission.v2"
+    value = json.loads(read(OWNER/"scripts/package-admission-menu-v3.json"))
+    require(value["schema"] == "solace.ui009.owner-admission.v3"
             and value["revision"] == BASE and value["tree"] == TREE
             and set(value["newSourcePins"])==set(NEW_SOURCE_FILES)
             and set(value["sourceConfigAfter"])==set(CONFIG_APPEND)
             and set(value["acceptedOwnerPins"])=={"packages/ui/scripts/"+f for f in ACCEPTED_OWNER_FILES}
-            and pin(read(OWNER/"scripts/package-admission.json"))==value["historicalOwnerAdmission"],
+            and pin(read(OWNER/"scripts/package-admission.json"))==value["historicalOwnerAdmission"]
+            and pin(read(OWNER/"scripts/package-admission-tooltip-v2.json"))==value["historicalTooltipAdmission"]
+            and set(value["independentAcceptedPins"])==set(value["independentAcceptedPaths"]),
             "current-admission")
     return value
 
@@ -76,12 +91,14 @@ def source_state(admission):
     changed=set(git("diff","--name-only",BASE,"HEAD","--","packages/ui","bun.lock","package.json").decode().splitlines())
     require(changed==allowed,"shared-source-manifest-or-lock-change")
     pins={}
+    for name,wanted in admission["independentAcceptedPins"].items():
+        require(pin(git("show",BASE+":"+name))==wanted,"independent-accepted-source:"+name)
     for name,wanted in admission["basis"]["sourcePins"].items():
         original=git("show",BASE+":"+name)
         require(pin(original)==wanted,"accepted-source-identity:"+name)
         current=read_manifest(OWNER) if name=="packages/ui/package.json" else read(ROOT/name)
         if name=="packages/ui/package.json":
-            verify_tooltip_manifest_extension(original,current)
+            verify_menu_manifest_extension(original,current)
             require(pin(current)==admission["sourceManifestAfter"],"current-source-manifest")
         elif name in CONFIG_APPEND:
             verify_tooltip_config_extension(original,current,CONFIG_APPEND[name])

@@ -1,0 +1,52 @@
+{
+  "schema": "solace.ui009-independent-default-prevented-key-supplement-v1",
+  "issue": 220,
+  "status": "Not run",
+  "scope": "Separate root-authorized genuine trusted native key prevent-default contrast in existing original menu fixture. Preserve original31-row bank exactly. Local owner capture broker only, no authority, global shortcut, real AT or device claim.",
+  "originalBank": {
+    "bytes": 23579,
+    "sha256": "f48a27806adf47a2cec5e1c87b154cfd9440469cce4d2848b1ef4ad8a842b937"
+  },
+  "insertion": "After original disabled-click and immediately before original keyboard-active-choose, no other original row/action changes.",
+  "fixture": {
+    "owner": "document-actions",
+    "menuOpen": true,
+    "actualHighlightedId": "rename-note",
+    "actualFocus": "rename-note",
+    "action": {
+      "nativeKey": "Enter",
+      "isTrusted": true,
+      "oneUseBeforePanelCapture": true,
+      "defaultPrevented": true,
+      "actor": "trusted browser keyboard; fixture-owned prior document capture prevents default once, not synthetic key or generic document API"
+    }
+  },
+  "expected": {
+    "id": "prevented-trusted-enter",
+    "menuOpen": true,
+    "highlightedId": "rename-note",
+    "focusId": "rename-note",
+    "actions": [],
+    "newHostActionCount": 0,
+    "newDismissalCount": 0,
+    "newAgentActionCount": 0,
+    "priorEventDefaultPrevented": true,
+    "actualTrustedKeyEventRecorded": true,
+    "caption": "Rename note",
+    "noBrokerWitnessForPreventedEvent": true,
+    "noSyntheticClickAdmitted": true
+  },
+  "nextOriginalContrast": {
+    "id": "keyboard-active-choose",
+    "action": "Separate genuine trusted unprevented Enter on exact current highlighted owner item",
+    "expectedHostActionId": "rename-note",
+    "newHostActionCount": 1,
+    "menuClosed": true,
+    "restoreSameValidTrigger": true,
+    "recordActualSynthesizedClickTrustSeparately": "Vendor keyboard implementation may issue its own isTrusted=false click. Root-approved broker checks genuine prior matching keyboard event and bounded same-dispatch witness; do not relabel false synthetic click as trusted."
+  },
+  "exclusions": [
+    "Actual input event details must be recorded directly; no claimed action or absence from timing alone.",
+    "No global interception policy, arbitrary reentrant hostile input or editor authority."
+  ]
+}

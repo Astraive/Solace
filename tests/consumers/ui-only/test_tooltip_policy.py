@@ -4,16 +4,21 @@ import copy,json,subprocess,sys,unittest
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/"packages/ui/scripts"))
-from package_stage import (admit_source_manifest,artifact_manifest,manifest_bytes,pin,
+from package_stage import (admit_tooltip_source_manifest as admit_source_manifest,tooltip_artifact_manifest as artifact_manifest,manifest_bytes,pin,
                            admit_historical_source_manifest,historical_artifact_manifest,
                            audit_producer,audit_consumer,Refusal)
-from package_build import BASE,TREE,CONFIG_APPEND
+BASE = "4ba526ae10de0c7d721f107d9497a32b1c3edc01"
+TOOLTIP_ACCEPTED = "c3e83a905f92e8302b65463905837dec2b7c1eea"
+CONFIG_APPEND = {
+    "packages/ui/tsconfig.web.json": ("src/Tooltip.tsx",),
+    "packages/ui/tsconfig.web-test.json": ("src/Tooltip.tsx","tests/tooltip.test.tsx","tests/tooltip-focus/fixture.tsx"),
+}
 from workspace_guard import verify_tooltip_manifest_extension,verify_tooltip_config_extension
 
 BANK=json.loads((HERE/"tooltip-serial-expectation-v1.json").read_bytes())
 def accepted(name):
     return subprocess.check_output(["git","show",BASE+":"+name],cwd=ROOT)
-def current(name):return (ROOT/name).read_bytes()
+def current(name):return subprocess.check_output(["git","show",TOOLTIP_ACCEPTED+":"+name],cwd=ROOT)
 def graph(paths,output):
     return {"inputs":{p:{"bytes":1,"imports":[]} for p in paths},
             "outputs":{output:{"bytes":1,"entryPoint":paths[0],"imports":[],

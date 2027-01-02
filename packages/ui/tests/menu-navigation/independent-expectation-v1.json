@@ -1,0 +1,678 @@
+{
+  "schema": "solace.ui009-independent-command-menu-expectation.v1",
+  "fixtureId": "ui009-original-finite-command-menu-local-v1",
+  "issue": 220,
+  "ticket": "UI-009",
+  "status": "Not run",
+  "source": {
+    "revision": "2150159406081e55b22225ef6a55d4c23892c96c",
+    "tree": "3de20dc195796426fdd9b3b5574e253b1598b772",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1590,
+        "sha256": "ade2a629430f5bba8bd52ae26e035eedb1473173092734cd51e9f324c526ad07"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 399,
+        "sha256": "1923fdcc93b6f3306a3e8ec4f4afc22bce5f15bc9bd8f7f079aad7d6a31d3fc7"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 913,
+        "sha256": "dc18dbb2f6244a6e66012ca3b474100edb9e8e896f8e57e09ab0dd2125d14e0d"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/src/token-data.ts": {
+        "bytes": 1783,
+        "sha256": "b76aba3e95959c5dae8d089c67b7365f88ee1398814215752b7ed2edd076e619"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/Button.tsx": {
+        "bytes": 3210,
+        "sha256": "9e56635701c95bb6f38710f4bd6b8f30c0571e7425f8a0710c51270cc262f2d6"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "docs/standards/design-system.md": {
+        "bytes": 3839,
+        "sha256": "64aa1259f9e8ce500646b9a36773c038033f83dd06e68e041461093aad5f6e5f"
+      },
+      "docs/design/monochrome-token-contract.md": {
+        "bytes": 7980,
+        "sha256": "d7acfe8f94f197aa9c15b9a3bf109249b69af5b4b1f8cfd496f545a99c010542"
+      }
+    },
+    "installedVendorPins": {
+      "@ui-sdk/core/package.json": {
+        "bytes": 11641,
+        "sha256": "059d00c4cb3d031dd931bae3165d056a1f46f1d2f47a7cec7dbc45c5aad6905c"
+      },
+      "@ui-sdk/react/package.json": {
+        "bytes": 8701,
+        "sha256": "547b8f1654bd2946dd8923b2d184a91e32106e0aafd251fa4009afb64f4b44d4"
+      },
+      "@ui-sdk/react/docs/components/menu.md": {
+        "bytes": 58533,
+        "sha256": "ba676144bdf676534a92b70a4ab084274a2f628a9a7246004de3243d5511873f"
+      },
+      "@ui-sdk/react/dist/menu.d.ts": {
+        "bytes": 6943,
+        "sha256": "9d12d4d360d26c6bb8600c23b9bc71eea8fd7f9d227509849aeedaf26caff8a9"
+      },
+      "@ui-sdk/react/dist/menu.js": {
+        "bytes": 11623,
+        "sha256": "a1a1612b83722ed35fdb2d5ba87a27f4b0332bf567ac41270ed307d8e9b7c24b"
+      },
+      "@ui-sdk/core/dist/components/menu/menu.d.ts": {
+        "bytes": 43636,
+        "sha256": "b519295a20fa4b0b136ef5f37228afec07b384b673563c7614143e102e80883a"
+      },
+      "@ui-sdk/core/dist/components/menu/menu.js": {
+        "bytes": 3010,
+        "sha256": "c069964d5d182b4afce12fc54e7b4b85a4a8248c9b07ae7727c25ce882baab74"
+      }
+    },
+    "hardDependencies": [
+      219
+    ],
+    "currentAdmission": "Owner's isolated approved source base before disjoint DOM004 normal merge. Reverify all relevant pin identities at actual measured source; new UI package registration later separate. Exact @ui-sdk/core and @ui-sdk/react 0.1.0-beta.26 installed file bytes."
+  },
+  "scope": "Original local actual Chromium fixture for finite named command menu. Vendor keyboard/pointer/AX enabled items under Solace-owned public style, unavailable disabled own native fallback (vendor disabled item remains focusable, conflicting exact Solace disabled skip). Consumer IDs only; no editor/workspace/menu customization/slash parser, arbitrary content/controller, native context menu, submenu/IME/touch, generalized agent authority, physical speech or desktop/device qualification.",
+  "fixture": {
+    "main": {
+      "id": "document-actions",
+      "label": "Document actions",
+      "theme": "light",
+      "groups": [
+        {
+          "id": "review",
+          "label": "Review",
+          "items": [
+            {
+              "id": "read-note",
+              "label": "Read note",
+              "disabled": false
+            },
+            {
+              "id": "pin-note",
+              "label": "Pin note",
+              "disabled": true
+            }
+          ]
+        },
+        {
+          "id": "edit",
+          "label": "Edit",
+          "items": [
+            {
+              "id": "rename-note",
+              "label": "Rename note",
+              "disabled": false
+            },
+            {
+              "id": "archive-note",
+              "label": "Archive note",
+              "disabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "allDisabled": {
+      "id": "unavailable-actions",
+      "label": "Unavailable actions",
+      "theme": "dark",
+      "groups": [
+        {
+          "id": "unavailable",
+          "label": "Unavailable",
+          "items": [
+            {
+              "id": "read-draft",
+              "label": "Read draft",
+              "disabled": true
+            },
+            {
+              "id": "archive-draft",
+              "label": "Archive draft",
+              "disabled": true
+            }
+          ]
+        }
+      ]
+    },
+    "host": {
+      "before": {
+        "id": "before-menu",
+        "label": "Before menu"
+      },
+      "outside": {
+        "id": "outside-focus",
+        "label": "Outside focus"
+      },
+      "after": {
+        "id": "after-menu",
+        "label": "After menu"
+      },
+      "authoredNote": {
+        "text": "Original sample note",
+        "color": "rgb(43, 110, 145)"
+      }
+    },
+    "policies": {
+      "disabled": "The enabled actual SDK items alone join the navigable collection; disabled native fallback role=menuitem with aria-disabled true, not a navigable/focusable registration, visible text Unavailable. No disabled proposal or selection default.",
+      "menu": "Visible actual named native trigger advertises menu/expanded. Actual MenuGroup and one aria separator for main; group accessible names Review and Edit, exact item labels and stable IDs. Actual active item matched across keyboard/pointer by own item focus/data-highlighted and exactly one visible › marker (aria hidden), not color alone. Non-modal only. Local same theme portal; no body leakage.",
+      "activation": "Host callback accepts each genuine trusted native own enabled selection once per occurrence; no user command execution or synthetic/agent/programmatic action. Reject row-level vendor default for unauthorized selection; no implicit menu close.",
+      "focus": "Valid exact trigger focus restoration on Escape/accepted own selection only. Outside native focused target retained, unavailable/removed/foreign/malformed owner never guessed. No assertion of native UA fallback when invoker deleted.",
+      "actualRaster": "Inspect visible action/cue text and active marker incl forced color. Computed color pairs/outline alone do not prove readable ink; do not claim nominal system HighlightText if hidden by Chromium automatic backplate. Actual screenshots and finite measured contrast/readable marker evidence required. Normal chrome grayscale scope, original authored color unchanged unless actual system forced-color behavior.",
+      "sdkDocs": "Exact installed vendor docs say disabled menu items remain focusable and keyboard wraps; use documented enabled MenuItem, labels/group/separator and native disabled fallback, exact before/after actual keys, no broad vendor conformance or physical screen-reader speech."
+    }
+  },
+  "trace": [
+    {
+      "id": "initial-closed",
+      "status": "Not run",
+      "action": "Actual native mount, focus Before menu. Both named triggers closed; menu role not present in active AX.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "before-menu",
+        "actions": [],
+        "triggerNamesStable": true,
+        "expanded": false
+      }
+    },
+    {
+      "id": "tab-main",
+      "status": "Not run",
+      "action": "Trusted Tab reaches actual Document actions button.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "document-actions",
+        "actions": [],
+        "expanded": false,
+        "triggerName": "Document actions"
+      }
+    },
+    {
+      "id": "keyboard-open",
+      "status": "Not run",
+      "action": "Trusted Enter on own main trigger opens menu; actual initial focus first enabled item.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [],
+        "groups": [
+          "Review",
+          "Edit"
+        ],
+        "separators": 1,
+        "enabledOrder": [
+          "read-note",
+          "rename-note",
+          "archive-note"
+        ],
+        "disabledIds": [
+          "pin-note"
+        ],
+        "visibleMarker": "›",
+        "nonColor": true
+      }
+    },
+    {
+      "id": "arrow-down-skip-disabled",
+      "status": "Not run",
+      "action": "Trusted ArrowDown from Read note traverses past disabled Pin note and group boundary to Rename note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "rename-note",
+        "focus": "rename-note",
+        "actions": [],
+        "disabledFocused": false
+      }
+    },
+    {
+      "id": "arrow-up-skip-disabled",
+      "status": "Not run",
+      "action": "Trusted ArrowUp returns from Rename note directly to Read note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [],
+        "disabledFocused": false
+      }
+    },
+    {
+      "id": "end-last",
+      "status": "Not run",
+      "action": "Trusted End selects last enabled Archive note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "archive-note",
+        "focus": "archive-note",
+        "actions": []
+      }
+    },
+    {
+      "id": "home-first",
+      "status": "Not run",
+      "action": "Trusted Home selects first enabled Read note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": []
+      }
+    },
+    {
+      "id": "arrow-up-wrap",
+      "status": "Not run",
+      "action": "Trusted ArrowUp from first wraps to last enabled Archive note, exact declared loop policy.",
+      "expected": {
+        "open": "document-actions",
+        "active": "archive-note",
+        "focus": "archive-note",
+        "actions": []
+      }
+    },
+    {
+      "id": "arrow-down-wrap",
+      "status": "Not run",
+      "action": "Trusted ArrowDown from last wraps to first enabled Read note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": []
+      }
+    },
+    {
+      "id": "pointer-highlight",
+      "status": "Not run",
+      "action": "Trusted pointer hover over Rename note; same exact active item and appropriate native menuitem focus as keyboard route.",
+      "expected": {
+        "open": "document-actions",
+        "active": "rename-note",
+        "focus": "rename-note",
+        "actions": [],
+        "sameKeyboardPointerRole": true
+      }
+    },
+    {
+      "id": "disabled-hover",
+      "status": "Not run",
+      "action": "Actual pointer moves over unavailable Pin note, but native disabled fallback is not registered as navigable item. Keep prior active enabled Rename note, no disabled focus and no action.",
+      "expected": {
+        "open": "document-actions",
+        "active": "rename-note",
+        "focus": "rename-note",
+        "actions": [],
+        "disabledFocused": false,
+        "disabledMarker": false
+      }
+    },
+    {
+      "id": "disabled-click",
+      "status": "Not run",
+      "action": "Actual trusted pointer click disabled Pin note. Visible Unavailable, no activation/implicit dismissal/focus transfer.",
+      "expected": {
+        "open": "document-actions",
+        "active": "rename-note",
+        "focus": "rename-note",
+        "actions": [],
+        "disabledFocused": false,
+        "disabledMarker": false
+      }
+    },
+    {
+      "id": "keyboard-active-choose",
+      "status": "Not run",
+      "action": "Trusted Enter chooses current Rename note. Exactly one consumer ID, no document operation; close and focus returns to same still-valid trigger identity.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "document-actions",
+        "actions": [
+          "rename-note"
+        ],
+        "newAction": "rename-note",
+        "restoreExactSameLiveTrigger": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "pointer-reopen",
+      "status": "Not run",
+      "action": "Trusted native pointer press same main trigger, opens fresh owned occurrence, first enabled Read note.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note"
+        ]
+      }
+    },
+    {
+      "id": "pointer-archive-highlight",
+      "status": "Not run",
+      "action": "Trusted pointer hover Archive note; active actual Archive row, marker matches keyboard prior.",
+      "expected": {
+        "open": "document-actions",
+        "active": "archive-note",
+        "focus": "archive-note",
+        "actions": [
+          "rename-note"
+        ]
+      }
+    },
+    {
+      "id": "pointer-choice",
+      "status": "Not run",
+      "action": "Trusted pointer click actual enabled Archive note. One new consumer ID, closes and returns to same valid trigger.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "document-actions",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "newAction": "archive-note",
+        "restoreExactSameLiveTrigger": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "escape-open",
+      "status": "Not run",
+      "action": "Trusted keyboard Enter on same valid trigger, focus first enabled.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ]
+      }
+    },
+    {
+      "id": "escape-close",
+      "status": "Not run",
+      "action": "Trusted Escape from menu, close and exactly same trigger focus. No action.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "document-actions",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "restoreExactSameLiveTrigger": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "outside-open",
+      "status": "Not run",
+      "action": "Trusted explicit main trigger press opens; actual first enabled active.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ]
+      }
+    },
+    {
+      "id": "outside-focus-dismiss",
+      "status": "Not run",
+      "action": "Trusted pointer press on independent focusable outside control. Menu dismisses, focus remains actual outside, never stolen back by queued restore.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "outside-focus",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "noFocusTheft": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "untrusted-trigger-refused",
+      "status": "Not run",
+      "action": "Specific actual scripted untrusted `click()` on closed main trigger. Record native event trust false; no open, no action, outside focus stays.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "outside-focus",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "untrustedEvent": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "local-agent-open-refused",
+      "status": "Not run",
+      "action": "Local test-only createAgent policy allows exact synthetic setOpen on named main menu; wrapper rejects imperative open, no host action, no focus theft. Record actual SDK result separately.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "outside-focus",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "sdkStatus": "Observe actual result separately, no presumption",
+        "opened": false
+      }
+    },
+    {
+      "id": "agent-opened-for-press",
+      "status": "Not run",
+      "action": "Trusted actual trigger press opens; current first enabled.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ]
+      }
+    },
+    {
+      "id": "untrusted-item-refused",
+      "status": "Not run",
+      "action": "Specific script-generated untrusted selection/click on actual enabled Read note. Wrapper row-level onSelect prevents vendor default; no host action, no menu dismissal, unchanged enabled active.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "untrustedEvent": true
+      }
+    },
+    {
+      "id": "local-agent-item-refused",
+      "status": "Not run",
+      "action": "Local test-only SDK permits exact synthetic enabled press; wrapper rejects agent/programmatic action and selection close. Actual owner still open, current enabled active unchanged, no app action.",
+      "expected": {
+        "open": "document-actions",
+        "active": "read-note",
+        "focus": "read-note",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "sdkStatus": "Observe actual result separately; no presumption"
+      }
+    },
+    {
+      "id": "invoker-revoked",
+      "status": "Not run",
+      "action": "While open, caller sets anchorAvailable false/removes exact invoker. Owner revokes menu occurrence; no guessed replacement focus and no stale activation/restoration. Record actual native focus rather than guessing UA body behavior.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "actual-unowned-or-declared-current-outside",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "removedTrigger": true,
+        "opened": false,
+        "noFocusTheft": true
+      }
+    },
+    {
+      "id": "all-disabled-open",
+      "status": "Not run",
+      "action": "Trusted Tab or genuine pointer explicit all-disabled trigger opens menu; no enabled item, content itself holds native focus; no active cue.",
+      "expected": {
+        "open": "unavailable-actions",
+        "active": null,
+        "focus": "menu-content",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "groups": [
+          "Unavailable"
+        ],
+        "separators": 0,
+        "disabledIds": [
+          "read-draft",
+          "archive-draft"
+        ],
+        "enabledOrder": [],
+        "noActiveMarker": true
+      }
+    },
+    {
+      "id": "all-disabled-enter",
+      "status": "Not run",
+      "action": "Trusted Enter while focus actual all-disabled menu content. No action or auto-selection; remains open, content focus.",
+      "expected": {
+        "open": "unavailable-actions",
+        "active": null,
+        "focus": "menu-content",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "noActiveMarker": true
+      }
+    },
+    {
+      "id": "all-disabled-arrow",
+      "status": "Not run",
+      "action": "Trusted ArrowDown while all actions disabled. No active item; no focus on disabled native fallback.",
+      "expected": {
+        "open": "unavailable-actions",
+        "active": null,
+        "focus": "menu-content",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "noActiveMarker": true
+      }
+    },
+    {
+      "id": "all-disabled-escape",
+      "status": "Not run",
+      "action": "Trusted Escape remains reachable, dismisses and restores same valid all-disabled trigger identity, no extra action.",
+      "expected": {
+        "open": null,
+        "active": null,
+        "focus": "unavailable-actions",
+        "actions": [
+          "rename-note",
+          "archive-note"
+        ],
+        "restoreExactSameLiveTrigger": true,
+        "opened": false
+      }
+    },
+    {
+      "id": "forced-reduced",
+      "status": "Not run",
+      "action": "Fresh actual sandboxed browser forced colors/reduced motion. Trusted native main trigger open and ArrowDown; exact same enabled skip and independently visible non-color marker › on active Rename note, visible disabled Unavailable label; inspect actual text and marker raster ink with positive contrast (not only CSS variables or semantic state). Escape dismisses, no action.",
+      "expected": {
+        "openDuring": "document-actions",
+        "activeDuring": "rename-note",
+        "focusedDuring": "rename-note",
+        "forcedColors": true,
+        "reducedMotion": true,
+        "activeMarkerVisible": true,
+        "activeMarkerAriaHidden": true,
+        "activeLabelReadable": true,
+        "disabledCueReadable": true,
+        "zeroAnimationDuration": true,
+        "zeroTransitionDuration": true,
+        "actualSystemContrastAndVisibleOutline": true,
+        "closedAfter": true,
+        "focusAfter": "document-actions",
+        "actions": [],
+        "scope": "Separate fresh fixture ledger. Do not require exact user-agent system colors. Actual declared system-color contrast and positive glyph/label/cue ink required."
+      }
+    }
+  ],
+  "expectedTotals": {
+    "normalRows": 30,
+    "forcedFreshRows": 1,
+    "expectedNormalActionIds": [
+      "rename-note",
+      "archive-note"
+    ],
+    "disabledActions": 0,
+    "agentActions": 0,
+    "scriptActions": 0,
+    "forcedFreshActions": [],
+    "actualQualification": "Not run. Actual proof must retain every action/focus target/trust and portal/AX/contrast, not retrospectively alter expected bank."
+  },
+  "exclusions": [
+    "No full desktop accessibility or physical screen reader result. Chromium actual AX inspection is scoped.",
+    "No raw SDK controller or authority integration; local SDK test-only permitted setOpen/press contrasts only.",
+    "No generic submenu, global shortcuts, consumer editor command or workspace mutation.",
+    "No package exports/manifest/root lock writes or remote publication from this independent bank."
+  ]
+}

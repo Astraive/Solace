@@ -1,0 +1,502 @@
+{
+  "schema": "solace.ui009-independent-serial-packed-menu-forecast-v1",
+  "issue": 220,
+  "status": "Not run",
+  "scope": "Prospective serial package extension only after root grants exact owner work. Actual accepted immediate post-#226 c3e83a9 is verified base, original #220 private source/runtime not yet qualified, no inferred product/source/package changes. Current exact17 accepted roles and previous actual selected hosts preserved.",
+  "basis": {
+    "revision": "c3e83a905f92e8302b65463905837dec2b7c1eea",
+    "tree": "6557a6b1f51dbef84bf6ef019bd2c76e3f3c0131",
+    "sourcePins": {
+      "bun.lock": {
+        "bytes": 3477,
+        "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+      },
+      "Cargo.lock": {
+        "bytes": 4996,
+        "sha256": "c24bade51d1e32018bf4493ce0e9be1c0fd07d5997799660869ac2b8c4fc9ef6"
+      },
+      "package.json": {
+        "bytes": 471,
+        "sha256": "b62eedfeae0c0d2e07451f95c03d032855b1f6277f70fedeab037d93dba2e454"
+      },
+      "packages/ui/package.json": {
+        "bytes": 1747,
+        "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+      },
+      "packages/ui/tsconfig.web.json": {
+        "bytes": 422,
+        "sha256": "3a913da68e9478b15210eedc96754699260f00e1940a431fcc371d4f33e157ff"
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "bytes": 1005,
+        "sha256": "df3b2b647e56dccac7a77e9aaa2fabc8f81643417a9a2d9991f1475cba7bfda5"
+      },
+      "packages/ui/scripts/package-admission.json": {
+        "bytes": 10210,
+        "sha256": "e0425248a7f47dc6aae63e8e1e07d562f9311a0dc901e2e039e28d8904bc7231"
+      },
+      "packages/ui/scripts/package-admission-tooltip-v2.json": {
+        "bytes": 16415,
+        "sha256": "f115a4b363383aba1899ab41c278326281e741e17ab500bc3800c9d0cb2d7ff2"
+      },
+      "packages/ui/scripts/package_stage.py": {
+        "bytes": 16397,
+        "sha256": "246224f9619097af2134e00d1d01b3598398f349cef2174cf1110d17041da876"
+      },
+      "packages/ui/scripts/package_build.py": {
+        "bytes": 19513,
+        "sha256": "83f5bdba02ee6fbf273599e02d1271a584d1873305570d88f4658f404a2c2dda"
+      },
+      "packages/ui/scripts/pack_roles.py": {
+        "bytes": 2877,
+        "sha256": "ab80c795abde0e5d9ce775c5ecb1eef990b065aea08d14249a14def4bb0e7edc"
+      },
+      "packages/ui/scripts/workspace_guard.py": {
+        "bytes": 7799,
+        "sha256": "16f39844e6345c29477d221f7803923aa971b6d2dde048d40f375b1641c403e8"
+      },
+      "packages/ui/scripts/build-workspace.py": {
+        "bytes": 3396,
+        "sha256": "1d968db09cd6f1b4a5bc57539442e1a1c143918b6184bd49eba0881b225231bb"
+      },
+      "tests/consumers/ui-only/run_consumer.py": {
+        "bytes": 19769,
+        "sha256": "6a7345c16b1f231076004680e6fc0510785f44c609b138d43c6f18bc18b04061"
+      },
+      "tests/consumers/ui-only/browser_host.py": {
+        "bytes": 13750,
+        "sha256": "838d6fe16ab78441f0333852babbc10aa47ac76de5403ebf2eddab3f36f33c9c"
+      },
+      "tests/consumers/ui-only/tooltip_browser.py": {
+        "bytes": 16601,
+        "sha256": "e80a757a1b1325847e9b495908304f4169699a93bccaf0b1e4a380ce5463a9f4"
+      },
+      "tests/consumers/ui-only/runtime-public.mjs": {
+        "bytes": 923,
+        "sha256": "84a20ea75b7b4a4d9c1788f3f0113606fe7b882439f053c7617d34dc90416395"
+      },
+      "tests/consumers/ui-only/types-positive.tsx": {
+        "bytes": 2785,
+        "sha256": "19cf9692e7ff3a0758f81543b98589353183f1351077fcbb90203c0d6ba79b6b"
+      },
+      "tests/consumers/ui-only/types-negative.tsx": {
+        "bytes": 878,
+        "sha256": "2612169f3f2d1d9ed2593e4bad4376b35439f3c72db4852f0fb1ced5f827f000"
+      },
+      "tests/consumers/ui-only/evidence/tooltip-current/qualification-v1.json": {
+        "bytes": 25567,
+        "sha256": "cf7c7fdd07cbb61a529abbce2a96191c42b76d15b733c3114567999c9f165e8e"
+      },
+      "tests/consumers/ui-only/evidence/tooltip-current/artifact-manifest.json": {
+        "bytes": 4641,
+        "sha256": "2d52338b7621b72db87a4646219ebe61d0591bd1ee60e7d1a93469778e4e6a47"
+      },
+      "tests/consumers/ui-only/tooltip-serial-expectation-v1.json": {
+        "bytes": 20331,
+        "sha256": "62ad3f6c97702a691ba88f4a9ded3094720279f9b6d29a7a802908a98615bf11"
+      },
+      "tests/consumers/ui-only/expectations-v1.json": {
+        "bytes": 25192,
+        "sha256": "bdaecc32910d0bb29b91ada91d3034de7fda1c85172ba6ea0b3982af9046f14a"
+      },
+      "tests/consumers/ui-only/joined-expectation-v2.json": {
+        "bytes": 24319,
+        "sha256": "9c9c2eaffb0602ba3973bb7db068ea205f251d253f3a3ed898c073073400c606"
+      },
+      "packages/ui/src/tokens.ts": {
+        "bytes": 2927,
+        "sha256": "d378edfdd030339bc0343f5fdaf2cbab8eafa57aefcdd7960b26e92a27a410b8"
+      },
+      "packages/ui/src/theme.css": {
+        "bytes": 948,
+        "sha256": "b19873ab88d8f0851bf1402ab0bee976694b241e5a6bc8198ab34ab8f7d5c39f"
+      },
+      "packages/ui/src/ThemeProvider.tsx": {
+        "bytes": 1766,
+        "sha256": "eb58feceefd8123f6189ebf5597a5cdd704d94b6380323f2ec126fe687c14cf5"
+      },
+      "packages/ui/src/buttons.tsx": {
+        "bytes": 144,
+        "sha256": "149b513a2cf5f6a55330ec3fb27f17551e6e9a6fb0e974f78342ec508821be21"
+      },
+      "packages/ui/src/buttons.css": {
+        "bytes": 2955,
+        "sha256": "ddc1067d4759fedfade95838028d28082464bf91f0f0c46a612db4e72fc997af"
+      },
+      "packages/ui/src/selection-controls.tsx": {
+        "bytes": 289,
+        "sha256": "3cb5ed6e95f3b00c7a28df067edaab7e6b7b008650ac13b569f7487ee2ac1d44"
+      },
+      "packages/ui/src/selection-controls.css": {
+        "bytes": 1887,
+        "sha256": "3be13a69994e28cdbfd14308a255327cd84ec24206c7b721af61b16e2d27fef6"
+      },
+      "packages/ui/src/status.tsx": {
+        "bytes": 470,
+        "sha256": "a72c22bb572fd1840d9c073accbd12e57de644bc3461f16a32a5ffe25772a3d9"
+      },
+      "packages/ui/src/status.css": {
+        "bytes": 2575,
+        "sha256": "578338ab4eccd39a46d92b8bc43e17f35806a6cdc5ee63ebb4e5719f881f7d74"
+      },
+      "packages/ui/src/Dialog.tsx": {
+        "bytes": 7139,
+        "sha256": "32e2fa10f91425e562e95e5c5262f8cca4a78ee85bac7c325ff55cc8e284a84e"
+      },
+      "packages/ui/src/dialog.css": {
+        "bytes": 2123,
+        "sha256": "028048db411dcb76e5987c28db7c626ed52cd9837d9df7ece210da3a84ee3fe6"
+      },
+      "packages/ui/src/Popover.tsx": {
+        "bytes": 9090,
+        "sha256": "95a18db53bd6ce7fe11b07524f06948694baa24f0599763a75b2024604baa332"
+      },
+      "packages/ui/src/popover.css": {
+        "bytes": 2501,
+        "sha256": "632c02b40cc415a148a3db4540e4501c04000820e74c424b076102e91cd959a0"
+      },
+      "packages/ui/src/Toolbar.tsx": {
+        "bytes": 11200,
+        "sha256": "639bf01b39db2c1bab428afa8f5f44339d3e1c491faf7d3d490b0e40fa5e31ec"
+      },
+      "packages/ui/src/toolbar.css": {
+        "bytes": 2742,
+        "sha256": "d60134721794f61554d8275d14daa57ea09d4a6c1ef1079e1bf8132e8e4c0548"
+      },
+      "packages/ui/src/Tooltip.tsx": {
+        "bytes": 2635,
+        "sha256": "84a5b764317693334989748c14c5f0216bb2f81852ce00ee8abcb07a80b5f721"
+      },
+      "packages/ui/src/tooltip.css": {
+        "bytes": 1817,
+        "sha256": "1e9a82326147e9061bdda43b90c87cb617a0506ed598a4819ecb28c05e6ca25c"
+      }
+    },
+    "acceptedSourceManifest": {
+      "bytes": 1747,
+      "sha256": "ae8e44e15487356eb09e8d5a41c13a9cdcf526ef25c03d38da0e3db9db34690f"
+    },
+    "acceptedArtifactManifest": {
+      "bytes": 4641,
+      "sha256": "2d52338b7621b72db87a4646219ebe61d0591bd1ee60e7d1a93469778e4e6a47"
+    },
+    "acceptedRoleCount": 17,
+    "acceptedArchiveRegularRoles": 45,
+    "acceptedInstalledRegularRoles": 46,
+    "bunLock": {
+      "bytes": 3477,
+      "sha256": "cb1ddba46aaff304d3dbb3745d46a9c77dce05c45f6169c374927a7935912934"
+    },
+    "priorBanks": {
+      "menuOriginal": {
+        "bytes": 23579,
+        "sha256": "f48a27806adf47a2cec5e1c87b154cfd9440469cce4d2848b1ef4ad8a842b937"
+      },
+      "preventedTrustedKeySupplement": {
+        "bytes": 2331,
+        "sha256": "2ef7289b3069e0563063da082628b690f020354a76a0d3b6849b12feb601e755"
+      }
+    }
+  },
+  "sourceManifestForecast": {
+    "operation": "Append only two source exports; append focused existing test path in package script; preserve existing check/build/deps/peer/dev. Format 2 spaces and terminal LF.",
+    "exportsAdded": {
+      "./menu": "./src/Menu.tsx",
+      "./menu.css": "./src/menu.css"
+    },
+    "appendTestPath": " tests/menu-navigation.test.tsx",
+    "pin": {
+      "bytes": 1846,
+      "sha256": "7243fa36978826b7823030b6d1cb09e28e4ce93b23d3c08626265df4eef32d4d"
+    },
+    "manifest": {
+      "name": "solace-ui",
+      "version": "0.0.0",
+      "private": true,
+      "type": "module",
+      "exports": {
+        "./tokens": "./src/tokens.ts",
+        "./theme.css": "./src/theme.css",
+        "./theme": "./src/ThemeProvider.tsx",
+        "./buttons": "./src/buttons.tsx",
+        "./buttons.css": "./src/buttons.css",
+        "./selection-controls": "./src/selection-controls.tsx",
+        "./selection-controls.css": "./src/selection-controls.css",
+        "./status": "./src/status.tsx",
+        "./status.css": "./src/status.css",
+        "./dialog": "./src/Dialog.tsx",
+        "./dialog.css": "./src/dialog.css",
+        "./popover": "./src/Popover.tsx",
+        "./popover.css": "./src/popover.css",
+        "./toolbar": "./src/Toolbar.tsx",
+        "./toolbar.css": "./src/toolbar.css",
+        "./tooltip": "./src/Tooltip.tsx",
+        "./tooltip.css": "./src/tooltip.css",
+        "./menu": "./src/Menu.tsx",
+        "./menu.css": "./src/menu.css"
+      },
+      "scripts": {
+        "check": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.web.json",
+        "test": "bun run check && bun check --no-script -p tsconfig.test.json && bun check --no-script -p tsconfig.web-test.json && bun test tests/tokens.test.ts tests/consumer-import.test.ts tests/theme-scope.test.tsx tests/native-token-entry.test.ts tests/buttons.test.tsx tests/notification-state.test.ts tests/status.test.tsx tests/toggle-state.test.tsx tests/dialog-focus.test.tsx tests/popover-focus.test.tsx tests/toolbar-focus.test.tsx tests/tooltip.test.tsx tests/menu-navigation.test.tsx",
+        "build": "python3 -B scripts/build-workspace.py"
+      },
+      "peerDependencies": {
+        "react": "19.3.1"
+      },
+      "devDependencies": {
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+      },
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    "compilerConfigs": {
+      "packages/ui/tsconfig.web.json": {
+        "before": {
+          "bytes": 422,
+          "sha256": "3a913da68e9478b15210eedc96754699260f00e1940a431fcc371d4f33e157ff"
+        },
+        "afterForecast": {
+          "bytes": 442,
+          "sha256": "c7566f4a32baaaba8fdadc5027c50872e6e355cd549bea88090855e7518e5784"
+        },
+        "append": [
+          "src/Menu.tsx"
+        ]
+      },
+      "packages/ui/tsconfig.web-test.json": {
+        "before": {
+          "bytes": 1005,
+          "sha256": "df3b2b647e56dccac7a77e9aaa2fabc8f81643417a9a2d9991f1475cba7bfda5"
+        },
+        "afterForecast": {
+          "bytes": 1104,
+          "sha256": "4736dd74406e9668c8d9d0d1c81d19bfee71d1b850f7bf45d77edea30d1385f3"
+        },
+        "append": [
+          "src/Menu.tsx",
+          "tests/menu-navigation.test.tsx",
+          "tests/menu-navigation/fixture.tsx"
+        ]
+      }
+    },
+    "dependencyOrLockChanges": 0
+  },
+  "artifactManifestForecast": {
+    "pin": {
+      "bytes": 5068,
+      "sha256": "45a2a0d163185f38898f47c5f02c11030aac2a27f927ff870f162d957a4dac89"
+    },
+    "manifest": {
+      "name": "solace-ui",
+      "version": "0.0.0",
+      "private": true,
+      "type": "module",
+      "exports": {
+        "./tokens": {
+          "types": "./dist/tokens/tokens.d.ts",
+          "import": "./dist/tokens/tokens.js",
+          "default": "./dist/tokens/tokens.js"
+        },
+        "./theme": {
+          "types": "./dist/theme/ThemeProvider.d.ts",
+          "import": "./dist/theme/ThemeProvider.js",
+          "default": "./dist/theme/ThemeProvider.js"
+        },
+        "./buttons": {
+          "types": "./dist/buttons/buttons.d.ts",
+          "import": "./dist/buttons/buttons.js",
+          "default": "./dist/buttons/buttons.js"
+        },
+        "./selection-controls": {
+          "types": "./dist/selection-controls/selection-controls.d.ts",
+          "import": "./dist/selection-controls/selection-controls.js",
+          "default": "./dist/selection-controls/selection-controls.js"
+        },
+        "./status": {
+          "types": "./dist/status/status.d.ts",
+          "import": "./dist/status/status.js",
+          "default": "./dist/status/status.js"
+        },
+        "./dialog": {
+          "types": "./dist/dialog/Dialog.d.ts",
+          "import": "./dist/dialog/Dialog.js",
+          "default": "./dist/dialog/Dialog.js"
+        },
+        "./popover": {
+          "types": "./dist/popover/Popover.d.ts",
+          "import": "./dist/popover/Popover.js",
+          "default": "./dist/popover/Popover.js"
+        },
+        "./toolbar": {
+          "types": "./dist/toolbar/Toolbar.d.ts",
+          "import": "./dist/toolbar/Toolbar.js",
+          "default": "./dist/toolbar/Toolbar.js"
+        },
+        "./tooltip": {
+          "types": "./dist/tooltip/Tooltip.d.ts",
+          "import": "./dist/tooltip/Tooltip.js",
+          "default": "./dist/tooltip/Tooltip.js"
+        },
+        "./menu": {
+          "types": "./dist/menu/Menu.d.ts",
+          "import": "./dist/menu/Menu.js",
+          "default": "./dist/menu/Menu.js"
+        },
+        "./theme.css": {
+          "types": "./dist/css/theme.css.d.ts",
+          "import": "./dist/css/theme.css",
+          "default": "./dist/css/theme.css"
+        },
+        "./buttons.css": {
+          "types": "./dist/css/buttons.css.d.ts",
+          "import": "./dist/css/buttons.css",
+          "default": "./dist/css/buttons.css"
+        },
+        "./selection-controls.css": {
+          "types": "./dist/css/selection-controls.css.d.ts",
+          "import": "./dist/css/selection-controls.css",
+          "default": "./dist/css/selection-controls.css"
+        },
+        "./status.css": {
+          "types": "./dist/css/status.css.d.ts",
+          "import": "./dist/css/status.css",
+          "default": "./dist/css/status.css"
+        },
+        "./dialog.css": {
+          "types": "./dist/css/dialog.css.d.ts",
+          "import": "./dist/css/dialog.css",
+          "default": "./dist/css/dialog.css"
+        },
+        "./popover.css": {
+          "types": "./dist/css/popover.css.d.ts",
+          "import": "./dist/css/popover.css",
+          "default": "./dist/css/popover.css"
+        },
+        "./toolbar.css": {
+          "types": "./dist/css/toolbar.css.d.ts",
+          "import": "./dist/css/toolbar.css",
+          "default": "./dist/css/toolbar.css"
+        },
+        "./tooltip.css": {
+          "types": "./dist/css/tooltip.css.d.ts",
+          "import": "./dist/css/tooltip.css",
+          "default": "./dist/css/tooltip.css"
+        },
+        "./menu.css": {
+          "types": "./dist/css/menu.css.d.ts",
+          "import": "./dist/css/menu.css",
+          "default": "./dist/css/menu.css"
+        }
+      },
+      "files": [
+        "dist/buttons/Button.d.ts",
+        "dist/buttons/IconButton.d.ts",
+        "dist/buttons/buttons.d.ts",
+        "dist/buttons/buttons.js",
+        "dist/css/buttons.css",
+        "dist/css/buttons.css.d.ts",
+        "dist/css/dialog.css",
+        "dist/css/dialog.css.d.ts",
+        "dist/css/menu.css",
+        "dist/css/menu.css.d.ts",
+        "dist/css/popover.css",
+        "dist/css/popover.css.d.ts",
+        "dist/css/selection-controls.css",
+        "dist/css/selection-controls.css.d.ts",
+        "dist/css/status.css",
+        "dist/css/status.css.d.ts",
+        "dist/css/theme.css",
+        "dist/css/theme.css.d.ts",
+        "dist/css/toolbar.css",
+        "dist/css/toolbar.css.d.ts",
+        "dist/css/tooltip.css",
+        "dist/css/tooltip.css.d.ts",
+        "dist/dialog/Dialog.d.ts",
+        "dist/dialog/Dialog.js",
+        "dist/menu/Menu.d.ts",
+        "dist/menu/Menu.js",
+        "dist/menu/MenuItem.d.ts",
+        "dist/popover/Popover.d.ts",
+        "dist/popover/Popover.js",
+        "dist/selection-controls/Checkbox.d.ts",
+        "dist/selection-controls/ToggleButton.d.ts",
+        "dist/selection-controls/selection-control.d.ts",
+        "dist/selection-controls/selection-controls.d.ts",
+        "dist/selection-controls/selection-controls.js",
+        "dist/status/NotificationRegion.d.ts",
+        "dist/status/StatusMessage.d.ts",
+        "dist/status/notification-state.d.ts",
+        "dist/status/status.d.ts",
+        "dist/status/status.js",
+        "dist/theme/ThemeProvider.d.ts",
+        "dist/theme/ThemeProvider.js",
+        "dist/tokens/token-data.d.ts",
+        "dist/tokens/tokens.d.ts",
+        "dist/tokens/tokens.js",
+        "dist/toolbar/Toolbar.d.ts",
+        "dist/toolbar/Toolbar.js",
+        "dist/toolbar/selection-control.d.ts",
+        "dist/tooltip/Tooltip.d.ts",
+        "dist/tooltip/Tooltip.js"
+      ],
+      "peerDependencies": {
+        "react": "19.3.1"
+      },
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/react": "0.1.0-beta.26"
+      }
+    },
+    "explicitEntryCount": 19,
+    "jsEntryCount": 10,
+    "cssEntryCount": 9,
+    "regularArchiveRoles": 50,
+    "regularInstalledRoles": 51,
+    "newFileRoles": [
+      "dist/menu/Menu.js",
+      "dist/menu/Menu.d.ts",
+      "dist/menu/MenuItem.d.ts",
+      "dist/css/menu.css",
+      "dist/css/menu.css.d.ts"
+    ],
+    "publicRuntime": "Menu only from solace-ui/menu. Finite named MenuProps, MenuGroupDescriptor, MenuCommandDescriptor types; internal CommandMenuItem and private path refused. The declaration closure includes MenuItem.d.ts but no separate public runtime export.",
+    "independentEntryPolicy": {
+      "sourceEntry": "Menu.tsx",
+      "sourceClosure": [
+        "Menu.tsx",
+        "MenuItem.tsx"
+      ],
+      "declarations": [
+        "Menu.d.ts",
+        "MenuItem.d.ts"
+      ],
+      "allowedExternalImports": [
+        "react",
+        "react/jsx-runtime",
+        "@ui-sdk/react/menu"
+      ],
+      "noEagerRoot": true,
+      "cssExactSourceBytes": "menu.css plus finite menu.css.d.ts containing export {}; and LF only."
+    }
+  },
+  "currentOwnerAdmission": "Create new explicitly versioned package admission with actual current accepted base Git/tree and exact old owner procedure/manifest/banks, forecast checked against real source and generated role list. Keep accepted previous historical admissions and exact receipts untouched, same regular/nonlink source and owner fixed dist fresh/repeat validation; do not broaden arbitrary package names/root exports or cleanup.",
+  "futureQualification": {
+    "packages": "Fresh isolated exact frozen external compiler and consumer projected lock from original accepted registry row SRI and actual local tar; no new registry rows or dependencies. All old 17 plus current19 explicit named 10 public JS/9 CSS resolve-only, actual 50 regular archive/51 installed roles verify. Two identical generated archive bytes, owner direct fresh/repeat, no new generic sandbox claim.",
+    "newSelectedHost": "Actual bare solace-ui/menu and named ThemeProvider with opt-in explicit theme+menu CSS only. Actual finite menu original31 stages plus prevented supplement exact (actual named/ref/accessibility/inert disabled/marker, one-use trusted key scope, native pointer/focus/ownership, forced colors, reduced motion). Exact graph allowlist only actual imported Menu+ThemeProvider/vendor dependencies, no raw owner/private package/extra UI chunks. Do not count synthetic click isTrusted=true. Current root-approved correction actual must independently qualify before serial registration.",
+    "oldSelectedProofs": "Preserve current token data-only2 input and existing selected Button/Theme and Tooltip installed host graphs/negative controls, fresh versioned owner package artifacts. No editor, engine, testkit, stray CSS runtime, broad all-component browser claim.",
+    "controls": [
+      "Refuse unknown/root, internal MenuItem public/private runtime or declaration, alternate owner admission, source manifest script/exports drift, unsupported extra dependency, invalid owned dist extents/links. Existing previous owner policy historical entry and typed negatives preserved; actual current candidate source only under explicit root grant.",
+      "Actual graph pruned vendor edges require verified same core package JS relative target from exact physical package, not arbitrary unbound graph broadening. Record actual Bun emitted import scan and real role pins.",
+      "No change to prior #217 exact denied upload or ownership."
+    ]
+  },
+  "nonClaims": [
+    "All forecast hashes and role counts are deterministic desk expectations from current accepted source/manifest; actual package, actual corrected menu, browser and registry projection for this new version remain Not run.",
+    "No hosted/merge/product write by QA; root controls serial package ownership and publication."
+  ]
+}

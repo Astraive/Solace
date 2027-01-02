@@ -26,7 +26,7 @@ class PolicyTests(unittest.TestCase):
         admitted = admit_source_manifest(SOURCE)
         result = artifact_manifest(admitted)
         self.assertEqual(set(result["exports"]), set(SOURCE["exports"]))
-        self.assertEqual(len(result["exports"]), 17)
+        self.assertEqual(len(result["exports"]), 19)
         self.assertEqual(result["dependencies"], SOURCE["dependencies"])
         self.assertEqual(result["peerDependencies"], SOURCE["peerDependencies"])
         self.assertNotIn("scripts", result)
@@ -37,7 +37,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result["exports"]["./buttons.css"], {
             "types":"./dist/css/buttons.css.d.ts","import":"./dist/css/buttons.css","default":"./dist/css/buttons.css"})
         self.assertIn("dist/css/buttons.css.d.ts",result["files"])
-        self.assertEqual(sum(p.endswith(".css.d.ts") for p in result["files"]),8)
+        self.assertEqual(sum(p.endswith(".css.d.ts") for p in result["files"]),9)
         self.assertTrue(all(path.startswith("dist/") for path in result["files"]))
         self.assertEqual(len(result["files"]), len(set(result["files"])))
 
