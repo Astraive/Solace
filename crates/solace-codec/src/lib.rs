@@ -14,3 +14,5 @@ pub mod opaque_extensions;
 pub mod migration;
 
 pub mod import_preview;
+
+pub mod codec_registry;
